@@ -37,9 +37,6 @@ public class Framebuffer
 	 */
 	private final int framebuffer;
 
-	/**
-	 * Construct new Framebuffer.
-	 */
 	public Framebuffer()
 	{
 		GL gl = GLU.getCurrentGL();
@@ -89,9 +86,6 @@ public class Framebuffer
 		gl.glBindFramebuffer( GL.GL_FRAMEBUFFER, 0 );
 	}
 
-	/**
-	 * Disables color attachments for the framebuffer.
-	 */
 	public void disableColorAttachments()
 	{
 		GL gl = GLU.getCurrentGL();
@@ -100,9 +94,6 @@ public class Framebuffer
 		gl2.glReadBuffer( GL.GL_NONE );
 	}
 
-	/**
-	 * Deletes the framebuffer object.
-	 */
 	public void delete()
 	{
 		GL gl = GLU.getCurrentGL();

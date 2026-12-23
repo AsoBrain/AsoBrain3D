@@ -78,9 +78,6 @@ implements GLEventListener
 	 */
 	private double backClipDistance;
 
-	/**
-	 * Render thread.
-	 */
 	private @Nullable RenderThread renderThread;
 
 	/**
@@ -88,9 +85,6 @@ implements GLEventListener
 	 */
 	private @Nullable JOGLRenderer renderer;
 
-	/**
-	 * Texture cache listener.
-	 */
 	private final TextureCacheListener textureCacheListener;
 
 	/**
@@ -401,9 +395,6 @@ implements GLEventListener
 		 */
 		protected boolean updateRequested;
 
-		/**
-		 * Construct render thread.
-		 */
 		private RenderThread()
 		{
 			super( "JOGLView.renderThread:" );
@@ -688,9 +679,6 @@ implements GLEventListener
 	extends WindowAdapter
 	implements HierarchyListener
 	{
-		/**
-		 * Root component.
-		 */
 		private @Nullable Component root = null;
 
 		@Override

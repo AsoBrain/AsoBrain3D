@@ -73,27 +73,6 @@ public class PovMatrix
 			} );
 	}
 
-	/**
-	 * Construct matrix from a <code>double</code>-array. The data must be
-	 * organized as follows:
-	 * <table>
-	 *   <tr><th>Index</th><th>{@link Matrix3D} field</th></tr>
-	 *   <tr><td>    0</td><td>{@link Matrix3D#xx}   </td></tr>
-	 *   <tr><td>    1</td><td>{@link Matrix3D#yx}   </td></tr>
-	 *   <tr><td>    2</td><td>{@link Matrix3D#zx}   </td></tr>
-	 *   <tr><td>    3</td><td>{@link Matrix3D#xy}   </td></tr>
-	 *   <tr><td>    4</td><td>{@link Matrix3D#yy}   </td></tr>
-	 *   <tr><td>    5</td><td>{@link Matrix3D#zy}   </td></tr>
-	 *   <tr><td>    6</td><td>{@link Matrix3D#xz}   </td></tr>
-	 *   <tr><td>    7</td><td>{@link Matrix3D#yz}   </td></tr>
-	 *   <tr><td>    8</td><td>{@link Matrix3D#zz}   </td></tr>
-	 *   <tr><td>    9</td><td>{@link Matrix3D#xo}   </td></tr>
-	 *   <tr><td>   10</td><td>{@link Matrix3D#yo}   </td></tr>
-	 *   <tr><td>   11</td><td>{@link Matrix3D#zo}   </td></tr>
-	 * </table>
-	 *
-	 * @param   data    Matrix data.
-	 */
 	public PovMatrix( double[] data )
 	{
 		this.data = data;

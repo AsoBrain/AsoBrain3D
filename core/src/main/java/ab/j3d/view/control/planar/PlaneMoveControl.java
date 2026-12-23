@@ -63,14 +63,8 @@ public class PlaneMoveControl
 		 */
 		NONE,
 
-		/**
-		 * Move.
-		 */
 		MOVE,
 
-		/**
-		 * Rotate.
-		 */
 		ROTATE
 	}
 
@@ -103,11 +97,6 @@ public class PlaneMoveControl
 		return twoSidedPlane;
 	}
 
-	/**
-	 * Get manipulation mode.
-	 *
-	 * @return  Manipulation mode.
-	 */
 	public ManipulationMode getManipulationMode()
 	{
 		return manipulationMode;

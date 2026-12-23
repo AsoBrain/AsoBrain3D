@@ -36,9 +36,6 @@ import org.jspecify.annotations.*;
  */
 public class Java2dRenderer
 {
-	/**
-	 * Utility class is not supposed to be instantiated.
-	 */
 	private Java2dRenderer()
 	{
 	}

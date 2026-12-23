@@ -186,11 +186,6 @@ class TestNode3DTreeWalker
 		 */
 		final int abortAt;
 
-		/**
-		 * Create tree walker.
-		 *
-		 * @param   abortAt     Index to abort tree walk at (-1 if never).
-		 */
 		TestVisitor( int abortAt )
 		{
 			this.abortAt = abortAt;

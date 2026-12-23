@@ -46,11 +46,6 @@ public class TriangleFan
 	 */
 	private int @Nullable [] triangles;
 
-	/**
-	 * Construct triangle fan.
-	 *
-	 * @param   vertices    Vertices that define the triangle fan.
-	 */
 	public TriangleFan( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter

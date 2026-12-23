@@ -31,12 +31,6 @@ import java.io.*;
 public abstract class DataChunk
 	extends Chunk
 {
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	protected DataChunk( int id )
 	{
 		super( id );

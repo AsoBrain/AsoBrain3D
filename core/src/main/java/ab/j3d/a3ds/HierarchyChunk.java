@@ -53,11 +53,6 @@ public class HierarchyChunk
 			System.out.println( "New Hierarchy Chunk ID = " + getHex( id ) );
 	}
 
-	/**
-	 * Adds a new chunk to the hierarchy.
-	 *
-	 * @param   chunk   The new chunk.
-	 */
 	public final void add( Chunk chunk )
 	{
 		chunks.add( chunk );

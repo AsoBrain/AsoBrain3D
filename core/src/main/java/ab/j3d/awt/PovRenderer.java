@@ -268,9 +268,6 @@ public class PovRenderer
 		 */
 		private final Process povProcess;
 
-		/**
-		 * Progress model.
-		 */
 		private final @Nullable BoundedRangeModel progressModel;
 
 		/**

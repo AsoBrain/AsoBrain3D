@@ -27,9 +27,6 @@ import static java.lang.Math.*;
  */
 public class Alpha
 {
-	/**
-	 * Linear interpolation function.
-	 */
 	public static final InterpolationFunction LINEAR = new InterpolationFunction()
 	{
 		public double getValue( double time )
@@ -435,9 +432,6 @@ public class Alpha
 	 */
 	private InterpolationFunction interpolationFunction = LINEAR;
 
-	/**
-	 * Construct alpha with default settings.
-	 */
 	public Alpha()
 	{
 	}

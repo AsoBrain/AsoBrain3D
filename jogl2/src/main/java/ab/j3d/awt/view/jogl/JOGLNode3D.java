@@ -29,9 +29,6 @@ import com.jogamp.opengl.*;
 public abstract class JOGLNode3D
 extends Node3D
 {
-	/**
-	 * Constructs a new instance.
-	 */
 	protected JOGLNode3D()
 	{
 	}

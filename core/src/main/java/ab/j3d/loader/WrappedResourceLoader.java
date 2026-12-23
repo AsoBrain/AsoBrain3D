@@ -42,16 +42,8 @@ public class WrappedResourceLoader
 	 */
 	private ResourceLoader actualResourceLoader;
 
-	/**
-	 * Set of requested files.
-	 */
 	private Set<String> requestedFiles = new HashSet<>();
 
-	/**
-	 * Constructs a new {@link WrappedResourceLoader}.
-	 *
-	 * @param actualResourceLoader  The actual resourceloader to load resource from.
-	 */
 	public WrappedResourceLoader( ResourceLoader actualResourceLoader )
 	{
 		this.actualResourceLoader = actualResourceLoader;

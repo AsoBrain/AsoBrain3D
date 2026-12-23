@@ -46,9 +46,6 @@ public class ContentNodeUpdateEvent
 	 */
 	public static final int CONTENT_UPDATED = 2;
 
-	/**
-	 * Event ID.
-	 */
 	private final int id;
 
 	/**
@@ -56,23 +53,12 @@ public class ContentNodeUpdateEvent
 	 */
 	private static final long serialVersionUID = -2324880479966704631L;
 
-	/**
-	 * Construct event.
-	 *
-	 * @param   node    Origin of event.
-	 * @param   id      Event ID.
-	 */
 	public ContentNodeUpdateEvent( ContentNode node, int id )
 	{
 		super( node );
 		this.id = id;
 	}
 
-	/**
-	 * Get event ID.
-	 *
-	 * @return  Event ID.
-	 */
 	public int getId()
 	{
 		return id;

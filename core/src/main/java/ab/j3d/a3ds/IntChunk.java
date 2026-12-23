@@ -47,11 +47,6 @@ public class IntChunk
 		this( id , 0 );
 	}
 
-	/**
-	 * DoubleByteChunk constructor comment.
-	 *
-	 * @param id int
-	 */
 	public IntChunk( int id , int value )
 	{
 		super( id );

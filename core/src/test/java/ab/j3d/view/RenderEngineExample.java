@@ -40,9 +40,6 @@ import ab.j3d.view.control.planar.*;
  */
 public abstract class RenderEngineExample
 {
-	/**
-	 * Texture library.
-	 */
 	private final TextureLibrary textureLibrary;
 
 	/**
@@ -65,9 +62,6 @@ public abstract class RenderEngineExample
 	 */
 	protected abstract RenderEngine createRenderEngine();
 
-	/**
-	 * Runs the example.
-	 */
 	public void run()
 	{
 		RenderEngine renderEngine = createRenderEngine();
@@ -245,11 +239,6 @@ public abstract class RenderEngineExample
 		scene.addContentNode( "skybox", Matrix3D.IDENTITY, createSkyBox() );
 	}
 
-	/**
-	 * Create sky box for examples.
-	 *
-	 * @return Sky box object.
-	 */
 	public static SkyBox3D createSkyBox()
 	{
 		Appearance north = BasicAppearance.createForColor( Color4.LIGHT_GRAY );
@@ -353,14 +342,8 @@ public abstract class RenderEngineExample
 	private static class TextOverlay
 	implements ViewOverlay
 	{
-		/**
-		 * Text.
-		 */
 		private @Nullable String text;
 
-		/**
-		 * Construct overlay painter.
-		 */
 		private TextOverlay()
 		{
 			text = null;

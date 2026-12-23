@@ -33,13 +33,6 @@ import org.jspecify.annotations.*;
  */
 public interface ShaderImplementation
 {
-	/**
-	 * Creates a shader object of the given type.
-	 *
-	 * @param   type    Type of shader.
-	 *
-	 * @return  Shader object.
-	 */
 	Shader createShader( Shader.Type type );
 
 	/**

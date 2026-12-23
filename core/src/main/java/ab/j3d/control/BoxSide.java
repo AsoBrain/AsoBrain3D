@@ -63,9 +63,6 @@ public abstract class BoxSide
 		/** Top side (Z+).    */ TOP
 	}
 
-	/**
-	 * Side of the box.
-	 */
 	private final Side side;
 
 	/**
@@ -162,14 +159,8 @@ public abstract class BoxSide
 	 */
 	private @Nullable Matrix3D activePlane = null;
 
-	/**
-	 * Active edge on the X- or X+ side.
-	 */
 	private @Nullable BoxEdge activeEdgeX = null;
 
-	/**
-	 * Active edge on the Y- or Y+ side.
-	 */
 	private @Nullable BoxEdge activeEdgeY = null;
 
 	/**
@@ -197,12 +188,6 @@ public abstract class BoxSide
 		this( side, false );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   side            Normal on this side of the box.
-	 * @param   insideOfBox     <code>true</code> for the inside of the box.
-	 */
 	protected BoxSide( Side side, boolean insideOfBox )
 	{
 		this.side = side;

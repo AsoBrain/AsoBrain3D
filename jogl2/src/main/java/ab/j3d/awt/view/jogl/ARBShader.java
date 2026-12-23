@@ -34,9 +34,6 @@ import com.jogamp.opengl.glu.*;
 public class ARBShader
 implements Shader
 {
-	/**
-	 * Shader type.
-	 */
 	private final Type shaderType;
 
 	/**
@@ -44,16 +41,8 @@ implements Shader
 	 */
 	private String @Nullable [] source = null;
 
-	/**
-	 * Shader object.
-	 */
 	private final long shader;
 
-	/**
-	 * Constructs a new shader of the given type.
-	 *
-	 * @param shaderType Type of shader.
-	 */
 	public ARBShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )

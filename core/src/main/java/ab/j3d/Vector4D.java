@@ -34,14 +34,6 @@ public class Vector4D
 	/** Z component of the vector. */ public final double z;
 	/** W component of the vector. */ public final double w;
 
-	/**
-	 * Constructs a new vector.
-	 *
-	 * @param   x   X component of the vector.
-	 * @param   y   Y component of the vector.
-	 * @param   z   Z component of the vector.
-	 * @param   w   W component of the vector.
-	 */
 	public Vector4D( double x, double y, double z, double w )
 	{
 		this.x = x;

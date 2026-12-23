@@ -42,22 +42,12 @@ public class ZipResourceLoader
 	 */
 	private byte @Nullable [] zipData;
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param   zipUrl  URL to ZIP archive.
-	 */
 	public ZipResourceLoader( URL zipUrl )
 	{
 		this.zipUrl = zipUrl;
 		zipData = null;
 	}
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param   zipData     Contents of ZIP file.
-	 */
 	public ZipResourceLoader( byte[] zipData )
 	{
 		zipUrl = null;

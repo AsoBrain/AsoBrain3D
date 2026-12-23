@@ -106,14 +106,6 @@ public class Color4i
 		this( red, green, blue, 255 );
 	}
 
-	/**
-	 * Create color.
-	 *
-	 * @param   red     Red component (0 - 255).
-	 * @param   green   Green component (0 - 255).
-	 * @param   blue    Blue component (0 - 255).
-	 * @param   alpha   Alpha value (0 - 255 = transparent - opaque).
-	 */
 	public Color4i( int red, int green, int blue, int alpha )
 	{
 		this.red = red;

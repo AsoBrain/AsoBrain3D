@@ -64,28 +64,11 @@ public class Wall
 	 */
 	private double depth;
 
-	/**
-	 * Construct new {@link Wall}.
-	 *
-	 * @param   height  height of the wall.
-	 * @param   width   width of the wall.
-	 * @param   depth   depth of the wall.
-	 */
 	public Wall( double height, double width, double depth )
 	{
 		this( 0.0, 0.0, 0.0, height, width, depth );
 	}
 
-	/**
-	 * Construct new {@link Wall}.
-	 *
-	 * @param   x           x coordinate of the location of the wall.
-	 * @param   y           y coordinate of the location of the wall.
-	 * @param   rotation    rotation of the wall in degrees.
-	 * @param   height      height of the wall.
-	 * @param   width       width of the wall.
-	 * @param   depth       depth of the wall.
-	 */
 	public Wall( double x, double y, double rotation, double height, double width, double depth )
 	{
 		this.x        = x;

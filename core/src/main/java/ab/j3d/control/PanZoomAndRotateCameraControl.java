@@ -38,11 +38,6 @@ import ab.j3d.view.*;
 public class PanZoomAndRotateCameraControl
 	extends PanAndZoomCameraControl
 {
-	/**
-	 * Create pan and zoom camera control.
-	 *
-	 * @param   view    View to be controlled.
-	 */
 	public PanZoomAndRotateCameraControl( View3D view )
 	{
 		super( view );

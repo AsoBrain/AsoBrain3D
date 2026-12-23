@@ -894,9 +894,6 @@ extends Node3D
 		 */
 		private final Bounds3D bounds;
 
-		/**
-		 * Appearance.
-		 */
 		private final Appearance appearance;
 
 		/**

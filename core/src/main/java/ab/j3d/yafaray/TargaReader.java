@@ -40,9 +40,6 @@ import java.io.*;
  */
 class TargaReader
 {
-	/**
-	 * Constructs a new instance.
-	 */
 	public TargaReader()
 	{
 	}

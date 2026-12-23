@@ -31,11 +31,6 @@ import java.io.IOException;
 public class EmptyChunk
 	extends DataChunk
 {
-	/**
-	 * Constructor with chunk ID.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public EmptyChunk( int id )
 	{
 		super( id );

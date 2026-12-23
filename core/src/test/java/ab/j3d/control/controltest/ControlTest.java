@@ -48,9 +48,6 @@ public class ControlTest
 	 */
 	private final Model model;
 
-	/**
-	 * Construct new ControlTest.
-	 */
 	public ControlTest()
 	{
 		var model = new Model();

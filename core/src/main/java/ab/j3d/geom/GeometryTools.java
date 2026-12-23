@@ -50,9 +50,6 @@ public class GeometryTools
 	@SuppressWarnings( "ConstantMathCall" )
 	private static final double COSINE_ONE_DEGREE = Math.cos( Math.toRadians( 1.0 ) );
 
-	/**
-	 * Tools class is not supposed to be instantiated.
-	 */
 	private GeometryTools()
 	{
 	}

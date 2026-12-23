@@ -36,9 +36,6 @@ public class Transform3D
 	 */
 	private Matrix3D transform = Matrix3D.IDENTITY;
 
-	/**
-	 * Default constructor. Initializes node to an identity transform.
-	 */
 	public Transform3D()
 	{
 	}

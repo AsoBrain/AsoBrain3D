@@ -45,16 +45,8 @@ public class KmzWriter
 	 */
 	private final Scene scene;
 
-	/**
-	 * Texture library.
-	 */
 	private final TextureLibrary textureLibrary;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   scene   Scene to be written.
-	 */
 	public KmzWriter( Scene scene, TextureLibrary textureLibrary )
 	{
 		this.scene = scene;

@@ -27,9 +27,6 @@ package ab.j3d.view;
  */
 public class JOGLConfiguration
 {
-	/**
-	 * Whether per-pixel lighting should be enabled.
-	 */
 	private boolean perPixelLightingEnabled = true;
 
 	/**
@@ -37,9 +34,6 @@ public class JOGLConfiguration
 	 */
 	private int maximumNumberOfLights = 3;
 
-	/**
-	 * Whether reflection maps should be enabled.
-	 */
 	private boolean reflectionMapsEnabled = true;
 
 	/**
@@ -57,9 +51,6 @@ public class JOGLConfiguration
 	 */
 	private boolean shadowMultisampleEnabled = false;
 
-	/**
-	 * Whether vertex buffer objects should be enabled.
-	 */
 	private boolean vertexBufferObjectsEnabled = true;
 
 	/**

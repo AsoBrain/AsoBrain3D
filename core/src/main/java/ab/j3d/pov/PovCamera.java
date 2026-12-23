@@ -41,9 +41,6 @@ import ab.j3d.*;
 public class PovCamera
 	extends PovGeometry
 {
-	/**
-	 * Location of camera.
-	 */
 	private PovVector location;
 
 	/**
@@ -187,21 +184,11 @@ public class PovCamera
 		out.writeln( "}" );
 	}
 
-	/**
-	 * Get location of camera.
-	 *
-	 * @return  Location of camera.
-	 */
 	public final PovVector getLocation()
 	{
 		return location;
 	}
 
-	/**
-	 * Set location of camera.
-	 *
-	 * @param   location    Location of camera.
-	 */
 	public final void setLocation( PovVector location )
 	{
 		this.location = location;

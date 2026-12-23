@@ -55,9 +55,6 @@ public class FrameCounter
 	 */
 	private final List<ChangeListener> listeners;
 
-	/**
-	 * Constructs a new frame counter.
-	 */
 	public FrameCounter()
 	{
 		start = System.nanoTime();

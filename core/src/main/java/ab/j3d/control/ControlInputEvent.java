@@ -116,19 +116,6 @@ public class ControlInputEvent
 	 */
 	private static final long serialVersionUID = 2165278808002714887L;
 
-	/**
-	 * Creates a new mouse control event.
-	 *
-	 * @param   controlInput    The control input on which this event occurred.
-	 * @param   inputEvent      The original {@link InputEvent}.
-	 * @param   sequenceNumber  The sequence number of this event.
-	 * @param   wasDragged      Whether or not the mouse has been dragged
-	 *                          since it was pressed.
-	 * @param   dragStartX      X coordinate where drag started (pixel).
-	 * @param   dragStartY      Y coordinate where drag started (pixel).
-	 *
-	 * @throws  NullPointerException if <code>event</code> is <code>null</code>.
-	 */
 	public ControlInputEvent( ViewControlInput controlInput, InputEvent inputEvent, int sequenceNumber, boolean wasDragged, int dragStartX, int dragStartY )
 	{
 		super( controlInput );

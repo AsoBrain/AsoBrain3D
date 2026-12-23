@@ -98,9 +98,6 @@ public class Scene
 	 */
 	private float ambientColorBlue = 0.0f;
 
-	/**
-	 * Content nodes.
-	 */
 	private final Map<Object, ContentNode> contentNodes = new LinkedHashMap<>();
 
 	/**
@@ -342,11 +339,6 @@ public class Scene
 		return ( getContentNode( id ) != null );
 	}
 
-	/**
-	 * Remove content node.
-	 *
-	 * @param id ID of content node.
-	 */
 	public void removeContentNode( Object id )
 	{
 		ContentNode node = getContentNode( id );
@@ -674,11 +666,6 @@ public class Scene
 		planeControls.remove( planeControl );
 	}
 
-	/**
-	 * Returns a new scene update instance.
-	 *
-	 * @return Scene update.
-	 */
 	public SceneUpdate createUpdate()
 	{
 		return new SceneUpdate( this );

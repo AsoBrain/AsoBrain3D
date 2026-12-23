@@ -38,9 +38,6 @@ import org.jspecify.annotations.*;
 public class HashList<E>
 extends ArrayList<E>
 {
-	/**
-	 * Serialize data version.
-	 */
 	private static final long serialVersionUID = 8621248016512642421L;
 
 	/**
@@ -48,9 +45,6 @@ extends ArrayList<E>
 	 */
 	private final Map<Integer, List<Entry<E>>> indexHashMap = new HashMap<>();
 
-	/**
-	 * Construct empty list.
-	 */
 	public HashList()
 	{
 	}
@@ -640,11 +634,6 @@ extends ArrayList<E>
 		 */
 		private int lastIndex;
 
-		/**
-		 * Constructs a new instance.
-		 *
-		 * @param element Element to track first and last index for.
-		 */
 		private Entry( E element )
 		{
 			this.element = element;

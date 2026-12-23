@@ -62,11 +62,6 @@ public class ConvexHull2D
 	 */
 	private boolean convex = true;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   initialCapacity     Initial capacity.
-	 */
 	public ConvexHull2D( int initialCapacity )
 	{
 		points = new double[ initialCapacity * 2 ];

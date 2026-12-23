@@ -53,9 +53,6 @@ public class ContentNode
 	 */
 	private Node3D node3D;
 
-	/**
-	 * Context actions.
-	 */
 	private final List<Action> contextActions = new ArrayList<>();
 
 	/**
@@ -315,11 +312,6 @@ public class ContentNode
 		return hasContextActions() || hasSubPlaneControls() /*|| hasContentNodeUpdateListeners()*/;
 	}
 
-	/**
-	 * Add a context action.
-	 *
-	 * @param   action  Context action to add.
-	 */
 	public void addContextAction( Action action )
 	{
 		if ( !contextActions.contains( action ) )
@@ -357,21 +349,11 @@ public class ContentNode
 		return !contextActions.isEmpty();
 	}
 
-	/**
-	 * Remove context action.
-	 *
-	 * @param   action  Context action to remove.
-	 */
 	public void removeContextAction( Action action )
 	{
 		contextActions.remove( action );
 	}
 
-	/**
-	 * Add a sub-plane control.
-	 *
-	 * @param   subPlaneControl     Sub-plane control to add.
-	 */
 	public void addSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
 		subPlaneControls.add( subPlaneControl );
@@ -406,11 +388,6 @@ public class ContentNode
 		return !subPlaneControls.isEmpty();
 	}
 
-	/**
-	 * Remove sub-plane control.
-	 *
-	 * @param   subPlaneControl     Sub-plane control to remove.
-	 */
 	public void removeSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
 		subPlaneControls.remove( subPlaneControl );

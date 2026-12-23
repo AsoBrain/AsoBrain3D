@@ -89,12 +89,6 @@ public class Tessellator
 		this( new HashList<>(), mesh );
 	}
 
-	/**
-	 * Create tessellator for the given mesh.
-	 *
-	 * @param   vertexList  List of 2D vertices to use in results.
-	 * @param   mesh        Mesh to tessellate.
-	 */
 	public Tessellator( HashList<Vector2D> vertexList, Mesh mesh )
 	{
 		this.vertexList = vertexList;

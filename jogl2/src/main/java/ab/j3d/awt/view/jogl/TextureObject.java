@@ -32,9 +32,6 @@ class TextureObject
 	 */
 	private final int texture;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public TextureObject()
 	{
 		GL gl = GLContext.getCurrentGL();
@@ -48,18 +45,12 @@ class TextureObject
 		return texture;
 	}
 
-	/**
-	 * Binds the texture.
-	 */
 	public void bind()
 	{
 		GL gl = GLContext.getCurrentGL();
 		gl.glBindTexture( GL.GL_TEXTURE_2D, texture );
 	}
 
-	/**
-	 * Deletes the texture.
-	 */
 	public void delete()
 	{
 		GL gl = GLContext.getCurrentGL();

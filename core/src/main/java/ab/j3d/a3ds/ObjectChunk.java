@@ -43,9 +43,6 @@ import java.io.IOException;
  */
 public class ObjectChunk extends HierarchyChunk
 {
-	/**
-	 * Name of object.
-	 */
 	private @Nullable String name = null;
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -59,11 +56,6 @@ public class ObjectChunk extends HierarchyChunk
 		if ( Ab3dsFile.DEBUG ) System.out.println( "Found object: " + getHex( id ) );
 	}
 
-	/**
-	 * Constructs an object with specified name.
-	 *
-	 * @param   name	the name of the object.
-	 */
 	public ObjectChunk( String name )
 	{
 		super( EDIT_OBJECT );

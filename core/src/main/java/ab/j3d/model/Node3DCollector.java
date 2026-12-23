@@ -54,13 +54,6 @@ public class Node3DCollector
 		this( new ArrayList<>(), collectedNodeType );
 	}
 
-	/**
-	 * Construct collector.
-	 *
-	 * @param   collectedNodes      Target collection for collected nodes.
-	 * @param   collectedNodeType   Type of nodes that will be collected
-	 *                              (<code>null</code> if any).
-	 */
 	public Node3DCollector( List<Node3DPath> collectedNodes, @Nullable Class<? extends Node3D> collectedNodeType )
 	{
 		this.collectedNodeType = collectedNodeType;

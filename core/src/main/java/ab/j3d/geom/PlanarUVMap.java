@@ -113,14 +113,6 @@ public class PlanarUVMap
 		this( scaleU, scaleV, Matrix3D.IDENTITY );
 	}
 
-	/**
-	 * Constructs a new planar UV-map parallel to the XY-plane defined by the
-	 * given transformation.
-	 *
-	 * @param   scaleU      Scale of the UV-map in the U-direction.
-	 * @param   scaleV      Scale of the UV-map in the V-direction.
-	 * @param   plane2wcs   Transform plane to world coordinates.
-	 */
 	public PlanarUVMap( float scaleU, float scaleV, Matrix3D plane2wcs )
 	{
 		this.scaleU = scaleU;

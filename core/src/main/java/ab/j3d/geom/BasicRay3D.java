@@ -145,14 +145,6 @@ public class BasicRay3D
 		this( original.getOrigin(), original.getDirection(), original.isHalfRay() );
 	}
 
-	/**
-	 * Construct ray.
-	 *
-	 * @param   origin      Origin of ray in 3D space.
-	 * @param   direction   Direction of ray in 3D space.
-	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
-	 *                      if <code>false</code>, mark this as a complete ray.
-	 */
 	public BasicRay3D( Vector3D origin, Vector3D direction, boolean halfRay )
 	{
 		this.origin = origin;

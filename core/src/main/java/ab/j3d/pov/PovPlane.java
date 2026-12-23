@@ -44,14 +44,6 @@ public class PovPlane
 	 */
 	private final double distance;
 
-	/**
-	 * Constructs new plane.
-	 *
-	 * @param   name        Name of the object.
-	 * @param   normal      Normal pointing out of the plane.
-	 * @param   distance    Distance from the origin to the plane, in the
-	 *                      direction of the plane's normal.
-	 */
 	public PovPlane( String name , PovVector normal , double distance )
 	{
 		super( name );
@@ -59,15 +51,6 @@ public class PovPlane
 		this.distance = distance;
 	}
 
-	/**
-	 * Constructs new plane.
-	 *
-	 * @param   name        Name of the object.
-	 * @param   texture     Texture to be applied to the object.
-	 * @param   normal      Normal pointing out of plane.
-	 * @param   distance    Distance from the origin to the plane, in the
-	 *                      direction pointed by the plane's normal.
-	 */
 	public PovPlane( String name , PovTexture texture , PovVector normal , double distance )
 	{
 		super( name , texture );

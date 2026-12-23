@@ -45,9 +45,6 @@ import ab.j3d.pov.*;
 public class ViewComparison
 implements Runnable
 {
-	/**
-	 * Whether to include a POV view.
-	 */
 	private static final boolean INCLUDE_POV_VIEW = true;
 
 	/**
@@ -60,9 +57,6 @@ implements Runnable
 	 */
 	private static final boolean SPECULAR_HIGHLIGHTS = true;
 
-	/**
-	 * Texture library.
-	 */
 	private final ClassLoaderTextureLibrary textureLibrary = new ClassLoaderTextureLibrary();
 
 	/**

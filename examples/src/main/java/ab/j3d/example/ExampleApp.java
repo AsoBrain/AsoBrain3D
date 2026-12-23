@@ -38,11 +38,6 @@ implements Runnable
 	 */
 	private final Example example;
 
-	/**
-	 * Construct new instance.
-	 *
-	 * @param example Example to run.
-	 */
 	public ExampleApp( Example example )
 	{
 		this.example = example;

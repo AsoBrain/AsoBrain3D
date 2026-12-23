@@ -55,9 +55,6 @@ public class PovScene
 	 */
 	private @Nullable PovVector background = new PovVector( 0.0f, 0.0f, 0.0f );
 
-	/**
-	 * Ambient light in the scene.
-	 */
 	private PovVector ambientLight = new PovVector( 0.0f, 0.0f, 0.0f );
 
 	/**
@@ -128,21 +125,11 @@ public class PovScene
 		return ( out instanceof PovWriter pw ) ? pw : new PovWriter( out, textureLibrary, "\t" );
 	}
 
-	/**
-	 * Adds new geometry to the scene.
-	 *
-	 * @param   object the geometry to add.
-	 */
 	public void add( PovGeometry object )
 	{
 		geometry.add( object );
 	}
 
-	/**
-	 * Removes an object from the scene.
-	 *
-	 * @param   object  Object to remove.
-	 */
 	public void remove( PovGeometry object )
 	{
 		geometry.remove( object );

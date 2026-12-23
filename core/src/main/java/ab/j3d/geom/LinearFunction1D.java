@@ -80,12 +80,6 @@ public class LinearFunction1D
 		return new LinearFunction1D( gradient, constant );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param gradient Gradient a in f(x) = ax + b.
-	 * @param constant Constant b in f(x) = ax + b.
-	 */
 	public LinearFunction1D( double gradient, double constant )
 	{
 		this.constant = constant;

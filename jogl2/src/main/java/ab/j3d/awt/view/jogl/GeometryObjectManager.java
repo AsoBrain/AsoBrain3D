@@ -32,9 +32,6 @@ import org.jspecify.annotations.*;
  */
 public class GeometryObjectManager
 {
-	/**
-	 * Factory used to create geometry objects.
-	 */
 	private final GeometryObjectFactory geometryObjectFactory;
 
 	/**
@@ -47,19 +44,11 @@ public class GeometryObjectManager
 	 */
 	private final Set<Key> usedGeometryObjects = new HashSet<>();
 
-	/**
-	 * Constructs a new manager for geometry objects.
-	 */
 	public GeometryObjectManager()
 	{
 		this( new GeometryObjectFactory() );
 	}
 
-	/**
-	 * Constructs a new manager for geometry objects.
-	 *
-	 * @param geometryObjectFactory Creates the managed geometry objects.
-	 */
 	public GeometryObjectManager( GeometryObjectFactory geometryObjectFactory )
 	{
 		this.geometryObjectFactory = geometryObjectFactory;
@@ -153,17 +142,8 @@ public class GeometryObjectManager
 		 */
 		private final @Nullable FaceGroup faceGroup;
 
-		/**
-		 * Type of geometry.
-		 */
 		private final @Nullable GeometryType type;
 
-		/**
-		 * Construct key.
-		 *
-		 * @param   faceGroup   Faces to be included in the geometry.
-		 * @param   type        Type of geometry.
-		 */
 		private Key( FaceGroup faceGroup, GeometryType type )
 		{
 			this.faceGroup = faceGroup;

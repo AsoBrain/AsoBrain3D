@@ -45,9 +45,6 @@ public class ARBShaderProgram
 	 */
 	private final long program;
 
-	/**
-	 * Whether the program is linked.
-	 */
 	private boolean linked;
 
 	/**

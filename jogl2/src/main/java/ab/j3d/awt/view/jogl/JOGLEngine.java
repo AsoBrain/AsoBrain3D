@@ -32,9 +32,6 @@ import com.jogamp.opengl.*;
 public class JOGLEngine
 	implements RenderEngine
 {
-	/**
-	 * Texture cache.
-	 */
 	private final TextureCache textureCache;
 
 	/**

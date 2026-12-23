@@ -83,9 +83,6 @@ public class ShapeTester
 		Assertions.assertEquals( expected.isDone(), actual.isDone(), message + ": different length" );
 	}
 
-	/**
-	 * Utility class should not be instantiated.
-	 */
 	private ShapeTester()
 	{
 	}

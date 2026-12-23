@@ -51,14 +51,6 @@ public class BasicTriangle3D
 	 */
 	private final boolean twoSided;
 
-	/**
-	 * Construct new triangle 3D.
-	 *
-	 * @param   p1          First point of the triangle.
-	 * @param   p2          Second point of the triangle.
-	 * @param   p3          Third point of the triangle.
-	 * @param   twoSided    Plane is two-sided.
-	 */
 	public BasicTriangle3D( Vector3D p1, Vector3D p2, Vector3D p3, boolean twoSided )
 	{
 		this.p1 = p1;

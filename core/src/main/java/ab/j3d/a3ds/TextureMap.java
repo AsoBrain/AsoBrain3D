@@ -35,12 +35,6 @@ public class TextureMap extends DataChunk
 	private String path;
 	private int options;
 	private float blur;
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public TextureMap( int id )
 	{
 		super( id );

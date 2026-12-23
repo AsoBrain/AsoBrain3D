@@ -233,11 +233,6 @@ extends JComboBox
 		return selectedViewPoint;
 	}
 
-	/**
-	 * Set view point.
-	 *
-	 * @param viewPoint View point to set.
-	 */
 	public void setViewPoint( ViewPoint viewPoint )
 	{
 		ViewPoint oldViewPoint = getViewPoint();
@@ -283,9 +278,6 @@ extends JComboBox
 	 */
 	public static class ViewPoint
 	{
-		/**
-		 * Name of view point.
-		 */
 		final String name;
 
 		/**
@@ -317,11 +309,6 @@ extends JComboBox
 			this.perspective = perspective;
 		}
 
-		/**
-		 * Get name of view point.
-		 *
-		 * @return Name of view point.
-		 */
 		public String getName()
 		{
 			return name;

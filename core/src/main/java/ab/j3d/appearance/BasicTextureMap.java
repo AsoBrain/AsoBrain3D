@@ -26,25 +26,11 @@ package ab.j3d.appearance;
 public class BasicTextureMap
 extends AbstractTextureMap
 {
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param name Name of the texture.
-	 */
 	public BasicTextureMap( String name )
 	{
 		super( name, 0, 0 );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param name           Name of the texture.
-	 * @param physicalWidth  Physical width in meters (<code>0.0</code> if
-	 *                       unknown).
-	 * @param physicalHeight Physical height in meters (<code>0.0</code> if
-	 *                       unknown).
-	 */
 	public BasicTextureMap( String name, float physicalWidth, float physicalHeight )
 	{
 		super( name, physicalWidth, physicalHeight );

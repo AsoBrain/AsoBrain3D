@@ -74,12 +74,6 @@ implements Serializable
 	 */
 	private static final long serialVersionUID = 3298170395879862547L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param x X-coordinate of vector.
-	 * @param y Y-coordinate of vector.
-	 */
 	public Vector2D( double x, double y )
 	{
 		this.x = x;

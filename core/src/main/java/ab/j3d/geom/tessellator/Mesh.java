@@ -119,24 +119,12 @@ public class Mesh
 
 	}
 
-	/**
-	 * Winding rule of mesh.
-	 */
 	final WindingRule windingRule;
 
-	/**
-	 * head of vertex list
-	 */
 	Vertex vertexListHead;
 
-	/**
-	 * head of face list
-	 */
 	Face faceListHead;
 
-	/**
-	 * head of edge list
-	 */
 	HalfEdge edgeListHead;
 
 	/**

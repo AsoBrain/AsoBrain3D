@@ -35,9 +35,6 @@ class TestVector3D
 	 */
 	private static final String CLASS_NAME = TestVector3D.class.getName();
 
-	/**
-	 * Test {@link Vector3D#getProperty} method.
-	 */
 	@Test
 	void testGetProperty()
 	{
@@ -80,9 +77,6 @@ class TestVector3D
 		}
 	}
 
-	/**
-	 * Test {@link Vector3D#isNonZero()} method.
-	 */
 	@Test
 	void testIsNonZero()
 	{

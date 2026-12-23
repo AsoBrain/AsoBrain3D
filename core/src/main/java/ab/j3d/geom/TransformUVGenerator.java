@@ -37,11 +37,6 @@ public class TransformUVGenerator
 	 */
 	private final Matrix3D uvTransform;
 
-	/**
-	 * Construct generator.
-	 *
-	 * @param   uvTransform     Transform from 3D model to 2D U/V-coordinates.
-	 */
 	TransformUVGenerator( Matrix3D uvTransform )
 	{
 		this.uvTransform = uvTransform;

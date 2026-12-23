@@ -56,26 +56,6 @@ public class Matrix4D
 	/** Z quotient for W component. */ public final double wz;
 	/** W quotient for W component. */ public final double ww;
 
-	/**
-	 * Constructs a new matrix with the specified components.
-	 *
-	 * @param   xx  X quotient for X component.
-	 * @param   xy  Y quotient for X component.
-	 * @param   xz  Z quotient for X component.
-	 * @param   xw  W quotient for X component.
-	 * @param   yx  X quotient for Y component.
-	 * @param   yy  Y quotient for Y component.
-	 * @param   yz  Z quotient for Y component.
-	 * @param   yw  W quotient for Y component.
-	 * @param   zx  X quotient for Z component.
-	 * @param   zy  Y quotient for Z component.
-	 * @param   zz  Z quotient for Z component.
-	 * @param   zw  W quotient for Z component.
-	 * @param   wx  X quotient for W component.
-	 * @param   wy  Y quotient for W component.
-	 * @param   wz  Z quotient for W component.
-	 * @param   ww  W quotient for W component.
-	 */
 	public Matrix4D( double xx, double xy, double xz, double xw, double yx, double yy, double yz, double yw, double zx, double zy, double zz, double zw, double wx, double wy, double wz, double ww )
 	{
 		this.xx = xx;

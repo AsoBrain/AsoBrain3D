@@ -30,9 +30,6 @@ import ab.j3d.awt.view.java2d.*;
  */
 public class RenderEngineFactory
 {
-	/**
-	 * Constructs a new instance.
-	 */
 	private RenderEngineFactory()
 	{
 	}

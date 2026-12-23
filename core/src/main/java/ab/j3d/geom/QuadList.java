@@ -46,11 +46,6 @@ public class QuadList
 	 */
 	private int @Nullable [] triangles;
 
-	/**
-	 * Construct quad strip.
-	 *
-	 * @param   vertices    Vertices that define the strip.
-	 */
 	public QuadList( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter

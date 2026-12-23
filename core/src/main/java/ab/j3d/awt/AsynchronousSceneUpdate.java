@@ -62,12 +62,6 @@ public class AsynchronousSceneUpdate
 		System.err.println( new Date() + " - " + this + " - " + message );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   scene               Scene to be updated.
-	 * @param   executorService     Used to perform tasks asynchronously.
-	 */
 	AsynchronousSceneUpdate( Scene scene, ExecutorService executorService )
 	{
 		super( scene );

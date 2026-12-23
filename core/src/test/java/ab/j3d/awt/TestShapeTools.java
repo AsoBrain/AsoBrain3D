@@ -42,9 +42,6 @@ class TestShapeTools
 	 */
 	private static final String CLASS_NAME = TestShapeTools.class.getName();
 
-	/**
-	 * Test {@link ShapeTools#getShapeClass} method.
-	 */
 	@Test
 	void testGetShapeClass()
 	{

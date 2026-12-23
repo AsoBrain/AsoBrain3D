@@ -86,9 +86,6 @@ extends Object3D
 	 */
 	private final @Nullable UVMap bottomMap;
 
-	/**
-	 * If set, flip normals.
-	 */
 	private final boolean flipNormals;
 
 	/**

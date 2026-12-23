@@ -140,12 +140,6 @@ public abstract class PovGeometry
 		this( name , null );
 	}
 
-	/**
-	 * Construct geometry object with the specified name and texture.
-	 *
-	 * @param   name        Name of object.
-	 * @param   texture     Optional texture to apply to object.
-	 */
 	protected PovGeometry( String name , @Nullable PovTexture texture )
 	{
 		this.name        = name;

@@ -136,11 +136,6 @@ class Sweep
 	 */
 	Vertex event;
 
-	/**
-	 * Create sweep.
-	 *
-	 * @param   mesh    Mesh that is processed.
-	 */
 	Sweep( Mesh mesh )
 	{
 		this.mesh = mesh;

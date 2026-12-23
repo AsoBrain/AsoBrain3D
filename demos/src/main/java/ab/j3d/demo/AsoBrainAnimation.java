@@ -35,9 +35,6 @@ import ab.j3d.view.*;
  */
 public class AsoBrainAnimation
 {
-	/**
-	 * The scene.
-	 */
 	protected Scene scene;
 
 	/**
@@ -149,17 +146,11 @@ public class AsoBrainAnimation
 		return scene;
 	}
 
-	/**
-	 * Start animation.
-	 */
 	public void start()
 	{
 		scene.setAnimated( true );
 	}
 
-	/**
-	 * Stop animation.
-	 */
 	public void stop()
 	{
 		scene.setAnimated( false );
@@ -186,13 +177,6 @@ public class AsoBrainAnimation
 		 */
 		private final Vector3D pivot;
 
-		/**
-		 * Construct rotator.
-		 * @param   base            Base transform of {@link Transform3D}.
-		 * @param   pivot           Rotation pivot point.
-		 * @param   startAngle      Rotation start angle.
-		 * @param   rotationSpeed   Rotation speed in degrees per second.
-		 */
 		private Rotator( Matrix3D base, Vector3D pivot, double startAngle, double rotationSpeed )
 		{
 			super( base );
@@ -225,13 +209,6 @@ public class AsoBrainAnimation
 		Alpha intensityAlpha;
 
 
-		/**
-		 * Construct spot light.
-		 *
-		 * @param   direction       Direction that the spot light points in.
-		 * @param   spreadAngle     Spread angle (see super for more info).
-		 * @param   intensityAlpha  {@link Alpha} used for light intensity.
-		 */
 		private AlphaIntensitySpotLight3D( Vector3D direction, float spreadAngle, Alpha intensityAlpha )
 		{
 			super( direction, spreadAngle );

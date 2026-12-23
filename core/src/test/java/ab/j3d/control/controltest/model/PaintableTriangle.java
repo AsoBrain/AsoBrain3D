@@ -46,13 +46,6 @@ public class PaintableTriangle
 	 */
 	private double size;
 
-	/**
-	 * Construct a new PaintableTriangle.
-	 *
-	 * @param   hedron  The {@link TetraHedron} this triangle is part of.
-	 * @param   face    The face number of this triangle.
-	 * @param   size    The size of the edges of this triangle.
-	 */
 	public PaintableTriangle( TetraHedron hedron, int face, double size )
 	{
 		this.hedron = hedron;

@@ -45,13 +45,6 @@ public class Max3DSFile
 
 	public KeyFramesChunk keyframes;
 
-	/**
-	 * Read 3D Studio file.
-	 *
-	 * @param   in  Stream to read file from.
-	 *
-	 * @throws  IOException if a read error occurred.
-	 */
 	public Max3DSFile( InputStream in )
 		throws IOException
 	{

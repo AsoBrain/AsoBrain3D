@@ -57,11 +57,6 @@ public class MoveControl
 	 */
 	private @Nullable PlaneMovementDragger dragger;
 
-	/**
-	 * Construct new {@link MoveControl}.
-	 *
-	 * @param   model   {@link Model} that holds all objects in the scene.
-	 */
 	public MoveControl( Model model )
 	{
 		this.model   = model;

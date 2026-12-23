@@ -63,9 +63,6 @@ public class AnimatedHelloWorld
 		} );
 	}
 
-	/**
-	 * The scene.
-	 */
 	protected Scene scene;
 
 	/**
@@ -236,9 +233,6 @@ public class AnimatedHelloWorld
 	private static class Rotator
 	extends Transform3D
 	{
-		/**
-		 * Orbit radius.
-		 */
 		private final double orbitRadius;
 
 		/**

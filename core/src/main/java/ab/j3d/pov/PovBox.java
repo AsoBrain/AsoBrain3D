@@ -69,15 +69,6 @@ public class PovBox
 		this( name , new PovVector( v1 ) , new PovVector( v2 ) , texture );
 	}
 
-	/**
-	 * Creates a box with name, bounds and texture
-	 * using 2 vectors.
-	 *
-	 * @param   name        Name of the shape.
-	 * @param   p1          Lower-left-front corner of box.
-	 * @param   p2          Upper-right-back corner of box.
-	 * @param   texture     Texture of the shape.
-	 */
 	public PovBox( String name , PovVector p1 , PovVector p2 , PovTexture texture )
 	{
 		super( name , texture );

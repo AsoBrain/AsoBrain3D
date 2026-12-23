@@ -68,13 +68,6 @@ public class ZjfLoader
 		return convertAssemblyToNode3D( parse( reader ) );
 	}
 
-	/**
-	 * Convert {@link Assembly} to {@link Node3D}.
-	 *
-	 * @param   assembly    Assembly to convert.
-	 *
-	 * @return  {@link Node3D}.
-	 */
 	public static Node3D convertAssemblyToNode3D( Assembly assembly )
 	{
 		var result = new Node3D();
@@ -102,13 +95,6 @@ public class ZjfLoader
 		return result;
 	}
 
-	/**
-	 * Convert {@link Part} to {@link Object3D}.
-	 *
-	 * @param   part    Part to convert.
-	 *
-	 * @return  {@link Object3D}.
-	 */
 	public static Object3D convertPartToObject3D( Part part )
 	{
 		List<Vector3D> partVertices = part.vertexCoordinates;

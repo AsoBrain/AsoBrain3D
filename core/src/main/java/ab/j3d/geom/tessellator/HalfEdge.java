@@ -69,9 +69,6 @@ class HalfEdge
 	 */
 	public @Nullable Vertex origin;
 
-	/**
-	 * left face
-	 */
 	public @Nullable Face leftFace;
 
 	/* Internal data (keep hidden) */

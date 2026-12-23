@@ -44,12 +44,6 @@ public class StandardMapping extends DataChunk
 	private float	planIconW;
 	private float	planIconH;
 	private float	cylIconH;
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public StandardMapping( int id )
 	{
 		super( id );

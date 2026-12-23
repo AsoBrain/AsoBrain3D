@@ -33,23 +33,11 @@ import org.jspecify.annotations.*;
  */
 public class Background
 {
-	/**
-	 * Creates a default background.
-	 *
-	 * @return  Background.
-	 */
 	public static Background createDefault()
 	{
 		return createSolid( new Color4f( 0xEE, 0xEE, 0xEE ) );
 	}
 
-	/**
-	 * Creates a solid color background.
-	 *
-	 * @param   color   Background color.
-	 *
-	 * @return  Background.
-	 */
 	public static Background createSolid( Color4 color )
 	{
 		var background = new Background();
@@ -110,21 +98,11 @@ public class Background
 		setGradient( background.getGradient() );
 	}
 
-	/**
-	 * Returns the background color.
-	 *
-	 * @return  Background color.
-	 */
 	public Color4 getColor()
 	{
 		return color;
 	}
 
-	/**
-	 * Sets the background color.
-	 *
-	 * @param   color   Background color.
-	 */
 	public void setColor( Color4 color )
 	{
 		this.color = color;

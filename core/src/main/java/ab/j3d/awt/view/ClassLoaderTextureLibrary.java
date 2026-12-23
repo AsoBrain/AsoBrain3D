@@ -57,24 +57,12 @@ implements TextureLibrary
 		this( ClassLoader.getSystemClassLoader() );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param classLoader Class loader used to resolve textures.
-	 */
 	public ClassLoaderTextureLibrary( ClassLoader classLoader )
 	{
 		this.classLoader = classLoader;
 		namePrefix = null;
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param classLoader Class loader used to resolve textures.
-	 * @param namePrefix  Prefix added to texture names before resolving with
-	 *                    the class loader.
-	 */
 	public ClassLoaderTextureLibrary( ClassLoader classLoader, String namePrefix )
 	{
 		this.classLoader = classLoader;

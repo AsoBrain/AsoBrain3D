@@ -102,22 +102,11 @@ public class Ab3dsMaterial
 	private @Nullable TextureMap illuminationMap;
 	private @Nullable TextureMap reflectionMap;
 
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public Ab3dsMaterial( int id )
 	{
 		super( id );
 	}
 
-	/**
-	 * Constructor for material with name.
-	 *
-	 * @param   name    Name of the new material.
-	 */
 	public Ab3dsMaterial( String name )
 	{
 		this( EDIT_MATERIAL );

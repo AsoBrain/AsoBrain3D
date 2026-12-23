@@ -43,19 +43,10 @@ import ab.j3d.view.*;
  */
 public class AbPovTestModel
 {
-	/**
-	 * The used scene.
-	 */
 	private final Scene scene = new Scene( Scene.MM );
 
-	/**
-	 * The used model.
-	 */
 	private final View3D view;
 
-	/**
-	 * Construct new {@link AbPovTestModel}.
-	 */
 	public AbPovTestModel()
 	{
 		/*
@@ -501,15 +492,6 @@ public class AbPovTestModel
 		return result;
 	}
 
-	/**
-	 * Create appearance with color map.
-	 *
-	 * @param   colorMap        Color map.
-	 * @param   physicalWidth   Physical width of color map.
-	 * @param   physicalHeight  Physical height of color map.
-	 *
-	 * @return  {@link BasicAppearance}.
-	 */
 	private static BasicAppearance createAppearanceWithColorMap( String colorMap, float physicalWidth, float physicalHeight )
 	{
 		var result = new BasicAppearance();

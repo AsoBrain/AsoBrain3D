@@ -71,11 +71,6 @@ public abstract class CameraControl
 	 */
 	protected final View3D view;
 
-	/**
-	 * Construct camera control.
-	 *
-	 * @param   view    View to be controlled.
-	 */
 	protected CameraControl( View3D view )
 	{
 		this.view = view;
@@ -91,11 +86,6 @@ public abstract class CameraControl
 		return view.getScene2View();
 	}
 
-	/**
-	 * Set view transform value.
-	 *
-	 * @param   transform   View transform.
-	 */
 	protected void setScene2View( Matrix3D transform )
 	{
 		view.setScene2View( transform );

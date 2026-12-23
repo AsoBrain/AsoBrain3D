@@ -302,11 +302,6 @@ public class FirstPersonCameraControl
 		}
 	}
 
-	/**
-	 * Get size of steps.
-	 *
-	 * @return  Size of steps.
-	 */
 	private double getStepSize()
 	{
 		return from.distanceTo( to ) / 10.0;

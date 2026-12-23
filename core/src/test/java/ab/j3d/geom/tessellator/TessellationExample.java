@@ -42,9 +42,6 @@ import ab.j3d.view.*;
  */
 public class TessellationExample
 {
-	/**
-	 * UV-map.
-	 */
 	private static final BoxUVMap UV_MAP = new BoxUVMap( Scene.MM );
 
 	/**

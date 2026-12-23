@@ -59,9 +59,6 @@ public class KmlWriter
 	 */
 	private final List<String> modelHrefs;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public KmlWriter()
 	{
 		modelHrefs = new ArrayList<>();

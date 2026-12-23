@@ -47,11 +47,6 @@ public class TriangleStrip
 	 */
 	private int @Nullable [] triangles;
 
-	/**
-	 * Construct triangle strip.
-	 *
-	 * @param   vertices    Vertices that define the strip.
-	 */
 	public TriangleStrip( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter

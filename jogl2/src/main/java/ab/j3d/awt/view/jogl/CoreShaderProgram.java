@@ -39,14 +39,8 @@ public class CoreShaderProgram
 	 */
 	private final @Nullable String name;
 
-	/**
-	 * Shader program object.
-	 */
 	private final int program;
 
-	/**
-	 * Whether the program is linked.
-	 */
 	private boolean linked;
 
 	/**

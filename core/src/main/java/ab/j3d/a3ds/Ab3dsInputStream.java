@@ -46,11 +46,6 @@ public class Ab3dsInputStream
 	 */
 	private boolean eof;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param   is      Inputstream to read from.
-	 */
 	public Ab3dsInputStream( InputStream is )
 	{
 		this.is      = is;

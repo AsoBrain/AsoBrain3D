@@ -46,11 +46,6 @@ public class Bounds3DBuilderVisitor
 		this( new Bounds3DBuilder() );
 	}
 
-	/**
-	 * Create visitor for the given builder.
-	 *
-	 * @param   builder     Builder of 3D bounds.
-	 */
 	public Bounds3DBuilderVisitor( Bounds3DBuilder builder )
 	{
 		this.builder = builder;

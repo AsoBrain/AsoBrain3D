@@ -48,14 +48,8 @@ public class Contour
 		 */
 		VOID,
 
-		/**
-		 * Line segment.
-		 */
 		LINE_SEGMENT,
 
-		/**
-		 * Open path.
-		 */
 		OPEN_PATH,
 
 		/**
@@ -147,9 +141,6 @@ public class Contour
 		}
 	}
 
-	/**
-	 * Shape class of contour.
-	 */
 	final ShapeClass shapeClass;
 
 	/**
@@ -157,12 +148,6 @@ public class Contour
 	 */
 	final List<Point> points;
 
-	/**
-	 * Construct contour.
-	 *
-	 * @param   shapeClass  Shape class of contour.
-	 * @param   points      Points that define the contour.
-	 */
 	public Contour( ShapeClass shapeClass, List<Point> points )
 	{
 		this.shapeClass = shapeClass;
@@ -249,12 +234,6 @@ public class Contour
 		 */
 		double angle;
 
-		/**
-		 * Construct point of contour.
-		 *
-		 * @param   x   X coordinate of point.
-		 * @param   y   Y coordinate of point.
-		 */
 		public Point( double x, double y )
 		{
 			super( x, y );

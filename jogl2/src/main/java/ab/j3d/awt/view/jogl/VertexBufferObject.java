@@ -46,9 +46,6 @@ public abstract class VertexBufferObject
 	 */
 	protected @Nullable VertexFormat vertexFormat = null;
 
-	/**
-	 * Constructs a new vertex buffer object.
-	 */
 	protected VertexBufferObject()
 	{
 	}
@@ -72,13 +69,6 @@ public abstract class VertexBufferObject
 		};
 	}
 
-	/**
-	 * Creates vertex buffer data for the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
 	protected ByteBuffer createBufferDataForFaces( List<FaceGroup> faceGroups )
 	{
 		/*
@@ -269,13 +259,6 @@ public abstract class VertexBufferObject
 		return vertexBuffer;
 	}
 
-	/**
-	 * Creates vertex buffer data for the outlines of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
 	protected ByteBuffer createBufferDataForOutlines( List<FaceGroup> faceGroups )
 	{
 		/*
@@ -329,13 +312,6 @@ public abstract class VertexBufferObject
 		return vertexBuffer;
 	}
 
-	/**
-	 * Creates vertex buffer data for the vertices of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
 	protected ByteBuffer createBufferDataForVertices( List<FaceGroup> faceGroups )
 	{
 		/*
@@ -439,13 +415,6 @@ public abstract class VertexBufferObject
 		 */
 		private int count;
 
-		/**
-		 * Constructs a new {@link GL#glDrawArrays} call.
-		 *
-		 * @param   mode    Type of primitives to be drawn.
-		 * @param   start   Index of the first vertex.
-		 * @param   count   Number of vertices.
-		 */
 		private DrawArrays( int mode, int start, int count )
 		{
 			this.mode = mode;
@@ -492,14 +461,6 @@ public abstract class VertexBufferObject
 		 */
 		private long indices;
 
-		/**
-		 * Constructs a new {@link GL#glDrawArrays} call.
-		 *
-		 * @param   mode        Type of primitives to be drawn.
-		 * @param   count       Number of vertices.
-		 * @param   type        Data type of vertex indices.
-		 * @param   indices     Index of the first vertex index.
-		 */
 		private DrawElements( int mode, int count, int type, long indices )
 		{
 			this.mode = mode;

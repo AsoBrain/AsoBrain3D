@@ -286,9 +286,6 @@ public class CollisionTestApp
 		return Vector3D.polarToCartesian( 1.0, Math.toRadians( 360.0 * Math.random() ), Math.toRadians( 180.0 * Math.random() ) );
 	}
 
-	/**
-	 * Construct new CollisionTestApp.
-	 */
 	private CollisionTestApp()
 	{
 	}

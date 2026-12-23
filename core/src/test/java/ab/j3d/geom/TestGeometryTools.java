@@ -39,10 +39,6 @@ class TestGeometryTools
 	 */
 	private static final String CLASS_NAME = TestGeometryTools.class.getName();
 
-	/**
-	 * Test the {@link GeometryTools#testOrientedBoundingBoxIntersection}
-	 * method.
-	 */
 	@Test
 	void testTestOrientedBoundingBoxIntersection()
 	{
@@ -129,10 +125,6 @@ class TestGeometryTools
 		}
 	}
 
-	/**
-	 * Test the {@link GeometryTools#getIntersectionBetweenRayAndPolygon}
-	 * method.
-	 */
 	@Test
 	void testGetIntersectionBetweenRayAndPolygon()
 	{
@@ -429,9 +421,6 @@ class TestGeometryTools
 		assertEquals( new Vector3D( 5, 2.5, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, 0, -40 ), Vector3D.normalize( 1, 0.5, 2 ) ), "Unexpected intersection." );
 	}
 
-	/**
-	 * Test the {@link GeometryTools#getPlaneNormal} method.
-	 */
 	@Test
 	void testGetPlaneNormal()
 	{

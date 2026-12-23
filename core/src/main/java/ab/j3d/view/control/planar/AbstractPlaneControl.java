@@ -57,9 +57,6 @@ public abstract class AbstractPlaneControl
 	 */
 	private final List<View3D> views = new ArrayList<>();
 
-	/**
-	 * Construct new control.
-	 */
 	protected AbstractPlaneControl()
 	{
 		active   = false;

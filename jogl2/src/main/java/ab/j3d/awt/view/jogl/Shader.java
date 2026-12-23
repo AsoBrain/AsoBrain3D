@@ -25,9 +25,6 @@ package ab.j3d.awt.view.jogl;
  */
 public interface Shader
 {
-	/**
-	 * Type of shader.
-	 */
 	enum Type
 	{
 		/** Vertex shader.   */ VERTEX ,

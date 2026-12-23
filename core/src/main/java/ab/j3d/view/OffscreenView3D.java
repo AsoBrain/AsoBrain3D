@@ -31,11 +31,6 @@ import ab.j3d.model.*;
 public abstract class OffscreenView3D
 extends View3D
 {
-	/**
-	 * Construct new view.
-	 *
-	 * @param scene Scene to view.
-	 */
 	protected OffscreenView3D( Scene scene )
 	{
 		super( scene );

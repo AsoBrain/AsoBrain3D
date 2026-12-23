@@ -276,11 +276,6 @@ public class PovMesh2
 		}
 	}
 
-	/**
-	 * Construct new {@link PovMesh2}.
-	 *
-	 * @param meshName The name for this mesh.
-	 */
 	public PovMesh2( @Nullable String meshName )
 	{
 		super( meshName );

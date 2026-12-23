@@ -96,9 +96,6 @@ public class RenderQueue
 	 */
 	final List<List<RenderedPolygon>> freeLists;
 
-	/**
-	 * Construct new render queue.
-	 */
 	public RenderQueue()
 	{
 		queue = new ArrayList<>( 64 );

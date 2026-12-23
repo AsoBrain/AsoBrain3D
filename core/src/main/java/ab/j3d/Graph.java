@@ -36,9 +36,6 @@ import org.jspecify.annotations.*;
 public class Graph<T>
 	implements Iterable<Graph.Node<T>>
 {
-	/**
-	 * Nodes in the graph.
-	 */
 	private final Map<T,Node<T>> nodeMap = new HashMap<>();
 
 	public Iterator<Node<T>> iterator()
@@ -129,11 +126,6 @@ public class Graph<T>
 		 */
 		private Set<Node<T>> connected = Collections.emptySet();
 
-		/**
-		 * Constructs a new node.
-		 *
-		 * @param   data   Data to create a node for.
-		 */
 		public Node( T data )
 		{
 			this.data = data;

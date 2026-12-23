@@ -40,9 +40,6 @@ import com.jogamp.opengl.util.awt.*;
 public class JOGLGraphics2D
 	extends Graphics2D
 {
-	/**
-	 * Default font render context.
-	 */
 	private static final FontRenderContext DEFAULT_FONT_RENDER_CONTEXT = new FontRenderContext( null , false , false );
 
 	/**
@@ -90,9 +87,6 @@ public class JOGLGraphics2D
 	 */
 	private @Nullable Font font = null;
 
-	/**
-	 * Rendering hints.
-	 */
 	private final RenderingHints renderingHints = new RenderingHints( Collections.<RenderingHints.Key,Object>emptyMap() );
 
 	/**

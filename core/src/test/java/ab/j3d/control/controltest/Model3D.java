@@ -38,14 +38,8 @@ import ab.j3d.view.View3D;
  */
 public class Model3D
 {
-	/**
-	 * The appearance for the floor.
-	 */
 	private static final Appearance FLOOR_APPEARANCE = createApperance( Color4.WHITE );
 
-	/**
-	 * The appearance for a Wall.
-	 */
 	private static final Appearance WALL_APPEARANCE = createApperance( Color4.RED );
 
 	/**

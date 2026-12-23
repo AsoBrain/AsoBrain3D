@@ -61,9 +61,6 @@ public abstract class AbstractSubPlaneControl
 	 */
 	private boolean active;
 
-	/**
-	 * Construct new control.
-	 */
 	protected AbstractSubPlaneControl()
 	{
 		startX = Double.NaN;

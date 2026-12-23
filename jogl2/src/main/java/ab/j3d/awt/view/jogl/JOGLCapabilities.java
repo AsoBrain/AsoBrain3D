@@ -64,9 +64,6 @@ public class JOGLCapabilities
 	 */
 	private boolean framebufferObject = false;
 
-	/**
-	 * Draw buffers.
-	 */
 	private boolean drawBuffers = false;
 
 	/**
@@ -74,9 +71,6 @@ public class JOGLCapabilities
 	 */
 	private boolean drawBuffersARB = false;
 
-	/**
-	 * Occlusion query.
-	 */
 	private boolean occlusionQuery = false;
 
 	/**
@@ -164,9 +158,6 @@ public class JOGLCapabilities
 	 */
 	private @Nullable String renderer = null;
 
-	/**
-	 * Shading language version.
-	 */
 	private @Nullable String shadingLanguageVersion = null;
 
 	/**

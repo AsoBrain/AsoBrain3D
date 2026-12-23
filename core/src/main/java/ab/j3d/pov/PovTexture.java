@@ -177,12 +177,6 @@ extends PovObject
 		 */
 		private final @Nullable PovVector rotation;
 
-		/**
-		 * Construct reference to PovTexture instance.
-		 *
-		 * @param reference Referenced texture.
-		 * @param rotation  Rotation to be applied.
-		 */
 		public Reference( PovTexture reference, PovVector rotation )
 		{
 			super( getReferenceCode( reference.name, rotation ) );
@@ -246,11 +240,6 @@ extends PovObject
 		}
 	}
 
-	/**
-	 * Constructs a new texture instance with the defaults set. The constructed
-	 * instance cannot be used as is; either the name of the texture or a free-form
-	 * texture definition must be specified.
-	 */
 	private PovTexture()
 	{
 		name = null;
@@ -312,11 +301,6 @@ extends PovObject
 		this.image = image;
 	}
 
-	/**
-	 * Create texture from {@link Appearance} object.
-	 *
-	 * @param appearance {@link Appearance} to construct texture from.
-	 */
 	public PovTexture( Appearance appearance )
 	{
 		this();

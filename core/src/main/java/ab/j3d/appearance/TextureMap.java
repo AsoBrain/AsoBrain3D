@@ -26,11 +26,6 @@ package ab.j3d.appearance;
  */
 public interface TextureMap
 {
-	/**
-	 * Returns the name of the texture.
-	 *
-	 * @return Texture name.
-	 */
 	String getName();
 
 	/**

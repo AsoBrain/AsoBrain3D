@@ -94,9 +94,6 @@ public class StlLoaderApp
 		frame.setVisible( true );
 	}
 
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private StlLoaderApp()
 	{
 	}

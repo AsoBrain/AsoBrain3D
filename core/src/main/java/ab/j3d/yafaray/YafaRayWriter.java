@@ -55,9 +55,6 @@ public class YafaRayWriter
 	 */
 	private final Map<Appearance, String> appearanceMap = new HashMap<>();
 
-	/**
-	 * Texture library.
-	 */
 	private TextureLibrary textureLibrary;
 
 	/**

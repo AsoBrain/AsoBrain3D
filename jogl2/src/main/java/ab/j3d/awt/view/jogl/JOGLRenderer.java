@@ -81,9 +81,6 @@ public class JOGLRenderer
 	 */
 	private @Nullable GLStateHelper state;
 
-	/**
-	 * Texture cache.
-	 */
 	private final TextureCache textureCache;
 
 	/**
@@ -353,11 +350,6 @@ public class JOGLRenderer
 		}
 	}
 
-	/**
-	 * Returns the shader manager.
-	 *
-	 * @return Shader manager.
-	 */
 	public ShaderManager getShaderManager()
 	{
 		return shaderManager;
@@ -2013,9 +2005,6 @@ public class JOGLRenderer
 		 */
 		private final FrameCounter frameCounter;
 
-		/**
-		 * Constructs a new instance.
-		 */
 		private RenderStatistics()
 		{
 			primitiveCounter = 0;
@@ -2207,17 +2196,8 @@ public class JOGLRenderer
 		 */
 		private final @Nullable Object3D object;
 
-		/**
-		 * Render style.
-		 */
 		private final @Nullable RenderStyle renderStyle;
 
-		/**
-		 * Construct.
-		 *
-		 * @param object      3D object.
-		 * @param renderStyle Render style.
-		 */
 		StyledObject3D( Object3D object, RenderStyle renderStyle )
 		{
 			this.object = object;
@@ -2234,11 +2214,6 @@ public class JOGLRenderer
 			return object;
 		}
 
-		/**
-		 * Get render style.
-		 *
-		 * @return Render style.
-		 */
 		public RenderStyle getRenderStyle()
 		{
 			return renderStyle;

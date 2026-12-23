@@ -29,9 +29,6 @@ import org.jspecify.annotations.*;
 public abstract class AbstractTextureMap
 	implements TextureMap
 {
-	/**
-	 * Name of the texture.
-	 */
 	private @Nullable String name = null;
 
 	/**
@@ -44,9 +41,6 @@ public abstract class AbstractTextureMap
 	 */
 	private float physicalHeight;
 
-	/**
-	 * Construct map with indeterminate physical dimensions.
-	 */
 	protected AbstractTextureMap()
 	{
 		name = null;
@@ -54,13 +48,6 @@ public abstract class AbstractTextureMap
 		physicalHeight = 0.0f;
 	}
 
-	/**
-	 * Construct map.
-	 *
-	 * @param name           Name of the texture.
-	 * @param physicalWidth  Physical width in meters (<code>0.0</code> if unknown).
-	 * @param physicalHeight Physical height in meters (<code>0.0</code> if unknown).
-	 */
 	protected AbstractTextureMap( String name, float physicalWidth, float physicalHeight )
 	{
 		this.name = name;
@@ -74,11 +61,6 @@ public abstract class AbstractTextureMap
 		return name;
 	}
 
-	/**
-	 * Sets the name of the texture.
-	 *
-	 * @param name Texture name.
-	 */
 	public void setName( String name )
 	{
 		this.name = name;

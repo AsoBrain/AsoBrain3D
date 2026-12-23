@@ -37,11 +37,6 @@ public class GLStateHelper
 	 */
 	protected final GL gl;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   gl  OpenGL interface.
-	 */
 	public GLStateHelper( GL gl )
 	{
 		this.gl = gl;

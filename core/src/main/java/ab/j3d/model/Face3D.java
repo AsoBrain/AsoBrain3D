@@ -90,12 +90,6 @@ implements Plane3D
 		this( createVertices( object, vertexIndices, texturePoints, vertexNormals ), null );
 	}
 
-	/**
-	 * Construct new face.
-	 *
-	 * @param vertices     Vertices used by this face.
-	 * @param tessellation Tessellation of this face (optional).
-	 */
 	public Face3D( List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;
@@ -104,13 +98,6 @@ implements Plane3D
 		planeDistance = null;
 	}
 
-	/**
-	 * Construct new face.
-	 *
-	 * @param normal       Face normal ({@link Plane3D#getNormal()}.
-	 * @param vertices     Vertices used by this face.
-	 * @param tessellation Tessellation of this face (optional).
-	 */
 	public Face3D( Vector3D normal, List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;
@@ -119,14 +106,6 @@ implements Plane3D
 		planeDistance = null;
 	}
 
-	/**
-	 * Construct new face.
-	 *
-	 * @param normal        Face normal ({@link Plane3D#getNormal()}.
-	 * @param planeDistance Distance of plane {@link Plane3D#getDistance()}.
-	 * @param vertices      Vertices used by this face.
-	 * @param tessellation  Tessellation of this face (optional).
-	 */
 	public Face3D( Vector3D normal, double planeDistance, List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;

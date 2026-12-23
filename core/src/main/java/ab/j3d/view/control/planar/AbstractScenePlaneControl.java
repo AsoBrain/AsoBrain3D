@@ -61,9 +61,6 @@ public abstract class AbstractScenePlaneControl
 	 */
 	private boolean active;
 
-	/**
-	 * Construct new control.
-	 */
 	protected AbstractScenePlaneControl()
 	{
 		startX = Double.NaN;

@@ -78,11 +78,6 @@ public class Ab3dsCamera
 	 */
 	private float lens;
 
-	/**
-	 * Default constructor. ID of chuck is always <code>OBJ_CAMERA</code>.
-	 *
-	 * @see     #OBJ_CAMERA
-	 */
 	public Ab3dsCamera()
 	{
 		super( OBJ_CAMERA );

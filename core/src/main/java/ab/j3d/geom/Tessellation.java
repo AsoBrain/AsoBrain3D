@@ -389,17 +389,6 @@ public class Tessellation
 	 */
 	private List<int[]> outlines;
 
-	/**
-	 * Constructs a new tessellation.
-	 * <dl>
-	 *  <dt><strong>WARNING</strong></dt>
-	 *  <dd>The supplied collections are used as-is for efficiency. Therefore,
-	 *    changes to the collections are not isolated from this object!</dd>
-	 * </dl>
-	 *
-	 * @param outlines   Outlines of tessellated shapes.
-	 * @param primitives Primitives that define the tessellation.
-	 */
 	public Tessellation( List<int[]> outlines, List<TessellationPrimitive> primitives )
 	{
 		this.outlines = outlines;

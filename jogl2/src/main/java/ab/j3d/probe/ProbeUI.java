@@ -60,9 +60,6 @@ public class ProbeUI
 	 */
 	private final TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( getClass().getClassLoader(), "ab/j3d/probe/" );
 
-	/**
-	 * Construct new probe UI.
-	 */
 	public ProbeUI()
 	{
 		if ( !SwingUtilities.isEventDispatchThread() )

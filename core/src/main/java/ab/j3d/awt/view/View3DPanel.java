@@ -41,9 +41,6 @@ public class View3DPanel
 	 */
 	private final View3D view;
 
-	/**
-	 * Tool bar.
-	 */
 	public @Nullable JToolBar toolBar = null;
 
 	/**

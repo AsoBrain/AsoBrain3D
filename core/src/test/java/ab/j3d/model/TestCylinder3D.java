@@ -120,9 +120,6 @@ class TestCylinder3D
 		}
 	}
 
-	/**
-	 * Tests {@link Cylinder3D#collidesWith}.
-	 */
 	@Test
 	void testCollidesWith()
 	{

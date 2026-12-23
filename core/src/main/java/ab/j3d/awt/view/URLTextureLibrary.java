@@ -41,11 +41,6 @@ implements TextureLibrary
 	 */
 	private URL imagesUrl;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param imagesUrl Base URL for resolving texture names to images.
-	 */
 	public URLTextureLibrary( URL imagesUrl )
 	{
 		this.imagesUrl = imagesUrl;

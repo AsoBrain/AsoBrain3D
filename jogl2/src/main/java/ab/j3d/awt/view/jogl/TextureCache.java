@@ -301,13 +301,6 @@ public class TextureCache
 		return result.getTexture();
 	}
 
-	/**
-	 * Returns a cube map texture for the given cube map.
-	 *
-	 * @param cubeMap Cube map.
-	 *
-	 * @return Cube map texture.
-	 */
 	public @Nullable Texture getCubeMap( CubeMap cubeMap )
 	{
 		TextureProxy textureProxy = textures.get( cubeMap );
@@ -424,9 +417,6 @@ public class TextureCache
 	private static class DaemonThreadFactory
 		implements ThreadFactory
 	{
-		/**
-		 * Thread group for new threads.
-		 */
 		private final ThreadGroup group;
 
 		/**
@@ -439,9 +429,6 @@ public class TextureCache
 		 */
 		private final AtomicInteger threadNumber = new AtomicInteger( 1 );
 
-		/**
-		 * Constructs a new thread factory.
-		 */
 		private DaemonThreadFactory()
 		{
 			group = Thread.currentThread().getThreadGroup();

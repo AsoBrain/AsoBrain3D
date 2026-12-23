@@ -72,9 +72,6 @@ public class SceneUpdateEvent
 	 */
 	private static final long serialVersionUID = -6457043864762971513L;
 
-	/**
-	 * Event ID.
-	 */
 	private final int id;
 
 	/**
@@ -82,13 +79,6 @@ public class SceneUpdateEvent
 	 */
 	private final ContentNode node;
 
-	/**
-	 * Construct event.
-	 *
-	 * @param   scene   Origin of event.
-	 * @param   id      Event ID.
-	 * @param   node    Related node.
-	 */
 	public SceneUpdateEvent( Scene scene, int id, @Nullable ContentNode node )
 	{
 		super( scene );
@@ -96,11 +86,6 @@ public class SceneUpdateEvent
 		this.node = node;
 	}
 
-	/**
-	 * Get event ID.
-	 *
-	 * @return  Event ID.
-	 */
 	public int getId()
 	{
 		return id;

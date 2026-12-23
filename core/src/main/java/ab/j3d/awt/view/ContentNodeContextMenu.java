@@ -50,15 +50,6 @@ public class ContentNodeContextMenu
 	 */
 	private final Face3DIntersection face3DIntersection;
 
-	/**
-	 * Create a {@link ContentNodeContextMenu} with the specified properties.
-	 *
-	 * @param   label               The string that a UI may use to display as a
-	 *                              title for the popup menu.
-	 * @param   controlInputEvent   {@link ControlInputEvent} that triggered this popup.
-	 * @param   contentNode         {@link ContentNode} for which this popup is created.
-	 * @param   face3DIntersection  {@link Face3DIntersection} between node and pointer.
-	 */
 	public ContentNodeContextMenu( @Nullable String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
 	{
 		super( label );

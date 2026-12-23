@@ -65,9 +65,6 @@ class Vertex
 	 */
 	public int vertexIndex;
 
-	/**
-	 * Location of vertex.
-	 */
 	public Vector2D location = Vector2D.ZERO;
 
 	/* Internal data (keep hidden) */

@@ -35,16 +35,8 @@ import ab.j3d.*;
 public class PovVector
 	extends PovObject
 {
-	/**
-	 * Vector.
-	 */
 	private Vector3D vector;
 
-	/**
-	 * Creates a vector based on a 3D vector.
-	 *
-	 * @param   v   3D vector.
-	 */
 	public PovVector( Vector3D v )
 	{
 		vector = v;
@@ -104,11 +96,6 @@ public class PovVector
 		return vector.z;
 	}
 
-	/**
-	 * Set vector.
-	 *
-	 * @param   vector  Vector to set.
-	 */
 	public void setVector3D( Vector3D vector )
 	{
 		this.vector = vector;

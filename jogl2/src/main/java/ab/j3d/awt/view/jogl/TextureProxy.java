@@ -47,9 +47,6 @@ implements Callable<TextureData>
 	 */
 	protected final @Nullable TextureMap textureMap;
 
-	/**
-	 * Texture cache.
-	 */
 	protected final @Nullable TextureCache textureCache;
 
 	/**
@@ -62,11 +59,6 @@ implements Callable<TextureData>
 	 */
 	protected @Nullable Texture texture;
 
-	/**
-	 * Construct new texture proxy for a texture that is already loaded.
-	 *
-	 * @param texture Texture to be wrapped.
-	 */
 	public TextureProxy( Texture texture )
 	{
 		textureMap = null;
@@ -75,12 +67,6 @@ implements Callable<TextureData>
 		this.texture = texture;
 	}
 
-	/**
-	 * Construct new texture proxy.
-	 *
-	 * @param textureMap   Texture map.
-	 * @param textureCache Texture cache.
-	 */
 	public TextureProxy( TextureMap textureMap, TextureCache textureCache )
 	{
 		this.textureMap = textureMap;
@@ -89,11 +75,6 @@ implements Callable<TextureData>
 		texture = null;
 	}
 
-	/**
-	 * Construct new texture proxy.
-	 *
-	 * @param textureCache Texture cache.
-	 */
 	protected TextureProxy( TextureCache textureCache )
 	{
 		textureMap = null;

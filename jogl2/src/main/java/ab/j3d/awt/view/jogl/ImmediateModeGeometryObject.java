@@ -47,12 +47,6 @@ public class ImmediateModeGeometryObject
 	 */
 	private final GeometryType type;
 
-	/**
-	 * Constructs a geometry object for the geometry of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 * @param   type        Type of geometry to be created.
-	 */
 	public ImmediateModeGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		this.faceGroups = faceGroups;

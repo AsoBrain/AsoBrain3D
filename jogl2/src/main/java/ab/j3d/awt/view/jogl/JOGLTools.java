@@ -33,9 +33,6 @@ import com.jogamp.opengl.util.texture.*;
  */
 public class JOGLTools
 {
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private JOGLTools()
 	{
 	}
@@ -58,13 +55,6 @@ public class JOGLTools
 			} , 0 );
 	}
 
-	/**
-	 * Creates a normal map from the given bump map.
-	 *
-	 * @param   bumpMap     Bump map.
-	 *
-	 * @return  Normal map.
-	 */
 	public static BufferedImage createNormalMapFromBumpMap( BufferedImage bumpMap )
 	{
 		int width  = bumpMap.getWidth()  - 2;

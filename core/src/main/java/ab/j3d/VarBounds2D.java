@@ -59,14 +59,6 @@ public class VarBounds2D
 		this( bounds.getMinX(), bounds.getMinY(), bounds.getMaxX(), bounds.getMaxY() );
 	}
 
-	/**
-	 * Construct bounds.
-	 *
-	 * @param   minX    Minimum X coordinate of bounds.
-	 * @param   minY    Minimum Y coordinate of bounds.
-	 * @param   maxX    Maximum X coordinate of bounds.
-	 * @param   maxY    Maximum Y coordinate of bounds.
-	 */
 	public VarBounds2D( double minX, double minY, double maxX, double maxY )
 	{
 		this.minX = minX;

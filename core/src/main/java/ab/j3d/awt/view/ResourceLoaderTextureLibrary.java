@@ -36,16 +36,8 @@ import org.jspecify.annotations.*;
 public class ResourceLoaderTextureLibrary
 implements TextureLibrary
 {
-	/**
-	 * Resource loader.
-	 */
 	private final ResourceLoader resourceLoader;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param resourceLoader Resource loader.
-	 */
 	public ResourceLoaderTextureLibrary( ResourceLoader resourceLoader )
 	{
 		this.resourceLoader = resourceLoader;

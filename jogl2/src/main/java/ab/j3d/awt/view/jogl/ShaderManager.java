@@ -32,9 +32,6 @@ import org.jspecify.annotations.*;
  */
 public class ShaderManager
 {
-	/**
-	 * Shader implementation to be used.
-	 */
 	private @Nullable ShaderImplementation shaderImplementation;
 
 	/**
@@ -57,9 +54,6 @@ public class ShaderManager
 	 */
 	private boolean textureEnabled = false;
 
-	/**
-	 * Whether lighting is enabled.
-	 */
 	private boolean lightingEnabled = false;
 
 	/**
@@ -72,11 +66,6 @@ public class ShaderManager
 	 */
 	private boolean multiPassLightingEnabled = false;
 
-	/**
-	 * Constructs a new shader manager.
-	 *
-	 * @param   shaderImplementation    Shader implementation to be used.
-	 */
 	public ShaderManager( ShaderImplementation shaderImplementation )
 	{
 		this.shaderImplementation = shaderImplementation;
@@ -331,13 +320,6 @@ public class ShaderManager
 		return shaderPrograms.get( name );
 	}
 
-	/**
-	 * Returns the shader with the given name.
-	 *
-	 * @param   name    Name of the shader.
-	 *
-	 * @return  Shader object.
-	 */
 	private Shader getShader( String name )
 	{
 		Shader result = shaders.get( name );

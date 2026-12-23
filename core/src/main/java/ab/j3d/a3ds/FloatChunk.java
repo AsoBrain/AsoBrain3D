@@ -31,17 +31,8 @@ import java.io.IOException;
 public class FloatChunk
 	extends DataChunk
 {
-	/**
-	 * Float value of chunk.
-	 */
 	private float value;
 
-	/**
-	 * Constructor of Chunk with ChunkID to be used when the Chunk is read from
-	 * inputstream.
-	 *
-	 * @param   id  ID of the chunk.
-	 */
 	public FloatChunk( int id )
 	{
 		super( id );

@@ -77,13 +77,6 @@ extends Vector2D
 	 */
 	private static final long serialVersionUID = 234972165412209583L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param nx X-coordinate of vector.
-	 * @param ny Y-coordinate of vector.
-	 * @param nz Z-coordinate of vector.
-	 */
 	public Vector3D( double nx, double ny, double nz )
 	{
 		super( nx, ny );

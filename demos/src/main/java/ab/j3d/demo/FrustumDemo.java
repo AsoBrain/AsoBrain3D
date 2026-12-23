@@ -64,9 +64,6 @@ public class FrustumDemo
 		} );
 	}
 
-	/**
-	 * The scene.
-	 */
 	protected Scene scene;
 
 	protected View3D normalView;
@@ -289,9 +286,6 @@ public class FrustumDemo
 	private static class Rotator
 		extends Transform3D
 	{
-		/**
-		 * Orbit radius.
-		 */
 		private final double orbitRadius;
 
 		/**

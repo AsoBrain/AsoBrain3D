@@ -764,12 +764,6 @@ public class ObjLoader
 		return line.substring( start, end );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   transform       Transformation to apply to the OBJ (mostly used
-	 *                          to for scaling and axis alignment).
-	 */
 	public ObjLoader( Matrix3D transform )
 	{
 		this.transform = transform;
@@ -992,9 +986,6 @@ public class ObjLoader
 	 */
 	private static class ObjFace
 	{
-		/**
-		 * Vertices in face.
-		 */
 		private final List<ObjFaceVertex> vertices;
 
 		/**
@@ -1002,11 +993,6 @@ public class ObjLoader
 		 */
 		private final Appearance appearance;
 
-		/**
-		 * Construct face.
-		 * @param   vertices    Vertices in face.
-		 * @param   appearance    Material of face.
-		 */
 		private ObjFace( List<ObjFaceVertex> vertices, Appearance appearance )
 		{
 			this.vertices = vertices;
@@ -1034,13 +1020,6 @@ public class ObjLoader
 		 */
 		private final int vertexNormalIndex;
 
-		/**
-		 * Construct vertex.
-		 *
-		 * @param   vertexIndex         Index of vertex (0=first).
-		 * @param   textureVertexIndex  Index of texture vertex (0=first, -1=undefined).
-		 * @param   vertexNormalIndex   Index of vertex normal (0=first, -1=undefined).
-		 */
 		private ObjFaceVertex( int vertexIndex, int textureVertexIndex, int vertexNormalIndex )
 		{
 			this.vertexIndex = vertexIndex;

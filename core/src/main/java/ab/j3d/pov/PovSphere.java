@@ -46,9 +46,6 @@ public class PovSphere
 	 */
 	private PovVector location;
 
-	/**
-	 * Radius of the sphere.
-	 */
 	private double radius;
 
 	/**
@@ -64,14 +61,6 @@ public class PovSphere
 		this( name , new PovVector( location ) , radius , texture );
 	}
 
-	/**
-	 * Creates a sphere with name at specified position and size.
-	 *
-	 * @param   name        Name of the shape.
-	 * @param   location    Position of the sphere.
-	 * @param   radius      Radius of the sphere.
-	 * @param   texture     Texture of the shape.
-	 */
 	public PovSphere( String name , PovVector location , double radius , PovTexture texture )
 	{
 		super( name , texture );
@@ -100,21 +89,11 @@ public class PovSphere
 		this.location = location;
 	}
 
-	/**
-	 * Get radius of the sphere.
-	 *
-	 * @return  Radius of the sphere.
-	 */
 	public final double getRadius()
 	{
 		return radius;
 	}
 
-	/**
-	 * Set radius of the sphere.
-	 *
-	 * @param   radius  Radius of the sphere.
-	 */
 	public final void setRadius( double radius )
 	{
 		this.radius = radius;

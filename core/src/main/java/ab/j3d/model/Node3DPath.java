@@ -44,13 +44,6 @@ public class Node3DPath
 	 */
 	private final Node3D node;
 
-	/**
-	 * Create path element.
-	 *
-	 * @param parent    Parent path element ({@code null} for root).
-	 * @param transform Combined transformation matrix at node.
-	 * @param node      {@link Node3D} to which the path leads.
-	 */
 	public Node3DPath( @Nullable Node3DPath parent, Matrix3D transform, Node3D node )
 	{
 		this.parent = parent;

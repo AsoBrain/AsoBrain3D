@@ -45,9 +45,6 @@ public class Bounds3DTester
 		Vector3DTester.assertEquals( actualPrefix + "Incorrect 'v2'", expected.v2, actual.v2, delta );
 	}
 
-	/**
-	 * Not used.
-	 */
 	private Bounds3DTester()
 	{
 	}

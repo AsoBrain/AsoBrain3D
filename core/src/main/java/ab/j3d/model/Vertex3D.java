@@ -58,14 +58,6 @@ public class Vertex3D
 	 */
 	@Nullable Vector3D normal;
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 * @param   colorMapU               Color map U coordinate.
-	 * @param   colorMapV               Color map V coordinate.
-	 */
 	public Vertex3D( Vector3D point, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
@@ -75,15 +67,6 @@ public class Vertex3D
 		normal = null;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   normal                  Vertex normal.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 * @param   colorMapU               Color map U coordinate.
-	 * @param   colorMapV               Color map V coordinate.
-	 */
 	public Vertex3D( Vector3D point, @Nullable Vector3D normal, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
@@ -93,12 +76,6 @@ public class Vertex3D
 		this.normal = normal;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 */
 	public Vertex3D( Vector3D point, int vertexCoordinateIndex )
 	{
 		this.point = point;
@@ -108,12 +85,6 @@ public class Vertex3D
 		colorMapV = Float.NaN;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   vertexCoordinates       Vertex coordinates.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 */
 	public Vertex3D( List<Vector3D> vertexCoordinates, int vertexCoordinateIndex )
 	{
 		this( vertexCoordinates.get( vertexCoordinateIndex ), vertexCoordinateIndex );

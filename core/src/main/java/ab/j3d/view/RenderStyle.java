@@ -85,9 +85,6 @@ public class RenderStyle
 	 */
 	private @Nullable Color4 strokeColor;
 
-	/**
-	 * Width of strokes.
-	 */
 	private float strokeWidth;
 
 	/**
@@ -120,9 +117,6 @@ public class RenderStyle
 	 */
 	private boolean backfaceCullingEnabled;
 
-	/**
-	 * Construct default style. This is a 'realistic' setting.
-	 */
 	public RenderStyle()
 	{
 		materialEnabled = true;
@@ -418,21 +412,11 @@ public class RenderStyle
 		strokeColor = color;
 	}
 
-	/**
-	 * Get width of strokes.
-	 *
-	 * @return  Width of strokes.
-	 */
 	public float getStrokeWidth()
 	{
 		return strokeWidth;
 	}
 
-	/**
-	 * Set width of strokes.
-	 *
-	 * @param   width   Width of strokes.
-	 */
 	public void setStrokeWidth( float width )
 	{
 		strokeWidth = width;

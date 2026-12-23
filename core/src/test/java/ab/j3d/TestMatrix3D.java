@@ -348,9 +348,6 @@ class TestMatrix3D
 		}
 	}
 
-	/**
-	 * Test the {@link Matrix3D#rotateX} method.
-	 */
 	@Test
 	void testRotateX()
 	{
@@ -411,9 +408,6 @@ class TestMatrix3D
 		}
 	}
 
-	/**
-	 * Test the {@link Matrix3D#rotateY} method.
-	 */
 	@Test
 	void testRotateY()
 	{
@@ -474,9 +468,6 @@ class TestMatrix3D
 		}
 	}
 
-	/**
-	 * Test the {@link Matrix3D#rotateZ} method.
-	 */
 	@Test
 	void testRotateZ()
 	{
@@ -537,9 +528,6 @@ class TestMatrix3D
 		}
 	}
 
-	/**
-	 * Test the {@link Matrix3D#getTransform} method.
-	 */
 	@Test
 	void testGetTransform()
 	{

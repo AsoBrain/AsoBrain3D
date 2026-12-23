@@ -34,16 +34,8 @@ import com.jogamp.opengl.glu.*;
 public class CoreShader
 	implements Shader
 {
-	/**
-	 * Shader object.
-	 */
 	protected final int shader;
 
-	/**
-	 * Constructs a new shader of the given type.
-	 *
-	 * @param   shaderType  Type of shader.
-	 */
 	protected CoreShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )

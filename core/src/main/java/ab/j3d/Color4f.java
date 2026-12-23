@@ -81,14 +81,6 @@ public class Color4f
 		this( red, green, blue, 1.0f );
 	}
 
-	/**
-	 * Create color.
-	 *
-	 * @param   red     Red component (0.0 - 1.0).
-	 * @param   green   Green component (0.0 - 1.0).
-	 * @param   blue    Blue component (0.0 - 1.0).
-	 * @param   alpha   Alpha value (0.0 - 1.0 = transparent - opaque).
-	 */
 	public Color4f( float red, float green, float blue, float alpha )
 	{
 		this.red = red;

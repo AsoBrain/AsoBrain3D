@@ -113,12 +113,6 @@ public class ObjWriter
 	 */
 	private boolean writeFaceNormals = false;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param textureLibrary Texture library used to include textures in the
-	 *                       output (ZIP only).
-	 */
 	public ObjWriter( @Nullable TextureLibrary textureLibrary )
 	{
 		this.textureLibrary = textureLibrary;
@@ -920,13 +914,6 @@ public class ObjWriter
 		 */
 		private final int normalIndex;
 
-		/**
-		 * Create vertex.
-		 *
-		 * @param vertexIndex        Vertex index (1+).
-		 * @param textureVertexIndex Texture vertex index (1+ or 0=undefined).
-		 * @param normalIndex        Normal index (1+ or 0=undefined).
-		 */
 		private ObjVertex( int vertexIndex, int textureVertexIndex, int normalIndex )
 		{
 			this.vertexIndex = vertexIndex;

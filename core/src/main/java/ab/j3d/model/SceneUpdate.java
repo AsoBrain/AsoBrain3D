@@ -59,19 +59,11 @@ public class SceneUpdate
 		updates = new ArrayList<>();
 	}
 
-	/**
-	 * Adds the given change to the update.
-	 *
-	 * @param   change  Changes the scene.
-	 */
 	public void add( NodeUpdate change )
 	{
 		updates.add( change );
 	}
 
-	/**
-	 * Runs the update.
-	 */
 	public void run()
 	{
 		runPrepare();

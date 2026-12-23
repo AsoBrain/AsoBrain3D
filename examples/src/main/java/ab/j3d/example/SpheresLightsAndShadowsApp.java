@@ -36,9 +36,6 @@ public class SpheresLightsAndShadowsApp
 		new ExampleApp( new SpheresLightsAndShadowsExample() ).run();
 	}
 
-	/**
-	 * Not used.
-	 */
 	private SpheresLightsAndShadowsApp()
 	{
 	}

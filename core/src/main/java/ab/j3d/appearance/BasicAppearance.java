@@ -38,9 +38,6 @@ public class BasicAppearance
 	 */
 	private final Map<String, Object> properties = new HashMap<>();
 
-	/**
-	 * Name of the appearance.
-	 */
 	private @Nullable String name;
 
 	/**
@@ -128,19 +125,11 @@ public class BasicAppearance
 		return result;
 	}
 
-	/**
-	 * Constructs a new appearance.
-	 */
 	public BasicAppearance()
 	{
 		this( (String)null );
 	}
 
-	/**
-	 * Constructs a new appearance.
-	 *
-	 * @param name Name of the appearance.
-	 */
 	public BasicAppearance( @Nullable String name )
 	{
 		this.name = name;

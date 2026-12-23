@@ -57,13 +57,6 @@ public class PlanarGraphics2D
 	 */
 	private final Projector projector;
 
-	/**
-	 * Construct {@link PlanarGraphics2D}.
-	 *
-	 * @param   g2d         {@link Graphics2D} that renders to image.
-	 * @param   plane2view  Transformation matrix that transforms planar coordinates to view coordinates.
-	 * @param   projector   Projector that projects view coordinates to image coordinates.
-	 */
 	public PlanarGraphics2D( Graphics2D g2d, Matrix3D plane2view, Projector projector )
 	{
 		this.g2d        = g2d;

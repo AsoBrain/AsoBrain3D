@@ -71,12 +71,6 @@ public class Vector2f
 	 */
 	private static final long serialVersionUID = 3198558829683527053L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param   x  X-coordinate of vector.
-	 * @param   y  Y-coordinate of vector.
-	 */
 	public Vector2f( float x, float y )
 	{
 		this.x = x;

@@ -33,9 +33,6 @@ import org.jspecify.annotations.*;
  */
 public class BoxEdge
 {
-	/**
-	 * Default color for edges.
-	 */
 	public static final Color DEFAULT_COLOR = new Color( 0.0f, 0.0f, 1.0f, 0.25f );
 
 	/**
@@ -43,9 +40,6 @@ public class BoxEdge
 	 */
 	private @Nullable BoxControlDelegate listener;
 
-	/**
-	 * Color of the edge.
-	 */
 	private @Nullable Color color;
 
 	/**
@@ -53,9 +47,6 @@ public class BoxEdge
 	 */
 	private double width;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public BoxEdge()
 	{
 		listener = null;
@@ -93,11 +84,6 @@ public class BoxEdge
 		return color;
 	}
 
-	/**
-	 * Sets the color of the edge.
-	 *
-	 * @param   color   Color to be set.
-	 */
 	public void setColor( @Nullable Color color )
 	{
 		this.color = color;
@@ -113,11 +99,6 @@ public class BoxEdge
 		return width;
 	}
 
-	/**
-	 * Sets the width of the edge.
-	 *
-	 * @param   width   Width to be set.
-	 */
 	public void setWidth( double width )
 	{
 		this.width = width;

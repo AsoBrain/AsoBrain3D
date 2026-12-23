@@ -42,14 +42,8 @@ public abstract class DragControl
 	 */
 	private final List<Dragger> draggers = new ArrayList<>();
 
-	/**
-	 * Active dragger.
-	 */
 	protected @Nullable Dragger activeDragger = null;
 
-	/**
-	 * Dragged node.
-	 */
 	protected @Nullable ContentNode draggedNode = null;
 
 	/**

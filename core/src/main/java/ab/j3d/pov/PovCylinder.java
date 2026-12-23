@@ -110,17 +110,6 @@ public class PovCylinder
 		this( name , x , y , z , r , x , y , z + h , r , texture );
 	}
 
-	/**
-	 * Creates a cylinder with name, bounds and texture using 2 vectors for
-	 * position and height and 2 doubles for radius.
-	 *
-	 * @param   name        Name of the shape.
-	 * @param   p1          Position of lower cap.
-	 * @param   p2          Position of upper cap.
-	 * @param   r1          Radius of cylinder at lower cap.
-	 * @param   r2          Radius of cylinder at upper cap.
-	 * @param   texture     Texture of the shape.
-	 */
 	public PovCylinder( String name , PovVector p1 , double r1 , PovVector p2 , double r2 , PovTexture texture )
 	{
 		super( name , texture );

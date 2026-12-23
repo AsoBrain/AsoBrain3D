@@ -30,9 +30,6 @@ import java.io.*;
  */
 public abstract class Chunk
 {
-	/**
-	 * ID of Chunk.
-	 */
 	private final int id;
 
 	/**
@@ -205,11 +202,6 @@ public abstract class Chunk
 		public static final int OBJ_UNKNWN02	= 0x4720;
 
 
-	/**
-	 * Constructor of Chunk with ChunkID.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public Chunk( int id )
 	{
 		this.id = id;
@@ -434,9 +426,6 @@ public abstract class Chunk
 	 */
 	public abstract void write( Ab3dsOutputStream os ) throws IOException;
 
-	/**
-	 * @param   os  Stream to write to.
-	 */
 	public final void writeHeader( Ab3dsOutputStream os )
 		throws IOException
 	{

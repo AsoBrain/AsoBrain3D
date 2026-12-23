@@ -39,11 +39,6 @@ public class URLResourceLoader
 	 */
 	private final URL baseUrl;
 
-	/**
-	 * Construct resource loader.
-	 *
-	 * @param   baseUrl     Base URL to load resources from.
-	 */
 	public URLResourceLoader( URL baseUrl )
 	{
 		this.baseUrl = baseUrl;

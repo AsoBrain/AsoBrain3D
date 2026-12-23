@@ -42,12 +42,6 @@ public class Floor
 	 */
 	private double ySize;
 
-	/**
-	 * Construct new Floor.
-	 *
-	 * @param   sizeX   Floor size in the x dimension
-	 * @param   sizeY   Floor size in the y dimension
-	 */
 	public Floor( double sizeX, double sizeY )
 	{
 		xSize = sizeX;

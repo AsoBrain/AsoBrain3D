@@ -33,9 +33,6 @@ import ab.j3d.geom.*;
 public class ParametricObject3D
 extends Object3D
 {
-	/**
-	 * Parametric coordinates.
-	 */
 	private final List<LinearFunction3D> parametricCoordinates;
 
 	/**

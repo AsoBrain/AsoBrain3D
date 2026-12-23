@@ -28,16 +28,8 @@ import java.net.*;
 public class RemovePrefixConverter
 implements TextureNameConverter
 {
-	/**
-	 * Prefix to remove.
-	 */
 	private final String removePrefix;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param removePrefix Prefix to remove.
-	 */
 	public RemovePrefixConverter( String removePrefix )
 	{
 		this.removePrefix = removePrefix;

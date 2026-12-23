@@ -89,14 +89,6 @@ public class PovWriter
 		this( out, textureLibrary, "    " );
 	}
 
-	/**
-	 * Constructor Writer that is able to indent.
-	 *
-	 * @param out            Writer object to provide the underlying stream.
-	 * @param textureLibrary Texture library used to resolve textures to files;
-	 *                       if {@code null} texture names are used.
-	 * @param indentString   String used for indentation.
-	 */
 	public PovWriter( Writer out, @Nullable TextureLibrary textureLibrary, String indentString )
 	{
 		super( out );

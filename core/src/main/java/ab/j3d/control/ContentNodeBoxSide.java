@@ -43,14 +43,6 @@ public class ContentNodeBoxSide
 	 */
 	private int precedence = 0;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   node            Content node to be controlled.
-	 * @param   side            Normal on this side of the box.
-	 * @param   insideOfBox     <code>true</code> for the inside of the box;
-	 *                          <code>false</code> for the outside of the box.
-	 */
 	public ContentNodeBoxSide( ContentNode node, Side side, boolean insideOfBox )
 	{
 		super( side, insideOfBox );

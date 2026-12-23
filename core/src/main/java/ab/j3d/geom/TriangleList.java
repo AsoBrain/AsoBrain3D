@@ -35,11 +35,6 @@ public class TriangleList
 	 */
 	protected final int[] vertices;
 
-	/**
-	 * Construct triangle list.
-	 *
-	 * @param   vertices    Vertices that define the triangles.
-	 */
 	public TriangleList( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter

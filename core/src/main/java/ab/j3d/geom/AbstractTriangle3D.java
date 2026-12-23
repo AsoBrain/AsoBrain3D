@@ -52,9 +52,6 @@ public abstract class AbstractTriangle3D
 	 */
 	protected @Nullable Vector3D averagePoint;
 
-	/**
-	 * Construct new AbstractTriangle3D.
-	 */
 	protected AbstractTriangle3D()
 	{
 		normal = null;

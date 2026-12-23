@@ -43,11 +43,6 @@ public class SelectionControl
 	 */
 	private final Model model;
 
-	/**
-	 * Construct new SelectionControl.
-	 *
-	 * @param   model   {@link Model} that keeps track of selection.
-	 */
 	public SelectionControl( Model model )
 	{
 		this.model = model;

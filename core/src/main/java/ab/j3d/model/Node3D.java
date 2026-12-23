@@ -111,26 +111,11 @@ public class Node3D
 		}
 	}
 
-	/**
-	 * Returns the specified property.
-	 *
-	 * @param name Property to get.
-	 *
-	 * @return Property value.
-	 */
 	public @Nullable Object getProperty( String name )
 	{
 		return getProperties().get( name );
 	}
 
-	/**
-	 * Returns the specified boolean property.
-	 *
-	 * @param name         Property to get.
-	 * @param defaultValue Return value if the property is not set.
-	 *
-	 * @return Property value.
-	 */
 	@Contract( "_, !null -> !null" )
 	public @Nullable Boolean getProperty( String name, @Nullable Boolean defaultValue )
 	{
@@ -174,14 +159,6 @@ public class Node3D
 		       defaultValue;
 	}
 
-	/**
-	 * Returns the specified string property.
-	 *
-	 * @param name         Property to get.
-	 * @param defaultValue Return value if the property is not set.
-	 *
-	 * @return Property value.
-	 */
 	@Contract( "_, !null -> !null" )
 	public @Nullable String getProperty( String name, @Nullable String defaultValue )
 	{

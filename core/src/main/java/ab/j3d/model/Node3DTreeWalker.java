@@ -91,9 +91,6 @@ public class Node3DTreeWalker
 		return treeWalker.walkNode( visitor, path );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public Node3DTreeWalker()
 	{
 	}

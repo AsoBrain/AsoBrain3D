@@ -89,13 +89,6 @@ public class Vector3f
 	 */
 	private static final long serialVersionUID = 3198558829683527053L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param   x  X-coordinate of vector.
-	 * @param   y  Y-coordinate of vector.
-	 * @param   z  Z-coordinate of vector.
-	 */
 	public Vector3f( float x, float y, float z )
 	{
 		this.x = x;

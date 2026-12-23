@@ -32,22 +32,11 @@ import java.io.*;
 public class PovDeclared
 	extends PovGeometry
 {
-	/**
-	 * Creates a new reference to a declared shape.
-	 *
-	 * @param   reference   Name of the shape to reference.
-	 */
 	public PovDeclared( String reference )
 	{
 		super( getDeclaredName( reference ) );
 	}
 
-	/**
-	 * Creates a new reference to a declared shape.
-	 *
-	 * @param   reference   Name of the shape to reference.
-	 * @param   texture     New texture for the shape.
-	 */
 	public PovDeclared( String reference , PovTexture texture )
 	{
 		super( getDeclaredName( reference ) , texture );

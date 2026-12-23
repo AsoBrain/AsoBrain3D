@@ -63,9 +63,6 @@ public abstract class SubPlaneBorderControl
 	 */
 	private ManipulationMode manipulationMode;
 
-	/**
-	 * Construct control.
-	 */
 	protected SubPlaneBorderControl()
 	{
 		manipulationMode = ManipulationMode.NONE;
@@ -97,11 +94,6 @@ public abstract class SubPlaneBorderControl
 		return result;
 	}
 
-	/**
-	 * Get manipulation mode.
-	 *
-	 * @return  Manipulation mode.
-	 */
 	public ManipulationMode getManipulationMode()
 	{
 		return manipulationMode;

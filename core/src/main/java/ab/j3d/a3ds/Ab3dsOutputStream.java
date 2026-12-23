@@ -41,11 +41,6 @@ public class Ab3dsOutputStream
 	 */
 	private long pointer;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param   os      Stream to write to.
-	 */
 	public Ab3dsOutputStream( OutputStream os )
 	{
 		this.os = os;

@@ -70,10 +70,6 @@ public class Face3DBuilder
 	 */
 	private @Nullable Vector3D normal = null;
 
-	/**
-	 * Create uninitialized 3D face builder. The caller must still call the {@link
-	 * #initialize} before starting the build process.
-	 */
 	public Face3DBuilder()
 	{
 	}

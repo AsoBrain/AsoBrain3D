@@ -45,14 +45,6 @@ implements RenderEngine
 		this( null );
 	}
 
-	/**
-	 * Construct new Java 2D render engine.
-	 *
-	 * @param background Background color to use for 3D views. May be
-	 *                   {@code null}, in which case the default
-	 *                   background color of the current look and feel is
-	 *                   used.
-	 */
 	public Java2dEngine( @Nullable Color background )
 	{
 		this.background = background;

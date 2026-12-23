@@ -41,14 +41,8 @@ public class PovLight
 	/** Fade power constant: linear falloff.    */ public static final int FADE_LINEAR    = 1;
 	/** Fade power constant: quadratic falloff. */ public static final int FADE_QUADRATIC = 2;
 
-	/**
-	 * The location of the light.
-	 */
 	private PovVector location;
 
-	/**
-	 * The color of the light.
-	 */
 	private PovVector color;
 
 	/**

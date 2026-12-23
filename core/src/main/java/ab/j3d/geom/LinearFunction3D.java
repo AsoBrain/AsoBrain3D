@@ -118,12 +118,6 @@ public class LinearFunction3D
 		return new LinearFunction3D( new Vector3D( gradientX, gradientY, gradientZ ), new Vector3D( constantX, constantY, constantZ ) );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param gradient Gradient a in f(x) = ax + b.
-	 * @param constant Constant b in f(x) = ax + b.
-	 */
 	public LinearFunction3D( Vector3D gradient, Vector3D constant )
 	{
 		this.constant = constant;

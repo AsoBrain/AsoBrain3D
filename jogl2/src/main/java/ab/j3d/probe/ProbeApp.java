@@ -61,9 +61,6 @@ public class ProbeApp
 		frame.setVisible( true );
 	}
 
-	/**
-	 * Constructs a new instance, so it can be run on the Swing EDT.
-	 */
 	private ProbeApp()
 	{
 	}

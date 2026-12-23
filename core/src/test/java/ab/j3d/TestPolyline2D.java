@@ -53,9 +53,6 @@ class TestPolyline2D
 		assertEquals( new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 4 ), "rectangle[ 4 ] is off" );
 	}
 
-	/**
-	 * Test constructor for horizontal line.
-	 */
 	@Test
 	void testHorizontalLineConstructor()
 	{
@@ -68,9 +65,6 @@ class TestPolyline2D
 		assertEquals( new PolyPoint2D( 123.0, 0.0, 0.0 ), pl.getPoint( 1 ), "horizontal line[ 1 ] is off" );
 	}
 
-	/**
-	 * Test constructor for vertical line.
-	 */
 	@Test
 	void testVerticalLineConstructor()
 	{

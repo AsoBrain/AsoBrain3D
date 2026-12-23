@@ -117,12 +117,6 @@ public class PovMesh
 		}
 	}
 
-	/**
-	 * Creates a mesh with specified name and texture.
-	 *
-	 * @param   name        Name of the shape.
-	 * @param   texture     Texture of the shape.
-	 */
 	public PovMesh( String name, PovTexture texture )
 	{
 		super( name, texture );

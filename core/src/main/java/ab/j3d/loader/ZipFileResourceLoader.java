@@ -32,9 +32,6 @@ import org.jspecify.annotations.*;
 public class ZipFileResourceLoader
 implements ResourceLoader
 {
-	/**
-	 * ZIP file.
-	 */
 	private final ZipFile zipFile;
 
 	/**
@@ -50,11 +47,6 @@ implements ResourceLoader
 		this( new ZipFile( zipFile ) );
 	}
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param zipFile ZIP file.
-	 */
 	public ZipFileResourceLoader( ZipFile zipFile )
 	{
 		this.zipFile = zipFile;

@@ -117,9 +117,6 @@ public class Max3DSFileApp
 		}
 	}
 
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private Max3DSFileApp()
 	{
 	}

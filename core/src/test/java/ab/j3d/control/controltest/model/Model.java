@@ -91,9 +91,6 @@ public class Model
 	 */
 	private final PropertyChangeSupport pcs;
 
-	/**
-	 * Construct new Model.
-	 */
 	public Model()
 	{
 		scene = new HashSet<>();

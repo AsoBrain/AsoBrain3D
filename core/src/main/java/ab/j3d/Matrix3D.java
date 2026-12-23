@@ -100,22 +100,6 @@ public class Matrix3D
 	 */
 	private static final Pattern COMMA = Pattern.compile( "," );
 
-	/**
-	 * Construct a new matrix.
-	 *
-	 * @param nxx X quotient for X component.
-	 * @param nxy Y quotient for X component.
-	 * @param nxz Z quotient for X component.
-	 * @param nxo Translation of X component.
-	 * @param nyx X quotient for Y component.
-	 * @param nyy Y quotient for Y component.
-	 * @param nyz Z quotient for Y component.
-	 * @param nyo Translation of Y component.
-	 * @param nzx X quotient for Z component.
-	 * @param nzy Y quotient for Z component.
-	 * @param nzz Z quotient for Z component.
-	 * @param nzo Translation of Z component.
-	 */
 	public Matrix3D( double nxx, double nxy, double nxz, double nxo,
 	                 double nyx, double nyy, double nyz, double nyo,
 	                 double nzx, double nzy, double nzz, double nzo )

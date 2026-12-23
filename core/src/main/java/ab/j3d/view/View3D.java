@@ -122,9 +122,6 @@ public abstract class View3D
 	 */
 	private @Nullable String label;
 
-	/**
-	 * Render style filters.
-	 */
 	private final List<RenderStyleFilter> renderStyleFilters = new ArrayList<>();
 
 	/**
@@ -142,9 +139,6 @@ public abstract class View3D
 	 */
 	protected final PropertyChangeSupport pcs = new PropertyChangeSupport( this );
 
-	/**
-	 * View listeners.
-	 */
 	private final List<ViewListener> viewListeners = new ArrayList<>();
 
 	/**

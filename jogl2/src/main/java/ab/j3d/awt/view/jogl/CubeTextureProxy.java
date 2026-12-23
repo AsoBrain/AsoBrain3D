@@ -47,12 +47,6 @@ public class CubeTextureProxy
 	/** Texture data for the OpenGL +Y side of the cube. */ private volatile @Nullable TextureData y2Data = null;
 	/** Texture data for the OpenGL +Z side of the cube. */ private volatile @Nullable TextureData z2Data = null;
 
-	/**
-	 * Constructs a new cube map texture from a single image.
-	 *
-	 * @param   cubeMap         Cube map.
-	 * @param   textureCache    Texture cache.
-	 */
 	public CubeTextureProxy( CubeMap cubeMap, TextureCache textureCache )
 	{
 		super( textureCache );

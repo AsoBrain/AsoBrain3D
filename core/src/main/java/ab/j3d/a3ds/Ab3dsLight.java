@@ -55,12 +55,6 @@ public class Ab3dsLight
 	public static class Off
 		extends DataChunk
 	{
-		/**
-		 * Constructor of Chunk with ChunkID to be used
-		 * when the Chunk is read from inputstream.
-		 *
-		 * @param   id      ID of the chunk.
-		 */
 		public Off( int id )
 		{
 			super( id );
@@ -201,20 +195,11 @@ public class Ab3dsLight
 	 */
 	private float sourceZ;
 
-	/**
-	 * Default constructor.
-	 */
 	public Ab3dsLight()
 	{
 		this( OBJ_LIGHT );
 	}
 
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
 	public Ab3dsLight( int id )
 	{
 		super(id);

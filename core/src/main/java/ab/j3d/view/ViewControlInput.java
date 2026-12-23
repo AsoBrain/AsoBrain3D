@@ -434,9 +434,6 @@ public class ViewControlInput
 	private static class RayIntersectionVisitor
 		implements Node3DVisitor
 	{
-		/**
-		 * Intersections with ray.
-		 */
 		public final List<Face3DIntersection> intersections = new ArrayList<>();
 
 		/**
@@ -449,11 +446,6 @@ public class ViewControlInput
 		 */
 		private final Ray3D ray;
 
-		/**
-		 * Create visitor.
-		 *
-		 * @param   ray     Ray to find intersections with.
-		 */
 		private RayIntersectionVisitor( Ray3D ray )
 		{
 			this.ray = ray;

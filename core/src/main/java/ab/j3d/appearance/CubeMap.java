@@ -27,9 +27,6 @@ import org.jspecify.annotations.*;
  */
 public class CubeMap
 {
-	/**
-	 * Name of the cube map.
-	 */
 	private String name;
 
 	/**
@@ -62,11 +59,6 @@ public class CubeMap
 	 */
 	private @Nullable TextureMap top = null;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param name Name of the cube map.
-	 */
 	public CubeMap( String name )
 	{
 		this.name = name;
@@ -78,17 +70,6 @@ public class CubeMap
 		top = new BasicTextureMap( name + "-top" );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param name   Name of the cube map.
-	 * @param left   Image on the left side of the cube.
-	 * @param front  Image on the front side of the cube.
-	 * @param bottom Image on the bottom side of the cube.
-	 * @param right  Image on the right side of the cube.
-	 * @param rear   Image on the rear side of the cube.
-	 * @param top    Image on the top side of the cube.
-	 */
 	public CubeMap( String name, TextureMap left, TextureMap front, TextureMap bottom, TextureMap right, TextureMap rear, TextureMap top )
 	{
 		this.name = name;

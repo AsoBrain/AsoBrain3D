@@ -42,9 +42,6 @@ import ab.j3d.view.*;
  */
 class AbPovTestApp
 {
-	/**
-	 * No need for objects of this class.
-	 */
 	private AbPovTestApp() {}
 
 	/**

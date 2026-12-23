@@ -55,9 +55,6 @@ public class Matrix3DTester
 	 */
 	public static final Matrix3D IDENTITY = Matrix3D.IDENTITY;
 
-	/**
-	 * Utility class is not supposed to be instantiated.
-	 */
 	private Matrix3DTester()
 	{
 	}

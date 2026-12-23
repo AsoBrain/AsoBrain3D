@@ -34,9 +34,6 @@ import org.jspecify.annotations.*;
 public class MultiTextureLibrary
 implements TextureLibrary
 {
-	/**
-	 * Texture libraries.
-	 */
 	private final List<TextureLibrary> textureLibraries = new ArrayList<>();
 
 	public void addTextureLibrary( TextureLibrary textureLibrary )

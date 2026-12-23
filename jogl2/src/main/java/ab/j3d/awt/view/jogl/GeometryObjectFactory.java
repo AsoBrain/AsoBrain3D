@@ -54,22 +54,11 @@ public class GeometryObjectFactory
 	 */
 	private @Nullable Implementation implementation;
 
-	/**
-	 * Constructs a new factory.
-	 */
 	public GeometryObjectFactory()
 	{
 		implementation = null;
 	}
 
-	/**
-	 * Constructs a new geometry object for the given face groups.
-	 *
-	 * @param faceGroups Face groups.
-	 * @param type       Type of geometry to create.
-	 *
-	 * @return Geometry object.
-	 */
 	public GeometryObject newGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		GeometryObject result = null;
@@ -105,11 +94,6 @@ public class GeometryObjectFactory
 		this.implementation = implementation;
 	}
 
-	/**
-	 * Returns the implementation to be used.
-	 *
-	 * @return Implementation to be used.
-	 */
 	public @Nullable Implementation getImplementation()
 	{
 		Implementation result = implementation;

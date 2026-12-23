@@ -63,9 +63,6 @@ extends AbstractAction
 	 */
 	private final ImagePanel imagePanel;
 
-	/**
-	 * SerialVersionUID.
-	 */
 	private static final long serialVersionUID = 3750555513179329632L;
 
 	/**
@@ -310,9 +307,6 @@ extends AbstractAction
 		 */
 		private @Nullable BufferedImage image;
 
-		/**
-		 * Construct border-less image panel without an image.
-		 */
 		ImagePanel()
 		{
 			image = null;

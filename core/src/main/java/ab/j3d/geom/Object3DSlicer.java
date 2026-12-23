@@ -131,24 +131,12 @@ public class Object3DSlicer
 	 */
 	private @Nullable Appearance bottomAppearance = null;
 
-	/**
-	 * Is top object enabled.
-	 */
 	private boolean topEnabled = false;
 
-	/**
-	 * Is bottom object enabled.
-	 */
 	private boolean bottomEnabled = false;
 
-	/**
-	 * Is top object capped.
-	 */
 	private boolean topCapped = true;
 
-	/**
-	 * Is bottom object capped.
-	 */
 	private boolean bottomCapped = true;
 
 	/**
@@ -249,21 +237,11 @@ public class Object3DSlicer
 		slice( object );
 	}
 
-	/**
-	 * Slice object.
-	 *
-	 * @param object Object to slice.
-	 */
 	public void slice( Object3D object )
 	{
 		processObject( object );
 	}
 
-	/**
-	 * Get cutting plane.
-	 *
-	 * @return Cutting plane.
-	 */
 	public Plane3D getCuttingPlane()
 	{
 		return cuttingPlane;
@@ -2105,14 +2083,6 @@ public class Object3DSlicer
 		 */
 		private final Set<IntersectionNode> connectedTo = new HashSet<>();
 
-		/**
-		 * Construct node.
-		 *
-		 * @param planePoint       2D point on intersection plane (projected by
-		 *                         {@link Object3DSlicer#object2plane}.
-		 * @param sliceVertexIndex Index of {@code planePoint} in {@link
-		 *                         Object3DSlicer#sliceVertices}.
-		 */
 		IntersectionNode( Vector2D planePoint, int sliceVertexIndex )
 		{
 			this.planePoint = planePoint;

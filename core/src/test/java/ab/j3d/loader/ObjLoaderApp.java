@@ -124,9 +124,6 @@ public class ObjLoaderApp
 		System.out.println( "object size = " + Math.round( toCM * size.x ) + " x " + Math.round( toCM * size.y ) + " x " + Math.round( toCM * size.z ) + " cm" );
 	}
 
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private ObjLoaderApp()
 	{
 	}

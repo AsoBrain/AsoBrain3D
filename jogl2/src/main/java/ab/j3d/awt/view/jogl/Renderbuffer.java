@@ -30,9 +30,6 @@ public class Renderbuffer
 {
 	private final int renderbuffer;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public Renderbuffer()
 	{
 		GL gl = GLU.getCurrentGL();

@@ -33,11 +33,6 @@ import com.jogamp.opengl.fixedfunc.*;
 public class DebugGLStateHelper
 	extends CachingGLStateHelper
 {
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   gl  OpenGL interface.
-	 */
 	public DebugGLStateHelper( GL gl )
 	{
 		super( gl );

@@ -135,11 +135,6 @@ public class BoxControl
 		return precedence;
 	}
 
-	/**
-	 * Sets the precedence of the control.
-	 *
-	 * @param   precedence  Precedence to be set.
-	 */
 	public void setPrecedence( int precedence )
 	{
 		this.precedence = precedence;
@@ -187,12 +182,6 @@ public class BoxControl
 		this.listener = listener;
 	}
 
-	/**
-	 * Sets the delegate to be used for the specified side of the box.
-	 *
-	 * @param   side        Side of the box.
-	 * @param   listener    Delegate to be set.
-	 */
 	public void setListener( BoxSide.Side side, BoxControlDelegate listener )
 	{
 		setListener( side, listener, BoxSide.BehaviorHint.NONE );

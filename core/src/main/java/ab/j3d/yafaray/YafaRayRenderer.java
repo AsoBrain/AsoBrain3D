@@ -41,11 +41,6 @@ public class YafaRayRenderer
 	 */
 	private String executable;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   executable  File name of the YafaRay executable.
-	 */
 	public YafaRayRenderer( String executable )
 	{
 		this.executable = executable;

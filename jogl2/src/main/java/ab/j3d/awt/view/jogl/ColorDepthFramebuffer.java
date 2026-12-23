@@ -39,9 +39,6 @@ public class ColorDepthFramebuffer
 	 */
 	private int height = 0;
 
-	/**
-	 * Framebuffer.
-	 */
 	private @Nullable Framebuffer framebuffer = null;
 
 	/**
@@ -54,11 +51,6 @@ public class ColorDepthFramebuffer
 	 */
 	private @Nullable Renderbuffer depthBuffer = null;
 
-	/**
-	 * Returns the framebuffer.
-	 *
-	 * @return Framebuffer.
-	 */
 	private Framebuffer getFramebuffer()
 	{
 		Framebuffer result = framebuffer;
@@ -160,9 +152,6 @@ public class ColorDepthFramebuffer
 		}
 	}
 
-	/**
-	 * Binds the framebuffer.
-	 */
 	public void bind()
 	{
 		if ( framebuffer == null )
@@ -182,9 +171,6 @@ public class ColorDepthFramebuffer
 		deleteDepthBuffer();
 	}
 
-	/**
-	 * Deletes the framebuffer.
-	 */
 	private void deleteFramebuffer()
 	{
 		if ( framebuffer != null )
@@ -194,9 +180,6 @@ public class ColorDepthFramebuffer
 		}
 	}
 
-	/**
-	 * Deletes the color texture.
-	 */
 	private void deleteColorTexture()
 	{
 		if ( colorTexture != null )
@@ -206,9 +189,6 @@ public class ColorDepthFramebuffer
 		}
 	}
 
-	/**
-	 * Deletes the depth buffer.
-	 */
 	private void deleteDepthBuffer()
 	{
 		if ( depthBuffer != null )

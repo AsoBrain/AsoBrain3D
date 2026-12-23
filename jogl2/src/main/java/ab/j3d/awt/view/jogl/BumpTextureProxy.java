@@ -34,12 +34,6 @@ import com.jogamp.opengl.util.texture.awt.*;
 public class BumpTextureProxy
 	extends TextureProxy
 {
-	/**
-	 * Construct new texture proxy for a bump map.
-	 *
-	 * @param   textureMap      Texture map.
-	 * @param   textureCache    Texture cache.
-	 */
 	public BumpTextureProxy( TextureMap textureMap, TextureCache textureCache )
 	{
 		super( textureMap, textureCache );

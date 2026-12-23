@@ -36,9 +36,6 @@ public class MathTools
 	@SuppressWarnings( "InstantiationOfUtilityClass" )
 	public static final MathTools INSTANCE = new MathTools();
 
-	/**
-	 * Utility class is not supposed to be instantiated.
-	 */
 	private MathTools()
 	{
 	}

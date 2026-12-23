@@ -287,13 +287,6 @@ public class PolyPoint2D
 		return result;
 	}
 
-	/**
-	 * Construct new control point.
-	 *
-	 * @param   newX        X coordinate of control point.
-	 * @param   newY        Y coordinate of control point.
-	 * @param   newBulge    Bulge at control point.
-	 */
 	public PolyPoint2D( double newX, double newY, double newBulge )
 	{
 		x     = newX;

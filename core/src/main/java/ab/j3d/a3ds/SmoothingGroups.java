@@ -37,11 +37,6 @@ public class SmoothingGroups
 	 */
 	private int[] smoothingGroupsPerFace;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   parent  Parent chunk.
-	 */
 	public SmoothingGroups( Chunk parent )
 	{
 		super( TRI_SMOOTH );

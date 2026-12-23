@@ -51,9 +51,6 @@ public abstract class SceneElement
 	 */
 	private final PropertyChangeSupport pcs;
 
-	/**
-	 * Constructs a new SceneElement.
-	 */
 	protected SceneElement()
 	{
 		pcs = new PropertyChangeSupport( this );

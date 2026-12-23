@@ -87,9 +87,6 @@ public class Object3DSlicerExample
 	 */
 	private final Appearance bottomAppearance = BasicAppearances.RED;
 
-	/**
-	 * Appearance for slice.
-	 */
 	private final Appearance sliceAppearance = BasicAppearances.ALU_PLATE;
 
 	/**
@@ -102,14 +99,8 @@ public class Object3DSlicerExample
 	 */
 	private final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
 
-	/**
-	 * The object slicer.
-	 */
 	private final Object3DSlicer slicer;
 
-	/**
-	 * Show cutting plane.
-	 */
 	private boolean showCuttingPlane = true;
 
 	/**

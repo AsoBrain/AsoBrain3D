@@ -31,9 +31,6 @@ import org.junit.jupiter.api.*;
  */
 public class Vector3DTester
 {
-	/**
-	 * Utility class is not supposed to be instantiated.
-	 */
 	private Vector3DTester()
 	{
 	}

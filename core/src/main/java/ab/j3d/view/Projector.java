@@ -127,9 +127,6 @@ public abstract class Projector
 	 */
 	protected final double limitY;
 
-	/**
-	 * Viewing frustum.
-	 */
 	private @Nullable ViewingFrustum viewingFrustum;
 
 	/**
@@ -836,17 +833,6 @@ public abstract class Projector
 		 */
 		private static final Vector3D POINTER_DIRECTION = Vector3D.NEGATIVE_Z_AXIS;
 
-		/**
-		 * Construct parallel projector.
-		 *
-		 * @param   imageWidth          Image width in pixels.
-		 * @param   imageHeight         Image height in pixels.
-		 * @param   imageResolution     Image resolution in meters per pixel.
-		 * @param   viewUnit            Unit scale factor in meters per view unit.
-		 * @param   frontClipDistance   Front clipping plane distance in view units.
-		 * @param   backClipDistance    Back clipping plane distance in view units.
-		 * @param   zoomFactor          Linear zoom factor.
-		 */
 		ParallelProjector( int imageWidth, int imageHeight, double imageResolution, double viewUnit, double frontClipDistance, double backClipDistance, double zoomFactor )
 		{
 			super( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, zoomFactor );

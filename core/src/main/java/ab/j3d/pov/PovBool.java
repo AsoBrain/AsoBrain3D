@@ -77,14 +77,6 @@ public class PovBool
 		this( name , type , null );
 	}
 
-	/**
-	 * Construct {@link PovBool} with the specified name and type, and texture.
-	 *
-	 * @param   name        Name of the object.
-	 * @param   type        Type of operation ({@link #UNION}, {@link #INTERSECTION},
-	 *                      {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
-	 * @param   texture     Texture for the shape.
-	 */
 	public PovBool( String name , int type , @Nullable PovTexture texture )
 	{
 		super( name , texture );

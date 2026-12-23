@@ -31,9 +31,6 @@ import ab.j3d.model.*;
 public abstract class SelectionStyleFilter
 	implements RenderStyleFilter
 {
-	/**
-	 * Create filter.
-	 */
 	protected SelectionStyleFilter()
 	{
 	}

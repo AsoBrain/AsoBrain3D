@@ -94,16 +94,6 @@ extends Node3D
 		return result;
 	}
 
-	/**
-	 * Construct new sky box.
-	 *
-	 * @param north   Appearance to be used for the north side of the sky box.
-	 * @param east    Appearance to be used for the east side of the sky box.
-	 * @param south   Appearance to be used for the south side of the sky box.
-	 * @param west    Appearance to be used for the west side of the sky box.
-	 * @param ceiling Appearance to be used for the ceiling of the sky box.
-	 * @param floor   Appearance to be used for the floor of the sky box.
-	 */
 	public SkyBox3D( Appearance north, Appearance east, Appearance south, Appearance west, Appearance ceiling, Appearance floor )
 	{
 		this.north = north;

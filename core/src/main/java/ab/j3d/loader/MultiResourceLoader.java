@@ -53,9 +53,6 @@ public class MultiResourceLoader
 	 */
 	private final List<Mount> mounts;
 
-	/**
-	 * Constructs a new resource loader.
-	 */
 	public MultiResourceLoader()
 	{
 		mounts = new ArrayList<>();
@@ -135,23 +132,10 @@ public class MultiResourceLoader
 		 */
 		private final ResourceLoader resourceLoader;
 
-		/**
-		 * Mount point.
-		 */
 		private final String mountPoint;
 
-		/**
-		 * Sub-tree.
-		 */
 		private final String subTree;
 
-		/**
-		 * Constructs a new instance.
-		 *
-		 * @param   resourceLoader  Resource loader that is mounted.
-		 * @param   mountPoint      Mount point.
-		 * @param   subTree         Sub-tree.
-		 */
 		private Mount( ResourceLoader resourceLoader, String mountPoint, String subTree )
 		{
 			this.resourceLoader = resourceLoader;
