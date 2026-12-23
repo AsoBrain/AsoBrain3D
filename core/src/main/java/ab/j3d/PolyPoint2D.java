@@ -121,9 +121,7 @@ public class PolyPoint2D
 		double chordLength     = Math.sqrt( deltaX * deltaX + deltaY * deltaY );
 		double halfChordLength = chordLength / 2.0;
 		double arcHeight       = halfChordLength * bulge;
-		double radius          = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
-
-		return radius;
+		return ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
 	}
 
 	/**
