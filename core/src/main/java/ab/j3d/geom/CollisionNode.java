@@ -39,22 +39,22 @@ public class CollisionNode
 	/**
 	 * Triangles at this node.
 	 */
-	private final List<Triangle3D> _triangles;
+	private final List<Triangle3D> triangles;
 
 	/**
 	 * Start offset in '_triangles'.
 	 */
-	private final int _trianglesOffset;
+	private final int trianglesOffset;
 
 	/**
 	 * Number of triangles.
 	 */
-	private final int _trianglesCount;
+	private final int trianglesCount;
 
 	/**
 	 * Bounding box of for this node that contains all triangles at this node.
 	 */
-	private final Bounds3D _bounds;
+	private final Bounds3D bounds;
 
 	/**
 	 * Point to split this node at.
@@ -65,17 +65,17 @@ public class CollisionNode
 	 * {@link #split()} method to split this node. After the fist call to
 	 * {@link #split()} method, this is set to <code>null</code>.
 	 */
-	private Vector3D _splitPoint;
+	private Vector3D splitPoint;
 
 	/**
 	 * If this node was split, this contains the first sub-tree node.
 	 */
-	private CollisionNode _child1;
+	private CollisionNode child1;
 
 	/**
 	 * If this node was split, this contains the second sub-tree node.
 	 */
-	private CollisionNode _child2;
+	private CollisionNode child2;
 
 	/**
 	 * Construct a new node.
@@ -87,7 +87,7 @@ public class CollisionNode
 	 * @throws  IllegalArgumentException if <code>trianglesCount</code> is <code>0</code>.
 	 * @throws  IndexOutOfBoundsException if a invalid range is specified.
 	 */
-	public CollisionNode( final List<Triangle3D> triangles, final int trianglesOffset, final int trianglesCount )
+	public CollisionNode( List<Triangle3D> triangles, int trianglesOffset, int trianglesCount )
 	{
 		if ( trianglesOffset < 0 )
 		{
@@ -104,23 +104,23 @@ public class CollisionNode
 			throw new IndexOutOfBoundsException( String.valueOf( trianglesOffset + trianglesCount ) );
 		}
 
-		final Bounds3DBuilder boundsBuilder = new Bounds3DBuilder();
+		var boundsBuilder = new Bounds3DBuilder();
 
 		for ( int i = 0 ; i < trianglesCount ; i++ )
 		{
-			final Triangle3D triangle = triangles.get( trianglesOffset + i );
+			Triangle3D triangle = triangles.get( trianglesOffset + i );
 			boundsBuilder.addPoint( triangle.getP1() );
 			boundsBuilder.addPoint( triangle.getP2() );
 			boundsBuilder.addPoint( triangle.getP3() );
 		}
 
-		_triangles = triangles;
-		_trianglesOffset = trianglesOffset;
-		_trianglesCount = trianglesCount;
-		_bounds = boundsBuilder.getBounds();
-		_splitPoint = ( trianglesCount > 1 ) ? boundsBuilder.getAveragePoint() : null;
-		_child1 = null;
-		_child2 = null;
+		this.triangles = triangles;
+		this.trianglesOffset = trianglesOffset;
+		this.trianglesCount = trianglesCount;
+		bounds = boundsBuilder.getBounds();
+		splitPoint = ( trianglesCount > 1 ) ? boundsBuilder.getAveragePoint() : null;
+		child1 = null;
+		child2 = null;
 	}
 
 	/**
@@ -132,7 +132,7 @@ public class CollisionNode
 	 * @return  <code>true</code> if a collision was found;
 	 *          <code>false</code> if no collision was found.
 	 */
-	public boolean collidesWith( final CollisionNode other, final Matrix3D other2this )
+	public boolean collidesWith( CollisionNode other, Matrix3D other2this )
 	{
 		return collidesWith( other, other2this, other2this.inverse() );
 	}
@@ -147,12 +147,12 @@ public class CollisionNode
 	 * @return  <code>true</code> if a collision was found;
 	 *          <code>false</code> if no collision was found.
 	 */
-	public boolean collidesWith( @NotNull final CollisionNode other, @NotNull final Matrix3D other2this, @NotNull final Matrix3D this2other )
+	public boolean collidesWith( @NotNull CollisionNode other, @NotNull Matrix3D other2this, @NotNull Matrix3D this2other )
 	{
-		final boolean result;
+		boolean result;
 
-		final Bounds3D bounds1 = _bounds;
-		final Bounds3D bounds2 = other._bounds;
+		Bounds3D bounds1 = bounds;
+		Bounds3D bounds2 = other.bounds;
 
 		if ( ( bounds1 != null ) && ( bounds2 != null ) && GeometryTools.testOrientedBoundingBoxIntersection( bounds1, other2this, bounds2 ) )
 		{
@@ -164,7 +164,7 @@ public class CollisionNode
 					 * Make sure 'triangles1' has more elements than 'triangles2' to
 					 * minimize the number of iterations in the outer loop.
 					 */
-					if ( _trianglesCount > other._trianglesCount )
+					if ( trianglesCount > other.trianglesCount )
 					{
 						result = testTriangleTriangleCollision( other, other2this );
 					}
@@ -175,19 +175,19 @@ public class CollisionNode
 				}
 				else
 				{
-					result = other._child1.collidesWith( this, this2other, other2this ) ||
-					         other._child2.collidesWith( this, this2other, other2this );
+					result = other.child1.collidesWith( this, this2other, other2this ) ||
+					         other.child2.collidesWith( this, this2other, other2this );
 				}
 			}
 			else if ( ( bounds1.volume() > bounds2.volume() ) || !other.split() )
 			{
-				result = _child1.collidesWith( other, other2this, this2other ) ||
-				         _child2.collidesWith( other, other2this, this2other );
+				result = child1.collidesWith( other, other2this, this2other ) ||
+				         child2.collidesWith( other, other2this, this2other );
 			}
 			else
 			{
-				result = other._child1.collidesWith( this, this2other, other2this ) ||
-				         other._child2.collidesWith( this, this2other, other2this );
+				result = other.child1.collidesWith( this, this2other, other2this ) ||
+				         other.child2.collidesWith( this, this2other, other2this );
 			}
 		}
 		else
@@ -207,29 +207,29 @@ public class CollisionNode
 	 * @return  <code>true</code> if a collision was found;
 	 *          <code>false</code> if no collision was found.
 	 */
-	private boolean testTriangleTriangleCollision( final CollisionNode other, final Matrix3D other2this )
+	private boolean testTriangleTriangleCollision( CollisionNode other, Matrix3D other2this )
 	{
 		boolean result = false;
 
-		final List<Triangle3D> thisTriangles = _triangles;
-		final int thisStart = _trianglesOffset;
-		final int thisEnd = thisStart + _trianglesCount;
+		List<Triangle3D> thisTriangles = triangles;
+		int thisStart = trianglesOffset;
+		int thisEnd = thisStart + trianglesCount;
 
-		final List<Triangle3D> otherTriangles = other._triangles;
-		final int otherStart = other._trianglesOffset;
-		final int otherEnd = otherStart + other._trianglesCount;
+		List<Triangle3D> otherTriangles = other.triangles;
+		int otherStart = other.trianglesOffset;
+		int otherEnd = otherStart + other.trianglesCount;
 
 		for ( int otherIndex = otherStart ; otherIndex < otherEnd ; otherIndex++ )
 		{
-			final Triangle3D otherTriangle = otherTriangles.get( otherIndex );
+			Triangle3D otherTriangle = otherTriangles.get( otherIndex );
 
-			final Vector3D otherP1 = other2this.transform( otherTriangle.getP1() );
-			final Vector3D otherP2 = other2this.transform( otherTriangle.getP2() );
-			final Vector3D otherP3 = other2this.transform( otherTriangle.getP3() );
+			Vector3D otherP1 = other2this.transform( otherTriangle.getP1() );
+			Vector3D otherP2 = other2this.transform( otherTriangle.getP2() );
+			Vector3D otherP3 = other2this.transform( otherTriangle.getP3() );
 
 			for ( int thisIndex = thisStart ; thisIndex < thisEnd ; thisIndex++ )
 			{
-				final Triangle3D thisTriangle = thisTriangles.get( thisIndex );
+				Triangle3D thisTriangle = thisTriangles.get( thisIndex );
 
 				if ( GeometryTools.testTriangleTriangleIntersection( otherP1, otherP2, otherP3, thisTriangle.getP1(), thisTriangle.getP2(), thisTriangle.getP3() ) )
 				{
@@ -255,22 +255,19 @@ public class CollisionNode
 	 */
 	private boolean split()
 	{
-		final boolean result;
+		boolean result;
 
-		final Vector3D splitPoint = _splitPoint;
+		Vector3D splitPoint = this.splitPoint;
 		if ( splitPoint == null )
 		{
-			result = ( _child1 != null );
+			result = ( child1 != null );
 		}
 		else
 		{
-			_splitPoint = null;
+			this.splitPoint = null;
 
-			final int trianglesCount = _trianglesCount;
 			if ( trianglesCount > 1 )
 			{
-				final List<Triangle3D> triangles = _triangles;
-				final int trianglesOffset = _trianglesOffset;
 
 				int countX = 0;
 				int countY = 0;
@@ -278,9 +275,9 @@ public class CollisionNode
 
 				for ( int i = 0 ; i < trianglesCount ; i++ )
 				{
-					final Triangle3D triangle = triangles.get( trianglesOffset + i );
+					Triangle3D triangle = triangles.get( trianglesOffset + i );
 
-					final Vector3D p = triangle.getAveragePoint();
+					Vector3D p = triangle.getAveragePoint();
 
 					if ( p.x < splitPoint.x )
 					{
@@ -305,11 +302,11 @@ public class CollisionNode
 				     ( ( countY > 0 ) && ( countY < trianglesCount ) ) ||
 				     ( ( countZ > 0 ) && ( countZ < trianglesCount ) ) )
 				{
-					final int balanceX = Math.abs( countX * 2 - trianglesCount );
-					final int balanceY = Math.abs( countY * 2 - trianglesCount );
-					final int balanceZ = Math.abs( countZ * 2 - trianglesCount );
+					int balanceX = Math.abs( countX * 2 - trianglesCount );
+					int balanceY = Math.abs( countY * 2 - trianglesCount );
+					int balanceZ = Math.abs( countZ * 2 - trianglesCount );
 
-					final int countLeft;
+					int countLeft;
 
 					if ( ( balanceX <= balanceY ) && ( balanceX <= balanceZ ) ) /* X is most balanced */
 					{
@@ -327,8 +324,8 @@ public class CollisionNode
 						countLeft = countZ;
 					}
 
-					_child1 = new CollisionNode( triangles, trianglesOffset, countLeft );
-					_child2 = new CollisionNode( triangles, trianglesOffset + countLeft, trianglesCount - countLeft );
+					child1 = new CollisionNode( triangles, trianglesOffset, countLeft );
+					child2 = new CollisionNode( triangles, trianglesOffset + countLeft, trianglesCount - countLeft );
 					result = true;
 				}
 				else
@@ -350,12 +347,10 @@ public class CollisionNode
 	 *
 	 * @param   splitX  X coordinate to split on.
 	 */
-	private void splitTrianglesOnX( final double splitX )
+	private void splitTrianglesOnX( double splitX )
 	{
-		final List<Triangle3D> triangles = _triangles;
-
-		int leftIndex = _trianglesOffset;
-		int rightIndex = leftIndex + _trianglesCount - 1;
+		int leftIndex = trianglesOffset;
+		int rightIndex = leftIndex + trianglesCount - 1;
 
 		outerLoop: while ( leftIndex < rightIndex )
 		{
@@ -367,7 +362,7 @@ public class CollisionNode
 			{
 				rightElement = triangles.get( leftIndex );
 
-				final boolean isLeft = ( rightElement.getAveragePoint().x < splitX );
+				boolean isLeft = ( rightElement.getAveragePoint().x < splitX );
 				if ( !isLeft )
 				{
 					break;
@@ -387,7 +382,7 @@ public class CollisionNode
 			{
 				leftElement = triangles.get( rightIndex );
 
-				final boolean isLeft = ( leftElement.getAveragePoint().x < splitX );
+				boolean isLeft = ( leftElement.getAveragePoint().x < splitX );
 				if ( isLeft )
 				{
 					break;
@@ -409,12 +404,10 @@ public class CollisionNode
 	 *
 	 * @param   splitY  Y coordinate to split on.
 	 */
-	private void splitTrianglesOnY( final double splitY )
+	private void splitTrianglesOnY( double splitY )
 	{
-		final List<Triangle3D> triangles = _triangles;
-
-		int leftIndex = _trianglesOffset;
-		int rightIndex = leftIndex + _trianglesCount - 1;
+		int leftIndex = trianglesOffset;
+		int rightIndex = leftIndex + trianglesCount - 1;
 
 		outerLoop: while ( leftIndex < rightIndex )
 		{
@@ -426,7 +419,7 @@ public class CollisionNode
 			{
 				rightElement = triangles.get( leftIndex );
 
-				final boolean isLeft = ( rightElement.getAveragePoint().y < splitY );
+				boolean isLeft = ( rightElement.getAveragePoint().y < splitY );
 				if ( !isLeft )
 				{
 					break;
@@ -446,7 +439,7 @@ public class CollisionNode
 			{
 				leftElement = triangles.get( rightIndex );
 
-				final boolean isLeft = ( leftElement.getAveragePoint().y < splitY );
+				boolean isLeft = ( leftElement.getAveragePoint().y < splitY );
 				if ( isLeft )
 				{
 					break;
@@ -468,12 +461,10 @@ public class CollisionNode
 	 *
 	 * @param   splitZ  Z coordinate to split on.
 	 */
-	private void splitTrianglesOnZ( final double splitZ )
+	private void splitTrianglesOnZ( double splitZ )
 	{
-		final List<Triangle3D> triangles = _triangles;
-
-		int leftIndex = _trianglesOffset;
-		int rightIndex = leftIndex + _trianglesCount - 1;
+		int leftIndex = trianglesOffset;
+		int rightIndex = leftIndex + trianglesCount - 1;
 
 		outerLoop: while ( leftIndex < rightIndex )
 		{
@@ -485,7 +476,7 @@ public class CollisionNode
 			{
 				rightElement = triangles.get( leftIndex );
 
-				final boolean isLeft = ( rightElement.getAveragePoint().z < splitZ );
+				boolean isLeft = ( rightElement.getAveragePoint().z < splitZ );
 				if ( !isLeft )
 				{
 					break;
@@ -505,7 +496,7 @@ public class CollisionNode
 			{
 				leftElement = triangles.get( rightIndex );
 
-				final boolean isLeft = ( leftElement.getAveragePoint().z < splitZ );
+				boolean isLeft = ( leftElement.getAveragePoint().z < splitZ );
 				if ( isLeft )
 				{
 					break;

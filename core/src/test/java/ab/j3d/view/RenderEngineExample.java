@@ -42,19 +42,19 @@ public abstract class RenderEngineExample
 	/**
 	 * Texture library.
 	 */
-	private final TextureLibrary _textureLibrary;
+	private final TextureLibrary textureLibrary;
 
 	/**
 	 * Construct example application.
 	 */
 	protected RenderEngineExample()
 	{
-		_textureLibrary = new ClassLoaderTextureLibrary( getClass().getClassLoader() );
+		textureLibrary = new ClassLoaderTextureLibrary( getClass().getClassLoader() );
 	}
 
 	protected TextureLibrary getTextureLibrary()
 	{
-		return _textureLibrary;
+		return textureLibrary;
 	}
 
 	/**
@@ -69,11 +69,11 @@ public abstract class RenderEngineExample
 	 */
 	public void run()
 	{
-		final RenderEngine renderEngine = createRenderEngine();
+		RenderEngine renderEngine = createRenderEngine();
 
-		final double unit = Scene.MM;
+		double unit = Scene.MM;
 
-		final Scene scene = new Scene( unit );
+		var scene = new Scene( unit );
 		Scene.addLegacyLights( scene );
 
 //		final Object3D plane1 = createPlane( 0.2 / unit );
@@ -91,35 +91,35 @@ public abstract class RenderEngineExample
 //		Matrix3D transform3 = Matrix3D.getTransform( 90, 0, 315, 0.225 / unit, 0, 0);
 //		scene.addContentNode( "plane3", transform3, plane3, null, 1.0f );
 
-		final Object3D cube = createCube( 0.1 / unit );
+		Object3D cube = createCube( 0.1 / unit );
 		cube.setTag( "Cube 1" );
-		final ContentNode cubeNode = scene.addContentNode( "cube", Matrix3D.IDENTITY, cube );
+		ContentNode cubeNode = scene.addContentNode( "cube", Matrix3D.IDENTITY, cube );
 		cubeNode.setPlaneControl( createPlaneControl( cubeNode.getTransform() ) );
 
-		final Object3D cubeLeft = createCube( 0.075 / unit );
+		Object3D cubeLeft = createCube( 0.075 / unit );
 		cubeLeft.setTag( "Cube left" );
-		final ContentNode cubeLeftNode = scene.addContentNode( "cubeLeft", Matrix3D.getTransform( 0.0, 225.0, 90.0, -0.250 / unit, 0.050 / unit, 0.0 ), cubeLeft );
+		ContentNode cubeLeftNode = scene.addContentNode( "cubeLeft", Matrix3D.getTransform( 0.0, 225.0, 90.0, -0.250 / unit, 0.050 / unit, 0.0 ), cubeLeft );
 		cubeLeftNode.setPlaneControl( createPlaneControl( cubeLeftNode.getTransform() ) );
 
-		final BasicAppearance sphereAppearance = BasicAppearance.createForColor( new Color4f( 0.0f, 1.0f, 1.0f, 0.75f ) );
+		BasicAppearance sphereAppearance = BasicAppearance.createForColor( new Color4f( 0.0f, 1.0f, 1.0f, 0.75f ) );
 		sphereAppearance.setReflectionMap( new CubeMap( "maps/reflect-sky-bw" ) );
 		sphereAppearance.setReflectionMin( 0.2f );
 		sphereAppearance.setReflectionMax( 0.8f );
-		final Object3D sphere = new Sphere3D( 0.1 / unit, 20, 20, sphereAppearance );
+		Object3D sphere = new Sphere3D( 0.1 / unit, 20, 20, sphereAppearance );
 		sphere.setTag( "Sphere" );
-		final ContentNode sphereNode = scene.addContentNode( "shere", Matrix3D.getTransform( 90.0, 0.0, 315.0, 0.225 / unit, 0.0, 0.0 ), sphere );
+		ContentNode sphereNode = scene.addContentNode( "shere", Matrix3D.getTransform( 90.0, 0.0, 315.0, 0.225 / unit, 0.0, 0.0 ), sphere );
 		sphereNode.setPlaneControl( createPlaneControl( sphereNode.getTransform() ) );
 
 		addMaterialCubes( scene );
 
-		final Vector3D viewFrom = Vector3D.polarToCartesian( 1.5 / unit, -0.2 * Math.PI, 0.4 * Math.PI );
-		final Vector3D viewAt = Vector3D.ZERO;
+		Vector3D viewFrom = Vector3D.polarToCartesian( 1.5 / unit, -0.2 * Math.PI, 0.4 * Math.PI );
+		Vector3D viewAt = Vector3D.ZERO;
 
-		final View3D view = renderEngine.createView( scene );
+		View3D view = renderEngine.createView( scene );
 		view.setCameraControl( new FromToCameraControl( view, viewFrom, viewAt )
 		{
 			@Override
-			protected boolean isDragFromAroundToEvent( final ControlInputEvent event )
+			protected boolean isDragFromAroundToEvent( ControlInputEvent event )
 			{
 				return event.isMouseButton1Down();
 			}
@@ -128,38 +128,38 @@ public abstract class RenderEngineExample
 
 		view.setBackground( Background.createGradient( new Color4f( 192, 192, 192 ), new Color4f( 64, 64, 64 ), new Color4f( 255, 255, 255 ), new Color4f( 255, 255, 255 ) ) );
 
-		final Grid grid = view.getGrid();
+		Grid grid = view.getGrid();
 		grid.setEnabled( true );
 
-		final JPanel viewPanel = new JPanel( new BorderLayout() );
+		var viewPanel = new JPanel( new BorderLayout() );
 		viewPanel.add( view.getComponent(), BorderLayout.CENTER );
 		viewPanel.add( View3DPanel.createToolBar( view, Locale.ENGLISH ), BorderLayout.NORTH );
 
-		final JFrame frame = new JFrame( renderEngine.getClass() + " example" );
+		var frame = new JFrame( renderEngine.getClass() + " example" );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
 		frame.setContentPane( viewPanel );
-		final Toolkit toolkit = frame.getToolkit();
+		Toolkit toolkit = frame.getToolkit();
 		frame.setSize( 800, 600 );
 
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
 		if ( graphicsConfiguration != null )
 		{
-			final Rectangle screenBounds = graphicsConfiguration.getBounds();
-			final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+			Rectangle screenBounds = graphicsConfiguration.getBounds();
+			Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 			frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 			                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 		}
 		else
 		{
-			final Dimension screenSize = toolkit.getScreenSize();
+			Dimension screenSize = toolkit.getScreenSize();
 			frame.setLocation( ( screenSize.width - frame.getWidth() ) / 2,
 			                   ( screenSize.height - 5 - frame.getHeight() ) / 2 );
 		}
 
 		frame.setVisible( true );
 
-		final Object3D testCube = createCube( 0.075 / unit );
-		final ContentNode testCubeNode = scene.addContentNode( "banaan", Matrix3D.getTransform( 190.0, 0.0, -315.0, 0.525 / unit, 0.0, 0.0 ), testCube );
+		Object3D testCube = createCube( 0.075 / unit );
+		ContentNode testCubeNode = scene.addContentNode( "banaan", Matrix3D.getTransform( 190.0, 0.0, -315.0, 0.525 / unit, 0.0, 0.0 ), testCube );
 		testCubeNode.setPlaneControl( createPlaneControl( testCubeNode.getTransform() ) );
 /*
 
@@ -184,22 +184,22 @@ public abstract class RenderEngineExample
 		}
 */
 
-		final TextOverlay clicked = new TextOverlay();
+		var clicked = new TextOverlay();
 		clicked.setText( "Click on an object to change this text." );
 		view.addOverlay( clicked );
 
-		final ViewControlInput controlInput = view.getControlInput();
+		ViewControlInput controlInput = view.getControlInput();
 		controlInput.insertControlInputListener( new MouseControl()
 		{
 			@Override
-			public void mouseClicked( final ControlInputEvent event )
+			public void mouseClicked( ControlInputEvent event )
 			{
-				final List<Face3DIntersection> objects = event.getIntersections();
+				List<Face3DIntersection> objects = event.getIntersections();
 
-				final StringBuilder sb = new StringBuilder();
+				var sb = new StringBuilder();
 				sb.append( objects.size() );
 				sb.append( " objects under the mouse: " );
-				for ( final Face3DIntersection object : objects )
+				for ( Face3DIntersection object : objects )
 				{
 					sb.append( "  Object: " );
 					sb.append( object.getObjectID() );
@@ -213,30 +213,30 @@ public abstract class RenderEngineExample
 			}
 		} );
 
-		final Component component = view.getComponent();
+		Component component = view.getComponent();
 		component.addMouseListener( new MouseAdapter()
 		{
 			/**
 			 * Saved rendering policy setting.
 			 */
-			private RenderingPolicy _oldRenderingPolicy = null;
+			private RenderingPolicy oldRenderingPolicy = null;
 
 			@Override
-			public void mousePressed( final MouseEvent e )
+			public void mousePressed( MouseEvent e )
 			{
 				if ( SwingUtilities.isRightMouseButton( e ) )
 				{
-					_oldRenderingPolicy = view.getRenderingPolicy();
+					oldRenderingPolicy = view.getRenderingPolicy();
 					view.setRenderingPolicy( RenderingPolicy.WIREFRAME );
 				}
 			}
 
 			@Override
-			public void mouseReleased( final MouseEvent e )
+			public void mouseReleased( MouseEvent e )
 			{
 				if ( SwingUtilities.isRightMouseButton( e ) )
 				{
-					view.setRenderingPolicy( _oldRenderingPolicy );
+					view.setRenderingPolicy( oldRenderingPolicy );
 				}
 			}
 		} );
@@ -251,12 +251,12 @@ public abstract class RenderEngineExample
 	 */
 	public static SkyBox3D createSkyBox()
 	{
-		final Appearance north = BasicAppearance.createForColor( Color4.LIGHT_GRAY );
-		final Appearance east = BasicAppearance.createForColor( Color4.GRAY );
-		final Appearance south = BasicAppearance.createForColor( Color4.DARK_GRAY );
-		final Appearance west = BasicAppearance.createForColor( Color4.GRAY );
-		final Appearance ceiling = BasicAppearance.createForColor( new Color4f( 0xffc0e0ff ) ); // 'sky blue'
-		final Appearance floor = BasicAppearance.createForColor( new Color4f( 0xff806040 ) ); // 'dirt brown'
+		Appearance north = BasicAppearance.createForColor( Color4.LIGHT_GRAY );
+		Appearance east = BasicAppearance.createForColor( Color4.GRAY );
+		Appearance south = BasicAppearance.createForColor( Color4.DARK_GRAY );
+		Appearance west = BasicAppearance.createForColor( Color4.GRAY );
+		Appearance ceiling = BasicAppearance.createForColor( new Color4f( 0xffc0e0ff ) ); // 'sky blue'
+		Appearance floor = BasicAppearance.createForColor( new Color4f( 0xff806040 ) ); // 'dirt brown'
 
 		return new SkyBox3D( north, east, south, west, ceiling, floor );
 	}
@@ -286,15 +286,15 @@ public abstract class RenderEngineExample
 	 *
 	 * @return Cube 3D object.
 	 */
-	public static Object3D createCube( final double size )
+	public static Object3D createCube( double size )
 	{
-		final Appearance red = BasicAppearance.createForColor( new Color4f( 0xC0FF0000 ) );
-		final Appearance magenta = BasicAppearance.createForColor( new Color4f( 0xC0FF00FF ) );
-		final Appearance blue = BasicAppearance.createForColor( new Color4f( 0xC00000FF ) );
-		final Appearance cyan = BasicAppearance.createForColor( new Color4f( 0xC000FFFF ) );
-		final Appearance green = BasicAppearance.createForColor( new Color4f( 0xC000FF00 ) );
-		final Appearance yellow = BasicAppearance.createForColor( new Color4f( 0xC0FFFF00 ) );
-		final BoxUVMap uvMap = new BoxUVMap( size );
+		Appearance red = BasicAppearance.createForColor( new Color4f( 0xC0FF0000 ) );
+		Appearance magenta = BasicAppearance.createForColor( new Color4f( 0xC0FF00FF ) );
+		Appearance blue = BasicAppearance.createForColor( new Color4f( 0xC00000FF ) );
+		Appearance cyan = BasicAppearance.createForColor( new Color4f( 0xC000FFFF ) );
+		Appearance green = BasicAppearance.createForColor( new Color4f( 0xC000FF00 ) );
+		Appearance yellow = BasicAppearance.createForColor( new Color4f( 0xC0FFFF00 ) );
+		var uvMap = new BoxUVMap( size );
 		return new Box3D( -size, -size, -size, size * 2.0, size * 2.0, size * 2.0, cyan, uvMap, magenta, uvMap, blue, uvMap, yellow, uvMap, red, uvMap, green, uvMap, false );
 	}
 
@@ -305,25 +305,25 @@ public abstract class RenderEngineExample
 	 *
 	 * @return Plane control.
 	 */
-	public static PlaneControl createPlaneControl( final Matrix3D plane2wcs )
+	public static PlaneControl createPlaneControl( Matrix3D plane2wcs )
 	{
 		return new PlaneMoveControl( plane2wcs, true )
 		{
 			@Override
-			public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsPoint )
+			public boolean mousePressed( ControlInputEvent event, ContentNode contentNode, Vector3D wcsPoint )
 			{
-				final boolean result = super.mousePressed( event, contentNode, wcsPoint );
+				boolean result = super.mousePressed( event, contentNode, wcsPoint );
 
 				if ( result )
 				{
-					final ViewControlInput controlInput = event.getSource();
-					final View3D view = controlInput.getView();
+					ViewControlInput controlInput = event.getSource();
+					View3D view = controlInput.getView();
 
-					final Matrix3D plane2wcs = getPlane2Wcs();
-					final Matrix3D node2world = contentNode.getTransform();
-					final Matrix3D grid2wcs = plane2wcs.setTranslation( node2world.xo, node2world.yo, node2world.zo );
+					Matrix3D plane2wcs = getPlane2Wcs();
+					Matrix3D node2world = contentNode.getTransform();
+					Matrix3D grid2wcs = plane2wcs.setTranslation( node2world.xo, node2world.yo, node2world.zo );
 
-					final Grid grid = view.getGrid();
+					Grid grid = view.getGrid();
 					grid.setGrid2wcs( grid2wcs );
 					contentNode.setAlternate( true );
 				}
@@ -332,14 +332,14 @@ public abstract class RenderEngineExample
 			}
 
 			@Override
-			public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsPoint )
+			public void mouseReleased( ControlInputEvent event, ContentNode contentNode, Vector3D wcsPoint )
 			{
 				super.mouseReleased( event, contentNode, wcsPoint );
 
-				final ViewControlInput controlInput = event.getSource();
-				final View3D view = controlInput.getView();
+				ViewControlInput controlInput = event.getSource();
+				View3D view = controlInput.getView();
 
-				final Grid grid = view.getGrid();
+				Grid grid = view.getGrid();
 				grid.setGrid2wcs( Matrix3D.IDENTITY );
 				contentNode.setAlternate( false );
 			}
@@ -355,14 +355,14 @@ public abstract class RenderEngineExample
 		/**
 		 * Text.
 		 */
-		private String _text;
+		private String text;
 
 		/**
 		 * Construct overlay painter.
 		 */
 		private TextOverlay()
 		{
-			_text = null;
+			text = null;
 		}
 
 		/**
@@ -370,27 +370,27 @@ public abstract class RenderEngineExample
 		 *
 		 * @param text Text to paint.
 		 */
-		public void setText( final String text )
+		public void setText( String text )
 		{
-			_text = text;
+			this.text = text;
 		}
 
-		public void addView( final View3D view )
-		{
-		}
-
-		public void removeView( final View3D view )
+		public void addView( View3D view )
 		{
 		}
 
-		public void paintOverlay( final View3D view, final Graphics2D g2 )
+		public void removeView( View3D view )
 		{
-			final String text = _text;
+		}
+
+		public void paintOverlay( View3D view, Graphics2D g2 )
+		{
+			String text = this.text;
 			if ( ( text != null ) && !text.isEmpty() )
 			{
-				final FontMetrics metrics = g2.getFontMetrics();
-				final Component component = view.getComponent();
-				final int y = component.getHeight() * 3 / 4;
+				FontMetrics metrics = g2.getFontMetrics();
+				Component component = view.getComponent();
+				int y = component.getHeight() * 3 / 4;
 				g2.setColor( new Color( 0x80000000, true ) );
 				g2.fillRect( 0, y - metrics.getHeight() / 2, component.getWidth(), 2 * metrics.getHeight() );
 				g2.setColor( Color.WHITE );
@@ -404,9 +404,9 @@ public abstract class RenderEngineExample
 	 *
 	 * @param scene Scene to add the cubes to.
 	 */
-	private static void addMaterialCubes( final Scene scene )
+	private static void addMaterialCubes( Scene scene )
 	{
-		final String[] textures =
+		String[] textures =
 		{
 		"EG_F005",
 		"EG_F007",
@@ -706,10 +706,10 @@ public abstract class RenderEngineExample
 		"PF_R5008"
 		};
 
-		final double boxSize = 100.0;
+		double boxSize = 100.0;
 		for ( int i = 0; i < Math.min( 100, textures.length ) / 6; i++ )
 		{
-			final Box3D box = new Box3D( boxSize, boxSize, boxSize,
+			var box = new Box3D( boxSize, boxSize, boxSize,
 			                             new BoxUVMap( 1.0 / boxSize ),
 			                             createAppearance( textures[ i * 6 ] ),
 			                             createAppearance( textures[ i * 6 + 1 ] ),
@@ -718,7 +718,7 @@ public abstract class RenderEngineExample
 			                             createAppearance( textures[ i * 6 + 4 ] ),
 			                             createAppearance( textures[ i * 6 + 5 ] ) );
 
-			final Matrix3D matrix = Matrix3D.getTranslation( 1.1 * boxSize * (double)( i % 10 - 5 ), 100.0, 1.1 * boxSize * (double)( i / 10 ) );
+			Matrix3D matrix = Matrix3D.getTranslation( 1.1 * boxSize * (double)( i % 10 - 5 ), 100.0, 1.1 * boxSize * (double)( i / 10 ) );
 
 			scene.addContentNode( "texture-box-" + i, matrix, box );
 		}
@@ -731,9 +731,9 @@ public abstract class RenderEngineExample
 	 *
 	 * @return Created appearance.
 	 */
-	private static Appearance createAppearance( final String texture )
+	private static Appearance createAppearance( String texture )
 	{
-		final BasicAppearance result = new BasicAppearance();
+		var result = new BasicAppearance();
 		result.setAmbientColor( new Color4f( 0.3f, 0.3f, 0.3f ) );
 		result.setDiffuseColor( Color4.WHITE );
 		result.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );

@@ -36,7 +36,7 @@ implements TextureLibrary
 {
 	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public BufferedImage loadImage( @NotNull TextureMap textureMap )
 	throws IOException
 	{
 		System.out.println( "DebugTextureLibrary.loadImage( " + textureMap.getName() + " )" );
@@ -45,7 +45,7 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public InputStream openImageStream( @NotNull TextureMap textureMap )
 	throws IOException
 	{
 		System.out.println( "DebugTextureLibrary.openImageStream( " + textureMap.getName() + " )" );
@@ -54,7 +54,7 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public File getFile( @NotNull TextureMap textureMap )
 	{
 		System.out.println( "DebugTextureLibrary.getFile( " + textureMap.getName() + " )" );
 		return null;
@@ -62,7 +62,7 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public URL getUrl( @NotNull TextureMap textureMap )
 	{
 		System.out.println( "DebugTextureLibrary.getUrl( " + textureMap.getName() + " )" );
 		return null;

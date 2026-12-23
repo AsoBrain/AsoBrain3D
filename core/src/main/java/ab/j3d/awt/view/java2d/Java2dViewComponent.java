@@ -47,16 +47,16 @@ class Java2dViewComponent
 	/**
 	 * View that is rendered.
 	 */
-	private final Java2dView _view;
+	private final Java2dView view;
 
 	/**
 	 * Construct view component.
 	 *
 	 * @param   view    View that is rendered.
 	 */
-	Java2dViewComponent( final Java2dView view )
+	Java2dViewComponent( Java2dView view )
 	{
-		_view = view;
+		this.view = view;
 		setDoubleBuffered( true );
 	}
 
@@ -73,45 +73,44 @@ class Java2dViewComponent
 	}
 
 	@Override
-	public void paintComponent( final Graphics g )
+	public void paintComponent( Graphics g )
 	{
-		final Java2dView view = _view;
-		final Scene scene = view.getScene();
+		Scene scene = view.getScene();
 
 		/* Setup initial style and apply style filters to this view. */
-		final RenderStyle defaultStyle = new RenderStyle();
-		final Collection<RenderStyleFilter> styleFilters = view.getRenderStyleFilters();
-		final RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters , view );
+		var defaultStyle = new RenderStyle();
+		Collection<RenderStyleFilter> styleFilters = view.getRenderStyleFilters();
+		RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters , view );
 
-		final Map<Node3D,RenderStyle> nodeStyles = new HashMap<Node3D, RenderStyle>( );
+		Map<Node3D,RenderStyle> nodeStyles = new HashMap<Node3D, RenderStyle>( );
 		scene.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( @NotNull Node3DPath path )
 			{
-				final Node3D node = path.getNode();
+				Node3D node = path.getNode();
 
-				final Node3DPath parentPath = path.getParent();
-				final RenderStyle parentStyle = ( parentPath != null ) ? nodeStyles.get( parentPath.getNode() ) : viewStyle;
+				Node3DPath parentPath = path.getParent();
+				RenderStyle parentStyle = ( parentPath != null ) ? nodeStyles.get( parentPath.getNode() ) : viewStyle;
 
-				final RenderStyle nodeStyle = parentStyle.applyFilters( styleFilters, node );
+				RenderStyle nodeStyle = parentStyle.applyFilters( styleFilters, node );
 				nodeStyles.put( node, nodeStyle );
 				return true;
 			}
 		} );
 
-		final Matrix3D view2scene = view.getView2Scene();
-		final Vector3D viewPoint  = view2scene.getTranslation();
-		final Matrix3D scene2view = view.getScene2View();
-		final Projector projector = view.getProjector();
+		Matrix3D view2scene = view.getView2Scene();
+		Vector3D viewPoint  = view2scene.getTranslation();
+		Matrix3D scene2view = view.getScene2View();
+		Projector projector = view.getProjector();
 
-		final Insets insets = getInsets();
-		final int componentWidth = getWidth();
-		final int imageWidth = componentWidth - insets.left - insets.right;
-		final int componentHeight = getHeight();
-		final int imageHeight = componentHeight - insets.top - insets.bottom;
+		Insets insets = getInsets();
+		int componentWidth = getWidth();
+		int imageWidth = componentWidth - insets.left - insets.right;
+		int componentHeight = getHeight();
+		int imageHeight = componentHeight - insets.top - insets.bottom;
 
-		final BSPTree bspTree = view.getBspTree();
-		final RenderedPolygon[] renderQueue = bspTree.getRenderQueue( viewPoint, projector, scene2view, viewStyle.isBackfaceCullingEnabled(), true );
+		BSPTree bspTree = view.getBspTree();
+		RenderedPolygon[] renderQueue = bspTree.getRenderQueue( viewPoint, projector, scene2view, viewStyle.isBackfaceCullingEnabled(), true );
 
 		if ( isOpaque() )
 		{
@@ -119,11 +118,11 @@ class Java2dViewComponent
 			g.fillRect( 0, 0, componentWidth, componentHeight );
 		}
 
-		final Graphics2D g2d = (Graphics2D)g.create( insets.left, insets.top, imageWidth, imageHeight );
+		Graphics2D g2d = (Graphics2D)g.create( insets.left, insets.top, imageWidth, imageHeight );
 
-		for ( final RenderedPolygon polygon : renderQueue )
+		for ( RenderedPolygon polygon : renderQueue )
 		{
-			final RenderStyle renderStyle = nodeStyles.get( polygon._object );
+			RenderStyle renderStyle = nodeStyles.get( polygon.object );
 			if ( renderStyle != null )
 			{
 				paintPolygon( g2d, polygon, renderStyle );
@@ -142,25 +141,25 @@ class Java2dViewComponent
 	 * @param   polygon         Polygon to paint.
 	 * @param   renderStyle     Render style to use.
 	 */
-	private static void paintPolygon( final Graphics2D g, final RenderedPolygon polygon, final RenderStyle renderStyle )
+	private static void paintPolygon( Graphics2D g, RenderedPolygon polygon, RenderStyle renderStyle )
 	{
-		final Object antiAliasingValue = g.getRenderingHint( RenderingHints.KEY_ANTIALIASING );
+		Object antiAliasingValue = g.getRenderingHint( RenderingHints.KEY_ANTIALIASING );
 
-		final boolean fill = renderStyle.isMaterialEnabled() || renderStyle.isFillEnabled();
+		boolean fill = renderStyle.isMaterialEnabled() || renderStyle.isFillEnabled();
 
 		if ( fill )
 		{
-			final Appearance appearance = polygon._appearance;
+			Appearance appearance = polygon.appearance;
 
 			Color fillPaint;
 			if ( renderStyle.isMaterialEnabled() && ( appearance != null ) )
 			{
-				final Color4 diffuseColor = appearance.getDiffuseColor();
+				Color4 diffuseColor = appearance.getDiffuseColor();
 				fillPaint = new Color( diffuseColor.getRedFloat(), diffuseColor.getGreenFloat(), diffuseColor.getBlueFloat(), diffuseColor.getAlphaFloat() );
 			}
 			else
 			{
-				final Color4 fillColor = renderStyle.getFillColor();
+				Color4 fillColor = renderStyle.getFillColor();
 				fillPaint = ( fillColor != null ) ? new Color( fillColor.getRedFloat(), fillColor.getGreenFloat(), fillColor.getBlueFloat(), fillColor.getAlphaFloat() ) : null;
 			}
 
@@ -168,13 +167,13 @@ class Java2dViewComponent
 			{
 				if ( ( renderStyle.isMaterialEnabled() ? renderStyle.isMaterialLightingEnabled() : renderStyle.isFillLightingEnabled() ) )
 				{
-					final float shadeFactor = 0.5f;
+					float shadeFactor = 0.5f;
 
-					final float factor = Math.min( 1.0f, ( 1.0f - shadeFactor ) + shadeFactor * Math.abs( (float)polygon._planeNormalZ ) );
+					float factor = Math.min( 1.0f, ( 1.0f - shadeFactor ) + shadeFactor * Math.abs( (float)polygon.planeNormalZ ) );
 					if ( factor < 1.0f )
 					{
-						final Color color = fillPaint;
-						final float[] rgb = color.getRGBComponents( null );
+						Color color = fillPaint;
+						float[] rgb = color.getRGBComponents( null );
 
 						fillPaint = new Color( factor * rgb[ 0 ], factor * rgb[ 1 ], factor * rgb[ 2 ], rgb[ 3 ] );
 					}
@@ -188,7 +187,7 @@ class Java2dViewComponent
 
 		if ( renderStyle.isStrokeEnabled() )
 		{
-			final Color4 outlineColor = renderStyle.getStrokeColor();
+			Color4 outlineColor = renderStyle.getStrokeColor();
 			if ( outlineColor != null )
 			{
 				g.setRenderingHint( RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON );

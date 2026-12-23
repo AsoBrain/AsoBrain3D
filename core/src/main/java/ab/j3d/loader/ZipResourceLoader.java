@@ -35,22 +35,22 @@ public class ZipResourceLoader
 	/**
 	 * URL of ZIP file.
 	 */
-	private final URL _zipUrl;
+	private final URL zipUrl;
 
 	/**
 	 *  The zip file as binary data.
 	 */
-	private byte[] _zipData;
+	private byte[] zipData;
 
 	/**
 	 * Constructs resource loader for ZIP file.
 	 *
 	 * @param   zipUrl  URL to ZIP archive.
 	 */
-	public ZipResourceLoader( @NotNull final URL zipUrl )
+	public ZipResourceLoader( @NotNull URL zipUrl )
 	{
-		_zipUrl = zipUrl;
-		_zipData = null;
+		this.zipUrl = zipUrl;
+		zipData = null;
 	}
 
 	/**
@@ -58,23 +58,22 @@ public class ZipResourceLoader
 	 *
 	 * @param   zipData     Contents of ZIP file.
 	 */
-	public ZipResourceLoader( @NotNull final byte[] zipData )
+	public ZipResourceLoader( @NotNull byte[] zipData )
 	{
-		_zipUrl = null;
-		_zipData = zipData;
+		zipUrl = null;
+		this.zipData = zipData;
 	}
 
 	@Nullable
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
 		URL result = null;
 
-		final URL zipUrl = _zipUrl;
 		if ( ( zipUrl != null ) && ( path != null ) && !path.isEmpty() )
 		{
 			try
 			{
-				final String separator = ( path.charAt( 0 ) == '/' ) ? "!" : "!/";
+				String separator = ( path.charAt( 0 ) == '/' ) ? "!" : "!/";
 				result = new URL( "jar:" + zipUrl.toExternalForm() + separator + path );
 			}
 			catch ( MalformedURLException e )
@@ -86,15 +85,15 @@ public class ZipResourceLoader
 		return result;
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
-		final byte[] binaryData = _zipData;
+		byte[] binaryData = zipData;
 		InputStream result = null;
 		if ( ( binaryData == null ) || ( binaryData.length > 0 ) )
 		{
 			try
 			{
-				final ZipInputStream zis = getZipInputStream();
+				ZipInputStream zis = getZipInputStream();
 				try
 				{
 					for ( ZipEntry zipEntry = zis.getNextEntry(); zipEntry != null; zipEntry = zis.getNextEntry() )
@@ -134,15 +133,15 @@ public class ZipResourceLoader
 	private ZipInputStream getZipInputStream()
 		throws IOException
 	{
-		byte[] binaryData = _zipData;
+		byte[] binaryData = zipData;
 		if ( binaryData == null )
 		{
-			final ByteArrayOutputStream bos = new ByteArrayOutputStream();
+			var bos = new ByteArrayOutputStream();
 
-			final InputStream in = _zipUrl.openStream();
+			InputStream in = zipUrl.openStream();
 			try
 			{
-				final byte [] buffer = new byte[ 10240 ];
+				byte [] buffer = new byte[ 10240 ];
 				for ( int length = in.read( buffer ); length > 0; length = in.read( buffer ) )
 				{
 					bos.write( buffer, 0, length );
@@ -154,7 +153,7 @@ public class ZipResourceLoader
 			}
 
 			binaryData = bos.toByteArray();
-			_zipData = binaryData;
+			zipData = binaryData;
 		}
 
 		return new ZipInputStream( new ByteArrayInputStream( binaryData ) );

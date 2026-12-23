@@ -38,5 +38,5 @@ public interface TextureCacheListener
 	 * @param   textureCache    Texture cache that loaded the texture.
 	 * @param   textureProxy    Texture that was loaded.
 	 */
-	void textureChanged( @NotNull final TextureCache textureCache , @NotNull final TextureProxy textureProxy );
+	void textureChanged( @NotNull TextureCache textureCache , @NotNull TextureProxy textureProxy );
 }

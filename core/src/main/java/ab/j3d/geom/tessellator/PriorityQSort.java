@@ -60,7 +60,7 @@ class PriorityQSort
 
 	Comparator leq;
 
-	protected PriorityQSort( final Comparator leq )
+	protected PriorityQSort( Comparator leq )
 	{
 		heap = new PriorityQHeap( leq );
 
@@ -72,19 +72,19 @@ class PriorityQSort
 		this.leq = leq;
 	}
 
-	private static boolean lessThan( final Comparator comparator, final Object a, final Object b )
+	private static boolean lessThan( Comparator comparator, Object a, Object b )
 	{
 		return !comparator.leq( b, a );
 	}
 
-	private static boolean greaterThan( final Comparator comparator, final Object x, final Object y )
+	private static boolean greaterThan( Comparator comparator, Object x, Object y )
 	{
 		return ( !comparator.leq( x, y ) );
 	}
 
-	private static void swap( final int[] array, final int a, final int b )
+	private static void swap( int[] array, int a, int b )
 	{
-		final int tmp = array[ a ];
+		int tmp = array[ a ];
 		array[ a ] = array[ b ];
 		array[ b ] = tmp;
 	}
@@ -104,7 +104,7 @@ class PriorityQSort
 		int i;
 		int j;
 		int piv;
-		final Stack[] stack = new Stack[50];
+		Stack[] stack = new Stack[50];
 		for ( int k = 0; k < stack.length; k++ )
 		{
 			stack[ k ] = new Stack();
@@ -197,9 +197,9 @@ class PriorityQSort
 
 	/* returns LONG_MAX iff out of memory */
 	@Override
-	int pqInsert( final Object keyNew )
+	int pqInsert( Object keyNew )
 	{
-		final int curr;
+		int curr;
 
 		if ( initialized )
 		{
@@ -210,7 +210,7 @@ class PriorityQSort
 		{
 			/* If the heap overflows, double its size. */
 			max <<= 1;
-			final Object[] pqKeys = new Object[max];
+			Object[] pqKeys = new Object[max];
 			System.arraycopy( keys, 0, pqKeys, 0, keys.length );
 			keys = pqKeys;
 		}
@@ -224,8 +224,8 @@ class PriorityQSort
 	@Override
 	Object pqExtractMin()
 	{
-		final Object sortMin;
-		final Object heapMin;
+		Object sortMin;
+		Object heapMin;
 
 		if ( size == 0 )
 		{
@@ -251,8 +251,8 @@ class PriorityQSort
 	@Override
 	Object pqMinimum()
 	{
-		final Object sortMin;
-		final Object heapMin;
+		Object sortMin;
+		Object heapMin;
 
 		if ( size == 0 )
 		{

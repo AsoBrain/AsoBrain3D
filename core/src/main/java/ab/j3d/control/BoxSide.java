@@ -48,7 +48,7 @@ public abstract class BoxSide
 	/**
 	 * Color for behavior hints.
 	 */
-	private Color _hintColor = HINT_COLOR;
+	private Color hintColor = HINT_COLOR;
 
 	/**
 	 * Specifies a side of the box.
@@ -66,7 +66,7 @@ public abstract class BoxSide
 	/**
 	 * Side of the box.
 	 */
-	private final Side _side;
+	private final Side side;
 
 	/**
 	 * Defines the behavior of the side or one of its edges.
@@ -88,7 +88,7 @@ public abstract class BoxSide
 	 * Behavior of the side, excluding the edges.
 	 */
 	@NotNull
-	private Behavior _behavior = Behavior.PLANE;
+	private Behavior behavior = Behavior.PLANE;
 
 	/**
 	 * Indicates what kind of behavior is associated with a side or edge from
@@ -106,106 +106,106 @@ public abstract class BoxSide
 	/**
 	 * Hints what the behavior of this side is.
 	 */
-	private BehaviorHint _behaviorHint = BehaviorHint.NONE;
+	private BehaviorHint behaviorHint = BehaviorHint.NONE;
 
 	/**
 	 * Behavior of the edges (and corners) of the side.
 	 */
 	@NotNull
-	private Behavior _edgeBehavior = Behavior.PLANE;
+	private Behavior edgeBehavior = Behavior.PLANE;
 
 	/**
 	 * Listener for this side of the box.
 	 */
 	@Nullable
-	private BoxControlDelegate _listener = null;
+	private BoxControlDelegate listener = null;
 
 	/**
 	 * Edge on the X- side (in local plane coordinates).
 	 */
 	@NotNull
-	private BoxEdge _edgeX1 = new BoxEdge();
+	private BoxEdge edgeX1 = new BoxEdge();
 
 	/**
 	 * Edge on the X+ side (in local plane coordinates).
 	 */
 	@NotNull
-	private BoxEdge _edgeX2 = new BoxEdge();
+	private BoxEdge edgeX2 = new BoxEdge();
 
 	/**
 	 * Edge on the Y- side (in local plane coordinates).
 	 */
 	@NotNull
-	private BoxEdge _edgeY1 = new BoxEdge();
+	private BoxEdge edgeY1 = new BoxEdge();
 
 	/**
 	 * Edge on the Y+ side (in local plane coordinates).
 	 */
 	@NotNull
-	private BoxEdge _edgeY2 = new BoxEdge();
+	private BoxEdge edgeY2 = new BoxEdge();
 
 	/**
 	 * Whether the mouse is currently positioned inside the box side.
 	 */
-	private boolean _hover = false;
+	private boolean hover = false;
 
 	/**
 	 * Edge on the X- or X+ side where the mouse is currently located, if any.
 	 */
-	private BoxEdge _hoverEdgeX;
+	private BoxEdge hoverEdgeX;
 
 	/**
 	 * Edge on the Y- or Y+ side where the mouse is currently located, if any.
 	 */
-	private BoxEdge _hoverEdgeY;
+	private BoxEdge hoverEdgeY;
 
 	/**
 	 * Point in scene coordinates where the current drag operation started.
 	 */
 	@Nullable
-	private Vector3D _dragStart = null;
+	private Vector3D dragStart = null;
 
 	/**
 	 * Active transformation matrix from plane to scene coordinates.
 	 */
 	@Nullable
-	private Matrix3D _activePlane = null;
+	private Matrix3D activePlane = null;
 
 	/**
 	 * Active edge on the X- or X+ side.
 	 */
 	@Nullable
-	private BoxEdge _activeEdgeX = null;
+	private BoxEdge activeEdgeX = null;
 
 	/**
 	 * Active edge on the Y- or Y+ side.
 	 */
 	@Nullable
-	private BoxEdge _activeEdgeY = null;
+	private BoxEdge activeEdgeY = null;
 
 	/**
 	 * Color for this side of the box.
 	 */
 	@Nullable
-	private Color _color = null;
+	private Color color = null;
 
 	/**
 	 * Color for corners of the box, used where edges overlap.
 	 */
 	@Nullable
-	private Color _cornerColor = null;
+	private Color cornerColor = null;
 
 	/**
 	 * <code>true</code> for a box controlled from the inside.
 	 */
-	private boolean _insideOfBox;
+	private boolean insideOfBox;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param   side    Normal on this side of the box.
 	 */
-	protected BoxSide( @NotNull final Side side )
+	protected BoxSide( @NotNull Side side )
 	{
 		this( side, false );
 	}
@@ -216,10 +216,10 @@ public abstract class BoxSide
 	 * @param   side            Normal on this side of the box.
 	 * @param   insideOfBox     <code>true</code> for the inside of the box.
 	 */
-	protected BoxSide( @NotNull final Side side, final boolean insideOfBox )
+	protected BoxSide( @NotNull Side side, boolean insideOfBox )
 	{
-		_side = side;
-		_insideOfBox = insideOfBox;
+		this.side = side;
+		this.insideOfBox = insideOfBox;
 	}
 
 	/**
@@ -230,7 +230,7 @@ public abstract class BoxSide
 	@Nullable
 	public BoxControlDelegate getListener()
 	{
-		return _listener;
+		return listener;
 	}
 
 	/**
@@ -238,9 +238,9 @@ public abstract class BoxSide
 	 *
 	 * @param   listener    Listener to be set.
 	 */
-	public void setListener( @Nullable final BoxControlDelegate listener )
+	public void setListener( @Nullable BoxControlDelegate listener )
 	{
-		_listener = listener;
+		this.listener = listener;
 	}
 
 	/**
@@ -251,7 +251,7 @@ public abstract class BoxSide
 	@NotNull
 	public Behavior getBehavior()
 	{
-		return _behavior;
+		return behavior;
 	}
 
 	/**
@@ -259,9 +259,9 @@ public abstract class BoxSide
 	 *
 	 * @param   behavior    Dragging behavior to be set.
 	 */
-	public void setBehavior( @NotNull final Behavior behavior )
+	public void setBehavior( @NotNull Behavior behavior )
 	{
-		_behavior = behavior;
+		this.behavior = behavior;
 	}
 
 	/**
@@ -271,7 +271,7 @@ public abstract class BoxSide
 	 */
 	public BehaviorHint getBehaviorHint()
 	{
-		return _behaviorHint;
+		return behaviorHint;
 	}
 
 	/**
@@ -279,9 +279,9 @@ public abstract class BoxSide
 	 *
 	 * @param   behaviorHint    Behavior hint.
 	 */
-	public void setBehaviorHint( final BehaviorHint behaviorHint )
+	public void setBehaviorHint( BehaviorHint behaviorHint )
 	{
-		_behaviorHint = behaviorHint;
+		this.behaviorHint = behaviorHint;
 	}
 
 	/**
@@ -289,9 +289,9 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeListenerX1  Listener to be set.
 	 */
-	public void setEdgeListenerX1( final BoxControlDelegate edgeListenerX1 )
+	public void setEdgeListenerX1( BoxControlDelegate edgeListenerX1 )
 	{
-		_edgeX1.setListener( edgeListenerX1 );
+		edgeX1.setListener( edgeListenerX1 );
 	}
 
 	/**
@@ -299,9 +299,9 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeListenerX2  Listener to be set.
 	 */
-	public void setEdgeListenerX2( final BoxControlDelegate edgeListenerX2 )
+	public void setEdgeListenerX2( BoxControlDelegate edgeListenerX2 )
 	{
-		_edgeX2.setListener( edgeListenerX2 );
+		edgeX2.setListener( edgeListenerX2 );
 	}
 
 	/**
@@ -309,9 +309,9 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeListenerY1  Listener to be set.
 	 */
-	public void setEdgeListenerY1( final BoxControlDelegate edgeListenerY1 )
+	public void setEdgeListenerY1( BoxControlDelegate edgeListenerY1 )
 	{
-		_edgeY1.setListener( edgeListenerY1 );
+		edgeY1.setListener( edgeListenerY1 );
 	}
 
 	/**
@@ -319,9 +319,9 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeListenerY2  Listener to be set.
 	 */
-	public void setEdgeListenerY2( final BoxControlDelegate edgeListenerY2 )
+	public void setEdgeListenerY2( BoxControlDelegate edgeListenerY2 )
 	{
-		_edgeY2.setListener( edgeListenerY2 );
+		edgeY2.setListener( edgeListenerY2 );
 	}
 
 	/**
@@ -332,7 +332,7 @@ public abstract class BoxSide
 	@NotNull
 	public Behavior getEdgeBehavior()
 	{
-		return _edgeBehavior;
+		return edgeBehavior;
 	}
 
 	/**
@@ -340,9 +340,9 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeBehavior    Dragging behavior to be set.
 	 */
-	public void setEdgeBehavior( @NotNull final Behavior edgeBehavior )
+	public void setEdgeBehavior( @NotNull Behavior edgeBehavior )
 	{
-		_edgeBehavior = edgeBehavior;
+		this.edgeBehavior = edgeBehavior;
 	}
 
 	/**
@@ -350,12 +350,12 @@ public abstract class BoxSide
 	 *
 	 * @param   width   Width to be set.
 	 */
-	public void setEdgeWidth( final double width )
+	public void setEdgeWidth( double width )
 	{
-		_edgeX1.setWidth( width );
-		_edgeY1.setWidth( width );
-		_edgeX2.setWidth( width );
-		_edgeY2.setWidth( width );
+		edgeX1.setWidth( width );
+		edgeY1.setWidth( width );
+		edgeX2.setWidth( width );
+		edgeY2.setWidth( width );
 	}
 
 	/**
@@ -366,7 +366,7 @@ public abstract class BoxSide
 	@NotNull
 	public BoxEdge getEdgeX1()
 	{
-		return _edgeX1;
+		return edgeX1;
 	}
 
 	/**
@@ -377,7 +377,7 @@ public abstract class BoxSide
 	@NotNull
 	public BoxEdge getEdgeX2()
 	{
-		return _edgeX2;
+		return edgeX2;
 	}
 
 	/**
@@ -388,7 +388,7 @@ public abstract class BoxSide
 	@NotNull
 	public BoxEdge getEdgeY1()
 	{
-		return _edgeY1;
+		return edgeY1;
 	}
 
 	/**
@@ -399,7 +399,7 @@ public abstract class BoxSide
 	@NotNull
 	public BoxEdge getEdgeY2()
 	{
-		return _edgeY2;
+		return edgeY2;
 	}
 
 	/**
@@ -411,7 +411,7 @@ public abstract class BoxSide
 	@Nullable
 	public Color getColor()
 	{
-		return _color;
+		return color;
 	}
 
 	/**
@@ -420,9 +420,9 @@ public abstract class BoxSide
 	 * @param   color   Color of this side;
 	 *                  if <code>null</code>, the side is not painted.
 	 */
-	public void setColor( @Nullable final Color color )
+	public void setColor( @Nullable Color color )
 	{
-		_color = color;
+		this.color = color;
 	}
 
 	/**
@@ -430,12 +430,12 @@ public abstract class BoxSide
 	 *
 	 * @param   color   Color to be set.
 	 */
-	public void setEdgeColor( @Nullable final Color color )
+	public void setEdgeColor( @Nullable Color color )
 	{
-		_edgeX1.setColor( color );
-		_edgeY1.setColor( color );
-		_edgeX2.setColor( color );
-		_edgeY2.setColor( color );
+		edgeX1.setColor( color );
+		edgeY1.setColor( color );
+		edgeX2.setColor( color );
+		edgeY2.setColor( color );
 	}
 
 	/**
@@ -448,7 +448,7 @@ public abstract class BoxSide
 	@Nullable
 	public Color getCornerColor()
 	{
-		return _cornerColor;
+		return cornerColor;
 	}
 
 	/**
@@ -458,9 +458,9 @@ public abstract class BoxSide
 	 * @param   cornerColor     Corner color;
 	 *                          <code>null</code> if corners are not painted.
 	 */
-	public void setCornerColor( @Nullable final Color cornerColor )
+	public void setCornerColor( @Nullable Color cornerColor )
 	{
-		_cornerColor = cornerColor;
+		this.cornerColor = cornerColor;
 	}
 
 	/**
@@ -472,11 +472,11 @@ public abstract class BoxSide
 	{
 		Matrix3D result = Matrix3D.IDENTITY;
 
-		final Matrix3D transform = getTransform();
-		final Bounds3D bounds = getBounds();
+		Matrix3D transform = getTransform();
+		Bounds3D bounds = getBounds();
 		if ( bounds != null )
 		{
-			final Matrix3D plane = getPlaneToObject();
+			Matrix3D plane = getPlaneToObject();
 			result = plane.multiply( transform );
 		}
 
@@ -506,15 +506,15 @@ public abstract class BoxSide
 	{
 		Matrix3D result = Matrix3D.IDENTITY;
 
-		final Bounds3D bounds = getBounds();
+		Bounds3D bounds = getBounds();
 		if ( bounds != null )
 		{
-			final Vector3D min = bounds.min();
-			final Vector3D max = bounds.max();
+			Vector3D min = bounds.min();
+			Vector3D max = bounds.max();
 
-			if ( _insideOfBox )
+			if ( insideOfBox )
 			{
-				switch ( _side )
+				switch ( side )
 				{
 					default:
 					case LEFT:
@@ -551,7 +551,7 @@ public abstract class BoxSide
 			}
 			else
 			{
-				switch ( _side )
+				switch ( side )
 				{
 					default:
 					case LEFT:
@@ -601,12 +601,12 @@ public abstract class BoxSide
 	{
 		Rectangle2D result = new Rectangle();
 
-		final Bounds3D bounds = getBounds();
+		Bounds3D bounds = getBounds();
 		if ( bounds != null )
 		{
-			final Matrix3D plane = getPlaneToObject();
-			final double dx = Math.abs( plane.inverseTransformX( bounds.v1 ) - plane.inverseTransformX( bounds.v2 ) );
-			final double dy = Math.abs( plane.inverseTransformY( bounds.v1 ) - plane.inverseTransformY( bounds.v2 ) );
+			Matrix3D plane = getPlaneToObject();
+			double dx = Math.abs( plane.inverseTransformX( bounds.v1 ) - plane.inverseTransformX( bounds.v2 ) );
+			double dy = Math.abs( plane.inverseTransformY( bounds.v1 ) - plane.inverseTransformY( bounds.v2 ) );
 			result = new Rectangle2D.Double( 0.0, 0.0, dx, dy );
 		}
 
@@ -630,7 +630,7 @@ public abstract class BoxSide
 	 */
 	public boolean isEnabled()
 	{
-		return ( ( _listener != null ) && _listener.isEnabled() ) || _edgeX1.isEnabled() || _edgeX2.isEnabled() || _edgeY1.isEnabled() || _edgeY2.isEnabled();
+		return ( ( listener != null ) && listener.isEnabled() ) || edgeX1.isEnabled() || edgeX2.isEnabled() || edgeY1.isEnabled() || edgeY2.isEnabled();
 	}
 
 	/**
@@ -640,21 +640,21 @@ public abstract class BoxSide
 	 */
 	public boolean isVisible()
 	{
-		return ( ( _listener != null ) && _listener.isVisible() ) || _edgeX1.isVisible() || _edgeX2.isVisible() || _edgeY1.isVisible() || _edgeY2.isVisible();
+		return ( ( listener != null ) && listener.isVisible() ) || edgeX1.isVisible() || edgeX2.isVisible() || edgeY1.isVisible() || edgeY2.isVisible();
 	}
 
-	public Double getDepth( final Ray3D pointerRay )
+	public Double getDepth( Ray3D pointerRay )
 	{
 		Double result = null;
 
-		final Matrix3D plane2wcs = getPlane2Wcs();
-		final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), pointerRay );
+		Matrix3D plane2wcs = getPlane2Wcs();
+		Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), pointerRay );
 
 		if ( wcsPoint != null )
 		{
-			final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+			Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 //			if ( isEnabledAtPoint( planePoint ) )
-			final Rectangle2D planeBounds = getPlaneBounds();
+			Rectangle2D planeBounds = getPlaneBounds();
 			if ( planeBounds.contains( planePoint.x, planePoint.y ) )
 			{
 				result = Double.valueOf( Vector3D.dot( pointerRay.getDirection(), wcsPoint.minus( pointerRay.getOrigin() ) ) );
@@ -671,19 +671,19 @@ public abstract class BoxSide
 	 *
 	 * @return  <code>true</code> if the side is enabled at the given point.
 	 */
-	private boolean isEnabledAtPoint( final Vector3D point )
+	private boolean isEnabledAtPoint( Vector3D point )
 	{
 		boolean result = isEnabled();
 
 		if ( result )
 		{
-			final Rectangle2D bounds = getPlaneBounds();
+			Rectangle2D bounds = getPlaneBounds();
 			result = bounds.contains( point.x, point.y );
 
-			if ( result && ( ( _listener == null ) || !_listener.isEnabled() ) )
+			if ( result && ( ( listener == null ) || !listener.isEnabled() ) )
 			{
-				final BoxEdge edgeX = getEdgeX( bounds, point.x );
-				final BoxEdge edgeY = getEdgeY( bounds, point.y );
+				BoxEdge edgeX = getEdgeX( bounds, point.x );
+				BoxEdge edgeY = getEdgeY( bounds, point.y );
 
 				result = ( ( edgeX != null ) && edgeX.isEnabled() ) ||
 			             ( ( edgeY != null ) && edgeY.isEnabled() );
@@ -702,10 +702,10 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge that contains the specified point.
 	 */
-	private BoxEdge getEdgeX( final Rectangle2D bounds, final double x )
+	private BoxEdge getEdgeX( Rectangle2D bounds, double x )
 	{
-		final BoxEdge edgeX1 = _edgeX1;
-		final BoxEdge edgeX2 = _edgeX2;
+		BoxEdge edgeX1 = this.edgeX1;
+		BoxEdge edgeX2 = this.edgeX2;
 
 		BoxEdge edgeX = null;
 		if ( edgeX1.isEnabled() && ( x > bounds.getMinX() ) && ( x < bounds.getMinX() + edgeX1.getWidth() ) )
@@ -729,10 +729,10 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge that contains the specified point.
 	 */
-	private BoxEdge getEdgeY( final Rectangle2D bounds, final double y )
+	private BoxEdge getEdgeY( Rectangle2D bounds, double y )
 	{
-		final BoxEdge edgeY1 = _edgeY1;
-		final BoxEdge edgeY2 = _edgeY2;
+		BoxEdge edgeY1 = this.edgeY1;
+		BoxEdge edgeY2 = this.edgeY2;
 
 		BoxEdge edgeY = null;
 		if ( edgeY1.isEnabled() && ( y > bounds.getMinY() ) && ( y < bounds.getMinY() + edgeY1.getWidth() ) )
@@ -747,12 +747,12 @@ public abstract class BoxSide
 		return edgeY;
 	}
 
-	public void mouseMoved( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseMoved( ControlInputEvent event, ContentNode contentNode )
 	{
-		final Ray3D pointerRay = event.getPointerRay();
+		Ray3D pointerRay = event.getPointerRay();
 
-		final Matrix3D plane2wcs = getPlane2Wcs();
-		final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), pointerRay );
+		Matrix3D plane2wcs = getPlane2Wcs();
+		Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), pointerRay );
 
 		boolean hover = false;
 		BoxEdge hoverEdgeX = null;
@@ -760,8 +760,8 @@ public abstract class BoxSide
 
 		if ( wcsPoint != null )
 		{
-			final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
-			final Rectangle2D planeBounds = getPlaneBounds();
+			Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+			Rectangle2D planeBounds = getPlaneBounds();
 
 			if ( planeBounds.contains( planePoint.x, planePoint.y ) )
 			{
@@ -771,14 +771,14 @@ public abstract class BoxSide
 			}
 		}
 
-		if ( ( hover != _hover ) || ( hoverEdgeX != _hoverEdgeX ) || ( hoverEdgeY != _hoverEdgeY ) )
+		if ( ( hover != this.hover ) || ( hoverEdgeX != this.hoverEdgeX ) || ( hoverEdgeY != this.hoverEdgeY ) )
 		{
-			_hover = hover;
-			_hoverEdgeX = hoverEdgeX;
-			_hoverEdgeY = hoverEdgeY;
+			this.hover = hover;
+			this.hoverEdgeX = hoverEdgeX;
+			this.hoverEdgeY = hoverEdgeY;
 
-			final ViewControlInput source = event.getSource();
-			final View3D view = source.getView();
+			ViewControlInput source = event.getSource();
+			View3D view = source.getView();
 			view.update();
 		}
 	}
@@ -792,21 +792,21 @@ public abstract class BoxSide
 	 */
 	public boolean isHover()
 	{
-		return _hover;
+		return hover;
 	}
 
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode )
 	{
 		boolean result = false;
 
 		if ( isEnabled() && event.isMouseButton1Down() )
 		{
-			final Matrix3D plane2wcs = getPlane2Wcs();
-			final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), event.getPointerRay() );
+			Matrix3D plane2wcs = getPlane2Wcs();
+			Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), event.getPointerRay() );
 
 			if ( wcsPoint != null )
 			{
-				final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+				Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 				if ( isEnabledAtPoint( planePoint ) )
 				{
 					result = mousePressed( event, contentNode, wcsPoint, event.getScene2View() );
@@ -827,19 +827,19 @@ public abstract class BoxSide
 	 *
 	 * @return  <code>true</code> if the event should be captured.
 	 */
-	private boolean mousePressed( final ControlInputEvent event, final ContentNode node, final Vector3D wcsPoint, final Matrix3D scene2view )
+	private boolean mousePressed( ControlInputEvent event, ContentNode node, Vector3D wcsPoint, Matrix3D scene2view )
 	{
-		final Matrix3D plane2wcs = getPlane2Wcs();
-		final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
-		final Rectangle2D bounds = getPlaneBounds();
+		Matrix3D plane2wcs = getPlane2Wcs();
+		Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+		Rectangle2D bounds = getPlaneBounds();
 
-		final double x = planePoint.x;
-		final double y = planePoint.y;
+		double x = planePoint.x;
+		double y = planePoint.y;
 
-		final BoxEdge edgeX = getEdgeX( bounds, x );
-		final BoxEdge edgeY = getEdgeY( bounds, y );
+		BoxEdge edgeX = getEdgeX( bounds, x );
+		BoxEdge edgeY = getEdgeY( bounds, y );
 
-		final Behavior behavior;
+		Behavior behavior;
 		if ( ( edgeX == null ) && ( edgeY == null ) )
 		{
 			behavior = getBehavior();
@@ -849,7 +849,7 @@ public abstract class BoxSide
 			behavior = getEdgeBehavior();
 		}
 
-		final Matrix3D dragPlane;
+		Matrix3D dragPlane;
 		switch ( behavior )
 		{
 			default:
@@ -858,67 +858,67 @@ public abstract class BoxSide
 				break;
 
 			case NORMAL:
-				final Vector3D planeNormal = new Vector3D( plane2wcs.xz, plane2wcs.yz, plane2wcs.zz );
+				var planeNormal = new Vector3D( plane2wcs.xz, plane2wcs.yz, plane2wcs.zz );
 				dragPlane = calculateDragPlaneAlongLine( scene2view, wcsPoint, planeNormal );
 				break;
 		}
 
-		if ( _listener != null )
+		if ( this.listener != null )
 		{
-			_hover = true;
-			_listener.mousePressed( event, node );
+			hover = true;
+			this.listener.mousePressed( event, node );
 		}
 
 		if ( edgeX != null )
 		{
-			_hoverEdgeX = edgeX;
-			final BoxControlDelegate listener = edgeX.getListener();
+			hoverEdgeX = edgeX;
+			BoxControlDelegate listener = edgeX.getListener();
 			listener.mousePressed( event, node );
 		}
 
 		if ( edgeY != null )
 		{
-			_hoverEdgeY = edgeY;
-			final BoxControlDelegate listener = edgeY.getListener();
+			hoverEdgeY = edgeY;
+			BoxControlDelegate listener = edgeY.getListener();
 			listener.mousePressed( event, node );
 		}
 
-		_activeEdgeX = edgeX;
-		_activeEdgeY = edgeY;
-		_activePlane = dragPlane;
-		_dragStart = wcsPoint;
+		activeEdgeX = edgeX;
+		activeEdgeY = edgeY;
+		activePlane = dragPlane;
+		dragStart = wcsPoint;
 
-		return ( _listener != null ) || ( edgeX != null ) || ( edgeY != null );
+		return ( this.listener != null ) || ( edgeX != null ) || ( edgeY != null );
 	}
 
-	public boolean mouseDragged( final ControlInputEvent event, final ContentNode contentNode )
+	public boolean mouseDragged( ControlInputEvent event, ContentNode contentNode )
 	{
 		boolean result = false;
 
-		final Matrix3D plane2wcs = _activePlane;
+		Matrix3D plane2wcs = activePlane;
 		if ( plane2wcs != null )
 		{
-			final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), event.getPointerRay() );
+			Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), event.getPointerRay() );
 
 			if ( wcsPoint != null )
 			{
-				final Vector3D dragStart = _dragStart;
-				final BoxEdge edgeX = _activeEdgeX;
-				final BoxEdge edgeY = _activeEdgeY;
+				Vector3D dragStart = this.dragStart;
+				BoxEdge edgeX = activeEdgeX;
+				BoxEdge edgeY = activeEdgeY;
 
 				if ( ( edgeX == null ) && ( edgeY == null ) )
 				{
-					final BoxControlDelegate listener = _listener;
+					BoxControlDelegate listener = this.listener;
 					if ( listener != null )
 					{
-						switch ( _behavior )
+						switch ( behavior )
 						{
 							default:
 							case PLANE:
 							{
-								final Vector3D offset = wcsPoint.minus( dragStart );
-								final Matrix3D transform = getTransform();
-								final Vector3D localOffset = transform.inverseRotate( offset );
+								Vector3D offset = wcsPoint.minus( dragStart );
+								Matrix3D transform = getTransform();
+								Vector3D localOffset = transform.inverseRotate( offset );
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 								break;
@@ -926,11 +926,11 @@ public abstract class BoxSide
 
 							case NORMAL:
 							{
-								final double startX = plane2wcs.inverseTransformX( dragStart );
-								final double endX = plane2wcs.inverseTransformX( wcsPoint );
+								double startX = plane2wcs.inverseTransformX( dragStart );
+								double endX = plane2wcs.inverseTransformX( wcsPoint );
 
-								final Vector3D normal;
-								switch ( _side )
+								Vector3D normal;
+								switch ( side )
 								{
 									default:
 									case LEFT: normal = Vector3D.NEGATIVE_X_AXIS; break;
@@ -950,25 +950,25 @@ public abstract class BoxSide
 				}
 				else
 				{
-					final Matrix3D transform = contentNode.getTransform();
-					final Vector3D offset = wcsPoint.minus( dragStart );
-					final Vector3D localOffset = transform.inverseRotate( offset );
+					Matrix3D transform = contentNode.getTransform();
+					Vector3D offset = wcsPoint.minus( dragStart );
+					Vector3D localOffset = transform.inverseRotate( offset );
 
-					switch ( _edgeBehavior )
+					switch ( edgeBehavior )
 					{
 						default:
 						case PLANE:
 						{
 							if ( edgeX != null )
 							{
-								final BoxControlDelegate listener = edgeX.getListener();
+								BoxControlDelegate listener = edgeX.getListener();
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
 
 							if ( edgeY != null )
 							{
-								final BoxControlDelegate listener = edgeY.getListener();
+								BoxControlDelegate listener = edgeY.getListener();
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
@@ -979,14 +979,14 @@ public abstract class BoxSide
 						{
 							if ( edgeX != null )
 							{
-								final BoxControlDelegate listener = edgeX.getListener();
+								BoxControlDelegate listener = edgeX.getListener();
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
 
 							if ( edgeY != null )
 							{
-								final BoxControlDelegate listener = edgeY.getListener();
+								BoxControlDelegate listener = edgeY.getListener();
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
@@ -1000,16 +1000,16 @@ public abstract class BoxSide
 		return result;
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseReleased( ControlInputEvent event, ContentNode contentNode )
 	{
-		if ( _activePlane != null )
+		if ( activePlane != null )
 		{
-			final BoxEdge edgeY = _activeEdgeY;
-			final BoxEdge edgeX = _activeEdgeX;
+			BoxEdge edgeY = activeEdgeY;
+			BoxEdge edgeX = activeEdgeX;
 
 			if ( ( edgeX == null ) && ( edgeY == null ) )
 			{
-				final BoxControlDelegate listener = _listener;
+				BoxControlDelegate listener = this.listener;
 				if ( listener != null )
 				{
 					listener.mouseReleased( event, contentNode );
@@ -1019,7 +1019,7 @@ public abstract class BoxSide
 			{
 				if ( ( edgeX != null ) && edgeX.isEnabled() )
 				{
-					final BoxControlDelegate listener = edgeX.getListener();
+					BoxControlDelegate listener = edgeX.getListener();
 					if ( listener != null )
 					{
 						listener.mouseReleased( event, contentNode );
@@ -1028,7 +1028,7 @@ public abstract class BoxSide
 
 				if ( ( edgeY != null ) && edgeY.isEnabled() )
 				{
-					final BoxControlDelegate listener = edgeY.getListener();
+					BoxControlDelegate listener = edgeY.getListener();
 					if ( listener != null )
 					{
 						listener.mouseReleased( event, contentNode );
@@ -1038,38 +1038,38 @@ public abstract class BoxSide
 		}
 	}
 
-	public void mouseEntered( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseEntered( ControlInputEvent event, ContentNode contentNode )
 	{
 	}
 
-	public void mouseExited( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseExited( ControlInputEvent event, ContentNode contentNode )
 	{
-		if ( _hover || ( _hoverEdgeX != null ) || ( _hoverEdgeY != null ) )
+		if ( hover || ( hoverEdgeX != null ) || ( hoverEdgeY != null ) )
 		{
-			_hover = false;
-			_hoverEdgeX = null;
-			_hoverEdgeY = null;
+			hover = false;
+			hoverEdgeX = null;
+			hoverEdgeY = null;
 
-			final ViewControlInput source = event.getSource();
-			final View3D view = source.getView();
+			ViewControlInput source = event.getSource();
+			View3D view = source.getView();
 			view.update();
 		}
 	}
 
-	public void paintOverlay( final View3D view, final Graphics2D g )
+	public void paintOverlay( View3D view, Graphics2D g )
 	{
 		if ( isVisible() )
 		{
-			final Rectangle2D bounds = getPlaneBounds();
+			Rectangle2D bounds = getPlaneBounds();
 
-			final Matrix3D scene2view = view.getScene2View();
-			final Matrix3D plane2wcs = getPlane2Wcs();
-			final Matrix3D plane2view = plane2wcs.multiply( scene2view );
-			final Projector projector = view.getProjector();
+			Matrix3D scene2view = view.getScene2View();
+			Matrix3D plane2wcs = getPlane2Wcs();
+			Matrix3D plane2view = plane2wcs.multiply( scene2view );
+			Projector projector = view.getProjector();
 
 			if ( isVisible( plane2view, bounds, projector ) )
 			{
-				final PlanarGraphics2D planarGraphics = new PlanarGraphics2D( g, plane2view, projector );
+				var planarGraphics = new PlanarGraphics2D( g, plane2view, projector );
 				paintPlane( planarGraphics, bounds );
 				paintBehaviorHints( view, g, planarGraphics, bounds );
 				planarGraphics.dispose();
@@ -1083,18 +1083,18 @@ public abstract class BoxSide
 	 * @param   planarGraphics  Planar graphics to paint to.
 	 * @param   bounds          Bounds of the side.
 	 */
-	protected void paintPlane( final PlanarGraphics2D planarGraphics, final Rectangle2D bounds )
+	protected void paintPlane( PlanarGraphics2D planarGraphics, Rectangle2D bounds )
 	{
-		if ( _color != null )
+		if ( color != null )
 		{
-			planarGraphics.setColor( _color );
+			planarGraphics.setColor( color );
 			planarGraphics.fill( new Rectangle2D.Double( bounds.getMinX(), bounds.getMinY(), bounds.getWidth(), bounds.getHeight() ) );
 		}
 
-		final BoxEdge edgeX1 = _edgeX1;
-		final BoxEdge edgeX2 = _edgeX2;
-		final BoxEdge edgeY1 = _edgeY1;
-		final BoxEdge edgeY2 = _edgeY2;
+		BoxEdge edgeX1 = this.edgeX1;
+		BoxEdge edgeX2 = this.edgeX2;
+		BoxEdge edgeY1 = this.edgeY1;
+		BoxEdge edgeY2 = this.edgeY2;
 
 		if ( edgeX1.isVisible() && ( edgeX1.getColor() != null ) )
 		{
@@ -1120,9 +1120,9 @@ public abstract class BoxSide
 			planarGraphics.fill( new Rectangle2D.Double( bounds.getMinX(), bounds.getMaxY() - edgeY2.getWidth(), bounds.getWidth(), edgeY2.getWidth() ) );
 		}
 
-		if ( _cornerColor != null )
+		if ( cornerColor != null )
 		{
-			planarGraphics.setColor( _cornerColor );
+			planarGraphics.setColor( cornerColor );
 
 			if ( edgeX1.isVisible() && edgeY1.isVisible() )
 			{
@@ -1154,30 +1154,30 @@ public abstract class BoxSide
 	 * @param   planarGraphics  Planar graphics to paint to.
 	 * @param   bounds          Bounds of the side.
 	 */
-	private void paintBehaviorHints( final View3D view, final Graphics2D viewGraphics, final PlanarGraphics2D planarGraphics, final Rectangle2D bounds )
+	private void paintBehaviorHints( View3D view, Graphics2D viewGraphics, PlanarGraphics2D planarGraphics, Rectangle2D bounds )
 	{
-		planarGraphics.setColor( _hintColor );
+		planarGraphics.setColor( hintColor );
 
-		if ( _hover )
+		if ( hover )
 		{
-			paintBehaviorHint( view, viewGraphics, planarGraphics, _behaviorHint, bounds.getCenterX(), bounds.getCenterY() );
+			paintBehaviorHint( view, viewGraphics, planarGraphics, this.behaviorHint, bounds.getCenterX(), bounds.getCenterY() );
 		}
 
-		final BoxEdge hoverEdgeX = _hoverEdgeX;
+		BoxEdge hoverEdgeX = this.hoverEdgeX;
 		if ( hoverEdgeX != null )
 		{
-			final double width = hoverEdgeX.getWidth();
-			final double centerX = ( hoverEdgeX == _edgeX1 ) ? bounds.getMinX() + width / 2.0 : bounds.getMaxX() - width / 2.0;
-			final BehaviorHint behaviorHint = ( _edgeBehavior == Behavior.PLANE ) ? BehaviorHint.MOVE_HORIZONTAL : BehaviorHint.MOVE_NORMAL;
+			double width = hoverEdgeX.getWidth();
+			double centerX = ( hoverEdgeX == edgeX1 ) ? bounds.getMinX() + width / 2.0 : bounds.getMaxX() - width / 2.0;
+			BehaviorHint behaviorHint = ( edgeBehavior == Behavior.PLANE ) ? BehaviorHint.MOVE_HORIZONTAL : BehaviorHint.MOVE_NORMAL;
 			paintBehaviorHint( view, viewGraphics, planarGraphics, behaviorHint, centerX, bounds.getCenterY() );
 		}
 
-		final BoxEdge hoverEdgeY = _hoverEdgeY;
+		BoxEdge hoverEdgeY = this.hoverEdgeY;
 		if ( hoverEdgeY != null )
 		{
-			final double width = hoverEdgeY.getWidth();
-			final double centerY = ( hoverEdgeY == _edgeY1 ) ? bounds.getMinY() + width / 2.0 : bounds.getMaxY() - width / 2.0;
-			final BehaviorHint behaviorHint = ( _edgeBehavior == Behavior.PLANE ) ? BehaviorHint.MOVE_VERTICAL : BehaviorHint.MOVE_NORMAL;
+			double width = hoverEdgeY.getWidth();
+			double centerY = ( hoverEdgeY == edgeY1 ) ? bounds.getMinY() + width / 2.0 : bounds.getMaxY() - width / 2.0;
+			BehaviorHint behaviorHint = ( edgeBehavior == Behavior.PLANE ) ? BehaviorHint.MOVE_VERTICAL : BehaviorHint.MOVE_NORMAL;
 			paintBehaviorHint( view, viewGraphics, planarGraphics, behaviorHint, bounds.getCenterX(), centerY );
 		}
 	}
@@ -1192,17 +1192,17 @@ public abstract class BoxSide
 	 * @param   centerX         Center along the plane's X-axis.
 	 * @param   centerY         Center along the plane's Y-axis.
 	 */
-	private void paintBehaviorHint( final View3D view, final Graphics2D viewGraphics, final PlanarGraphics2D planarGraphics, final BehaviorHint behaviorHint, final double centerX, final double centerY )
+	private void paintBehaviorHint( View3D view, Graphics2D viewGraphics, PlanarGraphics2D planarGraphics, BehaviorHint behaviorHint, double centerX, double centerY )
 	{
 		if ( ( behaviorHint == BehaviorHint.MOVE_PLANE ) ||
 		     ( behaviorHint == BehaviorHint.MOVE_HORIZONTAL ) )
 		{
-			final double size = 40.0;
-			final double outside = 50.0;
-			final double inside = outside - 0.5 * size;
+			double size = 40.0;
+			double outside = 50.0;
+			double inside = outside - 0.5 * size;
 
 			{
-				final Path2D.Double triangle = new Path2D.Double();
+				var triangle = new Path2D.Double();
 				triangle.moveTo( centerX - inside, centerY - 0.5 * size );
 				triangle.lineTo( centerX - outside, centerY );
 				triangle.lineTo( centerX - inside, centerY + 0.5 * size );
@@ -1210,7 +1210,7 @@ public abstract class BoxSide
 				planarGraphics.fill( triangle );
 			}
 			{
-				final Path2D.Double triangle = new Path2D.Double();
+				var triangle = new Path2D.Double();
 				triangle.moveTo( centerX + inside, centerY - 0.5 * size );
 				triangle.lineTo( centerX + outside, centerY );
 				triangle.lineTo( centerX + inside, centerY + 0.5 * size );
@@ -1222,12 +1222,12 @@ public abstract class BoxSide
 		if ( ( behaviorHint == BehaviorHint.MOVE_PLANE ) ||
 		     ( behaviorHint == BehaviorHint.MOVE_VERTICAL ) )
 		{
-			final double size = 40.0;
-			final double outside = 50.0;
-			final double inside = outside - 0.5 * size;
+			double size = 40.0;
+			double outside = 50.0;
+			double inside = outside - 0.5 * size;
 
 			{
-				final Path2D.Double triangle = new Path2D.Double();
+				var triangle = new Path2D.Double();
 				triangle.moveTo( centerX - 0.5 * size, centerY - inside );
 				triangle.lineTo( centerX, centerY - outside );
 				triangle.lineTo( centerX + 0.5 * size, centerY - inside );
@@ -1235,7 +1235,7 @@ public abstract class BoxSide
 				planarGraphics.fill( triangle );
 			}
 			{
-				final Path2D.Double triangle = new Path2D.Double();
+				var triangle = new Path2D.Double();
 				triangle.moveTo( centerX - 0.5 * size, centerY + inside );
 				triangle.lineTo( centerX, centerY + outside );
 				triangle.lineTo( centerX + 0.5 * size, centerY + inside );
@@ -1246,15 +1246,15 @@ public abstract class BoxSide
 
 		if ( behaviorHint == BehaviorHint.MOVE_NORMAL )
 		{
-			final Matrix3D scene2view = view.getScene2View();
-			final Matrix3D plane2wcs = getPlane2Wcs();
-			final Matrix3D plane2view = plane2wcs.multiply( scene2view );
-			final Projector projector = view.getProjector();
-			final double[] point = new double[ 2 ];
+			Matrix3D scene2view = view.getScene2View();
+			Matrix3D plane2wcs = getPlane2Wcs();
+			Matrix3D plane2view = plane2wcs.multiply( scene2view );
+			Projector projector = view.getProjector();
+			double[] point = new double[ 2 ];
 
-			final double size = 60.0;
+			double size = 60.0;
 			{
-				final Path2D.Double triangle = new Path2D.Double();
+				var triangle = new Path2D.Double();
 				projector.project( point, 0, plane2view.transform( centerX - 0.5 * size, centerY, 0.0 ) );
 				triangle.moveTo( point[ 0 ], point[ 1 ] );
 				projector.project( point, 0, plane2view.transform( centerX, centerY, 0.5 * size ) );
@@ -1294,18 +1294,18 @@ public abstract class BoxSide
 		}
 	}
 
-	public void addView( final View3D view )
+	public void addView( View3D view )
 	{
 	}
 
-	public void removeView( final View3D view )
+	public void removeView( View3D view )
 	{
 	}
 
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[listener=" + _listener + ",behaviorHint=" + _behaviorHint + "]";
+		return super.toString() + "[listener=" + listener + ",behaviorHint=" + behaviorHint + "]";
 	}
 
 	/**
@@ -1317,12 +1317,12 @@ public abstract class BoxSide
 	 *
 	 * @return  <code>true</code> if the plane is front-facing.
 	 */
-	private static boolean isVisible( final Matrix3D plane2view, final Rectangle2D bounds, final Projector projector )
+	private static boolean isVisible( Matrix3D plane2view, Rectangle2D bounds, Projector projector )
 	{
-		final Vector3D v1 = plane2view.transform( bounds.getMinX(), bounds.getMinY(), 0.0 );
-		final Vector3D v2 = plane2view.transform( bounds.getMaxX(), bounds.getMinY(), 0.0 );
-		final Vector3D v3 = plane2view.transform( bounds.getMinX(), bounds.getMaxY(), 0.0 );
-		final Vector3D v4 = plane2view.transform( bounds.getMaxX(), bounds.getMaxY(), 0.0 );
+		Vector3D v1 = plane2view.transform( bounds.getMinX(), bounds.getMinY(), 0.0 );
+		Vector3D v2 = plane2view.transform( bounds.getMaxX(), bounds.getMinY(), 0.0 );
+		Vector3D v3 = plane2view.transform( bounds.getMinX(), bounds.getMaxY(), 0.0 );
+		Vector3D v4 = plane2view.transform( bounds.getMaxX(), bounds.getMaxY(), 0.0 );
 
 		boolean result = projector.inViewVolume( v1 ) &&
 		                 projector.inViewVolume( v2 ) &&
@@ -1331,16 +1331,16 @@ public abstract class BoxSide
 
 		if ( result )
 		{
-			final double[] projected = new double[ 6 ];
+			double[] projected = new double[ 6 ];
 			projector.project( projected, 0, v1.x, v1.y, v1.z );
 			projector.project( projected, 2, v2.x, v2.y, v2.z );
 			projector.project( projected, 4, v3.x, v3.y, v3.z );
-			final double p1x = projected[ 0 ];
-			final double p1y = projected[ 1 ];
-			final double p2x = projected[ 2 ];
-			final double p2y = projected[ 3 ];
-			final double p3x = projected[ 4 ];
-			final double p3y = projected[ 5 ];
+			double p1x = projected[ 0 ];
+			double p1y = projected[ 1 ];
+			double p2x = projected[ 2 ];
+			double p2y = projected[ 3 ];
+			double p3x = projected[ 4 ];
+			double p3y = projected[ 5 ];
 
 			result = ( ( ( p1x - p2x ) * ( p3y - p2y ) - ( p1y - p2y ) * ( p3x - p2x ) ) > 0.0 );
 		}
@@ -1360,12 +1360,12 @@ public abstract class BoxSide
 	 *
 	 * @return  Plane transform.
 	 */
-	private static Matrix3D calculateDragPlaneAlongLine( final Matrix3D scene2view, final Vector3D point, final Vector3D direction )
+	private static Matrix3D calculateDragPlaneAlongLine( Matrix3D scene2view, Vector3D point, Vector3D direction )
 	{
 		Vector3D dragPlaneY = Vector3D.cross( direction.x, direction.y, direction.z, scene2view.zx, scene2view.zy, scene2view.zz );
 		dragPlaneY = dragPlaneY.normalize();
 
-		final Vector3D dragPlaneZ = Vector3D.cross( dragPlaneY, direction );
+		Vector3D dragPlaneZ = Vector3D.cross( dragPlaneY, direction );
 
 		return new Matrix3D( direction.x, dragPlaneY.x, dragPlaneZ.x, point.x,
 		                     direction.y, dragPlaneY.y, dragPlaneZ.y, point.y,

@@ -76,17 +76,17 @@ extends Object3D
 	/**
 	 * Size of box along X-axis.
 	 */
-	private final double _dx;
+	private final double dx;
 
 	/**
 	 * Size of box along Y-axis.
 	 */
-	private final double _dy;
+	private final double dy;
 
 	/**
 	 * Size of box along Z-axis.
 	 */
-	private final double _dz;
+	private final double dz;
 
 	/**
 	 * Constructs a new box with the specified dimensions and the given appearance
@@ -102,7 +102,7 @@ extends Object3D
 	 * @throws IllegalArgumentException if {@code dx}, {@code dy} and {@code dz}
 	 * are all zero.
 	 */
-	public Box3D( final double dx, final double dy, final double dz, @Nullable final UVMap uvMap, @Nullable final Appearance appearance )
+	public Box3D( double dx, double dy, double dz, @Nullable UVMap uvMap, @Nullable Appearance appearance )
 	{
 		this( dx, dy, dz, uvMap, appearance, appearance, appearance, appearance, appearance, appearance );
 	}
@@ -126,7 +126,7 @@ extends Object3D
 	 * @throws IllegalArgumentException if {@code dx}, {@code dy} and {@code dz}
 	 * are all zero.
 	 */
-	public Box3D( final double dx, final double dy, final double dz, @Nullable final UVMap uvMap, @Nullable final Appearance frontAppearance, @Nullable final Appearance rearAppearance, @Nullable final Appearance rightAppearance, @Nullable final Appearance leftAppearance, @Nullable final Appearance topAppearance, @Nullable final Appearance bottomAppearance )
+	public Box3D( double dx, double dy, double dz, @Nullable UVMap uvMap, @Nullable Appearance frontAppearance, @Nullable Appearance rearAppearance, @Nullable Appearance rightAppearance, @Nullable Appearance leftAppearance, @Nullable Appearance topAppearance, @Nullable Appearance bottomAppearance )
 	{
 		this( dx, dy, dz, frontAppearance, uvMap, rearAppearance, uvMap, rightAppearance, uvMap, leftAppearance, uvMap, topAppearance, uvMap, bottomAppearance, uvMap );
 	}
@@ -155,7 +155,7 @@ extends Object3D
 	 * @throws IllegalArgumentException if {@code dx}, {@code dy} and {@code dz}
 	 * are all zero.
 	 */
-	public Box3D( final double dx, final double dy, final double dz, @Nullable final Appearance frontAppearance, @Nullable final UVMap frontMap, @Nullable final Appearance rearAppearance, @Nullable final UVMap rearMap, @Nullable final Appearance rightAppearance, @Nullable final UVMap rightMap, @Nullable final Appearance leftAppearance, @Nullable final UVMap leftMap, @Nullable final Appearance topAppearance, @Nullable final UVMap topMap, @Nullable final Appearance bottomAppearance, @Nullable final UVMap bottomMap )
+	public Box3D( double dx, double dy, double dz, @Nullable Appearance frontAppearance, @Nullable UVMap frontMap, @Nullable Appearance rearAppearance, @Nullable UVMap rearMap, @Nullable Appearance rightAppearance, @Nullable UVMap rightMap, @Nullable Appearance leftAppearance, @Nullable UVMap leftMap, @Nullable Appearance topAppearance, @Nullable UVMap topMap, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap )
 	{
 		this( 0.0, 0.0, 0.0, dx, dy, dz, frontAppearance, frontMap, rearAppearance, rearMap, rightAppearance, rightMap, leftAppearance, leftMap, topAppearance, topMap, bottomAppearance, bottomMap, false );
 	}
@@ -189,20 +189,20 @@ extends Object3D
 	 * @throws IllegalArgumentException if {@code dx}, {@code dy} and {@code dz}
 	 * are all zero.
 	 */
-	public Box3D( final double x, final double y, final double z, final double dx, final double dy, final double dz, @Nullable final Appearance frontAppearance, @Nullable final UVMap frontMap, @Nullable final Appearance rearAppearance, @Nullable final UVMap rearMap, @Nullable final Appearance rightAppearance, @Nullable final UVMap rightMap, @Nullable final Appearance leftAppearance, @Nullable final UVMap leftMap, @Nullable final Appearance topAppearance, @Nullable final UVMap topMap, @Nullable final Appearance bottomAppearance, @Nullable final UVMap bottomMap, final boolean flipNormals )
+	public Box3D( double x, double y, double z, double dx, double dy, double dz, @Nullable Appearance frontAppearance, @Nullable UVMap frontMap, @Nullable Appearance rearAppearance, @Nullable UVMap rearMap, @Nullable Appearance rightAppearance, @Nullable UVMap rightMap, @Nullable Appearance leftAppearance, @Nullable UVMap leftMap, @Nullable Appearance topAppearance, @Nullable UVMap topMap, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean flipNormals )
 	{
-		final boolean zeroDx = ( dx == 0.0 );
-		final boolean zeroDy = ( dy == 0.0 );
-		final boolean zeroDz = ( dz == 0.0 );
+		boolean zeroDx = ( dx == 0.0 );
+		boolean zeroDy = ( dy == 0.0 );
+		boolean zeroDz = ( dz == 0.0 );
 
 		if ( ( ( dx < 0.0 ) || ( dy < 0.0 ) || ( dz < 0.0 ) ) || ( zeroDx && zeroDy ) || ( zeroDx && zeroDz ) || ( zeroDy && zeroDz ) )
 		{
 			throw new IllegalArgumentException( "Invalid box dimensions: " + dx + " x " + dy + " x " + dz );
 		}
 
-		_dx = dx;
-		_dy = dy;
-		_dz = dz;
+		this.dx = dx;
+		this.dy = dy;
+		this.dz = dz;
 
 		if ( zeroDx )
 		{
@@ -342,17 +342,17 @@ extends Object3D
 	 * @param uvMap         UV map to use.
 	 * @param twoSided      Create two-sided face.
 	 */
-	private void addFace( final int[] vertexIndices, final Vector3D normal, @Nullable final Appearance appearance, @Nullable final UVMap uvMap, final boolean twoSided )
+	private void addFace( int[] vertexIndices, Vector3D normal, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean twoSided )
 	{
-		final List<Vector3D> vertexCoordinates = getVertexCoordinates();
+		List<Vector3D> vertexCoordinates = getVertexCoordinates();
 
-		final double planeDistance = Vector3D.dot( vertexCoordinates.get( vertexIndices[ 0 ] ), normal );
+		double planeDistance = Vector3D.dot( vertexCoordinates.get( vertexIndices[ 0 ] ), normal );
 
-		final UVGenerator uvGenerator = UVGenerator.getColorMapInstance( appearance, uvMap, normal, false );
-		final List<Vertex3D> vertices = new ArrayList<Vertex3D>( vertexIndices.length );
-		for ( final int vertexIndex : vertexIndices )
+		UVGenerator uvGenerator = UVGenerator.getColorMapInstance( appearance, uvMap, normal, false );
+		List<Vertex3D> vertices = new ArrayList<Vertex3D>( vertexIndices.length );
+		for ( int vertexIndex : vertexIndices )
 		{
-			final Vertex3D vertex = new Vertex3D( vertexCoordinates, vertexIndex );
+			var vertex = new Vertex3D( vertexCoordinates, vertexIndex );
 			uvGenerator.generate( vertex.point );
 			vertex.colorMapU = uvGenerator.getU();
 			vertex.colorMapV = uvGenerator.getV();
@@ -360,7 +360,7 @@ extends Object3D
 			vertices.add( vertex );
 		}
 
-		final FaceGroup faceGroup = getFaceGroup( appearance, false, twoSided );
+		FaceGroup faceGroup = getFaceGroup( appearance, false, twoSided );
 		faceGroup.addFace( new Face3D( normal, planeDistance, vertices, TESSELLATION ) );
 	}
 
@@ -371,7 +371,7 @@ extends Object3D
 	 */
 	public double getDX()
 	{
-		return _dx;
+		return dx;
 	}
 
 	/**
@@ -381,7 +381,7 @@ extends Object3D
 	 */
 	public double getDY()
 	{
-		return _dy;
+		return dy;
 	}
 
 	/**
@@ -391,33 +391,33 @@ extends Object3D
 	 */
 	public double getDZ()
 	{
-		return _dz;
+		return dz;
 	}
 
 	@Override
 	protected Bounds3D calculateOrientedBoundingBox()
 	{
-		return new Bounds3D( Vector3D.ZERO, new Vector3D( _dx, _dy, _dz ) );
+		return new Bounds3D( Vector3D.ZERO, new Vector3D( dx, dy, dz ) );
 	}
 
 	@Override
-	public boolean collidesWith( @NotNull final Matrix3D fromOtherToThis, @NotNull final Object3D other )
+	public boolean collidesWith( @NotNull Matrix3D fromOtherToThis, @NotNull Object3D other )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( other instanceof Box3D ) /* box vs. box */
 		{
-			final Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
-			final Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
+			Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
+			Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
 
 			result = ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) );
 		}
 		else if ( other instanceof Sphere3D ) /* box vs. sphere */
 		{
-			final Sphere3D sphere = (Sphere3D)other;
-			final double centerX = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
-			final double centerY = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
-			final double centerZ = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
+			Sphere3D sphere = (Sphere3D)other;
+			double centerX = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
+			double centerY = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
+			double centerZ = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
 			result = GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, sphere.getRadius(), 0.0, 0.0, 0.0, getDX(), getDY(), getDZ() );
 		}
 		else

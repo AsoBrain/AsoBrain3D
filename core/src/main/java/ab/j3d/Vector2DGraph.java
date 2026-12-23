@@ -32,11 +32,11 @@ public class Vector2DGraph
 	extends Graph<Vector2D>
 {
 	@Override
-	public Node<Vector2D> get( final Vector2D data )
+	public Node<Vector2D> get( Vector2D data )
 	{
 		Node<Vector2D> result = null;
 
-		for ( final Node<Vector2D> node : this )
+		for ( Node<Vector2D> node : this )
 		{
 			if ( ( data == null ) ? ( node.getData() == null ) : data.almostEquals( node.getData() ) )
 			{

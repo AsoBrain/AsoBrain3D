@@ -32,19 +32,19 @@ public class PaintableTriangle
 	/**
 	 * The TetraHedron that this triangle is part of.
 	 */
-	private final TetraHedron _hedron;
+	private final TetraHedron hedron;
 
 	/**
 	 * The face number of this triangle. Corresponds to the constant int values
 	 * <code>BOTTOM_FACE</code>, <code>BACK_FACE</code>, <code>LEFT_FACE</code>
 	 * and <code>RIGHT_FACE</code> in {@link TetraHedron}.
 	 */
-	private final int _face;
+	private final int face;
 
 	/**
 	 * The length of all edges in this triangle.
 	 */
-	private double _size;
+	private double size;
 
 	/**
 	 * Construct a new PaintableTriangle.
@@ -53,11 +53,11 @@ public class PaintableTriangle
 	 * @param   face    The face number of this triangle.
 	 * @param   size    The size of the edges of this triangle.
 	 */
-	public PaintableTriangle( final TetraHedron hedron, final int face, final double size )
+	public PaintableTriangle( TetraHedron hedron, int face, double size )
 	{
-		_hedron = hedron;
-		_face = face;
-		_size = size;
+		this.hedron = hedron;
+		this.face = face;
+		this.size = size;
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class PaintableTriangle
 	 */
 	public TetraHedron getTetraHedron()
 	{
-		return _hedron;
+		return hedron;
 	}
 
 	/**
@@ -79,7 +79,7 @@ public class PaintableTriangle
 	 */
 	public int getFaceNumber()
 	{
-		return _face;
+		return face;
 	}
 
 	/**
@@ -87,9 +87,9 @@ public class PaintableTriangle
 	 *
 	 * @param   size    The new size for the edges of this triangle.
 	 */
-	protected void setSize( final double size )
+	protected void setSize( double size )
 	{
-		_size = size;
+		this.size = size;
 	}
 
 	/**
@@ -99,7 +99,7 @@ public class PaintableTriangle
 	 */
 	public double getSize()
 	{
-		return _size;
+		return size;
 	}
 
 	/**
@@ -108,7 +108,7 @@ public class PaintableTriangle
 	 * @param   x   The x coordinate of where to paint.
 	 * @param   y   The y coordinate of where to paint.
 	 */
-	public void paintAt( final double x, final double y )
+	public void paintAt( double x, double y )
 	{
 		/*This method does not actually work, but that is not a priority at
 		  this moment, as long as the mechanism of clicking and painting works*/

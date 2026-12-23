@@ -33,48 +33,48 @@ import ab.j3d.*;
 class FogChunk
 	extends Chunk
 {
-	float _nearPlane;
+	float nearPlane;
 
-	float _nearDensity;
+	float nearDensity;
 
-	float _farPlane;
+	float farPlane;
 
-	float _farDensity;
+	float farDensity;
 
-	boolean _useBackGround;
+	boolean useBackGround;
 
-	Color4 _background;
+	Color4 background;
 
-	FogChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	FogChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_nearPlane = readFloat( in );
-		_nearDensity = readFloat( in );
-		_farPlane = readFloat( in );
-		_farDensity = readFloat( in );
+		nearPlane = readFloat( in );
+		nearDensity = readFloat( in );
+		farPlane = readFloat( in );
+		farDensity = readFloat( in );
 
 		super.processChunk( in, chunkType, remainingChunkBytes - 4 * 4 );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
 			case COLOR_FLOAT :
-				_background = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+				background = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				break;
 
 			case FOG_BACKGROUND :
-				_useBackGround = true;
+				useBackGround = true;
 				break;
 
 			default:

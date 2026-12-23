@@ -38,9 +38,9 @@ public class Bounds3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final @Nullable String messagePrefix, final @NotNull Bounds3D expected, final @NotNull Bounds3D actual, final double delta )
+	public static void assertEquals( @Nullable String messagePrefix, @NotNull Bounds3D expected, @NotNull Bounds3D actual, double delta )
 	{
-		final String actualPrefix = messagePrefix == null ? "" : messagePrefix + " - ";
+		String actualPrefix = messagePrefix == null ? "" : messagePrefix + " - ";
 		Vector3DTester.assertEquals( actualPrefix + "Incorrect 'v1'", expected.v1, actual.v1, delta );
 		Vector3DTester.assertEquals( actualPrefix + "Incorrect 'v2'", expected.v2, actual.v2, delta );
 	}

@@ -36,7 +36,7 @@ public class Bounds3DBuilderVisitor
 	/**
 	 * Builder of 3D bounds.
 	 */
-	private Bounds3DBuilder _builder;
+	private Bounds3DBuilder builder;
 
 	/**
 	 * Construct visitor with default builders.
@@ -51,9 +51,9 @@ public class Bounds3DBuilderVisitor
 	 *
 	 * @param   builder     Builder of 3D bounds.
 	 */
-	public Bounds3DBuilderVisitor( final Bounds3DBuilder builder )
+	public Bounds3DBuilderVisitor( Bounds3DBuilder builder )
 	{
-		_builder = builder;
+		this.builder = builder;
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class Bounds3DBuilderVisitor
 	@Nullable
 	public Bounds3D getBounds()
 	{
-		final Bounds3DBuilder builder = getBuilder();
+		Bounds3DBuilder builder = getBuilder();
 		return builder.getBounds();
 	}
 
@@ -78,7 +78,7 @@ public class Bounds3DBuilderVisitor
 	 */
 	public Bounds3DBuilder getBuilder()
 	{
-		return _builder;
+		return builder;
 	}
 
 	/**
@@ -86,18 +86,18 @@ public class Bounds3DBuilderVisitor
 	 *
 	 * @param   builder     Builder of 3D bounds.
 	 */
-	public void setBuilder( final Bounds3DBuilder builder )
+	public void setBuilder( Bounds3DBuilder builder )
 	{
-		_builder = builder;
+		this.builder = builder;
 	}
 
 	@Override
-	public boolean visitNode( @NotNull final Node3DPath path )
+	public boolean visitNode( @NotNull Node3DPath path )
 	{
-		final Node3D node = path.getNode();
+		Node3D node = path.getNode();
 		if ( node instanceof Object3D )
 		{
-			final Object3D object3d = (Object3D) node;
+			Object3D object3d = (Object3D) node;
 			object3d.addBounds( getBuilder(), path.getTransform() );
 		}
 		return true;

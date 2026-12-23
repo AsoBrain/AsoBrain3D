@@ -51,35 +51,35 @@ public class ColladaWriter
 	/**
 	 * Scene to be written.
 	 */
-	private final Scene _scene;
+	private final Scene scene;
 
 	/**
 	 * Keeps track to the last allocated ID for each prefix.
 	 */
-	private final Map<String, Integer> _idMap;
+	private final Map<String, Integer> idMap;
 
 	/**
 	 * ID of each piece of geometry to be written in the
 	 * &lt;library_geometries&gt; section.
 	 */
-	private final Map<Node3D, String> _libraryGeometry;
+	private final Map<Node3D, String> libraryGeometry;
 
 	/**
 	 * ID of each material to be written in the
 	 * <code>&lt;library_materials&gt;</code> section.
 	 */
-	private final Map<Appearance, String> _libraryMaterials;
+	private final Map<Appearance, String> libraryMaterials;
 
 	/**
 	 * ID (value) of each image (key) to be written in the
 	 * <code>&lt;library_images&gt;</code> section.
 	 */
-	private final Map<TextureMap, String> _libraryImages;
+	private final Map<TextureMap, String> libraryImages;
 
 	/**
 	 * ID of each light to be written in the {@code library_lights} section.
 	 */
-	private final Map<Light3D, String> _libraryLights;
+	private final Map<Light3D, String> libraryLights;
 
 	/**
 	 * Internet Media Type for COLLADA.
@@ -93,14 +93,14 @@ public class ColladaWriter
 	 *
 	 * @param   scene   Scene to be written.
 	 */
-	public ColladaWriter( final Scene scene )
+	public ColladaWriter( Scene scene )
 	{
-		_scene = scene;
-		_idMap = new HashMap<String, Integer>();
-		_libraryGeometry = new LinkedHashMap<Node3D, String>();
-		_libraryMaterials = new LinkedHashMap<Appearance, String>();
-		_libraryImages = new LinkedHashMap<TextureMap, String>();
-		_libraryLights = new LinkedHashMap<Light3D, String>();
+		this.scene = scene;
+		idMap = new HashMap<String, Integer>();
+		libraryGeometry = new LinkedHashMap<Node3D, String>();
+		libraryMaterials = new LinkedHashMap<Appearance, String>();
+		libraryImages = new LinkedHashMap<TextureMap, String>();
+		libraryLights = new LinkedHashMap<Light3D, String>();
 	}
 
 	/**
@@ -110,13 +110,13 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	public void write( final OutputStream out )
+	public void write( OutputStream out )
 		throws XMLException
 	{
-		final XMLWriterFactory factory = XMLWriterFactory.newInstance();
+		XMLWriterFactory factory = XMLWriterFactory.newInstance();
 		factory.setIndenting( true );
 
-		final XMLWriter writer = factory.createXMLWriter( out, "UTF-8" );
+		XMLWriter writer = factory.createXMLWriter( out, "UTF-8" );
 		write( writer );
 		writer.flush();
 	}
@@ -128,13 +128,13 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	public void write( final XMLWriter writer )
+	public void write( XMLWriter writer )
 		throws XMLException
 	{
-		_idMap.clear();
-		_libraryGeometry.clear();
-		_libraryMaterials.clear();
-		_libraryImages.clear();
+		idMap.clear();
+		libraryGeometry.clear();
+		libraryMaterials.clear();
+		libraryImages.clear();
 
 		writer.startDocument();
 
@@ -175,11 +175,11 @@ public class ColladaWriter
 	 *
 	 * @return  Created ID.
 	 */
-	protected String allocateID( @NotNull final String prefix )
+	protected String allocateID( @NotNull String prefix )
 	{
-		final Integer previous = _idMap.get( prefix );
-		final int id = ( ( previous == null ) ? 0 : previous ) + 1;
-		_idMap.put( prefix, Integer.valueOf( id ) );
+		Integer previous = idMap.get( prefix );
+		int id = ( ( previous == null ) ? 0 : previous ) + 1;
+		idMap.put( prefix, Integer.valueOf( id ) );
 		return prefix + id;
 	}
 
@@ -190,12 +190,12 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeAsset( final XMLWriter writer )
+	protected void writeAsset( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "asset" );
 
-		final String currentDateTime = DatatypeConverter.printDateTime( Calendar.getInstance() );
+		String currentDateTime = DatatypeConverter.printDateTime( Calendar.getInstance() );
 
 		writer.startTag( NS_COLLADA_1_4, "created" );
 		writer.text( currentDateTime );
@@ -207,7 +207,7 @@ public class ColladaWriter
 
 		writer.emptyTag( NS_COLLADA_1_4, "unit" );
 		writer.attribute( null, "name", "scene_unit" );
-		writer.attribute( null, "meter", DatatypeConverter.printDouble( _scene.getUnit() ) );
+		writer.attribute( null, "meter", DatatypeConverter.printDouble( scene.getUnit() ) );
 		writer.endTag( NS_COLLADA_1_4, "unit" );
 
 		writer.startTag( NS_COLLADA_1_4, "up_axis" );
@@ -224,7 +224,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryVisualScenes( final XMLWriter writer )
+	protected void writeLibraryVisualScenes( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_visual_scenes" );
@@ -239,13 +239,13 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeVisualScene( final XMLWriter writer )
+	protected void writeVisualScene( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "visual_scene" );
 		writer.attribute( null, "id", "scene" );
 
-		for ( final ContentNode contentNode : _scene.getContentNodes() )
+		for ( ContentNode contentNode : scene.getContentNodes() )
 		{
 			writeNode( writer, contentNode );
 		}
@@ -261,7 +261,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeNode( final XMLWriter writer, final ContentNode contentNode )
+	protected void writeNode( XMLWriter writer, ContentNode contentNode )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "node" );
@@ -285,12 +285,12 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeNode( final XMLWriter writer, final Node3D node )
+	protected void writeNode( XMLWriter writer, Node3D node )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "node" );
 
-		final Object tag = node.getTag();
+		Object tag = node.getTag();
 		if ( tag != null )
 		{
 			writer.attribute( null, "name", convertToNCName( String.valueOf( tag ) ) );
@@ -298,11 +298,11 @@ public class ColladaWriter
 
 		if ( node instanceof Object3D )
 		{
-			String geometryID = _libraryGeometry.get( node );
+			String geometryID = libraryGeometry.get( node );
 			if ( geometryID == null )
 			{
 				geometryID = allocateID();
-				_libraryGeometry.put( node, geometryID );
+				libraryGeometry.put( node, geometryID );
 			}
 
 			writer.startTag( NS_COLLADA_1_4, "instance_geometry" );
@@ -311,13 +311,13 @@ public class ColladaWriter
 			writer.startTag( NS_COLLADA_1_4, "bind_material" );
 			writer.startTag( NS_COLLADA_1_4, "technique_common" );
 
-			final Set<String> boundMaterials = new HashSet<String>();
+			Set<String> boundMaterials = new HashSet<String>();
 
-			final Object3D mesh = (Object3D)node;
-			for ( final FaceGroup faceGroup : mesh.getFaceGroups() )
+			Object3D mesh = (Object3D)node;
+			for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 			{
-				final Appearance appearance = faceGroup.getAppearance();
-				final String materialID = getMaterialID( appearance );
+				Appearance appearance = faceGroup.getAppearance();
+				String materialID = getMaterialID( appearance );
 				if ( boundMaterials.add( materialID ) )
 				{
 					writer.startTag( NS_COLLADA_1_4, "instance_material" );
@@ -362,11 +362,11 @@ public class ColladaWriter
 		}
 		else if ( node instanceof Transform3D )
 		{
-			final Transform3D transform = (Transform3D)node;
+			Transform3D transform = (Transform3D)node;
 			writeMatrix( writer, transform.getTransform() );
 		}
 
-		for ( final Node3D childNode : node.getChildren() )
+		for ( Node3D childNode : node.getChildren() )
 		{
 			writeNode( writer, childNode );
 		}
@@ -382,7 +382,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeMatrix( final XMLWriter writer, final Matrix3D matrix )
+	protected void writeMatrix( XMLWriter writer, Matrix3D matrix )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "matrix" );
@@ -430,15 +430,15 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryGeometries( final XMLWriter writer )
+	protected void writeLibraryGeometries( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_geometries" );
 
-		for ( final Map.Entry<Node3D, String> entry : _libraryGeometry.entrySet() )
+		for ( Map.Entry<Node3D, String> entry : libraryGeometry.entrySet() )
 		{
-			final Node3D node = entry.getKey();
-			final String geometryID = entry.getValue();
+			Node3D node = entry.getKey();
+			String geometryID = entry.getValue();
 
 			if ( node instanceof Object3D )
 			{
@@ -462,14 +462,14 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeGeometry( final XMLWriter writer, final Object3D mesh, final String geometryID )
+	protected void writeGeometry( XMLWriter writer, Object3D mesh, String geometryID )
 		throws XMLException
 	{
 		/*
 		 * Write vertex coordinates.
 		 */
-		final String positionID = geometryID + "-position";
-		final String positionArrayID = positionID + "-array";
+		String positionID = geometryID + "-position";
+		String positionArrayID = positionID + "-array";
 
 		writer.startTag( NS_COLLADA_1_4, "geometry" );
 		writer.attribute( null, "id", geometryID );
@@ -482,7 +482,7 @@ public class ColladaWriter
 		writer.startTag( NS_COLLADA_1_4, "float_array" );
 		writer.attribute( null, "id", positionArrayID );
 		writer.attribute( null, "count", DatatypeConverter.printInt( mesh.getVertexCount() * 3 ) );
-		for ( final Vector3D position : mesh.getVertexCoordinates() )
+		for ( Vector3D position : mesh.getVertexCoordinates() )
 		{
 			writer.text( DatatypeConverter.printDouble( position.x ) );
 			writer.text( " " );
@@ -524,8 +524,8 @@ public class ColladaWriter
 		/*
 		 * Write vertex normals.
 		 */
-		final String normalID = geometryID + "-normal";
-		final String normalArrayID = normalID + "-array";
+		String normalID = geometryID + "-normal";
+		String normalArrayID = normalID + "-array";
 
 		writer.startTag( NS_COLLADA_1_4, "source" );
 		writer.attribute( null, "id", normalID );
@@ -533,22 +533,22 @@ public class ColladaWriter
 		writer.startTag( NS_COLLADA_1_4, "float_array" );
 		writer.attribute( null, "id", normalArrayID );
 
-		for ( final FaceGroup faceGroup : mesh.getFaceGroups() )
+		for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
 				globalVertexCount += face.getVertexCount();
 			}
 		}
 		writer.attribute( null, "count", DatatypeConverter.printInt( globalVertexCount * 3 ) );
 
-		for ( final FaceGroup faceGroup : mesh.getFaceGroups() )
+		for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
 				for ( int i = 0; i < face.getVertexCount(); i++ )
 				{
-					final Vector3D normal = face.getVertexNormal( i );
+					Vector3D normal = face.getVertexNormal( i );
 					writer.text( DatatypeConverter.printDouble( normal.x ) );
 					writer.text( " " );
 					writer.text( DatatypeConverter.printDouble( normal.y ) );
@@ -589,8 +589,8 @@ public class ColladaWriter
 		/*
 		 * Write texture coordinates.
 		 */
-		final String texcoordID = geometryID + "-texcoord";
-		final String texcoordArrayID = texcoordID + "-array";
+		String texcoordID = geometryID + "-texcoord";
+		String texcoordArrayID = texcoordID + "-array";
 
 		writer.startTag( NS_COLLADA_1_4, "source" );
 		writer.attribute( null, "id", texcoordID );
@@ -600,11 +600,11 @@ public class ColladaWriter
 
 		writer.attribute( null, "count", DatatypeConverter.printInt( globalVertexCount * 2 ) );
 
-		for ( final FaceGroup faceGroup : mesh.getFaceGroups() )
+		for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				for ( final Vertex3D vertex : face.getVertices() )
+				for ( Vertex3D vertex : face.getVertices() )
 				{
 					// TODO: Would be nice to avoid long lists of NaN for objects without textures.
 					writer.text( DatatypeConverter.printFloat( vertex.colorMapU ) );
@@ -640,7 +640,7 @@ public class ColladaWriter
 		/*
 		 * Define vertices.
 		 */
-		final String verticesID = geometryID + "-vertices";
+		String verticesID = geometryID + "-vertices";
 		writer.startTag( NS_COLLADA_1_4, "vertices" );
 		writer.attribute( null, "id", verticesID );
 
@@ -655,22 +655,22 @@ public class ColladaWriter
 		 * Write geometric primitives.
 		 */
 		globalVertexCount = 0;
-		for ( final FaceGroup faceGroup : mesh.getFaceGroups() )
+		for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 		{
-			final Appearance appearance = faceGroup.getAppearance();
-			final String materialID = getMaterialID( appearance );
+			Appearance appearance = faceGroup.getAppearance();
+			String materialID = getMaterialID( appearance );
 
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Tessellation tessellation = face.getTessellation();
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				Tessellation tessellation = face.getTessellation();
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
-					final String tagName;
-					final int count;
+					String tagName;
+					int count;
 
-					final int[] vertices;
+					int[] vertices;
 
-					final boolean trianglesOnly = true;
+					boolean trianglesOnly = true;
 					if ( trianglesOnly )
 					{
 						/*
@@ -750,10 +750,10 @@ public class ColladaWriter
 
 					writer.startTag( NS_COLLADA_1_4, "p" );
 
-					for ( final int vertexIndex : vertices )
+					for ( int vertexIndex : vertices )
 					{
-						final Vertex3D vertex = face.getVertex( vertexIndex );
-						final int globalVertexIndex = globalVertexCount + vertexIndex;
+						Vertex3D vertex = face.getVertex( vertexIndex );
+						int globalVertexIndex = globalVertexCount + vertexIndex;
 
 						writer.text( DatatypeConverter.printInt( vertex.vertexCoordinateIndex ) );
 						writer.text( " " );
@@ -784,15 +784,15 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryMaterials( final XMLWriter writer )
+	protected void writeLibraryMaterials( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_materials" );
 
-		for ( final Map.Entry<Appearance, String> entry : _libraryMaterials.entrySet() )
+		for ( Map.Entry<Appearance, String> entry : libraryMaterials.entrySet() )
 		{
-			final String materialID = entry.getValue();
-			final String effectID = 'e' + materialID;
+			String materialID = entry.getValue();
+			String effectID = 'e' + materialID;
 
 			writer.startTag( NS_COLLADA_1_4, "material" );
 			writer.attribute( null, "id", materialID );
@@ -815,13 +815,13 @@ public class ColladaWriter
 	 *
 	 * @return  Material ID for the given appearance.
 	 */
-	protected String getMaterialID( final Appearance appearance )
+	protected String getMaterialID( Appearance appearance )
 	{
-		String result = _libraryMaterials.get( appearance );
+		String result = libraryMaterials.get( appearance );
 		if ( result == null )
 		{
 			result = allocateID( "m" );
-			_libraryMaterials.put( appearance, result );
+			libraryMaterials.put( appearance, result );
 		}
 		return result;
 	}
@@ -834,13 +834,13 @@ public class ColladaWriter
 	 *
 	 * @return  Light ID.
 	 */
-	protected String getLightID( final Light3D light )
+	protected String getLightID( Light3D light )
 	{
-		String result = _libraryLights.get( light );
+		String result = libraryLights.get( light );
 		if ( result == null )
 		{
 			result = allocateID( "l" );
-			_libraryLights.put( light, result );
+			libraryLights.put( light, result );
 		}
 		return result;
 	}
@@ -853,27 +853,27 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryEffects( final XMLWriter writer )
+	protected void writeLibraryEffects( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_effects" );
 
-		for ( final Map.Entry<Appearance, String> entry : _libraryMaterials.entrySet() )
+		for ( Map.Entry<Appearance, String> entry : libraryMaterials.entrySet() )
 		{
-			final Appearance appearance = entry.getKey();
-			final String materialID = entry.getValue();
-			final String effectID = 'e' + materialID;
+			Appearance appearance = entry.getKey();
+			String materialID = entry.getValue();
+			String effectID = 'e' + materialID;
 
 			writer.startTag( NS_COLLADA_1_4, "effect" );
 			writer.attribute( null, "id", effectID );
 
 			writer.startTag( NS_COLLADA_1_4, "profile_COMMON" );
 
-			final Color4 ambientColor = appearance.getAmbientColor();
-			final Color4 diffuseColor = appearance.getDiffuseColor();
-			final Color4 specularColor = appearance.getSpecularColor();
-			final TextureMap colorMap = appearance.getColorMap();
-			final CubeMap reflectionMap = appearance.getReflectionMap();
+			Color4 ambientColor = appearance.getAmbientColor();
+			Color4 diffuseColor = appearance.getDiffuseColor();
+			Color4 specularColor = appearance.getSpecularColor();
+			TextureMap colorMap = appearance.getColorMap();
+			CubeMap reflectionMap = appearance.getReflectionMap();
 
 			String diffuseSamplerID = null;
 			if ( colorMap != null )
@@ -956,12 +956,12 @@ public class ColladaWriter
 	 *
 	 * @throws XMLException if there's a problem writing the XML document.
 	 */
-	protected String writeTextureSampler( final XMLWriter writer, final TextureMap image )
+	protected String writeTextureSampler( XMLWriter writer, TextureMap image )
 		throws XMLException
 	{
-		final String imageID = getImageID( image );
+		String imageID = getImageID( image );
 
-		final String surfaceID = allocateID();
+		String surfaceID = allocateID();
 		writer.startTag( NS_COLLADA_1_4, "newparam" );
 		writer.attribute( null, "sid", surfaceID );
 		writer.startTag( NS_COLLADA_1_4, "surface" );
@@ -972,7 +972,7 @@ public class ColladaWriter
 		writer.endTag( NS_COLLADA_1_4, "surface" );
 		writer.endTag( NS_COLLADA_1_4, "newparam" );
 
-		final String result = allocateID();
+		String result = allocateID();
 		writer.startTag( NS_COLLADA_1_4, "newparam" );
 		writer.attribute( null, "sid", result );
 		writer.startTag( NS_COLLADA_1_4, "sampler2D" );
@@ -993,7 +993,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeFloat( final XMLWriter writer, final float value )
+	protected void writeFloat( XMLWriter writer, float value )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "float" );
@@ -1011,7 +1011,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeFloat3( final XMLWriter writer, final float x, final float y, final float z )
+	protected void writeFloat3( XMLWriter writer, float x, float y, float z )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "float3" );
@@ -1033,7 +1033,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeColor( final XMLWriter writer, final float r, final float g, final float b )
+	protected void writeColor( XMLWriter writer, float r, float g, float b )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "color" );
@@ -1056,7 +1056,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeColor( final XMLWriter writer, final float r, final float g, final float b, final float a )
+	protected void writeColor( XMLWriter writer, float r, float g, float b, float a )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "color" );
@@ -1078,15 +1078,15 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryImages( final XMLWriter writer )
+	protected void writeLibraryImages( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_images" );
 
-		for ( final Map.Entry<TextureMap, String> entry : _libraryImages.entrySet() )
+		for ( Map.Entry<TextureMap, String> entry : libraryImages.entrySet() )
 		{
-			final TextureMap image = entry.getKey();
-			final String imageId = entry.getValue();
+			TextureMap image = entry.getKey();
+			String imageId = entry.getValue();
 
 			writeImage( writer, imageId, image );
 		}
@@ -1103,7 +1103,7 @@ public class ColladaWriter
 	 *
 	 * @throws XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeImage( final XMLWriter writer, final String imageId, final TextureMap image )
+	protected void writeImage( XMLWriter writer, String imageId, TextureMap image )
 	throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "image" );
@@ -1124,13 +1124,13 @@ public class ColladaWriter
 	 *
 	 * @return Image ID for the specified image.
 	 */
-	protected String getImageID( final TextureMap image )
+	protected String getImageID( TextureMap image )
 	{
-		String imageID = _libraryImages.get( image );
+		String imageID = libraryImages.get( image );
 		if ( imageID == null )
 		{
 			imageID = allocateID( "i" );
-			_libraryImages.put( image, imageID );
+			libraryImages.put( image, imageID );
 		}
 		return imageID;
 	}
@@ -1143,7 +1143,7 @@ public class ColladaWriter
 	 */
 	public Collection<TextureMap> getImages()
 	{
-		return _libraryImages.keySet();
+		return libraryImages.keySet();
 	}
 
 	/**
@@ -1154,20 +1154,19 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeLibraryLights( final XMLWriter writer )
+	protected void writeLibraryLights( XMLWriter writer )
 	throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "library_lights" );
 
-		for ( final Map.Entry<Light3D, String> entry : _libraryLights.entrySet() )
+		for ( Map.Entry<Light3D, String> entry : libraryLights.entrySet() )
 		{
-			final Light3D light = entry.getKey();
-			final String id = entry.getValue();
+			Light3D light = entry.getKey();
+			String id = entry.getValue();
 
 			writeLight( writer, id, light );
 		}
 
-		final Scene scene = _scene;
 		if ( scene.getAmbientRed() > 0 || scene.getAmbientGreen() > 0 || scene.getAmbientBlue() > 0 )
 		{
 			writer.startTag( NS_COLLADA_1_4, "light" );
@@ -1192,7 +1191,7 @@ public class ColladaWriter
 	 *
 	 * @throws XMLException if there's a problem writing the XML document.
 	 */
-	private void writeLight( final XMLWriter writer, final String id, final Light3D light )
+	private void writeLight( XMLWriter writer, String id, Light3D light )
 	throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "light" );
@@ -1208,7 +1207,7 @@ public class ColladaWriter
 		}
 		else
 		{
-			final boolean spot = light instanceof SpotLight3D;
+			boolean spot = light instanceof SpotLight3D;
 
 			writer.startTag( NS_COLLADA_1_4, spot ? "spot" : "point" );
 			writeColor( writer, light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue() );
@@ -1227,7 +1226,7 @@ public class ColladaWriter
 
 			if ( spot )
 			{
-				final SpotLight3D spotLight = (SpotLight3D)light;
+				SpotLight3D spotLight = (SpotLight3D)light;
 
 				writer.startTag( NS_COLLADA_1_4, "falloff_angle" );
 				writer.text( DatatypeConverter.printFloat( 2 * spotLight.getSpreadAngle() ) );
@@ -1253,7 +1252,7 @@ public class ColladaWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	protected void writeScene( final XMLWriter writer )
+	protected void writeScene( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startTag( NS_COLLADA_1_4, "scene" );
@@ -1275,9 +1274,9 @@ public class ColladaWriter
 	 *
 	 * @see     <a href="http://www.w3.org/TR/2000/CR-xmlschema-2-20001024/#NCName">XML Schema Part 2: Datatypes, section 3.3.9: NCName</a>
 	 */
-	protected String convertToNCName( final String s )
+	protected String convertToNCName( String s )
 	{
-		final String result;
+		String result;
 
 		if ( s.isEmpty() )
 		{
@@ -1285,8 +1284,8 @@ public class ColladaWriter
 		}
 		else
 		{
-			final int length = s.length();
-			final StringBuilder builder = new StringBuilder( length );
+			int length = s.length();
+			var builder = new StringBuilder( length );
 
 			char c = s.charAt( 0 );
 			if ( Character.isLetter( c ) || ( c == '_' ) )

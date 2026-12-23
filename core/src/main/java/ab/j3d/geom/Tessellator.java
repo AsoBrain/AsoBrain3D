@@ -43,50 +43,50 @@ public class Tessellator
 	 * List of 2D vertices used in results.
 	 */
 	@NotNull
-	private final HashList<Vector2D> _vertexList;
+	private final HashList<Vector2D> vertexList;
 
 	/**
 	 * Mesh that was created.
 	 */
 	@NotNull
-	private final Mesh _mesh;
+	private final Mesh mesh;
 
 	/**
 	 * Cached result of {@link #getCounterClockwiseTriangles()} .
 	 */
-	private int[] _counterClockwiseTriangles = null;
+	private int[] counterClockwiseTriangles = null;
 
 	/**
 	 * Cached result of {@link #getCounterClockwisePrimitives()}.
 	 */
-	private List<TessellationPrimitive> _counterClockwisePrimitives = null;
+	private List<TessellationPrimitive> counterClockwisePrimitives = null;
 
 	/**
 	 * Cached result of {@link #getCounterClockwiseOutlines()}.
 	 */
-	private List<int[]> _counterClockwiseOutlines = null;
+	private List<int[]> counterClockwiseOutlines = null;
 
 	/**
 	 * Cached result of {@link #getClockwiseTriangles()}.
 	 */
-	private int[] _clockwiseTriangles = null;
+	private int[] clockwiseTriangles = null;
 
 	/**
 	 * Cached result of {@link #getClockwisePrimitives()}.
 	 */
-	private List<TessellationPrimitive> _clockwisePrimitives = null;
+	private List<TessellationPrimitive> clockwisePrimitives = null;
 
 	/**
 	 * Cached result of {@link #getClockwiseOutlines()}.
 	 */
-	private List<int[]> _clockwiseOutlines = null;
+	private List<int[]> clockwiseOutlines = null;
 
 	/**
 	 * Create tessellator for the given mesh.
 	 *
 	 * @param   mesh    Mesh to tessellate.
 	 */
-	public Tessellator( @NotNull final Mesh mesh )
+	public Tessellator( @NotNull Mesh mesh )
 	{
 		this( new HashList<Vector2D>(), mesh );
 	}
@@ -97,10 +97,10 @@ public class Tessellator
 	 * @param   vertexList  List of 2D vertices to use in results.
 	 * @param   mesh        Mesh to tessellate.
 	 */
-	public Tessellator( @NotNull final HashList<Vector2D> vertexList, @NotNull final Mesh mesh )
+	public Tessellator( @NotNull HashList<Vector2D> vertexList, @NotNull Mesh mesh )
 	{
-		_vertexList = vertexList;
-		_mesh = mesh;
+		this.vertexList = vertexList;
+		this.mesh = mesh;
 	}
 
 	/**
@@ -110,11 +110,11 @@ public class Tessellator
 	 */
 	public int[] getCounterClockwiseTriangles()
 	{
-		int[] result = _counterClockwiseTriangles;
+		int[] result = counterClockwiseTriangles;
 		if ( result == null )
 		{
-			result = _mesh.constructTriangles( _vertexList, true );
-			_counterClockwiseTriangles = result;
+			result = mesh.constructTriangles( vertexList, true );
+			counterClockwiseTriangles = result;
 		}
 		return result;
 	}
@@ -127,11 +127,11 @@ public class Tessellator
 	 */
 	public List<TessellationPrimitive> getCounterClockwisePrimitives()
 	{
-		List<TessellationPrimitive> result = _counterClockwisePrimitives;
+		List<TessellationPrimitive> result = counterClockwisePrimitives;
 		if ( result == null )
 		{
-			result = _mesh.constructPrimitives( _vertexList, true );
-			_counterClockwisePrimitives = result;
+			result = mesh.constructPrimitives( vertexList, true );
+			counterClockwisePrimitives = result;
 		}
 		return result;
 	}
@@ -144,11 +144,11 @@ public class Tessellator
 	 */
 	public List<int[]> getCounterClockwiseOutlines()
 	{
-		List<int[]> result = _counterClockwiseOutlines;
+		List<int[]> result = counterClockwiseOutlines;
 		if ( result == null )
 		{
-			result = _mesh.constructOutlines( _vertexList, true );
-			_counterClockwiseOutlines = result;
+			result = mesh.constructOutlines( vertexList, true );
+			counterClockwiseOutlines = result;
 		}
 		return result;
 	}
@@ -160,11 +160,11 @@ public class Tessellator
 	 */
 	public int[] getClockwiseTriangles()
 	{
-		int[] result = _clockwiseTriangles;
+		int[] result = clockwiseTriangles;
 		if ( result == null )
 		{
-			result = _mesh.constructTriangles( _vertexList, false );
-			_clockwiseTriangles = result;
+			result = mesh.constructTriangles( vertexList, false );
+			clockwiseTriangles = result;
 		}
 		return result;
 	}
@@ -177,11 +177,11 @@ public class Tessellator
 	 */
 	public List<TessellationPrimitive> getClockwisePrimitives()
 	{
-		List<TessellationPrimitive> result = _clockwisePrimitives;
+		List<TessellationPrimitive> result = clockwisePrimitives;
 		if ( result == null )
 		{
-			result = _mesh.constructPrimitives( _vertexList, false );
-			_clockwisePrimitives = result;
+			result = mesh.constructPrimitives( vertexList, false );
+			clockwisePrimitives = result;
 		}
 		return result;
 	}
@@ -194,11 +194,11 @@ public class Tessellator
 	 */
 	public List<int[]> getClockwiseOutlines()
 	{
-		List<int[]> result = _clockwiseOutlines;
+		List<int[]> result = clockwiseOutlines;
 		if ( result == null )
 		{
-			result = _mesh.constructOutlines( _vertexList, false );
-			_clockwiseOutlines = result;
+			result = mesh.constructOutlines( vertexList, false );
+			clockwiseOutlines = result;
 		}
 		return result;
 	}
@@ -211,6 +211,6 @@ public class Tessellator
 	@NotNull
 	public HashList<Vector2D> getVertexList()
 	{
-		return _vertexList;
+		return vertexList;
 	}
 }

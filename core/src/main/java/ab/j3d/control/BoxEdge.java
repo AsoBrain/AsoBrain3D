@@ -41,27 +41,27 @@ public class BoxEdge
 	/**
 	 * Delegate that handles actions performed on the edge.
 	 */
-	private BoxControlDelegate _listener;
+	private BoxControlDelegate listener;
 
 	/**
 	 * Color of the edge.
 	 */
 	@Nullable
-	private Color _color;
+	private Color color;
 
 	/**
 	 * Width of the edge, in scene units.
 	 */
-	private double _width;
+	private double width;
 
 	/**
 	 * Constructs a new instance.
 	 */
 	public BoxEdge()
 	{
-		_listener = null;
-		_color = DEFAULT_COLOR;
-		_width = 0.1;
+		listener = null;
+		color = DEFAULT_COLOR;
+		width = 0.1;
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class BoxEdge
 	 */
 	public BoxControlDelegate getListener()
 	{
-		return _listener;
+		return listener;
 	}
 
 	/**
@@ -79,9 +79,9 @@ public class BoxEdge
 	 *
 	 * @param   listener    Delegate to be set.
 	 */
-	public void setListener( final BoxControlDelegate listener )
+	public void setListener( BoxControlDelegate listener )
 	{
-		_listener = listener;
+		this.listener = listener;
 	}
 
 	/**
@@ -92,7 +92,7 @@ public class BoxEdge
 	@Nullable
 	public Color getColor()
 	{
-		return _color;
+		return color;
 	}
 
 	/**
@@ -100,9 +100,9 @@ public class BoxEdge
 	 *
 	 * @param   color   Color to be set.
 	 */
-	public void setColor( @Nullable final Color color )
+	public void setColor( @Nullable Color color )
 	{
-		_color = color;
+		this.color = color;
 	}
 
 	/**
@@ -112,7 +112,7 @@ public class BoxEdge
 	 */
 	public double getWidth()
 	{
-		return _width;
+		return width;
 	}
 
 	/**
@@ -120,9 +120,9 @@ public class BoxEdge
 	 *
 	 * @param   width   Width to be set.
 	 */
-	public void setWidth( final double width )
+	public void setWidth( double width )
 	{
-		_width = width;
+		this.width = width;
 	}
 
 	/**
@@ -132,7 +132,7 @@ public class BoxEdge
 	 */
 	public boolean isEnabled()
 	{
-		return ( _listener != null ) && _listener.isEnabled();
+		return ( listener != null ) && listener.isEnabled();
 	}
 
 	/**
@@ -142,6 +142,6 @@ public class BoxEdge
 	 */
 	public boolean isVisible()
 	{
-		return ( _listener != null ) && _listener.isVisible();
+		return ( listener != null ) && listener.isVisible();
 	}
 }

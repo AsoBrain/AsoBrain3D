@@ -41,7 +41,7 @@ extends Object3D
 	 * @param subdivisions Number of subdivision steps. (More is smoother.)
 	 * @param appearance   Appearance of the sphere.
 	 */
-	public GeoSphere3D( final double radius, final int subdivisions, final Appearance appearance )
+	public GeoSphere3D( double radius, int subdivisions, Appearance appearance )
 	{
 //		createIcosahedralGeometry( radius, subdivisions, appearance );
 		createOctahedralGeometry( radius, subdivisions, appearance );
@@ -54,16 +54,16 @@ extends Object3D
 	 * @param subdivisions Number of (recursive) subdivisions.
 	 * @param appearance   Appearance to be used.
 	 */
-	private void createOctahedralGeometry( final double radius, final int subdivisions, final Appearance appearance )
+	private void createOctahedralGeometry( double radius, int subdivisions, Appearance appearance )
 	{
-		final Vector3D p0 = new Vector3D( 0.0, 0.0, radius );
-		final Vector3D p1 = new Vector3D( -radius, 0.0, 0.0 );
-		final Vector3D p2 = new Vector3D( 0.0, -radius, 0.0 );
-		final Vector3D p3 = new Vector3D( radius, 0.0, 0.0 );
-		final Vector3D p4 = new Vector3D( 0.0, radius, 0.0 );
-		final Vector3D p5 = new Vector3D( 0.0, 0.0, -radius );
+		var p0 = new Vector3D( 0.0, 0.0, radius );
+		var p1 = new Vector3D( -radius, 0.0, 0.0 );
+		var p2 = new Vector3D( 0.0, -radius, 0.0 );
+		var p3 = new Vector3D( radius, 0.0, 0.0 );
+		var p4 = new Vector3D( 0.0, radius, 0.0 );
+		var p5 = new Vector3D( 0.0, 0.0, -radius );
 
-		final Object3DBuilder builder = getBuilder();
+		Object3DBuilder builder = getBuilder();
 
 		addFaces( builder, p0, p2, p1, radius, subdivisions, appearance );
 		addFaces( builder, p0, p3, p2, radius, subdivisions, appearance );
@@ -75,7 +75,7 @@ extends Object3D
 		addFaces( builder, p5, p4, p1, radius, subdivisions, appearance );
 	}
 
-	private void createIcosahedralGeometry( final double radius, final int subdivisions, final Appearance appearance )
+	private void createIcosahedralGeometry( double radius, int subdivisions, Appearance appearance )
 	{
 		/*
 		 * Source: http://en.wikipedia.org/wiki/Icosahedron
@@ -105,14 +105,14 @@ extends Object3D
 		 * NOTE: 26.5650512 degrees = acos(1 / (sqrt(φ * sqrt(5)) * cos(54 degrees)))
 		 */
 
-		final double phi = ( 1.0 + Math.sqrt( 5.0 ) ) / 2.0;
-		final double factor1 = 1.0 / Math.sqrt( phi * Math.sqrt( 5.0 ) );
-		final double factor2 = phi * factor1;
+		double phi = ( 1.0 + Math.sqrt( 5.0 ) ) / 2.0;
+		double factor1 = 1.0 / Math.sqrt( phi * Math.sqrt( 5.0 ) );
+		double factor2 = phi * factor1;
 
-		final List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
-		final List<Vector3D> vertexNormals = new ArrayList<Vector3D>();
+		List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
+		List<Vector3D> vertexNormals = new ArrayList<Vector3D>();
 
-		final Object3DBuilder builder = getBuilder();
+		Object3DBuilder builder = getBuilder();
 
 		vertexCoordinates.add( new Vector3D( 0.0, -factor1 * radius, -factor2 * radius ) );
 		vertexCoordinates.add( new Vector3D( 0.0, factor1 * radius, -factor2 * radius ) );
@@ -127,10 +127,10 @@ extends Object3D
 		vertexCoordinates.add( new Vector3D( factor2 * radius, 0.0, factor1 * radius ) );
 		vertexCoordinates.add( new Vector3D( factor2 * radius, 0.0, -factor1 * radius ) );
 
-		final List<Vertex3D> vertices = new ArrayList<Vertex3D>( 12 );
+		List<Vertex3D> vertices = new ArrayList<Vertex3D>( 12 );
 		for ( int i = 0; i < vertexCoordinates.size(); i++ )
 		{
-			final Vector3D point = vertexCoordinates.get( i );
+			Vector3D point = vertexCoordinates.get( i );
 			vertexNormals.add( point.normalize() );
 			vertices.add( new Vertex3D( point, i ) );
 		}
@@ -153,12 +153,12 @@ extends Object3D
 	 * @param subdivisions Number of (recursive) subdivisions.
 	 * @param appearance   Appearance to be used.
 	 */
-	private static void addFaces( final Object3DBuilder builder, final Vector3D v0, final Vector3D v1, final Vector3D v2, final double radius, final int subdivisions, final Appearance appearance )
+	private static void addFaces( Object3DBuilder builder, Vector3D v0, Vector3D v1, Vector3D v2, double radius, int subdivisions, Appearance appearance )
 	{
 		if ( subdivisions == 0 )
 		{
-			final Vector3D[] coordinates = { v0, v1, v2 };
-			final Vector3D[] normals =
+			Vector3D[] coordinates = { v0, v1, v2 };
+			Vector3D[] normals =
 			{
 			v0.multiply( 1.0 / radius ),
 			v1.multiply( 1.0 / radius ),
@@ -169,9 +169,9 @@ extends Object3D
 		}
 		else
 		{
-			final Vector3D p0 = subdivide( v0, v1, radius );
-			final Vector3D p1 = subdivide( v1, v2, radius );
-			final Vector3D p2 = subdivide( v2, v0, radius );
+			Vector3D p0 = subdivide( v0, v1, radius );
+			Vector3D p1 = subdivide( v1, v2, radius );
+			Vector3D p2 = subdivide( v2, v0, radius );
 
 			addFaces( builder, v0, p0, p2, radius, subdivisions - 1, appearance );
 			addFaces( builder, v1, p1, p0, radius, subdivisions - 1, appearance );
@@ -190,12 +190,12 @@ extends Object3D
 	 *
 	 * @return Point on the sphere, between the given points.
 	 */
-	private static Vector3D subdivide( final Vector3D p0, final Vector3D p1, final double radius )
+	private static Vector3D subdivide( Vector3D p0, Vector3D p1, double radius )
 	{
-		final double x = ( p0.x + p1.x ) / 2.0;
-		final double y = ( p0.y + p1.y ) / 2.0;
-		final double z = ( p0.z + p1.z ) / 2.0;
-		final double f = radius / Math.sqrt( x * x + y * y + z * z );
+		double x = ( p0.x + p1.x ) / 2.0;
+		double y = ( p0.y + p1.y ) / 2.0;
+		double z = ( p0.z + p1.z ) / 2.0;
+		double f = radius / Math.sqrt( x * x + y * y + z * z );
 		return new Vector3D( x * f, y * f, z * f );
 	}
 }

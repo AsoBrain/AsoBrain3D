@@ -53,14 +53,14 @@ public class MultiResourceLoader
 	 * Resource loaders that were mounted.
 	 */
 	@NotNull
-	private final List<Mount> _mounts;
+	private final List<Mount> mounts;
 
 	/**
 	 * Constructs a new resource loader.
 	 */
 	public MultiResourceLoader()
 	{
-		_mounts = new ArrayList<Mount>();
+		mounts = new ArrayList<Mount>();
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class MultiResourceLoader
 	 *
 	 * @param   resourceLoader  Resource loader.
 	 */
-	public void mount( @NotNull final ResourceLoader resourceLoader )
+	public void mount( @NotNull ResourceLoader resourceLoader )
 	{
 		mount( resourceLoader, "", "" );
 	}
@@ -84,20 +84,20 @@ public class MultiResourceLoader
 	 * @param   subTree         Name of a sub-tree of the given resource loader
 	 *                          to be mounted.
 	 */
-	public void mount( @NotNull final ResourceLoader resourceLoader, @NotNull final String mountPoint, @NotNull final String subTree )
+	public void mount( @NotNull ResourceLoader resourceLoader, @NotNull String mountPoint, @NotNull String subTree )
 	{
-		_mounts.add( new Mount( resourceLoader, mountPoint, subTree ) );
+		mounts.add( new Mount( resourceLoader, mountPoint, subTree ) );
 	}
 
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
 		URL result = null;
 
-		for ( final Mount entry : _mounts )
+		for ( Mount entry : mounts )
 		{
-			if ( path.startsWith( entry._mountPoint ) )
+			if ( path.startsWith( entry.mountPoint ) )
 			{
-				result = entry._resourceLoader.getResource( entry._subTree + path.substring( entry._mountPoint.length() ) );
+				result = entry.resourceLoader.getResource( entry.subTree + path.substring( entry.mountPoint.length() ) );
 				if ( result != null )
 				{
 					break;
@@ -108,15 +108,15 @@ public class MultiResourceLoader
 		return result;
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
 		InputStream result = null;
 
-		for ( final Mount entry : _mounts )
+		for ( Mount entry : mounts )
 		{
-			if ( path.startsWith( entry._mountPoint ) )
+			if ( path.startsWith( entry.mountPoint ) )
 			{
-				result = entry._resourceLoader.getResourceAsStream( entry._subTree + path.substring( entry._mountPoint.length() ) );
+				result = entry.resourceLoader.getResourceAsStream( entry.subTree + path.substring( entry.mountPoint.length() ) );
 				if ( result != null )
 				{
 					break;
@@ -136,19 +136,19 @@ public class MultiResourceLoader
 		 * Resource loader that is mounted.
 		 */
 		@NotNull
-		private final ResourceLoader _resourceLoader;
+		private final ResourceLoader resourceLoader;
 
 		/**
 		 * Mount point.
 		 */
 		@NotNull
-		private final String _mountPoint;
+		private final String mountPoint;
 
 		/**
 		 * Sub-tree.
 		 */
 		@NotNull
-		private final String _subTree;
+		private final String subTree;
 
 		/**
 		 * Constructs a new instance.
@@ -157,11 +157,11 @@ public class MultiResourceLoader
 		 * @param   mountPoint      Mount point.
 		 * @param   subTree         Sub-tree.
 		 */
-		private Mount( @NotNull final ResourceLoader resourceLoader, @NotNull final String mountPoint, @NotNull final String subTree )
+		private Mount( @NotNull ResourceLoader resourceLoader, @NotNull String mountPoint, @NotNull String subTree )
 		{
-			_resourceLoader = resourceLoader;
-			_mountPoint = mountPoint;
-			_subTree = subTree;
+			this.resourceLoader = resourceLoader;
+			this.mountPoint = mountPoint;
+			this.subTree = subTree;
 		}
 	}
 }

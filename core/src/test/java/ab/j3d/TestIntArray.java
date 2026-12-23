@@ -33,15 +33,15 @@ import java.util.*;
  */
 class TestIntArray
 {
-	private void assertData( final IntArray actual, final int... expectedData )
+	private void assertData( IntArray actual, int... expectedData )
 	{
 		assertData( actual, expectedData, expectedData.length, -1 );
 	}
 
-	private void assertData( final IntArray actual, final int[] expectedData, final int expectedSize, final int expectedCapacity )
+	private void assertData( IntArray actual, int[] expectedData, int expectedSize, int expectedCapacity )
 	{
 		assertNotNull( actual, "No 'actual' array!" );
-		final int[] actualData = actual.getData();
+		int[] actualData = actual.getData();
 		assertNotNull( actualData, "No 'actual' data!" );
 		assertEquals( expectedSize, actual.getSize(), "Size mistmatch" );
 		if ( expectedCapacity > 0 )
@@ -63,7 +63,7 @@ class TestIntArray
 	void testAddCollection()
 		throws Exception
 	{
-		final IntArray array = new IntArray();
+		var array = new IntArray();
 		array.add( Arrays.asList( Integer.valueOf( 1 ), Integer.valueOf( 2 ), Integer.valueOf( 3 ) ) );
 		assertData( array, 1, 2, 3 );
 		array.add( new TreeSet<Integer>( Arrays.asList( Integer.valueOf( 6 ), Integer.valueOf( 5 ), Integer.valueOf( 4 ) ) ) );

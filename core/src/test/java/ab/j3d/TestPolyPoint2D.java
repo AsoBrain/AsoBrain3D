@@ -42,8 +42,8 @@ class TestPolyPoint2D
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual1()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		var pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 10.0, 10.0, 0.0 );
 		assertTrue( pp1.almostEquals( pp2 ), "Points are equal, but almost equal test fails." );
 	}
 
@@ -56,8 +56,8 @@ class TestPolyPoint2D
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual2()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 11.0, 11.0, 0.0 );
+		var pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 11.0, 11.0, 0.0 );
 		assertFalse( pp1.almostEquals( pp2 ), "Points are not equal, but almost equal test returns true." );
 	}
 
@@ -97,8 +97,8 @@ class TestPolyPoint2D
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual3()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
+		var pp1 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
 		assertTrue( pp1.almostEquals( pp2 ), "Points are equal, but almost equal test fails." );
 	}
 }

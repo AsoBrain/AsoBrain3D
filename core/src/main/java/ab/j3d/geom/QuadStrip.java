@@ -38,38 +38,37 @@ public class QuadStrip
 	/**
 	 * Vertices that define the quad strip.
 	 */
-	protected final int[] _vertices;
+	protected final int[] vertices;
 
 	/**
 	 * Cached triangles.
 	 */
-	private int[] _triangles;
+	private int[] triangles;
 
 	/**
 	 * Construct quad strip.
 	 *
 	 * @param   vertices    Vertices that define the strip.
 	 */
-	public QuadStrip( final int[] vertices )
+	public QuadStrip( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_vertices = vertices;
-		_triangles = null;
+		this.vertices = vertices;
+		triangles = null;
 	}
 
 	public int[] getVertices()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	public int[] getTriangles()
 	{
-		int[] result = _triangles;
+		int[] result = triangles;
 		if ( result == null )
 		{
-			final int[] vertices = _vertices;
-			final int vertexCount = vertices.length;
+			int vertexCount = vertices.length;
 			if ( vertexCount < 4 )
 			{
 				result = NO_TRIANGLES;
@@ -83,7 +82,7 @@ public class QuadStrip
 				 * result[ 3 ] = { vertices[2], vertices[5], vertices[4] }
 				 * result[ 4 ] = { vertices[4], vertices[5], vertices[7] }
 				*/
-				final int resultLength = ( ( vertexCount - 2 ) / 2 ) * 6;
+				int resultLength = ( ( vertexCount - 2 ) / 2 ) * 6;
 				result = new int[ resultLength ];
 				int resultIndex = 0;
 
@@ -93,8 +92,8 @@ public class QuadStrip
 
 				while ( resultIndex < result.length )
 				{
-					final int v2 = vertices[ vertexIndex++ ];
-					final int v3 = vertices[ vertexIndex++ ];
+					int v2 = vertices[ vertexIndex++ ];
+					int v3 = vertices[ vertexIndex++ ];
 
 					result[ resultIndex++ ] = v0;
 					result[ resultIndex++ ] = v1;
@@ -109,7 +108,7 @@ public class QuadStrip
 				}
 			}
 
-			_triangles = result;
+			triangles = result;
 		}
 
 		return result;
@@ -118,27 +117,27 @@ public class QuadStrip
 	@Override
 	public String toString()
 	{
-		return super.toString() + "{vertices=" + Arrays.toString( _vertices ) + '}';
+		return super.toString() + "{vertices=" + Arrays.toString( vertices ) + '}';
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Arrays.hashCode( _vertices );
+		return Arrays.hashCode( vertices );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 		if ( obj == this )
 		{
 			result = true;
 		}
 		else if ( obj instanceof QuadStrip )
 		{
-			final QuadStrip other = (QuadStrip)obj;
-			result = Arrays.equals( _vertices, other._vertices );
+			QuadStrip other = (QuadStrip)obj;
+			result = Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{

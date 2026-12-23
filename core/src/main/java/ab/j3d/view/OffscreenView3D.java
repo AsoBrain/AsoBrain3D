@@ -37,7 +37,7 @@ extends View3D
 	 *
 	 * @param scene Scene to view.
 	 */
-	protected OffscreenView3D( @NotNull final Scene scene )
+	protected OffscreenView3D( @NotNull Scene scene )
 	{
 		super( scene );
 	}

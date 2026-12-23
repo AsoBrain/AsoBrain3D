@@ -75,17 +75,17 @@ public class View3D
 	/**
 	 * The {@link ab.j3d.view.View3D} that does the rendering.
 	 */
-	private final ab.j3d.view.View3D _view;
+	private final ab.j3d.view.View3D view;
 
 	/**
 	 * The {@link Component} that displays the 3d scene.
 	 */
-	private final Component _component;
+	private final Component component;
 
 	/**
 	 * The {@link CameraControl} that controls the camera position.
 	 */
-	private final FromToCameraControl _cameraControl;
+	private final FromToCameraControl cameraControl;
 
 	/**
 	 * Construct new View3D.
@@ -96,13 +96,13 @@ public class View3D
 	 *                      {@link #LEFT_VIEW} or {@link #PERSPECTIVE_VIEW}.
 	 * @param   perspective Whether this view should have perspective projection.
 	 */
-	public View3D( final Model3D model , final int viewType , final int perspective)
+	public View3D( Model3D model , int viewType , int perspective)
 	{
-		_view = model.createView();
-		_cameraControl = new FromToCameraControl( _view , 100.0 );
-		_view.setCameraControl( _cameraControl );
+		view = model.createView();
+		cameraControl = new FromToCameraControl( view , 100.0 );
+		view.setCameraControl( cameraControl );
 
-		_component = _view.getComponent();
+		component = view.getComponent();
 
 		setProjection( perspective );
 		setViewType( viewType );
@@ -115,7 +115,7 @@ public class View3D
 	 */
 	public Component getComponent()
 	{
-		return _component;
+		return component;
 	}
 
 	/**
@@ -124,16 +124,16 @@ public class View3D
 	 *
 	 * @param   projection  Whether this view should have perspective projection.
 	 */
-	public void setProjection( final int projection )
+	public void setProjection( int projection )
 	{
 		if ( PERSPECTIVE_PROJECTION == projection )
 		{
-			_view.setProjectionPolicy( ProjectionPolicy.PERSPECTIVE );
+			view.setProjectionPolicy( ProjectionPolicy.PERSPECTIVE );
 		}
 		else if ( PARALLEL_PROJECTION == projection )
 		{
-			_view.setProjectionPolicy( ProjectionPolicy.PARALLEL );
-			_view.setZoomFactor( 0.004 );
+			view.setProjectionPolicy( ProjectionPolicy.PARALLEL );
+			view.setZoomFactor( 0.004 );
 		}
 		else
 		{
@@ -150,9 +150,9 @@ public class View3D
 	 *                      {@link #TOP_VIEW}, {@link #FRONT_VIEW},
 	 *                      {@link #LEFT_VIEW} or {@link #PERSPECTIVE_VIEW}.
 	 */
-	public void setViewType( final int viewType )
+	public void setViewType( int viewType )
 	{
-		final Vector3D from;
+		Vector3D from;
 
 		switch( viewType ){
 
@@ -176,7 +176,7 @@ public class View3D
 				throw new IllegalArgumentException( "The viewType should be one of TOP_VIEW, FRONT_VIEW, SIDE_VIEW or PERSPECTIVE_VIEW" );
 		}
 
-		_cameraControl.look( from, Vector3D.ZERO );
+		cameraControl.look( from, Vector3D.ZERO );
 	}
 
 	/**
@@ -184,9 +184,9 @@ public class View3D
 	 *
 	 * @param   control     The {@link Control} to add.
 	 */
-	public void insertControl( final Control control )
+	public void insertControl( Control control )
 	{
-		final ViewControlInput controlInput = _view.getControlInput();
+		ViewControlInput controlInput = view.getControlInput();
 		if ( controlInput != null )
 		{
 			controlInput.insertControlInputListener( control );
@@ -198,9 +198,9 @@ public class View3D
 	 *
 	 * @param   control     The {@link Control} to remove.
 	 */
-	public void removeControl( final Control control )
+	public void removeControl( Control control )
 	{
-		final ViewControlInput controlInput = _view.getControlInput();
+		ViewControlInput controlInput = view.getControlInput();
 		if ( controlInput != null )
 		{
 			controlInput.removeControlInputListener( control );

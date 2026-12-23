@@ -37,17 +37,17 @@ implements TextureLibrary
 	/**
 	 * Class loader used to resolve textures.
 	 */
-	private final ClassLoader _classLoader;
+	private final ClassLoader classLoader;
 
 	/**
 	 * Prefix added to texture names before resolving with the class loader.
 	 */
-	private final String _namePrefix;
+	private final String namePrefix;
 
 	/**
 	 * Suffix that is added to texture names if no texture is found.
 	 */
-	private String _optionalNameSuffix = ".jpg";
+	private String optionalNameSuffix = ".jpg";
 
 	/**
 	 * Constructs a new instance using the system class loader.
@@ -62,10 +62,10 @@ implements TextureLibrary
 	 *
 	 * @param classLoader Class loader used to resolve textures.
 	 */
-	public ClassLoaderTextureLibrary( @NotNull final ClassLoader classLoader )
+	public ClassLoaderTextureLibrary( @NotNull ClassLoader classLoader )
 	{
-		_classLoader = classLoader;
-		_namePrefix = null;
+		this.classLoader = classLoader;
+		namePrefix = null;
 	}
 
 	/**
@@ -75,35 +75,35 @@ implements TextureLibrary
 	 * @param namePrefix  Prefix added to texture names before resolving with
 	 *                    the class loader.
 	 */
-	public ClassLoaderTextureLibrary( @NotNull final ClassLoader classLoader, final String namePrefix )
+	public ClassLoaderTextureLibrary( @NotNull ClassLoader classLoader, String namePrefix )
 	{
-		_classLoader = classLoader;
-		_namePrefix = namePrefix;
+		this.classLoader = classLoader;
+		this.namePrefix = namePrefix;
 	}
 
 	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public BufferedImage loadImage( @NotNull TextureMap textureMap )
 	throws IOException
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		return url == null ? null : ImageIO.read( url );
 	}
 
 	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public InputStream openImageStream( @NotNull TextureMap textureMap )
 	throws IOException
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		return url == null ? null : url.openStream();
 	}
 
 	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public File getFile( @NotNull TextureMap textureMap )
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		try
 		{
 			return url == null || !"file".equals( url.getProtocol() ) ? null : new File( url.toURI() );
@@ -116,22 +116,22 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public URL getUrl( @NotNull TextureMap textureMap )
 	{
 		String name = textureMap.getName();
 
-		if ( _namePrefix != null )
+		if ( namePrefix != null )
 		{
-			name = _namePrefix + name;
+			name = namePrefix + name;
 		}
 
-		URL result = _classLoader.getResource( name );
+		URL result = classLoader.getResource( name );
 
 		if ( result == null )
 		{
-			if ( _optionalNameSuffix != null )
+			if ( optionalNameSuffix != null )
 			{
-				result = _classLoader.getResource( name + _optionalNameSuffix );
+				result = classLoader.getResource( name + optionalNameSuffix );
 			}
 
 			if ( result == null )

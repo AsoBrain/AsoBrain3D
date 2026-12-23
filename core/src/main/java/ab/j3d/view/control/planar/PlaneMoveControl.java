@@ -40,17 +40,17 @@ public class PlaneMoveControl
 	/**
 	 * Transformation from drag plane to WCS.
 	 */
-	private final Matrix3D _plane2wcs;
+	private final Matrix3D plane2wcs;
 
 	/**
 	 * Drag plane is two-sided vs. one-sided.
 	 */
-	private final boolean _twoSidedPlane;
+	private final boolean twoSidedPlane;
 
 	/**
 	 * Node transform when drag operation started.
 	 */
-	private Matrix3D _startTransform;
+	private Matrix3D startTransform;
 
 	/**
 	 * Manipulation mode.
@@ -76,7 +76,7 @@ public class PlaneMoveControl
 	/**
 	 * Current manipulation mode.
 	 */
-	private ManipulationMode _manipulationMode;
+	private ManipulationMode manipulationMode;
 
 	/**
 	 * Create control.
@@ -84,22 +84,22 @@ public class PlaneMoveControl
 	 * @param   plane2wcs       Transformation from drag plane to WCS.
 	 * @param   twoSidedPlane   Plane is two-sided vs. one-sided.
 	 */
-	public PlaneMoveControl( final Matrix3D plane2wcs, final boolean twoSidedPlane )
+	public PlaneMoveControl( Matrix3D plane2wcs, boolean twoSidedPlane )
 	{
-		_plane2wcs = plane2wcs;
-		_twoSidedPlane = twoSidedPlane;
-		_startTransform = null;
-		_manipulationMode = ManipulationMode.NONE;
+		this.plane2wcs = plane2wcs;
+		this.twoSidedPlane = twoSidedPlane;
+		startTransform = null;
+		manipulationMode = ManipulationMode.NONE;
 	}
 
 	public Matrix3D getPlane2Wcs()
 	{
-		return _plane2wcs;
+		return plane2wcs;
 	}
 
 	public boolean isPlaneTwoSided()
 	{
-		return _twoSidedPlane;
+		return twoSidedPlane;
 	}
 
 	/**
@@ -109,13 +109,13 @@ public class PlaneMoveControl
 	 */
 	public ManipulationMode getManipulationMode()
 	{
-		return _manipulationMode;
+		return manipulationMode;
 	}
 
 	@Override
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsStart )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode, Vector3D wcsStart )
 	{
-		final ManipulationMode manipulationMode;
+		ManipulationMode manipulationMode;
 
 		if ( super.mousePressed( event, contentNode, wcsStart ) )
 		{
@@ -126,14 +126,14 @@ public class PlaneMoveControl
 			manipulationMode = ManipulationMode.NONE;
 		}
 
-		_startTransform = contentNode.getTransform();
-		_manipulationMode = manipulationMode;
+		startTransform = contentNode.getTransform();
+		this.manipulationMode = manipulationMode;
 
 		return ( manipulationMode != ManipulationMode.NONE );
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsPoint )
+	public void mouseDragged( ControlInputEvent event, ContentNode contentNode, Vector3D wcsPoint )
 	{
 		super.mouseDragged( event, contentNode, wcsPoint );
 
@@ -141,13 +141,13 @@ public class PlaneMoveControl
 	}
 
 	@Override
-	public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsPoint )
+	public void mouseReleased( ControlInputEvent event, ContentNode contentNode, Vector3D wcsPoint )
 	{
 		super.mouseReleased( event, contentNode, wcsPoint );
 		drag( contentNode, event );
 	}
 
-	public void paintOverlay( final View3D view, final Graphics2D g2d )
+	public void paintOverlay( View3D view, Graphics2D g2d )
 	{
 	}
 
@@ -157,21 +157,21 @@ public class PlaneMoveControl
 	 * @param   contentNode     Node that is being controlled.
 	 * @param   event           Event from control.
 	 */
-	protected void drag( final ContentNode contentNode, final ControlInputEvent event )
+	protected void drag( ContentNode contentNode, ControlInputEvent event )
 	{
 		switch ( getManipulationMode() )
 		{
 			case MOVE :
-				contentNode.setTransform( _startTransform.setTranslation( getNodeEnd() ) );
+				contentNode.setTransform( startTransform.setTranslation( getNodeEnd() ) );
 				break;
 
 			case ROTATE :
-				final double toDegrees         = Math.toDegrees( View3D.DEFAULT_PIXELS_TO_RADIANS_FACTOR );
-				final double verticalDegrees   = -toDegrees * (double)event.getDragDeltaY();
-				final double horizontalDegrees =  toDegrees * (double)event.getDragDeltaX();
+				double toDegrees         = Math.toDegrees( View3D.DEFAULT_PIXELS_TO_RADIANS_FACTOR );
+				double verticalDegrees   = -toDegrees * (double)event.getDragDeltaY();
+				double horizontalDegrees =  toDegrees * (double)event.getDragDeltaX();
 
-				final Matrix3D rotation = Matrix3D.getTransform( 0.0, 0.0, verticalDegrees - horizontalDegrees, 0.0, 0.0, 0.0 );
-				contentNode.setTransform( rotation.multiply( _startTransform ) );
+				Matrix3D rotation = Matrix3D.getTransform( 0.0, 0.0, verticalDegrees - horizontalDegrees, 0.0, 0.0, 0.0 );
+				contentNode.setTransform( rotation.multiply( startTransform ) );
 				break;
 		}
 	}
@@ -183,8 +183,8 @@ public class PlaneMoveControl
 	 */
 	protected Vector3D getNodeEnd()
 	{
-		final Matrix3D nodeTransform = _startTransform;
-		final Vector3D wcsDelta      = getWcsDelta();
+		Matrix3D nodeTransform = startTransform;
+		Vector3D wcsDelta      = getWcsDelta();
 
 		return wcsDelta.plus( nodeTransform.xo, nodeTransform.yo, nodeTransform.zo );
 	}

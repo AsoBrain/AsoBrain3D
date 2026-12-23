@@ -53,9 +53,9 @@ public class Ab3dExample
 	 *
 	 * @return Render engine.
 	 */
-	public static RenderEngine createRenderEngine( final String engineName )
+	public static RenderEngine createRenderEngine( String engineName )
 	{
-		final RenderEngine engine;
+		RenderEngine engine;
 
 		if ( "2d".equals( engineName ) )
 		{
@@ -63,7 +63,7 @@ public class Ab3dExample
 		}
 		else
 		{
-			final TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( Ab3dExample.class.getClassLoader() );
+			TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( Ab3dExample.class.getClassLoader() );
 			if ( "safe".equals( engineName ) )
 			{
 				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createSafeInstance() );
@@ -93,9 +93,9 @@ public class Ab3dExample
 	 */
 	@SuppressWarnings( "UnusedReturnValue" )
 	@NotNull
-	public static JFrame createFrame( @NotNull final String title, int width, int height, @NotNull final Component content )
+	public static JFrame createFrame( @NotNull String title, int width, int height, @NotNull Component content )
 	{
-		final JFrame frame = new JFrame( title );
+		var frame = new JFrame( title );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
 		if ( content instanceof Container )
 		{
@@ -103,16 +103,16 @@ public class Ab3dExample
 		}
 		else
 		{
-			final JPanel contentPane = new JPanel( new BorderLayout() );
+			var contentPane = new JPanel( new BorderLayout() );
 			contentPane.add( content, BorderLayout.CENTER );
 			frame.setContentPane( contentPane );
 		}
 		frame.setSize( width, height );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 

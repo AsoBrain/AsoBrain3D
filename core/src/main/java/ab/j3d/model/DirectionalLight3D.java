@@ -36,7 +36,7 @@ public class DirectionalLight3D
 	/**
 	 * Direction in which light is emitted.
 	 */
-	private Vector3D _direction = Vector3D.ZERO;
+	private Vector3D direction = Vector3D.ZERO;
 
 	/**
 	 * Constructs a new directional light with an intensity of <code>1.0</code>,
@@ -44,7 +44,7 @@ public class DirectionalLight3D
 	 *
 	 * @param   direction   Direction of the light.
 	 */
-	public DirectionalLight3D( final Vector3D direction )
+	public DirectionalLight3D( Vector3D direction )
 	{
 		setDirection( direction );
 	}
@@ -56,7 +56,7 @@ public class DirectionalLight3D
 	 * @param   direction   Direction of the light.
 	 * @param   intensity   Light intensity.
 	 */
-	public DirectionalLight3D( final Vector3D direction, final float intensity )
+	public DirectionalLight3D( Vector3D direction, float intensity )
 	{
 		setDirection( direction );
 		setIntensity( intensity );
@@ -69,7 +69,7 @@ public class DirectionalLight3D
 	 */
 	public Vector3D getDirection()
 	{
-		return _direction;
+		return direction;
 	}
 
 	/**
@@ -77,8 +77,8 @@ public class DirectionalLight3D
 	 *
 	 * @param   direction   Light direction.
 	 */
-	public void setDirection( final Vector3D direction )
+	public void setDirection( Vector3D direction )
 	{
-		_direction = direction;
+		this.direction = direction;
 	}
 }

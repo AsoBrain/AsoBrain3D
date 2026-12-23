@@ -57,21 +57,21 @@ class TestShapeTools
 		 */
 		class Test
 		{
-			final Shape _shape;
+			final Shape shape;
 
-			final Contour.ShapeClass _expected;
+			final Contour.ShapeClass expected;
 
-			Test( final Contour.ShapeClass expected, final Shape shape )
+			Test( Contour.ShapeClass expected, Shape shape )
 			{
-				_shape = shape;
-				_expected = expected;
+				this.shape = shape;
+				this.expected = expected;
 			}
 		}
 
 		/*
 		 * Tests to execute
 		 */
-		final Test[] tests =
+		Test[] tests =
 		{
 		new Test( Contour.ShapeClass.OPEN_PATH, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.OPEN ) ),
 		new Test( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.PIE ) ),
@@ -97,12 +97,12 @@ class TestShapeTools
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test test = tests[ i ];
-			System.out.println( " - Test #" + ( i + 1 ) + ": shape=" + test._shape );
+			Test test = tests[ i ];
+			System.out.println( " - Test #" + ( i + 1 ) + ": shape=" + test.shape );
 
-			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result" );
-			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null, 0.5 ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result" );
-			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape ), "Unexpected 'getShapeClass( shape )' result" );
+			assertEquals( test.expected, ShapeTools.getShapeClass( test.shape.getPathIterator( null ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result" );
+			assertEquals( test.expected, ShapeTools.getShapeClass( test.shape.getPathIterator( null, 0.5 ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result" );
+			assertEquals( test.expected, ShapeTools.getShapeClass( test.shape ), "Unexpected 'getShapeClass( shape )' result" );
 		}
 	}
 
@@ -116,18 +116,18 @@ class TestShapeTools
 
 		System.out.println( " - Test #1 - Line" );
 		{
-			final Shape shape = new Line2D.Double( -10.0, -5.0, 10.0, 5.0 );
+			Shape shape = new Line2D.Double( -10.0, -5.0, 10.0, 5.0 );
 
-			final List<Vector2D> expected = Collections.emptyList();
+			List<Vector2D> expected = Collections.emptyList();
 
 			assertAddPathToMesh( shape, expected );
 		}
 
 		System.out.println( " - Test #2 - Rectangle" );
 		{
-			final Shape shape = new Rectangle2D.Double( -10.0, -5.0, 20.0, 10.0 );
+			Shape shape = new Rectangle2D.Double( -10.0, -5.0, 20.0, 10.0 );
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
@@ -145,7 +145,7 @@ class TestShapeTools
 			 *  |               |     |               |
 			 *  L---------------L     2---------------1
 			 */
-			final Path2D.Double shape = new Path2D.Double();
+			var shape = new Path2D.Double();
 			shape.moveTo( 5.0, 5.0 );
 			shape.lineTo( 10.0, 5.0 );
 			shape.lineTo( 10.0, -5.0 );
@@ -154,7 +154,7 @@ class TestShapeTools
 			shape.lineTo( 5.0, 5.0 );
 			shape.closePath();
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( 10.0, 5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( -10.0, -5.0 ),
@@ -176,13 +176,13 @@ class TestShapeTools
 			 *  |              |    \
 			 *  L-----L        2-----0
 			 */
-			final Path2D.Double shape = new Path2D.Double();
+			var shape = new Path2D.Double();
 			shape.moveTo( -10.0, 20.0 );
 			shape.lineTo( -10.0, -20.0 );
 			shape.lineTo( 10.0, -20.0 );
 			shape.closePath();
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( 10.0, -20.0 ),
 			new Vector2D( -10.0, 20.0 ),
 			new Vector2D( -10.0, -20.0 ) );
@@ -199,7 +199,7 @@ class TestShapeTools
 			 *  |               |     |               |
 			 *  L---------------L     2---------------1
 			 */
-			final Path2D.Double shape = new Path2D.Double();
+			var shape = new Path2D.Double();
 			shape.moveTo( 5.0, 5.0 );
 			shape.lineTo( 10.0, 5.0 );
 			shape.lineTo( 10.0, -5.0 );
@@ -208,7 +208,7 @@ class TestShapeTools
 			shape.lineTo( -5.0, 5.0 );
 			shape.closePath();
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( 10.0, 5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( -10.0, -5.0 ),
@@ -226,7 +226,7 @@ class TestShapeTools
 			 *  |               |     |               |
 			 *  L/C/M-----------L     3---------------0
 			 */
-			final Path2D.Double shape = new Path2D.Double();
+			var shape = new Path2D.Double();
 			shape.moveTo( -10.0, -5.0 );
 			shape.lineTo( 10.0, -5.0 );
 			shape.lineTo( 10.0, 5.0 );
@@ -234,7 +234,7 @@ class TestShapeTools
 			shape.lineTo( -10.0, -5.0 );
 			shape.closePath();
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
@@ -252,7 +252,7 @@ class TestShapeTools
 			 *  |               |     |               |
 			 *  L/C/M-----------L     3---------------0
 			 */
-			final Path2D.Double shape = new Path2D.Double();
+			var shape = new Path2D.Double();
 			shape.moveTo( -10.0, -5.0 );
 			shape.lineTo( 10.0, -5.0 );
 			shape.lineTo( 10.0, 5.0 );
@@ -260,7 +260,7 @@ class TestShapeTools
 			shape.lineTo( -10.0, -5.0 );
 			shape.closePath();
 
-			final List<Vector2D> expected = Arrays.asList(
+			List<Vector2D> expected = Arrays.asList(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
@@ -278,14 +278,14 @@ class TestShapeTools
 	 * @param shape    Shape to
 	 * @param expected Expected contour vertices.
 	 */
-	private static void assertAddPathToMesh( final Shape shape, final List<Vector2D> expected )
+	private static void assertAddPathToMesh( Shape shape, List<Vector2D> expected )
 	{
-		final Collection<Vector2D> actual = new ArrayList<Vector2D>();
+		Collection<Vector2D> actual = new ArrayList<Vector2D>();
 
-		final Mesh mesh = new Mesh( Mesh.WindingRule.ODD )
+		Mesh mesh = new Mesh( Mesh.WindingRule.ODD )
 		{
 			@Override
-			public void addVertex( final Vector2D location )
+			public void addVertex( Vector2D location )
 			{
 				actual.add( location );
 				super.addVertex( location );

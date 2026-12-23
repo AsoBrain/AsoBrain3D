@@ -46,9 +46,9 @@ public class JOGLTools
 	 * @param   gl          OpenGL pipeline.
 	 * @param   transform   Transformation to multiply with.
 	 */
-	public static void glMultMatrixd( final GL gl , final Matrix3D transform )
+	public static void glMultMatrixd( GL gl , Matrix3D transform )
 	{
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMultMatrixd( new double[]
 			{
 				transform.xx , transform.yx , transform.zx , 0.0 ,
@@ -65,25 +65,25 @@ public class JOGLTools
 	 *
 	 * @return  Normal map.
 	 */
-	public static BufferedImage createNormalMapFromBumpMap( final BufferedImage bumpMap )
+	public static BufferedImage createNormalMapFromBumpMap( BufferedImage bumpMap )
 	{
-		final int width  = bumpMap.getWidth()  - 2;
-		final int height = bumpMap.getHeight() - 2;
+		int width  = bumpMap.getWidth()  - 2;
+		int height = bumpMap.getHeight() - 2;
 
-		final BufferedImage result = new BufferedImage( width , height , BufferedImage.TYPE_INT_RGB );
+		var result = new BufferedImage( width , height , BufferedImage.TYPE_INT_RGB );
 
 		for ( int y = 1 ; y <= height ; y++ )
 		{
 			for ( int x = 1 ; x <= width ; x++ )
 			{
-				final int corner1 = bumpMap.getRGB( x - 1 , y - 1 );
-				final int corner2 = bumpMap.getRGB( x + 1 , y - 1 );
-				final int corner3 = bumpMap.getRGB( x - 1 , y + 1 );
-				final int corner4 = bumpMap.getRGB( x + 1 , y + 1 );
-				final int edgeX1  = bumpMap.getRGB( x - 1 , y     );
-				final int edgeX2  = bumpMap.getRGB( x + 1 , y     );
-				final int edgeY1  = bumpMap.getRGB( x     , y + 1 );
-				final int edgeY2  = bumpMap.getRGB( x     , y - 1 );
+				int corner1 = bumpMap.getRGB( x - 1 , y - 1 );
+				int corner2 = bumpMap.getRGB( x + 1 , y - 1 );
+				int corner3 = bumpMap.getRGB( x - 1 , y + 1 );
+				int corner4 = bumpMap.getRGB( x + 1 , y + 1 );
+				int edgeX1  = bumpMap.getRGB( x - 1 , y     );
+				int edgeX2  = bumpMap.getRGB( x + 1 , y     );
+				int edgeY1  = bumpMap.getRGB( x     , y + 1 );
+				int edgeY2  = bumpMap.getRGB( x     , y - 1 );
 
 				/*
 				 * Apply sobel operation in x and y directions to determine the
@@ -101,7 +101,7 @@ public class JOGLTools
 				sobelX = Math.max( -0x80 , Math.min( 0x7f , sobelX * 2 ) );
 				sobelY = Math.max( -0x80 , Math.min( 0x7f , sobelY * 2 ) );
 
-				final int z = (int)Math.sqrt( (double)( 0xff * 0xff - sobelX * sobelX - sobelY * sobelY ) ) / 2 + 0x80;
+				int z = (int)Math.sqrt( (double)( 0xff * 0xff - sobelX * sobelX - sobelY * sobelY ) ) / 2 + 0x80;
 
 				sobelX = sobelX + 0x80;
 				sobelY = sobelY + 0x80;
@@ -121,29 +121,29 @@ public class JOGLTools
 	 *
 	 * @return  Normalization cube map.
 	 */
-	public static Texture createNormalizationCubeMap( final GL gl )
+	public static Texture createNormalizationCubeMap( GL gl )
 	{
-		final Texture result = TextureIO.newTexture( GL.GL_TEXTURE_CUBE_MAP );
+		Texture result = TextureIO.newTexture( GL.GL_TEXTURE_CUBE_MAP );
 		result.bind( gl );
 
-		final int   size     = 128;
-		final double offset   = 0.5;
-		final double halfSize = (double)size / 2.0;
+		int   size     = 128;
+		double offset   = 0.5;
+		double halfSize = (double)size / 2.0;
 
 		/*
 		 * Create the six sides of the cube map.
 		 */
-		final ByteBuffer data = ByteBuffer.allocate( size * size * 3 );
+		ByteBuffer data = ByteBuffer.allocate( size * size * 3 );
 		for ( int j = 0; j < size; j++ )
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x = halfSize;
-				final double y = ( (double)j + offset - halfSize );
-				final double z = -( (double)i + offset - halfSize );
+				double x = halfSize;
+				double y = ( (double)j + offset - halfSize );
+				double z = -( (double)i + offset - halfSize );
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -157,12 +157,12 @@ public class JOGLTools
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x = -halfSize;
-				final double y = (double)j + offset - halfSize;
-				final double z = (double)i + offset - halfSize;
+				double x = -halfSize;
+				double y = (double)j + offset - halfSize;
+				double z = (double)i + offset - halfSize;
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -176,12 +176,12 @@ public class JOGLTools
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x = (double)i + offset - halfSize;
-				final double y = -halfSize;
-				final double z = (double)j + offset - halfSize;
+				double x = (double)i + offset - halfSize;
+				double y = -halfSize;
+				double z = (double)j + offset - halfSize;
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -195,12 +195,12 @@ public class JOGLTools
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x =  ( (double)i + offset - halfSize );
-				final double y = halfSize;
-				final double z = -( (double)j + offset - halfSize );
+				double x =  ( (double)i + offset - halfSize );
+				double y = halfSize;
+				double z = -( (double)j + offset - halfSize );
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -214,12 +214,12 @@ public class JOGLTools
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x = (double)i + offset - halfSize;
-				final double y = (double)j + offset - halfSize;
-				final double z = halfSize;
+				double x = (double)i + offset - halfSize;
+				double y = (double)j + offset - halfSize;
+				double z = halfSize;
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -233,12 +233,12 @@ public class JOGLTools
 		{
 			for ( int i = 0; i < size; i++ )
 			{
-				final double x = -( (double)i + offset - halfSize );
-				final double y =  ( (double)j + offset - halfSize );
-				final double z = -halfSize;
+				double x = -( (double)i + offset - halfSize );
+				double y =  ( (double)j + offset - halfSize );
+				double z = -halfSize;
 
 				// scale to [0..1]
-				final Vector3D normalized = Vector3D.normalize( x , y , z );
+				Vector3D normalized = Vector3D.normalize( x , y , z );
 				data.put( (byte)( ( normalized.x + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.y + 1.0 ) * 255.0 / 2.0 ) );
 				data.put( (byte)( ( normalized.z + 1.0 ) * 255.0 / 2.0 ) );
@@ -267,9 +267,9 @@ public class JOGLTools
 	 * @param   x2          X-coordinate of right side.
 	 * @param   y2          Y-coordinate of top side.
 	 */
-	public static void renderToScreen( final GL gl, final int texture, final float x1, final float y1, final float x2, final float y2 )
+	public static void renderToScreen( GL gl, int texture, float x1, float y1, float x2, float y2 )
 	{
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		gl2.glPushAttrib( GL.GL_DEPTH_BUFFER_BIT );
 		gl.glDisable( GL.GL_DEPTH_TEST );
@@ -319,9 +319,9 @@ public class JOGLTools
 	 *
 	 * @throws GLException if an OpenGL-specific exception occurs.
 	 */
-	public static int getInteger( final GL gl, final int parameter )
+	public static int getInteger( GL gl, int parameter )
 	{
-		final int[] result = new int[ 1 ];
+		int[] result = new int[ 1 ];
 		gl.glGetIntegerv( parameter, result, 0 );
 		return result[ 0 ];
 	}

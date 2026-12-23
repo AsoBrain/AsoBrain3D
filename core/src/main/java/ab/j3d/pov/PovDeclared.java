@@ -37,7 +37,7 @@ public class PovDeclared
 	 *
 	 * @param   reference   Name of the shape to reference.
 	 */
-	public PovDeclared( final String reference )
+	public PovDeclared( String reference )
 	{
 		super( getDeclaredName( reference ) );
 	}
@@ -48,7 +48,7 @@ public class PovDeclared
 	 * @param   reference   Name of the shape to reference.
 	 * @param   texture     New texture for the shape.
 	 */
-	public PovDeclared( final String reference , final PovTexture texture )
+	public PovDeclared( String reference , PovTexture texture )
 	{
 		super( getDeclaredName( reference ) , texture );
 	}
@@ -60,12 +60,12 @@ public class PovDeclared
 	 *
 	 * @return  Name of the reference.
 	 */
-	public static String getDeclaredName( final String name )
+	public static String getDeclaredName( String name )
 	{
 		return "SHAPE_" + name.replace( '.' , '_' );
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( "object { " );

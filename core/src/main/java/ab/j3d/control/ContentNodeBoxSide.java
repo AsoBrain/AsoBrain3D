@@ -38,12 +38,12 @@ public class ContentNodeBoxSide
 	 * Content node to be controlled.
 	 */
 	@NotNull
-	private final ContentNode _node;
+	private final ContentNode node;
 
 	/**
 	 * Precedence of this side.
 	 */
-	private int _precedence = 0;
+	private int precedence = 0;
 
 	/**
 	 * Constructs a new instance.
@@ -53,27 +53,27 @@ public class ContentNodeBoxSide
 	 * @param   insideOfBox     <code>true</code> for the inside of the box;
 	 *                          <code>false</code> for the outside of the box.
 	 */
-	public ContentNodeBoxSide( @NotNull final ContentNode node, @NotNull final Side side, final boolean insideOfBox )
+	public ContentNodeBoxSide( @NotNull ContentNode node, @NotNull Side side, boolean insideOfBox )
 	{
 		super( side, insideOfBox );
-		_node = node;
+		this.node = node;
 	}
 
 	@Override
 	protected Matrix3D getTransform()
 	{
-		return _node.getTransform();
+		return node.getTransform();
 	}
 
 	@Override
 	protected Bounds3D getBounds()
 	{
-		return _node.getBounds();
+		return node.getBounds();
 	}
 
 	public int getPrecedence()
 	{
-		return _precedence;
+		return precedence;
 	}
 
 	/**
@@ -81,8 +81,8 @@ public class ContentNodeBoxSide
 	 *
 	 * @param   precedence  Precedence to be set.
 	 */
-	public void setPrecedence( final int precedence )
+	public void setPrecedence( int precedence )
 	{
-		_precedence = precedence;
+		this.precedence = precedence;
 	}
 }

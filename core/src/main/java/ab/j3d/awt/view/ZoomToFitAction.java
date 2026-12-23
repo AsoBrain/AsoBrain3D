@@ -45,7 +45,7 @@ public class ZoomToFitAction
 	/**
 	 * View to perform action on.
 	 */
-	private View3D _view;
+	private View3D view;
 
 	/**
 	 * Create action.
@@ -53,17 +53,17 @@ public class ZoomToFitAction
 	 * @param   locale  Locale to use.
 	 * @param   view    View to perform action on.
 	 */
-	public ZoomToFitAction( final Locale locale, final View3D view )
+	public ZoomToFitAction( Locale locale, View3D view )
 	{
-		_view = view;
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		this.view = view;
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
 		putValue( ACTION_COMMAND_KEY, CameraControl.ZOOM_TO_FIT );
 		putValue( NAME, bundle.getString( CameraControl.ZOOM_TO_FIT ) );
 		putValue( SHORT_DESCRIPTION, bundle.getString( CameraControl.ZOOM_TO_FIT + "Tip" ) );
 		putValue( MNEMONIC_KEY, Integer.valueOf( KeyEvent.VK_Z ) );
 
-		final URL iconUrl = CameraControl.class.getResource( "/ab3d/resetView-16x16.gif" );
+		URL iconUrl = CameraControl.class.getResource( "/ab3d/resetView-16x16.gif" );
 		if ( iconUrl != null )
 		{
 			putValue( SMALL_ICON, new ImageIcon( iconUrl ) );
@@ -73,16 +73,16 @@ public class ZoomToFitAction
 	@Override
 	public boolean isEnabled()
 	{
-		final View3D view = getView();
+		View3D view = getView();
 		return ( view != null ) && ( view.getCameraControl() != null );
 	}
 
-	public void actionPerformed( final ActionEvent e )
+	public void actionPerformed( ActionEvent e )
 	{
-		final View3D view = getView();
+		View3D view = getView();
 		if ( view != null )
 		{
-			final CameraControl cameraControl = view.getCameraControl();
+			CameraControl cameraControl = view.getCameraControl();
 			if ( cameraControl != null )
 			{
 				cameraControl.zoomToFit();
@@ -97,7 +97,7 @@ public class ZoomToFitAction
 	 */
 	public View3D getView()
 	{
-		return _view;
+		return view;
 	}
 
 	/**
@@ -105,8 +105,8 @@ public class ZoomToFitAction
 	 *
 	 * @return  View to perform action on.
 	 */
-	public void setView( final View3D view )
+	public void setView( View3D view )
 	{
-		_view = view;
+		this.view = view;
 	}
 }

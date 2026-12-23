@@ -35,32 +35,32 @@ import org.jetbrains.annotations.*;
 @SuppressWarnings( { "InstanceVariableMayNotBeInitialized", "JavaDoc" } )
 class TestHashList
 {
-	private @NotNull HashList<String> _list;
+	private @NotNull HashList<String> list;
 
 	@BeforeEach
 	void setUp()
 	{
-		_list = new HashList<>();
+		list = new HashList<>();
 	}
 
 	@SuppressWarnings( "ConstantConditions" )
 	@AfterEach
 	void tearDown()
 	{
-		_list = null;
+		list = null;
 	}
 
 	@Test
 	void testCopyConstructor()
 	{
-		final HashList<String> list = new HashList<>( asList( "a", "b", "c" ) );
+		var list = new HashList<String>( asList( "a", "b", "c" ) );
 		assertEquals( asList( "a", "b", "c" ), list, "Unexpected elements." );
 	}
 
 	@Test
 	void testAdd()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( 1, "c" );
@@ -72,7 +72,7 @@ class TestHashList
 	@Test
 	void testAddAll()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.addAll( asList( "b", "c" ) );
@@ -85,7 +85,7 @@ class TestHashList
 	@Test
 	void testClear()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -96,7 +96,7 @@ class TestHashList
 	@Test
 	void testContains()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -110,7 +110,7 @@ class TestHashList
 	@Test
 	void testContainsAll()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -122,7 +122,7 @@ class TestHashList
 	@Test
 	void testIndexOf()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 
 		list.add( "a" );
 		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
@@ -166,7 +166,7 @@ class TestHashList
 	@Test
 	void testLastIndexOf()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 
 		list.add( "a" );
 		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
@@ -208,8 +208,8 @@ class TestHashList
 	@Test
 	void testListIterator()
 	{
-		final List<String> list = _list;
-		final ListIterator<String> iterator = list.listIterator();
+		List<String> list = this.list;
+		ListIterator<String> iterator = list.listIterator();
 
 		assertFalse( iterator.hasNext(), "Expected no next element." );
 		assertThrows( NoSuchElementException.class, iterator::next );
@@ -279,7 +279,7 @@ class TestHashList
 	@Test
 	void testRemove()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -353,7 +353,7 @@ class TestHashList
 	@Test
 	void testRemoveIndex()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -383,7 +383,7 @@ class TestHashList
 	@Test
 	void testRemoveAll()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -407,7 +407,7 @@ class TestHashList
 	@Test
 	void testRetainAll()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -430,7 +430,7 @@ class TestHashList
 	@Test
 	void testRemoveRange()
 	{
-		final HashList<String> list = _list;
+		HashList<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -451,7 +451,7 @@ class TestHashList
 	@Test
 	void testSet()
 	{
-		final List<String> list = _list;
+		List<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
@@ -496,7 +496,7 @@ class TestHashList
 	@Test
 	void testIndexOfOrAdd()
 	{
-		final HashList<String> list = _list;
+		HashList<String> list = this.list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );

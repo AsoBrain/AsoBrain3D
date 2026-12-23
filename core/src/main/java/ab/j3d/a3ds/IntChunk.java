@@ -28,13 +28,13 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class IntChunk
+public class IntChunk
 	extends DataChunk
 {
 	/**
 	 * Integer value of chunk.
 	 */
-	public int _value;
+	public int value;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used when the Chunk is read from
@@ -42,7 +42,7 @@ public final class IntChunk
 	 *
 	 * @param id ID of the chunk.
 	 */
-	public IntChunk( final int id )
+	public IntChunk( int id )
 	{
 		this( id , 0 );
 	}
@@ -52,10 +52,10 @@ public final class IntChunk
 	 *
 	 * @param id int
 	 */
-	public IntChunk( final int id , final int value )
+	public IntChunk( int id , int value )
 	{
 		super( id );
-		_value = value;
+		this.value = value;
 	}
 
 	/**
@@ -65,7 +65,7 @@ public final class IntChunk
 	 */
 	public int getValue()
 	{
-		return _value;
+		return value;
 	}
 
 	/**
@@ -73,9 +73,9 @@ public final class IntChunk
 	 *
 	 * @param   value   Integer value of chunk.
 	 */
-	public void setValue( final int value )
+	public void setValue( int value )
 	{
-		_value = value;
+		this.value = value;
 	}
 
 	public long getSize()
@@ -83,14 +83,14 @@ public final class IntChunk
 		return HEADER_SIZE + INT_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 		setValue( is.readInt() );
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );

@@ -32,26 +32,26 @@ public abstract class AbstractTextureMap
 	/**
 	 * Name of the texture.
 	 */
-	private String _name = null;
+	private String name = null;
 
 	/**
 	 * Physical width of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
-	private float _physicalWidth;
+	private float physicalWidth;
 
 	/**
 	 * Physical height of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
-	private float _physicalHeight;
+	private float physicalHeight;
 
 	/**
 	 * Construct map with indeterminate physical dimensions.
 	 */
 	protected AbstractTextureMap()
 	{
-		_name = null;
-		_physicalWidth = 0.0f;
-		_physicalHeight = 0.0f;
+		name = null;
+		physicalWidth = 0.0f;
+		physicalHeight = 0.0f;
 	}
 
 	/**
@@ -61,18 +61,18 @@ public abstract class AbstractTextureMap
 	 * @param physicalWidth  Physical width in meters (<code>0.0</code> if unknown).
 	 * @param physicalHeight Physical height in meters (<code>0.0</code> if unknown).
 	 */
-	protected AbstractTextureMap( final String name, final float physicalWidth, final float physicalHeight )
+	protected AbstractTextureMap( String name, float physicalWidth, float physicalHeight )
 	{
-		_name = name;
-		_physicalWidth = physicalWidth;
-		_physicalHeight = physicalHeight;
+		this.name = name;
+		this.physicalWidth = physicalWidth;
+		this.physicalHeight = physicalHeight;
 	}
 
 	@Override
 	@NotNull
 	public String getName()
 	{
-		return _name;
+		return name;
 	}
 
 	/**
@@ -80,15 +80,15 @@ public abstract class AbstractTextureMap
 	 *
 	 * @param name Texture name.
 	 */
-	public void setName( @NotNull final String name )
+	public void setName( @NotNull String name )
 	{
-		_name = name;
+		this.name = name;
 	}
 
 	@Override
 	public float getPhysicalWidth()
 	{
-		return _physicalWidth;
+		return physicalWidth;
 	}
 
 	/**
@@ -98,15 +98,15 @@ public abstract class AbstractTextureMap
 	 * @param   physicalWidth   Physical width of map in meters;
 	 *                          <code>0.0</code> if indeterminate.
 	 */
-	public void setPhysicalWidth( final float physicalWidth )
+	public void setPhysicalWidth( float physicalWidth )
 	{
-		_physicalWidth = physicalWidth;
+		this.physicalWidth = physicalWidth;
 	}
 
 	@Override
 	public float getPhysicalHeight()
 	{
-		return _physicalHeight;
+		return physicalHeight;
 	}
 
 	/**
@@ -116,25 +116,25 @@ public abstract class AbstractTextureMap
 	 * @param   physicalHeight  Physical height of map in meters;
 	 *                          <code>0.0</code> if indeterminate.
 	 */
-	public void setPhysicalHeight( final float physicalHeight )
+	public void setPhysicalHeight( float physicalHeight )
 	{
-		_physicalHeight = physicalHeight;
+		this.physicalHeight = physicalHeight;
 	}
 
 	@Override
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 		if ( other == this )
 		{
 			result = true;
 		}
 		else if ( other instanceof TextureMap )
 		{
-			final TextureMap map = (TextureMap)other;
-			result = MathTools.equals( _name, map.getName() ) &&
-			         ( _physicalWidth == map.getPhysicalWidth() ) &&
-			         ( _physicalHeight == map.getPhysicalHeight() );
+			TextureMap map = (TextureMap)other;
+			result = MathTools.equals( name, map.getName() ) &&
+			         ( physicalWidth == map.getPhysicalWidth() ) &&
+			         ( physicalHeight == map.getPhysicalHeight() );
 		}
 		else
 		{
@@ -146,8 +146,8 @@ public abstract class AbstractTextureMap
 	@Override
 	public int hashCode()
 	{
-		return _name.hashCode() ^
-		       Float.floatToRawIntBits( _physicalWidth ) ^
-		       Float.floatToRawIntBits( _physicalHeight );
+		return name.hashCode() ^
+		       Float.floatToRawIntBits( physicalWidth ) ^
+		       Float.floatToRawIntBits( physicalHeight );
 	}
 }

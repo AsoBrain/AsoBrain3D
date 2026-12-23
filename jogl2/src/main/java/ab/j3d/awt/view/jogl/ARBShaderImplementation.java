@@ -34,13 +34,13 @@ public class ARBShaderImplementation
 	implements ShaderImplementation
 {
 	@NotNull
-	public Shader createShader( @NotNull final Shader.Type type )
+	public Shader createShader( @NotNull Shader.Type type )
 	{
 		return new ARBShader( type );
 	}
 
 	@NotNull
-	public ShaderProgram createProgram( @Nullable final String name )
+	public ShaderProgram createProgram( @Nullable String name )
 	{
 		return new ARBShaderProgram( name );
 	}

@@ -72,35 +72,35 @@ public class Model
 	/**
 	 * A {@link Set} containing all {@link SceneElement}s in this model.
 	 */
-	private final Set<SceneElement> _scene;
+	private final Set<SceneElement> scene;
 
 	/**
 	 * The selected TetraHedron (may be null if nothing is selected).
 	 */
-	private SceneElement _selection;
+	private SceneElement selection;
 
 	/**
 	 * The selected TetraHedron face.
 	 */
-	private PaintableTriangle _selectedFace;
+	private PaintableTriangle selectedFace;
 
 	/**
 	 * The {@link PropertyChangeSupport} to assist in registering the
 	 * {@link PropertyChangeListener}s.
 	 */
-	private final PropertyChangeSupport _pcs;
+	private final PropertyChangeSupport pcs;
 
 	/**
 	 * Construct new Model.
 	 */
 	public Model()
 	{
-		_scene = new HashSet<SceneElement>();
+		scene = new HashSet<SceneElement>();
 
-		_selection = null;
-		_selectedFace = null;
+		selection = null;
+		selectedFace = null;
 
-		_pcs = new PropertyChangeSupport( this );
+		pcs = new PropertyChangeSupport( this );
 	}
 
 	/**
@@ -110,7 +110,7 @@ public class Model
 	 */
 	public Set<SceneElement> getScene()
 	{
-		return Collections.unmodifiableSet( _scene );
+		return Collections.unmodifiableSet( scene );
 	}
 
 	/**
@@ -122,7 +122,7 @@ public class Model
 	 */
 	public SceneElement getSelection()
 	{
-		return _selection;
+		return selection;
 	}
 
 	/**
@@ -137,14 +137,14 @@ public class Model
 	 *
 	 * @see #SELECTION_CHANGED
 	 */
-	public void setSelection( final SceneElement element )
+	public void setSelection( SceneElement element )
 	{
 		setSelectedFace( null );
 
-		final SceneElement old = _selection;
-		_selection = element;
+		SceneElement old = selection;
+		selection = element;
 
-		_pcs.firePropertyChange( SELECTION_CHANGED, old, element );
+		pcs.firePropertyChange( SELECTION_CHANGED, old, element );
 	}
 
 	/**
@@ -155,7 +155,7 @@ public class Model
 	 */
 	public PaintableTriangle getSelectedFace()
 	{
-		return _selectedFace;
+		return selectedFace;
 	}
 
 	/**
@@ -170,15 +170,15 @@ public class Model
 	 *
 	 * @see #FACE_SELECTION_CHANGED
 	 */
-	public void setSelectedFace( final PaintableTriangle face )
+	public void setSelectedFace( PaintableTriangle face )
 	{
-		final SceneElement selection = _selection;
+		SceneElement selection = this.selection;
 
 		if ( selection != null && selection instanceof TetraHedron )
 		{
-			final PaintableTriangle old = _selectedFace;
-			_selectedFace = face;
-			_pcs.firePropertyChange( FACE_SELECTION_CHANGED, old, face );
+			PaintableTriangle old = selectedFace;
+			selectedFace = face;
+			pcs.firePropertyChange( FACE_SELECTION_CHANGED, old, face );
 		}
 	}
 
@@ -191,11 +191,11 @@ public class Model
 	 *
 	 * @see #MODEL_CHANGED
 	 */
-	public void addSceneElement( final SceneElement element )
+	public void addSceneElement( SceneElement element )
 	{
-		_scene.add( element );
+		scene.add( element );
 		element.addPropertyChangeListener( SceneElement.ELEMENT_CHANGED, this );
-		_pcs.firePropertyChange( MODEL_CHANGED, null, this );
+		pcs.firePropertyChange( MODEL_CHANGED, null, this );
 	}
 
 	/**
@@ -207,11 +207,11 @@ public class Model
 	 *
 	 * @see #MODEL_CHANGED
 	 */
-	public void removeSceneElement( final SceneElement element )
+	public void removeSceneElement( SceneElement element )
 	{
-		_scene.remove( element );
+		scene.remove( element );
 		element.removePropertyChangeListener( SceneElement.ELEMENT_CHANGED, this );
-		_pcs.firePropertyChange( MODEL_CHANGED, null, this );
+		pcs.firePropertyChange( MODEL_CHANGED, null, this );
 	}
 
 	/**
@@ -224,9 +224,9 @@ public class Model
 	 *              {@link #FACE_SELECTION_CHANGED}.
 	 * @param   l   The Listener to add
 	 */
-	public void addPropertyChangeListener( final String p, final PropertyChangeListener l )
+	public void addPropertyChangeListener( String p, PropertyChangeListener l )
 	{
-		_pcs.addPropertyChangeListener( p, l );
+		pcs.addPropertyChangeListener( p, l );
 	}
 
 	/**
@@ -238,9 +238,9 @@ public class Model
 	 *              {@link #FACE_SELECTION_CHANGED}.
 	 * @param   l   The Listener to remove.
 	 */
-	public void removePropertyChangeListener( final String p, final PropertyChangeListener l )
+	public void removePropertyChangeListener( String p, PropertyChangeListener l )
 	{
-		_pcs.removePropertyChangeListener( p, l );
+		pcs.removePropertyChangeListener( p, l );
 	}
 
 	/**
@@ -254,13 +254,13 @@ public class Model
 	 *
 	 * @see SceneElement#ELEMENT_CHANGED
 	 */
-	public void propertyChange( final PropertyChangeEvent evt )
+	public void propertyChange( PropertyChangeEvent evt )
 	{
-		final String propertyName = evt.getPropertyName();
+		String propertyName = evt.getPropertyName();
 
 		if ( propertyName.equals( SceneElement.ELEMENT_CHANGED ) )
 		{
-			_pcs.firePropertyChange( SceneElement.ELEMENT_CHANGED, null, evt.getNewValue() );
+			pcs.firePropertyChange( SceneElement.ELEMENT_CHANGED, null, evt.getNewValue() );
 		}
 	}
 }

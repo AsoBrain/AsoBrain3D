@@ -58,21 +58,21 @@ public interface Movable
 	 *
 	 * @param   x   new x coordinate of this element
 	 */
-	void setX( final double x );
+	void setX( double x );
 
 	/**
 	 * Set the new Y coordinate of this element.
 	 *
 	 * @param   y   new y coordinate of this element
 	 */
-	void setY( final double y );
+	void setY( double y );
 
 	/**
 	 * Set the new Z coordinate of this element.
 	 *
 	 * @param   z   new z coordinate of this element
 	 */
-	void setZ( final double z );
+	void setZ( double z );
 
 	/**
 	 * Sets the new location of this element.
@@ -81,6 +81,6 @@ public interface Movable
 	 * @param   y   new y coordinate.
 	 * @param   z   new z coordinate.
 	 */
-	void setLocation( final double x, final double y, final double z );
+	void setLocation( double x, double y, double z );
 
 }

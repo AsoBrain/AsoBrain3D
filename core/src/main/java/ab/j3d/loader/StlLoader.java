@@ -123,18 +123,18 @@ public class StlLoader
 	/**
 	 * Appearance to use for resulting 3D object.
 	 */
-	Appearance _appearance = BasicAppearances.ALUMINIUM;
+	Appearance appearance = BasicAppearances.ALUMINIUM;
 
 	/**
 	 * UV-map applied to loaded objects.
 	 */
 	@Nullable
-	UVMap _uvMap = null;
+	UVMap uvMap = null;
 
 	/**
 	 * Whether face normals should be flipped.
 	 */
-	private boolean _flipNormals;
+	private boolean flipNormals;
 
 	/**
 	 * Get appearance used for resulting 3D object.
@@ -143,7 +143,7 @@ public class StlLoader
 	 */
 	public Appearance getAppearance()
 	{
-		return _appearance;
+		return appearance;
 	}
 
 	/**
@@ -151,9 +151,9 @@ public class StlLoader
 	 *
 	 * @param   appearance    Appearance to use for resulting 3D object.
 	 */
-	public void setAppearance( final Appearance appearance )
+	public void setAppearance( Appearance appearance )
 	{
-		_appearance = appearance;
+		this.appearance = appearance;
 	}
 
 	/**
@@ -164,7 +164,7 @@ public class StlLoader
 	@Nullable
 	public UVMap getUvMap()
 	{
-		return _uvMap;
+		return uvMap;
 	}
 
 	/**
@@ -172,9 +172,9 @@ public class StlLoader
 	 *
 	 * @param   uvMap   UV-map to be used.
 	 */
-	public void setUvMap( @Nullable final UVMap uvMap )
+	public void setUvMap( @Nullable UVMap uvMap )
 	{
-		_uvMap = uvMap;
+		this.uvMap = uvMap;
 	}
 
 	/**
@@ -185,7 +185,7 @@ public class StlLoader
 	 */
 	public boolean isFlipNormals()
 	{
-		return _flipNormals;
+		return flipNormals;
 	}
 
 	/**
@@ -194,9 +194,9 @@ public class StlLoader
 	 *
 	 * @param   flipNormals     <code>true</code> to flip face normals.
 	 */
-	public void setFlipNormals( final boolean flipNormals )
+	public void setFlipNormals( boolean flipNormals )
 	{
-		_flipNormals = flipNormals;
+		this.flipNormals = flipNormals;
 	}
 
 	/**
@@ -210,12 +210,12 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public Object3D load( final Matrix3D transform, @NotNull final InputStream in )
+	public Object3D load( Matrix3D transform, @NotNull InputStream in )
 		throws IOException
 	{
-		final Object3DBuilder builder = new Object3DBuilder();
-		final String objectName = load( builder, transform, in );
-		final Object3D result = builder.getObject3D();
+		var builder = new Object3DBuilder();
+		String objectName = load( builder, transform, in );
+		Object3D result = builder.getObject3D();
 		result.setTag( objectName );
 		return result;
 	}
@@ -232,13 +232,13 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public String load( @NotNull final Object3DBuilder builder, @NotNull final Matrix3D transform, @NotNull final InputStream in )
+	public String load( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull InputStream in )
 		throws IOException
 	{
-		final String result;
+		String result;
 
-		final BufferedInputStream bufferedIn = new BufferedInputStream( in );
-		final boolean isAscii = isAsciiFormat( bufferedIn );
+		var bufferedIn = new BufferedInputStream( in );
+		boolean isAscii = isAsciiFormat( bufferedIn );
 
 		if ( isAscii )
 		{
@@ -262,13 +262,13 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private static boolean isAsciiFormat( final BufferedInputStream in )
+	private static boolean isAsciiFormat( BufferedInputStream in )
 		throws IOException
 	{
 		boolean result = false;
 		try
 		{
-			final int limit = 1024;
+			int limit = 1024;
 			in.mark( limit );
 
 			boolean magic = true;
@@ -276,12 +276,12 @@ public class StlLoader
 
 			for ( int i = 0; i < limit; i++ )
 			{
-				final int read = in.read();
+				int read = in.read();
 				if ( read == -1 )
 				{
 					break;
 				}
-				final char c = (char)read;
+				char c = (char)read;
 
 				if ( magic )
 				{
@@ -341,14 +341,14 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	protected String loadAscii( @NotNull final Object3DBuilder builder, @NotNull final Matrix3D transform, @NotNull final BufferedReader reader )
+	protected String loadAscii( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull BufferedReader reader )
 		throws IOException
 	{
-		final Appearance appearance = _appearance;
-		final UVMap uvMap = _uvMap;
+		Appearance appearance = this.appearance;
+		UVMap uvMap = this.uvMap;
 
 		//noinspection MismatchedReadAndWriteOfArray
-		final int[] vertexIndices = new int[ 3 ]; // read indirectly using '.clone()'
+		int[] vertexIndices = new int[ 3 ]; // read indirectly using '.clone()'
 
 		int faceVertexIndex = 0;
 
@@ -371,7 +371,7 @@ public class StlLoader
 
 					try
 					{
-						final Vector3D point = transform.transform( Double.parseDouble( matcher.group( 1 ) ), Double.parseDouble( matcher.group( 2 ) ), Double.parseDouble( matcher.group( 3 ) ) );
+						Vector3D point = transform.transform( Double.parseDouble( matcher.group( 1 ) ), Double.parseDouble( matcher.group( 2 ) ), Double.parseDouble( matcher.group( 3 ) ) );
 						vertexIndices[ --faceVertexIndex ] = builder.getVertexIndex( point );
 					}
 					catch ( NumberFormatException e )
@@ -384,14 +384,14 @@ public class StlLoader
 					matcher = ENDFACET_PATTERN.matcher( line );
 					if ( matcher.matches() )
 					{
-						final int vertexCount = 3 - faceVertexIndex;
+						int vertexCount = 3 - faceVertexIndex;
 						if ( vertexCount != 3 )
 						{
 							throw new IOException( "Invalid facet defined in STL file. Should have 3 vertices, but have " + vertexCount );
 						}
 
-						final int[] clone = new int[ 3 ];
-						if ( _flipNormals )
+						int[] clone = new int[ 3 ];
+						if ( flipNormals )
 						{
 							clone[ 0 ] = vertexIndices[ 2 ];
 							clone[ 1 ] = vertexIndices[ 1 ];
@@ -428,16 +428,16 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public String loadBinary( @NotNull final Object3DBuilder builder, @NotNull final Matrix3D transform, @NotNull final InputStream in )
+	public String loadBinary( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull InputStream in )
 		throws IOException
 	{
-		final Appearance appearance = _appearance;
-		final UVMap uvMap = _uvMap;
+		Appearance appearance = this.appearance;
+		UVMap uvMap = this.uvMap;
 
-		final byte[] header = new byte[ 80 ];
+		byte[] header = new byte[ 80 ];
 		for ( int headerOffset = 0; headerOffset < header.length; )
 		{
-			final int readNow = in.read( header, headerOffset, header.length - headerOffset );
+			int readNow = in.read( header, headerOffset, header.length - headerOffset );
 			if ( readNow < 0 )
 			{
 				throw new EOFException();
@@ -448,10 +448,10 @@ public class StlLoader
 
 		try
 		{
-			final Vector3D[] points = new Vector3D[ 3 ];
-			final Vector3D[] normals = new Vector3D[ 3 ];
+			Vector3D[] points = new Vector3D[ 3 ];
+			Vector3D[] normals = new Vector3D[ 3 ];
 
-			final long numberOfTriangles = readUnsignedInt32( in );
+			long numberOfTriangles = readUnsignedInt32( in );
 			for ( long i = 0L; i < numberOfTriangles; i++ )
 			{
 				Vector3D normal = transform.rotate( readFloat32( in ), readFloat32( in ), readFloat32( in ) );
@@ -464,7 +464,7 @@ public class StlLoader
 				normals[ 2 ] = normal;
 
 				// Convert to clockwise, as needed by 'addFace' used below.
-				if ( _flipNormals )
+				if ( flipNormals )
 				{
 					points[ 0 ] = transform.transform( readFloat32( in ), readFloat32( in ), readFloat32( in ) );
 					points[ 1 ] = transform.transform( readFloat32( in ), readFloat32( in ), readFloat32( in ) );
@@ -492,7 +492,7 @@ public class StlLoader
 			// End of file reached.
 		}
 
-		final String name = new String( header, 6, 80 - 6 );
+		var name = new String( header, 6, 80 - 6 );
 		return name.trim();
 	}
 
@@ -505,11 +505,11 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private static int readUnsignedInt16( final InputStream in )
+	private static int readUnsignedInt16( InputStream in )
 		throws IOException
 	{
-		final int ch1 = in.read();
-		final int ch2 = in.read();
+		int ch1 = in.read();
+		int ch2 = in.read();
 
 		if ( ( ch1 | ch2 ) < 0 )
 		{
@@ -528,13 +528,13 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private static long readUnsignedInt32( final InputStream in )
+	private static long readUnsignedInt32( InputStream in )
 		throws IOException
 	{
-		final int ch1 = in.read();
-		final int ch2 = in.read();
-		final int ch3 = in.read();
-		final int ch4 = in.read();
+		int ch1 = in.read();
+		int ch2 = in.read();
+		int ch3 = in.read();
+		int ch4 = in.read();
 
 		if ( ( ch1 | ch2 | ch3 | ch4 ) < 0 )
 		{
@@ -553,13 +553,13 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private static double readFloat32( final InputStream in )
+	private static double readFloat32( InputStream in )
 		throws IOException
 	{
-		final int ch1 = in.read();
-		final int ch2 = in.read();
-		final int ch3 = in.read();
-		final int ch4 = in.read();
+		int ch1 = in.read();
+		int ch2 = in.read();
+		int ch3 = in.read();
+		int ch4 = in.read();
 
 		if ( ( ch1 | ch2 | ch3 | ch4 ) < 0 )
 		{

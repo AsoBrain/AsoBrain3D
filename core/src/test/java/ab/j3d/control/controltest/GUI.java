@@ -43,43 +43,43 @@ public class GUI
 	 * @param   model   {@link Model} for which to create the {@link Model3D},
 	 *                  the {@link View3D}s and {@link Control}s.
 	 */
-	public GUI( final Model model )
+	public GUI( Model model )
 	{
-		final Model3D model3D = new Model3D( model );
+		var model3D = new Model3D( model );
 
-		final SelectionControl selectionControl = new SelectionControl( model );
-		final MoveControl      moveControl      = new MoveControl( model );
+		var selectionControl = new SelectionControl( model );
+		var      moveControl      = new MoveControl( model );
 
-		final View3D view1 = new View3D( model3D, View3D.TOP_VIEW, View3D.PARALLEL_PROJECTION );
+		var view1 = new View3D( model3D, View3D.TOP_VIEW, View3D.PARALLEL_PROJECTION );
 		view1.insertControl( selectionControl );
 		view1.insertControl( moveControl );
 
-		final View3D view2 = new View3D( model3D, View3D.FRONT_VIEW, View3D.PARALLEL_PROJECTION );
+		var view2 = new View3D( model3D, View3D.FRONT_VIEW, View3D.PARALLEL_PROJECTION );
 		view2.insertControl( selectionControl );
 		view2.insertControl( moveControl );
 
-		final View3D view3 = new View3D( model3D, View3D.LEFT_VIEW, View3D.PARALLEL_PROJECTION );
+		var view3 = new View3D( model3D, View3D.LEFT_VIEW, View3D.PARALLEL_PROJECTION );
 		view3.insertControl( selectionControl );
 		view3.insertControl( moveControl );
 
-		final View3D view4 = new View3D( model3D, View3D.PERSPECTIVE_VIEW, View3D.PERSPECTIVE_PROJECTION );
+		var view4 = new View3D( model3D, View3D.PERSPECTIVE_VIEW, View3D.PERSPECTIVE_PROJECTION );
 		view4.insertControl( selectionControl );
 		view4.insertControl( moveControl );
 
-		final JSplitPane topSplit = new JSplitPane( JSplitPane.HORIZONTAL_SPLIT, view1.getComponent(), view2.getComponent() );
-		final JSplitPane bottomSplit = new JSplitPane( JSplitPane.HORIZONTAL_SPLIT, view3.getComponent(), view4.getComponent() );
-		final JSplitPane verticalSplit = new JSplitPane( JSplitPane.VERTICAL_SPLIT, topSplit, bottomSplit );
+		var topSplit = new JSplitPane( JSplitPane.HORIZONTAL_SPLIT, view1.getComponent(), view2.getComponent() );
+		var bottomSplit = new JSplitPane( JSplitPane.HORIZONTAL_SPLIT, view3.getComponent(), view4.getComponent() );
+		var verticalSplit = new JSplitPane( JSplitPane.VERTICAL_SPLIT, topSplit, bottomSplit );
 
-		final Container contentPane = new JPanel( new BorderLayout() );
+		Container contentPane = new JPanel( new BorderLayout() );
 		contentPane.add( verticalSplit, BorderLayout.CENTER );
 
-		final JFrame frame = new JFrame( "ControlTest" );
+		var frame = new JFrame( "ControlTest" );
 		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 		frame.setContentPane( contentPane );
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setBounds( screenBounds.x + screenInsets.left + 300 / 2, screenBounds.y + screenInsets.top + 100 / 2, screenBounds.width - screenInsets.left - screenInsets.right - 300 , screenBounds.height - screenInsets.top - screenInsets.bottom - 100 );
 		frame.setVisible( true );
 

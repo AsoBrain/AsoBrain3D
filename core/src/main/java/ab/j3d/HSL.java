@@ -30,22 +30,22 @@ public class HSL
 	/**
 	 * Hue, in degrees.
 	 */
-	private float _hue;
+	private float hue;
 
 	/**
 	 * Saturation, between 0 and 1.
 	 */
-	private float _saturation;
+	private float saturation;
 
 	/**
 	 * Lightness, between 0 and 1.
 	 */
-	private float _lightness;
+	private float lightness;
 
 	/**
 	 * Alpha, between 0 and 1.
 	 */
-	private float _alpha;
+	private float alpha;
 
 	/**
 	 * Constructs a new instance.
@@ -54,7 +54,7 @@ public class HSL
 	 * @param saturation Saturation, between 0 and 1.
 	 * @param lightness  Lightness, between 0 and 1.
 	 */
-	public HSL( final float hue, final float saturation, final float lightness )
+	public HSL( float hue, float saturation, float lightness )
 	{
 		this( hue, saturation, lightness, 1 );
 	}
@@ -67,52 +67,52 @@ public class HSL
 	 * @param lightness  Lightness, between 0 and 1.
 	 * @param alpha      Alpha, between 0 and 1.
 	 */
-	public HSL( final float hue, final float saturation, final float lightness, final float alpha )
+	public HSL( float hue, float saturation, float lightness, float alpha )
 	{
-		_hue = ( hue % 360 + 360 ) % 360;
-		_saturation = (float)clamp( saturation, 0, 1 );
-		_lightness = (float)clamp( lightness, 0, 1 );
-		_alpha = (float)clamp( alpha, 0, 1 );
+		this.hue = ( hue % 360 + 360 ) % 360;
+		this.saturation = (float)clamp( saturation, 0, 1 );
+		this.lightness = (float)clamp( lightness, 0, 1 );
+		this.alpha = (float)clamp( alpha, 0, 1 );
 	}
 
 	public float getHue()
 	{
-		return _hue;
+		return hue;
 	}
 
-	public void setHue( final float hue )
+	public void setHue( float hue )
 	{
-		_hue = hue;
+		this.hue = hue;
 	}
 
 	public float getSaturation()
 	{
-		return _saturation;
+		return saturation;
 	}
 
-	public void setSaturation( final float saturation )
+	public void setSaturation( float saturation )
 	{
-		_saturation = saturation;
+		this.saturation = saturation;
 	}
 
 	public float getLightness()
 	{
-		return _lightness;
+		return lightness;
 	}
 
-	public void setLightness( final float lightness )
+	public void setLightness( float lightness )
 	{
-		_lightness = lightness;
+		this.lightness = lightness;
 	}
 
 	public float getAlpha()
 	{
-		return _alpha;
+		return alpha;
 	}
 
-	public void setAlpha( final float alpha )
+	public void setAlpha( float alpha )
 	{
-		_alpha = alpha;
+		this.alpha = alpha;
 	}
 
 	/**
@@ -122,18 +122,18 @@ public class HSL
 	 *
 	 * @return Same color as HSL.
 	 */
-	public static HSL fromColor( final Color4 rgba )
+	public static HSL fromColor( Color4 rgba )
 	{
-		final float r = rgba.getRedFloat();
-		final float g = rgba.getGreenFloat();
-		final float b = rgba.getBlueFloat();
+		float r = rgba.getRedFloat();
+		float g = rgba.getGreenFloat();
+		float b = rgba.getBlueFloat();
 
-		final float max = Math.max( Math.max( r, g ), b );
-		final float min = Math.min( Math.min( r, g ), b );
+		float max = Math.max( Math.max( r, g ), b );
+		float min = Math.min( Math.min( r, g ), b );
 
-		final float hue; // https://en.wikipedia.org/wiki/HSL_and_HSV#Hue_and_chroma
-		final float saturation; // https://en.wikipedia.org/wiki/HSL_and_HSV#Saturation
-		final float lightness = ( min + max ) / 2; // https://en.wikipedia.org/wiki/HSL_and_HSV#Lightness
+		float hue; // https://en.wikipedia.org/wiki/HSL_and_HSV#Hue_and_chroma
+		float saturation; // https://en.wikipedia.org/wiki/HSL_and_HSV#Saturation
+		float lightness = ( min + max ) / 2; // https://en.wikipedia.org/wiki/HSL_and_HSV#Lightness
 
 		if ( min == max )
 		{
@@ -142,9 +142,9 @@ public class HSL
 		}
 		else
 		{
-			final float c = max - min;
+			float c = max - min;
 
-			final float h;
+			float h;
 			if ( max == r )
 			{
 				h = ( ( g - b ) / c + 6 ) % 6;
@@ -174,13 +174,13 @@ public class HSL
 	{
 		// https://en.wikipedia.org/wiki/HSL_and_HSV#From_HSL
 
-		final float c = ( 1 - Math.abs( 2 * _lightness - 1 ) ) * _saturation;
-		final float h = _hue / 60;
-		final float x = c * ( 1 - Math.abs( h % 2 - 1 ) );
+		float c = ( 1 - Math.abs( 2 * lightness - 1 ) ) * saturation;
+		float h = hue / 60;
+		float x = c * ( 1 - Math.abs( h % 2 - 1 ) );
 
-		final float r1;
-		final float g1;
-		final float b1;
+		float r1;
+		float g1;
+		float b1;
 
 		if ( h < 1 )
 		{
@@ -219,7 +219,7 @@ public class HSL
 			b1 = x;
 		}
 
-		final float m = _lightness - c / 2;
-		return new Color4f( r1 + m, g1 + m, b1 + m, _alpha );
+		float m = lightness - c / 2;
+		return new Color4f( r1 + m, g1 + m, b1 + m, alpha );
 	}
 }

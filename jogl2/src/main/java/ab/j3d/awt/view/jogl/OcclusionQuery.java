@@ -31,7 +31,7 @@ public class OcclusionQuery
 	/**
 	 * OpenGL query object.
 	 */
-	private int _object;
+	private int object;
 
 	/**
 	 * Constructs a new occlusion query for the current GL context. The query
@@ -39,12 +39,12 @@ public class OcclusionQuery
 	 */
 	public OcclusionQuery()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		final int[] object = new int[ 1 ];
+		int[] object = new int[ 1 ];
 		gl2.glGenQueries( object.length , object , 0 );
-		_object = object[ 0 ];
+		this.object = object[ 0 ];
 
 		gl2.glBeginQuery( GL2GL3.GL_SAMPLES_PASSED , object[ 0 ] );
 	}
@@ -57,14 +57,14 @@ public class OcclusionQuery
 	 */
 	public int getSampleCount()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
 		gl2.glEndQuery( GL2GL3.GL_SAMPLES_PASSED );
 
-		final int[] sampleCount = new int[ 1 ];
-		gl2.glGetQueryObjectiv( _object , GL2ES2.GL_QUERY_RESULT , sampleCount , 0 );
-		gl2.glDeleteQueries( 1 , new int[ _object ] , 0 );
+		int[] sampleCount = new int[ 1 ];
+		gl2.glGetQueryObjectiv( object , GL2ES2.GL_QUERY_RESULT , sampleCount , 0 );
+		gl2.glDeleteQueries( 1 , new int[ object ] , 0 );
 
 		return sampleCount[ 0 ];
 	}

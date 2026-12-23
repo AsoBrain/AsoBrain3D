@@ -150,12 +150,12 @@ public class Contour
 	/**
 	 * Shape class of contour.
 	 */
-	final ShapeClass _shapeClass;
+	final ShapeClass shapeClass;
 
 	/**
 	 * Points that define the contour.
 	 */
-	final List<Point> _points;
+	final List<Point> points;
 
 	/**
 	 * Construct contour.
@@ -163,10 +163,10 @@ public class Contour
 	 * @param   shapeClass  Shape class of contour.
 	 * @param   points      Points that define the contour.
 	 */
-	public Contour( final ShapeClass shapeClass, final List<Point> points )
+	public Contour( ShapeClass shapeClass, List<Point> points )
 	{
-		_shapeClass = shapeClass;
-		_points = points;
+		this.shapeClass = shapeClass;
+		this.points = points;
 	}
 
 	/**
@@ -176,7 +176,7 @@ public class Contour
 	 */
 	public ShapeClass getShapeClass()
 	{
-		return _shapeClass;
+		return shapeClass;
 	}
 
 	/**
@@ -186,7 +186,7 @@ public class Contour
 	 */
 	public List<Point> getPoints()
 	{
-		return Collections.unmodifiableList( _points );
+		return Collections.unmodifiableList( points );
 	}
 
 	/**
@@ -201,24 +201,24 @@ public class Contour
 	 *          counter-clockwise, negative if clockwise, <code>0</code> if
 	 *          colinear).
 	 */
-	public static double getAngle( final double seg1x, final double seg1y, final double seg2x, final double seg2y )
+	public static double getAngle( double seg1x, double seg1y, double seg2x, double seg2y )
 	{
-		final double result;
+		double result;
 
-		final double normal = seg2y * seg1x - seg2x * seg1y;
+		double normal = seg2y * seg1x - seg2x * seg1y;
 		if ( normal < -0.001 )
 		{
-			final double dot     = seg1x * seg2x + seg1y * seg2y;
-			final double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
-			final double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
+			double dot     = seg1x * seg2x + seg1y * seg2y;
+			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
+			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
 			result = -Math.acos( dot / ( prevLen * nextLen ) );
 		}
 		else if ( normal > 0.001 )
 		{
-			final double dot     = seg1x * seg2x + seg1y * seg2y;
-			final double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
-			final double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
+			double dot     = seg1x * seg2x + seg1y * seg2y;
+			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
+			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
 			result = Math.acos( dot / ( prevLen * nextLen ) );
 		}
@@ -255,7 +255,7 @@ public class Contour
 		 * @param   x   X coordinate of point.
 		 * @param   y   Y coordinate of point.
 		 */
-		public Point( final double x, final double y )
+		public Point( double x, double y )
 		{
 			super( x, y );
 		}
@@ -279,7 +279,7 @@ public class Contour
 		 * @return  Angle in radians between the two segments connected by this
 		 *          point.
 		 */
-		public void setAngle( final double angle )
+		public void setAngle( double angle )
 		{
 			this.angle = angle;
 		}

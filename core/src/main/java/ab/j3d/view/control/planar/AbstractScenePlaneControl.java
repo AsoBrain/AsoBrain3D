@@ -39,41 +39,41 @@ public abstract class AbstractScenePlaneControl
 	/**
 	 * Start X coordinate of drag operation.
 	 */
-	private double _startX;
+	private double startX;
 
 	/**
 	 * Start Y coordinate of drag operation.
 	 */
-	private double _startY;
+	private double startY;
 
 	/**
 	 * End X coordinate of drag operation.
 	 */
-	private double _endX;
+	private double endX;
 
 	/**
 	 * End Y coordinate of drag operation.
 	 */
-	private double _endY;
+	private double endY;
 
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
-	private boolean _active;
+	private boolean active;
 
 	/**
 	 * Construct new control.
 	 */
 	protected AbstractScenePlaneControl()
 	{
-		_startX = Double.NaN;
-		_startY = Double.NaN;
-		_endX   = Double.NaN;
-		_endY   = Double.NaN;
-		_active = false;
+		startX = Double.NaN;
+		startY = Double.NaN;
+		endX   = Double.NaN;
+		endY   = Double.NaN;
+		active = false;
 	}
 
-	public boolean isVisible( final View3D view )
+	public boolean isVisible( View3D view )
 	{
 		return isEnabled();
 	}
@@ -83,31 +83,31 @@ public abstract class AbstractScenePlaneControl
 		return true;
 	}
 
-	public boolean mousePressed( final ControlInputEvent event, final double x, final double y )
+	public boolean mousePressed( ControlInputEvent event, double x, double y )
 	{
-		_startX = x;
-		_startY = y;
-		_endX   = x;
-		_endY   = y;
-		_active = true;
+		startX = x;
+		startY = y;
+		endX   = x;
+		endY   = y;
+		active = true;
 
 		return isActive();
 	}
 
-	public void mouseDragged( final ControlInputEvent event, final double x, final double y )
+	public void mouseDragged( ControlInputEvent event, double x, double y )
 	{
-		_endX = x;
-		_endY = y;
+		endX = x;
+		endY = y;
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final double x, final double y )
+	public void mouseReleased( ControlInputEvent event, double x, double y )
 	{
-		_endX   = x;
-		_endY   = y;
-		_active = false;
+		endX   = x;
+		endY   = y;
+		active = false;
 	}
 
-	public void mouseMoved( final ControlInputEvent event, final double x, final double y )
+	public void mouseMoved( ControlInputEvent event, double x, double y )
 	{
 	}
 
@@ -118,7 +118,7 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public double getStartX()
 	{
-		return _startX;
+		return startX;
 	}
 
 	/**
@@ -128,7 +128,7 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public double getStartY()
 	{
-		return _startY;
+		return startY;
 	}
 
 	/**
@@ -138,7 +138,7 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public double getEndX()
 	{
-		return _endX;
+		return endX;
 	}
 
 	/**
@@ -148,7 +148,7 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public double getEndY()
 	{
-		return _endY;
+		return endY;
 	}
 
 	/**
@@ -159,7 +159,7 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public Line2D getLine2D()
 	{
-		return new Line2D.Double( _startX, _startY, _endX, _endY );
+		return new Line2D.Double( startX, startY, endX, endY );
 	}
 
 	/**
@@ -170,14 +170,14 @@ public abstract class AbstractScenePlaneControl
 	@Nullable
 	public Point2D getDirection()
 	{
-		final Point2D result;
+		Point2D result;
 
-		final double dx = _endX - _startX;
-		final double dy = _endY - _startY;
+		double dx = endX - startX;
+		double dy = endY - startY;
 
 		if ( !MathTools.almostEqual( dx, 0.0 ) && !MathTools.almostEqual( dx, 0.0 ) )
 		{
-			final double l = Math.sqrt( dx * dx + dy * dy );
+			double l = Math.sqrt( dx * dx + dy * dy );
 
 			result = new Point2D.Double( dx / l, dy / l );
 		}
@@ -197,6 +197,6 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public boolean isActive()
 	{
-		return _active;
+		return active;
 	}
 }

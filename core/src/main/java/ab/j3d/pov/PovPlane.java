@@ -37,12 +37,12 @@ public class PovPlane
 	/**
 	 * Normal pointing out of the plane.
 	 */
-	private final PovVector _normal;
+	private final PovVector normal;
 
 	/**
 	 * Distance from the origin to the plane, in the direction of its normal.
 	 */
-	private final double _distance;
+	private final double distance;
 
 	/**
 	 * Constructs new plane.
@@ -52,11 +52,11 @@ public class PovPlane
 	 * @param   distance    Distance from the origin to the plane, in the
 	 *                      direction of the plane's normal.
 	 */
-	public PovPlane( final String name , final PovVector normal , final double distance )
+	public PovPlane( String name , PovVector normal , double distance )
 	{
 		super( name );
-		_normal   = normal;
-		_distance = distance;
+		this.normal   = normal;
+		this.distance = distance;
 	}
 
 	/**
@@ -68,26 +68,26 @@ public class PovPlane
 	 * @param   distance    Distance from the origin to the plane, in the
 	 *                      direction pointed by the plane's normal.
 	 */
-	public PovPlane( final String name , final PovTexture texture , final PovVector normal , final double distance )
+	public PovPlane( String name , PovTexture texture , PovVector normal , double distance )
 	{
 		super( name , texture );
 
-		_normal   = normal;
-		_distance = distance;
+		this.normal   = normal;
+		this.distance = distance;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.writeln( "plane" );
 		out.writeln( "{" );
 		out.indentIn();
 
-		_normal.write( out );
+		normal.write( out );
 		out.write( " , " );
-		out.writeln( Double.toString( _distance ) );
+		out.writeln( Double.toString( distance ) );
 
-		final PovTexture texture = getTexture();
+		PovTexture texture = getTexture();
 		if ( texture != null )
 		{
 			texture.write( out );

@@ -52,52 +52,52 @@ extends Node3D
 	/**
 	 * Diffuse light intensity (red component).
 	 */
-	private float _diffuseColorRed = 0;
+	private float diffuseColorRed = 0;
 
 	/**
 	 * Diffuse light intensity (green component).
 	 */
-	private float _diffuseColorGreen = 0;
+	private float diffuseColorGreen = 0;
 
 	/**
 	 * Diffuse light intensity (blue component).
 	 */
-	private float _diffuseColorBlue = 0;
+	private float diffuseColorBlue = 0;
 
 	/**
 	 * Specular light intensity (red component).
 	 */
-	private float _specularColorRed = 0;
+	private float specularColorRed = 0;
 
 	/**
 	 * Specular light intensity (green component).
 	 */
-	private float _specularColorGreen = 0;
+	private float specularColorGreen = 0;
 
 	/**
 	 * Specular light intensity (blue component).
 	 */
-	private float _specularColorBlue = 0;
+	private float specularColorBlue = 0;
 
 	/**
 	 * Constant attenuation factor.
 	 */
-	private float _constantAttenuation = 0;
+	private float constantAttenuation = 0;
 
 	/**
 	 * Linear attenuation factor.
 	 */
-	private float _linearAttenuation = 0;
+	private float linearAttenuation = 0;
 
 	/**
 	 * Quadratic attenuation factor.
 	 */
-	private float _quadraticAttenuation = 0;
+	private float quadraticAttenuation = 0;
 
 	/**
 	 * Whether the light casts shadows.
 	 */
-	private boolean _castingShadows = false;
+	private boolean castingShadows = false;
 
 	/**
 	 * Constructs a light with an intensity of {@code 1.0} with quadratic
@@ -126,7 +126,7 @@ extends Node3D
 	 * @deprecated Use {@link #Light3D(float, float)}.
 	 */
 	@Deprecated
-	public Light3D( final int intensity, final double fallOff )
+	public Light3D( int intensity, double fallOff )
 	{
 		setIntensity( intensity / 255.0f );
 		setFallOff( fallOff );
@@ -139,7 +139,7 @@ extends Node3D
 	 * @param intensity Intensity of the light.
 	 * @param fallOff   Fall-off distance.
 	 */
-	public Light3D( final float intensity, final float fallOff )
+	public Light3D( float intensity, float fallOff )
 	{
 		setIntensity( intensity );
 		setFallOff( fallOff );
@@ -147,17 +147,17 @@ extends Node3D
 
 	public float getDiffuseRed()
 	{
-		return _diffuseColorRed;
+		return diffuseColorRed;
 	}
 
 	public float getDiffuseGreen()
 	{
-		return _diffuseColorGreen;
+		return diffuseColorGreen;
 	}
 
 	public float getDiffuseBlue()
 	{
-		return _diffuseColorBlue;
+		return diffuseColorBlue;
 	}
 
 	/**
@@ -165,7 +165,7 @@ extends Node3D
 	 *
 	 * @param intensity Intensity of diffuse reflection.
 	 */
-	public void setDiffuse( final float intensity )
+	public void setDiffuse( float intensity )
 	{
 		if ( intensity < 0 )
 		{
@@ -182,31 +182,31 @@ extends Node3D
 	 * @param green Intensity of the green color component.
 	 * @param blue  Intensity of the blue color component.
 	 */
-	public void setDiffuse( final float red, final float green, final float blue )
+	public void setDiffuse( float red, float green, float blue )
 	{
 		if ( ( red < 0 ) || ( green < 0 ) || ( blue < 0 ) )
 		{
 			throw new IllegalArgumentException( "red: " + red + ", green:" + green + ", blue:" + blue );
 		}
 
-		_diffuseColorRed = red;
-		_diffuseColorGreen = green;
-		_diffuseColorBlue = blue;
+		diffuseColorRed = red;
+		diffuseColorGreen = green;
+		diffuseColorBlue = blue;
 	}
 
 	public float getSpecularRed()
 	{
-		return _specularColorRed;
+		return specularColorRed;
 	}
 
 	public float getSpecularGreen()
 	{
-		return _specularColorGreen;
+		return specularColorGreen;
 	}
 
 	public float getSpecularBlue()
 	{
-		return _specularColorBlue;
+		return specularColorBlue;
 	}
 
 	/**
@@ -214,7 +214,7 @@ extends Node3D
 	 *
 	 * @param intensity Intensity of specular reflection.
 	 */
-	public void setSpecular( final float intensity )
+	public void setSpecular( float intensity )
 	{
 		if ( intensity < 0 )
 		{
@@ -231,31 +231,31 @@ extends Node3D
 	 * @param green Intensity of the green color component.
 	 * @param blue  Intensity of the blue color component.
 	 */
-	public void setSpecular( final float red, final float green, final float blue )
+	public void setSpecular( float red, float green, float blue )
 	{
 		if ( ( red < 0 ) || ( green < 0 ) || ( blue < 0 ) )
 		{
 			throw new IllegalArgumentException( "red: " + red + ", green:" + green + ", blue:" + blue );
 		}
 
-		_specularColorRed = Math.max( 0, red );
-		_specularColorGreen = Math.max( 0, green );
-		_specularColorBlue = Math.max( 0, blue );
+		specularColorRed = Math.max( 0, red );
+		specularColorGreen = Math.max( 0, green );
+		specularColorBlue = Math.max( 0, blue );
 	}
 
 	public float getConstantAttenuation()
 	{
-		return _constantAttenuation;
+		return constantAttenuation;
 	}
 
 	public float getLinearAttenuation()
 	{
-		return _linearAttenuation;
+		return linearAttenuation;
 	}
 
 	public float getQuadraticAttenuation()
 	{
-		return _quadraticAttenuation;
+		return quadraticAttenuation;
 	}
 
 	/**
@@ -265,11 +265,11 @@ extends Node3D
 	 * @param linearFactor    Linear light attenuation factor.
 	 * @param quadraticFactor Quadratic light attenuation factor.
 	 */
-	public void setAttenuation( final float constantFactor, final float linearFactor, final float quadraticFactor )
+	public void setAttenuation( float constantFactor, float linearFactor, float quadraticFactor )
 	{
-		_constantAttenuation = constantFactor;
-		_linearAttenuation = linearFactor;
-		_quadraticAttenuation = quadraticFactor;
+		constantAttenuation = constantFactor;
+		linearAttenuation = linearFactor;
+		quadraticAttenuation = quadraticFactor;
 	}
 
 	/**
@@ -307,17 +307,17 @@ extends Node3D
 	 *
 	 * @return Distance at which the specified light intensity is reached.
 	 */
-	private float getDistanceByIntensity( final float relativeIntensity )
+	private float getDistanceByIntensity( float relativeIntensity )
 	{
-		final float quadratic = _quadraticAttenuation;
-		final float linear = _linearAttenuation;
-		final float constant = _constantAttenuation - ( 1 / relativeIntensity );
+		float quadratic = quadraticAttenuation;
+		float linear = linearAttenuation;
+		float constant = constantAttenuation - ( 1 / relativeIntensity );
 
 		/*
 		 * Solve 'd' in the equation 'qd^2 + ld + c = 0.0', yielding the
 		 * distance where the light reaches the specified relative intensity.
 		 */
-		final float result;
+		float result;
 		if ( quadratic == 0 )
 		{
 			if ( linear == 0 )
@@ -346,7 +346,7 @@ extends Node3D
 	 */
 	public float getIntensity()
 	{
-		return 0.3f * _diffuseColorRed + 0.59f * _diffuseColorGreen + 0.11f * _diffuseColorBlue;
+		return 0.3f * diffuseColorRed + 0.59f * diffuseColorGreen + 0.11f * diffuseColorBlue;
 	}
 
 	/**
@@ -355,7 +355,7 @@ extends Node3D
 	 *
 	 * @param intensity Light intensity.
 	 */
-	public void setIntensity( final float intensity )
+	public void setIntensity( float intensity )
 	{
 		if ( intensity < 0 )
 		{
@@ -374,7 +374,7 @@ extends Node3D
 	 * @param green Intensity of the green color component.
 	 * @param blue  Intensity of the blue color component.
 	 */
-	public void setIntensity( final float red, final float green, final float blue )
+	public void setIntensity( float red, float green, float blue )
 	{
 		if ( ( red < 0 ) || ( green < 0 ) || ( blue < 0 ) )
 		{
@@ -392,7 +392,7 @@ extends Node3D
 	 *
 	 * @see #setFallOff(float)
 	 */
-	public void setFallOff( final double fallOff )
+	public void setFallOff( double fallOff )
 	{
 		setFallOff( (float)fallOff );
 	}
@@ -411,7 +411,7 @@ extends Node3D
 	 *
 	 * @param fallOff Fall-off distance to be set.
 	 */
-	public void setFallOff( final float fallOff )
+	public void setFallOff( float fallOff )
 	{
 		if ( fallOff < 0 )
 		{
@@ -430,11 +430,11 @@ extends Node3D
 
 	public boolean isCastingShadows()
 	{
-		return _castingShadows;
+		return castingShadows;
 	}
 
-	public void setCastingShadows( final boolean castingShadows )
+	public void setCastingShadows( boolean castingShadows )
 	{
-		_castingShadows = castingShadows;
+		this.castingShadows = castingShadows;
 	}
 }

@@ -32,29 +32,29 @@ public class ConstBounds2D
 	/**
 	 * Minimum X coordinate of these bounds.
 	 */
-	private final double _minX;
+	private final double minX;
 
 	/**
 	 * Minimum Y coordinate of these bounds.
 	 */
-	private final double _minY;
+	private final double minY;
 
 	/**
 	 * Maximum X coordinate of these bounds.
 	 */
-	private final double _maxX;
+	private final double maxX;
 
 	/**
 	 * Maximum Y coordinate of these bounds.
 	 */
-	private final double _maxY;
+	private final double maxY;
 
 	/**
 	 * Constructs bounds from other bounds.
 	 *
 	 * @param   bounds  Bounds whose properties to copy.
 	 */
-	public ConstBounds2D( final Bounds2D bounds )
+	public ConstBounds2D( Bounds2D bounds )
 	{
 		this( bounds.getMinX(), bounds.getMinY(), bounds.getMaxX(), bounds.getMaxY() );
 	}
@@ -67,12 +67,12 @@ public class ConstBounds2D
 	 * @param   maxX    Maximum X coordinate of bounds.
 	 * @param   maxY    Maximum Y coordinate of bounds.
 	 */
-	public ConstBounds2D( final double minX, final double minY, final double maxX, final double maxY )
+	public ConstBounds2D( double minX, double minY, double maxX, double maxY )
 	{
-		_minX = minX;
-		_minY = minY;
-		_maxX = maxX;
-		_maxY = maxY;
+		this.minX = minX;
+		this.minY = minY;
+		this.maxX = maxX;
+		this.maxY = maxY;
 	}
 
 	@Override
@@ -95,7 +95,7 @@ public class ConstBounds2D
 	@Override
 	public double getMinX()
 	{
-		return _minX;
+		return minX;
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class ConstBounds2D
 	@Override
 	public double getMinY()
 	{
-		return _minY;
+		return minY;
 	}
 
 	/**
@@ -117,7 +117,7 @@ public class ConstBounds2D
 	@Override
 	public double getMaxX()
 	{
-		return _maxX;
+		return maxX;
 	}
 
 	/**
@@ -128,6 +128,6 @@ public class ConstBounds2D
 	@Override
 	public double getMaxY()
 	{
-		return _maxY;
+		return maxY;
 	}
 }

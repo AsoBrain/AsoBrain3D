@@ -55,12 +55,12 @@ public class PovRenderer
 	 *
 	 * @throws IOException if there was a problem reading/writing data.
 	 */
-	public static BufferedImage render( final PovScene povScene, final File povFile, final File imageFile, final int width, final int height, final BoundedRangeModel progressModel, final PrintWriter log, final boolean background, final TextureLibrary textureLibrary )
+	public static BufferedImage render( PovScene povScene, File povFile, File imageFile, int width, int height, BoundedRangeModel progressModel, PrintWriter log, boolean background, TextureLibrary textureLibrary )
 	throws IOException
 	{
-		final File actualPovFile = povScene.write( povFile, textureLibrary );
+		File actualPovFile = povScene.write( povFile, textureLibrary );
 
-		final File actualImageFile;
+		File actualImageFile;
 		if ( imageFile == null )
 		{
 
@@ -72,7 +72,7 @@ public class PovRenderer
 			actualImageFile = imageFile;
 		}
 
-		final Process process = startPovRay( actualPovFile, actualImageFile, width, height, background );
+		Process process = startPovRay( actualPovFile, actualImageFile, width, height, background );
 		try
 		{
 			monitorPovRayProcess( process, height, progressModel, log );
@@ -113,7 +113,7 @@ public class PovRenderer
 	 * @throws IOException if the POV-Ray executable could not be accessed.
 	 * @throws SecurityException if a security manager prevents file access.
 	 */
-	public static Process startPovRay( final File povFile, final File imageFile, final int width, final int height, final boolean background )
+	public static Process startPovRay( File povFile, File imageFile, int width, int height, boolean background )
 	throws IOException
 	{
 		return startPovRay( povFile, imageFile, width, height, background, 0, width );
@@ -136,7 +136,7 @@ public class PovRenderer
 	 * @throws IOException if the POV-Ray executable could not be accessed.
 	 * @throws SecurityException if a security manager prevents file access.
 	 */
-	public static Process startPovRay( final File povFile, final File imageFile, final int width, final int height, final boolean background, final int startColumn, final int endColumn )
+	public static Process startPovRay( File povFile, File imageFile, int width, int height, boolean background, int startColumn, int endColumn )
 	throws IOException
 	{
 		return startPovRay( getPovrayCommand( povFile, imageFile, width, height, background, startColumn, endColumn ) );
@@ -152,19 +152,19 @@ public class PovRenderer
 	 * @throws IOException if the POV-Ray executable could not be accessed.
 	 * @throws SecurityException if a security manager prevents file access.
 	 */
-	public static Process startPovRay( final List<String> command )
+	public static Process startPovRay( List<String> command )
 	throws IOException
 	{
 		/*
 		 * Start POV-Ray process.
 		 */
-		final ProcessBuilder processBuilder = new ProcessBuilder( command );
-		final Process result = processBuilder.start();
+		var processBuilder = new ProcessBuilder( command );
+		Process result = processBuilder.start();
 
 		/*
 		 * Close 'stdin'
 		 */
-		final OutputStream os = result.getOutputStream();
+		OutputStream os = result.getOutputStream();
 		try
 		{
 			os.close();
@@ -193,11 +193,11 @@ public class PovRenderer
 	 *
 	 * @throws SecurityException if a security manager prevents file access.
 	 */
-	public static List<String> getPovrayCommand( final File povFile, final File imageFile, final int width, final int height, final boolean background, final int startColumn, final int endColumn )
+	public static List<String> getPovrayCommand( File povFile, File imageFile, int width, int height, boolean background, int startColumn, int endColumn )
 	{
-		final List<String> command = new ArrayList<String>( 16 );
+		List<String> command = new ArrayList<String>( 16 );
 
-		final boolean isWindows = ( File.separatorChar == '\\' );
+		boolean isWindows = ( File.separatorChar == '\\' );
 		if ( isWindows )
 		{
 			if ( imageFile == null )
@@ -246,12 +246,12 @@ public class PovRenderer
 	 * @param progressModel Progress model.
 	 * @param log           Log to write console output to.
 	 */
-	public static void monitorPovRayProcess( @NotNull final Process povProcess, final int height, @Nullable final BoundedRangeModel progressModel, @Nullable final PrintWriter log )
+	public static void monitorPovRayProcess( @NotNull Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
 	{
 		if ( ( progressModel != null ) || ( log != null ) )
 		{
-			final PovRayProcessMonitor monitor = new PovRayProcessMonitor( povProcess, height, progressModel, log );
-			final Thread stderrMonitor = new Thread( monitor );
+			var monitor = new PovRayProcessMonitor( povProcess, height, progressModel, log );
+			var stderrMonitor = new Thread( monitor );
 			stderrMonitor.start();
 		}
 	}
@@ -267,19 +267,19 @@ public class PovRenderer
 		 * Progress model.
 		 */
 		@NotNull
-		private final Process _povProcess;
+		private final Process povProcess;
 
 		/**
 		 * Progress model.
 		 */
 		@Nullable
-		private final BoundedRangeModel _progressModel;
+		private final BoundedRangeModel progressModel;
 
 		/**
 		 * Log to write console output to.
 		 */
 		@Nullable
-		private final PrintWriter _log;
+		private final PrintWriter log;
 
 		/**
 		 * Construct monitor.
@@ -289,7 +289,7 @@ public class PovRenderer
 		 * @param progressModel Progress model.
 		 * @param log           Log to write console output to.
 		 */
-		public PovRayProcessMonitor( @NotNull final Process povProcess, final int height, @Nullable final BoundedRangeModel progressModel, @Nullable final PrintWriter log )
+		public PovRayProcessMonitor( @NotNull Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
 		{
 			if ( progressModel != null )
 			{
@@ -298,32 +298,32 @@ public class PovRenderer
 				progressModel.setMaximum( height );
 			}
 
-			_povProcess = povProcess;
-			_progressModel = progressModel;
-			_log = log;
+			this.povProcess = povProcess;
+			this.progressModel = progressModel;
+			this.log = log;
 		}
 
 		public void run()
 		{
-			final InputStream stderr = _povProcess.getErrorStream();
+			InputStream stderr = povProcess.getErrorStream();
 			try
 			{
-				final BufferedReader errorStream = new BufferedReader( new InputStreamReader( stderr ) );
+				var errorStream = new BufferedReader( new InputStreamReader( stderr ) );
 				String line;
 				while ( ( line = errorStream.readLine() ) != null )
 				{
 					if ( line.contains( " Rendering line " ) )
 					{
-						if ( _progressModel != null )
+						if ( progressModel != null )
 						{
 							String temp = line.substring( line.indexOf( " Rendering line " ) + 16 );
-							final int end = temp.indexOf( (int)' ' );
+							int end = temp.indexOf( (int)' ' );
 							temp = temp.substring( 0, end );
 
 							try
 							{
-								final int value = Integer.parseInt( temp );
-								_progressModel.setValue( value );
+								int value = Integer.parseInt( temp );
+								progressModel.setValue( value );
 							}
 							catch ( Exception e )
 							{
@@ -332,10 +332,10 @@ public class PovRenderer
 
 						}
 					}
-					else if ( _log != null )
+					else if ( log != null )
 					{
-						_log.println( line );
-						_log.flush();
+						log.println( line );
+						log.flush();
 					}
 				}
 			}

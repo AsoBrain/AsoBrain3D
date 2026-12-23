@@ -38,38 +38,37 @@ public class TriangleFan
 	/**
 	 * Vertices that define the triangle fan.
 	 */
-	protected final int[] _vertices;
+	protected final int[] vertices;
 
 	/**
 	 * Cached triangles.
 	 */
-	private int[] _triangles;
+	private int[] triangles;
 
 	/**
 	 * Construct triangle fan.
 	 *
 	 * @param   vertices    Vertices that define the triangle fan.
 	 */
-	public TriangleFan( final int[] vertices )
+	public TriangleFan( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_vertices = vertices;
-		_triangles = null;
+		this.vertices = vertices;
+		triangles = null;
 	}
 
 	public int[] getVertices()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	public int[] getTriangles()
 	{
-		int[] result = _triangles;
+		int[] result = triangles;
 		if ( result == null )
 		{
-			final int[] vertices = _vertices;
-			final int vertexCount = vertices.length;
+			int vertexCount = vertices.length;
 			if ( vertexCount < 3 )
 			{
 				result = NO_TRIANGLES;
@@ -83,7 +82,7 @@ public class TriangleFan
 				 * result[ 3 ] = { vertices[0], vertices[4], vertices[5] }
 				 * result[ 4 ] = { vertices[0], vertices[5], vertices[6] }
 				*/
-				final int v0 = vertices[ 0 ];
+				int v0 = vertices[ 0 ];
 				int v1 = vertices[ 1 ];
 
 				result = new int[ ( vertexCount - 2 ) * 3 ];
@@ -91,7 +90,7 @@ public class TriangleFan
 
 				for ( int vertexIndex = 2; vertexIndex < vertexCount; vertexIndex++ )
 				{
-					final int v2 = vertices[ vertexIndex ];
+					int v2 = vertices[ vertexIndex ];
 					result[ resultIndex++ ] = v0;
 					result[ resultIndex++ ] = v1;
 					result[ resultIndex++ ] = v2;
@@ -99,7 +98,7 @@ public class TriangleFan
 				}
 			}
 
-			_triangles = result;
+			triangles = result;
 		}
 
 		return result;
@@ -108,27 +107,27 @@ public class TriangleFan
 	@Override
 	public String toString()
 	{
-		return super.toString() + "{vertices=" + Arrays.toString( _vertices ) + '}';
+		return super.toString() + "{vertices=" + Arrays.toString( vertices ) + '}';
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Arrays.hashCode( _vertices );
+		return Arrays.hashCode( vertices );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 		if ( obj == this )
 		{
 			result = true;
 		}
 		else if ( obj instanceof TriangleFan )
 		{
-			final TriangleFan other = (TriangleFan)obj;
-			result = Arrays.equals( _vertices, other._vertices );
+			TriangleFan other = (TriangleFan)obj;
+			result = Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{

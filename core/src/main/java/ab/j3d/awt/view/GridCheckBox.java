@@ -45,11 +45,11 @@ public class GridCheckBox
 	 * @param   locale  Preferred locale for internationalization.
 	 * @param   view    View to create action for.
 	 */
-	public GridCheckBox( final Locale locale, final View3D view )
+	public GridCheckBox( Locale locale, View3D view )
 	{
 		setOpaque( false );
 
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 		setText( bundle.getString( "toggleGrid" ) );
 
 		setModel( new ToggleButtonModel()
@@ -57,16 +57,16 @@ public class GridCheckBox
 			@Override
 			public boolean isSelected()
 			{
-				final Grid grid = view.getGrid();
+				Grid grid = view.getGrid();
 				return grid.isEnabled();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 
-				final Grid grid = view.getGrid();
+				Grid grid = view.getGrid();
 				if ( value != grid.isEnabled() )
 				{
 					grid.setEnabled( value );
@@ -75,7 +75,7 @@ public class GridCheckBox
 			}
 		} );
 
-		final Grid grid = view.getGrid();
+		Grid grid = view.getGrid();
 		setSelected( grid.isEnabled() );
 	}
 }

@@ -41,50 +41,50 @@ public class ObjWriter
 	/**
 	 * Number format with up to 6 decimals.
 	 */
-	private final NumberFormat _decimalFormat;
+	private final NumberFormat decimalFormat;
 
 	{
-		final NumberFormat df = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat df = NumberFormat.getNumberInstance( Locale.US );
 		df.setGroupingUsed( false );
 		df.setMinimumFractionDigits( 1 );
 		df.setMaximumFractionDigits( 6 );
-		_decimalFormat = df;
+		decimalFormat = df;
 	}
 
 	/**
 	 * Previously written appearances, by material name used in the MTL.
 	 */
-	private final Map<Appearance, String> _appearanceNames = new HashMap<>();
+	private final Map<Appearance, String> appearanceNames = new HashMap<>();
 
 	/**
 	 * Set of names currently in use.
 	 */
-	private final Collection<String> _uniqueNames = new HashSet<>();
+	private final Collection<String> uniqueNames = new HashSet<>();
 
 	/**
 	 * Vertex positions.
 	 */
-	private final HashList<Vector3D> _vertices = new HashList<>();
+	private final HashList<Vector3D> vertices = new HashList<>();
 
 	/**
 	 * Vertex texture coordinates.
 	 */
-	private final HashList<Vector2f> _textureVertices = new HashList<>();
+	private final HashList<Vector2f> textureVertices = new HashList<>();
 
 	/**
 	 * Vertex normals.
 	 */
-	private final HashList<Vector3D> _normals = new HashList<>();
+	private final HashList<Vector3D> normals = new HashList<>();
 
 	/**
 	 * Texture library to use.
 	 */
-	private final TextureLibrary _textureLibrary;
+	private final TextureLibrary textureLibrary;
 
 	/**
 	 * Converter for image URLs used in MTL files.
 	 */
-	private TextureNameConverter _textureNameConverter = new DefaultTextureNameConverter();
+	private TextureNameConverter textureNameConverter = new DefaultTextureNameConverter();
 
 	/**
 	 * Whether reflection maps are written in MTL files.
@@ -93,25 +93,25 @@ public class ObjWriter
 	 * in common rendering software. E.g. Blender imports the OBJ using only the
 	 * final 'cube_top' texture as if it were a longitude/latitude map.
 	 */
-	private boolean _reflectionMapsEnabled = false;
+	private boolean reflectionMapsEnabled = false;
 
 	/**
 	 * Whether unsupported reflection properties are written as comments.
 	 */
-	private boolean _reflectionCommentsEnabled = false;
+	private boolean reflectionCommentsEnabled = false;
 
 	/**
 	 * Whether {@link Object3D objects} should be written as named polygon
 	 * groups, instead of individual objects.
 	 */
-	private boolean _writeObjectsAsGroups = false;
+	private boolean writeObjectsAsGroups = false;
 
 	/**
 	 * Whether to write vertex normals when they are equal to the implicit
 	 * normal of a face. Always writing face normals may offer improved
 	 * compatibility, but also produces larger output.
 	 */
-	private boolean _writeFaceNormals = false;
+	private boolean writeFaceNormals = false;
 
 	/**
 	 * Constructs a new instance.
@@ -119,9 +119,9 @@ public class ObjWriter
 	 * @param textureLibrary Texture library used to include textures in the
 	 *                       output (ZIP only).
 	 */
-	public ObjWriter( @Nullable final TextureLibrary textureLibrary )
+	public ObjWriter( @Nullable TextureLibrary textureLibrary )
 	{
-		_textureLibrary = textureLibrary;
+		this.textureLibrary = textureLibrary;
 	}
 
 	/**
@@ -131,7 +131,7 @@ public class ObjWriter
 	 */
 	public TextureNameConverter getTextureNameConverter()
 	{
-		return _textureNameConverter;
+		return textureNameConverter;
 	}
 
 	/**
@@ -139,19 +139,19 @@ public class ObjWriter
 	 *
 	 * @param textureNameConverter URL converter to set.
 	 */
-	public void setTextureNameConverter( final TextureNameConverter textureNameConverter )
+	public void setTextureNameConverter( TextureNameConverter textureNameConverter )
 	{
-		_textureNameConverter = textureNameConverter;
+		this.textureNameConverter = textureNameConverter;
 	}
 
 	public boolean isReflectionMapsEnabled()
 	{
-		return _reflectionMapsEnabled;
+		return reflectionMapsEnabled;
 	}
 
-	public void setReflectionMapsEnabled( final boolean reflectionMapsEnabled )
+	public void setReflectionMapsEnabled( boolean reflectionMapsEnabled )
 	{
-		_reflectionMapsEnabled = reflectionMapsEnabled;
+		this.reflectionMapsEnabled = reflectionMapsEnabled;
 	}
 
 	/**
@@ -163,7 +163,7 @@ public class ObjWriter
 	 */
 	public boolean isReflectionCommentsEnabled()
 	{
-		return _reflectionCommentsEnabled;
+		return reflectionCommentsEnabled;
 	}
 
 	/**
@@ -172,9 +172,9 @@ public class ObjWriter
 	 * @param reflectionCommentsEnabled {@code true} to write comments with
 	 *                                  unsupported reflection properties.
 	 */
-	public void setReflectionCommentsEnabled( final boolean reflectionCommentsEnabled )
+	public void setReflectionCommentsEnabled( boolean reflectionCommentsEnabled )
 	{
-		_reflectionCommentsEnabled = reflectionCommentsEnabled;
+		this.reflectionCommentsEnabled = reflectionCommentsEnabled;
 	}
 
 	/**
@@ -185,7 +185,7 @@ public class ObjWriter
 	 */
 	public boolean isWriteObjectsAsGroups()
 	{
-		return _writeObjectsAsGroups;
+		return writeObjectsAsGroups;
 	}
 
 	/**
@@ -194,19 +194,19 @@ public class ObjWriter
 	 *
 	 * @param writeObjectsAsGroups {@code true} to write objects as groups.
 	 */
-	public void setWriteObjectsAsGroups( final boolean writeObjectsAsGroups )
+	public void setWriteObjectsAsGroups( boolean writeObjectsAsGroups )
 	{
-		_writeObjectsAsGroups = writeObjectsAsGroups;
+		this.writeObjectsAsGroups = writeObjectsAsGroups;
 	}
 
 	public boolean isWriteFaceNormals()
 	{
-		return _writeFaceNormals;
+		return writeFaceNormals;
 	}
 
-	public void setWriteFaceNormals( final boolean writeFaceNormals )
+	public void setWriteFaceNormals( boolean writeFaceNormals )
 	{
-		_writeFaceNormals = writeFaceNormals;
+		this.writeFaceNormals = writeFaceNormals;
 	}
 
 	/**
@@ -217,10 +217,8 @@ public class ObjWriter
 	 *
 	 * @return Name of appearance.
 	 */
-	public String addAppearance( @NotNull final Appearance appearance )
+	public String addAppearance( @NotNull Appearance appearance )
 	{
-		final Map<Appearance, String> appearanceNames = _appearanceNames;
-
 		String result = appearanceNames.get( appearance );
 		if ( result == null )
 		{
@@ -241,10 +239,9 @@ public class ObjWriter
 	 * @throws IllegalArgumentException if the appearance was already added with
 	 * another name.
 	 */
-	public void addAppearance( final String name, @NotNull final Appearance appearance )
+	public void addAppearance( String name, @NotNull Appearance appearance )
 	{
-		final Map<Appearance, String> appearanceNames = _appearanceNames;
-		final String oldName = appearanceNames.put( appearance, name );
+		String oldName = appearanceNames.put( appearance, name );
 		if ( ( oldName != null ) && !oldName.equals( name ) )
 		{
 			throw new IllegalArgumentException( "Trying to add appearance as '" + name + "', but it was was already added as '" + oldName + '"' );
@@ -259,15 +256,15 @@ public class ObjWriter
 	 *
 	 * @return Unique name.
 	 */
-	private String generateUniqueName( final String name )
+	private String generateUniqueName( String name )
 	{
 		String result = name;
 		int uniqueSuffix = 1;
-		while ( _uniqueNames.contains( result ) )
+		while ( uniqueNames.contains( result ) )
 		{
 			result = name + '_' + uniqueSuffix++;
 		}
-		_uniqueNames.add( result );
+		uniqueNames.add( result );
 		return result;
 	}
 
@@ -281,17 +278,17 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void writeZIP( final OutputStream out, final Node3D node, final String name, final boolean includeTextures )
+	public void writeZIP( OutputStream out, Node3D node, String name, boolean includeTextures )
 	throws IOException
 	{
-		final ZipOutputStream zipOut = new ZipOutputStream( new BufferedOutputStream( out ) );
+		var zipOut = new ZipOutputStream( new BufferedOutputStream( out ) );
 
 		zipOut.putNextEntry( new ZipEntry( name + ".obj" ) );
 		write( zipOut, node, name + ".mtl" );
 		zipOut.closeEntry();
 
-		final Map<String, Appearance> appearances = new HashMap<>();
-		for ( final Map.Entry<Appearance, String> entry : _appearanceNames.entrySet() )
+		Map<String, Appearance> appearances = new HashMap<>();
+		for ( Map.Entry<Appearance, String> entry : appearanceNames.entrySet() )
 		{
 			appearances.put( entry.getValue(), entry.getKey() );
 		}
@@ -300,20 +297,20 @@ public class ObjWriter
 		writeMTL( zipOut, appearances );
 		zipOut.closeEntry();
 
-		if ( includeTextures && _textureLibrary != null )
+		if ( includeTextures && textureLibrary != null )
 		{
-			final byte[] buffer = new byte[ 10000 ];
+			byte[] buffer = new byte[ 10000 ];
 
-			final Collection<TextureMap> textures = new LinkedHashSet<>();
-			for ( final Appearance appearance : _appearanceNames.keySet() )
+			Collection<TextureMap> textures = new LinkedHashSet<>();
+			for ( Appearance appearance : appearanceNames.keySet() )
 			{
-				final TextureMap colorMap = appearance.getColorMap();
+				TextureMap colorMap = appearance.getColorMap();
 				if ( colorMap != null )
 				{
 					textures.add( colorMap );
 				}
 
-				final TextureMap bumpMap = appearance.getBumpMap();
+				TextureMap bumpMap = appearance.getBumpMap();
 				if ( bumpMap != null )
 				{
 					textures.add( bumpMap );
@@ -333,12 +330,12 @@ public class ObjWriter
 */
 			}
 
-			for ( final TextureMap texture : textures )
+			for ( TextureMap texture : textures )
 			{
-				final InputStream imageIn = _textureLibrary.openImageStream( texture );
+				InputStream imageIn = textureLibrary.openImageStream( texture );
 				if ( imageIn != null )
 				{
-					final String imageName = _textureNameConverter.convert( texture.getName() );
+					String imageName = textureNameConverter.convert( texture.getName() );
 					zipOut.putNextEntry( new ZipEntry( imageName ) );
 
 					try
@@ -371,10 +368,10 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void writeMTL( final OutputStream out, final Node3D node )
+	public void writeMTL( OutputStream out, Node3D node )
 	throws IOException
 	{
-		final Writer writer = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
+		Writer writer = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
 		writeMTL( writer, node );
 		writer.flush();
 	}
@@ -387,11 +384,11 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void writeMTL( final Appendable writer, final Node3D node )
+	public void writeMTL( Appendable writer, Node3D node )
 	throws IOException
 	{
 		Node3DTreeWalker.walk( path -> {
-			final Node3D visitedNode = path.getNode();
+			Node3D visitedNode = path.getNode();
 			if ( visitedNode instanceof Object3D )
 			{
 				( (Object3D)visitedNode ).getFaceGroups().stream().map( FaceGroup::getAppearance ).filter( Objects::nonNull ).forEach( this::addAppearance );
@@ -399,7 +396,7 @@ public class ObjWriter
 			return true;
 		}, node );
 
-		for ( final Map.Entry<Appearance, String> entry : _appearanceNames.entrySet() )
+		for ( Map.Entry<Appearance, String> entry : appearanceNames.entrySet() )
 		{
 			writeMtlRecord( writer, entry.getValue(), entry.getKey() );
 		}
@@ -413,10 +410,10 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void writeMTL( final OutputStream out, final Map<String, ? extends Appearance> appearances )
+	public void writeMTL( OutputStream out, Map<String, ? extends Appearance> appearances )
 	throws IOException
 	{
-		final Writer writer = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
+		Writer writer = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
 		writeMTL( writer, appearances );
 		writer.flush();
 	}
@@ -429,10 +426,10 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	private void writeMTL( final Appendable writer, final Map<String, ? extends Appearance> appearances )
+	private void writeMTL( Appendable writer, Map<String, ? extends Appearance> appearances )
 	throws IOException
 	{
-		for ( final Map.Entry<String, ? extends Appearance> entry : appearances.entrySet() )
+		for ( Map.Entry<String, ? extends Appearance> entry : appearances.entrySet() )
 		{
 			writeMtlRecord( writer, entry.getKey(), entry.getValue() );
 		}
@@ -447,7 +444,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	private void writeMtlRecord( final Appendable out, final CharSequence materialName, final Appearance appearance )
+	private void writeMtlRecord( Appendable out, CharSequence materialName, Appearance appearance )
 	throws IOException
 	{
 		//noinspection SpellCheckingInspection
@@ -455,89 +452,89 @@ public class ObjWriter
 		out.append( materialName );
 		out.append( "\r\n" );
 
-		final Color4 ambientColor = appearance.getAmbientColor();
+		Color4 ambientColor = appearance.getAmbientColor();
 		out.append( "Ka " );
-		out.append( _decimalFormat.format( ambientColor.getRedFloat() ) );
+		out.append( decimalFormat.format( ambientColor.getRedFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( ambientColor.getGreenFloat() ) );
+		out.append( decimalFormat.format( ambientColor.getGreenFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( ambientColor.getBlueFloat() ) );
+		out.append( decimalFormat.format( ambientColor.getBlueFloat() ) );
 		out.append( "\r\n" );
 
-		final Color4 diffuseColor = appearance.getDiffuseColor();
+		Color4 diffuseColor = appearance.getDiffuseColor();
 		out.append( "Kd " );
-		out.append( _decimalFormat.format( diffuseColor.getRedFloat() ) );
+		out.append( decimalFormat.format( diffuseColor.getRedFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( diffuseColor.getGreenFloat() ) );
+		out.append( decimalFormat.format( diffuseColor.getGreenFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( diffuseColor.getBlueFloat() ) );
+		out.append( decimalFormat.format( diffuseColor.getBlueFloat() ) );
 		out.append( "\r\n" );
 
-		final Color4 specularColor = appearance.getSpecularColor();
+		Color4 specularColor = appearance.getSpecularColor();
 		out.append( "Ks " );
-		out.append( _decimalFormat.format( specularColor.getRedFloat() ) );
+		out.append( decimalFormat.format( specularColor.getRedFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( specularColor.getGreenFloat() ) );
+		out.append( decimalFormat.format( specularColor.getGreenFloat() ) );
 		out.append( ' ' );
-		out.append( _decimalFormat.format( specularColor.getBlueFloat() ) );
+		out.append( decimalFormat.format( specularColor.getBlueFloat() ) );
 		out.append( "\r\n" );
 
 		//noinspection SpellCheckingInspection
 		out.append( "illum 2\r\n" );
 
 		out.append( "Ns " );
-		final int shininess = appearance.getShininess();
+		int shininess = appearance.getShininess();
 		// NOTE: This is simply the inverse of what 'ObjLoader' does.
 		out.append( String.valueOf( Math.min( 128, shininess * 1000 / 128 ) ) );
 		out.append( "\r\n" );
 
 		out.append( "d " );
-		out.append( _decimalFormat.format( diffuseColor.getAlphaFloat() ) );
+		out.append( decimalFormat.format( diffuseColor.getAlphaFloat() ) );
 		out.append( "\r\n" );
 
-		final TextureMap colorMap = appearance.getColorMap();
+		TextureMap colorMap = appearance.getColorMap();
 		if ( colorMap != null )
 		{
 			out.append( "map_Kd " );
-			out.append( _textureNameConverter.convert( colorMap.getName() ) );
+			out.append( textureNameConverter.convert( colorMap.getName() ) );
 			out.append( "\r\n" );
 		}
 
-		final TextureMap bumpMap = appearance.getBumpMap();
+		TextureMap bumpMap = appearance.getBumpMap();
 		if ( bumpMap != null )
 		{
 			out.append( "bump " );
-			out.append( _textureNameConverter.convert( bumpMap.getName() ) );
+			out.append( textureNameConverter.convert( bumpMap.getName() ) );
 			out.append( "\r\n" );
 		}
 
-		final CubeMap reflectionMap = appearance.getReflectionMap();
+		CubeMap reflectionMap = appearance.getReflectionMap();
 		if ( reflectionMap != null )
 		{
 			if ( isReflectionMapsEnabled() )
 			{
 				out.append( "refl -type cube_left " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageLeft().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageLeft().getName() ) );
 				out.append( "\r\n" );
 
 				out.append( "refl -type cube_front " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageFront().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageFront().getName() ) );
 				out.append( "\r\n" );
 
 				out.append( "refl -type cube_bottom " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageBottom().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageBottom().getName() ) );
 				out.append( "\r\n" );
 
 				out.append( "refl -type cube_right " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageRight().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageRight().getName() ) );
 				out.append( "\r\n" );
 
 				out.append( "refl -type cube_back " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageRear().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageRear().getName() ) );
 				out.append( "\r\n" );
 
 				out.append( "refl -type cube_top " );
-				out.append( _textureNameConverter.convert( reflectionMap.getImageTop().getName() ) );
+				out.append( textureNameConverter.convert( reflectionMap.getImageTop().getName() ) );
 				out.append( "\r\n" );
 			}
 
@@ -562,10 +559,10 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void write( final OutputStream out, final Node3D node, final String... materialLibraries )
+	public void write( OutputStream out, Node3D node, String... materialLibraries )
 	throws IOException
 	{
-		final Writer objWriter = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
+		Writer objWriter = new BufferedWriter( new OutputStreamWriter( out, StandardCharsets.US_ASCII ) );
 		write( objWriter, node, materialLibraries );
 		objWriter.flush();
 	}
@@ -579,10 +576,10 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void write( final Writer out, final Node3D node, final String... materialLibraries )
+	public void write( Writer out, Node3D node, String... materialLibraries )
 	throws IOException
 	{
-		for ( final String materialLibrary : materialLibraries )
+		for ( String materialLibrary : materialLibraries )
 		{
 			//noinspection SpellCheckingInspection
 			out.write( "mtllib " );
@@ -590,10 +587,10 @@ public class ObjWriter
 			out.write( "\r\n" );
 		}
 
-		final ArrayList<Node3DPath> nodes = new ArrayList<>();
+		var nodes = new ArrayList<Node3DPath>();
 		Node3DTreeWalker.walk( new Node3DCollector( nodes, Object3D.class ), node );
 
-		final Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps = createVertexMap( nodes );
+		Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps = createVertexMap( nodes );
 
 		writeVertexList( out );
 		writeTextureVertexList( out );
@@ -608,18 +605,18 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeVertexList( @NotNull final Appendable out )
+	private void writeVertexList( @NotNull Appendable out )
 	throws IOException
 	{
-		for ( final Vector3D vertex : _vertices )
+		for ( Vector3D vertex : vertices )
 		{
 			out.append( "v " );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( vertex.x ) );
+			out.append( decimalFormat.format( vertex.x ) );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( vertex.y ) );
+			out.append( decimalFormat.format( vertex.y ) );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( vertex.z ) );
+			out.append( decimalFormat.format( vertex.z ) );
 			out.append( "\r\n" );
 		}
 	}
@@ -631,15 +628,15 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeTextureVertexList( @NotNull final Appendable out )
+	private void writeTextureVertexList( @NotNull Appendable out )
 	throws IOException
 	{
-		for ( final Vector2f textureVertex : _textureVertices )
+		for ( Vector2f textureVertex : textureVertices )
 		{
 			out.append( "vt " );
-			out.append( _decimalFormat.format( textureVertex.getX() ) );
+			out.append( decimalFormat.format( textureVertex.getX() ) );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( textureVertex.getY() ) );
+			out.append( decimalFormat.format( textureVertex.getY() ) );
 			out.append( "\r\n" );
 		}
 	}
@@ -651,18 +648,18 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeNormalList( @NotNull final Appendable out )
+	private void writeNormalList( @NotNull Appendable out )
 	throws IOException
 	{
-		for ( final Vector3D normal : _normals )
+		for ( Vector3D normal : normals )
 		{
 			out.append( "vn " );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( normal.x ) );
+			out.append( decimalFormat.format( normal.x ) );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( normal.y ) );
+			out.append( decimalFormat.format( normal.y ) );
 			out.append( ' ' );
-			out.append( _decimalFormat.format( normal.z ) );
+			out.append( decimalFormat.format( normal.z ) );
 			out.append( "\r\n" );
 		}
 	}
@@ -676,18 +673,18 @@ public class ObjWriter
 	 *
 	 * @throws IOException if the object could not be written.
 	 */
-	private void writeObjects( final Appendable out, final Iterable<Node3DPath> objects, final Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps )
+	private void writeObjects( Appendable out, Iterable<Node3DPath> objects, Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps )
 	throws IOException
 	{
-		for ( final Node3DPath path : objects )
+		for ( Node3DPath path : objects )
 		{
-			final Object3D object = (Object3D)path.getNode();
-			final Map<Vertex3D, ObjVertex> vertexMap = vertexMaps.get( path );
+			Object3D object = (Object3D)path.getNode();
+			Map<Vertex3D, ObjVertex> vertexMap = vertexMaps.get( path );
 			Appearance currentAppearance = null;
 
-			for ( final FaceGroup faceGroup : object.getFaceGroups() )
+			for ( FaceGroup faceGroup : object.getFaceGroups() )
 			{
-				final Appearance appearance = faceGroup.getAppearance();
+				Appearance appearance = faceGroup.getAppearance();
 				if ( appearance != null )
 				{
 					if ( currentAppearance == null )
@@ -698,7 +695,7 @@ public class ObjWriter
 					//noinspection ObjectEquality
 					if ( appearance != currentAppearance )
 					{
-						final String materialName = addAppearance( appearance );
+						String materialName = addAppearance( appearance );
 
 						//noinspection SpellCheckingInspection
 						out.append( "usemtl " );
@@ -708,7 +705,7 @@ public class ObjWriter
 						currentAppearance = appearance;
 					}
 
-					for ( final Face3D face : faceGroup.getFaces() )
+					for ( Face3D face : faceGroup.getFaces() )
 					{
 						writeFace( out, faceGroup, face, vertexMap );
 					}
@@ -727,17 +724,17 @@ public class ObjWriter
 	 *
 	 * @throws IOException if the object could not be written.
 	 */
-	private void writeFace( @NotNull final Appendable out, @NotNull final FaceGroup faceGroup, @NotNull final Face3D face, @NotNull final Map<Vertex3D, ObjVertex> vertexMap )
+	private void writeFace( @NotNull Appendable out, @NotNull FaceGroup faceGroup, @NotNull Face3D face, @NotNull Map<Vertex3D, ObjVertex> vertexMap )
 	throws IOException
 	{
-		final boolean twoSided = faceGroup.isTwoSided();
+		boolean twoSided = faceGroup.isTwoSided();
 
-		final ObjVertex[] faceVertices = new ObjVertex[ face.getVertexCount() ];
+		ObjVertex[] faceVertices = new ObjVertex[ face.getVertexCount() ];
 		for ( int i = 0; i < face.getVertexCount(); i++ )
 		{
-			final Vertex3D vertex = face.getVertex( i );
+			Vertex3D vertex = face.getVertex( i );
 
-			final ObjVertex objVertex = vertexMap.get( vertex );
+			ObjVertex objVertex = vertexMap.get( vertex );
 			if ( objVertex == null )
 			{
 				throw new AssertionError( "vertex not defined" );
@@ -746,11 +743,11 @@ public class ObjWriter
 			faceVertices[ i ] = objVertex;
 		}
 
-		final Tessellation tessellation = face.getTessellation();
-		for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+		Tessellation tessellation = face.getTessellation();
+		for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 		{
 
-			final int[] triangles = primitive.getTriangles();
+			int[] triangles = primitive.getTriangles();
 			for ( int i = 0; i < triangles.length; i += 3 )
 			{
 				writeFace( out, twoSided, faceVertices[ triangles[ i ] ], faceVertices[ triangles[ i + 1 ] ], faceVertices[ triangles[ i + 2 ] ] );
@@ -768,11 +765,11 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeFace( final Appendable out, final boolean twoSided, final ObjVertex... vertices )
+	private void writeFace( Appendable out, boolean twoSided, ObjVertex... vertices )
 	throws IOException
 	{
 		out.append( 'f' );
-		for ( final ObjVertex vertex : vertices )
+		for ( ObjVertex vertex : vertices )
 		{
 			writeVertex( out, vertex );
 		}
@@ -797,13 +794,13 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeVertex( @NotNull final Appendable out, @NotNull final ObjVertex vertex )
+	private void writeVertex( @NotNull Appendable out, @NotNull ObjVertex vertex )
 	throws IOException
 	{
 		out.append( ' ' ).append( String.valueOf( vertex.getVertexIndex() ) );
 
-		final int textureVertexIndex = vertex.getTextureVertexIndex();
-		final int normalIndex = vertex.getNormalIndex();
+		int textureVertexIndex = vertex.getTextureVertexIndex();
+		int normalIndex = vertex.getNormalIndex();
 		if ( ( textureVertexIndex > 0 ) || ( normalIndex > 0 ) )
 		{
 			out.append( '/' );
@@ -828,9 +825,9 @@ public class ObjWriter
 	 * @return Name for the object.
 	 */
 	@NotNull
-	private CharSequence getObjectName( @NotNull final Object3D object )
+	private CharSequence getObjectName( @NotNull Object3D object )
 	{
-		final String basename = "object";  // ( object.getTag() == null ) ? "object" : String.valueOf( object.getTag() );
+		String basename = "object";  // ( object.getTag() == null ) ? "object" : String.valueOf( object.getTag() );
 		return generateUniqueName( basename );
 	}
 
@@ -841,31 +838,28 @@ public class ObjWriter
 	 *
 	 * @return Map from 3D scene to OBJ file vertices.
 	 */
-	private Map<Node3DPath, Map<Vertex3D, ObjVertex>> createVertexMap( final Iterable<Node3DPath> nodes )
+	private Map<Node3DPath, Map<Vertex3D, ObjVertex>> createVertexMap( Iterable<Node3DPath> nodes )
 	{
-		final HashList<Vector3D> vertices = _vertices;
-		final HashList<Vector2f> textureVertices = _textureVertices;
-		final HashList<Vector3D> normals = _normals;
 
-		final Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps = new IdentityHashMap<>();
-		for ( final Node3DPath path : nodes )
+		Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps = new IdentityHashMap<>();
+		for ( Node3DPath path : nodes )
 		{
-			final Matrix3D transform = path.getTransform();
-			final Object3D object = (Object3D)path.getNode();
+			Matrix3D transform = path.getTransform();
+			Object3D object = (Object3D)path.getNode();
 
-			final Map<Vertex3D, ObjVertex> vertexMap = new IdentityHashMap<>();
+			Map<Vertex3D, ObjVertex> vertexMap = new IdentityHashMap<>();
 
-			for ( final FaceGroup faceGroup : object.getFaceGroups() )
+			for ( FaceGroup faceGroup : object.getFaceGroups() )
 			{
-				for ( final Face3D face : faceGroup.getFaces() )
+				for ( Face3D face : faceGroup.getFaces() )
 				{
-					final Vector3D faceNormal = face.getNormal();
-					final int vertexCount = face.getVertexCount();
+					Vector3D faceNormal = face.getNormal();
+					int vertexCount = face.getVertexCount();
 
 					boolean hasTextureVertex = false;
 					for ( int i = 0; i < vertexCount; i++ )
 					{
-						final Vertex3D vertex = face.getVertex( i );
+						Vertex3D vertex = face.getVertex( i );
 						if ( !Double.isNaN( vertex.colorMapU ) && !Double.isNaN( vertex.colorMapV ) )
 						{
 							hasTextureVertex = true;
@@ -878,7 +872,7 @@ public class ObjWriter
 					{
 						for ( int i = 0; i < vertexCount; i++ )
 						{
-							final Vector3D vertexNormal = face.getVertexNormal( i );
+							Vector3D vertexNormal = face.getVertexNormal( i );
 							if ( vertexNormal.isNonZero() && !vertexNormal.almostEquals( faceNormal ) )
 							{
 								hasVertexNormal = true;
@@ -889,12 +883,12 @@ public class ObjWriter
 
 					for ( int i = 0; i < vertexCount; i++ )
 					{
-						final Vertex3D vertex = face.getVertex( i );
-						final Vector3D vertexNormal = face.getVertexNormal( i );
+						Vertex3D vertex = face.getVertex( i );
+						Vector3D vertexNormal = face.getVertexNormal( i );
 
-						final int v = 1 + vertices.indexOfOrAdd( transform.transform( vertex.point ) );
-						final int vt = hasTextureVertex ? ( 1 + textureVertices.indexOfOrAdd( new Vector2f( Float.isNaN( vertex.colorMapU ) ? 0.0f : vertex.colorMapU, Float.isNaN( vertex.colorMapV ) ? 0.0f : vertex.colorMapV ) ) ) : 0;
-						final int vn = hasVertexNormal ? 1 + normals.indexOfOrAdd( transform.rotate( vertexNormal ) ) : 0;
+						int v = 1 + vertices.indexOfOrAdd( transform.transform( vertex.point ) );
+						int vt = hasTextureVertex ? ( 1 + textureVertices.indexOfOrAdd( new Vector2f( Float.isNaN( vertex.colorMapU ) ? 0.0f : vertex.colorMapU, Float.isNaN( vertex.colorMapV ) ? 0.0f : vertex.colorMapV ) ) ) : 0;
+						int vn = hasVertexNormal ? 1 + normals.indexOfOrAdd( transform.rotate( vertexNormal ) ) : 0;
 
 						vertexMap.put( vertex, new ObjVertex( v, vt, vn ) );
 					}
@@ -915,17 +909,17 @@ public class ObjWriter
 		/**
 		 * Vertex index (1+).
 		 */
-		private final int _vertexIndex;
+		private final int vertexIndex;
 
 		/**
 		 * Texture vertex index (1+ or 0=undefined).
 		 */
-		private final int _textureVertexIndex;
+		private final int textureVertexIndex;
 
 		/**
 		 * Normal index (1+ or 0=undefined).
 		 */
-		private final int _normalIndex;
+		private final int normalIndex;
 
 		/**
 		 * Create vertex.
@@ -934,38 +928,38 @@ public class ObjWriter
 		 * @param textureVertexIndex Texture vertex index (1+ or 0=undefined).
 		 * @param normalIndex        Normal index (1+ or 0=undefined).
 		 */
-		private ObjVertex( final int vertexIndex, final int textureVertexIndex, final int normalIndex )
+		private ObjVertex( int vertexIndex, int textureVertexIndex, int normalIndex )
 		{
-			_vertexIndex = vertexIndex;
-			_textureVertexIndex = textureVertexIndex;
-			_normalIndex = normalIndex;
+			this.vertexIndex = vertexIndex;
+			this.textureVertexIndex = textureVertexIndex;
+			this.normalIndex = normalIndex;
 		}
 
 		public int getVertexIndex()
 		{
-			return _vertexIndex;
+			return vertexIndex;
 		}
 
 		public int getTextureVertexIndex()
 		{
-			return _textureVertexIndex;
+			return textureVertexIndex;
 		}
 
 		public int getNormalIndex()
 		{
-			return _normalIndex;
+			return normalIndex;
 		}
 
 		@Override
 		public int hashCode()
 		{
-			return _vertexIndex ^ _textureVertexIndex ^ _normalIndex;
+			return vertexIndex ^ textureVertexIndex ^ normalIndex;
 		}
 
 		@Override
-		public boolean equals( final Object obj )
+		public boolean equals( Object obj )
 		{
-			final boolean result;
+			boolean result;
 
 			if ( obj == this )
 			{
@@ -973,8 +967,8 @@ public class ObjWriter
 			}
 			else if ( obj instanceof ObjVertex )
 			{
-				final ObjVertex other = (ObjVertex)obj;
-				result = ( ( other._vertexIndex == _vertexIndex ) && ( other._textureVertexIndex == _textureVertexIndex ) && ( other._normalIndex == _normalIndex ) );
+				ObjVertex other = (ObjVertex)obj;
+				result = ( ( other.vertexIndex == vertexIndex ) && ( other.textureVertexIndex == textureVertexIndex ) && ( other.normalIndex == normalIndex ) );
 			}
 			else
 			{

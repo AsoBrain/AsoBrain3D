@@ -43,12 +43,12 @@ public class PovSphere
 	/**
 	 * Center of the sphere.
 	 */
-	private PovVector _location;
+	private PovVector location;
 
 	/**
 	 * Radius of the sphere.
 	 */
-	private double _radius;
+	private double radius;
 
 	/**
 	 * Creates a sphere with name at specified position and size.
@@ -58,7 +58,7 @@ public class PovSphere
 	 * @param   radius      Radius of the sphere.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovSphere( final String name , final Vector3D location , final double radius , final PovTexture texture )
+	public PovSphere( String name , Vector3D location , double radius , PovTexture texture )
 	{
 		this( name , new PovVector( location ) , radius , texture );
 	}
@@ -71,12 +71,12 @@ public class PovSphere
 	 * @param   radius      Radius of the sphere.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovSphere( final String name , final PovVector location , final double radius , final PovTexture texture )
+	public PovSphere( String name , PovVector location , double radius , PovTexture texture )
 	{
 		super( name , texture );
 
-		_location = location;
-		_radius   = radius;
+		this.location = location;
+		this.radius   = radius;
 	}
 
 	/**
@@ -86,7 +86,7 @@ public class PovSphere
 	 */
 	public final PovVector getLocation()
 	{
-		return _location;
+		return location;
 	}
 
 	/**
@@ -94,9 +94,9 @@ public class PovSphere
 	 *
 	 * @param   location    Center of the sphere.
 	 */
-	public final void setLocation( final PovVector location )
+	public final void setLocation( PovVector location )
 	{
-		_location = location;
+		this.location = location;
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class PovSphere
 	 */
 	public final double getRadius()
 	{
-		return _radius;
+		return radius;
 	}
 
 	/**
@@ -114,16 +114,16 @@ public class PovSphere
 	 *
 	 * @param   radius  Radius of the sphere.
 	 */
-	public final void setRadius( final double radius )
+	public final void setRadius( double radius )
 	{
-		_radius = radius;
+		this.radius = radius;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( "sphere" );
-		final String name = getName();
+		String name = getName();
 		if ( name != null )
 		{
 			out.write( " // " );
@@ -133,7 +133,7 @@ public class PovSphere
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector location = getLocation();
+		PovVector location = getLocation();
 		location.write( out );
 		out.write( ", " );
 		out.write( out.format( getRadius() ) );

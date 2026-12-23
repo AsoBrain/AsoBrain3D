@@ -45,60 +45,60 @@ public class ViewControlInput
 	/**
 	 * {@link View3D} whose input events to monitor.
 	 */
-	private final View3D _view;
+	private final View3D view;
 
 	/**
 	 * X coordinate of pointer when drag operation was started. This is stored
 	 * when a {@link MouseEvent#MOUSE_PRESSED} event is received.
 	 */
-	protected int _dragStartX;
+	protected int dragStartX;
 
 	/**
 	 * X coordinate of pointer when drag operation was started. This is stored
 	 * when a {@link MouseEvent#MOUSE_PRESSED} event is received.
 	 */
-	protected int _dragStartY;
+	protected int dragStartY;
 
 	/**
 	 * List of registered listeners.
 	 */
-	private final List<ControlInputListener> _controlInputListeners = new ArrayList<ControlInputListener>();
+	private final List<ControlInputListener> controlInputListeners = new ArrayList<ControlInputListener>();
 
 	/**
 	 * Listener that is given first pick when filtering events. The rest of the
 	 * listener ordering is retained. When the focus is released, the original
 	 * listener ordering is restored.
 	 */
-	private ControlInputListener _focusListener = null;
+	private ControlInputListener focusListener = null;
 
 	/**
 	 * The number of the current series of events. This number is increased
 	 * after a {@link MouseEvent#MOUSE_RELEASED} event with no mouse buttons
 	 * down.
 	 */
-	private int _eventNumber;
+	private int eventNumber;
 
 	/**
 	 * Wether or not the mouse has been dragged since the last mouse press
 	 * event.
 	 */
-	private boolean _wasDragged;
+	private boolean wasDragged;
 
 	/**
 	 * Construct new ViewInputTranslator.
 	 *
 	 * @param   view    {@link View3D} whose input events to monitor.
 	 */
-	public ViewControlInput( @NotNull final View3D view )
+	public ViewControlInput( @NotNull View3D view )
 	{
-		_view = view;
+		this.view = view;
 
-		_dragStartX = 0;
-		_dragStartY = 0;
-		_eventNumber = 0;
-		_wasDragged = false;
+		dragStartX = 0;
+		dragStartY = 0;
+		eventNumber = 0;
+		wasDragged = false;
 
-		final Component component = view.getComponent();
+		Component component = view.getComponent();
 		if ( component != null )
 		{
 			component.addKeyListener( this );
@@ -116,33 +116,33 @@ public class ViewControlInput
 	 *
 	 * @return  A {@link ControlInputEvent} for the specified {@link InputEvent}
 	 *
-	 * @see     #_eventNumber
-	 * @see     #_wasDragged
+	 * @see     #eventNumber
+	 * @see     #wasDragged
 	 */
-	protected ControlInputEvent createControlnputEvent( final InputEvent inputEvent )
+	protected ControlInputEvent createControlnputEvent( InputEvent inputEvent )
 	{
-		boolean wasDragged = _wasDragged;
+		boolean wasDragged = this.wasDragged;
 
-		final int eventID = inputEvent.getID();
+		int eventID = inputEvent.getID();
 		if ( eventID == MouseEvent.MOUSE_PRESSED )
 		{
-			_dragStartX = ((MouseEvent)inputEvent).getX();
-			_dragStartY = ((MouseEvent)inputEvent).getY();
+			dragStartX = ((MouseEvent)inputEvent).getX();
+			dragStartY = ((MouseEvent)inputEvent).getY();
 		}
 		else if ( eventID == MouseEvent.MOUSE_DRAGGED )
 		{
 			wasDragged = true;
 		}
 
-		final ControlInputEvent result = new ControlInputEvent( this, inputEvent, _eventNumber, wasDragged, _dragStartX, _dragStartY );
+		var result = new ControlInputEvent( this, inputEvent, eventNumber, wasDragged, dragStartX, dragStartY );
 
 		if ( ( eventID == MouseEvent.MOUSE_RELEASED ) && !result.isMouseButtonDown() )
 		{
-			_eventNumber++;
+			eventNumber++;
 			wasDragged = false;
 		}
 
-		_wasDragged = wasDragged;
+		this.wasDragged = wasDragged;
 
 		return result;
 	}
@@ -153,9 +153,9 @@ public class ViewControlInput
 	 *
 	 * @param   listener    Listener to add.
 	 */
-	public void addControlInputListener( final ControlInputListener listener )
+	public void addControlInputListener( ControlInputListener listener )
 	{
-		_controlInputListeners.add( listener );
+		controlInputListeners.add( listener );
 	}
 
 	/**
@@ -164,9 +164,9 @@ public class ViewControlInput
 	 *
 	 * @param   listener    Listener to add.
 	 */
-	public void insertControlInputListener( final ControlInputListener listener )
+	public void insertControlInputListener( ControlInputListener listener )
 	{
-		_controlInputListeners.add( 0, listener );
+		controlInputListeners.add( 0, listener );
 	}
 
 	/**
@@ -174,9 +174,9 @@ public class ViewControlInput
 	 *
 	 * @param   listener    Listener to remove
 	 */
-	public void removeControlInputListener( final ControlInputListener listener )
+	public void removeControlInputListener( ControlInputListener listener )
 	{
-		_controlInputListeners.remove( listener );
+		controlInputListeners.remove( listener );
 	}
 
 	/**
@@ -187,9 +187,9 @@ public class ViewControlInput
 	 * @return  <code>true</code> if the specified listener has focus;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean hasFocus( @NotNull final ControlInputListener listener )
+	public boolean hasFocus( @NotNull ControlInputListener listener )
 	{
-		return ( listener == _focusListener );
+		return ( listener == focusListener );
 	}
 
 	/**
@@ -200,9 +200,9 @@ public class ViewControlInput
 	 *
 	 * @param   listener    Listener to be given focus.
 	 */
-	public void requestFocus( @NotNull final ControlInputListener listener )
+	public void requestFocus( @NotNull ControlInputListener listener )
 	{
-		_focusListener = listener;
+		focusListener = listener;
 	}
 
 	/**
@@ -211,7 +211,7 @@ public class ViewControlInput
 	 */
 	public void releaseFocus()
 	{
-		_focusListener = null;
+		focusListener = null;
 	}
 
 	/**
@@ -221,7 +221,7 @@ public class ViewControlInput
 	 *
 	 * @param   inputEvent  Input event to dispatch.
 	 */
-	protected void dispatchControlInputEvent( final InputEvent inputEvent )
+	protected void dispatchControlInputEvent( InputEvent inputEvent )
 	{
 		dispatchControlInputEvent( createControlnputEvent( inputEvent ) );
 	}
@@ -232,23 +232,23 @@ public class ViewControlInput
 	 *
 	 * @param   event   Event to dispatch.
 	 */
-	protected void dispatchControlInputEvent( final ControlInputEvent event )
+	protected void dispatchControlInputEvent( ControlInputEvent event )
 	{
-		final ControlInputListener focusListener = _focusListener;
+		ControlInputListener focusListener = this.focusListener;
 		if ( focusListener != null )
 		{
 			focusListener.inputReceived( event );
 		}
 
 		// re-test focus; the focus listener may have released focus
-		if ( _focusListener == null )
+		if ( this.focusListener == null )
 		{
-			final List<ControlInputListener> listeners = _controlInputListeners;
+			List<ControlInputListener> listeners = controlInputListeners;
 			/* NOTE: use indexed loop here to prevent ConcurrentModificationException's when listeners change the listener list */
 			//noinspection ForLoopReplaceableByForEach
 			for ( int i = 0 ; i < listeners.size() ; i++ )
 			{
-				final ControlInputListener listener = listeners.get( i );
+				ControlInputListener listener = listeners.get( i );
 				if ( listener != focusListener )
 				{
 					listener.inputReceived( event );
@@ -264,7 +264,7 @@ public class ViewControlInput
 	 */
 	public Projector getProjector()
 	{
-		return _view.getProjector();
+		return view.getProjector();
 	}
 
 	/**
@@ -275,12 +275,12 @@ public class ViewControlInput
 	 *
 	 * @return  A list of {@link Face3DIntersection}s, ordered from near to far.
 	 */
-	public List<Face3DIntersection> getIntersections( @NotNull final Ray3D ray )
+	public List<Face3DIntersection> getIntersections( @NotNull Ray3D ray )
 	{
-		final RayIntersectionVisitor intersectionVisitor = new RayIntersectionVisitor( ray );
+		var intersectionVisitor = new RayIntersectionVisitor( ray );
 
-		final Scene scene = _view.getScene();
-		for ( final ContentNode contentNode : scene.getContentNodes() )
+		Scene scene = view.getScene();
+		for ( ContentNode contentNode : scene.getContentNodes() )
 		{
 			intersectionVisitor.walk( contentNode );
 		}
@@ -295,7 +295,7 @@ public class ViewControlInput
 	 */
 	public View3D getView()
 	{
-		return _view;
+		return view;
 	}
 
 	/**
@@ -305,7 +305,7 @@ public class ViewControlInput
 	 */
 	public Matrix3D getScene2View()
 	{
-		return _view.getScene2View();
+		return view.getScene2View();
 	}
 
 	/**
@@ -315,7 +315,7 @@ public class ViewControlInput
 	 */
 	public Matrix3D getView2Scene()
 	{
-		return _view.getView2Scene();
+		return view.getView2Scene();
 	}
 
 	/**
@@ -323,17 +323,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link KeyEvent} that was dispatched
 	 */
-	public void keyPressed( final KeyEvent event )
-	{
-		dispatchControlInputEvent( event );
-	}
-
-	/**
-	 * Simply pass {@link KeyEvent} on to {@link #dispatchControlInputEvent}.
-	 *
-	 * @param   event   {@link KeyEvent} that was dispatched
-	 */
-	public void keyReleased( final KeyEvent event )
+	public void keyPressed( KeyEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -343,7 +333,17 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link KeyEvent} that was dispatched
 	 */
-	public void keyTyped( final KeyEvent event )
+	public void keyReleased( KeyEvent event )
+	{
+		dispatchControlInputEvent( event );
+	}
+
+	/**
+	 * Simply pass {@link KeyEvent} on to {@link #dispatchControlInputEvent}.
+	 *
+	 * @param   event   {@link KeyEvent} that was dispatched
+	 */
+	public void keyTyped( KeyEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -353,7 +353,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseClicked( final MouseEvent event )
+	public void mouseClicked( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -363,7 +363,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseDragged( final MouseEvent event )
+	public void mouseDragged( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -373,7 +373,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseEntered( final MouseEvent event )
+	public void mouseEntered( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -383,7 +383,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseExited( final MouseEvent event )
+	public void mouseExited( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -393,7 +393,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseMoved( final MouseEvent event )
+	public void mouseMoved( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -403,7 +403,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mousePressed( final MouseEvent event )
+	public void mousePressed( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -413,7 +413,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseReleased( final MouseEvent event )
+	public void mouseReleased( MouseEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -423,7 +423,7 @@ public class ViewControlInput
 	 *
 	 * @param   event   {@link MouseEvent} that was dispatched
 	 */
-	public void mouseWheelMoved( final MouseWheelEvent event )
+	public void mouseWheelMoved( MouseWheelEvent event )
 	{
 		dispatchControlInputEvent( event );
 	}
@@ -442,21 +442,21 @@ public class ViewControlInput
 		/**
 		 * ID of currently visited object (content node).
 		 */
-		private Object _objectId = null;
+		private Object objectId = null;
 
 		/**
 		 * Ray to find intersections with.
 		 */
-		private final Ray3D _ray;
+		private final Ray3D ray;
 
 		/**
 		 * Create visitor.
 		 *
 		 * @param   ray     Ray to find intersections with.
 		 */
-		private RayIntersectionVisitor( final Ray3D ray )
+		private RayIntersectionVisitor( Ray3D ray )
 		{
-			_ray = ray;
+			this.ray = ray;
 		}
 
 		/**
@@ -464,19 +464,19 @@ public class ViewControlInput
 		 *
 		 * @param   contentNode     Content node to walk through.
 		 */
-		public void walk( final ContentNode contentNode )
+		public void walk( ContentNode contentNode )
 		{
-			_objectId = contentNode.getID();
+			objectId = contentNode.getID();
 			Node3DTreeWalker.walk( this, contentNode.getTransform(), contentNode.getNode3D() );
 		}
 
-		public boolean visitNode( @NotNull final Node3DPath path )
+		public boolean visitNode( @NotNull Node3DPath path )
 		{
-			final Node3D node = path.getNode();
+			Node3D node = path.getNode();
 			if ( node instanceof Object3D )
 			{
-				final Object3D object = (Object3D) node;
-				object.getIntersectionsWithRay( intersections, true, _objectId, path, path.getTransform(), _ray );
+				Object3D object = (Object3D) node;
+				object.getIntersectionsWithRay( intersections, true, objectId, path, path.getTransform(), ray );
 			}
 
 			return true;

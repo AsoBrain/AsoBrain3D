@@ -39,11 +39,11 @@ public class Graph<T>
 	/**
 	 * Nodes in the graph.
 	 */
-	private final Map<T,Node<T>> _nodeMap = new HashMap<T,Node<T>>();
+	private final Map<T,Node<T>> nodeMap = new HashMap<T,Node<T>>();
 
 	public Iterator<Node<T>> iterator()
 	{
-		final Collection<Node<T>> nodes = getNodes();
+		Collection<Node<T>> nodes = getNodes();
 		return nodes.iterator();
 	}
 
@@ -55,7 +55,7 @@ public class Graph<T>
 	 */
 	public boolean isEmpty()
 	{
-		return _nodeMap.isEmpty();
+		return nodeMap.isEmpty();
 	}
 
 	/**
@@ -65,7 +65,7 @@ public class Graph<T>
 	 */
 	public Collection<Node<T>> getNodes()
 	{
-		return _nodeMap.values();
+		return nodeMap.values();
 	}
 
 	/**
@@ -73,10 +73,10 @@ public class Graph<T>
 	 *
 	 * @param   node    Node to be added.
 	 */
-	public void add( final Node<T> node )
+	public void add( Node<T> node )
 	{
-		final T data = node.getData();
-		if ( _nodeMap.put( data, node ) != null )
+		T data = node.getData();
+		if ( nodeMap.put( data, node ) != null )
 		{
 			throw new IllegalArgumentException( "Duplicate node for data: " + data );
 		}
@@ -90,9 +90,9 @@ public class Graph<T>
 	 * @return  Node<T> near <code>data</code>;
 	 *          <code>null</code> if there is no such node in the graph.
 	 */
-	public Node<T> get( final T data )
+	public Node<T> get( T data )
 	{
-		return _nodeMap.get( data );
+		return nodeMap.get( data );
 	}
 
 	/**
@@ -104,7 +104,7 @@ public class Graph<T>
 	 * @return  Node<T> near <code>data</code>.
 	 */
 	@NotNull
-	public Node<T> getOrAdd( final T data )
+	public Node<T> getOrAdd( T data )
 	{
 		Node<T> result = get( data );
 		if ( result == null )
@@ -123,21 +123,21 @@ public class Graph<T>
 		/**
 		 * Data that the node represents.
 		 */
-		private final T _data;
+		private final T data;
 
 		/**
 		 * Set of nodes that this node is connected to.
 		 */
-		private Set<Node<T>> _connected = Collections.emptySet();
+		private Set<Node<T>> connected = Collections.emptySet();
 
 		/**
 		 * Constructs a new node.
 		 *
 		 * @param   data   Data to create a node for.
 		 */
-		public Node( final T data )
+		public Node( T data )
 		{
-			_data = data;
+			this.data = data;
 		}
 
 		/**
@@ -148,7 +148,7 @@ public class Graph<T>
 		 */
 		public boolean isSink()
 		{
-			return _connected.isEmpty();
+			return connected.isEmpty();
 		}
 
 		/**
@@ -158,7 +158,7 @@ public class Graph<T>
 		 */
 		public Set<Node<T>> getConnected()
 		{
-			return Collections.unmodifiableSet( _connected );
+			return Collections.unmodifiableSet( connected );
 		}
 
 		/**
@@ -168,7 +168,7 @@ public class Graph<T>
 		 */
 		public T getData()
 		{
-			return _data;
+			return data;
 		}
 
 		/**
@@ -176,13 +176,13 @@ public class Graph<T>
 		 *
 		 * @param   other   Node<T> to connect to.
 		 */
-		public void connect( final Node<T> other )
+		public void connect( Node<T> other )
 		{
-			Set<Node<T>> connected = _connected;
+			Set<Node<T>> connected = this.connected;
 			if ( ! ( connected instanceof HashSet ) )
 			{
 				connected = new HashSet<Node<T>>();
-				_connected = connected;
+				this.connected = connected;
 			}
 
 			if ( !connected.add( other ) )
@@ -197,9 +197,9 @@ public class Graph<T>
 		 *
 		 * @param   other   Node<T> to disconnect from.
 		 */
-		public void disconnect( final Node<T> other )
+		public void disconnect( Node<T> other )
 		{
-			final Set<Node<T>> connected = _connected;
+			Set<Node<T>> connected = this.connected;
 			if ( connected.isEmpty() )
 			{
 				throw new IllegalArgumentException( this + " is not connected to any node" );

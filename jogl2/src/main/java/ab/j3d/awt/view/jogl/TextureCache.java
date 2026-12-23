@@ -53,56 +53,56 @@ public class TextureCache
 	/**
 	 * Library providing texture images.
 	 */
-	private @Nullable TextureLibrary _textureLibrary;
+	private @Nullable TextureLibrary textureLibrary;
 
 	/**
 	 * Cached textures, mapped by arbitrary key objects.
 	 */
-	private final Map<Object, TextureProxy> _textures = new HashMap<>();
+	private final Map<Object, TextureProxy> textures = new HashMap<>();
 
 	/**
 	 * Used to load texture data asynchronously.
 	 */
-	private final ExecutorService _executorService = Executors.newSingleThreadExecutor( new DaemonThreadFactory() );
+	private final ExecutorService executorService = Executors.newSingleThreadExecutor( new DaemonThreadFactory() );
 
 	/**
 	 * Set of textures, by key object, with an alpha channel.
 	 */
-	private final Set<Object> _alpha = new HashSet<>();
+	private final Set<Object> alpha = new HashSet<>();
 
 	/**
 	 * Maximum allowed texture size.
 	 */
-	private int _maximumTextureSize = 0;
+	private int maximumTextureSize = 0;
 
 	/**
 	 * Whether non-power-of-two textures are supported.
 	 */
-	private boolean _nonPowerOfTwo = false;
+	private boolean nonPowerOfTwo = false;
 
 	/**
 	 * Whether OpenGL 1.2 support is available.
 	 */
-	private boolean _isOpenGL12 = false;
+	private boolean isOpenGL12 = false;
 
 	/**
 	 * Event listeners.
 	 */
-	private final List<TextureCacheListener> _listeners = new ArrayList<>();
+	private final List<TextureCacheListener> listeners = new ArrayList<>();
 
 	/**
 	 * Whether textures should be loaded asynchronously.
 	 */
-	private boolean _asynchronous = true;
+	private boolean asynchronous = true;
 
 	public TextureCache( @Nullable TextureLibrary textureLibrary )
 	{
-		_textureLibrary = textureLibrary;
+		this.textureLibrary = textureLibrary;
 	}
 
 	public void setTextureLibrary( TextureLibrary textureLibrary )
 	{
-		_textureLibrary = textureLibrary;
+		this.textureLibrary = textureLibrary;
 	}
 
 	/**
@@ -119,15 +119,15 @@ public class TextureCache
 		int[] maxTextureSizeBuffer = new int[ 1 ];
 		gl.glGetIntegerv( GL.GL_MAX_TEXTURE_SIZE, maxTextureSizeBuffer, 0 );
 
-		_maximumTextureSize = Math.max( 64, maxTextureSizeBuffer[ 0 ] );
+		maximumTextureSize = Math.max( 64, maxTextureSizeBuffer[ 0 ] );
 		boolean mac = "Mac OS X".equals( System.getProperty( "os.name" ) );
-		_nonPowerOfTwo = !mac && gl.isExtensionAvailable( "GL_ARB_texture_non_power_of_two" );
-		_isOpenGL12 = gl.isExtensionAvailable( "GL_VERSION_1_2" );
+		nonPowerOfTwo = !mac && gl.isExtensionAvailable( "GL_ARB_texture_non_power_of_two" );
+		isOpenGL12 = gl.isExtensionAvailable( "GL_VERSION_1_2" );
 
 		/*
 		 * Remove references to textures that are no longer valid.
 		 */
-		Set<Map.Entry<Object, TextureProxy>> textureEntries = _textures.entrySet();
+		Set<Map.Entry<Object, TextureProxy>> textureEntries = textures.entrySet();
 		for ( Iterator<Map.Entry<Object, TextureProxy>> i = textureEntries.iterator(); i.hasNext(); )
 		{
 			Map.Entry<Object, TextureProxy> entry = i.next();
@@ -149,7 +149,7 @@ public class TextureCache
 			if ( invalidTexture || notLoaded )
 			{
 				i.remove();
-				_alpha.remove( entry.getKey() );
+				alpha.remove( entry.getKey() );
 			}
 		}
 	}
@@ -159,7 +159,6 @@ public class TextureCache
 	 */
 	public void dispose()
 	{
-		ExecutorService executorService = _executorService;
 		try
 		{
 			executorService.shutdownNow();
@@ -173,17 +172,17 @@ public class TextureCache
 
 	public int getMaximumTextureSize()
 	{
-		return _maximumTextureSize;
+		return maximumTextureSize;
 	}
 
 	public boolean isNonPowerOfTwo()
 	{
-		return _nonPowerOfTwo;
+		return nonPowerOfTwo;
 	}
 
 	public boolean isOpenGL12()
 	{
-		return _isOpenGL12;
+		return isOpenGL12;
 	}
 
 	/**
@@ -195,7 +194,7 @@ public class TextureCache
 	 */
 	public boolean hasAlpha( TextureMap texture )
 	{
-		return _alpha.contains( texture );
+		return alpha.contains( texture );
 	}
 
 	/**
@@ -208,8 +207,6 @@ public class TextureCache
 	 */
 	public @Nullable Texture getTexture( TextureMap textureMap )
 	{
-		Map<Object, TextureProxy> textures = _textures;
-
 		TextureProxy textureProxy = textures.get( textureMap );
 		if ( textureProxy == null )
 		{
@@ -224,7 +221,7 @@ public class TextureCache
 			TextureData textureData = textureProxy.getTextureData();
 			if ( ( textureData != null ) && ( textureData.getInternalFormat() == GL.GL_RGBA ) )
 			{
-				_alpha.add( textureMap );
+				alpha.add( textureMap );
 			}
 		}
 
@@ -272,7 +269,7 @@ public class TextureCache
 			TextureMap bumpMap = appearance.getBumpMap();
 			if ( bumpMap != null )
 			{
-				TextureProxy textureProxy = _textures.get( bumpMap );
+				TextureProxy textureProxy = textures.get( bumpMap );
 				if ( textureProxy == null )
 				{
 					textureProxy = new BumpTextureProxy( bumpMap, this );
@@ -295,11 +292,11 @@ public class TextureCache
 	 */
 	public @Nullable Texture getNormalizationCubeMap()
 	{
-		TextureProxy result = _textures.get( NORMALIZATION_CUBE_MAP );
+		TextureProxy result = textures.get( NORMALIZATION_CUBE_MAP );
 		if ( result == null )
 		{
 			result = new TextureProxy( JOGLTools.createNormalizationCubeMap( GLU.getCurrentGL() ) );
-			_textures.put( NORMALIZATION_CUBE_MAP, result );
+			textures.put( NORMALIZATION_CUBE_MAP, result );
 		}
 		return result.getTexture();
 	}
@@ -313,7 +310,7 @@ public class TextureCache
 	 */
 	public @Nullable Texture getCubeMap( CubeMap cubeMap )
 	{
-		TextureProxy textureProxy = _textures.get( cubeMap );
+		TextureProxy textureProxy = textures.get( cubeMap );
 		if ( textureProxy == null )
 		{
 			textureProxy = new CubeTextureProxy( cubeMap, this );
@@ -331,12 +328,12 @@ public class TextureCache
 	 */
 	private void loadTexture( Object key, TextureProxy textureProxy )
 	{
-		_textures.put( key, textureProxy );
+		textures.put( key, textureProxy );
 
-		Future<TextureData> textureData = _executorService.submit( textureProxy );
+		Future<TextureData> textureData = executorService.submit( textureProxy );
 		textureProxy.setTextureData( textureData );
 
-		_executorService.submit( () -> fireTextureChange( textureProxy ) );
+		executorService.submit( () -> fireTextureChange( textureProxy ) );
 
 		if ( !isAsynchronous() )
 		{
@@ -371,7 +368,7 @@ public class TextureCache
 	 */
 	public void addListener( TextureCacheListener listener )
 	{
-		_listeners.add( listener );
+		listeners.add( listener );
 	}
 
 	/**
@@ -381,7 +378,7 @@ public class TextureCache
 	 */
 	public void removeListener( TextureCacheListener listener )
 	{
-		_listeners.remove( listener );
+		listeners.remove( listener );
 	}
 
 	/**
@@ -391,17 +388,17 @@ public class TextureCache
 	 */
 	protected void fireTextureChange( TextureProxy textureProxy )
 	{
-		SwingUtilities.invokeLater( () -> _listeners.forEach( listener -> listener.textureChanged( this, textureProxy ) ) );
+		SwingUtilities.invokeLater( () -> listeners.forEach( listener -> listener.textureChanged( this, textureProxy ) ) );
 	}
 
 	public void setAsynchronous( boolean asynchronous )
 	{
-		_asynchronous = asynchronous;
+		this.asynchronous = asynchronous;
 	}
 
 	public boolean isAsynchronous()
 	{
-		return _asynchronous;
+		return asynchronous;
 	}
 
 	/**
@@ -416,7 +413,7 @@ public class TextureCache
 	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 		throws IOException
 	{
-		return _textureLibrary == null ? null : _textureLibrary.loadImage( textureMap );
+		return textureLibrary == null ? null : textureLibrary.loadImage( textureMap );
 	}
 
 	/**
@@ -430,30 +427,30 @@ public class TextureCache
 		/**
 		 * Thread group for new threads.
 		 */
-		private final ThreadGroup _group;
+		private final ThreadGroup group;
 
 		/**
 		 * Pool number for this factory.
 		 */
-		private final int _poolNumber;
+		private final int poolNumber;
 
 		/**
 		 * Thread number for the next new thread.
 		 */
-		private final AtomicInteger _threadNumber = new AtomicInteger( 1 );
+		private final AtomicInteger threadNumber = new AtomicInteger( 1 );
 
 		/**
 		 * Constructs a new thread factory.
 		 */
 		private DaemonThreadFactory()
 		{
-			_group = Thread.currentThread().getThreadGroup();
-			_poolNumber = THREAD_FACTORY_POOL_NUMBER.getAndIncrement();
+			group = Thread.currentThread().getThreadGroup();
+			poolNumber = THREAD_FACTORY_POOL_NUMBER.getAndIncrement();
 		}
 
 		public Thread newThread( Runnable runnable )
 		{
-			Thread result = new Thread( _group, runnable, "TextureCache-" + _poolNumber + "-thread-" + _threadNumber.getAndIncrement(), 0L );
+			var result = new Thread( group, runnable, "TextureCache-" + poolNumber + "-thread-" + threadNumber.getAndIncrement(), 0L );
 			result.setDaemon( true );
 			result.setPriority( Thread.NORM_PRIORITY );
 			return result;

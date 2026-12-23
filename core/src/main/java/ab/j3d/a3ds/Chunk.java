@@ -33,14 +33,14 @@ public abstract class Chunk
 	/**
 	 * ID of Chunk.
 	 */
-	private final int _id;
+	private final int id;
 
 	/**
 	 * Position and size in the 3ds file.
 	 */
-	protected long _chunkStart;
-	protected long _chunkEnd;
-	protected long _chunkSize;
+	protected long chunkStart;
+	protected long chunkEnd;
+	protected long chunkSize;
 
 	/**
 	 * Size definitions.
@@ -210,9 +210,9 @@ public abstract class Chunk
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public Chunk( final int id )
+	public Chunk( int id )
 	{
-		_id = id;
+		this.id = id;
 	}
 
 	/**
@@ -222,7 +222,7 @@ public abstract class Chunk
 	 *
 	 * @return  the size in bytes of the String.
 	 */
-	public static final int STRING_SIZE( final String str )
+	public static final int STRING_SIZE( String str )
 	{
 		return str.length() + 1;
 	}
@@ -236,7 +236,7 @@ public abstract class Chunk
 	 *
 	 * @return  the new Chunk with specified ID.
 	 */
-	public static Chunk createChunk( final int id, final Chunk parent )
+	public static Chunk createChunk( int id, Chunk parent )
 	{
 		switch ( id )
 		{
@@ -291,7 +291,7 @@ public abstract class Chunk
 	 *
 	 * @return  dec as Hex String.
 	 */
-	public static String getHex( final byte dec )
+	public static String getHex( byte dec )
 	{
 		String hex = Integer.toHexString( (int)dec );
 		while ( hex.length() < 2 ) hex = "0" + hex;
@@ -305,7 +305,7 @@ public abstract class Chunk
 	 *
 	 * @return  dec as Hex String.
 	 */
-	public static String getHex( final int dec )
+	public static String getHex( int dec )
 	{
 		String hex = Integer.toHexString( dec );
 		while ( hex.length() < 4 ) hex = "0" + hex;
@@ -319,7 +319,7 @@ public abstract class Chunk
 	 *
 	 * @return  dec as Hex String.
 	 */
-	public static String getHex( final long dec )
+	public static String getHex( long dec )
 	{
 		String hex = Long.toHexString( dec );
 		while( hex.length() < 8 ) hex = "0" + hex;
@@ -333,7 +333,7 @@ public abstract class Chunk
 	 */
 	public final int getID()
 	{
-		return _id;
+		return id;
 	}
 
 	/**
@@ -358,16 +358,16 @@ public abstract class Chunk
 	 *
 	 * @return  filepointer at point of return.
 	 */
-	public final void readHeader( final Ab3dsInputStream is )
+	public final void readHeader( Ab3dsInputStream is )
 		throws IOException
 	{
-		_chunkStart = is.getPointer() - 2;
-		_chunkSize  = is.readLong();
-		if ( _chunkSize == 0L )
+		chunkStart = is.getPointer() - 2;
+		chunkSize  = is.readLong();
+		if ( chunkSize == 0L )
 		{
-			throw new IOException( "illegal chunk size: " + _chunkSize );
+			throw new IOException( "illegal chunk size: " + chunkSize );
 		}
-		_chunkEnd   = _chunkStart + _chunkSize;
+		chunkEnd   = chunkStart + chunkSize;
 	}
 
 	/**
@@ -377,7 +377,7 @@ public abstract class Chunk
 	 */
 	public String toString()
 	{
-		return getClass().getSimpleName() + " id="+getHex(_id);
+		return getClass().getSimpleName() + " id="+getHex(id);
 	}
 
 	/**
@@ -392,7 +392,7 @@ public abstract class Chunk
 	/**
 	 * @param   os  Stream to write to.
 	 */
-	public final void writeHeader( final Ab3dsOutputStream os )
+	public final void writeHeader( Ab3dsOutputStream os )
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )

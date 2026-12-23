@@ -45,34 +45,34 @@ implements Callable<TextureData>
 	/**
 	 * Name of the texture image.
 	 */
-	protected final TextureMap _textureMap;
+	protected final TextureMap textureMap;
 
 	/**
 	 * Texture cache.
 	 */
-	protected final TextureCache _textureCache;
+	protected final TextureCache textureCache;
 
 	/**
 	 * Future that will provide texture data, when it becomes available.
 	 */
-	private Future<TextureData> _textureData;
+	private Future<TextureData> textureData;
 
 	/**
 	 * Texture, when available.
 	 */
-	protected Texture _texture;
+	protected Texture texture;
 
 	/**
 	 * Construct new texture proxy for a texture that is already loaded.
 	 *
 	 * @param texture Texture to be wrapped.
 	 */
-	public TextureProxy( @NotNull final Texture texture )
+	public TextureProxy( @NotNull Texture texture )
 	{
-		_textureMap = null;
-		_textureCache = null;
-		_textureData = null;
-		_texture = texture;
+		textureMap = null;
+		textureCache = null;
+		textureData = null;
+		this.texture = texture;
 	}
 
 	/**
@@ -81,12 +81,12 @@ implements Callable<TextureData>
 	 * @param textureMap   Texture map.
 	 * @param textureCache Texture cache.
 	 */
-	public TextureProxy( @NotNull final TextureMap textureMap, final TextureCache textureCache )
+	public TextureProxy( @NotNull TextureMap textureMap, TextureCache textureCache )
 	{
-		_textureMap = textureMap;
-		_textureCache = textureCache;
-		_textureData = null;
-		_texture = null;
+		this.textureMap = textureMap;
+		this.textureCache = textureCache;
+		textureData = null;
+		texture = null;
 	}
 
 	/**
@@ -94,12 +94,12 @@ implements Callable<TextureData>
 	 *
 	 * @param textureCache Texture cache.
 	 */
-	protected TextureProxy( final TextureCache textureCache )
+	protected TextureProxy( TextureCache textureCache )
 	{
-		_textureMap = null;
-		_textureCache = textureCache;
-		_textureData = null;
-		_texture = null;
+		textureMap = null;
+		this.textureCache = textureCache;
+		textureData = null;
+		texture = null;
 	}
 
 	/**
@@ -110,7 +110,7 @@ implements Callable<TextureData>
 	 */
 	public boolean isTextureDataSet()
 	{
-		return ( _textureData != null );
+		return ( textureData != null );
 	}
 
 	/**
@@ -123,20 +123,20 @@ implements Callable<TextureData>
 	@Nullable
 	public Texture getTexture()
 	{
-		Texture texture = _texture;
+		Texture texture = this.texture;
 
 		if ( texture == null )
 		{
-			final Future<TextureData> textureDataFuture = _textureData;
+			Future<TextureData> textureDataFuture = this.textureData;
 			if ( ( textureDataFuture != null ) && textureDataFuture.isDone() )
 			{
-				final TextureData textureData = getTextureData();
+				TextureData textureData = getTextureData();
 				if ( textureData != null )
 				{
 					texture = createTexture( textureData );
-					_textureData = null;
+					this.textureData = null;
 					textureData.flush();
-					_texture = texture;
+					this.texture = texture;
 				}
 			}
 		}
@@ -151,11 +151,11 @@ implements Callable<TextureData>
 	 *
 	 * @return Created texture.
 	 */
-	protected Texture createTexture( final TextureData textureData )
+	protected Texture createTexture( TextureData textureData )
 	{
-		final Texture result = TextureIO.newTexture( textureData );
+		Texture result = TextureIO.newTexture( textureData );
 
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 		setTextureParameters( gl, result );
 
 		return result;
@@ -171,7 +171,7 @@ implements Callable<TextureData>
 	{
 		TextureData result = null;
 
-		final Future<TextureData> textureData = _textureData;
+		Future<TextureData> textureData = this.textureData;
 		if ( ( textureData != null ) && textureData.isDone() )
 		{
 			try
@@ -180,12 +180,12 @@ implements Callable<TextureData>
 			}
 			catch ( InterruptedException e )
 			{
-				System.err.println( "getTextureData( " + _textureMap.getName() + " ) => " + e );
+				System.err.println( "getTextureData( " + textureMap.getName() + " ) => " + e );
 			}
 			catch ( ExecutionException e )
 			{
-				System.err.println( "getTextureData( " + _textureMap.getName() + " ) => " + e.getCause() );
-				_textureData = null;
+				System.err.println( "getTextureData( " + textureMap.getName() + " ) => " + e.getCause() );
+				this.textureData = null;
 			}
 		}
 
@@ -197,9 +197,9 @@ implements Callable<TextureData>
 	 *
 	 * @param textureData Future providing texture data.
 	 */
-	public void setTextureData( @NotNull final Future<TextureData> textureData )
+	public void setTextureData( @NotNull Future<TextureData> textureData )
 	{
-		_textureData = textureData;
+		this.textureData = textureData;
 	}
 
 	/**
@@ -212,7 +212,7 @@ implements Callable<TextureData>
 	public TextureData call()
 	throws IOException
 	{
-		return createTextureData( _textureCache.loadImage( _textureMap ) );
+		return createTextureData( textureCache.loadImage( textureMap ) );
 	}
 
 	/**
@@ -225,12 +225,12 @@ implements Callable<TextureData>
 	 * @return Compatible texture data.
 	 */
 	@Nullable
-	protected TextureData createTextureData( @Nullable final BufferedImage image )
+	protected TextureData createTextureData( @Nullable BufferedImage image )
 	{
 		TextureData result = null;
 		if ( image != null )
 		{
-			final BufferedImage compatibleImage = createCompatibleTextureImage( image );
+			BufferedImage compatibleImage = createCompatibleTextureImage( image );
 			result = AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
 		}
 		return result;
@@ -248,14 +248,13 @@ implements Callable<TextureData>
 	 * @throws IllegalStateException if the given OpenGL pipeline specifies a
 	 * non-positive maximum texture size.
 	 */
-	protected BufferedImage createCompatibleTextureImage( final BufferedImage image )
+	protected BufferedImage createCompatibleTextureImage( BufferedImage image )
 	{
-		final BufferedImage result;
+		BufferedImage result;
 
-		final int imageWidth = image.getWidth();
-		final int imageHeight = image.getHeight();
+		int imageWidth = image.getWidth();
+		int imageHeight = image.getHeight();
 
-		final TextureCache textureCache = _textureCache;
 		int scaledWidth = Math.min( textureCache.getMaximumTextureSize(), imageWidth );
 		int scaledHeight = Math.min( textureCache.getMaximumTextureSize(), imageHeight );
 
@@ -298,13 +297,13 @@ implements Callable<TextureData>
 	 * @return Scaled version of the given image. If the source image already
 	 * had the specified target size, the source image is returned.
 	 */
-	public static BufferedImage createScaledInstance( final BufferedImage source, final int targetWidth, final int targetHeight )
+	public static BufferedImage createScaledInstance( BufferedImage source, int targetWidth, int targetHeight )
 	{
 		/*
 		 * Determine appropriate image type.
 		 */
-		final ColorModel sourceColorModel = source.getColorModel();
-		final int scaledType = sourceColorModel.hasAlpha() ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB;
+		ColorModel sourceColorModel = source.getColorModel();
+		int scaledType = sourceColorModel.hasAlpha() ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB;
 
 		int currentWidth = source.getWidth();
 		int currentHeight = source.getHeight();
@@ -312,7 +311,7 @@ implements Callable<TextureData>
 		/*
 		 * Choose interpolation method.
 		 */
-		final Object interpolation;
+		Object interpolation;
 		if ( ( targetWidth < currentWidth ) || ( targetHeight < currentHeight ) )
 		{
 			interpolation = RenderingHints.VALUE_INTERPOLATION_BILINEAR;
@@ -336,15 +335,15 @@ implements Callable<TextureData>
 			 * Use specified target size instead of the aspect-correct size in
 			 * the final scaling step.
 			 */
-			final boolean finalStep = ( currentWidth == targetWidth ) && ( currentHeight == targetHeight );
-			final int scaledCanvasWidth = finalStep ? targetWidth : currentWidth;
-			final int scaledCanvasHeight = finalStep ? targetHeight : currentHeight;
+			boolean finalStep = ( currentWidth == targetWidth ) && ( currentHeight == targetHeight );
+			int scaledCanvasWidth = finalStep ? targetWidth : currentWidth;
+			int scaledCanvasHeight = finalStep ? targetHeight : currentHeight;
 
 			/*
 			 * Perform the scaling step.
 			 */
-			final BufferedImage scaledImage = new BufferedImage( scaledCanvasWidth, scaledCanvasHeight, scaledType );
-			final Graphics2D g2 = scaledImage.createGraphics();
+			var scaledImage = new BufferedImage( scaledCanvasWidth, scaledCanvasHeight, scaledType );
+			Graphics2D g2 = scaledImage.createGraphics();
 			g2.setRenderingHint( RenderingHints.KEY_INTERPOLATION, interpolation );
 			g2.drawImage( result, 0, 0, scaledCanvasWidth, scaledCanvasHeight, null );
 			g2.dispose();
@@ -360,9 +359,9 @@ implements Callable<TextureData>
 	 * @param gl      OpenGL pipeline.
 	 * @param texture Texture to set parameters for.
 	 */
-	private static void setTextureParameters( @NotNull final GL gl, @NotNull final Texture texture )
+	private static void setTextureParameters( @NotNull GL gl, @NotNull Texture texture )
 	{
-		final boolean rectangle = ( texture.getTarget() == GL2.GL_TEXTURE_RECTANGLE );
+		boolean rectangle = ( texture.getTarget() == GL2.GL_TEXTURE_RECTANGLE );
 		texture.setTexParameteri( gl, GL.GL_TEXTURE_WRAP_S, rectangle ? GL.GL_CLAMP_TO_EDGE : GL.GL_REPEAT );
 		texture.setTexParameteri( gl, GL.GL_TEXTURE_WRAP_T, rectangle ? GL.GL_CLAMP_TO_EDGE : GL.GL_REPEAT );
 
@@ -401,7 +400,7 @@ implements Callable<TextureData>
 	 * @return <code>true</code> if OpenGL supports auto-generated mipmaps;
 	 * <code>false</code> otherwise.
 	 */
-	private static boolean hasAutoMipMapGenerationSupport( final GL gl )
+	private static boolean hasAutoMipMapGenerationSupport( GL gl )
 	{
 		return ( gl.isExtensionAvailable( "GL_VERSION_1_4" ) || gl.isExtensionAvailable( "GL_SGIS_generate_mipmap" ) );
 	}
@@ -409,6 +408,6 @@ implements Callable<TextureData>
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[textureMap=" + _textureMap + "]";
+		return super.toString() + "[textureMap=" + textureMap + "]";
 	}
 }

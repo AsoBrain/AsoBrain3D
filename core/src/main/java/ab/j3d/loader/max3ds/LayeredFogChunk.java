@@ -32,42 +32,42 @@ import java.io.*;
 class LayeredFogChunk
 	extends Chunk
 {
-	float _nearZ;
+	float nearZ;
 
-	float _farZ;
+	float farZ;
 
-	float _density;
+	float density;
 
-	int _type;
+	int type;
 
-	Color _fogColor;
+	Color fogColor;
 
-	LayeredFogChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	LayeredFogChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_nearZ = readFloat( in );
-		_farZ = readFloat( in );
-		_density = readFloat( in );
-		_type = readInt( in );
+		nearZ = readFloat( in );
+		farZ = readFloat( in );
+		density = readFloat( in );
+		type = readInt( in );
 
 		super.processChunk( in, chunkType, remainingChunkBytes - 4 * 4 );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
 			case COLOR_FLOAT:
-				_fogColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
+				fogColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
 				break;
 
 			default : // Ignore unknown chunks

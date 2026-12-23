@@ -49,12 +49,12 @@ public class PovBox
 	/**
 	 * Lower left front corner of box.
 	 */
-	private PovVector _p1;
+	private PovVector p1;
 
 	/**
 	 * Upper right back corner of box.
 	 */
-	private PovVector _p2;
+	private PovVector p2;
 
 	/**
 	 * Creates a box with name, bounds and texture using 6 floats.
@@ -64,7 +64,7 @@ public class PovBox
 	 * @param   v2          Upper-right-back corner of box.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovBox( final String name , final Vector3D v1 , final Vector3D v2 , final PovTexture texture )
+	public PovBox( String name , Vector3D v1 , Vector3D v2 , PovTexture texture )
 	{
 		this( name , new PovVector( v1 ) , new PovVector( v2 ) , texture );
 	}
@@ -78,12 +78,12 @@ public class PovBox
 	 * @param   p2          Upper-right-back corner of box.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovBox( final String name , final PovVector p1 , final PovVector p2 , final PovTexture texture )
+	public PovBox( String name , PovVector p1 , PovVector p2 , PovTexture texture )
 	{
 		super( name , texture );
 
-		_p1 = p1;
-		_p2 = p2;
+		this.p1 = p1;
+		this.p2 = p2;
 	}
 
 	/**
@@ -93,7 +93,7 @@ public class PovBox
 	 */
 	public PovVector getP1()
 	{
-		return _p1;
+		return p1;
 	}
 
 	/**
@@ -101,9 +101,9 @@ public class PovBox
 	 *
 	 * @param   p1  Lower-left-front corner of box.
 	 */
-	public void setP1( final PovVector p1 )
+	public void setP1( PovVector p1 )
 	{
-		_p1 = p1;
+		this.p1 = p1;
 	}
 
 	/**
@@ -113,7 +113,7 @@ public class PovBox
 	 */
 	public PovVector getP2()
 	{
-		return _p2;
+		return p2;
 	}
 
 	/**
@@ -121,16 +121,16 @@ public class PovBox
 	 *
 	 * @param   p2  Upper-right-back corner of box.
 	 */
-	public void setP2( final PovVector p2 )
+	public void setP2( PovVector p2 )
 	{
-		_p2 = p2;
+		this.p2 = p2;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
-		final PovVector p1 = getP1();
-		final PovVector p2 = getP2();
+		PovVector p1 = getP1();
+		PovVector p2 = getP2();
 
 		if ( COMPACT && !isTransformed() )
 		{
@@ -139,7 +139,7 @@ public class PovBox
 			out.write( ", " );
 			p2.write( out );
 
-			final PovTexture texture = getTexture();
+			PovTexture texture = getTexture();
 			if ( texture != null )
 			{
 				out.write( (int)' ' );
@@ -148,7 +148,7 @@ public class PovBox
 
 			out.write( " }" );
 
-			final String name = getName();
+			String name = getName();
 			if ( name != null )
 			{
 				out.write( " // " );
@@ -160,7 +160,7 @@ public class PovBox
 		else
 		{
 			out.write( "box" );
-			final String name = getName();
+			String name = getName();
 			if ( name != null )
 			{
 				out.write( " // " );

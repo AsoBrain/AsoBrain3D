@@ -39,76 +39,76 @@ public class ViewingFrustum
 	/**
 	 * Left side of the viewing frustum.
 	 */
-	private Vector4D _leftPlane;
+	private Vector4D leftPlane;
 
 	/**
 	 * Right side of the viewing frustum.
 	 */
-	private Vector4D _rightPlane;
+	private Vector4D rightPlane;
 
 	/**
 	 * Bottom side of the viewing frustum.
 	 */
-	private Vector4D _bottomPlane;
+	private Vector4D bottomPlane;
 
 	/**
 	 * Top side of the viewing frustum.
 	 */
-	private Vector4D _topPlane;
+	private Vector4D topPlane;
 
 	/**
 	 * Near side of the viewing frustum, i.e. the near clipping plane.
 	 */
-	private Vector4D _nearPlane;
+	private Vector4D nearPlane;
 
 	/**
 	 * Far side of the viewing frustum, i.e. the far clipping plane.
 	 */
-	private Vector4D _farPlane;
+	private Vector4D farPlane;
 
 	/**
 	 * Constructs a new frustum for the given projection matrix.
 	 *
 	 * @param   projection  Projection matrix.
 	 */
-	public ViewingFrustum( final Matrix4D projection )
+	public ViewingFrustum( Matrix4D projection )
 	{
-		_leftPlane = new Vector4D(
+		leftPlane = new Vector4D(
 			projection.wx + projection.xx,
 			projection.wy + projection.xy,
 			projection.wz + projection.xz,
 			projection.ww + projection.xw
 		);
 
-		_rightPlane = new Vector4D(
+		rightPlane = new Vector4D(
 			projection.wx - projection.xx,
 			projection.wy - projection.xy,
 			projection.wz - projection.xz,
 			projection.ww - projection.xw
 		);
 
-		_bottomPlane = new Vector4D(
+		bottomPlane = new Vector4D(
 			projection.wx + projection.yx,
 			projection.wy + projection.yy,
 			projection.wz + projection.yz,
 			projection.ww + projection.yw
 		);
 
-		_topPlane = new Vector4D(
+		topPlane = new Vector4D(
 			projection.wx - projection.yx,
 			projection.wy - projection.yy,
 			projection.wz - projection.yz,
 			projection.ww - projection.yw
 		);
 
-		_nearPlane = new Vector4D(
+		nearPlane = new Vector4D(
 			projection.wx + projection.zx,
 			projection.wy + projection.zy,
 			projection.wz + projection.zz,
 			projection.ww + projection.zw
 		);
 
-		_farPlane = new Vector4D(
+		farPlane = new Vector4D(
 			projection.wx - projection.zx,
 			projection.wy - projection.zy,
 			projection.wz - projection.zz,
@@ -125,9 +125,9 @@ public class ViewingFrustum
 	 *
 	 * @return  <code>true</code> if the frustum contains (part of) the bounds.
 	 */
-	public boolean contains( final Matrix3D transform, final Bounds3D bounds )
+	public boolean contains( Matrix3D transform, Bounds3D bounds )
 	{
-		final Vector3D[] points = new Vector3D[]
+		Vector3D[] points = new Vector3D[]
 		{
 			transform.transform( bounds.v1.x, bounds.v1.y, bounds.v1.z ),
 			transform.transform( bounds.v2.x, bounds.v1.y, bounds.v1.z ),
@@ -139,12 +139,12 @@ public class ViewingFrustum
 			transform.transform( bounds.v2.x, bounds.v2.y, bounds.v2.z )
 		};
 
-		return contains( _leftPlane, points ) &&
-		       contains( _rightPlane, points ) &&
-		       contains( _bottomPlane, points ) &&
-		       contains( _topPlane, points ) &&
-		       contains( _nearPlane, points ) &&
-		       contains( _farPlane, points );
+		return contains( leftPlane, points ) &&
+		       contains( rightPlane, points ) &&
+		       contains( bottomPlane, points ) &&
+		       contains( topPlane, points ) &&
+		       contains( nearPlane, points ) &&
+		       contains( farPlane, points );
 	}
 
 	/**
@@ -157,10 +157,10 @@ public class ViewingFrustum
 	 *
 	 * @return  <code>true</code> if the half-space contains the point.
 	 */
-	private boolean contains( final Vector4D plane, final Vector3D[] points )
+	private boolean contains( Vector4D plane, Vector3D[] points )
 	{
 		boolean result = false;
-		for ( final Vector3D point : points )
+		for ( Vector3D point : points )
 		{
 			result = contains( plane, point.x, point.y, point.z );
 			if ( result )
@@ -183,7 +183,7 @@ public class ViewingFrustum
 	 *
 	 * @return  <code>true</code> if the half-space contains the point.
 	 */
-	private boolean contains( final Vector4D plane, final double x, final double y, final double z )
+	private boolean contains( Vector4D plane, double x, double y, double z )
 	{
 		return Vector4D.dot( plane.x, plane.y, plane.z, plane.w, x, y, z, 1.0 ) >= 0.0;
 	}
@@ -195,7 +195,7 @@ public class ViewingFrustum
 	 */
 	public Vector4D getLeftPlane()
 	{
-		return _leftPlane;
+		return leftPlane;
 	}
 
 	/**
@@ -205,7 +205,7 @@ public class ViewingFrustum
 	 */
 	public Vector4D getRightPlane()
 	{
-		return _rightPlane;
+		return rightPlane;
 	}
 
 	/**
@@ -215,7 +215,7 @@ public class ViewingFrustum
 	 */
 	public Vector4D getBottomPlane()
 	{
-		return _bottomPlane;
+		return bottomPlane;
 	}
 
 	/**
@@ -225,7 +225,7 @@ public class ViewingFrustum
 	 */
 	public Vector4D getTopPlane()
 	{
-		return _topPlane;
+		return topPlane;
 	}
 
 	/**
@@ -235,7 +235,7 @@ public class ViewingFrustum
 	 */
 	public Vector4D getNearPlane()
 	{
-		return _nearPlane;
+		return nearPlane;
 	}
 
 	/**
@@ -245,6 +245,6 @@ public class ViewingFrustum
 	 */
 	public Vector4D getFarPlane()
 	{
-		return _farPlane;
+		return farPlane;
 	}
 }

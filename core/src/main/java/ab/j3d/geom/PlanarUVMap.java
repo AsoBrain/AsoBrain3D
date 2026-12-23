@@ -39,19 +39,19 @@ public class PlanarUVMap
 	 * Scale applied to model coordinates when calculating the texture
 	 * U-coordinates.
 	 */
-	private float _scaleU;
+	private float scaleU;
 
 	/**
 	 * Scale applied to model coordinates when calculating the texture
 	 * V-coordinates.
 	 */
-	private float _scaleV;
+	private float scaleV;
 
 	/**
 	 * Transforms plane coordinates to model coordinates in model units.
 	 */
 	@NotNull
-	private Matrix3D _plane2wcs;
+	private Matrix3D plane2wcs;
 
 	/**
 	 * Constructs a new planar UV-map parallel to the XY-plane, with its UV
@@ -59,7 +59,7 @@ public class PlanarUVMap
 	 *
 	 * @param   scale   Scale of the UV-map.
 	 */
-	public PlanarUVMap( final double scale )
+	public PlanarUVMap( double scale )
 	{
 		this( scale, Matrix3D.IDENTITY );
 	}
@@ -72,7 +72,7 @@ public class PlanarUVMap
 	 * @param   normal  Normal vector indicating the orientation of the
 	 *                  plane.
 	 */
-	public PlanarUVMap( final double scale, final Vector3D normal )
+	public PlanarUVMap( double scale, Vector3D normal )
 	{
 		this( scale, Vector3D.ZERO, normal );
 	}
@@ -86,7 +86,7 @@ public class PlanarUVMap
 	 * @param   normal  Normal vector indicating the orientation of the
 	 *                  plane.
 	 */
-	public PlanarUVMap( final double scale, final Vector3D origin, final Vector3D normal )
+	public PlanarUVMap( double scale, Vector3D origin, Vector3D normal )
 	{
 		this( scale, Matrix3D.getPlaneTransform( origin, normal, true ) );
 	}
@@ -98,7 +98,7 @@ public class PlanarUVMap
 	 * @param   scale       Scale of the UV-map.
 	 * @param   plane2wcs   Transform plane to world coordinates.
 	 */
-	public PlanarUVMap( final double scale, final Matrix3D plane2wcs )
+	public PlanarUVMap( double scale, Matrix3D plane2wcs )
 	{
 		this( (float)scale, (float)scale, plane2wcs );
 	}
@@ -109,7 +109,7 @@ public class PlanarUVMap
 	 * @param   scaleU      Scale of the UV-map in the U-direction.
 	 * @param   scaleV      Scale of the UV-map in the V-direction.
 	 */
-	public PlanarUVMap( final float scaleU, final float scaleV )
+	public PlanarUVMap( float scaleU, float scaleV )
 	{
 		this( scaleU, scaleV, Matrix3D.IDENTITY );
 	}
@@ -122,11 +122,11 @@ public class PlanarUVMap
 	 * @param   scaleV      Scale of the UV-map in the V-direction.
 	 * @param   plane2wcs   Transform plane to world coordinates.
 	 */
-	public PlanarUVMap( final float scaleU, final float scaleV, @NotNull final Matrix3D plane2wcs )
+	public PlanarUVMap( float scaleU, float scaleV, @NotNull Matrix3D plane2wcs )
 	{
-		_scaleU = scaleU;
-		_scaleV = scaleV;
-		_plane2wcs = plane2wcs;
+		this.scaleU = scaleU;
+		this.scaleV = scaleV;
+		this.plane2wcs = plane2wcs;
 	}
 
 	/**
@@ -136,7 +136,7 @@ public class PlanarUVMap
 	 */
 	public float getScaleU()
 	{
-		return _scaleU;
+		return scaleU;
 	}
 
 	/**
@@ -144,9 +144,9 @@ public class PlanarUVMap
 	 *
 	 * @param   scaleU  Scale of the UV-map in the U-direction.
 	 */
-	public void setScaleU( final float scaleU )
+	public void setScaleU( float scaleU )
 	{
-		_scaleU = scaleU;
+		this.scaleU = scaleU;
 	}
 
 	/**
@@ -156,7 +156,7 @@ public class PlanarUVMap
 	 */
 	public float getScaleV()
 	{
-		return _scaleV;
+		return scaleV;
 	}
 
 	/**
@@ -164,9 +164,9 @@ public class PlanarUVMap
 	 *
 	 * @param   scaleV  Scale of the UV-map in the V-direction.
 	 */
-	public void setScaleV( final float scaleV )
+	public void setScaleV( float scaleV )
 	{
-		_scaleV = scaleV;
+		this.scaleV = scaleV;
 	}
 
 	/**
@@ -178,7 +178,7 @@ public class PlanarUVMap
 	@NotNull
 	public Matrix3D getPlane2wcs()
 	{
-		return _plane2wcs;
+		return plane2wcs;
 	}
 
 	/**
@@ -187,40 +187,40 @@ public class PlanarUVMap
 	 *
 	 * @param   plane2wcs   Plane to world coordinate transformation matrix.
 	 */
-	public void setPlane2wcs( @NotNull final Matrix3D plane2wcs )
+	public void setPlane2wcs( @NotNull Matrix3D plane2wcs )
 	{
-		_plane2wcs = plane2wcs;
+		this.plane2wcs = plane2wcs;
 	}
 
-	public float[] generate( @Nullable final TextureMap textureMap, @NotNull final List<? extends Vector3D> vertexCoordinates, @Nullable final int[] vertexIndices, final boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices, boolean flipTexture )
 	{
-		final int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
+		int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
 
-		final float[] result = new float[ vertexCount * 2 ];
+		float[] result = new float[ vertexCount * 2 ];
 
-		final Matrix3D plane2wcs = _plane2wcs;
+		Matrix3D plane2wcs = this.plane2wcs;
 
-		final float scaleU;
-		final float scaleV;
+		float scaleU;
+		float scaleV;
 
 		if ( ( textureMap != null ) && ( textureMap.getPhysicalWidth() > 0.0f ) && ( textureMap.getPhysicalHeight() > 0.0f ) )
 		{
-			scaleU = _scaleU / textureMap.getPhysicalWidth();
-			scaleV = _scaleV / textureMap.getPhysicalHeight();
+			scaleU = this.scaleU / textureMap.getPhysicalWidth();
+			scaleV = this.scaleV / textureMap.getPhysicalHeight();
 		}
 		else
 		{
-			scaleU = _scaleU;
-			scaleV = _scaleV;
+			scaleU = this.scaleU;
+			scaleV = this.scaleV;
 		}
 
 		int j = 0;
 		for ( int i = 0 ; i < vertexCount; i++ )
 		{
-			final Vector3D vertex = vertexCoordinates.get( ( vertexIndices != null ) ? vertexIndices[ i ] : i );
+			Vector3D vertex = vertexCoordinates.get( ( vertexIndices != null ) ? vertexIndices[ i ] : i );
 
-			final float tx = (float)plane2wcs.inverseTransformX( vertex );
-			final float ty = (float)plane2wcs.inverseTransformY( vertex );
+			float tx = (float)plane2wcs.inverseTransformX( vertex );
+			float ty = (float)plane2wcs.inverseTransformY( vertex );
 
 			result[ j++ ] = flipTexture ? ty * scaleU : tx * scaleU;
 			result[ j++ ] = flipTexture ? tx * scaleV : ty * scaleV;
@@ -229,40 +229,40 @@ public class PlanarUVMap
 		return result;
 	}
 
-	public void generate( @NotNull final Vector2f result, @Nullable final TextureMap textureMap, @NotNull final Vector3D point, @NotNull final Vector3D normal, final boolean flipTexture )
+	public void generate( @NotNull Vector2f result, @Nullable TextureMap textureMap, @NotNull Vector3D point, @NotNull Vector3D normal, boolean flipTexture )
 	{
-		final Matrix3D plane2wcs = _plane2wcs;
+		Matrix3D plane2wcs = this.plane2wcs;
 
-		final float scaleU;
-		final float scaleV;
+		float scaleU;
+		float scaleV;
 
 		if ( ( textureMap != null ) && ( textureMap.getPhysicalWidth() > 0.0f ) && ( textureMap.getPhysicalHeight() > 0.0f ) )
 		{
-			scaleU = _scaleU / textureMap.getPhysicalWidth();
-			scaleV = _scaleV / textureMap.getPhysicalHeight();
+			scaleU = this.scaleU / textureMap.getPhysicalWidth();
+			scaleV = this.scaleV / textureMap.getPhysicalHeight();
 		}
 		else
 		{
-			scaleU = _scaleU;
-			scaleV = _scaleV;
+			scaleU = this.scaleU;
+			scaleV = this.scaleV;
 		}
 
-		final float tx = (float)plane2wcs.inverseTransformX( point );
-		final float ty = (float)plane2wcs.inverseTransformY( point );
+		float tx = (float)plane2wcs.inverseTransformX( point );
+		float ty = (float)plane2wcs.inverseTransformY( point );
 
 		result.set( ( flipTexture ? ty : tx ) * scaleU, ( flipTexture ? tx : ty ) * scaleV );
 	}
 
-	public UVGenerator getGenerator( @Nullable final TextureMap textureMap, @NotNull final Vector3D normal, final boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, @NotNull Vector3D normal, boolean flipTexture )
 	{
-		final Matrix3D plane2wcs = _plane2wcs;
-		double scaleU = _scaleU;
-		double scaleV = _scaleV;
+		Matrix3D plane2wcs = this.plane2wcs;
+		double scaleU = this.scaleU;
+		double scaleV = this.scaleV;
 
 		if ( textureMap != null )
 		{
-			final float physicalWidth = textureMap.getPhysicalWidth();
-			final float physicalHeight = textureMap.getPhysicalHeight();
+			float physicalWidth = textureMap.getPhysicalWidth();
+			float physicalHeight = textureMap.getPhysicalHeight();
 
 			if ( ( physicalWidth > 0.0f ) && ( physicalHeight > 0.0f ) )
 			{
@@ -271,7 +271,7 @@ public class PlanarUVMap
 			}
 		}
 
-		final Matrix3D uvTransform;
+		Matrix3D uvTransform;
 
 		if ( flipTexture )
 		{
@@ -288,9 +288,9 @@ public class PlanarUVMap
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( obj == this )
 		{
@@ -298,10 +298,10 @@ public class PlanarUVMap
 		}
 		else if ( obj instanceof PlanarUVMap )
 		{
-			final PlanarUVMap other = (PlanarUVMap)obj;
-			result = ( _scaleU == other._scaleU ) &&
-			         ( _scaleV == other._scaleV ) &&
-			         _plane2wcs.equals( other._plane2wcs );
+			PlanarUVMap other = (PlanarUVMap)obj;
+			result = ( scaleU == other.scaleU ) &&
+			         ( scaleV == other.scaleV ) &&
+			         plane2wcs.equals( other.plane2wcs );
 		}
 		else
 		{
@@ -314,9 +314,9 @@ public class PlanarUVMap
 	@Override
 	public int hashCode()
 	{
-		return Float.floatToIntBits( _scaleU ) ^
-		       Float.floatToIntBits( _scaleV ) ^
-		       _plane2wcs.hashCode();
+		return Float.floatToIntBits( scaleU ) ^
+		       Float.floatToIntBits( scaleV ) ^
+		       plane2wcs.hashCode();
 	}
 
 

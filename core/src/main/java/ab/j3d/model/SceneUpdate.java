@@ -35,28 +35,28 @@ public class SceneUpdate
 	/**
 	 * Scene to be updated.
 	 */
-	protected final Scene _scene;
+	protected final Scene scene;
 
 	/**
 	 * Sequence number of the update, with respect to other updates.
 	 */
-	private final int _sequenceNumber;
+	private final int sequenceNumber;
 
 	/**
 	 * Changes included in the update.
 	 */
-	protected final List<NodeUpdate> _updates;
+	protected final List<NodeUpdate> updates;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param   scene   Scene to be updated.
 	 */
-	protected SceneUpdate( final Scene scene )
+	protected SceneUpdate( Scene scene )
 	{
-		_scene = scene;
-		_sequenceNumber = scene.incrementAndGetUpdateSequenceNumber();
-		_updates = new ArrayList<NodeUpdate>();
+		this.scene = scene;
+		sequenceNumber = scene.incrementAndGetUpdateSequenceNumber();
+		updates = new ArrayList<NodeUpdate>();
 	}
 
 	/**
@@ -64,9 +64,9 @@ public class SceneUpdate
 	 *
 	 * @param   change  Changes the scene.
 	 */
-	public void add( final NodeUpdate change )
+	public void add( NodeUpdate change )
 	{
-		_updates.add( change );
+		updates.add( change );
 	}
 
 	/**
@@ -83,7 +83,7 @@ public class SceneUpdate
 	 */
 	protected void runPrepare()
 	{
-		for ( final NodeUpdate update : _updates )
+		for ( NodeUpdate update : updates )
 		{
 			try
 			{
@@ -101,11 +101,9 @@ public class SceneUpdate
 	 */
 	protected void runUpdate()
 	{
-		final Scene scene = _scene;
-
-		if ( !_updates.isEmpty() )
+		if ( !updates.isEmpty() )
 		{
-			for ( final NodeUpdate update : _updates )
+			for ( NodeUpdate update : updates )
 			{
 				try
 				{
@@ -126,6 +124,6 @@ public class SceneUpdate
 	 */
 	public boolean isCurrent()
 	{
-		return _sequenceNumber == _scene.getUpdateSequenceNumber();
+		return sequenceNumber == scene.getUpdateSequenceNumber();
 	}
 }

@@ -57,21 +57,21 @@ public interface Resizable
 	 *
 	 * @param   x   New x dimension of this element.
 	 */
-	void setXSize( final double x );
+	void setXSize( double x );
 
 	/**
 	 * Sets the size of this element in the y dimension.
 	 *
 	 * @param   y   New y dimension of this element.
 	 */
-	void setYSize( final double y );
+	void setYSize( double y );
 
 	/**
 	 * Sets the size of this element in the z dimension.
 	 *
 	 * @param   z   New z dimension of this element.
 	 */
-	void setZSize( final double z );
+	void setZSize( double z );
 
 	/**
 	 * Set the new size of this element.
@@ -80,6 +80,6 @@ public interface Resizable
 	 * @param   y   New y dimension of this element.
 	 * @param   z   New z dimension of this element.
 	 */
-	void setSize( final double x, final double y, final double z );
+	void setSize( double x, double y, double z );
 
 }

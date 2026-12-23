@@ -34,63 +34,63 @@ import ab.j3d.*;
 class LightChunk
 	extends Chunk
 {
-	Vector3f _location;
+	Vector3f location;
 
-	Color _lightColor;
+	Color lightColor;
 
-	float _outerRange;
+	float outerRange;
 
-	float _innerRange;
+	float innerRange;
 
-	float _multiplier;
+	float multiplier;
 
-	SpotLightChunk _spotLightChunk;
+	SpotLightChunk spotLightChunk;
 
-	boolean _attenuateOn;
+	boolean attenuateOn;
 
-	LightChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	LightChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_location = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+		location = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 
 		super.processChunk( in, chunkType, remainingChunkBytes - 3 * 4 );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
 			case COLOR_FLOAT:
-				_lightColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
+				lightColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
 				break;
 
 			case LIGHT_OUT_RANGE:
-				_outerRange = readFloat( in );
+				outerRange = readFloat( in );
 				break;
 
 			case LIGHT_IN_RANGE:
-				_innerRange = readFloat( in );
+				innerRange = readFloat( in );
 				break;
 
 			case LIGHT_MULTIPLIER:
-				_multiplier = readFloat( in );
+				multiplier = readFloat( in );
 				break;
 
 			case LIGHT_SPOTLIGHT:
-				_spotLightChunk = new SpotLightChunk( in, chunkType, remainingChunkBytes );
+				spotLightChunk = new SpotLightChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case LIGHT_ATTENU_ON:
-				_attenuateOn = true;
+				attenuateOn = true;
 				break;
 
 			default : // Ignore unknown chunks

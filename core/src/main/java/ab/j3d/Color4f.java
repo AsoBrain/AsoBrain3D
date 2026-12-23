@@ -40,22 +40,22 @@ public class Color4f
 	/**
 	 * Red component (0.0 - 1.0).
 	 */
-	private final float _red;
+	private final float red;
 
 	/**
 	 * Green component (0.0 - 1.0).
 	 */
-	private final float _green;
+	private final float green;
 
 	/**
 	 * Blue component (0.0 - 1.0).
 	 */
-	private final float _blue;
+	private final float blue;
 
 	/**
 	 * Alpha value (0.0 - 1.0 = transparent - opaque).
 	 */
-	private final float _alpha;
+	private final float alpha;
 
 	/**
 	 * Create color from integer encoded in ARGB format (bits 0-7: blue,
@@ -64,7 +64,7 @@ public class Color4f
 	 *
 	 * @param   argb    Color as ARGB-encoded integer.
 	 */
-	public Color4f( final int argb )
+	public Color4f( int argb )
 	{
 		this( ( argb >> 16 ) & 0xFF, ( argb >> 8 ) & 0xFF, argb & 0xFF, ( argb < 0x1000000 ) ? 255 : ( argb >> 24 & 0xFF ) );
 	}
@@ -76,7 +76,7 @@ public class Color4f
 	 * @param   green   Green component (0.0 - 1.0).
 	 * @param   blue    Blue component (0.0 - 1.0).
 	 */
-	public Color4f( final float red, final float green, final float blue )
+	public Color4f( float red, float green, float blue )
 	{
 		this( red, green, blue, 1.0f );
 	}
@@ -89,12 +89,12 @@ public class Color4f
 	 * @param   blue    Blue component (0.0 - 1.0).
 	 * @param   alpha   Alpha value (0.0 - 1.0 = transparent - opaque).
 	 */
-	public Color4f( final float red, final float green, final float blue, final float alpha )
+	public Color4f( float red, float green, float blue, float alpha )
 	{
-		_red = red;
-		_green = green;
-		_blue = blue;
-		_alpha = alpha;
+		this.red = red;
+		this.green = green;
+		this.blue = blue;
+		this.alpha = alpha;
 	}
 
 	/**
@@ -104,7 +104,7 @@ public class Color4f
 	 * @param   green   Green component (0 - 255).
 	 * @param   blue    Blue component (0 - 255).
 	 */
-	public Color4f( final int red, final int green, final int blue )
+	public Color4f( int red, int green, int blue )
 	{
 		this( (float)red / 255.0f, (float)green / 255.0f, (float)blue / 255.0f );
 	}
@@ -117,7 +117,7 @@ public class Color4f
 	 * @param   blue    Blue component (0 - 255).
 	 * @param   alpha   Alpha value (0 - 255 = transparent - opaque).
 	 */
-	public Color4f( final int red, final int green, final int blue, final int alpha )
+	public Color4f( int red, int green, int blue, int alpha )
 	{
 		this( (float)red / 255.0f, (float)green / 255.0f, (float)blue / 255.0f, (float)alpha / 255.0f );
 	}
@@ -129,7 +129,7 @@ public class Color4f
 	 */
 	public float getRed()
 	{
-		return _red;
+		return red;
 	}
 
 	public float getRedFloat()
@@ -149,7 +149,7 @@ public class Color4f
 	 */
 	public float getGreen()
 	{
-		return _green;
+		return green;
 	}
 
 	public float getGreenFloat()
@@ -169,7 +169,7 @@ public class Color4f
 	 */
 	public float getBlue()
 	{
-		return _blue;
+		return blue;
 	}
 
 	public float getBlueFloat()
@@ -189,7 +189,7 @@ public class Color4f
 	 */
 	public float getAlpha()
 	{
-		return _alpha;
+		return alpha;
 	}
 
 	public float getAlphaFloat()

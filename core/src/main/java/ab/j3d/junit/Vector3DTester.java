@@ -48,9 +48,9 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final @Nullable String messagePrefix, final @NotNull Vector3D expected, final @NotNull Vector3D actual, final double delta )
+	public static void assertEquals( @Nullable String messagePrefix, @NotNull Vector3D expected, @NotNull Vector3D actual, double delta )
 	{
-		final String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
+		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
 
 		AssertionError errorX = null;
 		try
@@ -116,7 +116,7 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final String messagePrefix, final Vector3D[] expected, final Vector3D[] actual, final double delta )
+	public static void assertEquals( String messagePrefix, Vector3D[] expected, Vector3D[] actual, double delta )
 	{
 		assertEquals( messagePrefix, Arrays.asList( expected ), Arrays.asList( actual ), delta );
 	}
@@ -131,9 +131,9 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final String messagePrefix, final List<Vector3D> expected, final List<Vector3D> actual, final double delta )
+	public static void assertEquals( String messagePrefix, List<Vector3D> expected, List<Vector3D> actual, double delta )
 	{
-		final String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + " - " : "" );
+		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + " - " : "" );
 
 		if ( expected == null )
 		{
@@ -146,10 +146,10 @@ public class Vector3DTester
 
 			for ( int i = 0; i < expected.size(); i++ )
 			{
-				final String expectedValueName = "expected" + "[ " + i + " ]";
-				final String actualValueName = "actual" + "[ " + i + " ]";
-				final Vector3D expectedValue = expected.get( i );
-				final Vector3D actualValue = actual.get( i );
+				String expectedValueName = "expected" + "[ " + i + " ]";
+				String actualValueName = "actual" + "[ " + i + " ]";
+				Vector3D expectedValue = expected.get( i );
+				Vector3D actualValue = actual.get( i );
 
 				assertEquals( actualPrefix + "mismatch " + expectedValueName + " == " + actualValueName, expectedValue, actualValue, delta );
 			}

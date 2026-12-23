@@ -29,52 +29,52 @@ public class CubeMap
 	/**
 	 * Name of the cube map.
 	 */
-	private String _name;
+	private String name;
 
 	/**
 	 * Image on the left side of the cube.
 	 */
-	private TextureMap _left = null;
+	private TextureMap left = null;
 
 	/**
 	 * Image on the front side of the cube.
 	 */
-	private TextureMap _front = null;
+	private TextureMap front = null;
 
 	/**
 	 * Image on the bottom side of the cube.
 	 */
-	private TextureMap _bottom = null;
+	private TextureMap bottom = null;
 
 	/**
 	 * Image on the right side of the cube.
 	 */
-	private TextureMap _right = null;
+	private TextureMap right = null;
 
 	/**
 	 * Image on the rear side of the cube.
 	 */
-	private TextureMap _rear = null;
+	private TextureMap rear = null;
 
 	/**
 	 * Image on the top side of the cube.
 	 */
-	private TextureMap _top = null;
+	private TextureMap top = null;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param name Name of the cube map.
 	 */
-	public CubeMap( final String name )
+	public CubeMap( String name )
 	{
-		_name = name;
-		_left = new BasicTextureMap( name + "-left" );
-		_front = new BasicTextureMap( name + "-front" );
-		_bottom = new BasicTextureMap( name + "-bottom" );
-		_right = new BasicTextureMap( name + "-right" );
-		_rear = new BasicTextureMap( name + "-rear" );
-		_top = new BasicTextureMap( name + "-top" );
+		this.name = name;
+		left = new BasicTextureMap( name + "-left" );
+		front = new BasicTextureMap( name + "-front" );
+		bottom = new BasicTextureMap( name + "-bottom" );
+		right = new BasicTextureMap( name + "-right" );
+		rear = new BasicTextureMap( name + "-rear" );
+		top = new BasicTextureMap( name + "-top" );
 	}
 
 	/**
@@ -88,20 +88,20 @@ public class CubeMap
 	 * @param rear   Image on the rear side of the cube.
 	 * @param top    Image on the top side of the cube.
 	 */
-	public CubeMap( final String name, final TextureMap left, final TextureMap front, final TextureMap bottom, final TextureMap right, final TextureMap rear, final TextureMap top )
+	public CubeMap( String name, TextureMap left, TextureMap front, TextureMap bottom, TextureMap right, TextureMap rear, TextureMap top )
 	{
-		_name = name;
-		_left = left;
-		_front = front;
-		_bottom = bottom;
-		_right = right;
-		_rear = rear;
-		_top = top;
+		this.name = name;
+		this.left = left;
+		this.front = front;
+		this.bottom = bottom;
+		this.right = right;
+		this.rear = rear;
+		this.top = top;
 	}
 
 	public String getName()
 	{
-		return _name;
+		return name;
 	}
 
 	/**
@@ -111,7 +111,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageLeft()
 	{
-		return _left;
+		return left;
 	}
 
 	/**
@@ -121,7 +121,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageFront()
 	{
-		return _front;
+		return front;
 	}
 
 	/**
@@ -131,7 +131,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageBottom()
 	{
-		return _bottom;
+		return bottom;
 	}
 
 	/**
@@ -141,7 +141,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageRight()
 	{
-		return _right;
+		return right;
 	}
 
 	/**
@@ -151,7 +151,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageRear()
 	{
-		return _rear;
+		return rear;
 	}
 
 	/**
@@ -161,7 +161,7 @@ public class CubeMap
 	 */
 	public TextureMap getImageTop()
 	{
-		return _top;
+		return top;
 	}
 
 	@Override
@@ -173,12 +173,12 @@ public class CubeMap
 		}
 
 		CubeMap cubeMap = (CubeMap)o;
-		return _name.equals( cubeMap._name );
+		return name.equals( cubeMap.name );
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _name.hashCode();
+		return name.hashCode();
 	}
 }

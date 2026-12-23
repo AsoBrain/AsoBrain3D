@@ -47,9 +47,9 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public static boolean walk( @NotNull final Node3DVisitor visitor, @NotNull final Node3D node )
+	public static boolean walk( @NotNull Node3DVisitor visitor, @NotNull Node3D node )
 	{
-		final Node3DTreeWalker treeWalker = new Node3DTreeWalker();
+		var treeWalker = new Node3DTreeWalker();
 		return treeWalker.walkNode( visitor, Matrix3D.IDENTITY, node );
 	}
 
@@ -67,9 +67,9 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public static boolean walk( @NotNull final Node3DVisitor visitor, @NotNull final Matrix3D transform, @NotNull final Node3D node )
+	public static boolean walk( @NotNull Node3DVisitor visitor, @NotNull Matrix3D transform, @NotNull Node3D node )
 	{
-		final Node3DTreeWalker treeWalker = new Node3DTreeWalker();
+		var treeWalker = new Node3DTreeWalker();
 		return treeWalker.walkNode( visitor, transform, node );
 	}
 
@@ -85,9 +85,9 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public static boolean walk( @NotNull final Node3DVisitor visitor, @NotNull final Node3DPath path )
+	public static boolean walk( @NotNull Node3DVisitor visitor, @NotNull Node3DPath path )
 	{
-		final Node3DTreeWalker treeWalker = new Node3DTreeWalker();
+		var treeWalker = new Node3DTreeWalker();
 		return treeWalker.walkNode( visitor, path );
 	}
 
@@ -111,7 +111,7 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walkNode( @NotNull final Node3DVisitor visitor, @NotNull final Node3D node )
+	public boolean walkNode( @NotNull Node3DVisitor visitor, @NotNull Node3D node )
 	{
 		return walkNode( visitor, Matrix3D.IDENTITY, node );
 	}
@@ -130,7 +130,7 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walkNode( @NotNull final Node3DVisitor visitor, @NotNull final Matrix3D transform, @NotNull final Node3D node )
+	public boolean walkNode( @NotNull Node3DVisitor visitor, @NotNull Matrix3D transform, @NotNull Node3D node )
 	{
 		return walkNode( visitor, createPath( null, transform, node ) );
 	}
@@ -147,15 +147,15 @@ public class Node3DTreeWalker
 	 * @return  <code>true</code> if the tree walk was finished normally;
 	 *          <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walkNode( @NotNull final Node3DVisitor visitor, @NotNull final Node3DPath path )
+	public boolean walkNode( @NotNull Node3DVisitor visitor, @NotNull Node3DPath path )
 	{
 		boolean result = visitor.visitNode( path );
 		if ( result )
 		{
-			final Node3D node = path.getNode();
-			final Matrix3D transform = path.getTransform();
+			Node3D node = path.getNode();
+			Matrix3D transform = path.getTransform();
 
-			for ( final Node3D child : node.getChildren() )
+			for ( Node3D child : node.getChildren() )
 			{
 				if ( !walkNode( visitor, createPath( path, transform, child ) ) )
 				{
@@ -180,7 +180,7 @@ public class Node3DTreeWalker
 	 * @return  {@link Node3DPath} for the <code>node</code>.
 	 */
 	@NotNull
-	protected Node3DPath createPath( @Nullable final Node3DPath parentPath, @NotNull final Matrix3D currentTransform, @NotNull final Node3D node )
+	protected Node3DPath createPath( @Nullable Node3DPath parentPath, @NotNull Matrix3D currentTransform, @NotNull Node3D node )
 	{
 		return new Node3DPath( parentPath, getCombinedTransform( currentTransform, node ), node );
 	}
@@ -195,13 +195,13 @@ public class Node3DTreeWalker
 	 * @return  Combined transformation matrix for <code>node</code>.
 	 */
 	@NotNull
-	protected Matrix3D getCombinedTransform( @NotNull final Matrix3D currentTransform, @NotNull final Node3D node )
+	protected Matrix3D getCombinedTransform( @NotNull Matrix3D currentTransform, @NotNull Node3D node )
 	{
 		Matrix3D result = currentTransform;
 
 		if ( node instanceof Transform3D )
 		{
-			final Matrix3D nodeTransform = ( (Transform3D) node ).getTransform();
+			Matrix3D nodeTransform = ( (Transform3D) node ).getTransform();
 			if ( nodeTransform != Matrix3D.IDENTITY )
 			{
 				result = nodeTransform.multiply( result );

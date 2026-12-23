@@ -34,173 +34,173 @@ public class JOGLCapabilities
 	/**
 	 * OpenGL context to be used.
 	 */
-	private final GLContext _context;
+	private final GLContext context;
 
 	/**
 	 * Flag to indicate that capabilities were determined by the {@link
 	 * #determineCapabilities} method. This is done to prevent multiple (expensive)
 	 * capability probes.
 	 */
-	private boolean _capabilitiesDetermined = false;
+	private boolean capabilitiesDetermined = false;
 
 	/**
 	 * OpenGL version 1.3 or above.
 	 */
-	private boolean _opengl13 = false;
+	private boolean opengl13 = false;
 
 	/**
 	 * GLSL vertex/pixel shaders.
 	 */
-	private boolean _shaderObjects = false;
+	private boolean shaderObjects = false;
 
 	/**
 	 * GLSL vertex/pixel shaders (extension).
 	 */
-	private boolean _shaderObjectsARB = false;
+	private boolean shaderObjectsARB = false;
 
 	/**
 	 * Off-screen rendering to framebuffer.
 	 */
-	private boolean _framebufferObject = false;
+	private boolean framebufferObject = false;
 
 	/**
 	 * Draw buffers.
 	 */
-	private boolean _drawBuffers = false;
+	private boolean drawBuffers = false;
 
 	/**
 	 * Draw buffers (extension).
 	 */
-	private boolean _drawBuffersARB = false;
+	private boolean drawBuffersARB = false;
 
 	/**
 	 * Occlusion query.
 	 */
-	private boolean _occlusionQuery = false;
+	private boolean occlusionQuery = false;
 
 	/**
 	 * Occlusion query (extension).
 	 */
-	private boolean _occlusionQueryARB = false;
+	private boolean occlusionQueryARB = false;
 
 	/**
 	 * Additional comparisons on shadow maps.
 	 */
-	private boolean _shadowFuncs = false;
+	private boolean shadowFuncs = false;
 
 	/**
 	 * Depth texture support.
 	 */
-	private boolean _depthTexture = false;
+	private boolean depthTexture = false;
 
 	/**
 	 * Depth buffer bits.
 	 */
-	private int _depthBits = -1;
+	private int depthBits = -1;
 
 	/**
 	 * Depth/shadow texture support.
 	 */
-	private boolean _shadow = false;
+	private boolean shadow = false;
 
 	/**
 	 * Rectangular textures.
 	 */
-	private boolean _textureRectangle = false;
+	private boolean textureRectangle = false;
 
 	/**
 	 * Non-power-of-two textures.
 	 */
-	private boolean _nonPowerOfTwo = false;
+	private boolean nonPowerOfTwo = false;
 
 	/**
 	 * Non-power-of-two textures (extension).
 	 */
-	private boolean _nonPowerOfTwoARB = false;
+	private boolean nonPowerOfTwoARB = false;
 
 	/**
 	 * Multi-texturing.
 	 */
-	private boolean _multitexture = false;
+	private boolean multitexture = false;
 
 	/**
 	 * Auto-generated mipmaps.
 	 */
-	private boolean _generateMipmap = false;
+	private boolean generateMipmap = false;
 
 	/**
 	 * Seperate blending for color and alpha.
 	 */
-	private boolean _blendFuncSeperate = false;
+	private boolean blendFuncSeperate = false;
 
 	/**
 	 * Texture clamp to edges.
 	 */
-	private boolean _edgeClamp = false;
+	private boolean edgeClamp = false;
 
 	/**
 	 * Number of supported texture units.
 	 */
-	private int _maxTextureUnits = 1;
+	private int maxTextureUnits = 1;
 
 	/**
 	 * OpenGL version.
 	 */
-	private String _version = null;
+	private String version = null;
 
 	/**
 	 * OpenGL implementation vendor.
 	 */
-	private String _vendor = null;
+	private String vendor = null;
 
 	/**
 	 * Supported extensions.
 	 */
-	private String _extensions = null;
+	private String extensions = null;
 
 	/**
 	 * OpenGL implementation name/version.
 	 */
-	private String _renderer = null;
+	private String renderer = null;
 
 	/**
 	 * Shading language version.
 	 */
-	private String _shadingLanguageVersion = null;
+	private String shadingLanguageVersion = null;
 
 	/**
 	 * Maximum number of varying floats.
 	 */
-	private int _maxVaryingFloats = -1;
+	private int maxVaryingFloats = -1;
 
 	/**
 	 * Maximum number of combined texture image units.
 	 */
-	private int _maxCombinedTextureImageUnits = -1;
+	private int maxCombinedTextureImageUnits = -1;
 
 	/**
 	 * Maximum number of texture image units.
 	 */
-	private int _maxTextureImageUnits = -1;
+	private int maxTextureImageUnits = -1;
 
 	/**
 	 * Maximum number of fragment shader uniform components.
 	 */
-	private int _maxFragmentUniformComponents = -1;
+	private int maxFragmentUniformComponents = -1;
 
 	/**
 	 * Constructs a JOGL capabilities instance for the given OpenGL context.
 	 *
 	 * @param context OpenGL context to be used.
 	 */
-	public JOGLCapabilities( final GLContext context )
+	public JOGLCapabilities( GLContext context )
 	{
 		if ( context == null )
 		{
 			throw new NullPointerException( "context" );
 		}
 
-		_context = context;
+		this.context = context;
 	}
 
 	/**
@@ -211,11 +211,11 @@ public class JOGLCapabilities
 	private void determineCapabilities()
 	throws GLException
 	{
-		if ( !_capabilitiesDetermined )
+		if ( !capabilitiesDetermined )
 		{
-			_capabilitiesDetermined = true;
+			capabilitiesDetermined = true;
 
-			final Probe probe = new CapabilitiesProbe();
+			Probe probe = new CapabilitiesProbe();
 			probe.invokeAndWait();
 		}
 	}
@@ -228,7 +228,7 @@ public class JOGLCapabilities
 	public boolean isTextureRectangleSupported()
 	{
 		determineCapabilities();
-		return _textureRectangle;
+		return textureRectangle;
 	}
 
 	/**
@@ -239,7 +239,7 @@ public class JOGLCapabilities
 	public boolean isNonPowerOfTwoSupported()
 	{
 		determineCapabilities();
-		return _nonPowerOfTwo;
+		return nonPowerOfTwo;
 	}
 
 	/**
@@ -252,7 +252,7 @@ public class JOGLCapabilities
 	public boolean isNonPowerOfTwoARBSupported()
 	{
 		determineCapabilities();
-		return _nonPowerOfTwoARB;
+		return nonPowerOfTwoARB;
 	}
 
 	/**
@@ -264,7 +264,7 @@ public class JOGLCapabilities
 	public boolean isShaderSupported()
 	{
 		determineCapabilities();
-		return _shaderObjects && ( _shadingLanguageVersion != null );
+		return shaderObjects && ( shadingLanguageVersion != null );
 	}
 
 	/**
@@ -276,7 +276,7 @@ public class JOGLCapabilities
 	public boolean isShaderSupportedARB()
 	{
 		determineCapabilities();
-		return _shaderObjectsARB && ( _shadingLanguageVersion != null );
+		return shaderObjectsARB && ( shadingLanguageVersion != null );
 	}
 
 	/**
@@ -287,7 +287,7 @@ public class JOGLCapabilities
 	public boolean isCubeMapSupported()
 	{
 		determineCapabilities();
-		return _opengl13;
+		return opengl13;
 	}
 
 	/**
@@ -299,9 +299,9 @@ public class JOGLCapabilities
 	 */
 	public boolean isJOGLRendererShadersSupported()
 	{
-		final JOGLRendererShadersProbe probe = new JOGLRendererShadersProbe();
+		var probe = new JOGLRendererShadersProbe();
 		probe.invokeAndWait();
-		return probe._result;
+		return probe.result;
 	}
 
 	/**
@@ -312,7 +312,7 @@ public class JOGLCapabilities
 	 */
 	public int getMaxTextureUnits()
 	{
-		return _maxTextureUnits;
+		return maxTextureUnits;
 	}
 
 	/**
@@ -322,34 +322,34 @@ public class JOGLCapabilities
 	 * @param logger Logger.
 	 * @param level  Log level.
 	 */
-	public void logSummary( final Logger logger, final Level level )
+	public void logSummary( Logger logger, Level level )
 	{
 		if ( logger.isLoggable( level ) )
 		{
 			determineCapabilities();
 
 			logger.log( level, "OpenGL driver:       vendor={0}, renderer={1}, version={2}, shaders={3}",
-			            new Object[] { _vendor, _renderer, _version, ( ( _shadingLanguageVersion != null ) ? _shadingLanguageVersion : "none" ) } );
-			logger.log( level, "OpenGL extensions:   {0}", _extensions );
+			            new Object[] { vendor, renderer, version, ( ( shadingLanguageVersion != null ) ? shadingLanguageVersion : "none" ) } );
+			logger.log( level, "OpenGL extensions:   {0}", extensions );
 			logger.log( level, "OpenGL capabilities: shaderObjects={0}, framebufferObject={1}, drawBuffers={2}, occlusionQuery={3}, shadowFuncs={4}, depthTexture={5}, depthBufferBits={6}, shadow={7}, textureRectangle={8}, multitexture={9}, generateMipmap={10}, blendFuncSeperate={11}, edgeClamp={12}, nonPowerOfTwo={13}",
 			            new Object[] {
-			            ( _shaderObjects ? "yes (core)" : _shaderObjectsARB ? "yes (ARB)" : "no" ),
-			            ( _framebufferObject ? "yes" : "no" ),
-			            ( _drawBuffers ? "yes (core)" : _drawBuffersARB ? "yes (ARB)" : "no" ),
-			            ( _occlusionQuery ? "yes (core)" : _occlusionQueryARB ? "yes (ARB)" : "no" ),
-			            ( _shadowFuncs ? "yes" : "no" ),
-			            ( _depthTexture ? "yes" : "no" ),
-			            ( _depthBits < 0 ) ? "unknown" : String.valueOf( _depthBits ),
-			            ( _shadow ? "yes" : "no" ),
-			            ( _textureRectangle ? "yes" : "no" ),
-			            ( _multitexture ? "yes" : "no" ),
-			            ( _generateMipmap ? "yes" : "no" ),
-			            ( _blendFuncSeperate ? "yes" : "no" ),
-			            ( _edgeClamp ? "yes" : "no" ),
-			            ( _nonPowerOfTwo ? _nonPowerOfTwoARB ? "yes (core,ARB)" : "yes (core)" : _nonPowerOfTwoARB ? "yes (ARB)" : "no" )
+			            ( shaderObjects ? "yes (core)" : shaderObjectsARB ? "yes (ARB)" : "no" ),
+			            ( framebufferObject ? "yes" : "no" ),
+			            ( drawBuffers ? "yes (core)" : drawBuffersARB ? "yes (ARB)" : "no" ),
+			            ( occlusionQuery ? "yes (core)" : occlusionQueryARB ? "yes (ARB)" : "no" ),
+			            ( shadowFuncs ? "yes" : "no" ),
+			            ( depthTexture ? "yes" : "no" ),
+			            ( depthBits < 0 ) ? "unknown" : String.valueOf( depthBits ),
+			            ( shadow ? "yes" : "no" ),
+			            ( textureRectangle ? "yes" : "no" ),
+			            ( multitexture ? "yes" : "no" ),
+			            ( generateMipmap ? "yes" : "no" ),
+			            ( blendFuncSeperate ? "yes" : "no" ),
+			            ( edgeClamp ? "yes" : "no" ),
+			            ( nonPowerOfTwo ? nonPowerOfTwoARB ? "yes (core,ARB)" : "yes (core)" : nonPowerOfTwoARB ? "yes (ARB)" : "no" )
 			            } );
 			logger.log( level, "OpenGL limitations:  uniforms {0}, varyings {1}, combined tex units {2}, tex units {3}",
-			            new Object[] { String.valueOf( _maxFragmentUniformComponents ), String.valueOf( _maxVaryingFloats ), String.valueOf( _maxCombinedTextureImageUnits ), String.valueOf( _maxTextureImageUnits ) } );
+			            new Object[] { String.valueOf( maxFragmentUniformComponents ), String.valueOf( maxVaryingFloats ), String.valueOf( maxCombinedTextureImageUnits ), String.valueOf( maxTextureImageUnits ) } );
 		}
 	}
 
@@ -360,95 +360,95 @@ public class JOGLCapabilities
 	extends Probe
 	{
 		@Override
-		protected void run( final GL gl )
+		protected void run( GL gl )
 		{
-			final String version = gl.glGetString( GL.GL_VERSION );
-			final boolean opengl12 = "1.2".compareTo( version ) <= 0;
-			final boolean opengl13 = "1.3".compareTo( version ) <= 0;
-			final boolean opengl14 = "1.4".compareTo( version ) <= 0;
-			final boolean opengl15 = "1.5".compareTo( version ) <= 0;
-			final boolean opengl20 = "2.0".compareTo( version ) <= 0;
+			String version = gl.glGetString( GL.GL_VERSION );
+			boolean opengl12 = "1.2".compareTo( version ) <= 0;
+			boolean opengl13 = "1.3".compareTo( version ) <= 0;
+			boolean opengl14 = "1.4".compareTo( version ) <= 0;
+			boolean opengl15 = "1.5".compareTo( version ) <= 0;
+			boolean opengl20 = "2.0".compareTo( version ) <= 0;
 
-			_opengl13 = opengl13;
+			JOGLCapabilities.this.opengl13 = opengl13;
 
-			_textureRectangle = gl.isExtensionAvailable( "GL_ARB_texture_rectangle" );
+			textureRectangle = gl.isExtensionAvailable( "GL_ARB_texture_rectangle" );
 
-			_nonPowerOfTwo = opengl20;
-			_nonPowerOfTwoARB = gl.isExtensionAvailable( "GL_ARB_texture_non_power_of_two" );
+			nonPowerOfTwo = opengl20;
+			nonPowerOfTwoARB = gl.isExtensionAvailable( "GL_ARB_texture_non_power_of_two" );
 
-			_framebufferObject = gl.isExtensionAvailable( "GL_EXT_framebuffer_object" );
+			framebufferObject = gl.isExtensionAvailable( "GL_EXT_framebuffer_object" );
 
-			_shaderObjects = opengl20;
-			_shaderObjectsARB = gl.isExtensionAvailable( "GL_ARB_vertex_shader" ) &&
+			shaderObjects = opengl20;
+			shaderObjectsARB = gl.isExtensionAvailable( "GL_ARB_vertex_shader" ) &&
 			                    gl.isExtensionAvailable( "GL_ARB_fragment_shader" ) &&
 			                    gl.isExtensionAvailable( "GL_ARB_shader_objects" );
 
-			_drawBuffers = opengl20;
-			_drawBuffersARB = gl.isExtensionAvailable( "GL_ARB_draw_buffers" );
+			drawBuffers = opengl20;
+			drawBuffersARB = gl.isExtensionAvailable( "GL_ARB_draw_buffers" );
 
 			// NOTE: For shaders written in low-level assembly langauge, the
 			// following extensions would be needed: (or OpenGL 2+)
 			//  - GL_ARB_fragment_program
 			//  - GL_ARB_vertex_program
 
-			_occlusionQuery = opengl15;
-			_occlusionQueryARB = gl.isExtensionAvailable( "GL_ARB_occlusion_query" );
+			occlusionQuery = opengl15;
+			occlusionQueryARB = gl.isExtensionAvailable( "GL_ARB_occlusion_query" );
 
-			_shadowFuncs = opengl15 || gl.isExtensionAvailable( "GL_EXT_shadow_funcs" );
-			_depthTexture = opengl14 || gl.isExtensionAvailable( "GL_ARB_depth_texture" );
-			_shadow = opengl14 || gl.isExtensionAvailable( "GL_ARB_shadow" );
-			_blendFuncSeperate = opengl14 || gl.isExtensionAvailable( "GL_EXT_blend_func_separate" );
-			_generateMipmap = opengl14 || gl.isExtensionAvailable( "GL_SGIS_generate_mipmap" );
+			shadowFuncs = opengl15 || gl.isExtensionAvailable( "GL_EXT_shadow_funcs" );
+			depthTexture = opengl14 || gl.isExtensionAvailable( "GL_ARB_depth_texture" );
+			shadow = opengl14 || gl.isExtensionAvailable( "GL_ARB_shadow" );
+			blendFuncSeperate = opengl14 || gl.isExtensionAvailable( "GL_EXT_blend_func_separate" );
+			generateMipmap = opengl14 || gl.isExtensionAvailable( "GL_SGIS_generate_mipmap" );
 
 			if ( opengl13 || gl.isExtensionAvailable( "GL_ARB_multitexture" ) )
 			{
-				_multitexture = true;
-				_maxTextureUnits = JOGLTools.getInteger( gl, GL2ES1.GL_MAX_TEXTURE_UNITS );
+				multitexture = true;
+				maxTextureUnits = JOGLTools.getInteger( gl, GL2ES1.GL_MAX_TEXTURE_UNITS );
 			}
 
 			/*
 			 * NOTE: The extension is specified as 'GL_SGIS_texture_edge_clamp',
 			 *       but Nvidia uses 'GL_EXT_texture_edge_clamp'.
 			 */
-			_edgeClamp = opengl12 || gl.isExtensionAvailable( "GL_SGIS_texture_edge_clamp" )
+			edgeClamp = opengl12 || gl.isExtensionAvailable( "GL_SGIS_texture_edge_clamp" )
 			             || gl.isExtensionAvailable( "GL_EXT_texture_edge_clamp" );
 
-			final int[] colorBits = new int[ 4 ];
+			int[] colorBits = new int[ 4 ];
 			gl.glGetIntegerv( GL.GL_RED_BITS, colorBits, 0 );
 			gl.glGetIntegerv( GL.GL_GREEN_BITS, colorBits, 1 );
 			gl.glGetIntegerv( GL.GL_BLUE_BITS, colorBits, 2 );
 			gl.glGetIntegerv( GL.GL_ALPHA_BITS, colorBits, 3 );
-			_depthBits = JOGLTools.getInteger( gl, GL.GL_DEPTH_BITS );
+			depthBits = JOGLTools.getInteger( gl, GL.GL_DEPTH_BITS );
 
 			// Limits the number of passes that could be combined using a
 			// multi-layer depth-peeling algorithm.
-			if ( _drawBuffers )
+			if ( drawBuffers )
 			{
 				JOGLTools.getInteger( gl, GL2ES2.GL_MAX_DRAW_BUFFERS );
 			}
 
 			// Limits the complexity of shaders we can use.
-			if ( _shaderObjects )
+			if ( shaderObjects )
 			{
-				_maxVaryingFloats = JOGLTools.getInteger( gl, GL2GL3.GL_MAX_VARYING_FLOATS );
-				_maxCombinedTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS );
-				_maxTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_TEXTURE_IMAGE_UNITS );
-				_maxFragmentUniformComponents = JOGLTools.getInteger( gl, GL2ES3.GL_MAX_FRAGMENT_UNIFORM_COMPONENTS );
-				_shadingLanguageVersion = gl.glGetString( GL2ES2.GL_SHADING_LANGUAGE_VERSION );
+				maxVaryingFloats = JOGLTools.getInteger( gl, GL2GL3.GL_MAX_VARYING_FLOATS );
+				maxCombinedTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS );
+				maxTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_TEXTURE_IMAGE_UNITS );
+				maxFragmentUniformComponents = JOGLTools.getInteger( gl, GL2ES3.GL_MAX_FRAGMENT_UNIFORM_COMPONENTS );
+				shadingLanguageVersion = gl.glGetString( GL2ES2.GL_SHADING_LANGUAGE_VERSION );
 			}
-			else if ( _shaderObjectsARB )
+			else if ( shaderObjectsARB )
 			{
-				_maxVaryingFloats = JOGLTools.getInteger( gl, GL2GL3.GL_MAX_VARYING_FLOATS );
-				_maxCombinedTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS );
-				_maxTextureImageUnits = JOGLTools.getInteger( gl, GL2.GL_MAX_TEXTURE_IMAGE_UNITS_ARB );
-				_maxFragmentUniformComponents = JOGLTools.getInteger( gl, GL2ES3.GL_MAX_FRAGMENT_UNIFORM_COMPONENTS );
-				_shadingLanguageVersion = gl.glGetString( GL2.GL_SHADING_LANGUAGE_VERSION_ARB );
+				maxVaryingFloats = JOGLTools.getInteger( gl, GL2GL3.GL_MAX_VARYING_FLOATS );
+				maxCombinedTextureImageUnits = JOGLTools.getInteger( gl, GL2ES2.GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS );
+				maxTextureImageUnits = JOGLTools.getInteger( gl, GL2.GL_MAX_TEXTURE_IMAGE_UNITS_ARB );
+				maxFragmentUniformComponents = JOGLTools.getInteger( gl, GL2ES3.GL_MAX_FRAGMENT_UNIFORM_COMPONENTS );
+				shadingLanguageVersion = gl.glGetString( GL2.GL_SHADING_LANGUAGE_VERSION_ARB );
 			}
 
-			_version = gl.glGetString( GL.GL_VERSION );
-			_vendor = gl.glGetString( GL.GL_VENDOR );
-			_extensions = gl.glGetString( GL.GL_EXTENSIONS );
-			_renderer = gl.glGetString( GL.GL_RENDERER );
+			JOGLCapabilities.this.version = gl.glGetString( GL.GL_VERSION );
+			vendor = gl.glGetString( GL.GL_VENDOR );
+			extensions = gl.glGetString( GL.GL_EXTENSIONS );
+			renderer = gl.glGetString( GL.GL_RENDERER );
 		}
 	}
 
@@ -458,19 +458,19 @@ public class JOGLCapabilities
 	private class JOGLRendererShadersProbe
 	extends Probe
 	{
-		private boolean _result = false;
+		private boolean result = false;
 
 		@Override
-		protected void run( final GL gl )
+		protected void run( GL gl )
 		{
 			if ( isShaderSupported() )
 			{
-				final JOGLConfiguration configuration = new JOGLConfiguration();
-				final TextureCache textureCache = new TextureCache( null );
-				final JOGLRenderer renderer = new JOGLRenderer( _context.getGL(), configuration, textureCache, null );
+				var configuration = new JOGLConfiguration();
+				var textureCache = new TextureCache( null );
+				var renderer = new JOGLRenderer( context.getGL(), configuration, textureCache, null );
 				renderer.init();
-				final ShaderManager shaderManager = renderer.getShaderManager();
-				_result = shaderManager.isShaderSupportAvailable();
+				ShaderManager shaderManager = renderer.getShaderManager();
+				result = shaderManager.isShaderSupportAvailable();
 				textureCache.dispose();
 			}
 		}
@@ -501,8 +501,7 @@ public class JOGLCapabilities
 		 */
 		private void makeContextCurrentAndRun()
 		{
-			final GLContext context = _context;
-			final GLContext current = GLContext.getCurrent();
+			GLContext current = GLContext.getCurrent();
 
 			if ( context != current )
 			{

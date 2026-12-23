@@ -30,7 +30,7 @@ import java.util.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ ($Date$, $Author$)
  */
-public final class Vector3f
+public class Vector3f
 	implements Serializable
 {
 	/**
@@ -71,17 +71,17 @@ public final class Vector3f
 	/**
 	 * X component of 3D vector.
 	 */
-	private float _x;
+	private float x;
 
 	/**
 	 * Y component of 3D vector.
 	 */
-	private float _y;
+	private float y;
 
 	/**
 	 * Z component of 3D vector.
 	 */
-	private float _z;
+	private float z;
 
 	/**
 	 * Serialized data version.
@@ -95,11 +95,11 @@ public final class Vector3f
 	 * @param   y  Y-coordinate of vector.
 	 * @param   z  Z-coordinate of vector.
 	 */
-	public Vector3f( final float x, final float y, final float z )
+	public Vector3f( float x, float y, float z )
 	{
-		_x = x;
-		_y = y;
-		_z = z;
+		this.x = x;
+		this.y = y;
+		this.z = z;
 	}
 
 	/**
@@ -109,7 +109,7 @@ public final class Vector3f
 	 */
 	public float getX()
 	{
-		return _x;
+		return x;
 	}
 
 	/**
@@ -119,7 +119,7 @@ public final class Vector3f
 	 */
 	public float getY()
 	{
-		return _y;
+		return y;
 	}
 
 	/**
@@ -129,7 +129,7 @@ public final class Vector3f
 	 */
 	public float getZ()
 	{
-		return _z;
+		return z;
 	}
 
 	/**
@@ -137,9 +137,9 @@ public final class Vector3f
 	 *
 	 * @param   x   X component of 3D vector.
 	 */
-	public void setX( final float x)
+	public void setX( float x)
 	{
-		_x = x;
+		this.x = x;
 	}
 
 	/**
@@ -147,9 +147,9 @@ public final class Vector3f
 	 *
 	 * @param   y   component of 3D vector.
 	 */
-	public void setY( final float y )
+	public void setY( float y )
 	{
-		_y = y;
+		this.y = y;
 	}
 
 	/**
@@ -157,9 +157,9 @@ public final class Vector3f
 	 *
 	 * @param   z   Z component of 3D vector.
 	 */
-	public void setZ( final float z )
+	public void setZ( float z )
 	{
-		_z = z;
+		this.z = z;
 	}
 
 	/**
@@ -167,7 +167,7 @@ public final class Vector3f
 	 *
 	 * @param   source  Source vector to copy.
 	 */
-	public void set( final Vector3f source )
+	public void set( Vector3f source )
 	{
 		set( source.getX(), source.getY(), source.getZ() );
 	}
@@ -179,7 +179,7 @@ public final class Vector3f
 	 * @param   y  Y-coordinate of vector.
 	 * @param   z  Z-coordinate of vector.
 	 */
-	public void set( final float x, final float y, final float z )
+	public void set( float x, float y, float z )
 	{
 		setX( x );
 		setY( y );
@@ -196,7 +196,7 @@ public final class Vector3f
 	 * @return  <code>Vector3D</code> object;
 	 *          <code>null</code> if property value is absent/invalid.
 	 */
-	public static Vector3f getProperty( final Properties properties, final String name )
+	public static Vector3f getProperty( Properties properties, String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -212,11 +212,11 @@ public final class Vector3f
 	 * @return  <code>Vector3D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Vector3f getProperty( final Properties properties, final String name, final Vector3f defaultValue )
+	public static Vector3f getProperty( Properties properties, String name, Vector3f defaultValue )
 	{
 		Vector3f result = defaultValue;
 
-		final String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
+		String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
 		if ( stringValue != null )
 		{
 			try
@@ -237,7 +237,7 @@ public final class Vector3f
 	 *
 	 * @return  angle between vectors in radians.
 	 */
-	public static float angle( final Vector3f v1, final Vector3f v2 )
+	public static float angle( Vector3f v1, Vector3f v2 )
 	{
 		return (float)Math.acos( (double)cosAngle( v1, v2 ) );
 	}
@@ -251,7 +251,7 @@ public final class Vector3f
 	 * @return  <code>true</code> if the vectors are parallel;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean areParallel( final Vector3f v1, final Vector3f v2 )
+	public static boolean areParallel( Vector3f v1, Vector3f v2 )
 	{
 		return MathTools.almostEqual( Math.abs( cosAngle( v1, v2 ) ), 1.0f );
 	}
@@ -265,7 +265,7 @@ public final class Vector3f
 	 * @return  <code>true</code> if the vectors define the same direction;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean areSameDirection( final Vector3f v1, final Vector3f v2 )
+	public static boolean areSameDirection( Vector3f v1, Vector3f v2 )
 	{
 		return MathTools.almostEqual( cosAngle( v1, v2 ), 1.0f );
 	}
@@ -279,7 +279,7 @@ public final class Vector3f
 	 * @return  <code>true</code> if the vectors are perpendicular;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean arePerpendicular( final Vector3f v1, final Vector3f v2 )
+	public static boolean arePerpendicular( Vector3f v1, Vector3f v2 )
 	{
 		return MathTools.almostEqual( dot( v1, v2 ), 0.0f );
 	}
@@ -292,9 +292,9 @@ public final class Vector3f
 	 *
 	 * @return  cos(angle) between vectors.
 	 */
-	public static float cosAngle( final Vector3f v1, final Vector3f v2 )
+	public static float cosAngle( Vector3f v1, Vector3f v2 )
 	{
-		final float l = v1.length() * v2.length();
+		float l = v1.length() * v2.length();
 		return ( l == 0.0f ) ? 0.0f : ( dot( v1, v2 ) / l );
 	}
 
@@ -310,7 +310,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public static Vector3f cross( final float x1, final float y1, final float z1, final float x2, final float y2, final float z2 )
+	public static Vector3f cross( float x1, float y1, float z1, float x2, float y2, float z2 )
 	{
 		return new Vector3f( y1 * z2 - z1 * y2,
 		                     z1 * x2 - x1 * z2,
@@ -325,7 +325,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public static Vector3f cross( final Vector3f v1, final Vector3f v2 )
+	public static Vector3f cross( Vector3f v1, Vector3f v2 )
 	{
 		return cross( v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -338,7 +338,7 @@ public final class Vector3f
 	 * @param   v1      First vector.
 	 * @param   v2      Second vector.
 	 */
-	public static void cross( final Vector3f result, final Vector3f v1, final Vector3f v2 )
+	public static void cross( Vector3f result, Vector3f v1, Vector3f v2 )
 	{
 		cross( result, v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -355,7 +355,7 @@ public final class Vector3f
 	 * @param   y2      Y component of second vector.
 	 * @param   z2      Z component of second vector.
 	 */
-	public static void cross( final Vector3f result, final float x1, final float y1, final float z1, final float x2, final float y2, final float z2 )
+	public static void cross( Vector3f result, float x1, float y1, float z1, float x2, float y2, float z2 )
 	{
 		result.set( y1 * z2 - z1 * y2,
 		            z1 * x2 - x1 * z2,
@@ -370,7 +370,7 @@ public final class Vector3f
 	 *
 	 * @return  Distance between this and the specified other vector.
 	 */
-	public static float distanceBetween( final Vector3f p1, final Vector3f p2 )
+	public static float distanceBetween( Vector3f p1, Vector3f p2 )
 	{
 		return length( p1.getX() - p2.getX(), p1.getY() - p2.getY(), p1.getZ() - p2.getZ() );
 	}
@@ -382,7 +382,7 @@ public final class Vector3f
 	 *
 	 * @return  Distance between this and the other vector.
 	 */
-	public float distanceTo( final Vector3f other )
+	public float distanceTo( Vector3f other )
 	{
 		return distanceBetween( this, other );
 	}
@@ -400,7 +400,7 @@ public final class Vector3f
 	 *
 	 * @return  Dot product.
 	 */
-	public static float dot( final float x1, final float y1, final float z1, final float x2, final float y2, final float z2 )
+	public static float dot( float x1, float y1, float z1, float x2, float y2, float z2 )
 	{
 		return x1 * x2 + y1 * y2 + z1 * z2;
 	}
@@ -414,7 +414,7 @@ public final class Vector3f
 	 *
 	 * @return  Dot product.
 	 */
-	public static float dot( final Vector3f v1, final Vector3f v2 )
+	public static float dot( Vector3f v1, Vector3f v2 )
 	{
 		return dot( v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -429,7 +429,7 @@ public final class Vector3f
 	 *
 	 * @see   MathTools#almostEqual
 	 */
-	public boolean almostEquals( final Vector3f other )
+	public boolean almostEquals( Vector3f other )
 	{
 		return ( other != null )
 		       && ( ( other == this )
@@ -450,7 +450,7 @@ public final class Vector3f
 	 *
 	 * @see     MathTools#almostEqual
 	 */
-	public boolean almostEquals( final float otherX, final float otherY, final float otherZ )
+	public boolean almostEquals( float otherX, float otherY, float otherZ )
 	{
 		return MathTools.almostEqual( getX(), otherX ) &&
 		       MathTools.almostEqual( getY(), otherY ) &&
@@ -467,14 +467,14 @@ public final class Vector3f
 	 * @return  <code>true</code> if vectors are equal;
 	 *          <code>false</code> if not.
 	 */
-	public boolean equals( final float otherX, final float otherY, final float otherZ )
+	public boolean equals( float otherX, float otherY, float otherZ )
 	{
 		return ( otherX == getX() ) && ( otherY == getY() ) && ( otherZ == getZ() );
 	}
 
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( other == this )
 		{
@@ -482,7 +482,7 @@ public final class Vector3f
 		}
 		else if ( other instanceof Vector3f )
 		{
-			final Vector3f v = (Vector3f)other;
+			Vector3f v = (Vector3f)other;
 			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 		}
 		else
@@ -512,29 +512,29 @@ public final class Vector3f
 	 *
 	 * @see     #toString()
 	 */
-	public static Vector3f fromString( final String value )
+	public static Vector3f fromString( String value )
 	{
 		if ( value == null )
 		{
 			throw new NullPointerException( "value" );
 		}
 
-		final int comma1 = value.indexOf( (int)',' );
+		int comma1 = value.indexOf( (int)',' );
 		if ( comma1 < 1 )
 		{
 			throw new IllegalArgumentException( "comma1" );
 		}
 
-		final float x = Float.parseFloat( value.substring( 0, comma1 ) );
+		float x = Float.parseFloat( value.substring( 0, comma1 ) );
 
-		final int comma2 = value.indexOf( (int)',', comma1 + 1 );
+		int comma2 = value.indexOf( (int)',', comma1 + 1 );
 		if ( comma2 < 1 )
 		{
 			throw new IllegalArgumentException( "comma2" );
 		}
 
-		final float y = Float.parseFloat( value.substring( comma1 + 1, comma2 ) );
-		final float z = Float.parseFloat( value.substring( comma2 + 1 ) );
+		float y = Float.parseFloat( value.substring( comma1 + 1, comma2 ) );
+		float z = Float.parseFloat( value.substring( comma2 + 1 ) );
 
 		return new Vector3f( x, y, z );
 	}
@@ -558,11 +558,11 @@ public final class Vector3f
 	 *
 	 * @return  Length of vector.
 	 */
-	public static float length( final float x, final float y, final float z )
+	public static float length( float x, float y, float z )
 	{
-		final double dx = (double)x;
-		final double dy = (double)y;
-		final double dz = (double)z;
+		double dx = (double)x;
+		double dy = (double)y;
+		double dz = (double)z;
 		return (float)Math.sqrt( dx * dx + dy * dy + dz * dz );
 	}
 
@@ -573,7 +573,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f minus( final Vector3f other )
+	public Vector3f minus( Vector3f other )
 	{
 		return minus( other.getX(), other.getY(), other.getZ() );
 	}
@@ -587,7 +587,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f minus( final float otherX, final float otherY, final float otherZ )
+	public Vector3f minus( float otherX, float otherY, float otherZ )
 	{
 		return new Vector3f( getX() - otherX, getY() - otherY, getZ() - otherZ );
 	}
@@ -597,7 +597,7 @@ public final class Vector3f
 	 *
 	 * @param   other   Vector to subtract from this vector.
 	 */
-	public void minusLocal( final Vector3f other )
+	public void minusLocal( Vector3f other )
 	{
 		minusLocal( other.getX(), other.getY(), other.getZ() );
 	}
@@ -609,7 +609,7 @@ public final class Vector3f
 	 * @param   otherY  Y-coordinate of vector.
 	 * @param   otherZ  Z-coordinate of vector.
 	 */
-	public void minusLocal( final float otherX, final float otherY, final float otherZ )
+	public void minusLocal( float otherX, float otherY, float otherZ )
 	{
 		set( getX() - otherX, getY() - otherY, getZ() - otherZ );
 	}
@@ -621,7 +621,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f scale( final float scale )
+	public Vector3f scale( float scale )
 	{
 		return new Vector3f( getX() * scale, getY() * scale, getZ() * scale );
 	}
@@ -635,7 +635,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f scale( final float scaleX, final float scaleY, final float scaleZ )
+	public Vector3f scale( float scaleX, float scaleY, float scaleZ )
 	{
 		return new Vector3f( getX() * scaleX, getY() * scaleY, getZ() * scaleZ );
 	}
@@ -645,7 +645,7 @@ public final class Vector3f
 	 *
 	 * @param   scale   Scale multiplication factor.
 	 */
-	public void scaleLocal( final float scale )
+	public void scaleLocal( float scale )
 	{
 		scaleLocal( scale, scale, scale );
 	}
@@ -657,7 +657,7 @@ public final class Vector3f
 	 * @param   scaleY  Y scale multiplication factor.
 	 * @param   scaleZ  Z scale multiplication factor.
 	 */
-	public void scaleLocal( final float scaleX, final float scaleY, final float scaleZ )
+	public void scaleLocal( float scaleX, float scaleY, float scaleZ )
 	{
 		set( scaleX * getX(), scaleY * getY(), scaleZ * getZ() );
 	}
@@ -670,7 +670,7 @@ public final class Vector3f
 	 */
 	public Vector3f normalize()
 	{
-		final float l = length();
+		float l = length();
 		return ( ( l == 0.0f ) || ( l == 1.0f ) ) ? this : new Vector3f( getX() / l, getY() / l, getZ() / l );
 	}
 
@@ -684,9 +684,9 @@ public final class Vector3f
 	 *
 	 * @return  Normalized vector.
 	 */
-	public static Vector3f normalize( final float x, final float y, final float z )
+	public static Vector3f normalize( float x, float y, float z )
 	{
-		final float l = length( x, y, z );
+		float l = length( x, y, z );
 		return ( l == 0.0f ) ? ZERO : new Vector3f( x / l, y / l, z / l );
 	}
 
@@ -697,7 +697,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f plus( final Vector3f other )
+	public Vector3f plus( Vector3f other )
 	{
 		return new Vector3f( getX() + other.getX(), getY() + other.getY(), getZ() + other.getZ() );
 	}
@@ -711,7 +711,7 @@ public final class Vector3f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector3f plus( final float otherX, final float otherY, final float otherZ )
+	public Vector3f plus( float otherX, float otherY, float otherZ )
 	{
 		return new Vector3f( getX() + otherX, getY() + otherY, getZ() + otherZ );
 	}
@@ -721,7 +721,7 @@ public final class Vector3f
 	 *
 	 * @param   other   Vector to add to this vector.
 	 */
-	public void plusLocal( final Vector3f other )
+	public void plusLocal( Vector3f other )
 	{
 		plusLocal( other.getX(), other.getY(), other.getZ() );
 	}
@@ -733,7 +733,7 @@ public final class Vector3f
 	 * @param   otherY  Y-coordinate of vector.
 	 * @param   otherZ  Z-coordinate of vector.
 	 */
-	public void plusLocal( final float otherX, final float otherY, final float otherZ )
+	public void plusLocal( float otherX, float otherY, float otherZ )
 	{
 		set( getX() + otherX, getY() + otherY, getZ() + otherZ );
 	}
@@ -784,17 +784,17 @@ public final class Vector3f
 	 * @return  Polar coordinates (radius,azimuth,zenith) based on cartesian
 	 *          coordinates defined by this vector.
 	 */
-	public static Vector3f cartesianToPolar( final float x, final float y, final float z )
+	public static Vector3f cartesianToPolar( float x, float y, float z )
 	{
-		final Vector3f result;
+		Vector3f result;
 
-		final double dx = (double)x;
-		final double dy = (double)y;
-		final double dz = (double)z;
+		double dx = (double)x;
+		double dy = (double)y;
+		double dz = (double)z;
 
-		final double xSquared = dx * dx;
-		final double ySquared = dy * dy;
-		final double zSquared = dz * dz;
+		double xSquared = dx * dx;
+		double ySquared = dy * dy;
+		double zSquared = dz * dz;
 
 		if ( ( xSquared == 0.0 ) && ( ySquared == 0.0 ) && ( zSquared == 0.0 ) )
 		{
@@ -802,9 +802,9 @@ public final class Vector3f
 		}
 		else
 		{
-			final float radius  = (float)Math.sqrt( xSquared + ySquared + zSquared );
-			final float azimuth = (float)Math.atan2( dy, dx );
-			final float zenith  = (float)Math.atan2( Math.sqrt( xSquared + ySquared ), dz );
+			float radius  = (float)Math.sqrt( xSquared + ySquared + zSquared );
+			float azimuth = (float)Math.atan2( dy, dx );
+			float zenith  = (float)Math.atan2( Math.sqrt( xSquared + ySquared ), dz );
 
 			result = new Vector3f( radius, azimuth, zenith );
 		}
@@ -848,9 +848,9 @@ public final class Vector3f
 	 * @return  Cartesian coordinates based on polar coordinates
 	 *          (radius,azimuth,zenith) defined by this vector.
 	 */
-	public static Vector3f polarToCartesian( final float radius, final float azimuth, final float zenith )
+	public static Vector3f polarToCartesian( float radius, float azimuth, float zenith )
 	{
-		final Vector3f result;
+		Vector3f result;
 
 		if ( radius == 0.0f )
 		{
@@ -858,14 +858,14 @@ public final class Vector3f
 		}
 		else
 		{
-			final double dZenith  = (double)zenith;
-			final double dAzimuth = (double)azimuth;
+			double dZenith  = (double)zenith;
+			double dAzimuth = (double)azimuth;
 
-			final float radiusXY = radius * (float)Math.sin( dZenith );
+			float radiusXY = radius * (float)Math.sin( dZenith );
 
-			final float x = radiusXY * (float)Math.cos( dAzimuth );
-			final float y = radiusXY * (float)Math.sin( dAzimuth );
-			final float z = radius   * (float)Math.cos( dZenith );
+			float x = radiusXY * (float)Math.cos( dAzimuth );
+			float y = radiusXY * (float)Math.sin( dAzimuth );
+			float z = radius   * (float)Math.cos( dZenith );
 
 			result = new Vector3f( x, y, z );
 		}
@@ -892,9 +892,9 @@ public final class Vector3f
 	 *
 	 * @return  Human-readable representation of <code>Vector3D</code> object.
 	 */
-	public static String toFriendlyString( final Vector3f vector )
+	public static String toFriendlyString( Vector3f vector )
 	{
-		final DecimalFormat df = new DecimalFormat( "0.00" );
+		var df = new DecimalFormat( "0.00" );
 		return ( vector == null ) ? "null"
 			: "[ " + df.format( (double)vector.getX() ) +
 			  ", " + df.format( (double)vector.getY() ) +

@@ -43,12 +43,12 @@ class TestNode3DTreeWalker
 	/**
 	 * List of paths in depth-first ordering through the test scene graph.
 	 */
-	private List<Node3DPath> _depthFirstPaths;
+	private List<Node3DPath> depthFirstPaths;
 
 	/**
 	 * Root of test scene graph.
 	 */
-	private Node3D _root;
+	private Node3D root;
 
 	/**
 	 * Set-up fixture. This created the following scene graph.
@@ -81,48 +81,48 @@ class TestNode3DTreeWalker
 		throws Exception
 	{
 
-		final Node3D root = new Node3D();
-		final Node3D transform1 = new Transform3D( Matrix3D.getTranslation( 10.0, 0.0, 0.0 ) );
+		var root = new Node3D();
+		Node3D transform1 = new Transform3D( Matrix3D.getTranslation( 10.0, 0.0, 0.0 ) );
 		root.addChild( transform1 );
-		final Node3D transform2 = new Transform3D( Matrix3D.getTranslation( 0.0, 10.0, 0.0 ) );
+		Node3D transform2 = new Transform3D( Matrix3D.getTranslation( 0.0, 10.0, 0.0 ) );
 		transform1.addChild( transform2 );
-		final Node3D node1 = new Node3D();
+		var node1 = new Node3D();
 		transform2.addChild( node1 );
-		final Node3D object1 = new Object3D();
+		Node3D object1 = new Object3D();
 		transform2.addChild( object1 );
-		final Node3D object2 = new Object3D();
+		Node3D object2 = new Object3D();
 		object1.addChild( object2 );
-		final Node3D node2 = new Node3D();
+		var node2 = new Node3D();
 		root.addChild( node2 );
-		final Node3D transform3 = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, 10.0 ));
+		Node3D transform3 = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, 10.0 ));
 		node2.addChild( transform3 );
-		final Node3D object3 = new Object3D();
+		Node3D object3 = new Object3D();
 		transform3.addChild( object3 );
-		final Node3D node3 = new Node3D();
+		var node3 = new Node3D();
 		node2.addChild( node3 );
-		final Node3D insert1 = new Transform3D( Matrix3D.getTranslation( -10.0, -10.0, -10.0 ) ); // -> transform1
+		Node3D insert1 = new Transform3D( Matrix3D.getTranslation( -10.0, -10.0, -10.0 ) ); // -> transform1
 		node2.addChild( insert1 );
 		insert1.addChild( transform1 );
 
-		final Node3DPath pathRoot        = new Node3DPath( null           , Matrix3D.IDENTITY,                              root );
-		final Node3DPath pathTransform1  = new Node3DPath( pathRoot       , Matrix3D.getTranslation(  10.0,   0.0,   0.0 ), transform1 );
-		final Node3DPath pathTransform2  = new Node3DPath( pathTransform1 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), transform2 );
-		final Node3DPath pathNode1       = new Node3DPath( pathTransform2 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), node1 );
-		final Node3DPath pathObject1     = new Node3DPath( pathTransform2 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), object1 );
-		final Node3DPath pathObject2     = new Node3DPath( pathObject1    , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), object2 );
-		final Node3DPath pathNode2       = new Node3DPath( pathRoot       , Matrix3D.IDENTITY,                              node2 );
-		final Node3DPath pathTransform3  = new Node3DPath( pathNode2      , Matrix3D.getTranslation(   0.0,   0.0,  10.0 ), transform3 );
-		final Node3DPath pathObject3     = new Node3DPath( pathTransform3 , Matrix3D.getTranslation(   0.0,   0.0,  10.0 ), object3 );
-		final Node3DPath pathNode3       = new Node3DPath( pathNode2      , Matrix3D.IDENTITY,                              node3 );
-		final Node3DPath pathInsert1     = new Node3DPath( pathNode2      , Matrix3D.getTranslation( -10.0, -10.0, -10.0 ), insert1 );
-		final Node3DPath pathTransform1i = new Node3DPath( pathInsert1    , Matrix3D.getTranslation(   0.0, -10.0, -10.0 ), transform1 );
-		final Node3DPath pathTransform2i = new Node3DPath( pathTransform1i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), transform2 );
-		final Node3DPath pathNode1i      = new Node3DPath( pathTransform2i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), node1 );
-		final Node3DPath pathObject1i    = new Node3DPath( pathTransform2i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), object1 );
-		final Node3DPath pathObject2i    = new Node3DPath( pathObject1i   , Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), object2 );
+		var pathRoot        = new Node3DPath( null           , Matrix3D.IDENTITY,                              root );
+		var pathTransform1  = new Node3DPath( pathRoot       , Matrix3D.getTranslation(  10.0,   0.0,   0.0 ), transform1 );
+		var pathTransform2  = new Node3DPath( pathTransform1 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), transform2 );
+		var pathNode1       = new Node3DPath( pathTransform2 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), node1 );
+		var pathObject1     = new Node3DPath( pathTransform2 , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), object1 );
+		var pathObject2     = new Node3DPath( pathObject1    , Matrix3D.getTranslation(  10.0,  10.0,   0.0 ), object2 );
+		var pathNode2       = new Node3DPath( pathRoot       , Matrix3D.IDENTITY,                              node2 );
+		var pathTransform3  = new Node3DPath( pathNode2      , Matrix3D.getTranslation(   0.0,   0.0,  10.0 ), transform3 );
+		var pathObject3     = new Node3DPath( pathTransform3 , Matrix3D.getTranslation(   0.0,   0.0,  10.0 ), object3 );
+		var pathNode3       = new Node3DPath( pathNode2      , Matrix3D.IDENTITY,                              node3 );
+		var pathInsert1     = new Node3DPath( pathNode2      , Matrix3D.getTranslation( -10.0, -10.0, -10.0 ), insert1 );
+		var pathTransform1i = new Node3DPath( pathInsert1    , Matrix3D.getTranslation(   0.0, -10.0, -10.0 ), transform1 );
+		var pathTransform2i = new Node3DPath( pathTransform1i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), transform2 );
+		var pathNode1i      = new Node3DPath( pathTransform2i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), node1 );
+		var pathObject1i    = new Node3DPath( pathTransform2i, Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), object1 );
+		var pathObject2i    = new Node3DPath( pathObject1i   , Matrix3D.getTranslation(   0.0,   0.0, -10.0 ), object2 );
 
-		_root = root;
-		_depthFirstPaths = Arrays.asList( pathRoot, pathTransform1, pathTransform2, pathNode1, pathObject1, pathObject2, pathNode2, pathTransform3, pathObject3, pathNode3, pathInsert1, pathTransform1i, pathTransform2i, pathNode1i, pathObject1i, pathObject2i );
+		this.root = root;
+		depthFirstPaths = Arrays.asList( pathRoot, pathTransform1, pathTransform2, pathNode1, pathObject1, pathObject2, pathNode2, pathTransform3, pathObject3, pathNode3, pathInsert1, pathTransform1i, pathTransform2i, pathNode1i, pathObject1i, pathObject2i );
 	}
 
 	/**
@@ -136,22 +136,22 @@ class TestNode3DTreeWalker
 	{
 		System.out.println( CLASS_NAME + ".testWalk()" );
 
-		final Node3D root = _root;
-		final List<Node3DPath> expectedPaths = _depthFirstPaths;
+		Node3D root = this.root;
+		List<Node3DPath> expectedPaths = depthFirstPaths;
 
 		for ( int abortAt = -1 ; abortAt < expectedPaths.size(); abortAt++ )
 		{
-			final TestVisitor testVisitor = new TestVisitor( abortAt );
+			var testVisitor = new TestVisitor( abortAt );
 			Node3DTreeWalker.walk( testVisitor, root );
-			final List<Node3DPath> visitedPaths = testVisitor._visitedNodePaths;
+			List<Node3DPath> visitedPaths = testVisitor.visitedNodePaths;
 
-			final Map<Node3DPath,Node3DPath> exptectedToCollectedPath = new HashMap<Node3DPath, Node3DPath>();
-			final int expectedNumberOfVisitedPaths = ( ( abortAt >= 0 ) && ( abortAt < expectedPaths.size() ) ) ? ( abortAt + 1 ) : expectedPaths.size();
+			Map<Node3DPath,Node3DPath> exptectedToCollectedPath = new HashMap<Node3DPath, Node3DPath>();
+			int expectedNumberOfVisitedPaths = ( ( abortAt >= 0 ) && ( abortAt < expectedPaths.size() ) ) ? ( abortAt + 1 ) : expectedPaths.size();
 
 			for ( int i = 0; i < Math.min( visitedPaths.size(), expectedNumberOfVisitedPaths ); i++ )
 			{
-				final Node3DPath expectedPath = expectedPaths.get( i );
-				final Node3DPath visitedPath =  visitedPaths.get( i );
+				Node3DPath expectedPath = expectedPaths.get( i );
+				Node3DPath visitedPath =  visitedPaths.get( i );
 
 				Node3DPath expectedParent = expectedPath.getParent();
 				if ( expectedParent != null )
@@ -180,27 +180,27 @@ class TestNode3DTreeWalker
 		/**
 		 * Paths to nodes that were visited in order of visit.
 		 */
-		final List<Node3DPath> _visitedNodePaths = new ArrayList<Node3DPath>();
+		final List<Node3DPath> visitedNodePaths = new ArrayList<Node3DPath>();
 
 		/**
 		 * Index of visited node to abort tree walk at (-1 if never).
 		 */
-		final int _abortAt;
+		final int abortAt;
 
 		/**
 		 * Create tree walker.
 		 *
 		 * @param   abortAt     Index to abort tree walk at (-1 if never).
 		 */
-		TestVisitor( final int abortAt )
+		TestVisitor( int abortAt )
 		{
-			_abortAt = abortAt;
+			this.abortAt = abortAt;
 		}
 
-		public boolean visitNode( @NotNull final Node3DPath path )
+		public boolean visitNode( @NotNull Node3DPath path )
 		{
-			_visitedNodePaths.add( path );
-			return ( _abortAt < 0 ) || ( _visitedNodePaths.size() <= _abortAt );
+			visitedNodePaths.add( path );
+			return ( abortAt < 0 ) || ( visitedNodePaths.size() <= abortAt );
 		}
 	}
 }

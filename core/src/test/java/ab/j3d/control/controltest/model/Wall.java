@@ -37,32 +37,32 @@ public class Wall
 	/**
 	 * The x coordinate of the location of this wall.
 	 */
-	private double _x;
+	private double x;
 
 	/**
 	 * The y coordinate of the location of this wall.
 	 */
-	private double _y;
+	private double y;
 
 	/**
 	 * This wall's rotation around the z-axis.
 	 */
-	private double _rotation;
+	private double rotation;
 
 	/**
 	 * The height of this wall.
 	 */
-	private double _height;
+	private double height;
 
 	/**
 	 * The width of this wall.
 	 */
-	private double _width;
+	private double width;
 
 	/**
 	 * The depth of this wall.
 	 */
-	private double _depth;
+	private double depth;
 
 	/**
 	 * Construct new {@link Wall}.
@@ -71,7 +71,7 @@ public class Wall
 	 * @param   width   width of the wall.
 	 * @param   depth   depth of the wall.
 	 */
-	public Wall( final double height, final double width, final double depth )
+	public Wall( double height, double width, double depth )
 	{
 		this( 0.0, 0.0, 0.0, height, width, depth );
 	}
@@ -86,14 +86,14 @@ public class Wall
 	 * @param   width       width of the wall.
 	 * @param   depth       depth of the wall.
 	 */
-	public Wall( final double x, final double y, final double rotation, final double height, final double width, final double depth )
+	public Wall( double x, double y, double rotation, double height, double width, double depth )
 	{
-		_x        = x;
-		_y        = y;
-		_rotation = rotation;
-		_height   = height;
-		_width    = width;
-		_depth    = depth;
+		this.x        = x;
+		this.y        = y;
+		this.rotation = rotation;
+		this.height   = height;
+		this.width    = width;
+		this.depth    = depth;
 	}
 
 	/**
@@ -105,7 +105,7 @@ public class Wall
 	@Override
 	public Matrix3D getTransform()
 	{
-		return Matrix3D.getTransform( 0.0, 0.0, _rotation, _x, _y, 0.0);
+		return Matrix3D.getTransform( 0.0, 0.0, rotation, x, y, 0.0);
 	}
 
 	/**
@@ -115,7 +115,7 @@ public class Wall
 	 */
 	public double getX()
 	{
-		return _x;
+		return x;
 	}
 
 	/**
@@ -123,9 +123,9 @@ public class Wall
 	 *
 	 * @param   x   new x coordinate.
 	 */
-	public void setX( final double x )
+	public void setX( double x )
 	{
-		_x = x;
+		this.x = x;
 		elementChanged();
 	}
 
@@ -136,7 +136,7 @@ public class Wall
 	 */
 	public double getY()
 	{
-		return _y;
+		return y;
 	}
 
 	/**
@@ -144,9 +144,9 @@ public class Wall
 	 *
 	 * @param   y   new y coordinate.
 	 */
-	public void setY( final double y )
+	public void setY( double y )
 	{
-		_y = y;
+		this.y = y;
 		elementChanged();
 	}
 
@@ -156,10 +156,10 @@ public class Wall
 	 * @param   x   x coordinate of the new location
 	 * @param   y   y coordinate of the new location
 	 */
-	public void setLocation( final double x, final double y )
+	public void setLocation( double x, double y )
 	{
-		_x = x;
-		_y = y;
+		this.x = x;
+		this.y = y;
 		elementChanged();
 	}
 
@@ -171,7 +171,7 @@ public class Wall
 	 */
 	public double getRotation()
 	{
-		return _rotation;
+		return rotation;
 	}
 
 	/**
@@ -180,9 +180,9 @@ public class Wall
 	 *
 	 * @param   r   new rotation of the wall, in degrees.
 	 */
-	public void setRotation( final double r )
+	public void setRotation( double r )
 	{
-		_rotation = r;
+		rotation = r;
 		elementChanged();
 	}
 
@@ -193,7 +193,7 @@ public class Wall
 	 */
 	public double getXSize()
 	{
-		return _width;
+		return width;
 	}
 
 	/**
@@ -203,7 +203,7 @@ public class Wall
 	 */
 	public double getYSize()
 	{
-		return _depth;
+		return depth;
 	}
 
 	/**
@@ -213,7 +213,7 @@ public class Wall
 	 */
 	public double getZSize()
 	{
-		return _height;
+		return height;
 	}
 
 	/**
@@ -221,9 +221,9 @@ public class Wall
 	 *
 	 * @param x The new x dimension of this element.
 	 */
-	public void setXSize( final double x )
+	public void setXSize( double x )
 	{
-		setSize( x, _depth, _height );
+		setSize( x, depth, height );
 	}
 
 	/**
@@ -231,9 +231,9 @@ public class Wall
 	 *
 	 * @param y new y dimension of this element.
 	 */
-	public void setYSize( final double y )
+	public void setYSize( double y )
 	{
-		setSize( _width, y, _height );
+		setSize( width, y, height );
 	}
 
 	/**
@@ -241,9 +241,9 @@ public class Wall
 	 *
 	 * @param z new z dimension of this element.
 	 */
-	public void setZSize( final double z )
+	public void setZSize( double z )
 	{
-		setSize( _width, _depth, z );
+		setSize( width, depth, z );
 	}
 
 	/**
@@ -253,23 +253,23 @@ public class Wall
 	 * @param y new y dimension of this element.
 	 * @param z new z dimension of this element.
 	 */
-	public void setSize( final double x, final double y, final double z )
+	public void setSize( double x, double y, double z )
 	{
 		boolean change = false;
 
-		if ( x > 0.0 && _width != x )
+		if ( x > 0.0 && width != x )
 		{
-			_width = x;
+			width = x;
 			change = true;
 		}
-		if ( y > 0.0 && _depth != y )
+		if ( y > 0.0 && depth != y )
 		{
-			_depth = y;
+			depth = y;
 			change = true;
 		}
-		if ( z > 0.0 && _height != z )
+		if ( z > 0.0 && height != z )
 		{
-			_height = z;
+			height = z;
 			change = true;
 		}
 

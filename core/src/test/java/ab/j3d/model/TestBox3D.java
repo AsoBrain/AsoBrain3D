@@ -45,7 +45,7 @@ class TestBox3D
 	{
 		System.out.println( CLASS_NAME + ".testIntegrity" );
 
-		final UVMap boxMap = new BoxUVMap( Scene.M );
+		UVMap boxMap = new BoxUVMap( Scene.M );
 		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
 		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
 		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );

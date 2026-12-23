@@ -29,19 +29,19 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class TextureMap extends DataChunk
+public class TextureMap extends DataChunk
 {
-	private int _amount;
-	private String _path;
-	private int _options;
-	private float _blur;
+	private int amount;
+	private String path;
+	private int options;
+	private float blur;
 	/**
 	 * Constructor of Chunk with ChunkID to be used
 	 * when the Chunk is read from inputstream.
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public TextureMap( final int id )
+	public TextureMap( int id )
 	{
 		super( id );
 	}
@@ -53,7 +53,7 @@ public final class TextureMap extends DataChunk
 	 */
 	public String getPath()
 	{
-		return _path;
+		return path;
 	}
 
 	/**
@@ -66,7 +66,7 @@ public final class TextureMap extends DataChunk
 		long size = HEADER_SIZE;	// the chunk itself
 
 		size+= HEADER_SIZE + INT_SIZE;	// amount
-		size+= HEADER_SIZE + STRING_SIZE( _path ); 	// path
+		size+= HEADER_SIZE + STRING_SIZE( path ); 	// path
 		size+= HEADER_SIZE + INT_SIZE;	// map options
 		size+= HEADER_SIZE + FLOAT_SIZE;	// map filtering blur
 
@@ -80,7 +80,7 @@ public final class TextureMap extends DataChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
@@ -91,26 +91,26 @@ public final class TextureMap extends DataChunk
 		int id = is.readInt();
 		long size = is.readLong();
 
-		while ( !is.isEOF() && is.getPointer() < _chunkEnd )
+		while ( !is.isEOF() && is.getPointer() < chunkEnd )
 		{
 			switch ( id )
 			{
-				case DOUBLE_BYTE		: _amount = is.readInt();		break;
-				case MAP_PATH			: _path = is.readString();		break;
-				case MAP_OPTIONS		: _options = is.readInt();		break;
-				case MAP_BLUR			: _blur = is.readFloat();		break;
+				case DOUBLE_BYTE		: amount = is.readInt();		break;
+				case MAP_PATH			: path = is.readString();		break;
+				case MAP_OPTIONS		: options = is.readInt();		break;
+				case MAP_BLUR			: blur = is.readFloat();		break;
 
 				default 				: is.skip( size - HEADER_SIZE );		// skip unknown chunks.
 			}
 
-			if ( is.getPointer() < _chunkEnd )
+			if ( is.getPointer() < chunkEnd )
 			{
 				id = is.readInt();
 				size = is.readLong();
 			}
 		}
 
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Map = " + _path );
+		if ( Ab3dsFile.DEBUG ) System.out.println( "  Map = " + path );
 	}
 
 	/**
@@ -121,12 +121,12 @@ public final class TextureMap extends DataChunk
 	 * @param   options	options (don't know).
 	 * @param   blur	blur amount.
 	 */
-	public void set( final int amount , final String path , final int options , final float blur )
+	public void set( int amount , String path , int options , float blur )
 	{
-		_amount = amount;
-		_path = path;
-		_options = options;
-		_blur = blur;
+		this.amount = amount;
+		this.path = path;
+		this.options = options;
+		this.blur = blur;
 	}
 
 	/**
@@ -136,25 +136,25 @@ public final class TextureMap extends DataChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
 		os.writeInt( DOUBLE_BYTE );
 		os.writeLong( HEADER_SIZE + INT_SIZE );
-		os.writeInt( _amount );
+		os.writeInt( amount );
 
 		os.writeInt( MAP_PATH );
-		os.writeLong( HEADER_SIZE + STRING_SIZE( _path ) );
-		os.writeString( _path );
+		os.writeLong( HEADER_SIZE + STRING_SIZE( path ) );
+		os.writeString( path );
 
 		os.writeInt( MAP_OPTIONS );
 		os.writeLong( HEADER_SIZE + INT_SIZE );
-		os.writeInt( _options );
+		os.writeInt( options );
 
 		os.writeInt( MAP_BLUR );
 		os.writeLong( HEADER_SIZE + FLOAT_SIZE );
-		os.writeFloat( _blur );
+		os.writeFloat( blur );
 	}
 }

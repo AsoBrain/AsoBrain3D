@@ -44,34 +44,34 @@ public class BSPTree
 {
 	private class BSPTreeNode
 	{
-		private RenderedPolygon       _partitionPlane;
-		private List<RenderedPolygon> _nodePolygons;
-		private BSPTreeNode           _front;
-		private BSPTreeNode           _back;
+		private RenderedPolygon       partitionPlane;
+		private List<RenderedPolygon> nodePolygons;
+		private BSPTreeNode           front;
+		private BSPTreeNode           back;
 
 		private BSPTreeNode()
 		{
-			_partitionPlane = null;
-			_nodePolygons   = new ArrayList<RenderedPolygon>();
-			_front          = null;
-			_back           = null;
+			partitionPlane = null;
+			nodePolygons   = new ArrayList<RenderedPolygon>();
+			front          = null;
+			back           = null;
 		}
 
-		public void addPolygon( final RenderedPolygon polygon )
+		public void addPolygon( RenderedPolygon polygon )
 		{
-			_nodePolygons.add( polygon );
+			nodePolygons.add( polygon );
 		}
 
 		public List<RenderedPolygon> getPolygons()
 		{
-			return _nodePolygons;
+			return nodePolygons;
 		}
 
-		public void setPartitionPlane( final RenderedPolygon plane )
+		public void setPartitionPlane( RenderedPolygon plane )
 		{
-			if ( _partitionPlane == null )
+			if ( partitionPlane == null )
 			{
-				_partitionPlane = plane;
+				partitionPlane = plane;
 			}
 			else
 			{
@@ -81,14 +81,14 @@ public class BSPTree
 
 		public RenderedPolygon getPartitionPlane()
 		{
-			return _partitionPlane;
+			return partitionPlane;
 		}
 
-		public void setFront( final BSPTreeNode front )
+		public void setFront( BSPTreeNode front )
 		{
-			if ( _front == null )
+			if ( this.front == null )
 			{
-				_front = front;
+				this.front = front;
 			}
 			else
 			{
@@ -98,14 +98,14 @@ public class BSPTree
 
 		public BSPTreeNode getFront()
 		{
-			return _front;
+			return front;
 		}
 
-		public void setBack( final BSPTreeNode back )
+		public void setBack( BSPTreeNode back )
 		{
-			if ( _back == null )
+			if ( this.back == null )
 			{
-				_back = back;
+				this.back = back;
 			}
 			else
 			{
@@ -115,35 +115,35 @@ public class BSPTree
 
 		public BSPTreeNode getBack()
 		{
-			return _back;
+			return back;
 		}
 	}
 
 	/**
 	 * Root of the tree.
 	 */
-	private BSPTreeNode _root;
+	private BSPTreeNode root;
 
 	/**
 	 * List containing polygons to create tree from.
 	 */
-	private List<RenderedPolygon> _polygons;
+	private List<RenderedPolygon> polygons;
 
 	/**
 	 * Used to split polygons.
 	 *
 	 * @see RenderQueue#clip
 	 */
-	private RenderQueue _renderQueue;
+	private RenderQueue renderQueue;
 
 	/**
 	 * Construct a new Binary Space Partitioning Tree.
 	 */
 	public BSPTree()
 	{
-		_root = null;
-		_polygons = null;
-		_renderQueue = new RenderQueue();
+		root = null;
+		polygons = null;
+		renderQueue = new RenderQueue();
 
 		reset();
 	}
@@ -153,8 +153,8 @@ public class BSPTree
 	 */
 	public void reset()
 	{
-		_root = new BSPTreeNode();
-		_polygons = new ArrayList<RenderedPolygon>();
+		root = new BSPTreeNode();
+		polygons = new ArrayList<RenderedPolygon>();
 	}
 
 	/**
@@ -162,14 +162,14 @@ public class BSPTree
 	 *
 	 * @param   scene   Scene to add.
 	 */
-	public void addScene( final Scene scene )
+	public void addScene( Scene scene )
 	{
 		scene.walk( new Node3DVisitor()
 		{
 			@Override
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( @NotNull Node3DPath path )
 			{
-				final Node3D node = path.getNode();
+				Node3D node = path.getNode();
 				if ( node instanceof Object3D )
 				{
 					addObject3D( (Object3D)node, path.getTransform() );
@@ -186,21 +186,21 @@ public class BSPTree
 	 * @param   object          Object to add.
 	 * @param   object2model    Transformation from object to model coordinates.
 	 */
-	public void addObject3D( final Object3D object, final Matrix3D object2model )
+	public void addObject3D( Object3D object, Matrix3D object2model )
 	{
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Tessellation tessellation = face.getTessellation();
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				Tessellation tessellation = face.getTessellation();
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
-					final int[] triangles = primitive.getTriangles();
+					int[] triangles = primitive.getTriangles();
 					for ( int i = 0; i < triangles.length; i += 3 )
 					{
-						final RenderedPolygon polygon = new RenderedPolygon( 3 );
+						var polygon = new RenderedPolygon( 3 );
 						polygon.initialize( object2model, null, object, faceGroup, face, new int[] { triangles[ i + 2 ], triangles[ i + 1 ], triangles[ i ] } );
-						_polygons.add( polygon );
+						polygons.add( polygon );
 					}
 				}
 			}
@@ -218,15 +218,15 @@ public class BSPTree
 	 *
 	 * @return  Array filled with {@link RenderedPolygon} objects in specified paint order.
 	 */
-	public RenderedPolygon[] getRenderQueue( final Vector3D viewPoint, final Projector projector, final Matrix3D model2view, final boolean backfaceCulling, final boolean backToFront )
+	public RenderedPolygon[] getRenderQueue( Vector3D viewPoint, Projector projector, Matrix3D model2view, boolean backfaceCulling, boolean backToFront )
 	{
-		final List<RenderedPolygon> queue = new ArrayList<RenderedPolygon>();
-		getSortedPolygons( viewPoint, _root, queue, backToFront );
+		List<RenderedPolygon> queue = new ArrayList<RenderedPolygon>();
+		getSortedPolygons( viewPoint, root, queue, backToFront );
 
-		final List<RenderedPolygon> result = new ArrayList<RenderedPolygon>();
-		for ( final RenderedPolygon polygon : queue )
+		List<RenderedPolygon> result = new ArrayList<RenderedPolygon>();
+		for ( RenderedPolygon polygon : queue )
 		{
-			final RenderedPolygon renderedPolygon = getRenderedPolygon( polygon, model2view, projector, backfaceCulling );
+			RenderedPolygon renderedPolygon = getRenderedPolygon( polygon, model2view, projector, backfaceCulling );
 			if ( renderedPolygon != null )
 			{
 				result.add( renderedPolygon );
@@ -249,7 +249,7 @@ public class BSPTree
 	 *
 	 * @return  The created rendered polygon.
 	 */
-	private static RenderedPolygon getRenderedPolygon( final RenderedPolygon polygon, final Matrix3D model2view, final Projector projector, final boolean backfaceCulling )
+	private static RenderedPolygon getRenderedPolygon( RenderedPolygon polygon, Matrix3D model2view, Projector projector, boolean backfaceCulling )
 	{
 		double x;
 		double y;
@@ -257,18 +257,18 @@ public class BSPTree
 
 		RenderedPolygon result = null;
 
-		final int      vertexCount          = polygon._vertexCount;
-		final double[] viewCoordinates      = new double[ vertexCount * 3 ];
-		final int[]    projectedCoordinates = new int[ vertexCount * 2 ];
-		final Vector3D viewNormal           = model2view.rotate( polygon._planeNormalX, polygon._planeNormalY, polygon._planeNormalZ );
+		int      vertexCount          = polygon.vertexCount;
+		double[] viewCoordinates      = new double[ vertexCount * 3 ];
+		int[]    projectedCoordinates = new int[ vertexCount * 2 ];
+		Vector3D viewNormal           = model2view.rotate( polygon.planeNormalX, polygon.planeNormalY, polygon.planeNormalZ );
 
 		for ( int j = 0 ; j < vertexCount ; j++ )
 		{
-			x = polygon._viewX[ j ];
-			y = polygon._viewY[ j ];
-			z = polygon._viewZ[ j ];
+			x = polygon.viewX[ j ];
+			y = polygon.viewY[ j ];
+			z = polygon.viewZ[ j ];
 
-			final Vector3D translated = model2view.transform( x, y, z );
+			Vector3D translated = model2view.transform( x, y, z );
 
 			viewCoordinates[ j * 3     ] = translated.x;
 			viewCoordinates[ j * 3 + 1 ] = translated.y;
@@ -279,11 +279,11 @@ public class BSPTree
 		if ( !projector.outsideViewVolume( viewCoordinates ) )
 		{
 			result = new RenderedPolygon( vertexCount );
-			final int[] projectedX = result._projectedX;
-			final int[] projectedY = result._projectedY;
-			final double[] viewX = result._viewX;
-			final double[] viewY = result._viewY;
-			final double[] viewZ = result._viewZ;
+			int[] projectedX = result.projectedX;
+			int[] projectedY = result.projectedY;
+			double[] viewX = result.viewX;
+			double[] viewY = result.viewY;
+			double[] viewZ = result.viewZ;
 
 			int    minX = Integer.MAX_VALUE;
 			int    maxX = Integer.MIN_VALUE;
@@ -294,13 +294,13 @@ public class BSPTree
 
 			for ( int i = 0 ; i < vertexCount ; i++ )
 			{
-				final int index1 = i * 2;
-				final int projX = projectedCoordinates[ index1     ];
-				final int projY = projectedCoordinates[ index1 + 1 ];
+				int index1 = i * 2;
+				int projX = projectedCoordinates[ index1     ];
+				int projY = projectedCoordinates[ index1 + 1 ];
 				projectedX[ i ] = projX;
 				projectedY[ i ] = projY;
 
-				final int index2 = i * 3;
+				int index2 = i * 3;
 				viewX[ i ] = viewCoordinates[ index2     ];
 				viewY[ i ] = viewCoordinates[ index2 + 1 ];
 				viewZ[ i ] = viewCoordinates[ index2 + 2 ];
@@ -314,30 +314,30 @@ public class BSPTree
 				maxZ = z     > maxZ ? z     : maxZ;
 			}
 
-			result._minImageX = minX;
-			result._maxImageX = maxX;
-			result._minImageY = minY;
-			result._maxImageY = maxY;
-			result._minViewZ = minZ;
-			result._maxViewZ = maxZ;
+			result.minImageX = minX;
+			result.maxImageX = maxX;
+			result.minImageY = minY;
+			result.maxImageY = maxY;
+			result.minViewZ = minZ;
+			result.maxViewZ = maxZ;
 
-			final double x0 = result._viewX[ 0 ];
-			final double y0 = result._viewY[ 0 ];
-			final double z0 = result._viewZ[ 0 ];
+			double x0 = result.viewX[ 0 ];
+			double y0 = result.viewY[ 0 ];
+			double z0 = result.viewZ[ 0 ];
 
-			final double planeNormalX = viewNormal.x;
-			final double planeNormalY = viewNormal.y;
-			final double planeNormalZ = viewNormal.z;
-			final double planeConstant = planeNormalX * x0 + planeNormalY * y0 + planeNormalZ * z0;
-			final boolean backface = ( ( ( projectedX[ 0 ] - projectedX[ 1 ] ) * ( projectedY[ 2 ] - projectedY[ 1 ] ) - ( projectedY[ 0 ] - projectedY[ 1 ] ) * ( projectedX[ 2 ] - projectedX[ 1 ] ) ) >= 0 );
+			double planeNormalX = viewNormal.x;
+			double planeNormalY = viewNormal.y;
+			double planeNormalZ = viewNormal.z;
+			double planeConstant = planeNormalX * x0 + planeNormalY * y0 + planeNormalZ * z0;
+			boolean backface = ( ( ( projectedX[ 0 ] - projectedX[ 1 ] ) * ( projectedY[ 2 ] - projectedY[ 1 ] ) - ( projectedY[ 0 ] - projectedY[ 1 ] ) * ( projectedX[ 2 ] - projectedX[ 1 ] ) ) >= 0 );
 
-			result._object = polygon._object;
-			result._planeNormalX        = planeNormalX;
-			result._planeNormalY        = planeNormalY;
-			result._planeNormalZ        = planeNormalZ;
-			result._planeConstant       = planeConstant;
-			result._backface = backface;
-			result._appearance = polygon._appearance;
+			result.object = polygon.object;
+			result.planeNormalX        = planeNormalX;
+			result.planeNormalY        = planeNormalY;
+			result.planeNormalZ        = planeNormalZ;
+			result.planeConstant       = planeConstant;
+			result.backface = backface;
+			result.appearance = polygon.appearance;
 		}
 
 		// Perform backface culling.
@@ -355,9 +355,9 @@ public class BSPTree
 	 */
 	public void build()
 	{
-		if ( !_polygons.isEmpty() )
+		if ( !polygons.isEmpty() )
 		{
-			build( _root, _polygons );
+			build( root, polygons );
 		}
 	}
 
@@ -381,17 +381,17 @@ public class BSPTree
 	 * @param   root        Root node of the tree.
 	 * @param   polygons    List of polygons to build up tree from.
 	 */
-	private void build( final BSPTreeNode root, final List<RenderedPolygon> polygons )
+	private void build( BSPTreeNode root, List<RenderedPolygon> polygons )
 	{
-		final RenderedPolygon       partitionPolygon = getPartitionPlane( polygons );
-		final RenderedPolygon       partitionPlane   = partitionPolygon;
-		final List<RenderedPolygon> frontList        = new ArrayList<RenderedPolygon>();
-		final List<RenderedPolygon> backList         = new ArrayList<RenderedPolygon>();
+		RenderedPolygon       partitionPolygon = getPartitionPlane( polygons );
+		RenderedPolygon       partitionPlane   = partitionPolygon;
+		List<RenderedPolygon> frontList        = new ArrayList<RenderedPolygon>();
+		List<RenderedPolygon> backList         = new ArrayList<RenderedPolygon>();
 
 		root.setPartitionPlane( partitionPlane );
 		root.addPolygon( partitionPolygon );
 
-		for ( final RenderedPolygon poly : polygons )
+		for ( RenderedPolygon poly : polygons )
 		{
 			if ( poly != partitionPolygon )
 			{
@@ -417,7 +417,7 @@ public class BSPTree
 
 					case RenderQueue.INTERSECTING:
 					{
-						final RenderedPolygon[] splitted = _renderQueue.clip( poly, partitionPlane );
+						RenderedPolygon[] splitted = renderQueue.clip( poly, partitionPlane );
 						backList.add( splitted[ 0 ] );
 						frontList.add( splitted[ 1 ] );
 						break;
@@ -428,7 +428,7 @@ public class BSPTree
 
 		if ( !frontList.isEmpty() )
 		{
-			final BSPTreeNode frontTree = new BSPTreeNode();
+			var frontTree = new BSPTreeNode();
 			root.setFront( frontTree );
 
 			build( frontTree, frontList );
@@ -436,7 +436,7 @@ public class BSPTree
 
 		if ( !backList.isEmpty() )
 		{
-			final BSPTreeNode backTree = new BSPTreeNode();
+			var backTree = new BSPTreeNode();
 			root.setBack( backTree );
 
 			build( backTree, backList );
@@ -454,9 +454,9 @@ public class BSPTree
 	 * @return  Determined polygon;
 	 *          <code>null</code> if specified polygon list is empty.
 	 */
-	private static RenderedPolygon getPartitionPlane( final List<RenderedPolygon> polygons )
+	private static RenderedPolygon getPartitionPlane( List<RenderedPolygon> polygons )
 	{
-		final RenderedPolygon result;
+		RenderedPolygon result;
 
 		if ( polygons.isEmpty() )
 		{
@@ -473,8 +473,8 @@ public class BSPTree
 
 			for ( int i = 1 ; i < polygons.size() ; i++ )
 			{
-				final RenderedPolygon polygon = polygons.get( i );
-				final double          size    = polygon.getEstimatedSurfaceAreaFactor();
+				RenderedPolygon polygon = polygons.get( i );
+				double          size    = polygon.getEstimatedSurfaceAreaFactor();
 
 				if ( size > potentialSize )
 				{
@@ -497,14 +497,14 @@ public class BSPTree
 	 * @param   result          Result list.
 	 * @param   backToFront     Should the polygons be ordered 'back-to-front' or 'front-to-back'.
 	 */
-	private static void getSortedPolygons( final Vector3D viewPoint, final BSPTreeNode root, final List<RenderedPolygon> result, final boolean backToFront )
+	private static void getSortedPolygons( Vector3D viewPoint, BSPTreeNode root, List<RenderedPolygon> result, boolean backToFront )
 	{
 		if ( root != null )
 		{
-			final RenderedPolygon       partitionPlane = root.getPartitionPlane();
-			final BSPTreeNode           front          = backToFront ? root.getFront() : root.getBack();
-			final BSPTreeNode           back           = backToFront ? root.getBack() : root.getFront();
-			final List<RenderedPolygon> polygons       = root.getPolygons();
+			RenderedPolygon       partitionPlane = root.getPartitionPlane();
+			BSPTreeNode           front          = backToFront ? root.getFront() : root.getBack();
+			BSPTreeNode           back           = backToFront ? root.getBack() : root.getFront();
+			List<RenderedPolygon> polygons       = root.getPolygons();
 
 			if ( front == null && back == null )
 			{

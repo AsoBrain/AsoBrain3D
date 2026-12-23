@@ -32,30 +32,30 @@ public class ColorDepthFramebuffer
 	/**
 	 * Current width.
 	 */
-	private int _width = 0;
+	private int width = 0;
 
 	/**
 	 * Current height.
 	 */
-	private int _height = 0;
+	private int height = 0;
 
 	/**
 	 * Framebuffer.
 	 */
 	@Nullable
-	private Framebuffer _framebuffer = null;
+	private Framebuffer framebuffer = null;
 
 	/**
 	 * Color attachment for the framebuffer.
 	 */
 	@Nullable
-	private TextureObject _colorTexture = null;
+	private TextureObject colorTexture = null;
 
 	/**
 	 * Depth attachment for the framebuffer.
 	 */
 	@Nullable
-	private Renderbuffer _depthBuffer = null;
+	private Renderbuffer depthBuffer = null;
 
 	/**
 	 * Returns the framebuffer.
@@ -65,11 +65,11 @@ public class ColorDepthFramebuffer
 	@NotNull
 	private Framebuffer getFramebuffer()
 	{
-		Framebuffer result = _framebuffer;
+		Framebuffer result = framebuffer;
 		if ( result == null )
 		{
 			result = new Framebuffer();
-			_framebuffer = result;
+			framebuffer = result;
 		}
 		return result;
 	}
@@ -82,7 +82,7 @@ public class ColorDepthFramebuffer
 	@Nullable
 	public TextureObject getColorTexture()
 	{
-		return _colorTexture;
+		return colorTexture;
 	}
 
 	/**
@@ -95,18 +95,18 @@ public class ColorDepthFramebuffer
 	{
 		deleteColorTexture();
 
-		final int width = _width;
-		final int height = _height;
+		int width = this.width;
+		int height = this.height;
 
 		if ( ( width == 0 ) && ( height == 0 ) )
 		{
 			throw new IllegalStateException( "Framebuffer size is not specified. Call update(..) first!" );
 		}
 
-		final TextureObject colorTexture = new TextureObject();
-		_colorTexture = colorTexture;
+		var colorTexture = new TextureObject();
+		this.colorTexture = colorTexture;
 
-		final GL gl = GLContext.getCurrentGL();
+		GL gl = GLContext.getCurrentGL();
 		colorTexture.bind();
 		gl.glTexImage2D( GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, width, height, 0, GL.GL_RGBA, GL.GL_UNSIGNED_INT, null );
 		gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR );
@@ -124,11 +124,11 @@ public class ColorDepthFramebuffer
 	@NotNull
 	private Renderbuffer getDepthBuffer()
 	{
-		Renderbuffer result = _depthBuffer;
+		Renderbuffer result = depthBuffer;
 		if ( result == null )
 		{
 			result = new Renderbuffer();
-			_depthBuffer = result;
+			depthBuffer = result;
 		}
 		return result;
 	}
@@ -139,27 +139,27 @@ public class ColorDepthFramebuffer
 	 * @param width  Width of the framebuffer.
 	 * @param height Height of the framebuffer.
 	 */
-	public void update( final int width, final int height )
+	public void update( int width, int height )
 	{
 		if ( width <= 0 || height <= 0 )
 		{
 			throw new IllegalArgumentException( "width and height must be positive" );
 		}
 
-		if ( ( width != _width ) || ( height != _height ) )
+		if ( ( width != this.width ) || ( height != this.height ) )
 		{
-			_width = width;
-			_height = height;
+			this.width = width;
+			this.height = height;
 
-			final GL gl = GLContext.getCurrentGL();
+			GL gl = GLContext.getCurrentGL();
 
-			final TextureObject colorTexture = createColorTexture();
+			TextureObject colorTexture = createColorTexture();
 
-			final Framebuffer framebuffer = getFramebuffer();
+			Framebuffer framebuffer = getFramebuffer();
 			framebuffer.bind();
 			gl.glFramebufferTexture2D( GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, colorTexture.getTexture(), 0 );
 
-			final Renderbuffer depthBuffer = getDepthBuffer();
+			Renderbuffer depthBuffer = getDepthBuffer();
 			depthBuffer.storage( width, height );
 			gl.glFramebufferRenderbuffer( GL.GL_FRAMEBUFFER, GL.GL_DEPTH_ATTACHMENT, GL.GL_RENDERBUFFER, depthBuffer.getRenderbuffer() );
 			framebuffer.check();
@@ -171,11 +171,11 @@ public class ColorDepthFramebuffer
 	 */
 	public void bind()
 	{
-		if ( _framebuffer == null )
+		if ( framebuffer == null )
 		{
 			throw new IllegalStateException( "Framebuffer is not initialized. Call update(..) first!" );
 		}
-		_framebuffer.bind();
+		framebuffer.bind();
 	}
 
 	/**
@@ -193,10 +193,10 @@ public class ColorDepthFramebuffer
 	 */
 	private void deleteFramebuffer()
 	{
-		if ( _framebuffer != null )
+		if ( framebuffer != null )
 		{
-			_framebuffer.delete();
-			_framebuffer = null;
+			framebuffer.delete();
+			framebuffer = null;
 		}
 	}
 
@@ -205,10 +205,10 @@ public class ColorDepthFramebuffer
 	 */
 	private void deleteColorTexture()
 	{
-		if ( _colorTexture != null )
+		if ( colorTexture != null )
 		{
-			_colorTexture.delete();
-			_colorTexture = null;
+			colorTexture.delete();
+			colorTexture = null;
 		}
 	}
 
@@ -217,10 +217,10 @@ public class ColorDepthFramebuffer
 	 */
 	private void deleteDepthBuffer()
 	{
-		if ( _depthBuffer != null )
+		if ( depthBuffer != null )
 		{
-			_depthBuffer.delete();
-			_depthBuffer = null;
+			depthBuffer.delete();
+			depthBuffer = null;
 		}
 	}
 }

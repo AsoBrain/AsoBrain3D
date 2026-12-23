@@ -27,7 +27,7 @@ import org.jetbrains.annotations.*;
  * @author Peter S. Heijnen
  */
 @SuppressWarnings( "OverloadedMethodsWithSameNumberOfParameters" )
-public final class MathTools
+public class MathTools
 {
 	/**
 	 * Static instance useful for usage from scripting/expression libraries.
@@ -53,9 +53,9 @@ public final class MathTools
 	 * @return Result of modulo. Sign of result is same as the divisor.
 	 */
 	@Contract( pure = true )
-	public static int mod( final int dividend, final int divisor )
+	public static int mod( int dividend, int divisor )
 	{
-		final int tmp = dividend % divisor;
+		int tmp = dividend % divisor;
 		return ( ( tmp != 0 ) && ( ( divisor < 0 ) != ( tmp < 0 ) ) ) ? tmp + divisor : tmp;
 	}
 
@@ -70,9 +70,9 @@ public final class MathTools
 	 * @return Result of modulo. Sign of result is same as the divisor.
 	 */
 	@Contract( pure = true )
-	public static float mod( final float dividend, final float divisor )
+	public static float mod( float dividend, float divisor )
 	{
-		final float tmp = dividend % divisor;
+		float tmp = dividend % divisor;
 		return ( ( tmp != 0.0f ) && ( ( divisor < 0.0f ) != ( tmp < 0.0f ) ) ) ? tmp + divisor : tmp;
 	}
 
@@ -87,9 +87,9 @@ public final class MathTools
 	 * @return Result of modulo. Sign of result is same as the divisor.
 	 */
 	@Contract( pure = true )
-	public static double mod( final double dividend, final double divisor )
+	public static double mod( double dividend, double divisor )
 	{
-		final double tmp = dividend % divisor;
+		double tmp = dividend % divisor;
 		return ( ( tmp != 0.0 ) && ( ( divisor < 0.0 ) != ( tmp < 0.0 ) ) ) ? tmp + divisor : tmp;
 	}
 
@@ -106,9 +106,9 @@ public final class MathTools
 	 * {@code value2};
 	 */
 	@Contract( pure = true )
-	public static int significantCompare( final float value1, final float value2 )
+	public static int significantCompare( float value1, float value2 )
 	{
-		final float delta = value1 - value2;
+		float delta = value1 - value2;
 		return ( delta < -0.001f ) ? -1 : ( delta > 0.001f ) ? 1 : 0;
 	}
 
@@ -126,9 +126,9 @@ public final class MathTools
 	 * {@code value2};
 	 */
 	@Contract( pure = true )
-	public static int significantCompare( final float value1, final float value2, final float epsilon )
+	public static int significantCompare( float value1, float value2, float epsilon )
 	{
-		final float delta = value1 - value2;
+		float delta = value1 - value2;
 		return ( delta < -epsilon ) ? -1 : ( delta > epsilon ) ? 1 : 0;
 	}
 
@@ -145,9 +145,9 @@ public final class MathTools
 	 * {@code value2};
 	 */
 	@Contract( pure = true )
-	public static int significantCompare( final double value1, final double value2 )
+	public static int significantCompare( double value1, double value2 )
 	{
-		final double delta = value1 - value2;
+		double delta = value1 - value2;
 		return ( delta < -0.001 ) ? -1 : ( delta > 0.001 ) ? 1 : 0;
 	}
 
@@ -165,9 +165,9 @@ public final class MathTools
 	 * {@code value2};
 	 */
 	@Contract( pure = true )
-	public static int significantCompare( final double value1, final double value2, final double epsilon )
+	public static int significantCompare( double value1, double value2, double epsilon )
 	{
-		final double delta = value1 - value2;
+		double delta = value1 - value2;
 		return ( delta < -epsilon ) ? -1 : ( delta > epsilon ) ? 1 : 0;
 	}
 
@@ -182,9 +182,9 @@ public final class MathTools
 	 * of each other; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean almostEqual( final float value1, final float value2 )
+	public static boolean almostEqual( float value1, float value2 )
 	{
-		final float delta = value1 - value2;
+		float delta = value1 - value2;
 		return ( delta <= 0.001f ) && ( delta >= -0.001f );
 	}
 
@@ -199,9 +199,9 @@ public final class MathTools
 	 * of each other; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean almostEqual( final double value1, final double value2 )
+	public static boolean almostEqual( double value1, double value2 )
 	{
-		final double delta = value1 - value2;
+		double delta = value1 - value2;
 		return ( delta <= 0.001 ) && ( delta >= -0.001 );
 	}
 
@@ -217,9 +217,9 @@ public final class MathTools
 	 * each other; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean almostEqual( final float value1, final float value2, final float epsilon )
+	public static boolean almostEqual( float value1, float value2, float epsilon )
 	{
-		final float delta = value1 - value2;
+		float delta = value1 - value2;
 		return ( delta <= epsilon ) && ( delta >= -epsilon );
 	}
 
@@ -235,9 +235,9 @@ public final class MathTools
 	 * each other; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean almostEqual( final double value1, final double value2, final double epsilon )
+	public static boolean almostEqual( double value1, double value2, double epsilon )
 	{
-		final double delta = value1 - value2;
+		double delta = value1 - value2;
 		return ( delta <= epsilon ) && ( delta >= -epsilon );
 	}
 
@@ -252,7 +252,7 @@ public final class MathTools
 	 * tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean lessOrAlmostEqual( final float value1, final float value2 )
+	public static boolean lessOrAlmostEqual( float value1, float value2 )
 	{
 		return ( ( value1 - value2 ) <= 0.001f );
 	}
@@ -268,7 +268,7 @@ public final class MathTools
 	 * tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean lessOrAlmostEqual( final double value1, final double value2 )
+	public static boolean lessOrAlmostEqual( double value1, double value2 )
 	{
 		return ( ( value1 - value2 ) <= 0.001 );
 	}
@@ -285,7 +285,7 @@ public final class MathTools
 	 * specified tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean lessOrAlmostEqual( final float value1, final float value2, final float epsilon )
+	public static boolean lessOrAlmostEqual( float value1, float value2, float epsilon )
 	{
 		return ( ( value1 - value2 ) <= epsilon );
 	}
@@ -302,7 +302,7 @@ public final class MathTools
 	 * specified tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean lessOrAlmostEqual( final double value1, final double value2, final double epsilon )
+	public static boolean lessOrAlmostEqual( double value1, double value2, double epsilon )
 	{
 		return ( ( value1 - value2 ) <= epsilon );
 	}
@@ -318,7 +318,7 @@ public final class MathTools
 	 * 0.001 tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean greaterOrAlmostEqual( final float value1, final float value2 )
+	public static boolean greaterOrAlmostEqual( float value1, float value2 )
 	{
 		return ( ( value2 - value1 ) <= 0.001f );
 	}
@@ -334,7 +334,7 @@ public final class MathTools
 	 * 0.001 tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean greaterOrAlmostEqual( final double value1, final double value2 )
+	public static boolean greaterOrAlmostEqual( double value1, double value2 )
 	{
 		return ( ( value2 - value1 ) <= 0.001 );
 	}
@@ -351,7 +351,7 @@ public final class MathTools
 	 * specified tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean greaterOrAlmostEqual( final float value1, final float value2, final float epsilon )
+	public static boolean greaterOrAlmostEqual( float value1, float value2, float epsilon )
 	{
 		return ( ( value2 - value1 ) <= epsilon );
 	}
@@ -368,7 +368,7 @@ public final class MathTools
 	 * specified tolerance of {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean greaterOrAlmostEqual( final double value1, final double value2, final double epsilon )
+	public static boolean greaterOrAlmostEqual( double value1, double value2, double epsilon )
 	{
 		return ( ( value2 - value1 ) <= epsilon );
 	}
@@ -384,7 +384,7 @@ public final class MathTools
 	 * than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyLessThan( final float value1, final float value2 )
+	public static boolean significantlyLessThan( float value1, float value2 )
 	{
 		return ( ( value2 - value1 ) > 0.001f );
 	}
@@ -400,7 +400,7 @@ public final class MathTools
 	 * than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyLessThan( final double value1, final double value2 )
+	public static boolean significantlyLessThan( double value1, double value2 )
 	{
 		return ( ( value2 - value1 ) > 0.001 );
 	}
@@ -418,7 +418,7 @@ public final class MathTools
 	 * {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyLessThan( final float value1, final float value2, final float epsilon )
+	public static boolean significantlyLessThan( float value1, float value2, float epsilon )
 	{
 		return ( ( value2 - value1 ) > epsilon );
 	}
@@ -435,7 +435,7 @@ public final class MathTools
 	 * tolerance less than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyLessThan( final double value1, final double value2, final double epsilon )
+	public static boolean significantlyLessThan( double value1, double value2, double epsilon )
 	{
 		return ( ( value2 - value1 ) > epsilon );
 	}
@@ -451,7 +451,7 @@ public final class MathTools
 	 * than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyGreaterThan( final float value1, final float value2 )
+	public static boolean significantlyGreaterThan( float value1, float value2 )
 	{
 		return ( ( value1 - value2 ) > 0.001f );
 	}
@@ -467,7 +467,7 @@ public final class MathTools
 	 * than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyGreaterThan( final double value1, final double value2 )
+	public static boolean significantlyGreaterThan( double value1, double value2 )
 	{
 		return ( ( value1 - value2 ) > 0.001 );
 	}
@@ -484,7 +484,7 @@ public final class MathTools
 	 * tolerance greater than {@code value2}; {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyGreaterThan( final float value1, final float value2, final float epsilon )
+	public static boolean significantlyGreaterThan( float value1, float value2, float epsilon )
 	{
 		return ( ( value1 - value2 ) > epsilon );
 	}
@@ -502,7 +502,7 @@ public final class MathTools
 	 * {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean significantlyGreaterThan( final double value1, final double value2, final double epsilon )
+	public static boolean significantlyGreaterThan( double value1, double value2, double epsilon )
 	{
 		return ( ( value1 - value2 ) > epsilon );
 	}
@@ -518,7 +518,7 @@ public final class MathTools
 	 * @return Value from the specified range.
 	 */
 	@Contract( pure = true )
-	public static double clamp( final double value, final double minimum, final double maximum )
+	public static double clamp( double value, double minimum, double maximum )
 	{
 		return ( value < minimum ) ? minimum : Math.min( value, maximum );
 	}
@@ -544,7 +544,7 @@ public final class MathTools
 	 */
 	@SuppressWarnings( "SuspiciousNameCombination" )
 	@Contract( pure = true )
-	public static float rangeDistance( final float x1, final float x2, final float y1, final float y2 )
+	public static float rangeDistance( float x1, float x2, float y1, float y2 )
 	{
 		/*
 		 * Sort input values, such that:
@@ -555,8 +555,8 @@ public final class MathTools
 
 		float xMin;
 		float xMax;
-		final float yMin;
-		final float yMax;
+		float yMin;
+		float yMax;
 
 		if ( x1 <= x2 )
 		{
@@ -604,7 +604,7 @@ public final class MathTools
 		 * Determine the distance, if possible; otherwise NaN.
 		 */
 
-		final float result;
+		float result;
 		if ( ( xMax < yMin ) || ( xMax < yMax ) && ( xMin < yMin ) )
 		{
 			result = yMin - xMax;
@@ -638,7 +638,7 @@ public final class MathTools
 	 */
 	@SuppressWarnings( "SuspiciousNameCombination" )
 	@Contract( pure = true )
-	public static double rangeDistance( final double x1, final double x2, final double y1, final double y2 )
+	public static double rangeDistance( double x1, double x2, double y1, double y2 )
 	{
 		/*
 		 * Sort input values, such that:
@@ -649,8 +649,8 @@ public final class MathTools
 
 		double xMin;
 		double xMax;
-		final double yMin;
-		final double yMax;
+		double yMin;
+		double yMax;
 
 		if ( x1 <= x2 )
 		{
@@ -698,7 +698,7 @@ public final class MathTools
 		 * Determine the distance, if possible; otherwise NaN.
 		 */
 
-		final double result;
+		double result;
 		if ( ( xMax < yMin ) || ( xMax < yMax ) && ( xMin < yMin ) )
 		{
 			result = yMin - xMax;
@@ -728,16 +728,16 @@ public final class MathTools
 	 * @throws IllegalArgumentException if {@code value} isn't positive.
 	 */
 	@Contract( pure = true )
-	public static int nearestPowerOfTwo( final int value )
+	public static int nearestPowerOfTwo( int value )
 	{
 		if ( value <= 0 )
 		{
 			throw new IllegalArgumentException( "value: " + value );
 		}
 
-		final int highestOneBit = Integer.highestOneBit( value );
-		final boolean roundUp = ( ( ( highestOneBit >> 1 ) & value ) != 0 );
-		final int unsignedResult = roundUp ? ( highestOneBit << 1 ) : highestOneBit;
+		int highestOneBit = Integer.highestOneBit( value );
+		boolean roundUp = ( ( ( highestOneBit >> 1 ) & value ) != 0 );
+		int unsignedResult = roundUp ? ( highestOneBit << 1 ) : highestOneBit;
 
 		return ( unsignedResult >= 0 ) ? unsignedResult : ( 1 << 30 );
 	}
@@ -753,7 +753,7 @@ public final class MathTools
 	 * {@code false} otherwise.
 	 */
 	@Contract( pure = true )
-	public static boolean equals( @Nullable final Object object1, @Nullable final Object object2 )
+	public static boolean equals( @Nullable Object object1, @Nullable Object object2 )
 	{
 		return ( object1 != null ) ? object1.equals( object2 ) : ( object2 == null );
 	}
@@ -767,13 +767,13 @@ public final class MathTools
 	 * @return Hash code; 0 if {@code value} is {@code null}.
 	 */
 	@Contract( pure = true )
-	public static int hashCode( @Nullable final Double value )
+	public static int hashCode( @Nullable Double value )
 	{
-		final int result;
+		int result;
 
 		if ( value != null )
 		{
-			final long bits = Double.doubleToLongBits( value );
+			long bits = Double.doubleToLongBits( value );
 			result = (int)( bits ^ ( bits >>> 32 ) );
 		}
 		else
@@ -793,9 +793,9 @@ public final class MathTools
 	 * @return Hash code.
 	 */
 	@Contract( pure = true )
-	public static int hashCode( final double value )
+	public static int hashCode( double value )
 	{
-		final long bits = Double.doubleToLongBits( value );
+		long bits = Double.doubleToLongBits( value );
 		return (int)( bits ^ ( bits >>> 32 ) );
 	}
 }

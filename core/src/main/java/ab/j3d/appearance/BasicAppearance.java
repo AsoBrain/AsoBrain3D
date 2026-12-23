@@ -36,76 +36,76 @@ public class BasicAppearance
 	/**
 	 * Custom properties of the appearance.
 	 */
-	private final Map<String, Object> _properties = new HashMap<>();
+	private final Map<String, Object> properties = new HashMap<>();
 
 	/**
 	 * Name of the appearance.
 	 */
 	@Nullable
-	private String _name;
+	private String name;
 
 	/**
 	 * Red component of ambient reflection color.
 	 */
 	@NotNull
-	private Color4 _ambientColor = Color4.BLACK;
+	private Color4 ambientColor = Color4.BLACK;
 
 	/**
 	 * Red component of diffuse reflection color.
 	 */
 	@NotNull
-	private Color4 _diffuseColor = Color4.BLACK;
+	private Color4 diffuseColor = Color4.BLACK;
 
 	/**
 	 * Specular highlight exponent.
 	 */
-	private int _shininess = 0;
+	private int shininess = 0;
 
 	/**
 	 * Red component of specular highlight color.
 	 */
 	@NotNull
-	private Color4 _specularColor = Color4.BLACK;
+	private Color4 specularColor = Color4.BLACK;
 
 	/**
 	 * Color map to use.
 	 */
 	@Nullable
-	private TextureMap _colorMap = null;
+	private TextureMap colorMap = null;
 
 	/**
 	 * Bump map to use.
 	 */
 	@Nullable
-	private TextureMap _bumpMap = null;
+	private TextureMap bumpMap = null;
 
 	/**
 	 * Map to use for reflections.
 	 */
 	@Nullable
-	private CubeMap _reflectionMap = null;
+	private CubeMap reflectionMap = null;
 
 	/**
 	 * Reflectivity of the material when viewed parallel to its normal.
 	 */
-	private float _reflectionMin = 0.0f;
+	private float reflectionMin = 0.0f;
 
 	/**
 	 * Reflectivity of the material when viewed perpendicular to its normal.
 	 */
-	private float _reflectionMax = 1.0f;
+	private float reflectionMax = 1.0f;
 
 	/**
 	 * Red component of emissive color.
 	 */
 	@NotNull
-	private Color4 _emissiveColor = Color4.BLACK;
+	private Color4 emissiveColor = Color4.BLACK;
 
 	/**
 	 * Reflection color/intensity of (specular) reflections.
 	 */
 	@NotNull
-	private Color4 _reflectionColor = Color4.WHITE;
+	private Color4 reflectionColor = Color4.WHITE;
 
 	/**
 	 * Create {@link BasicAppearance} for a solid color.
@@ -114,7 +114,7 @@ public class BasicAppearance
 	 *
 	 * @return {@link BasicAppearance}.
 	 */
-	public static BasicAppearance createForColor( @NotNull final Color4 color )
+	public static BasicAppearance createForColor( @NotNull Color4 color )
 	{
 		return createForColor( null, color );
 	}
@@ -127,9 +127,9 @@ public class BasicAppearance
 	 *
 	 * @return {@link BasicAppearance}.
 	 */
-	public static BasicAppearance createForColor( @Nullable final String name, @NotNull final Color4 color )
+	public static BasicAppearance createForColor( @Nullable String name, @NotNull Color4 color )
 	{
-		final BasicAppearance result = new BasicAppearance( name );
+		var result = new BasicAppearance( name );
 		result.setAmbientColor( color );
 		result.setDiffuseColor( color );
 		result.setSpecularColor( Color4.WHITE );
@@ -150,9 +150,9 @@ public class BasicAppearance
 	 *
 	 * @param name Name of the appearance.
 	 */
-	public BasicAppearance( @Nullable final String name )
+	public BasicAppearance( @Nullable String name )
 	{
-		_name = name;
+		this.name = name;
 	}
 
 	/**
@@ -160,38 +160,38 @@ public class BasicAppearance
 	 *
 	 * @param original Appearance to copy.
 	 */
-	public BasicAppearance( @NotNull final Appearance original )
+	public BasicAppearance( @NotNull Appearance original )
 	{
-		_name = original.getName();
-		_ambientColor = original.getAmbientColor();
-		_diffuseColor = original.getDiffuseColor();
-		_specularColor = original.getSpecularColor();
-		_shininess = original.getShininess();
-		_emissiveColor = original.getEmissiveColor();
-		_colorMap = original.getColorMap();
-		_bumpMap = original.getBumpMap();
-		_reflectionMap = original.getReflectionMap();
-		_reflectionMin = original.getReflectionMin();
-		_reflectionMax = original.getReflectionMax();
-		_reflectionColor = original.getReflectionColor();
+		name = original.getName();
+		ambientColor = original.getAmbientColor();
+		diffuseColor = original.getDiffuseColor();
+		specularColor = original.getSpecularColor();
+		shininess = original.getShininess();
+		emissiveColor = original.getEmissiveColor();
+		colorMap = original.getColorMap();
+		bumpMap = original.getBumpMap();
+		reflectionMap = original.getReflectionMap();
+		reflectionMin = original.getReflectionMin();
+		reflectionMax = original.getReflectionMax();
+		reflectionColor = original.getReflectionColor();
 	}
 
 	@Override
 	@Nullable
 	public String getName()
 	{
-		return _name;
+		return name;
 	}
 
-	public void setName( @Nullable final String name )
+	public void setName( @Nullable String name )
 	{
-		_name = name;
+		this.name = name;
 	}
 
 	@Override
 	public @NotNull Color4 getAmbientColor()
 	{
-		return _ambientColor;
+		return ambientColor;
 	}
 
 	/**
@@ -207,7 +207,7 @@ public class BasicAppearance
 	 * @param   green   Green intensity.
 	 * @param   blue    Blue intensity.
 	 */
-	public void setAmbientColor( final float red, final float green, final float blue )
+	public void setAmbientColor( float red, float green, float blue )
 	{
 		setAmbientColor( new Color4f( red, green, blue ) );
 	}
@@ -223,15 +223,15 @@ public class BasicAppearance
 	 *
 	 * @param   color   Ambient reflection color.
 	 */
-	public void setAmbientColor( final @NotNull Color4 color )
+	public void setAmbientColor( @NotNull Color4 color )
 	{
-		_ambientColor = color;
+		ambientColor = color;
 	}
 
 	@Override
 	public @NotNull Color4 getDiffuseColor()
 	{
-		return _diffuseColor;
+		return diffuseColor;
 	}
 
 	/**
@@ -248,7 +248,7 @@ public class BasicAppearance
 	 * @param   blue    Blue intensity.
 	 * @param   alpha   Alpha value.
 	 */
-	public void setDiffuseColor( final float red, final float green, final float blue, final float alpha )
+	public void setDiffuseColor( float red, float green, float blue, float alpha )
 	{
 		setDiffuseColor( new Color4f( red, green, blue, alpha ) );
 	}
@@ -264,15 +264,15 @@ public class BasicAppearance
 	 *
 	 * @param   color   Diffuse reflection color and opacity.
 	 */
-	public void setDiffuseColor( final @NotNull Color4 color )
+	public void setDiffuseColor( @NotNull Color4 color )
 	{
-		_diffuseColor = color;
+		diffuseColor = color;
 	}
 
 	@Override
 	public @NotNull Color4 getSpecularColor()
 	{
-		return _specularColor;
+		return specularColor;
 	}
 
 	/**
@@ -286,7 +286,7 @@ public class BasicAppearance
 	 * @param   green   Green intensity.
 	 * @param   blue    Blue intensity.
 	 */
-	public void setSpecularColor( final float red, final float green, final float blue )
+	public void setSpecularColor( float red, float green, float blue )
 	{
 		setSpecularColor( new Color4f( red, green, blue ) );
 	}
@@ -300,15 +300,15 @@ public class BasicAppearance
 	 *
 	 * @param   color   Specular reflection color.
 	 */
-	public void setSpecularColor( final @NotNull Color4 color )
+	public void setSpecularColor( @NotNull Color4 color )
 	{
-		_specularColor = color;
+		specularColor = color;
 	}
 
 	@Override
 	public int getShininess()
 	{
-		return _shininess;
+		return shininess;
 	}
 
 	/**
@@ -316,15 +316,15 @@ public class BasicAppearance
 	 *
 	 * @param   shininess   Specular highlight exponent.
 	 */
-	public void setShininess( final int shininess )
+	public void setShininess( int shininess )
 	{
-		_shininess = shininess;
+		this.shininess = shininess;
 	}
 
 	@Override
 	public @NotNull Color4 getEmissiveColor()
 	{
-		return _emissiveColor;
+		return emissiveColor;
 	}
 
 	/**
@@ -337,7 +337,7 @@ public class BasicAppearance
 	 * @param   green   Green intensity.
 	 * @param   blue    Blue intensity.
 	 */
-	public void setEmissiveColor( final float red, final float green, final float blue )
+	public void setEmissiveColor( float red, float green, float blue )
 	{
 		setEmissiveColor( new Color4f( red, green, blue ) );
 	}
@@ -350,16 +350,16 @@ public class BasicAppearance
 	 *
 	 * @param   color   Emissive color.
 	 */
-	public void setEmissiveColor( final @NotNull Color4 color )
+	public void setEmissiveColor( @NotNull Color4 color )
 	{
-		_emissiveColor = color;
+		emissiveColor = color;
 	}
 
 	@Override
 	@Nullable
 	public TextureMap getColorMap()
 	{
-		return _colorMap;
+		return colorMap;
 	}
 
 	/**
@@ -367,16 +367,16 @@ public class BasicAppearance
 	 *
 	 * @param   map     Color map; <code>null</code> if none.
 	 */
-	public void setColorMap( @Nullable final TextureMap map )
+	public void setColorMap( @Nullable TextureMap map )
 	{
-		_colorMap = map;
+		colorMap = map;
 	}
 
 	@Override
 	@Nullable
 	public TextureMap getBumpMap()
 	{
-		return _bumpMap;
+		return bumpMap;
 	}
 
 	/**
@@ -384,16 +384,16 @@ public class BasicAppearance
 	 *
 	 * @param   map     Bump map; <code>null</code> if none.
 	 */
-	public void setBumpMap( @Nullable final TextureMap map )
+	public void setBumpMap( @Nullable TextureMap map )
 	{
-		_bumpMap = map;
+		bumpMap = map;
 	}
 
 	@Override
 	@Nullable
 	public CubeMap getReflectionMap()
 	{
-		return _reflectionMap;
+		return reflectionMap;
 	}
 
 	/**
@@ -401,16 +401,16 @@ public class BasicAppearance
 	 *
 	 * @param   map     Reflection map; <code>null</code> if none.
 	 */
-	public void setReflectionMap( @Nullable final CubeMap map )
+	public void setReflectionMap( @Nullable CubeMap map )
 	{
-		_reflectionMap = map;
+		reflectionMap = map;
 	}
 
 
 	@Override
 	public float getReflectionMin()
 	{
-		return _reflectionMin;
+		return reflectionMin;
 	}
 
 	/**
@@ -418,15 +418,15 @@ public class BasicAppearance
 	 *
 	 * @param   reflectivity    Reflectivity if view is parallel to normal.
 	 */
-	public void setReflectionMin( final float reflectivity )
+	public void setReflectionMin( float reflectivity )
 	{
-		_reflectionMin = reflectivity;
+		reflectionMin = reflectivity;
 	}
 
 	@Override
 	public float getReflectionMax()
 	{
-		return _reflectionMax;
+		return reflectionMax;
 	}
 
 	/**
@@ -434,15 +434,15 @@ public class BasicAppearance
 	 *
 	 * @param   reflectivity    Reflectivity if view is perpendicular to normal.
 	 */
-	public void setReflectionMax( final float reflectivity )
+	public void setReflectionMax( float reflectivity )
 	{
-		_reflectionMax = reflectivity;
+		reflectionMax = reflectivity;
 	}
 
 	@Override
 	public @NotNull Color4 getReflectionColor()
 	{
-		return _reflectionColor;
+		return reflectionColor;
 	}
 
 	/**
@@ -452,7 +452,7 @@ public class BasicAppearance
 	 * @param   green   Green intensity.
 	 * @param   blue    Blue intensity.
 	 */
-	public void setReflectionColor( final float red, final float green, final float blue )
+	public void setReflectionColor( float red, float green, float blue )
 	{
 		setReflectionColor( new Color4f( red, green, blue ) );
 	}
@@ -462,34 +462,34 @@ public class BasicAppearance
 	 *
 	 * @param   color     Reflection color/intensity.
 	 */
-	public void setReflectionColor( final @NotNull Color4 color )
+	public void setReflectionColor( @NotNull Color4 color )
 	{
-		_reflectionColor = color;
+		reflectionColor = color;
 	}
 
 	@Override
 	@NotNull
 	public Map<String, Object> getProperties()
 	{
-		return Collections.unmodifiableMap( _properties );
+		return Collections.unmodifiableMap( properties );
 	}
 
-	public void setProperties( @NotNull final Map<String, Object> properties )
+	public void setProperties( @NotNull Map<String, Object> properties )
 	{
-		_properties.clear();
-		_properties.putAll( properties );
+		this.properties.clear();
+		this.properties.putAll( properties );
 	}
 
 	@Override
-	public void setProperty( @NotNull final String key, @Nullable final Object value )
+	public void setProperty( @NotNull String key, @Nullable Object value )
 	{
 		if ( value == null )
 		{
-			_properties.remove( key );
+			properties.remove( key );
 		}
 		else
 		{
-			_properties.put( key, value );
+			properties.put( key, value );
 		}
 	}
 }

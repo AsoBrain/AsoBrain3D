@@ -35,50 +35,50 @@ public class Grid
 	/**
 	 * Grid enabled/disabled flag.
 	 */
-	private boolean _enabled = false;
+	private boolean enabled = false;
 
 	/**
 	 * Transforms grid to world coordinates.
 	 */
 	@NotNull
-	private Matrix3D _grid2wcs = Matrix3D.IDENTITY;
+	private Matrix3D grid2wcs = Matrix3D.IDENTITY;
 
 
 	/**
 	 * Minimum X coordinate of grid in cell units.
 	 */
-	private int _minimumX = -100;
+	private int minimumX = -100;
 
 	/**
 	 * Minimum Y coordinate of grid in cell units.
 	 */
-	private int _minimumY = -100;
+	private int minimumY = -100;
 
 	/**
 	 * Maximum X coordinate of grid in cell units.
 	 */
-	private int _maximumX = 100;
+	private int maximumX = 100;
 
 	/**
 	 * Maximum Y coordinate of grid in cell units.
 	 */
-	private int _maximumY = 100;
+	private int maximumY = 100;
 
 	/**
 	 * Size of each grid cell in world units.
 	 */
-	private int _cellSize = 1;
+	private int cellSize = 1;
 
 	/**
 	 * If set, highlight X/Y grid axes.
 	 */
-	private boolean _highlightAxes = true;
+	private boolean highlightAxes = true;
 
 	/**
 	 * Interval for highlighted grid lines. Less or equal to zero if
 	 * highlighting is disabled.
 	 */
-	private int _highlightInterval = 10;
+	private int highlightInterval = 10;
 
 	/**
 	 * Get grid enabled option.
@@ -88,7 +88,7 @@ public class Grid
 	 */
 	public boolean isEnabled()
 	{
-		return _enabled;
+		return enabled;
 	}
 
 	/**
@@ -96,9 +96,9 @@ public class Grid
 	 *
 	 * @param   enabled     Grid enabled.
 	 */
-	public void setEnabled( final boolean enabled )
+	public void setEnabled( boolean enabled )
 	{
-		_enabled = enabled;
+		this.enabled = enabled;
 	}
 
 	/**
@@ -109,7 +109,7 @@ public class Grid
 	@NotNull
 	public Matrix3D getGrid2wcs()
 	{
-		return _grid2wcs;
+		return grid2wcs;
 	}
 
 	/**
@@ -117,9 +117,9 @@ public class Grid
 	 *
 	 * @param   grid2wcs    Transforms grid to world coordinates.
 	 */
-	public void setGrid2wcs( @NotNull final Matrix3D grid2wcs )
+	public void setGrid2wcs( @NotNull Matrix3D grid2wcs )
 	{
-		_grid2wcs = grid2wcs;
+		this.grid2wcs = grid2wcs;
 	}
 
 	/**
@@ -133,12 +133,12 @@ public class Grid
 	 * @throws  IllegalArgumentException if the width or height of the given
 	 *          bounds is negative or zero.
 	 */
-	public void setBounds( final int minimumX, final int minimumY, final int maximumX, final int maximumY )
+	public void setBounds( int minimumX, int minimumY, int maximumX, int maximumY )
 	{
-		_minimumX = minimumX;
-		_minimumY = minimumY;
-		_maximumX = maximumX;
-		_maximumY = maximumY;
+		this.minimumX = minimumX;
+		this.minimumY = minimumY;
+		this.maximumX = maximumX;
+		this.maximumY = maximumY;
 	}
 
 	/**
@@ -148,7 +148,7 @@ public class Grid
 	 */
 	public int getCellSize()
 	{
-		return _cellSize;
+		return cellSize;
 	}
 
 	/**
@@ -159,14 +159,14 @@ public class Grid
 	 * @throws  IllegalArgumentException if the specified cell size is negative
 	 *          or zero.
 	 */
-	public void setCellSize( final int cellSize )
+	public void setCellSize( int cellSize )
 	{
 		if ( cellSize <= 0 )
 		{
 			throw new IllegalArgumentException( "cellSize: " + cellSize );
 		}
 
-		_cellSize = cellSize;
+		this.cellSize = cellSize;
 	}
 
 	/**
@@ -177,7 +177,7 @@ public class Grid
 	 */
 	public boolean isHighlightAxes()
 	{
-		return _highlightAxes;
+		return highlightAxes;
 	}
 
 	/**
@@ -185,9 +185,9 @@ public class Grid
 	 *
 	 * @param   highlightAxes   If set, highlight X/Y grid axes.
 	 */
-	public void setHighlightAxes( final boolean highlightAxes )
+	public void setHighlightAxes( boolean highlightAxes )
 	{
-		_highlightAxes = highlightAxes;
+		this.highlightAxes = highlightAxes;
 	}
 
 	/**
@@ -198,7 +198,7 @@ public class Grid
 	 */
 	public int getHighlightInterval()
 	{
-		return _highlightInterval;
+		return highlightInterval;
 	}
 
 	/**
@@ -207,9 +207,9 @@ public class Grid
 	 * @param   highlightInterval   Interval for highlighted grid lines
 	 *                              (<= 0 to disable).
 	 */
-	public void setHighlightInterval( final int highlightInterval )
+	public void setHighlightInterval( int highlightInterval )
 	{
-		_highlightInterval = highlightInterval;
+		this.highlightInterval = highlightInterval;
 	}
 
 	/**
@@ -219,7 +219,7 @@ public class Grid
 	 */
 	public int getMinimumX()
 	{
-		return _minimumX;
+		return minimumX;
 	}
 
 	/**
@@ -227,9 +227,9 @@ public class Grid
 	 *
 	 * @param   minimumX    Minimum X coordinate of grid in cell units.
 	 */
-	public void setMinimumX( final int minimumX )
+	public void setMinimumX( int minimumX )
 	{
-		_minimumX = minimumX;
+		this.minimumX = minimumX;
 	}
 
 	/**
@@ -239,7 +239,7 @@ public class Grid
 	 */
 	public int getMinimumY()
 	{
-		return _minimumY;
+		return minimumY;
 	}
 
 	/**
@@ -247,9 +247,9 @@ public class Grid
 	 *
 	 * @param   minimumY    Minimum Y coordinate of grid in cell units.
 	 */
-	public void setMinimumY( final int minimumY )
+	public void setMinimumY( int minimumY )
 	{
-		_minimumY = minimumY;
+		this.minimumY = minimumY;
 	}
 
 	/**
@@ -259,7 +259,7 @@ public class Grid
 	 */
 	public int getMaximumX()
 	{
-		return _maximumX;
+		return maximumX;
 	}
 
 	/**
@@ -267,9 +267,9 @@ public class Grid
 	 *
 	 * @param   maximumX    Maximum X coordinate of grid in cell units.
 	 */
-	public void setMaximumX( final int maximumX )
+	public void setMaximumX( int maximumX )
 	{
-		_maximumX = maximumX;
+		this.maximumX = maximumX;
 	}
 
 	/**
@@ -279,7 +279,7 @@ public class Grid
 	 */
 	public int getMaximumY()
 	{
-		return _maximumY;
+		return maximumY;
 	}
 
 	/**
@@ -287,8 +287,8 @@ public class Grid
 	 *
 	 * @param   maximumY    Maximum Y coordinate of grid in cell units.
 	 */
-	public void setMaximumY( final int maximumY )
+	public void setMaximumY( int maximumY )
 	{
-		_maximumY = maximumY;
+		this.maximumY = maximumY;
 	}
 }

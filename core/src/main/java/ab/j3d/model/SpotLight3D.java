@@ -58,20 +58,20 @@ public class SpotLight3D
 	/**
 	 * Direction that the spot light points in.
 	 */
-	private Vector3D _direction = Vector3D.ZERO;
+	private Vector3D direction = Vector3D.ZERO;
 
 	/**
 	 * The angle between the light direction and the edge of the light cone
 	 * being emitted, in the range from <code>0.0</code> to <code>90.0</code>
 	 * degrees.
 	 */
-	private float _spreadAngle = 0.0f;
+	private float spreadAngle = 0.0f;
 
 	/**
 	 * An exponent specifying the concentration of the emitted light, in the
 	 * range from <code>0.0</code> (sharp) to <code>128.0</code> (smooth).
 	 */
-	private float _concentration = 0.0f;
+	private float concentration = 0.0f;
 
 	/**
 	 * Constructs a new spot light with an intensity of <code>1.0</code>,
@@ -83,7 +83,7 @@ public class SpotLight3D
 	 *                          the light cone, in degrees. Must be between
 	 *                          <code>0.0</code> and <code>90.0</code>.
 	 */
-	public SpotLight3D( final Vector3D direction, final float spreadAngle )
+	public SpotLight3D( Vector3D direction, float spreadAngle )
 	{
 		setDirection( direction );
 		setSpreadAngle( spreadAngle );
@@ -96,7 +96,7 @@ public class SpotLight3D
 	 */
 	public Vector3D getDirection()
 	{
-		return _direction;
+		return direction;
 	}
 
 	/**
@@ -104,9 +104,9 @@ public class SpotLight3D
 	 *
 	 * @param   direction   Direction of the spot light.
 	 */
-	public void setDirection( final Vector3D direction )
+	public void setDirection( Vector3D direction )
 	{
-		_direction = direction;
+		this.direction = direction;
 	}
 
 	/**
@@ -118,7 +118,7 @@ public class SpotLight3D
 	 */
 	public float getSpreadAngle()
 	{
-		return _spreadAngle;
+		return spreadAngle;
 	}
 
 	/**
@@ -129,9 +129,9 @@ public class SpotLight3D
 	 *                          the light cone, in degrees. Must be between
 	 *                          <code>0.0</code> and <code>90.0</code>.
 	 */
-	public void setSpreadAngle( final float spreadAngle )
+	public void setSpreadAngle( float spreadAngle )
 	{
-		_spreadAngle = spreadAngle;
+		this.spreadAngle = spreadAngle;
 	}
 
 	/**
@@ -147,7 +147,7 @@ public class SpotLight3D
 	 */
 	public float getConcentration()
 	{
-		return _concentration;
+		return concentration;
 	}
 
 	/**
@@ -161,8 +161,8 @@ public class SpotLight3D
 	 *                          from <code>0.0</code> (sharp edge) to
 	 *                          <code>128.0</code> (smooth edge).
 	 */
-	public void setConcentration( final float concentration )
+	public void setConcentration( float concentration )
 	{
-		_concentration = concentration;
+		this.concentration = concentration;
 	}
 }

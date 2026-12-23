@@ -40,26 +40,26 @@ implements TextureLibrary
 	 * Base URL for resolving texture names to images.
 	 */
 	@NotNull
-	private URL _imagesUrl;
+	private URL imagesUrl;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param imagesUrl Base URL for resolving texture names to images.
 	 */
-	public URLTextureLibrary( @NotNull final URL imagesUrl )
+	public URLTextureLibrary( @NotNull URL imagesUrl )
 	{
-		_imagesUrl = imagesUrl;
+		this.imagesUrl = imagesUrl;
 	}
 
 	@Override
 	@Nullable
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public BufferedImage loadImage( @NotNull TextureMap textureMap )
 	throws IOException
 	{
-		final BufferedImage result;
+		BufferedImage result;
 
-		final URL imageUrl = getImageUrl( _imagesUrl, textureMap.getName() );
+		URL imageUrl = getImageUrl( imagesUrl, textureMap.getName() );
 		if ( imageUrl == null )
 		{
 			result = null;
@@ -81,12 +81,12 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public InputStream openImageStream( @NotNull TextureMap textureMap )
 	throws IOException
 	{
-		final InputStream result;
+		InputStream result;
 
-		final URL imageUrl = getImageUrl( _imagesUrl, textureMap.getName() );
+		URL imageUrl = getImageUrl( imagesUrl, textureMap.getName() );
 		if ( imageUrl == null )
 		{
 			result = null;
@@ -116,9 +116,9 @@ implements TextureLibrary
 	 *          <code>null</code> if the path was <code>null</code> or empty.
 	 */
 	@Nullable
-	private static URL getImageUrl( @NotNull final URL baseUrl, @Nullable final String path )
+	private static URL getImageUrl( @NotNull URL baseUrl, @Nullable String path )
 	{
-		final URL result;
+		URL result;
 
 		if ( ( path == null ) || path.isEmpty() )
 		{
@@ -134,9 +134,9 @@ implements TextureLibrary
 				}
 				else
 				{
-					final String filename = path.substring( path.lastIndexOf( '/' ) + 1 );
-					final boolean noExtension = ( filename.indexOf( '.' ) < 0 );
-					final String pathWithExtension = noExtension ? path + ".jpg" : path;
+					String filename = path.substring( path.lastIndexOf( '/' ) + 1 );
+					boolean noExtension = ( filename.indexOf( '.' ) < 0 );
+					String pathWithExtension = noExtension ? path + ".jpg" : path;
 
 					result = new URL( baseUrl, pathWithExtension );
 				}
@@ -152,9 +152,9 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public File getFile( @NotNull TextureMap textureMap )
 	{
-		final URL imageUrl = getImageUrl( _imagesUrl, textureMap.getName() );
+		URL imageUrl = getImageUrl( imagesUrl, textureMap.getName() );
 		try
 		{
 			return ( imageUrl != null ) && "file".equals( imageUrl.getProtocol() ) ? new File( imageUrl.toURI() ) : null;
@@ -166,14 +166,14 @@ implements TextureLibrary
 	}
 
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public URL getUrl( @NotNull TextureMap textureMap )
 	{
-		return getImageUrl( _imagesUrl, textureMap.getName() );
+		return getImageUrl( imagesUrl, textureMap.getName() );
 	}
 
 	@NotNull
 	public URL getImagesUrl()
 	{
-		return _imagesUrl;
+		return imagesUrl;
 	}
 }

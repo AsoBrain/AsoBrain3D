@@ -30,26 +30,26 @@ package ab.j3d;
 public class SphericalBounds
 {
 	/** Minimum azimuth, in the range from -pi to pi. */
-	private final double _minimumAzimuth;
+	private final double minimumAzimuth;
 
 	/** Maximum azimuth, in the range from -pi to pi. */
-	private final double _maximumAzimuth;
+	private final double maximumAzimuth;
 
 	/** Minimum zenith, in the range from 0.0 to pi. */
-	private final double _minimumZenith;
+	private final double minimumZenith;
 
 	/** Maximum zenith, in the range from 0.0 to pi. */
-	private final double _maximumZenith;
+	private final double maximumZenith;
 
 	/**
 	 * Constructs empty spherical bounds.
 	 */
 	public SphericalBounds()
 	{
-		_minimumAzimuth = Double.NaN;
-		_maximumAzimuth = Double.NaN;
-		_minimumZenith  = Double.NaN;
-		_maximumZenith  = Double.NaN;
+		minimumAzimuth = Double.NaN;
+		maximumAzimuth = Double.NaN;
+		minimumZenith  = Double.NaN;
+		maximumZenith  = Double.NaN;
 	}
 
 	/**
@@ -58,7 +58,7 @@ public class SphericalBounds
 	 * @param   azimuth     Azimuth of the direction, in radians.
 	 * @param   zenith      Zenith of the direction, in radians.
 	 */
-	public SphericalBounds( final double azimuth, final double zenith )
+	public SphericalBounds( double azimuth, double zenith )
 	{
 		this( azimuth, azimuth, zenith, zenith );
 	}
@@ -75,7 +75,7 @@ public class SphericalBounds
 	 * @throws  IllegalArgumentException if any parameter is out of bounds or if
 	 *          the minimum zenith is greater than the maximum zenith.
 	 */
-	public SphericalBounds( final double minimumAzimuth, final double maximumAzimuth, final double minimumZenith, final double maximumZenith )
+	public SphericalBounds( double minimumAzimuth, double maximumAzimuth, double minimumZenith, double maximumZenith )
 	{
 		if ( ( minimumAzimuth < -Math.PI ) || ( minimumAzimuth > Math.PI ) )
 		{
@@ -99,10 +99,10 @@ public class SphericalBounds
 			throw new IllegalArgumentException( "minimumZenith > maximumZenith" );
 		}
 
-		_minimumAzimuth = minimumAzimuth;
-		_maximumAzimuth = maximumAzimuth;
-		_minimumZenith  = minimumZenith;
-		_maximumZenith  = maximumZenith;
+		this.minimumAzimuth = minimumAzimuth;
+		this.maximumAzimuth = maximumAzimuth;
+		this.minimumZenith  = minimumZenith;
+		this.maximumZenith  = maximumZenith;
 	}
 
 	/**
@@ -118,9 +118,9 @@ public class SphericalBounds
 	 * @throws  IllegalArgumentException if zenithOffset + zenithRange is not
 	 *          in the range from 0.0 to pi (both inclusive).
 	 */
-	public static SphericalBounds fromRange( final double azimuthOffset, final double azimuthRange, final double zenithOffset, final double zenithRange )
+	public static SphericalBounds fromRange( double azimuthOffset, double azimuthRange, double zenithOffset, double zenithRange )
 	{
-		final double zenithEndOffset = zenithOffset + zenithRange;
+		double zenithEndOffset = zenithOffset + zenithRange;
 
 		if ( zenithEndOffset < 0.0 )
 		{
@@ -132,8 +132,8 @@ public class SphericalBounds
 			throw new IllegalArgumentException( "zenithOffset + zenithRange > pi" );
 		}
 
-		final double minimumAzimuth;
-		final double maximumAzimuth;
+		double minimumAzimuth;
+		double maximumAzimuth;
 
 		if ( Math.abs( azimuthRange ) >= 2.0 * Math.PI )
 		{
@@ -142,14 +142,14 @@ public class SphericalBounds
 		}
 		else
 		{
-			final double normalAzimuthOffset = normalize( azimuthOffset );
+			double normalAzimuthOffset = normalize( azimuthOffset );
 
 			minimumAzimuth = normalAzimuthOffset;
 			maximumAzimuth = normalize( normalAzimuthOffset + azimuthRange );
 		}
 
-		final double minimumZenith = ( zenithRange >= 0.0 ) ? zenithOffset : zenithEndOffset;
-		final double maximumZenith = ( zenithRange <  0.0 ) ? zenithOffset : zenithEndOffset;
+		double minimumZenith = ( zenithRange >= 0.0 ) ? zenithOffset : zenithEndOffset;
+		double maximumZenith = ( zenithRange <  0.0 ) ? zenithOffset : zenithEndOffset;
 
 		return new SphericalBounds( minimumAzimuth, maximumAzimuth, minimumZenith, maximumZenith );
 	}
@@ -169,21 +169,21 @@ public class SphericalBounds
 	 * @throws  IllegalArgumentException if zenithOffset + zenithRange is not
 	 *          in the range from 0.0 to pi (both inclusive).
 	 */
-	public static SphericalBounds fromRange( final double azimuthOffset, final double azimuthRange, final double zenithOffset, final double zenithRange, final double delta )
+	public static SphericalBounds fromRange( double azimuthOffset, double azimuthRange, double zenithOffset, double zenithRange, double delta )
 	{
 		/*
 		 * Extend offset/range to include the given delta.
 		 */
-		final double extendedAzimuthRange  = ( azimuthRange >= 0.0 ) ? azimuthRange + 2.0 * delta : azimuthRange - 2.0 * delta;
-		final double extendedAzimuthOffset = azimuthOffset - Math.signum( extendedAzimuthRange ) * delta;
-		final double extendedZenithRange   = ( zenithRange >= 0.0 ) ? zenithRange + 2.0 * delta : zenithRange - 2.0 * delta;
-		final double extendedZenithOffset  = zenithOffset - Math.signum( extendedZenithRange ) * delta;
+		double extendedAzimuthRange  = ( azimuthRange >= 0.0 ) ? azimuthRange + 2.0 * delta : azimuthRange - 2.0 * delta;
+		double extendedAzimuthOffset = azimuthOffset - Math.signum( extendedAzimuthRange ) * delta;
+		double extendedZenithRange   = ( zenithRange >= 0.0 ) ? zenithRange + 2.0 * delta : zenithRange - 2.0 * delta;
+		double extendedZenithOffset  = zenithOffset - Math.signum( extendedZenithRange ) * delta;
 
 		/*
 		 * Prevent that zenith offset or range exceeds its valid range.
 		 */
-		final double normalZenithOffset = Math.min( Math.max( 0.0, extendedZenithOffset ), Math.PI );
-		final double normalZenithRange  = Math.min( Math.max( -normalZenithOffset, extendedZenithRange ), Math.PI - normalZenithOffset );
+		double normalZenithOffset = Math.min( Math.max( 0.0, extendedZenithOffset ), Math.PI );
+		double normalZenithRange  = Math.min( Math.max( -normalZenithOffset, extendedZenithRange ), Math.PI - normalZenithOffset );
 
 		return fromRange( extendedAzimuthOffset, extendedAzimuthRange, normalZenithOffset, normalZenithRange );
 	}
@@ -196,9 +196,9 @@ public class SphericalBounds
 	 *
 	 * @return  Spherical bounds containing the direction to the given point.
 	 */
-	public static SphericalBounds fromDirectionTo( final Vector3D point )
+	public static SphericalBounds fromDirectionTo( Vector3D point )
 	{
-		final Vector3D polar = point.cartesianToPolar();
+		Vector3D polar = point.cartesianToPolar();
 		return new SphericalBounds( polar.y, polar.y, polar.z, polar.z );
 	}
 
@@ -209,7 +209,7 @@ public class SphericalBounds
 	 */
 	public double getMinimumAzimuth()
 	{
-		return _minimumAzimuth;
+		return minimumAzimuth;
 	}
 
 	/**
@@ -220,13 +220,13 @@ public class SphericalBounds
 	 */
 	private double getCenterAzimuth()
 	{
-		double range = _maximumAzimuth - _minimumAzimuth;
+		double range = maximumAzimuth - minimumAzimuth;
 		if ( range < 0.0 )
 		{
 			range += 2.0 * Math.PI;
 		}
 
-		final double centerAzimuth = _minimumAzimuth + range / 2.0;
+		double centerAzimuth = minimumAzimuth + range / 2.0;
 
 		return ( centerAzimuth > Math.PI ) ? centerAzimuth - 2.0 * Math.PI
 		                                   : centerAzimuth;
@@ -239,7 +239,7 @@ public class SphericalBounds
 	 */
 	public double getMaximumAzimuth()
 	{
-		return _maximumAzimuth;
+		return maximumAzimuth;
 	}
 
 	/**
@@ -249,7 +249,7 @@ public class SphericalBounds
 	 */
 	public double getMinimumZenith()
 	{
-		return _minimumZenith;
+		return minimumZenith;
 	}
 
 	/**
@@ -260,7 +260,7 @@ public class SphericalBounds
 	 */
 	private double getCenterZenith()
 	{
-		return ( _minimumZenith + _maximumZenith ) / 2.0;
+		return ( minimumZenith + maximumZenith ) / 2.0;
 	}
 
 	/**
@@ -270,7 +270,7 @@ public class SphericalBounds
 	 */
 	public double getMaximumZenith()
 	{
-		return _maximumZenith;
+		return maximumZenith;
 	}
 
 	/**
@@ -281,7 +281,7 @@ public class SphericalBounds
 	 */
 	public boolean isEmpty()
 	{
-		return Double.isNaN( _minimumAzimuth );
+		return Double.isNaN( minimumAzimuth );
 	}
 
 	/**
@@ -293,8 +293,8 @@ public class SphericalBounds
 	 */
 	public boolean isPoint()
 	{
-		return ( _minimumAzimuth == _maximumAzimuth ) &&
-	           ( _minimumZenith  == _maximumZenith  );
+		return ( minimumAzimuth == maximumAzimuth ) &&
+	           ( minimumZenith  == maximumZenith  );
 	}
 
 	/**
@@ -306,9 +306,9 @@ public class SphericalBounds
 	 * @return  <code>true</code> if the direction is contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean contains( final double azimuth, final double zenith )
+	public boolean contains( double azimuth, double zenith )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( isEmpty() )
 		{
@@ -316,14 +316,10 @@ public class SphericalBounds
 		}
 		else
 		{
-			final double signedNormalZenith = normalize( zenith );
-			final double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
-			final double normalZenith       = Math.abs( signedNormalZenith );
+			double signedNormalZenith = normalize( zenith );
+			double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
+			double normalZenith       = Math.abs( signedNormalZenith );
 
-			final double minimumAzimuth = _minimumAzimuth;
-			final double maximumAzimuth = _maximumAzimuth;
-			final double minimumZenith  = _minimumZenith;
-			final double maximumZenith  = _maximumZenith;
 
 			result = ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
 			         ( ( normalZenith ==     0.0 ) || // top    -> azimuth is irrelevant
@@ -345,7 +341,7 @@ public class SphericalBounds
 	 * @return  <code>true</code> if the direction is contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean contains( final double azimuth, final double zenith, final boolean includeOpposite )
+	public boolean contains( double azimuth, double zenith, boolean includeOpposite )
 	{
 		return contains( azimuth, zenith ) ||
 	           ( includeOpposite && contains( azimuth, zenith + Math.PI ) );
@@ -360,9 +356,9 @@ public class SphericalBounds
 	 * @return  <code>true</code> if the direction is contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean containsDirectionTo( final Vector3D cartesian )
+	public boolean containsDirectionTo( Vector3D cartesian )
 	{
-		final Vector3D polar = cartesian.cartesianToPolar();
+		Vector3D polar = cartesian.cartesianToPolar();
 		return contains( polar.y, polar.z );
 	}
 
@@ -375,7 +371,7 @@ public class SphericalBounds
 	 * @return  <code>true</code> if the direction is contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean contains( final Vector3D direction )
+	public boolean contains( Vector3D direction )
 	{
 		return contains( direction.y, direction.z );
 	}
@@ -394,7 +390,7 @@ public class SphericalBounds
 	 *          direction is contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean contains( final Vector3D direction, final boolean includeOpposite )
+	public boolean contains( Vector3D direction, boolean includeOpposite )
 	{
 		return contains( direction.y, direction.z, includeOpposite );
 	}
@@ -413,13 +409,13 @@ public class SphericalBounds
 	 *          contained in the bounds;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean contains( final SphericalBounds bounds, final boolean includeOpposite )
+	public boolean contains( SphericalBounds bounds, boolean includeOpposite )
 	{
-		final boolean containsMinimum = contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), false );
-		final boolean containsCenter  = contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), false );
-		final boolean containsMaximum = contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), false );
+		boolean containsMinimum = contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), false );
+		boolean containsCenter  = contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), false );
+		boolean containsMaximum = contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), false );
 
-		final boolean result;
+		boolean result;
 
 		if ( !includeOpposite || ( containsMinimum || containsCenter || containsMaximum ) )
 		{
@@ -446,9 +442,9 @@ public class SphericalBounds
 	 * @return  Spherical bounds containing both these bounds and the given
 	 *          direction.
 	 */
-	public SphericalBounds add( final double azimuth, final double zenith )
+	public SphericalBounds add( double azimuth, double zenith )
 	{
-		final SphericalBounds result;
+		SphericalBounds result;
 
 		if ( isEmpty() )
 		{
@@ -460,20 +456,20 @@ public class SphericalBounds
 		}
 		else
 		{
-			final double signedNormalZenith = normalize( zenith );
-			final double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
-			final double normalZenith       = Math.abs( signedNormalZenith );
+			double signedNormalZenith = normalize( zenith );
+			double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
+			double normalZenith       = Math.abs( signedNormalZenith );
 
-			final double azimuthFromMinimum = angleBetween( _minimumAzimuth, normalAzimuth );
-			final double azimuthFromMaximum = angleBetween( _maximumAzimuth, normalAzimuth );
+			double azimuthFromMinimum = angleBetween( minimumAzimuth, normalAzimuth );
+			double azimuthFromMaximum = angleBetween( maximumAzimuth, normalAzimuth );
 
 			if ( azimuthFromMinimum <= azimuthFromMaximum )
 			{
-				result = new SphericalBounds( normalAzimuth, _maximumAzimuth, Math.min( _minimumZenith, normalZenith  ), Math.max( _maximumZenith, normalZenith  ) );
+				result = new SphericalBounds( normalAzimuth, maximumAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 			}
 			else
 			{
-				result = new SphericalBounds( _minimumAzimuth, normalAzimuth, Math.min( _minimumZenith, normalZenith  ), Math.max( _maximumZenith, normalZenith  ) );
+				result = new SphericalBounds( minimumAzimuth, normalAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 			}
 		}
 
@@ -490,9 +486,9 @@ public class SphericalBounds
 	 * @return  Spherical bounds containing both these bounds and the given
 	 *          direction.
 	 */
-	public SphericalBounds addDirectionTo( final Vector3D point )
+	public SphericalBounds addDirectionTo( Vector3D point )
 	{
-		final Vector3D polar = point.cartesianToPolar();
+		Vector3D polar = point.cartesianToPolar();
 		return add( polar.y, polar.z );
 	}
 
@@ -503,13 +499,13 @@ public class SphericalBounds
 	 *
 	 * @return  The equivalent angle in the range [-pi, pi].
 	 */
-	private static double normalize( final double angle )
+	private static double normalize( double angle )
 	{
-		final double twoPi = 2.0 * Math.PI;
+		double twoPi = 2.0 * Math.PI;
 
-		final double angleModTwoPi = angle % twoPi;
+		double angleModTwoPi = angle % twoPi;
 
-		final double result;
+		double result;
 		if ( angleModTwoPi > Math.PI )
 		{
 			result = angleModTwoPi - twoPi;
@@ -534,25 +530,25 @@ public class SphericalBounds
 	 *
 	 * @return  Smallest angular difference between two angles.
 	 */
-	private static double angleBetween( final double first, final double second )
+	private static double angleBetween( double first, double second )
 	{
-		final double difference = Math.abs( first - second );
+		double difference = Math.abs( first - second );
 		return ( difference > Math.PI ) ? Math.PI * 2.0 - difference
 		                                : difference;
 	}
 
 	public int hashCode()
 	{
-		final long bigHash = ( Double.doubleToLongBits( _minimumAzimuth ) ^
-		                       Double.doubleToLongBits( _maximumAzimuth ) ^
-		                       Double.doubleToLongBits( _minimumZenith  ) ^
-		                       Double.doubleToLongBits( _maximumZenith  ) );
+		long bigHash = ( Double.doubleToLongBits( minimumAzimuth ) ^
+		                       Double.doubleToLongBits( maximumAzimuth ) ^
+		                       Double.doubleToLongBits( minimumZenith  ) ^
+		                       Double.doubleToLongBits( maximumZenith  ) );
 		return (int)( bigHash >>> 32 ) ^ (int)bigHash;
 	}
 
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( other == this )
 		{
@@ -560,11 +556,11 @@ public class SphericalBounds
 		}
 		else if ( other instanceof SphericalBounds )
 		{
-			final SphericalBounds bounds = (SphericalBounds)other;
-			result = ( ( _minimumAzimuth == bounds._minimumAzimuth ) &&
-			           ( _maximumAzimuth == bounds._maximumAzimuth ) &&
-			           ( _minimumZenith  == bounds._minimumZenith  ) &&
-			           ( _maximumZenith  == bounds._maximumZenith  ) );
+			SphericalBounds bounds = (SphericalBounds)other;
+			result = ( ( minimumAzimuth == bounds.minimumAzimuth ) &&
+			           ( maximumAzimuth == bounds.maximumAzimuth ) &&
+			           ( minimumZenith  == bounds.minimumZenith  ) &&
+			           ( maximumZenith  == bounds.maximumZenith  ) );
 		}
 		else
 		{
@@ -576,7 +572,7 @@ public class SphericalBounds
 
 	public String toString()
 	{
-		final Class<?> clazz = getClass();
-		return clazz.getName() + "[ azimuth = [ " + _minimumAzimuth + " ; " + _maximumAzimuth + " ], zenith = [ " + _minimumZenith + " ; " + _maximumZenith + " ] ]";
+		Class<?> clazz = getClass();
+		return clazz.getName() + "[ azimuth = [ " + minimumAzimuth + " ; " + maximumAzimuth + " ], zenith = [ " + minimumZenith + " ; " + maximumZenith + " ] ]";
 	}
 }

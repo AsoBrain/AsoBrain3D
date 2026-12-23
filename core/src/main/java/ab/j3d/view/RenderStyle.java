@@ -39,105 +39,105 @@ public class RenderStyle
 	/**
 	 * Flag to indicate that rendering with appearance is enabled.
 	 */
-	private boolean _materialEnabled;
+	private boolean materialEnabled;
 
 	/**
 	 * Flag to indicate that lighting should be applied to rendering with
 	 * appearance.
 	 */
-	private boolean _materialLightingEnabled;
+	private boolean materialLightingEnabled;
 
 	/**
 	 * Override original appearance with this one. This may be <code>null</code>
 	 * to disable override.
 	 */
-	private Appearance _appearanceOverride;
+	private Appearance appearanceOverride;
 
 	/**
 	 * Extra alpha value for appearance. This can be used to make the appearance
 	 * (partially) translucent.
 	 */
-	private float _extraAlpha;
+	private float extraAlpha;
 
 	/**
 	 * Flag to indicate that filling is enabled.
 	 */
-	private boolean _fillEnabled;
+	private boolean fillEnabled;
 
 	/**
 	 * Color to use for filling.
 	 */
-	private Color4 _fillColor = null;
+	private Color4 fillColor = null;
 
 	/**
 	 * Flag to indicate that lighting should be applied to filling.
 	 */
-	private boolean _fillLightingEnabled;
+	private boolean fillLightingEnabled;
 
 	/**
 	 * Flag to indicate that stroke (outline) is enabled.
 	 */
-	private boolean _strokeEnabled;
+	private boolean strokeEnabled;
 
 	/**
 	 * Color to use for stroking.
 	 */
-	private Color4 _strokeColor;
+	private Color4 strokeColor;
 
 	/**
 	 * Width of strokes.
 	 */
-	private float _strokeWidth;
+	private float strokeWidth;
 
 	/**
 	 * Flag to indicate that lighting should be applied to strokes.
 	 */
-	private boolean _strokeLightingEnabled;
+	private boolean strokeLightingEnabled;
 
 	/**
 	 * Flag to indicate that vertex rendering is enabled.
 	 */
-	private boolean _vertexEnabled;
+	private boolean vertexEnabled;
 
 	/**
 	 * Color to use for vertices.
 	 */
-	private Color4 _vertexColor = null;
+	private Color4 vertexColor = null;
 
 	/**
 	 * Size of vertices.
 	 */
-	private float _vertexSize;
+	private float vertexSize;
 
 	/**
 	 * Flag to indicate that lighting should be applied to vertices.
 	 */
-	private boolean _vertexLightingEnabled;
+	private boolean vertexLightingEnabled;
 
 	/**
 	 * Flag to indicate that backfaces should be culled.
 	 */
-	private boolean _backfaceCullingEnabled;
+	private boolean backfaceCullingEnabled;
 
 	/**
 	 * Construct default style. This is a 'realistic' setting.
 	 */
 	public RenderStyle()
 	{
-		_materialEnabled = true;
-		_materialLightingEnabled = true;
-		_appearanceOverride = null;
-		_extraAlpha = 1.0f;
-		_fillEnabled = false;
-		_fillLightingEnabled = true;
-		_strokeEnabled = false;
-		_strokeColor = null;
-		_strokeWidth = 1.0f;
-		_strokeLightingEnabled = false;
-		_vertexEnabled = false;
-		_vertexSize = 1.0f;
-		_vertexLightingEnabled = false;
-		_backfaceCullingEnabled = true;
+		materialEnabled = true;
+		materialLightingEnabled = true;
+		appearanceOverride = null;
+		extraAlpha = 1.0f;
+		fillEnabled = false;
+		fillLightingEnabled = true;
+		strokeEnabled = false;
+		strokeColor = null;
+		strokeWidth = 1.0f;
+		strokeLightingEnabled = false;
+		vertexEnabled = false;
+		vertexSize = 1.0f;
+		vertexLightingEnabled = false;
+		backfaceCullingEnabled = true;
 	}
 
 	/**
@@ -148,11 +148,11 @@ public class RenderStyle
 	 *
 	 * @return  Filtered style.
 	 */
-	public RenderStyle applyFilters( final Collection<RenderStyleFilter> styleFilters , final Object context )
+	public RenderStyle applyFilters( Collection<RenderStyleFilter> styleFilters , Object context )
 	{
 		RenderStyle result = this;
 
-		for ( final RenderStyleFilter filter : styleFilters )
+		for ( RenderStyleFilter filter : styleFilters )
 		{
 			result = filter.applyFilter( result , context );
 		}
@@ -168,7 +168,7 @@ public class RenderStyle
 	 *
 	 * @return  Blended color.
 	 */
-	public static Color4 blendColors( final Color4 src, final Color4 dst )
+	public static Color4 blendColors( Color4 src, Color4 dst )
 	{
 		return ( dst != null ) ? blendColors( src, dst.getRedFloat(), dst.getGreenFloat(), dst.getBlueFloat(), dst.getAlphaFloat() ) : src;
 	}
@@ -184,19 +184,19 @@ public class RenderStyle
 	 *
 	 * @return  Blended color.
 	 */
-	public static Color4 blendColors( final Color4 src, final float dstRed, final float dstGreen, final float dstBlue, final float dstAlpha )
+	public static Color4 blendColors( Color4 src, float dstRed, float dstGreen, float dstBlue, float dstAlpha )
 	{
-		final Color4 result;
+		Color4 result;
 
-		final float srcAlpha = src.getAlphaFloat();
+		float srcAlpha = src.getAlphaFloat();
 		if ( srcAlpha < 1.0f )
 		{
-			final float dstRatio = dstAlpha * ( 1.0f - srcAlpha );
+			float dstRatio = dstAlpha * ( 1.0f - srcAlpha );
 
-			final float alpha = dstRatio + srcAlpha;
-			final float red   = ( dstRatio * dstRed + srcAlpha * src.getRedFloat() ) / alpha;
-			final float green = ( dstRatio * dstGreen + srcAlpha * src.getGreenFloat() ) / alpha;
-			final float blue  = ( dstRatio * dstBlue + srcAlpha * src.getBlueFloat() ) / alpha;
+			float alpha = dstRatio + srcAlpha;
+			float red   = ( dstRatio * dstRed + srcAlpha * src.getRedFloat() ) / alpha;
+			float green = ( dstRatio * dstGreen + srcAlpha * src.getGreenFloat() ) / alpha;
+			float blue  = ( dstRatio * dstBlue + srcAlpha * src.getBlueFloat() ) / alpha;
 
 			result = new Color4f( red, green, blue, alpha );
 		}
@@ -229,7 +229,7 @@ public class RenderStyle
 	 */
 	public boolean isMaterialEnabled()
 	{
-		return _materialEnabled;
+		return materialEnabled;
 	}
 
 	/**
@@ -237,9 +237,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable rendering with appearances.
 	 */
-	public void setMaterialEnabled( final boolean enable )
+	public void setMaterialEnabled( boolean enable )
 	{
-		_materialEnabled = enable;
+		materialEnabled = enable;
 	}
 
 	/**
@@ -250,7 +250,7 @@ public class RenderStyle
 	 */
 	public boolean isMaterialLightingEnabled()
 	{
-		return _materialLightingEnabled;
+		return materialLightingEnabled;
 	}
 
 	/**
@@ -258,9 +258,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable of lighting for appearance rendering.
 	 */
-	public void setMaterialLightingEnabled( final boolean enable )
+	public void setMaterialLightingEnabled( boolean enable )
 	{
-		_materialLightingEnabled = enable;
+		materialLightingEnabled = enable;
 	}
 
 	/**
@@ -272,7 +272,7 @@ public class RenderStyle
 	 */
 	public Appearance getAppearanceOverride()
 	{
-		return _appearanceOverride;
+		return appearanceOverride;
 	}
 
 	/**
@@ -281,9 +281,9 @@ public class RenderStyle
 	 *
 	 * @param   appearance    Appearance override (<code>null</code> to disable).
 	 */
-	public void setAppearanceOverride( final Appearance appearance )
+	public void setAppearanceOverride( Appearance appearance )
 	{
-		_appearanceOverride = appearance;
+		appearanceOverride = appearance;
 	}
 
 	/**
@@ -296,7 +296,7 @@ public class RenderStyle
 	 */
 	public float getExtraAlpha()
 	{
-		return _extraAlpha;
+		return extraAlpha;
 	}
 
 	/**
@@ -307,9 +307,9 @@ public class RenderStyle
 	 *                  translucent; 1.0 = use unaltered alpha values from
 	 *                  appearance).
 	 */
-	public void setExtraAlpha( final float alpha )
+	public void setExtraAlpha( float alpha )
 	{
-		_extraAlpha = alpha;
+		extraAlpha = alpha;
 	}
 
 	/**
@@ -320,7 +320,7 @@ public class RenderStyle
 	 */
 	public boolean isFillEnabled()
 	{
-		return _fillEnabled;
+		return fillEnabled;
 	}
 
 	/**
@@ -328,9 +328,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable filling is enabled.
 	 */
-	public void setFillEnabled( final boolean enable )
+	public void setFillEnabled( boolean enable )
 	{
-		_fillEnabled = enable;
+		fillEnabled = enable;
 	}
 
 	/**
@@ -341,7 +341,7 @@ public class RenderStyle
 	 */
 	public Color4 getFillColor()
 	{
-		return _fillColor;
+		return fillColor;
 	}
 
 	/**
@@ -349,9 +349,9 @@ public class RenderStyle
 	 *
 	 * @param   color   Color to use for filling.
 	 */
-	public void setFillColor( final Color4 color )
+	public void setFillColor( Color4 color )
 	{
-		_fillColor = color;
+		fillColor = color;
 	}
 
 	/**
@@ -362,7 +362,7 @@ public class RenderStyle
 	 */
 	public boolean isFillLightingEnabled()
 	{
-		return _fillLightingEnabled;
+		return fillLightingEnabled;
 	}
 
 	/**
@@ -370,9 +370,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable lighting for filling.
 	 */
-	public void setFillLightingEnabled( final boolean enable )
+	public void setFillLightingEnabled( boolean enable )
 	{
-		_fillLightingEnabled =  enable;
+		fillLightingEnabled =  enable;
 	}
 
 	/**
@@ -383,7 +383,7 @@ public class RenderStyle
 	 */
 	public boolean isStrokeEnabled()
 	{
-		return _strokeEnabled;
+		return strokeEnabled;
 	}
 
 	/**
@@ -391,9 +391,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable rendering of strokes (outline).
 	 */
-	public void setStrokeEnabled( final boolean enable )
+	public void setStrokeEnabled( boolean enable )
 	{
-		_strokeEnabled = enable;
+		strokeEnabled = enable;
 	}
 
 	/**
@@ -404,7 +404,7 @@ public class RenderStyle
 	 */
 	public Color4 getStrokeColor()
 	{
-		return _strokeColor;
+		return strokeColor;
 	}
 
 	/**
@@ -412,9 +412,9 @@ public class RenderStyle
 	 *
 	 * @param   color   Color to use for strokes.
 	 */
-	public void setStrokeColor( final Color4 color )
+	public void setStrokeColor( Color4 color )
 	{
-		_strokeColor = color;
+		strokeColor = color;
 	}
 
 	/**
@@ -424,7 +424,7 @@ public class RenderStyle
 	 */
 	public float getStrokeWidth()
 	{
-		return _strokeWidth;
+		return strokeWidth;
 	}
 
 	/**
@@ -432,9 +432,9 @@ public class RenderStyle
 	 *
 	 * @param   width   Width of strokes.
 	 */
-	public void setStrokeWidth( final float width )
+	public void setStrokeWidth( float width )
 	{
-		_strokeWidth = width;
+		strokeWidth = width;
 	}
 
 	/**
@@ -445,7 +445,7 @@ public class RenderStyle
 	 */
 	public boolean isStrokeLightingEnabled()
 	{
-		return _strokeLightingEnabled;
+		return strokeLightingEnabled;
 	}
 
 	/**
@@ -453,9 +453,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable lighting for strokes.
 	 */
-	public void setStrokeLightingEnabled( final boolean enable )
+	public void setStrokeLightingEnabled( boolean enable )
 	{
-		_strokeLightingEnabled = enable;
+		strokeLightingEnabled = enable;
 	}
 
 	/**
@@ -466,7 +466,7 @@ public class RenderStyle
 	 */
 	public boolean isVertexEnabled()
 	{
-		return _vertexEnabled;
+		return vertexEnabled;
 	}
 
 	/**
@@ -474,9 +474,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable vertex rendering.
 	 */
-	public void setVertexEnabled( final boolean enable )
+	public void setVertexEnabled( boolean enable )
 	{
-		_vertexEnabled = enable;
+		vertexEnabled = enable;
 	}
 
 	/**
@@ -487,7 +487,7 @@ public class RenderStyle
 	 */
 	public Color4 getVertexColor()
 	{
-		return _vertexColor;
+		return vertexColor;
 	}
 
 	/**
@@ -495,9 +495,9 @@ public class RenderStyle
 	 *
 	 * @param   color   Color to use for vertices.
 	 */
-	public void setVertexColor( final Color4 color )
+	public void setVertexColor( Color4 color )
 	{
-		_vertexColor = color;
+		vertexColor = color;
 	}
 
 	/**
@@ -507,7 +507,7 @@ public class RenderStyle
 	 */
 	public boolean isVertexLightingEnabled()
 	{
-		return _vertexLightingEnabled;
+		return vertexLightingEnabled;
 	}
 
 	/**
@@ -515,9 +515,9 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable lighting for vertices.
 	 */
-	public void setVertexLightingEnabled( final boolean enable )
+	public void setVertexLightingEnabled( boolean enable )
 	{
-		_vertexLightingEnabled = enable;
+		vertexLightingEnabled = enable;
 	}
 
 	/**
@@ -527,7 +527,7 @@ public class RenderStyle
 	 */
 	public float getVertexSize()
 	{
-		return _vertexSize;
+		return vertexSize;
 	}
 
 	/**
@@ -535,9 +535,9 @@ public class RenderStyle
 	 *
 	 * @param   size    Size of vertices.
 	 */
-	public void setVertexSize( final float size )
+	public void setVertexSize( float size )
 	{
-		_vertexSize = size;
+		vertexSize = size;
 	}
 
 	/**
@@ -548,7 +548,7 @@ public class RenderStyle
 	 */
 	public boolean isBackfaceCullingEnabled()
 	{
-		return _backfaceCullingEnabled;
+		return backfaceCullingEnabled;
 	}
 
 	/**
@@ -556,54 +556,54 @@ public class RenderStyle
 	 *
 	 * @param   enable  Enable vs. disable culling of backfaces.
 	 */
-	public void setBackfaceCullingEnabled( final boolean enable )
+	public void setBackfaceCullingEnabled( boolean enable )
 	{
-		_backfaceCullingEnabled = enable;
+		backfaceCullingEnabled = enable;
 	}
 
 	@Override
-	public boolean equals( final Object o )
+	public boolean equals( Object o )
 	{
 		if ( this == o ) return true;
 		if ( !( o instanceof RenderStyle ) ) return false;
 
 		RenderStyle that = (RenderStyle)o;
 
-		if ( _backfaceCullingEnabled != that._backfaceCullingEnabled )
+		if ( backfaceCullingEnabled != that.backfaceCullingEnabled )
 			return false;
-		if ( _fillEnabled != that._fillEnabled ) return false;
-		if ( _fillLightingEnabled != that._fillLightingEnabled ) return false;
-		if ( Float.compare( that._extraAlpha, _extraAlpha ) != 0 )
+		if ( fillEnabled != that.fillEnabled ) return false;
+		if ( fillLightingEnabled != that.fillLightingEnabled ) return false;
+		if ( Float.compare( that.extraAlpha, extraAlpha ) != 0 )
 		{
 			return false;
 		}
-		if ( _materialEnabled != that._materialEnabled ) return false;
-		if ( _materialLightingEnabled != that._materialLightingEnabled )
+		if ( materialEnabled != that.materialEnabled ) return false;
+		if ( materialLightingEnabled != that.materialLightingEnabled )
 		{
 			return false;
 		}
-		if ( _strokeEnabled != that._strokeEnabled ) return false;
-		if ( _strokeLightingEnabled != that._strokeLightingEnabled )
+		if ( strokeEnabled != that.strokeEnabled ) return false;
+		if ( strokeLightingEnabled != that.strokeLightingEnabled )
 			return false;
-		if ( Float.compare( that._strokeWidth, _strokeWidth ) != 0 )
+		if ( Float.compare( that.strokeWidth, strokeWidth ) != 0 )
 			return false;
-		if ( _vertexEnabled != that._vertexEnabled ) return false;
-		if ( _vertexLightingEnabled != that._vertexLightingEnabled )
+		if ( vertexEnabled != that.vertexEnabled ) return false;
+		if ( vertexLightingEnabled != that.vertexLightingEnabled )
 			return false;
-		if ( Float.compare( that._vertexSize, _vertexSize ) != 0 ) return false;
-		if ( _fillColor != null ? !_fillColor.equals( that._fillColor ) : that._fillColor != null )
+		if ( Float.compare( that.vertexSize, vertexSize ) != 0 ) return false;
+		if ( fillColor != null ? !fillColor.equals( that.fillColor ) : that.fillColor != null )
 		{
 			return false;
 		}
-		if ( _appearanceOverride != null ? !_appearanceOverride.equals( that._appearanceOverride ) : that._appearanceOverride != null )
+		if ( appearanceOverride != null ? !appearanceOverride.equals( that.appearanceOverride ) : that.appearanceOverride != null )
 		{
 			return false;
 		}
-		if ( _strokeColor != null ? !_strokeColor.equals( that._strokeColor ) : that._strokeColor != null )
+		if ( strokeColor != null ? !strokeColor.equals( that.strokeColor ) : that.strokeColor != null )
 		{
 			return false;
 		}
-		if ( _vertexColor != null ? !_vertexColor.equals( that._vertexColor ) : that._vertexColor != null )
+		if ( vertexColor != null ? !vertexColor.equals( that.vertexColor ) : that.vertexColor != null )
 		{
 			return false;
 		}
@@ -614,22 +614,22 @@ public class RenderStyle
 	@Override
 	public int hashCode()
 	{
-		int result = ( _materialEnabled ? 1 : 0 );
-		result = 31 * result + ( _materialLightingEnabled ? 1 : 0 );
-		result = 31 * result + ( _appearanceOverride != null ? _appearanceOverride.hashCode() : 0 );
-		result = 31 * result + ( _extraAlpha != +0.0f ? Float.floatToIntBits( _extraAlpha ) : 0 );
-		result = 31 * result + ( _fillEnabled ? 1 : 0 );
-		result = 31 * result + ( _fillColor != null ? _fillColor.hashCode() : 0 );
-		result = 31 * result + ( _fillLightingEnabled ? 1 : 0 );
-		result = 31 * result + ( _strokeEnabled ? 1 : 0 );
-		result = 31 * result + ( _strokeColor != null ? _strokeColor.hashCode() : 0 );
-		result = 31 * result + ( _strokeWidth != +0.0f ? Float.floatToIntBits( _strokeWidth ) : 0 );
-		result = 31 * result + ( _strokeLightingEnabled ? 1 : 0 );
-		result = 31 * result + ( _vertexEnabled ? 1 : 0 );
-		result = 31 * result + ( _vertexColor != null ? _vertexColor.hashCode() : 0 );
-		result = 31 * result + ( _vertexSize != +0.0f ? Float.floatToIntBits( _vertexSize ) : 0 );
-		result = 31 * result + ( _vertexLightingEnabled ? 1 : 0 );
-		result = 31 * result + ( _backfaceCullingEnabled ? 1 : 0 );
+		int result = ( materialEnabled ? 1 : 0 );
+		result = 31 * result + ( materialLightingEnabled ? 1 : 0 );
+		result = 31 * result + ( appearanceOverride != null ? appearanceOverride.hashCode() : 0 );
+		result = 31 * result + ( extraAlpha != +0.0f ? Float.floatToIntBits( extraAlpha ) : 0 );
+		result = 31 * result + ( fillEnabled ? 1 : 0 );
+		result = 31 * result + ( fillColor != null ? fillColor.hashCode() : 0 );
+		result = 31 * result + ( fillLightingEnabled ? 1 : 0 );
+		result = 31 * result + ( strokeEnabled ? 1 : 0 );
+		result = 31 * result + ( strokeColor != null ? strokeColor.hashCode() : 0 );
+		result = 31 * result + ( strokeWidth != +0.0f ? Float.floatToIntBits( strokeWidth ) : 0 );
+		result = 31 * result + ( strokeLightingEnabled ? 1 : 0 );
+		result = 31 * result + ( vertexEnabled ? 1 : 0 );
+		result = 31 * result + ( vertexColor != null ? vertexColor.hashCode() : 0 );
+		result = 31 * result + ( vertexSize != +0.0f ? Float.floatToIntBits( vertexSize ) : 0 );
+		result = 31 * result + ( vertexLightingEnabled ? 1 : 0 );
+		result = 31 * result + ( backfaceCullingEnabled ? 1 : 0 );
 		return result;
 	}
 }

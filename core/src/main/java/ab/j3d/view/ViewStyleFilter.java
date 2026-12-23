@@ -31,7 +31,7 @@ public class ViewStyleFilter
 	implements RenderStyleFilter
 {
 	@Override
-	public RenderStyle applyFilter( final RenderStyle style , final Object context )
+	public RenderStyle applyFilter( RenderStyle style , Object context )
 	{
 		return ( context instanceof View3D ) ? createStyle( ( (View3D)context ).getRenderingPolicy() ) : style;
 	}
@@ -43,9 +43,9 @@ public class ViewStyleFilter
 	 *
 	 * @return  Render style.
 	 */
-	public static RenderStyle createStyle( final RenderingPolicy renderingPolicy )
+	public static RenderStyle createStyle( RenderingPolicy renderingPolicy )
 	{
-		final RenderStyle result;
+		RenderStyle result;
 
 		switch ( renderingPolicy )
 		{

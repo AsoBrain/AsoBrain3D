@@ -115,9 +115,9 @@ public class Matrix3D
 	 * @param nzz Z quotient for Z component.
 	 * @param nzo Translation of Z component.
 	 */
-	public Matrix3D( final double nxx, final double nxy, final double nxz, final double nxo,
-	                 final double nyx, final double nyy, final double nyz, final double nyo,
-	                 final double nzx, final double nzy, final double nzz, final double nzo )
+	public Matrix3D( double nxx, double nxy, double nxz, double nxo,
+	                 double nyx, double nyy, double nyz, double nyo,
+	                 double nzx, double nzy, double nzz, double nzo )
 	{
 		xx = nxx;
 		xy = nxy;
@@ -145,11 +145,11 @@ public class Matrix3D
 	 *
 	 * @return Cosine of angle.
 	 */
-	private static double degcos( final double deg )
+	private static double degcos( double deg )
 	{
-		final double result;
+		double result;
 
-		final int i = (int)deg;
+		int i = (int)deg;
 		//noinspection Duplicates
 		switch ( ( i == deg )  ? ( i % 360 ) : -1 )
 		{
@@ -200,11 +200,11 @@ public class Matrix3D
 	 *
 	 * @return Sine of angle.
 	 */
-	private static double degsin( final double deg )
+	private static double degsin( double deg )
 	{
-		final double result;
+		double result;
 
-		final int i = (int)deg;
+		int i = (int)deg;
 		//noinspection Duplicates
 		switch ( ( i == deg ) ? ( i % 360 ) : -1 )
 		{
@@ -257,7 +257,7 @@ public class Matrix3D
 	 */
 	@Contract( "null,_ -> null" )
 	@Nullable
-	public static Matrix3D getProperty( @Nullable final Properties properties, @NotNull final String name )
+	public static Matrix3D getProperty( @Nullable Properties properties, @NotNull String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -275,18 +275,18 @@ public class Matrix3D
 	 */
 	@Contract( "null,_,_ -> null; _,_,!null -> !null" )
 	@Nullable
-	public static Matrix3D getProperty( @Nullable final Properties properties, @NotNull final String name, @Nullable final Matrix3D defaultValue )
+	public static Matrix3D getProperty( @Nullable Properties properties, @NotNull String name, @Nullable Matrix3D defaultValue )
 	{
 		Matrix3D result = defaultValue;
 
-		final String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
+		String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
 		if ( stringValue != null )
 		{
 			try
 			{
 				result = fromString( stringValue );
 			}
-			catch ( final Exception e )
+			catch ( Exception e )
 			{
 				/* ignore errors => return default */
 			}
@@ -306,7 +306,7 @@ public class Matrix3D
 	 * @see GeometryTools#almostEqual
 	 */
 	@Contract( "null -> false" )
-	public boolean almostEquals( @Nullable final Matrix3D other )
+	public boolean almostEquals( @Nullable Matrix3D other )
 	{
 		//noinspection ObjectEquality
 		return ( other != null )
@@ -326,9 +326,9 @@ public class Matrix3D
 	}
 
 	@Override
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( other == this )
 		{
@@ -340,7 +340,7 @@ public class Matrix3D
 		}
 		else
 		{
-			final Matrix3D m = (Matrix3D)other;
+			Matrix3D m = (Matrix3D)other;
 
 			result = ( xx == m.xx ) && ( xy == m.xy ) && ( xz == m.xz ) && ( xo == m.xo )
 			         && ( yx == m.yx ) && ( yy == m.yy ) && ( yz == m.yz ) && ( yo == m.yo )
@@ -397,28 +397,28 @@ public class Matrix3D
 	 * @see #toString()
 	 */
 	@NotNull
-	public static Matrix3D fromString( @SuppressWarnings( "TypeMayBeWeakened" ) @NotNull final String value )
+	public static Matrix3D fromString( @SuppressWarnings( "TypeMayBeWeakened" ) @NotNull String value )
 	{
-		final String[] tokens = COMMA.split( value, 0 );
+		String[] tokens = COMMA.split( value, 0 );
 		if ( tokens.length != 12 )
 		{
 			throw new IllegalArgumentException( "tokens" );
 		}
 
-		final double xx = Double.parseDouble( tokens[ 0 ] );
-		final double xy = Double.parseDouble( tokens[ 1 ] );
-		final double xz = Double.parseDouble( tokens[ 2 ] );
-		final double xo = Double.parseDouble( tokens[ 3 ] );
+		double xx = Double.parseDouble( tokens[ 0 ] );
+		double xy = Double.parseDouble( tokens[ 1 ] );
+		double xz = Double.parseDouble( tokens[ 2 ] );
+		double xo = Double.parseDouble( tokens[ 3 ] );
 
-		final double yx = Double.parseDouble( tokens[ 4 ] );
-		final double yy = Double.parseDouble( tokens[ 5 ] );
-		final double yz = Double.parseDouble( tokens[ 6 ] );
-		final double yo = Double.parseDouble( tokens[ 7 ] );
+		double yx = Double.parseDouble( tokens[ 4 ] );
+		double yy = Double.parseDouble( tokens[ 5 ] );
+		double yz = Double.parseDouble( tokens[ 6 ] );
+		double yo = Double.parseDouble( tokens[ 7 ] );
 
-		final double zx = Double.parseDouble( tokens[ 8 ] );
-		final double zy = Double.parseDouble( tokens[ 9 ] );
-		final double zz = Double.parseDouble( tokens[ 10 ] );
-		final double zo = Double.parseDouble( tokens[ 11 ] );
+		double zx = Double.parseDouble( tokens[ 8 ] );
+		double zy = Double.parseDouble( tokens[ 9 ] );
+		double zz = Double.parseDouble( tokens[ 10 ] );
+		double zo = Double.parseDouble( tokens[ 11 ] );
 
 		return new Matrix3D( xx, xy, xz, xo,
 		                     yx, yy, yz, yo,
@@ -439,16 +439,16 @@ public class Matrix3D
 	 *
 	 * @return Transformation matrix.
 	 */
-	public static Matrix3D getTransform( final double rx, final double ry, final double rz, final double tx, final double ty, final double tz )
+	public static Matrix3D getTransform( double rx, double ry, double rz, double tx, double ty, double tz )
 	{
 		// FIXME: rx should be counter-clockwise!
 
-		final double ctX = degcos( rx );
-		final double stX = degsin( rx );
-		final double ctY = degcos( ry );
-		final double stY = degsin( ry );
-		final double ctZ = degcos( rz );
-		final double stZ = degsin( rz );
+		double ctX = degcos( rx );
+		double stX = degsin( rx );
+		double ctY = degcos( ry );
+		double stY = degsin( ry );
+		double ctZ = degcos( rz );
+		double stZ = degsin( rz );
 
 		return new Matrix3D(
 		/* xx */  ctZ * ctY - stZ * stX * stY,
@@ -488,7 +488,7 @@ public class Matrix3D
 	 * @throws IllegalArgumentException if the from and two points are too
 	 * close.
 	 */
-	public static Matrix3D getFromToTransform( final Vector3D from, final Vector3D to, final Vector3D upPrimary, final Vector3D upSecondary )
+	public static Matrix3D getFromToTransform( Vector3D from, Vector3D to, Vector3D upPrimary, Vector3D upSecondary )
 	{
 		if ( from.almostEquals( to ) )
 		{
@@ -502,7 +502,7 @@ public class Matrix3D
 		double zy = from.y - to.y;
 		double zz = from.z - to.z;
 
-		final double normalizeZ = 1.0 / Math.sqrt( zx * zx + zy * zy + zz * zz );
+		double normalizeZ = 1.0 / Math.sqrt( zx * zx + zy * zy + zz * zz );
 		zx *= normalizeZ;
 		zy *= normalizeZ;
 		zz *= normalizeZ;
@@ -513,7 +513,7 @@ public class Matrix3D
 		 * up-vector; use the primary up-vector otherwise.
 		 */
 		Vector3D up = upPrimary;
-		final double cos = up.x * zx + up.y * zy + up.z * zz;
+		double cos = up.x * zx + up.y * zy + up.z * zz;
 		if ( ( cos < -0.999 ) || ( cos > 0.999 ) )
 		{
 			up = upSecondary;
@@ -526,7 +526,7 @@ public class Matrix3D
 		double xy = up.z * zx - up.x * zz;
 		double xz = up.x * zy - up.y * zx;
 
-		final double normalizeX = 1.0 / Math.sqrt( xx * xx + xy * xy + xz * xz );
+		double normalizeX = 1.0 / Math.sqrt( xx * xx + xy * xy + xz * xz );
 		xx *= normalizeX;
 		xy *= normalizeX;
 		xz *= normalizeX;
@@ -534,9 +534,9 @@ public class Matrix3D
 		/*
 		 * Y-axis is perpendicular to the Z- and X-axis.
 		 */
-		final double yx = zy * xz - zz * xy;
-		final double yy = zz * xx - zx * xz;
-		final double yz = zx * xy - zy * xx;
+		double yx = zy * xz - zz * xy;
+		double yy = zz * xx - zx * xz;
+		double yz = zx * xy - zy * xx;
 
 		/*
 		 * Create matrix.
@@ -567,7 +567,7 @@ public class Matrix3D
 	 * @return Transformation matrix (translation set to 0-vector) to be used
 	 * for extrusion of 2D shapes.
 	 */
-	public static Matrix3D getPlaneTransform( final Vector3D origin, final Vector3D normal, final boolean rightHanded )
+	public static Matrix3D getPlaneTransform( Vector3D origin, Vector3D normal, boolean rightHanded )
 	{
 		return getPlaneTransform( origin.x, origin.y, origin.z, normal.x, normal.y, normal.z, rightHanded );
 	}
@@ -597,7 +597,7 @@ public class Matrix3D
 	 * @return Transformation matrix (translation set to 0-vector) to be used
 	 * for extrusion of 2D shapes.
 	 */
-	public static Matrix3D getPlaneTransform( final double originX, final double originY, final double originZ, final double normalX, final double normalY, final double normalZ, final boolean rightHanded )
+	public static Matrix3D getPlaneTransform( double originX, double originY, double originZ, double normalX, double normalY, double normalZ, boolean rightHanded )
 	{
 		/*
 		 * X-axis direction is perpendicular to the plane between the (local)
@@ -606,13 +606,13 @@ public class Matrix3D
 		 *
 		 * This will keep the local X-axis on the X/Y-plane as much as possible.
 		 */
-		final double xAxisX;
-		final double xAxisY;
-		final double xAxisZ;
+		double xAxisX;
+		double xAxisY;
+		double xAxisZ;
 
 		if ( ( normalZ > -0.9 ) && ( normalZ < 0.9 ) )
 		{
-			final double hyp = Math.hypot( normalX, normalY );
+			double hyp = Math.hypot( normalX, normalY );
 
 			xAxisX = rightHanded ? -normalY / hyp : normalY / hyp;
 			xAxisY = rightHanded ? normalX / hyp : -normalX / hyp;
@@ -620,7 +620,7 @@ public class Matrix3D
 		}
 		else
 		{
-			final double hyp = Math.hypot( normalX, normalZ );
+			double hyp = Math.hypot( normalX, normalZ );
 
 			xAxisX = rightHanded ? normalZ / hyp : -normalZ / hyp;
 			xAxisY = 0.0;
@@ -630,9 +630,9 @@ public class Matrix3D
 		/*
 		 * Y-axis can be derived simply from the calculated X- and Z-axis.
 		 */
-		final double yAxisX = normalY * xAxisZ - normalZ * xAxisY;
-		final double yAxisY = normalZ * xAxisX - normalX * xAxisZ;
-		final double yAxisZ = normalX * xAxisY - normalY * xAxisX;
+		double yAxisX = normalY * xAxisZ - normalZ * xAxisY;
+		double yAxisY = normalZ * xAxisX - normalX * xAxisZ;
+		double yAxisZ = normalX * xAxisY - normalY * xAxisX;
 
 		return new Matrix3D( xAxisX, yAxisX, normalX, originX,
 		                     xAxisY, yAxisY, normalY, originY,
@@ -647,9 +647,9 @@ public class Matrix3D
 	 */
 	public Matrix3D getRotation()
 	{
-		final double lx = Vector3D.length( xx, xy, xz );
-		final double ly = Vector3D.length( yx, yy, yz );
-		final double lz = Vector3D.length( zx, zy, zz );
+		double lx = Vector3D.length( xx, xy, xz );
+		double ly = Vector3D.length( yx, yy, yz );
+		double lz = Vector3D.length( zx, zy, zz );
 
 		return new Matrix3D( xx / lx, xy / lx, xz / lx, 0.0,
 		                     yx / ly, yy / ly, yz / ly, 0.0,
@@ -672,7 +672,7 @@ public class Matrix3D
 	 *
 	 * @return Transformation matrix with requested rotation.
 	 */
-	public static Matrix3D getRotationTransform( final Vector3D pivot, final Vector3D direction, final double thetaRad )
+	public static Matrix3D getRotationTransform( Vector3D pivot, Vector3D direction, double thetaRad )
 	{
 		return getRotationTransform( pivot.x, pivot.y, pivot.z, direction.x, direction.y, direction.z, thetaRad );
 	}
@@ -698,27 +698,27 @@ public class Matrix3D
 	 *
 	 * @return Transformation matrix with requested rotation.
 	 */
-	public static Matrix3D getRotationTransform( final double pivotX, final double pivotY, final double pivotZ, final double directionX, final double directionY, final double directionZ, final double thetaRad )
+	public static Matrix3D getRotationTransform( double pivotX, double pivotY, double pivotZ, double directionX, double directionY, double directionZ, double thetaRad )
 	{
-		final double cos = Math.cos( thetaRad );
-		final double sin = Math.sin( thetaRad );
+		double cos = Math.cos( thetaRad );
+		double sin = Math.sin( thetaRad );
 
-		final double t = ( 1.0 - cos );
-		final double tx = t * directionX;
-		final double ty = t * directionY;
-		final double tz = t * directionZ;
+		double t = ( 1.0 - cos );
+		double tx = t * directionX;
+		double ty = t * directionY;
+		double tz = t * directionZ;
 
-		final double xx = tx * directionX + cos;
-		final double xy = tx * directionY - sin * directionZ;
-		final double xz = tx * directionZ + sin * directionY;
+		double xx = tx * directionX + cos;
+		double xy = tx * directionY - sin * directionZ;
+		double xz = tx * directionZ + sin * directionY;
 
-		final double yx = ty * directionX + sin * directionZ;
-		final double yy = ty * directionY + cos;
-		final double yz = ty * directionZ - sin * directionX;
+		double yx = ty * directionX + sin * directionZ;
+		double yy = ty * directionY + cos;
+		double yz = ty * directionZ - sin * directionX;
 
-		final double zx = tz * directionX - sin * directionY;
-		final double zy = tz * directionY + sin * directionX;
-		final double zz = tz * directionZ + cos;
+		double zx = tz * directionX - sin * directionY;
+		double zy = tz * directionY + sin * directionX;
+		double zz = tz * directionZ + cos;
 
 		return new Matrix3D( xx, xy, xz, pivotX - xx * pivotX - xy * pivotY - xz * pivotZ,
 		                     yx, yy, yz, pivotY - yx * pivotX - yy * pivotY - yz * pivotZ,
@@ -733,7 +733,7 @@ public class Matrix3D
 	 *
 	 * @return Scaling matrix with the given factor.
 	 */
-	public static Matrix3D getScaleTransform( final double scale )
+	public static Matrix3D getScaleTransform( double scale )
 	{
 		return getScaleTransform( scale, scale, scale );
 	}
@@ -748,7 +748,7 @@ public class Matrix3D
 	 *
 	 * @return Scaling matrix with the given factor.
 	 */
-	public static Matrix3D getScaleTransform( final double x, final double y, final double z )
+	public static Matrix3D getScaleTransform( double x, double y, double z )
 	{
 		return new Matrix3D( x, 0.0, 0.0, 0.0,
 		                     0.0, y, 0.0, 0.0,
@@ -848,7 +848,7 @@ public class Matrix3D
 	 *
 	 * @return new Matrix3D with translation
 	 */
-	public Matrix3D minus( final Vector3D vector )
+	public Matrix3D minus( Vector3D vector )
 	{
 		return minus( vector.x, vector.y, vector.z );
 	}
@@ -862,7 +862,7 @@ public class Matrix3D
 	 *
 	 * @return new Matrix3D with translation
 	 */
-	public Matrix3D minus( final double x, final double y, final double z )
+	public Matrix3D minus( double x, double y, double z )
 	{
 		return ( ( x == 0.0 ) && ( y == 0.0 ) && ( z == 0.0 ) )
 		       ? this
@@ -876,7 +876,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting matrix (premultiplied: result = other * this).
 	 */
-	public Matrix3D multiply( final Matrix3D other )
+	public Matrix3D multiply( Matrix3D other )
 	{
 		return multiply( this, other );
 	}
@@ -889,7 +889,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting matrix (premultiplied: result = m2 * m1).
 	 */
-	public static Matrix3D multiply( final Matrix3D m1, final Matrix3D m2 )
+	public static Matrix3D multiply( Matrix3D m1, Matrix3D m2 )
 	{
 		return multiply( m1.xx, m1.xy, m1.xz, m1.xo,
 		                 m1.yx, m1.yy, m1.yz, m1.yo,
@@ -919,10 +919,10 @@ public class Matrix3D
 	 * @return Resulting matrix (premultiplied: result = m2 * m1).
 	 */
 	public static Matrix3D multiply(
-	final double xx1, final double xy1, final double xz1, final double xo1,
-	final double yx1, final double yy1, final double yz1, final double yo1,
-	final double zx1, final double zy1, final double zz1, final double zo1,
-	final Matrix3D m2 )
+	double xx1, double xy1, double xz1, double xo1,
+	double yx1, double yy1, double yz1, double yo1,
+	double zx1, double zy1, double zz1, double zo1,
+	Matrix3D m2 )
 	{
 		return multiply( xx1, xy1, xz1, xo1,
 		                 yx1, yy1, yz1, yo1,
@@ -952,10 +952,10 @@ public class Matrix3D
 	 * @return Resulting matrix (premultiplied: result = m2 * m1).
 	 */
 	public static Matrix3D multiply(
-	final Matrix3D m1,
-	final double xx2, final double xy2, final double xz2, final double xo2,
-	final double yx2, final double yy2, final double yz2, final double yo2,
-	final double zx2, final double zy2, final double zz2, final double zo2 )
+	Matrix3D m1,
+	double xx2, double xy2, double xz2, double xo2,
+	double yx2, double yy2, double yz2, double yo2,
+	double zx2, double zy2, double zz2, double zo2 )
 	{
 		return multiply( m1.xx, m1.xy, m1.xz, m1.xo,
 		                 m1.yx, m1.yy, m1.yz, m1.yo,
@@ -996,12 +996,12 @@ public class Matrix3D
 	 * @return Resulting matrix (premultiplied: result = m2 * m1).
 	 */
 	public static Matrix3D multiply(
-	final double xx1, final double xy1, final double xz1, final double xo1,
-	final double yx1, final double yy1, final double yz1, final double yo1,
-	final double zx1, final double zy1, final double zz1, final double zo1,
-	final double xx2, final double xy2, final double xz2, final double xo2,
-	final double yx2, final double yy2, final double yz2, final double yo2,
-	final double zx2, final double zy2, final double zz2, final double zo2 )
+	double xx1, double xy1, double xz1, double xo1,
+	double yx1, double yy1, double yz1, double yo1,
+	double zx1, double zy1, double zz1, double zo1,
+	double xx2, double xy2, double xz2, double xo2,
+	double yx2, double yy2, double yz2, double yo2,
+	double zx2, double zy2, double zz2, double zo2 )
 	{
 		return new Matrix3D( xx1 * xx2 + yx1 * xy2 + zx1 * xz2,
 		                     xy1 * xx2 + yy1 * xy2 + zy1 * xz2,
@@ -1037,9 +1037,9 @@ public class Matrix3D
 	 * @return Resulting matrix (premultiplied: result = other * this).
 	 */
 	public Matrix3D multiply(
-	final double otherXX, final double otherXY, final double otherXZ, final double otherXO,
-	final double otherYX, final double otherYY, final double otherYZ, final double otherYO,
-	final double otherZX, final double otherZY, final double otherZZ, final double otherZO )
+	double otherXX, double otherXY, double otherXZ, double otherXO,
+	double otherYX, double otherYY, double otherYZ, double otherYO,
+	double otherZX, double otherZY, double otherZZ, double otherZO )
 	{
 		return multiply( xx, xy, xz, xo,
 		                 yx, yy, yz, yo,
@@ -1057,7 +1057,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting matrix (premultiplied: result = other<sup>-1</sup> * this).
 	 */
-	public Matrix3D multiplyInverse( final Matrix3D other )
+	public Matrix3D multiplyInverse( Matrix3D other )
 	{
 		return multiply( xx, xy, xz, xo,
 		                 yx, yy, yz, yo,
@@ -1074,7 +1074,7 @@ public class Matrix3D
 	 *
 	 * @return new Matrix3D with translation
 	 */
-	public Matrix3D plus( final Vector3D vector )
+	public Matrix3D plus( Vector3D vector )
 	{
 		return plus( vector.x, vector.y, vector.z );
 	}
@@ -1088,7 +1088,7 @@ public class Matrix3D
 	 *
 	 * @return new Matrix3D with translation
 	 */
-	public Matrix3D plus( final double x, final double y, final double z )
+	public Matrix3D plus( double x, double y, double z )
 	{
 		return ( x == 0.0 && y == 0.0 && z == 0.0 )
 		       ? this
@@ -1111,9 +1111,9 @@ public class Matrix3D
 	 *
 	 * @return Rotated matrix.
 	 */
-	public Matrix3D rotateX( final double thetaRad )
+	public Matrix3D rotateX( double thetaRad )
 	{
-		final Matrix3D result;
+		Matrix3D result;
 
 		//noinspection Duplicates
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
@@ -1122,8 +1122,8 @@ public class Matrix3D
 		}
 		else
 		{
-			final double cos = Math.cos( thetaRad );
-			final double sin = Math.sin( thetaRad );
+			double cos = Math.cos( thetaRad );
+			double sin = Math.sin( thetaRad );
 
 			result = new Matrix3D( xx, xy, xz, xo,
 			                       cos * yx - sin * zx, cos * yy - sin * zy, cos * yz - sin * zz, cos * yo - sin * zo,
@@ -1149,9 +1149,9 @@ public class Matrix3D
 	 *
 	 * @return Rotated matrix.
 	 */
-	public Matrix3D rotateY( final double thetaRad )
+	public Matrix3D rotateY( double thetaRad )
 	{
-		final Matrix3D result;
+		Matrix3D result;
 
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
 		{
@@ -1159,8 +1159,8 @@ public class Matrix3D
 		}
 		else
 		{
-			final double cos = Math.cos( thetaRad );
-			final double sin = Math.sin( thetaRad );
+			double cos = Math.cos( thetaRad );
+			double sin = Math.sin( thetaRad );
 
 			result = new Matrix3D( cos * xx + zx * sin, cos * xy + zy * sin, cos * xz + zz * sin, cos * xo + zo * sin,
 			                       yx, yy, yz, yo,
@@ -1186,9 +1186,9 @@ public class Matrix3D
 	 *
 	 * @return Rotated matrix.
 	 */
-	public Matrix3D rotateZ( final double thetaRad )
+	public Matrix3D rotateZ( double thetaRad )
 	{
-		final Matrix3D result;
+		Matrix3D result;
 
 		//noinspection Duplicates
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
@@ -1197,8 +1197,8 @@ public class Matrix3D
 		}
 		else
 		{
-			final double cos = Math.cos( thetaRad );
-			final double sin = Math.sin( thetaRad );
+			double cos = Math.cos( thetaRad );
+			double sin = Math.sin( thetaRad );
 
 			result = new Matrix3D( cos * xx - sin * yx, cos * xy - sin * yy, cos * xz - sin * yz, cos * xo - sin * yo,
 			                       sin * xx + cos * yx, sin * xy + cos * yy, sin * xz + cos * yz, sin * xo + cos * yo,
@@ -1226,22 +1226,22 @@ public class Matrix3D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Matrix3D set( final double nxx, final double nxy, final double nxz, final double nxo,
-	                     final double nyx, final double nyy, final double nyz, final double nyo,
-	                     final double nzx, final double nzy, final double nzz, final double nzo )
+	public Matrix3D set( double nxx, double nxy, double nxz, double nxo,
+	                     double nyx, double nyy, double nyz, double nyo,
+	                     double nzx, double nzy, double nzz, double nzo )
 	{
-		final double lxx = Double.isNaN( nxx ) ? xx : nxx;
-		final double lxy = Double.isNaN( nxy ) ? xy : nxy;
-		final double lxz = Double.isNaN( nxz ) ? xz : nxz;
-		final double lxo = Double.isNaN( nxo ) ? xo : nxo;
-		final double lyx = Double.isNaN( nyx ) ? yx : nyx;
-		final double lyy = Double.isNaN( nyy ) ? yy : nyy;
-		final double lyz = Double.isNaN( nyz ) ? yz : nyz;
-		final double lyo = Double.isNaN( nyo ) ? yo : nyo;
-		final double lzx = Double.isNaN( nzx ) ? zx : nzx;
-		final double lzy = Double.isNaN( nzy ) ? zy : nzy;
-		final double lzz = Double.isNaN( nzz ) ? zz : nzz;
-		final double lzo = Double.isNaN( nzo ) ? zo : nzo;
+		double lxx = Double.isNaN( nxx ) ? xx : nxx;
+		double lxy = Double.isNaN( nxy ) ? xy : nxy;
+		double lxz = Double.isNaN( nxz ) ? xz : nxz;
+		double lxo = Double.isNaN( nxo ) ? xo : nxo;
+		double lyx = Double.isNaN( nyx ) ? yx : nyx;
+		double lyy = Double.isNaN( nyy ) ? yy : nyy;
+		double lyz = Double.isNaN( nyz ) ? yz : nyz;
+		double lyo = Double.isNaN( nyo ) ? yo : nyo;
+		double lzx = Double.isNaN( nzx ) ? zx : nzx;
+		double lzy = Double.isNaN( nzy ) ? zy : nzy;
+		double lzz = Double.isNaN( nzz ) ? zz : nzz;
+		double lzo = Double.isNaN( nzo ) ? zo : nzo;
 
 		return ( lxx == xx && lxy == xy && lxz == xz && lxo == xo &&
 		         lyx == yx && lyy == yy && lyz == yz && lyo == yo &&
@@ -1259,7 +1259,7 @@ public class Matrix3D
 	 *
 	 * @return This matrix scaled  with the given factor.
 	 */
-	public Matrix3D scale( final double scale )
+	public Matrix3D scale( double scale )
 	{
 		return scale( scale, scale, scale );
 	}
@@ -1273,7 +1273,7 @@ public class Matrix3D
 	 *
 	 * @return This matrix scaled  with the given factors.
 	 */
-	public Matrix3D scale( final double x, final double y, final double z )
+	public Matrix3D scale( double x, double y, double z )
 	{
 		return new Matrix3D( x * xx, x * xy, x * xz, x * xo, y * yx, y * yy, y * yz, y * yo, z * zx, z * zy, z * zz, z * zo );
 	}
@@ -1297,7 +1297,7 @@ public class Matrix3D
 	 *
 	 * @return Translation matrix.
 	 */
-	public static Matrix3D getTranslation( final double x, final double y, final double z )
+	public static Matrix3D getTranslation( double x, double y, double z )
 	{
 		return ( ( x == 0.0 ) && ( y == 0.0 ) && ( z == 0.0 ) ) ? IDENTITY : new Matrix3D( 1.0, 0.0, 0.0, x, 0.0, 1.0, 0.0, y, 0.0, 0.0, 1.0, z );
 	}
@@ -1309,7 +1309,7 @@ public class Matrix3D
 	 *
 	 * @return Translation matrix.
 	 */
-	public static Matrix3D getTranslation( final Vector3D translation )
+	public static Matrix3D getTranslation( Vector3D translation )
 	{
 		return getTranslation( translation.getX(), translation.getY(), translation.getZ() );
 	}
@@ -1321,7 +1321,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting matrix.
 	 */
-	public Matrix3D setTranslation( final Vector3D vector )
+	public Matrix3D setTranslation( Vector3D vector )
 	{
 		return setTranslation( vector.x, vector.y, vector.z );
 	}
@@ -1335,7 +1335,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting matrix.
 	 */
-	public Matrix3D setTranslation( final double x, final double y, final double z )
+	public Matrix3D setTranslation( double x, double y, double z )
 	{
 		return new Matrix3D( xx, xy, xz, x, yx, yy, yz, y, zx, zy, zz, z );
 	}
@@ -1372,7 +1372,7 @@ public class Matrix3D
 	 *
 	 * @return Human-readable representation of Matrix3D object.
 	 */
-	public static String toFriendlyString( final Matrix3D m )
+	public static String toFriendlyString( Matrix3D m )
 	{
 		return toFriendlyString( m, "\n\t\t\t", "\n\t\t\t" );
 	}
@@ -1387,11 +1387,11 @@ public class Matrix3D
 	 *
 	 * @return Human-readable representation of Matrix3D object.
 	 */
-	public static String toFriendlyString( final Matrix3D m, final String prefix, final String infix )
+	public static String toFriendlyString( Matrix3D m, String prefix, String infix )
 	{
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		//noinspection IOResourceOpenedButNotSafelyClosed
-		final Formatter formatter = new Formatter( sb, null );
+		var formatter = new Formatter( sb, null );
 		sb.append( prefix );
 		formatter.format( "[ %5.2f, %5.2f, %5.2f, %7.1f ]", m.xx, m.xy, m.xz, m.xo );
 		sb.append( infix );
@@ -1408,7 +1408,7 @@ public class Matrix3D
 	 */
 	public String toShortFriendlyString()
 	{
-		final NumberFormat nf = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat nf = NumberFormat.getNumberInstance( Locale.US );
 		nf.setMinimumFractionDigits( 1 );
 		nf.setMaximumFractionDigits( 1 );
 		nf.setGroupingUsed( false );
@@ -1424,7 +1424,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D transform( final Vector3D vector )
+	public Vector3D transform( Vector3D vector )
 	{
 		return new Vector3D( vector.x * xx + vector.y * xy + vector.z * xz + xo,
 		                     vector.x * yx + vector.y * yy + vector.z * yz + yo,
@@ -1440,7 +1440,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D transform( final double x, final double y, final double z )
+	public Vector3D transform( double x, double y, double z )
 	{
 		return new Vector3D( x * xx + y * xy + z * xz + xo,
 		                     x * yx + y * yy + z * yz + yo,
@@ -1462,31 +1462,31 @@ public class Matrix3D
 	 * @see #transform(double, double, double)
 	 * @see #transform(Vector3D)
 	 */
-	public double[] transform( final double[] source, final double[] dest, final int pointCount )
+	public double[] transform( double[] source, double[] dest, int pointCount )
 	{
 		double[] result = dest;
 
 		//noinspection ArrayEquality,ObjectEquality
 		if ( ( source != dest ) || ( this != IDENTITY ) )
 		{
-			final int resultLength = pointCount * 3;
+			int resultLength = pointCount * 3;
 			if ( ( result == null ) || ( resultLength > result.length ) )
 			{
 				result = new double[ resultLength ];
 			}
 
-			final double lxx = xx;
-			final double lxy = xy;
-			final double lxz = xz;
-			final double lyx = yx;
-			final double lyy = yy;
-			final double lyz = yz;
-			final double lzx = zx;
-			final double lzy = zy;
-			final double lzz = zz;
-			final double lxo = xo;
-			final double lyo = yo;
-			final double lzo = zo;
+			double lxx = xx;
+			double lxy = xy;
+			double lxz = xz;
+			double lyx = yx;
+			double lyy = yy;
+			double lyz = yz;
+			double lzx = zx;
+			double lzy = zy;
+			double lzz = zz;
+			double lxo = xo;
+			double lyo = yo;
+			double lzo = zo;
 
 			/*
 			 * Perform rotate, translate, or copy only if possible.
@@ -1518,9 +1518,9 @@ public class Matrix3D
 				//noinspection Duplicates
 				for ( int i = 0; i < resultLength; i += 3 )
 				{
-					final double x = source[ i ];
-					final double y = source[ i + 1 ];
-					final double z = source[ i + 2 ];
+					double x = source[ i ];
+					double y = source[ i + 1 ];
+					double z = source[ i + 2 ];
 
 					result[ i ] = x * lxx + y * lxy + z * lxz + lxo;
 					result[ i + 1 ] = x * lyx + y * lyy + z * lyz + lyo;
@@ -1539,7 +1539,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double transformX( final Vector3D vector )
+	public double transformX( Vector3D vector )
 	{
 		return transformX( vector.x, vector.y, vector.z );
 	}
@@ -1553,7 +1553,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double transformX( final double x, final double y, final double z )
+	public double transformX( double x, double y, double z )
 	{
 		return x * xx + y * xy + z * xz + xo;
 	}
@@ -1565,7 +1565,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double transformY( final Vector3D vector )
+	public double transformY( Vector3D vector )
 	{
 		return transformY( vector.x, vector.y, vector.z );
 	}
@@ -1579,7 +1579,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double transformY( final double x, final double y, final double z )
+	public double transformY( double x, double y, double z )
 	{
 		return x * yx + y * yy + z * yz + yo;
 	}
@@ -1591,7 +1591,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double transformZ( final Vector3D vector )
+	public double transformZ( Vector3D vector )
 	{
 		return transformZ( vector.x, vector.y, vector.z );
 	}
@@ -1605,7 +1605,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double transformZ( final double x, final double y, final double z )
+	public double transformZ( double x, double y, double z )
 	{
 		return x * zx + y * zy + z * zz + zo;
 	}
@@ -1617,7 +1617,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting box.
 	 */
-	public Bounds3D transform( final Bounds3D box )
+	public Bounds3D transform( Bounds3D box )
 	{
 		return new Bounds3D( transform( box.v1 ), transform( box.v2 ) );
 	}
@@ -1629,11 +1629,11 @@ public class Matrix3D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D inverseTransform( final Vector3D vector )
+	public Vector3D inverseTransform( Vector3D vector )
 	{
-		final double tx = vector.x - xo;
-		final double ty = vector.y - yo;
-		final double tz = vector.z - zo;
+		double tx = vector.x - xo;
+		double ty = vector.y - yo;
+		double tz = vector.z - zo;
 
 		return new Vector3D( tx * xx + ty * yx + tz * zx,
 		                     tx * xy + ty * yy + tz * zy,
@@ -1649,11 +1649,11 @@ public class Matrix3D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D inverseTransform( final double x, final double y, final double z )
+	public Vector3D inverseTransform( double x, double y, double z )
 	{
-		final double tz = z - zo;
-		final double ty = y - yo;
-		final double tx = x - xo;
+		double tz = z - zo;
+		double ty = y - yo;
+		double tx = x - xo;
 
 		return new Vector3D( tx * xx + ty * yx + tz * zx,
 		                     tx * xy + ty * yy + tz * zy,
@@ -1667,7 +1667,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double inverseTransformX( final Vector3D vector )
+	public double inverseTransformX( Vector3D vector )
 	{
 		return inverseTransformX( vector.x, vector.y, vector.z );
 	}
@@ -1681,7 +1681,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double inverseTransformX( final double x, final double y, final double z )
+	public double inverseTransformX( double x, double y, double z )
 	{
 		return ( x - xo ) * xx + ( y - yo ) * yx + ( z - zo ) * zx;
 	}
@@ -1693,7 +1693,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double inverseTransformY( final Vector3D vector )
+	public double inverseTransformY( Vector3D vector )
 	{
 		return inverseTransformY( vector.x, vector.y, vector.z );
 	}
@@ -1707,7 +1707,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double inverseTransformY( final double x, final double y, final double z )
+	public double inverseTransformY( double x, double y, double z )
 	{
 		return ( x - xo ) * xy + ( y - yo ) * yy + ( z - zo ) * zy;
 	}
@@ -1719,7 +1719,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double inverseTransformZ( final Vector3D vector )
+	public double inverseTransformZ( Vector3D vector )
 	{
 		return inverseTransformZ( vector.x, vector.y, vector.z );
 	}
@@ -1733,7 +1733,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double inverseTransformZ( final double x, final double y, final double z )
+	public double inverseTransformZ( double x, double y, double z )
 	{
 		return ( x - xo ) * xz + ( y - yo ) * yz + ( z - zo ) * zz;
 	}
@@ -1746,7 +1746,7 @@ public class Matrix3D
 	 *
 	 * @return Rotated vector.
 	 */
-	public Vector3D rotate( final Vector3D vector )
+	public Vector3D rotate( Vector3D vector )
 	{
 		return rotate( vector.x, vector.y, vector.z );
 	}
@@ -1761,7 +1761,7 @@ public class Matrix3D
 	 *
 	 * @return Rotated vector.
 	 */
-	public Vector3D rotate( final double x, final double y, final double z )
+	public Vector3D rotate( double x, double y, double z )
 	{
 		return new Vector3D( x * xx + y * xy + z * xz,
 		                     x * yx + y * yy + z * yz,
@@ -1784,28 +1784,28 @@ public class Matrix3D
 	 * @see #transform(double, double, double)
 	 * @see #transform(Vector3D)
 	 */
-	public double[] rotate( final double[] source, final double[] dest, final int vectorCount )
+	public double[] rotate( double[] source, double[] dest, int vectorCount )
 	{
 		double[] result = dest;
 
 		//noinspection ArrayEquality,ObjectEquality
 		if ( ( source != dest ) || ( this != IDENTITY ) )
 		{
-			final int resultLength = vectorCount * 3;
+			int resultLength = vectorCount * 3;
 			if ( ( result == null ) || ( resultLength > result.length ) )
 			{
 				result = new double[ resultLength ];
 			}
 
-			final double lxx = xx;
-			final double lxy = xy;
-			final double lxz = xz;
-			final double lyx = yx;
-			final double lyy = yy;
-			final double lyz = yz;
-			final double lzx = zx;
-			final double lzy = zy;
-			final double lzz = zz;
+			double lxx = xx;
+			double lxy = xy;
+			double lxz = xz;
+			double lyx = yx;
+			double lyy = yy;
+			double lyz = yz;
+			double lzx = zx;
+			double lzy = zy;
+			double lzz = zz;
 
 			if ( ( lxx == 1 ) && ( lyy == 1 ) && ( lzz == 1 ) &&
 			     ( lxy == 0 ) && ( lyx == 0 ) && ( lzx == 0 ) &&
@@ -1822,9 +1822,9 @@ public class Matrix3D
 				//noinspection Duplicates
 				for ( int resultIndex = 0; resultIndex < resultLength; resultIndex += 3 )
 				{
-					final double x = source[ resultIndex ];
-					final double y = source[ resultIndex + 1 ];
-					final double z = source[ resultIndex + 2 ];
+					double x = source[ resultIndex ];
+					double y = source[ resultIndex + 1 ];
+					double z = source[ resultIndex + 2 ];
 
 					result[ resultIndex ] = x * lxx + y * lxy + z * lxz;
 					result[ resultIndex + 1 ] = x * lyx + y * lyy + z * lyz;
@@ -1843,7 +1843,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double rotateX( final Vector3D vector )
+	public double rotateX( Vector3D vector )
 	{
 		return rotateX( vector.x, vector.y, vector.z );
 	}
@@ -1857,7 +1857,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double rotateX( final double x, final double y, final double z )
+	public double rotateX( double x, double y, double z )
 	{
 		return x * xx + y * xy + z * xz;
 	}
@@ -1869,7 +1869,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double rotateY( final Vector3D vector )
+	public double rotateY( Vector3D vector )
 	{
 		return rotateY( vector.x, vector.y, vector.z );
 	}
@@ -1883,7 +1883,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y coordinate.
 	 */
-	public double rotateY( final double x, final double y, final double z )
+	public double rotateY( double x, double y, double z )
 	{
 		return x * yx + y * yy + z * yz;
 	}
@@ -1895,7 +1895,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double rotateZ( final Vector3D vector )
+	public double rotateZ( Vector3D vector )
 	{
 		return rotateZ( vector.x, vector.y, vector.z );
 	}
@@ -1909,7 +1909,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z coordinate.
 	 */
-	public double rotateZ( final double x, final double y, final double z )
+	public double rotateZ( double x, double y, double z )
 	{
 		return x * zx + y * zy + z * zz;
 	}
@@ -1923,11 +1923,11 @@ public class Matrix3D
 	 *
 	 * @return Rotated vector.
 	 */
-	public Vector3D inverseRotate( final Vector3D vector )
+	public Vector3D inverseRotate( Vector3D vector )
 	{
-		final double x = vector.x;
-		final double y = vector.y;
-		final double z = vector.z;
+		double x = vector.x;
+		double y = vector.y;
+		double z = vector.z;
 
 		return new Vector3D( x * xx + y * yx + z * zx,
 		                     x * xy + y * yy + z * zy,
@@ -1945,7 +1945,7 @@ public class Matrix3D
 	 *
 	 * @return Rotated vector.
 	 */
-	public Vector3D inverseRotate( final double x, final double y, final double z )
+	public Vector3D inverseRotate( double x, double y, double z )
 	{
 		return new Vector3D( x * xx + y * yx + z * zx,
 		                     x * xy + y * yy + z * zy,
@@ -1960,7 +1960,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double inverseRotateX( final Vector3D vector )
+	public double inverseRotateX( Vector3D vector )
 	{
 		return vector.x * xx + vector.y * yx + vector.z * zx;
 	}
@@ -1975,7 +1975,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting X coordinate.
 	 */
-	public double inverseRotateX( final double x, final double y, final double z )
+	public double inverseRotateX( double x, double y, double z )
 	{
 		return x * xx + y * yx + z * zx;
 	}
@@ -1988,7 +1988,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y-coordinate.
 	 */
-	public double inverseRotateY( final Vector3D vector )
+	public double inverseRotateY( Vector3D vector )
 	{
 		return vector.x * xy + vector.y * yy + vector.z * zy;
 	}
@@ -2003,7 +2003,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Y-coordinate.
 	 */
-	public double inverseRotateY( final double x, final double y, final double z )
+	public double inverseRotateY( double x, double y, double z )
 	{
 		return x * xy + y * yy + z * zy;
 	}
@@ -2016,7 +2016,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z-coordinate.
 	 */
-	public double inverseRotateZ( final Vector3D vector )
+	public double inverseRotateZ( Vector3D vector )
 	{
 		return vector.x * xz + vector.y * yz + vector.z * zz;
 	}
@@ -2031,7 +2031,7 @@ public class Matrix3D
 	 *
 	 * @return Resulting Z-coordinate.
 	 */
-	public double inverseRotateZ( final double x, final double y, final double z )
+	public double inverseRotateZ( double x, double y, double z )
 	{
 		return x * xz + y * yz + z * zz;
 	}
@@ -2045,9 +2045,9 @@ public class Matrix3D
 	public boolean isRighthanded()
 	{
 		// cross product of x-axis and y-axis -> derived z-axis (righthanded)
-		final double crossX = yx * zy - zx * yy;
-		final double crossY = zx * xy - xx * zy;
-		final double crossZ = xx * yy - yx * xy;
+		double crossX = yx * zy - zx * yy;
+		double crossY = zx * xy - xx * zy;
+		double crossZ = xx * yy - yx * xy;
 
 		// z-axis and derived (righthanded) z-axis should have same direction
 		return ( Vector3D.dot( crossX, crossY, crossZ, xz, yz, zz ) > 0.0 );

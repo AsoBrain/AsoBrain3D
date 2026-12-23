@@ -50,29 +50,29 @@ public class Ab3dsFile
 	/**
 	 * The main entrance point of the model.
 	 */
-	private HierarchyChunk _main;
+	private HierarchyChunk main;
 
 	/**
 	 * Maps material names of the last loaded model to appearances.
 	 *
 	 * This is only valid for the last time {@link #createModel} was called.
 	 */
-	private Map<String, Appearance> _appearancesByName = Collections.emptyMap();
+	private Map<String, Appearance> appearancesByName = Collections.emptyMap();
 
 	/**
 	 * Maps material names of the last loaded model to 3DS material chunks.
 	 *
 	 * This is only valid for the last time {@link #createModel} was called.
 	 */
-	private Map<String, Ab3dsMaterial> _materialsByName = Collections.emptyMap();
+	private Map<String, Ab3dsMaterial> materialsByName = Collections.emptyMap();
 
 	/**
 	 * Creates a new 3DS file.
 	 */
 	public Ab3dsFile()
 	{
-		_main = new HierarchyChunk( Chunk.MAIN3DS );
-		_main.add( new HierarchyChunk( Chunk.EDIT3DS ) );
+		main = new HierarchyChunk( Chunk.MAIN3DS );
+		main.add( new HierarchyChunk( Chunk.EDIT3DS ) );
 	}
 
 	/**
@@ -83,7 +83,7 @@ public class Ab3dsFile
 	@Nullable
 	public HierarchyChunk getEditChunk()
 	{
-		final HierarchyChunk mainChunk = getMainChunk();
+		HierarchyChunk mainChunk = getMainChunk();
 		return ( mainChunk == null ) ? null : (HierarchyChunk)mainChunk.getFirstChunkByID( Chunk.EDIT3DS );
 	}
 
@@ -95,7 +95,7 @@ public class Ab3dsFile
 	@Nullable
 	public HierarchyChunk getMainChunk()
 	{
-		return ( _main.getID() != Chunk.MAIN3DS ) ? null : _main;
+		return ( main.getID() != Chunk.MAIN3DS ) ? null : main;
 	}
 
 	/**
@@ -105,10 +105,10 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void load( @NotNull final File file )
+	public void load( @NotNull File file )
 	throws IOException
 	{
-		final FileInputStream fis = new FileInputStream( file );
+		var fis = new FileInputStream( file );
 		try
 		{
 			load( fis );
@@ -126,18 +126,18 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void load( @NotNull final InputStream in )
+	public void load( @NotNull InputStream in )
 	throws IOException
 	{
-		final Ab3dsInputStream is = new Ab3dsInputStream( in );
+		var is = new Ab3dsInputStream( in );
 
 		if ( DEBUG )
 		{
 			System.out.println( "Reading 3DS file." );
 		}
 
-		final HierarchyChunk main = new HierarchyChunk( is.readInt() );
-		_main = main;
+		var main = new HierarchyChunk( is.readInt() );
+		this.main = main;
 
 		if ( main.getID() != Chunk.MAIN3DS )
 		{
@@ -157,11 +157,11 @@ public class Ab3dsFile
 	 *
 	 * @param file File to save to.
 	 */
-	public void save( final File file )
+	public void save( File file )
 	{
 		try
 		{
-			final FileOutputStream fos = new FileOutputStream( file );
+			var fos = new FileOutputStream( file );
 			try
 			{
 				save( fos );
@@ -184,17 +184,17 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	private void save( @NotNull final OutputStream out )
+	private void save( @NotNull OutputStream out )
 	throws IOException
 	{
-		final Ab3dsOutputStream os = new Ab3dsOutputStream( out );
+		var os = new Ab3dsOutputStream( out );
 
 		if ( DEBUG )
 		{
 			System.out.println( "Writing 3DS file." );
 		}
 
-		_main.write( os );
+		main.write( os );
 
 		if ( DEBUG )
 		{
@@ -213,7 +213,7 @@ public class Ab3dsFile
 	@NotNull
 	public Node3D createModel()
 	{
-		final HierarchyChunk editChunk = getEditChunk();
+		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
 		{
 			throw new IllegalStateException( "No model loaded. (Missing edit chunk.)" );
@@ -223,13 +223,13 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		final Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		final Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<String, Appearance>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
 
-		for ( final Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
+		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
-			final Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
-			final String name = materialChunk.getName();
+			Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
+			String name = materialChunk.getName();
 			materialChunks.put( name, materialChunk );
 			materials.put( name, createAppearance( materialChunk ) );
 		}
@@ -247,9 +247,9 @@ public class Ab3dsFile
 	 * @throws IllegalStateException if no model is loaded.
 	 */
 	@NotNull
-	public Node3D createModel( @NotNull final File context )
+	public Node3D createModel( @NotNull File context )
 	{
-		final HierarchyChunk editChunk = getEditChunk();
+		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
 		{
 			throw new IllegalStateException( "No model loaded. (Missing edit chunk.)" );
@@ -259,18 +259,18 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		final Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		final Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<String, Appearance>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
 
-		for ( final Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
+		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
-			final Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
-			final String name = materialChunk.getName();
+			Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
+			String name = materialChunk.getName();
 			materialChunks.put( name, materialChunk );
 
-			final BasicAppearance appearance = createAppearance( materialChunk );
+			BasicAppearance appearance = createAppearance( materialChunk );
 
-			final TextureMap textureMap = materialChunk.getTexture1Map();
+			TextureMap textureMap = materialChunk.getTexture1Map();
 			if ( textureMap != null )
 			{
 				appearance.setColorMap( new BasicTextureMap( textureMap.getPath() ) );
@@ -292,9 +292,9 @@ public class Ab3dsFile
 	 * @throws IllegalStateException if no model is loaded.
 	 */
 	@NotNull
-	public Node3D createModel( @NotNull final ResourceLoader resourceLoader )
+	public Node3D createModel( @NotNull ResourceLoader resourceLoader )
 	{
-		final HierarchyChunk editChunk = getEditChunk();
+		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
 		{
 			throw new IllegalStateException( "No model loaded. (Missing edit chunk.)" );
@@ -304,18 +304,18 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		final Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		final Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<String, Appearance>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
 
-		for ( final Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
+		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
-			final Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
-			final String name = materialChunk.getName();
+			Ab3dsMaterial materialChunk = (Ab3dsMaterial)chunk;
+			String name = materialChunk.getName();
 			materialChunks.put( name, materialChunk );
 
-			final BasicAppearance appearance = createAppearance( materialChunk );
+			BasicAppearance appearance = createAppearance( materialChunk );
 
-			final TextureMap textureMap = materialChunk.getTexture1Map();
+			TextureMap textureMap = materialChunk.getTexture1Map();
 			if ( textureMap != null )
 			{
 				appearance.setColorMap( new BasicTextureMap( textureMap.getPath() ) );
@@ -335,7 +335,7 @@ public class Ab3dsFile
 	 */
 	public HierarchyChunk getMain()
 	{
-		return _main;
+		return main;
 	}
 
 	/**
@@ -347,7 +347,7 @@ public class Ab3dsFile
 	 */
 	public Map<String, Appearance> getAppearancesByName()
 	{
-		return Collections.unmodifiableMap( _appearancesByName );
+		return Collections.unmodifiableMap( appearancesByName );
 	}
 
 	/**
@@ -361,7 +361,7 @@ public class Ab3dsFile
 	 */
 	public Map<String, Ab3dsMaterial> getMaterialsByName()
 	{
-		return Collections.unmodifiableMap( _materialsByName );
+		return Collections.unmodifiableMap( materialsByName );
 	}
 
 	/**
@@ -372,17 +372,17 @@ public class Ab3dsFile
 	 *
 	 * @return Appearance.
 	 */
-	private static BasicAppearance createAppearance( @NotNull final Ab3dsMaterial materialChunk )
+	private static BasicAppearance createAppearance( @NotNull Ab3dsMaterial materialChunk )
 	{
-		final BasicAppearance appearance = new BasicAppearance();
+		var appearance = new BasicAppearance();
 
-		final Ab3dsRGB ambient = materialChunk.getAmbient();
+		Ab3dsRGB ambient = materialChunk.getAmbient();
 		appearance.setAmbientColor( new Color4f( ambient.getRed(), ambient.getGreen(), ambient.getBlue() ) );
 
-		final Ab3dsRGB diffuse = materialChunk.getDiffuse();
+		Ab3dsRGB diffuse = materialChunk.getDiffuse();
 		appearance.setDiffuseColor( new Color4f( diffuse.getRed(), diffuse.getGreen(), diffuse.getBlue(), 1.0f - materialChunk.getTransparency() ) );
 
-		final Ab3dsRGB specular = materialChunk.getSpecular();
+		Ab3dsRGB specular = materialChunk.getSpecular();
 		appearance.setSpecularColor( new Color4f( specular.getRed(), specular.getGreen(), specular.getBlue() ) );
 		appearance.setShininess( materialChunk.getShininess() );
 
@@ -400,43 +400,43 @@ public class Ab3dsFile
 	 * @throws IllegalStateException if no model is loaded.
 	 */
 	@NotNull
-	private Node3D createModel( @NotNull final Map<String, Appearance> materials, @NotNull final Map<String, Ab3dsMaterial> materialChunks )
+	private Node3D createModel( @NotNull Map<String, Appearance> materials, @NotNull Map<String, Ab3dsMaterial> materialChunks )
 	{
-		_appearancesByName = materials;
-		_materialsByName = materialChunks;
+		appearancesByName = materials;
+		materialsByName = materialChunks;
 
-		final Node3D result = new Node3D();
+		var result = new Node3D();
 
-		final HierarchyChunk editChunk = getEditChunk();
+		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
 		{
 			throw new IllegalStateException( "No model loaded. (Missing edit chunk.)" );
 		}
 
-		for ( final Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_OBJECT ) )
+		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_OBJECT ) )
 		{
-			final ObjectChunk objectChunk = (ObjectChunk)chunk;
-			for ( final Chunk meshChunk : objectChunk.getChunksByID( Chunk.OBJ_TRIMESH ) )
+			ObjectChunk objectChunk = (ObjectChunk)chunk;
+			for ( Chunk meshChunk : objectChunk.getChunksByID( Chunk.OBJ_TRIMESH ) )
 			{
-				final HierarchyChunk hierarchyChunk = (HierarchyChunk)meshChunk;
+				HierarchyChunk hierarchyChunk = (HierarchyChunk)meshChunk;
 
-				final FaceList faceList = (FaceList)hierarchyChunk.getFirstChunkByID( Chunk.TRI_FACEL1 );
-				final VertexList vertexList = (VertexList)hierarchyChunk.getFirstChunkByID( Chunk.TRI_VERTEXLIST );
+				FaceList faceList = (FaceList)hierarchyChunk.getFirstChunkByID( Chunk.TRI_FACEL1 );
+				VertexList vertexList = (VertexList)hierarchyChunk.getFirstChunkByID( Chunk.TRI_VERTEXLIST );
 
 				if ( ( faceList != null ) && ( vertexList != null ) )
 				{
 					/*
 					 * Map materials by face.
 					 */
-					final List<Chunk> faceMaterialChunks = faceList.getChunksByID( Chunk.TRI_MATERIAL );
-					final List<Appearance> appearanceByFace = new ArrayList<Appearance>( Collections.nCopies( faceList.getFaceCount(), (Appearance)null ) );
-					final List<Ab3dsMaterial> materialChunkByFace = new ArrayList<Ab3dsMaterial>( Collections.nCopies( faceList.getFaceCount(), (Ab3dsMaterial)null ) );
-					for ( final Chunk faceMaterialChunk : faceMaterialChunks )
+					List<Chunk> faceMaterialChunks = faceList.getChunksByID( Chunk.TRI_MATERIAL );
+					List<Appearance> appearanceByFace = new ArrayList<Appearance>( Collections.nCopies( faceList.getFaceCount(), (Appearance)null ) );
+					List<Ab3dsMaterial> materialChunkByFace = new ArrayList<Ab3dsMaterial>( Collections.nCopies( faceList.getFaceCount(), (Ab3dsMaterial)null ) );
+					for ( Chunk faceMaterialChunk : faceMaterialChunks )
 					{
-						final FaceList.FaceMaterial faceMaterial = (FaceList.FaceMaterial)faceMaterialChunk;
-						final Appearance appearance = materials.get( faceMaterial.name );
-						final Ab3dsMaterial materialChunk = materialChunks.get( faceMaterial.name );
-						for ( final int face : faceMaterial.faces )
+						FaceList.FaceMaterial faceMaterial = (FaceList.FaceMaterial)faceMaterialChunk;
+						Appearance appearance = materials.get( faceMaterial.name );
+						Ab3dsMaterial materialChunk = materialChunks.get( faceMaterial.name );
+						for ( int face : faceMaterial.faces )
 						{
 							appearanceByFace.set( face, appearance );
 							materialChunkByFace.set( face, materialChunk );
@@ -447,14 +447,14 @@ public class Ab3dsFile
 					 * Prepare information needed to calculate vertex normals
 					 * based on smoothing groups.
 					 */
-					final List<List<Integer>> facesByVertex = new ArrayList<List<Integer>>( Collections.nCopies( vertexList.getVertexCount(), (List<Integer>)null ) );
-					final List<Vector3D> faceNormals = new ArrayList<Vector3D>( faceList.getFaceCount() );
+					List<List<Integer>> facesByVertex = new ArrayList<List<Integer>>( Collections.nCopies( vertexList.getVertexCount(), (List<Integer>)null ) );
+					List<Vector3D> faceNormals = new ArrayList<Vector3D>( faceList.getFaceCount() );
 					for ( int faceIndex = 0; faceIndex < faceList.getFaceCount(); faceIndex++ )
 					{
-						final FaceList.Triangle face = faceList.getFace( faceIndex );
+						FaceList.Triangle face = faceList.getFace( faceIndex );
 						for ( int faceVertexIndex = 1; faceVertexIndex <= 3; faceVertexIndex++ )
 						{
-							final int objectVertexIndex = face.getVertex( faceVertexIndex );
+							int objectVertexIndex = face.getVertex( faceVertexIndex );
 							List<Integer> faces = facesByVertex.get( objectVertexIndex );
 							if ( faces == null )
 							{
@@ -464,32 +464,32 @@ public class Ab3dsFile
 							faces.add( Integer.valueOf( faceIndex ) );
 						}
 
-						final Vector3D v1 = vertexList.getVertex( face.getVertex( 1 ) );
-						final Vector3D v2 = vertexList.getVertex( face.getVertex( 2 ) );
-						final Vector3D v3 = vertexList.getVertex( face.getVertex( 3 ) );
+						Vector3D v1 = vertexList.getVertex( face.getVertex( 1 ) );
+						Vector3D v2 = vertexList.getVertex( face.getVertex( 2 ) );
+						Vector3D v3 = vertexList.getVertex( face.getVertex( 3 ) );
 
-						final Vector3D normal = Vector3D.cross( v2.minus( v1 ), v3.minus( v1 ) );
+						Vector3D normal = Vector3D.cross( v2.minus( v1 ), v3.minus( v1 ) );
 						faceNormals.add( normal.normalize() );
 					}
 
 					/*
 					 * Build geometry.
 					 */
-					final Object3DBuilder builder = new Object3DBuilder();
+					var builder = new Object3DBuilder();
 
-					final SmoothingGroups smoothingGroups = (SmoothingGroups)faceList.getFirstChunkByID( Chunk.TRI_SMOOTH );
-					final MappingCoordinates mappingCoordinates = (MappingCoordinates)hierarchyChunk.getFirstChunkByID( Chunk.TRI_MAP_COORDS );
+					SmoothingGroups smoothingGroups = (SmoothingGroups)faceList.getFirstChunkByID( Chunk.TRI_SMOOTH );
+					MappingCoordinates mappingCoordinates = (MappingCoordinates)hierarchyChunk.getFirstChunkByID( Chunk.TRI_MAP_COORDS );
 					// TODO: Support standard mappings. (e.g. spherical)
 //					final StandardMapping standardMapping = (StandardMapping)hierarchyChunk.getFirstChunkByID( Chunk.TRI_MAP_STAND );
 
 					for ( int faceIndex = 0; faceIndex < faceList.getFaceCount(); faceIndex++ )
 					{
-						final FaceList.Triangle face = faceList.getFace( faceIndex );
+						FaceList.Triangle face = faceList.getFace( faceIndex );
 
-						final List<Vertex3D> vertices = new ArrayList<Vertex3D>( 3 );
+						List<Vertex3D> vertices = new ArrayList<Vertex3D>( 3 );
 						for ( int faceVertexIndex = 1; faceVertexIndex <= 3; faceVertexIndex++ )
 						{
-							final int objectVertexIndex = face.getVertex( faceVertexIndex );
+							int objectVertexIndex = face.getVertex( faceVertexIndex );
 
 							/*
 							 * Calculate vertex normal based on smoothing groups.
@@ -515,9 +515,9 @@ public class Ab3dsFile
 									do
 									{
 										smoothingGroupBefore = smoothingGroup;
-										for ( final int otherFaceIndex : facesByVertex.get( objectVertexIndex ) )
+										for ( int otherFaceIndex : facesByVertex.get( objectVertexIndex ) )
 										{
-											final int otherGroup = smoothingGroups.getSmoothingGroup( otherFaceIndex );
+											int otherGroup = smoothingGroups.getSmoothingGroup( otherFaceIndex );
 											if ( ( smoothingGroup & otherGroup ) != 0 )
 											{
 												smoothingGroup |= otherGroup;
@@ -529,14 +529,14 @@ public class Ab3dsFile
 									/*
 									 * Calculate normal based on smoothing groups.
 									 */
-									for ( final int otherFaceIndex : facesByVertex.get( objectVertexIndex ) )
+									for ( int otherFaceIndex : facesByVertex.get( objectVertexIndex ) )
 									{
 										if ( otherFaceIndex != faceIndex )
 										{
-											final int otherGroup = smoothingGroups.getSmoothingGroup( otherFaceIndex );
+											int otherGroup = smoothingGroups.getSmoothingGroup( otherFaceIndex );
 											if ( ( smoothingGroup & otherGroup ) != 0 )
 											{
-												final Vector3D otherNormal = faceNormals.get( otherFaceIndex );
+												Vector3D otherNormal = faceNormals.get( otherFaceIndex );
 												normalX += otherNormal.x;
 												normalY += otherNormal.y;
 												normalZ += otherNormal.z;
@@ -551,31 +551,31 @@ public class Ab3dsFile
 								}
 							}
 
-							final Vector3D vertexCoordinate = vertexList.getVertex( objectVertexIndex );
-							final float colorMapU = ( mappingCoordinates == null ) ? Float.NaN : mappingCoordinates.getMapU( objectVertexIndex );
-							final float colorMapV = ( mappingCoordinates == null ) ? Float.NaN : mappingCoordinates.getMapV( objectVertexIndex );
+							Vector3D vertexCoordinate = vertexList.getVertex( objectVertexIndex );
+							float colorMapU = ( mappingCoordinates == null ) ? Float.NaN : mappingCoordinates.getMapU( objectVertexIndex );
+							float colorMapV = ( mappingCoordinates == null ) ? Float.NaN : mappingCoordinates.getMapV( objectVertexIndex );
 
-							final Vertex3D vertex = new Vertex3D( vertexCoordinate, objectVertexIndex, colorMapU, colorMapV );
+							var vertex = new Vertex3D( vertexCoordinate, objectVertexIndex, colorMapU, colorMapV );
 							vertex.setNormal( vertexNormal );
 							vertices.add( vertex );
 						}
 
-						final Ab3dsMaterial materialChunk = materialChunkByFace.get( faceIndex );
+						Ab3dsMaterial materialChunk = materialChunkByFace.get( faceIndex );
 
-						final Appearance appearance = appearanceByFace.get( faceIndex );
-						final boolean twoSided = ( materialChunk != null ) && materialChunk.isTwoSided();
+						Appearance appearance = appearanceByFace.get( faceIndex );
+						boolean twoSided = ( materialChunk != null ) && materialChunk.isTwoSided();
 
 						builder.addFace( vertices, CCW_TRIANGLE_TESSELLATION, appearance, false, twoSided );
 					}
 
-					final Collection<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( vertexList.getVertexCount() );
+					Collection<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( vertexList.getVertexCount() );
 					for ( int i = 0; i < vertexList.getVertexCount(); i++ )
 					{
 						vertexCoordinates.add( vertexList.getVertex( i ) );
 					}
 					builder.setVertexCoordinates( vertexCoordinates );
 
-					final Object3D object = builder.getObject3D();
+					Object3D object = builder.getObject3D();
 					object.smooth( 0.0, 1.0, false );
 					result.addChild( object );
 				}
@@ -595,10 +595,10 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull final ResourceLoader resourceLoader, @NotNull final InputStream in )
+	public static Node3D load( @NotNull ResourceLoader resourceLoader, @NotNull InputStream in )
 	throws IOException
 	{
-		final Ab3dsFile file = new Ab3dsFile();
+		var file = new Ab3dsFile();
 		file.load( in );
 		return file.createModel( resourceLoader );
 	}

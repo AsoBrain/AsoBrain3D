@@ -40,22 +40,22 @@ public class Color4i
 	/**
 	 * Red component (0.0 - 255).
 	 */
-	private final int _red;
+	private final int red;
 
 	/**
 	 * Green component (0.0 - 255).
 	 */
-	private final int _green;
+	private final int green;
 
 	/**
 	 * Blue component (0.0 - 255).
 	 */
-	private final int _blue;
+	private final int blue;
 
 	/**
 	 * Alpha value (0 - 255 = transparent - opaque).
 	 */
-	private final int _alpha;
+	private final int alpha;
 
 	/**
 	 * Create color from integer encoded in ARGB format (bits 0-7: blue,
@@ -64,7 +64,7 @@ public class Color4i
 	 *
 	 * @param   argb    Color as ARGB-encoded integer.
 	 */
-	public Color4i( final int argb )
+	public Color4i( int argb )
 	{
 		this( ( argb >> 16 ) & 0xFF, ( argb >> 8 ) & 0xFF, argb & 0xFF, ( argb < 0x1000000 ) ? 255 : ( argb >> 24 & 0xFF ) );
 	}
@@ -76,7 +76,7 @@ public class Color4i
 	 * @param   green   Green component (0.0 - 1.0).
 	 * @param   blue    Blue component (0.0 - 1.0).
 	 */
-	public Color4i( final float red, final float green, final float blue )
+	public Color4i( float red, float green, float blue )
 	{
 		this( Math.round( red * 255.0f ), Math.round( green * 255.0f ), Math.round( blue * 255.0f ) );
 	}
@@ -89,7 +89,7 @@ public class Color4i
 	 * @param   blue    Blue component (0.0 - 1.0).
 	 * @param   alpha   Alpha value (0.0 - 1.0 = transparent - opaque).
 	 */
-	public Color4i( final float red, final float green, final float blue, final float alpha )
+	public Color4i( float red, float green, float blue, float alpha )
 	{
 		this( Math.round( red * 255.0f ), Math.round( green * 255.0f ), Math.round( blue * 255.0f ), Math.round( alpha * 255.0f ) );
 	}
@@ -101,7 +101,7 @@ public class Color4i
 	 * @param   green   Green component (0 - 255).
 	 * @param   blue    Blue component (0 - 255).
 	 */
-	public Color4i( final int red, final int green, final int blue )
+	public Color4i( int red, int green, int blue )
 	{
 		this( red, green, blue, 255 );
 	}
@@ -114,12 +114,12 @@ public class Color4i
 	 * @param   blue    Blue component (0 - 255).
 	 * @param   alpha   Alpha value (0 - 255 = transparent - opaque).
 	 */
-	public Color4i( final int red, final int green, final int blue, final int alpha )
+	public Color4i( int red, int green, int blue, int alpha )
 	{
-		_red = red;
-		_green = green;
-		_blue = blue;
-		_alpha = alpha;
+		this.red = red;
+		this.green = green;
+		this.blue = blue;
+		this.alpha = alpha;
 	}
 
 	public float getRedFloat()
@@ -129,7 +129,7 @@ public class Color4i
 
 	public int getRedInt()
 	{
-		return _red;
+		return red;
 	}
 
 	public float getGreenFloat()
@@ -139,7 +139,7 @@ public class Color4i
 
 	public int getGreenInt()
 	{
-		return _green;
+		return green;
 	}
 
 	public float getBlueFloat()
@@ -149,7 +149,7 @@ public class Color4i
 
 	public int getBlueInt()
 	{
-		return _blue;
+		return blue;
 	}
 
 	public float getAlphaFloat()
@@ -159,7 +159,7 @@ public class Color4i
 
 	public int getAlphaInt()
 	{
-		return _alpha;
+		return alpha;
 	}
 
 	public float getLuminance()

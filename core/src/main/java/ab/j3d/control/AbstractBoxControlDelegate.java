@@ -43,15 +43,15 @@ public class AbstractBoxControlDelegate
 		return isEnabled();
 	}
 
-	public void mousePressed( final ControlInputEvent event, final ContentNode node )
+	public void mousePressed( ControlInputEvent event, ContentNode node )
 	{
 	}
 
-	public void mouseDragged( final ControlInputEvent event, final ContentNode node, final Vector3D offset )
+	public void mouseDragged( ControlInputEvent event, ContentNode node, Vector3D offset )
 	{
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final ContentNode node )
+	public void mouseReleased( ControlInputEvent event, ContentNode node )
 	{
 	}
 }

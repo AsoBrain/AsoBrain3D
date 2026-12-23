@@ -37,17 +37,17 @@ public class BasicRay3D
 	/**
 	 * Direction of ray in 3D space.
 	 */
-	private Vector3D _direction;
+	private Vector3D direction;
 
 	/**
 	 * Origin of ray in 3D space.
 	 */
-	private Vector3D _origin;
+	private Vector3D origin;
 
 	/**
 	 * If true, this ray is a half-ray; otherwise, this is a complete ray.
 	 */
-	private boolean _halfRay;
+	private boolean halfRay;
 
 	/**
 	 * Construct ray with the specified ray origin and direction.
@@ -61,11 +61,11 @@ public class BasicRay3D
 	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
 	 *                      if <code>false</code>, mark this as a complete ray.
 	 */
-	public BasicRay3D( final double originX, final double originY, final double originZ, final double directionX, final double directionY, final double directionZ, final boolean halfRay )
+	public BasicRay3D( double originX, double originY, double originZ, double directionX, double directionY, double directionZ, boolean halfRay )
 	{
-		_origin    = Vector3D.ZERO.set( originX, originY, originZ );
-		_direction = Vector3D.ZERO.set( directionX, directionY, directionZ );
-		_halfRay   = halfRay;
+		origin    = Vector3D.ZERO.set( originX, originY, originZ );
+		direction = Vector3D.ZERO.set( directionX, directionY, directionZ );
+		this.halfRay   = halfRay;
 	}
 
 	/**
@@ -82,20 +82,20 @@ public class BasicRay3D
 	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
 	 *                      if <code>false</code>, mark this as a complete ray.
 	 */
-	public BasicRay3D( final Matrix3D transform, final double originX, final double originY, final double originZ, final double directionX, final double directionY, final double directionZ, final boolean halfRay )
+	public BasicRay3D( Matrix3D transform, double originX, double originY, double originZ, double directionX, double directionY, double directionZ, boolean halfRay )
 	{
 		if ( ( transform != null ) && ( transform != Matrix3D.IDENTITY ) )
 		{
-			_origin    = transform.transform( originX, originY, originZ );
-			_direction = transform.rotate( directionX, directionY, directionZ );
+			origin    = transform.transform( originX, originY, originZ );
+			direction = transform.rotate( directionX, directionY, directionZ );
 		}
 		else
 		{
-			_origin    = Vector3D.ZERO.set( originX, originY, originZ );
-			_direction = Vector3D.ZERO.set( directionX, directionY, directionZ );
+			origin    = Vector3D.ZERO.set( originX, originY, originZ );
+			direction = Vector3D.ZERO.set( directionX, directionY, directionZ );
 		}
 
-		_halfRay = halfRay;
+		this.halfRay = halfRay;
 	}
 
 	/**
@@ -104,7 +104,7 @@ public class BasicRay3D
 	 * @param   transform   Optional transformation to ray.
 	 * @param   ray         Ray to transform.
 	 */
-	public BasicRay3D( @Nullable final Matrix3D transform, @NotNull final Ray3D ray )
+	public BasicRay3D( @Nullable Matrix3D transform, @NotNull Ray3D ray )
 	{
 		this( transform, ray.getOrigin(), ray.getDirection(), ray.isHalfRay() );
 	}
@@ -119,20 +119,20 @@ public class BasicRay3D
 	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
 	 *                      if <code>false</code>, mark this as a complete ray.
 	 */
-	public BasicRay3D( @Nullable final Matrix3D transform, @NotNull final Vector3D origin, @NotNull final Vector3D direction, final boolean halfRay )
+	public BasicRay3D( @Nullable Matrix3D transform, @NotNull Vector3D origin, @NotNull Vector3D direction, boolean halfRay )
 	{
 		if ( ( transform != null ) && ( transform != Matrix3D.IDENTITY ) )
 		{
-			_origin    = transform.transform( origin );
-			_direction = transform.rotate( direction );
+			this.origin    = transform.transform( origin );
+			this.direction = transform.rotate( direction );
 		}
 		else
 		{
-			_origin    = origin;
-			_direction = direction;
+			this.origin    = origin;
+			this.direction = direction;
 		}
 
-		_halfRay = halfRay;
+		this.halfRay = halfRay;
 	}
 
 	/**
@@ -140,7 +140,7 @@ public class BasicRay3D
 	 *
 	 * @param   original    Original ray to clone.
 	 */
-	public BasicRay3D( @NotNull final Ray3D original )
+	public BasicRay3D( @NotNull Ray3D original )
 	{
 		this( original.getOrigin(), original.getDirection(), original.isHalfRay() );
 	}
@@ -153,26 +153,26 @@ public class BasicRay3D
 	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
 	 *                      if <code>false</code>, mark this as a complete ray.
 	 */
-	public BasicRay3D( @NotNull final Vector3D origin, @NotNull final Vector3D direction, final boolean halfRay )
+	public BasicRay3D( @NotNull Vector3D origin, @NotNull Vector3D direction, boolean halfRay )
 	{
-		_origin = origin;
-		_direction = direction;
-		_halfRay = halfRay;
+		this.origin = origin;
+		this.direction = direction;
+		this.halfRay = halfRay;
 	}
 
 	public Vector3D getDirection()
 	{
-		return _direction;
+		return direction;
 	}
 
 	public Vector3D getOrigin()
 	{
-		return _origin;
+		return origin;
 	}
 
 	public boolean isHalfRay()
 	{
-		return _halfRay;
+		return halfRay;
 	}
 
 	/**
@@ -180,9 +180,9 @@ public class BasicRay3D
 	 *
 	 * @param   direction   Direction of ray in 3D space.
 	 */
-	public void setDirection( @NotNull final Vector3D direction )
+	public void setDirection( @NotNull Vector3D direction )
 	{
-		_direction = direction;
+		this.direction = direction;
 	}
 
 	/**
@@ -193,9 +193,9 @@ public class BasicRay3D
 	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
 	 *                      if <code>false</code>, mark this as a complete ray.
 	 */
-	public void setHalfRay( final boolean halfRay )
+	public void setHalfRay( boolean halfRay )
 	{
-		_halfRay = halfRay;
+		this.halfRay = halfRay;
 	}
 
 	/**
@@ -203,29 +203,29 @@ public class BasicRay3D
 	 *
 	 * @param   origin  Origin of ray in 3D space.
 	 */
-	public void setOrigin( @NotNull final Vector3D origin )
+	public void setOrigin( @NotNull Vector3D origin )
 	{
-		_origin = origin;
+		this.origin = origin;
 	}
 
 	public String toString()
 	{
-		return BasicRay3D.class.getName() + "=[origin=" + _origin.toFriendlyString() + ",direction=" + _direction.toFriendlyString() + ']';
+		return BasicRay3D.class.getName() + "=[origin=" + origin.toFriendlyString() + ",direction=" + direction.toFriendlyString() + ']';
 	}
 
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 		if ( other == this )
 		{
 			result = true;
 		}
 		else if ( other instanceof Ray3D )
 		{
-			final Ray3D ray = (Ray3D)other;
+			Ray3D ray = (Ray3D)other;
 			result = ( isHalfRay() == ray.isHalfRay() ) &&
-		             _origin.equals( ray.getOrigin() ) &&
-		             _direction.equals( ray.getDirection() );
+		             origin.equals( ray.getOrigin() ) &&
+		             direction.equals( ray.getDirection() );
 		}
 		else
 		{
@@ -236,6 +236,6 @@ public class BasicRay3D
 
 	public int hashCode()
 	{
-		return _origin.hashCode() ^ _direction.hashCode();
+		return origin.hashCode() ^ direction.hashCode();
 	}
 }

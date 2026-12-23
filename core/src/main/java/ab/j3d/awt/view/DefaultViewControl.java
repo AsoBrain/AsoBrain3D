@@ -51,52 +51,52 @@ public class DefaultViewControl
 	/**
 	 * List of registered views.
 	 */
-	private final List<View3D> _views = new ArrayList<View3D>();
+	private final List<View3D> views = new ArrayList<View3D>();
 
 	/**
 	 * Currently node being controlled.
 	 */
-	private ContentNode _node = null;
+	private ContentNode node = null;
 
 	/**
 	 * Drag plane in WCS for active control.
 	 */
-	private Matrix3D _plane2wcs = null;
+	private Matrix3D plane2wcs = null;
 
 	/**
 	 * Currently active node control.
 	 */
-	private ContentNodeControl _control = null;
+	private ContentNodeControl control = null;
 
 	/**
 	 * Currently active plane control.
 	 */
-	private PlaneControl _planeControl = null;
+	private PlaneControl planeControl = null;
 
 	/**
 	 * Currently active sub-plane control.
 	 */
-	private SubPlaneControl _subPlaneControl = null;
+	private SubPlaneControl subPlaneControl = null;
 
 	/**
 	 * Currently active scene plane control.
 	 */
-	private ScenePlaneControl _scenePlaneControl = null;
+	private ScenePlaneControl scenePlaneControl = null;
 
 	/**
 	 * Point where the mouse was last clicked.
 	 */
-	private Ray3D _previousRay = null;
+	private Ray3D previousRay = null;
 
 	/**
 	 * Content nodes associated with the last click.
 	 */
-	private List<ContentNode> _previousContentNodes = null;
+	private List<ContentNode> previousContentNodes = null;
 
 	/**
 	 * Content nodes that the mouse has entered.
 	 */
-	private ContentNode _hoverNode = null;
+	private ContentNode hoverNode = null;
 
 	/**
 	 * Returns content nodes with a {@link ContentNodeControl} in the appropriate order
@@ -110,28 +110,28 @@ public class DefaultViewControl
 	 *
 	 * @return  Sorted list of content nodes with a <code>NodeControl</code>.
 	 */
-	protected List<ContentNode> getControlledContentNodes( final ControlInputEvent event )
+	protected List<ContentNode> getControlledContentNodes( ControlInputEvent event )
 	{
-		final ViewControlInput source = event.getSource();
-		final View3D view = source.getView();
-		final Scene scene = view.getScene();
-		final Ray3D pointerRay = event.getPointerRay();
+		ViewControlInput source = event.getSource();
+		View3D view = source.getView();
+		Scene scene = view.getScene();
+		Ray3D pointerRay = event.getPointerRay();
 
-		final List<ContentNode> contentNodes = scene.getContentNodes();
-		final Map<ContentNodeControl,Double> controlDepths = new HashMap<ContentNodeControl, Double>();
+		List<ContentNode> contentNodes = scene.getContentNodes();
+		Map<ContentNodeControl,Double> controlDepths = new HashMap<ContentNodeControl, Double>();
 
 		for ( Iterator<ContentNode> it = contentNodes.iterator(); it.hasNext(); )
 		{
-			final ContentNode contentNode = it.next();
+			ContentNode contentNode = it.next();
 
-			final ContentNodeControl control = contentNode.getControl();
+			ContentNodeControl control = contentNode.getControl();
 			if ( control == null )
 			{
 				it.remove();
 			}
 			else
 			{
-				final Double depth = control.getDepth( pointerRay );
+				Double depth = control.getDepth( pointerRay );
 				if ( depth == null )
 				{
 					it.remove();
@@ -145,20 +145,20 @@ public class DefaultViewControl
 
 		Collections.sort( contentNodes, new Comparator<ContentNode>()
 		{
-			public int compare( final ContentNode o1, final ContentNode o2 )
+			public int compare( ContentNode o1, ContentNode o2 )
 			{
 				int result = 0;
 
-				final ContentNodeControl control1 = o1.getControl();
-				final ContentNodeControl control2 = o2.getControl();
+				ContentNodeControl control1 = o1.getControl();
+				ContentNodeControl control2 = o2.getControl();
 
 				if ( ( control1 != null ) && ( control2 != null ) ) /* always true */
 				{
 					result = control2.getPrecedence() - control1.getPrecedence();
 					if ( result == 0 )
 					{
-						final Double depth1 = controlDepths.get( control1 );
-						final Double depth2 = controlDepths.get( control2 );
+						Double depth1 = controlDepths.get( control1 );
+						Double depth2 = controlDepths.get( control2 );
 						if ( ( depth1 != null ) && ( depth2 != null ) ) /* always true */
 						{
 							result = depth1.compareTo( depth2 );
@@ -174,25 +174,25 @@ public class DefaultViewControl
 	}
 
 	@Override
-	public void mouseClicked( final ControlInputEvent event )
+	public void mouseClicked( ControlInputEvent event )
 	{
 		if ( event.isMouseButton3Down() )
 		{
-			final ViewControlInput viewControlInput = event.getSource();
-			final View3D view = viewControlInput.getView();
-			final Scene scene = view.getScene();
+			ViewControlInput viewControlInput = event.getSource();
+			View3D view = viewControlInput.getView();
+			Scene scene = view.getScene();
 
-			for( final Face3DIntersection intersection : event.getIntersections() )
+			for( Face3DIntersection intersection : event.getIntersections() )
 			{
-				final ContentNode contentNode = scene.getContentNode( intersection.getObjectID() );
+				ContentNode contentNode = scene.getContentNode( intersection.getObjectID() );
 				if ( contentNode != null )
 				{
-					final List<Action> actions = contentNode.getContextActions();
+					List<Action> actions = contentNode.getContextActions();
 					if ( !actions.isEmpty() )
 					{
-						final JPopupMenu popup = new ContentNodeContextMenu( null, event, contentNode, intersection );
+						JPopupMenu popup = new ContentNodeContextMenu( null, event, contentNode, intersection );
 
-						for ( final Action action : actions )
+						for ( Action action : actions )
 						{
 							popup.add( action );
 						}
@@ -206,16 +206,16 @@ public class DefaultViewControl
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		final ViewControlInput viewControlInput = event.getSource();
-		final View3D view = viewControlInput.getView();
-		final Scene scene = view.getScene();
+		ViewControlInput viewControlInput = event.getSource();
+		View3D view = viewControlInput.getView();
+		Scene scene = view.getScene();
 
-		final List<ContentNode> controlledContentNodes;
-		if ( _previousRay != null && _previousRay.equals( event.getPointerRay() ) )
+		List<ContentNode> controlledContentNodes;
+		if ( previousRay != null && previousRay.equals( event.getPointerRay() ) )
 		{
-			controlledContentNodes = _previousContentNodes;
+			controlledContentNodes = previousContentNodes;
 			if ( controlledContentNodes.size() > 1 )
 			{
 				controlledContentNodes.add( controlledContentNodes.remove( 0 ) );
@@ -224,17 +224,17 @@ public class DefaultViewControl
 		else
 		{
 			controlledContentNodes = getControlledContentNodes( event );
-			_previousRay = event.getPointerRay();
-			_previousContentNodes = controlledContentNodes;
+			previousRay = event.getPointerRay();
+			previousContentNodes = controlledContentNodes;
 		}
 
-		for ( final ContentNode contentNode : controlledContentNodes )
+		for ( ContentNode contentNode : controlledContentNodes )
 		{
-			final ContentNodeControl control = contentNode.getControl();
+			ContentNodeControl control = contentNode.getControl();
 			if ( ( control != null ) && control.mousePressed( event, contentNode ) )
 			{
-				_node = contentNode;
-				_control = control;
+				this.node = contentNode;
+				this.control = control;
 
 				// Fix order of '_previousContentNodes' (this node's control must come first).
 				for ( int i = 0; i < controlledContentNodes.indexOf( contentNode ); i++ )
@@ -248,30 +248,30 @@ public class DefaultViewControl
 			}
 		}
 
-		final Ray3D pointerRay = event.getPointerRay();
+		Ray3D pointerRay = event.getPointerRay();
 
 		if ( !isCaptured() )
 		{
-			for( final Face3DIntersection intersection : event.getIntersections() )
+			for( Face3DIntersection intersection : event.getIntersections() )
 			{
-				final ContentNode node = scene.getContentNode( intersection.getObjectID() );
+				ContentNode node = scene.getContentNode( intersection.getObjectID() );
 				if ( node != null )
 				{
-					final PlaneControl planeControl = node.getPlaneControl();
+					PlaneControl planeControl = node.getPlaneControl();
 					if ( ( planeControl != null ) && planeControl.isEnabled() )
 					{
-						final Vector3D wcsPoint         = intersection.getIntersectionPoint();
-						final Matrix3D controlPlane2wcs = planeControl.getPlane2Wcs();
-						final Matrix3D plane2wcs        = controlPlane2wcs.setTranslation( wcsPoint );
+						Vector3D wcsPoint         = intersection.getIntersectionPoint();
+						Matrix3D controlPlane2wcs = planeControl.getPlane2Wcs();
+						Matrix3D plane2wcs        = controlPlane2wcs.setTranslation( wcsPoint );
 
-						final Vector3D pointerDirection = pointerRay.getDirection();
+						Vector3D pointerDirection = pointerRay.getDirection();
 
 						if ( !MathTools.almostEqual( Vector3D.dot( pointerDirection.x, pointerDirection.y, pointerDirection.z, plane2wcs.xz, plane2wcs.yz, plane2wcs.zz ), 0.0 ) &&
 							 planeControl.mousePressed( event, node, wcsPoint ) )
 						{
-							_node         = node;
-							_plane2wcs    = plane2wcs;
-							_planeControl = planeControl;
+							this.node         = node;
+							this.plane2wcs    = plane2wcs;
+							this.planeControl = planeControl;
 
 							updateViews();
 							startCapture( event );
@@ -279,26 +279,26 @@ public class DefaultViewControl
 						}
 					}
 
-					for ( final SubPlaneControl subPlaneControl : node.getSubPlaneControls() )
+					for ( SubPlaneControl subPlaneControl : node.getSubPlaneControls() )
 					{
 						if ( subPlaneControl.isEnabled() )
 						{
-							final Matrix3D plane2node = subPlaneControl.getPlane2Node();
-							final Matrix3D node2wcs   = node.getTransform();
-							final Matrix3D plane2wcs  = plane2node.multiply( node2wcs );
+							Matrix3D plane2node = subPlaneControl.getPlane2Node();
+							Matrix3D node2wcs   = node.getTransform();
+							Matrix3D plane2wcs  = plane2node.multiply( node2wcs );
 
-							final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), pointerRay );
+							Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), pointerRay );
 							if ( wcsPoint != null )
 							{
-								final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+								Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 
 								if ( ( planePoint.x >= 0.0 ) && ( planePoint.y >= 0.0 ) && ( planePoint.x <= subPlaneControl.getPlaneWidth() ) && ( planePoint.y <= subPlaneControl.getPlaneHeight() ) )
 								{
 									if ( subPlaneControl.mousePressed( event, node, planePoint.x, planePoint.y ) )
 									{
-										_node            = node;
-										_plane2wcs       = plane2wcs;
-										_subPlaneControl = subPlaneControl;
+										this.node            = node;
+										this.plane2wcs       = plane2wcs;
+										this.subPlaneControl = subPlaneControl;
 
 										updateViews();
 
@@ -320,24 +320,24 @@ public class DefaultViewControl
 
 		if ( !isCaptured() )
 		{
-			for ( final ScenePlaneControl planeControl : scene.getPlaneControls() )
+			for ( ScenePlaneControl planeControl : scene.getPlaneControls() )
 			{
 				if ( planeControl.isEnabled() )
 				{
-					final Matrix3D plane2wcs  = planeControl.getPlane2Wcs();
+					Matrix3D plane2wcs  = planeControl.getPlane2Wcs();
 
-					final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), pointerRay );
+					Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), pointerRay );
 					if ( wcsPoint != null )
 					{
-						final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+						Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 
-						final Rectangle2D bounds = planeControl.getPlaneBounds();
+						Rectangle2D bounds = planeControl.getPlaneBounds();
 						if ( bounds.contains( planePoint.x, planePoint.y ) )
 						{
 							if ( planeControl.mousePressed( event, planePoint.x, planePoint.y ) )
 							{
-								_plane2wcs         = plane2wcs;
-								_scenePlaneControl = planeControl;
+								this.plane2wcs         = plane2wcs;
+								scenePlaneControl = planeControl;
 
 								updateViews();
 
@@ -352,13 +352,13 @@ public class DefaultViewControl
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
-		final ContentNode       node              = _node;
-		final ContentNodeControl control           = _control;
-		final PlaneControl      planeControl      = _planeControl;
-		final SubPlaneControl   subPlaneControl   = _subPlaneControl;
-		final ScenePlaneControl scenePlaneControl = _scenePlaneControl;
+		ContentNode       node              = this.node;
+		ContentNodeControl control           = this.control;
+		PlaneControl      planeControl      = this.planeControl;
+		SubPlaneControl   subPlaneControl   = this.subPlaneControl;
+		ScenePlaneControl scenePlaneControl = this.scenePlaneControl;
 
 		if ( control != null )
 		{
@@ -374,12 +374,12 @@ public class DefaultViewControl
 
 		if ( isCaptured() )
 		{
-			final Matrix3D plane2wcs = _plane2wcs;
+			Matrix3D plane2wcs = this.plane2wcs;
 			if ( plane2wcs != null )
 			{
 				if ( planeControl != null )
 				{
-					final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
+					Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
 					/**
 					 * The wcsPoint can be null, this is done to accomplish elevation.
 					 * Be sure to handle it in the planeControl's mouseDragged method.
@@ -390,10 +390,10 @@ public class DefaultViewControl
 
 				if ( subPlaneControl != null )
 				{
-					final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), event.getPointerRay() );
+					Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), event.getPointerRay() );
 					if ( wcsPoint != null )
 					{
-						final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+						Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 						subPlaneControl.mouseDragged( event, node, planePoint.x, planePoint.y );
 						updateViews();
 					}
@@ -401,10 +401,10 @@ public class DefaultViewControl
 
 				if ( scenePlaneControl != null )
 				{
-					final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, scenePlaneControl.isPlaneTwoSided(), event.getPointerRay() );
+					Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, scenePlaneControl.isPlaneTwoSided(), event.getPointerRay() );
 					if ( wcsPoint != null )
 					{
-						final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+						Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 						scenePlaneControl.mouseDragged( event, planePoint.x, planePoint.y );
 						updateViews();
 					}
@@ -414,15 +414,15 @@ public class DefaultViewControl
 	}
 
 	@Override
-	public void mouseReleased( final ControlInputEvent event )
+	public void mouseReleased( ControlInputEvent event )
 	{
 		if ( !event.isMouseButtonDown() )
 		{
-			final ContentNode       node              = _node;
-			final ContentNodeControl control           = _control;
-			final PlaneControl      planeControl      = _planeControl;
-			final SubPlaneControl   subPlaneControl   = _subPlaneControl;
-			final ScenePlaneControl scenePlaneControl = _scenePlaneControl;
+			ContentNode       node              = this.node;
+			ContentNodeControl control           = this.control;
+			PlaneControl      planeControl      = this.planeControl;
+			SubPlaneControl   subPlaneControl   = this.subPlaneControl;
+			ScenePlaneControl scenePlaneControl = this.scenePlaneControl;
 
 			if ( control != null )
 			{
@@ -432,12 +432,12 @@ public class DefaultViewControl
 
 			if ( isCaptured() )
 			{
-				final Matrix3D plane2wcs = _plane2wcs;
+				Matrix3D plane2wcs = this.plane2wcs;
 				if ( plane2wcs != null )
 				{
 					if ( planeControl != null )
 					{
-						final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
+						Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
 						if ( wcsPoint != null )
 						{
 							planeControl.mouseReleased( event, node, wcsPoint );
@@ -447,10 +447,10 @@ public class DefaultViewControl
 
 					if ( subPlaneControl != null )
 					{
-						final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), event.getPointerRay() );
+						Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, subPlaneControl.isPlaneTwoSided(), event.getPointerRay() );
 						if ( wcsPoint != null )
 						{
-							final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+							Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 							subPlaneControl.mouseReleased( event, node, planePoint.x, planePoint.y );
 							updateViews();
 						}
@@ -458,10 +458,10 @@ public class DefaultViewControl
 
 					if ( scenePlaneControl != null )
 					{
-						final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, scenePlaneControl.isPlaneTwoSided(), event.getPointerRay() );
+						Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, scenePlaneControl.isPlaneTwoSided(), event.getPointerRay() );
 						if ( wcsPoint != null )
 						{
-							final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+							Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 							scenePlaneControl.mouseReleased( event, planePoint.x, planePoint.y );
 							updateViews();
 						}
@@ -470,29 +470,29 @@ public class DefaultViewControl
 			}
 		}
 
-		_node              = null;
-		_plane2wcs         = null;
-		_control           = null;
-		_planeControl      = null;
-		_subPlaneControl   = null;
-		_scenePlaneControl = null;
+		this.node              = null;
+		this.plane2wcs         = null;
+		this.control           = null;
+		this.planeControl      = null;
+		this.subPlaneControl   = null;
+		this.scenePlaneControl = null;
 	}
 
 	@Override
-	public void mouseMoved( final ControlInputEvent event )
+	public void mouseMoved( ControlInputEvent event )
 	{
-		final ViewControlInput viewControlInput = event.getSource();
-		final View3D view = viewControlInput.getView();
-		final Scene scene = view.getScene();
+		ViewControlInput viewControlInput = event.getSource();
+		View3D view = viewControlInput.getView();
+		Scene scene = view.getScene();
 
 		boolean update = false;
 
 		ContentNode hoverNode = null;
 
-		final List<ContentNode> controlledContentNodes = getControlledContentNodes( event );
-		for ( final ContentNode contentNode : controlledContentNodes )
+		List<ContentNode> controlledContentNodes = getControlledContentNodes( event );
+		for ( ContentNode contentNode : controlledContentNodes )
 		{
-			final ContentNodeControl control = contentNode.getControl();
+			ContentNodeControl control = contentNode.getControl();
 			if ( control != null )
 			{
 				if ( control.getDepth( event.getPointerRay() ) != null )
@@ -503,12 +503,12 @@ public class DefaultViewControl
 			}
 		}
 
-		final ContentNode currentHoverNode = _hoverNode;
+		ContentNode currentHoverNode = this.hoverNode;
 		if ( currentHoverNode != hoverNode )
 		{
 			if ( currentHoverNode != null )
 			{
-				final ContentNodeControl control = currentHoverNode.getControl();
+				ContentNodeControl control = currentHoverNode.getControl();
 				if ( control != null )
 				{
 					control.mouseExited( event, currentHoverNode );
@@ -517,7 +517,7 @@ public class DefaultViewControl
 
 			if ( hoverNode != null )
 			{
-				final ContentNodeControl control = hoverNode.getControl();
+				ContentNodeControl control = hoverNode.getControl();
 				if ( control != null )
 				{
 					control.mouseEntered( event, hoverNode );
@@ -525,21 +525,21 @@ public class DefaultViewControl
 				}
 			}
 
-			_hoverNode = hoverNode;
+			this.hoverNode = hoverNode;
 		}
 
-		for ( final ScenePlaneControl planeControl : scene.getPlaneControls() )
+		for ( ScenePlaneControl planeControl : scene.getPlaneControls() )
 		{
 			if ( planeControl.isEnabled() )
 			{
-				final Matrix3D plane2wcs = planeControl.getPlane2Wcs();
+				Matrix3D plane2wcs = planeControl.getPlane2Wcs();
 
-				final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
+				Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, planeControl.isPlaneTwoSided(), event.getPointerRay() );
 				if ( wcsPoint != null )
 				{
-					final Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
+					Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 
-					final Rectangle2D bounds = planeControl.getPlaneBounds();
+					Rectangle2D bounds = planeControl.getPlaneBounds();
 					if ( bounds.contains( planePoint.x, planePoint.y ) )
 					{
 						planeControl.mouseMoved( event, planePoint.x, planePoint.y );
@@ -555,14 +555,14 @@ public class DefaultViewControl
 		}
 	}
 
-	public void addView( final View3D view )
+	public void addView( View3D view )
 	{
-		_views.add( view );
+		views.add( view );
 	}
 
-	public void removeView( final View3D view )
+	public void removeView( View3D view )
 	{
-		_views.remove( view );
+		views.remove( view );
 	}
 
 	/**
@@ -570,61 +570,61 @@ public class DefaultViewControl
 	 */
 	protected void updateViews()
 	{
-		for ( final View3D view : _views )
+		for ( View3D view : views )
 		{
 			view.update();
 		}
 	}
 
-	public void paintOverlay( final View3D view, final Graphics2D g2d )
+	public void paintOverlay( View3D view, Graphics2D g2d )
 	{
-		final Scene scene = view.getScene();
-		for ( final ContentNode node : scene.getContentNodes() )
+		Scene scene = view.getScene();
+		for ( ContentNode node : scene.getContentNodes() )
 		{
-			final ContentNodeControl control = node.getControl();
+			ContentNodeControl control = node.getControl();
 			if ( ( control instanceof ViewOverlay ) )
 			{
-				final ViewOverlay overlay = (ViewOverlay)control;
+				ViewOverlay overlay = (ViewOverlay)control;
 				overlay.paintOverlay( view, g2d );
 			}
 		}
 
-		final Matrix3D          plane2wcs         = _plane2wcs;
-		final PlaneControl      planeControl      = _planeControl;
-		final SubPlaneControl   subPlaneControl   = _subPlaneControl;
+		Matrix3D          plane2wcs         = this.plane2wcs;
+		PlaneControl      planeControl      = this.planeControl;
+		SubPlaneControl   subPlaneControl   = this.subPlaneControl;
 
 		if ( ( planeControl != null ) && ( planeControl.isEnabled() ) )
 		{
-			final Matrix3D  wcs2view   = view.getScene2View();
-			final Matrix3D  plane2view = plane2wcs.multiply( wcs2view );
-			final Projector projector  = view.getProjector();
+			Matrix3D  wcs2view   = view.getScene2View();
+			Matrix3D  plane2view = plane2wcs.multiply( wcs2view );
+			Projector projector  = view.getProjector();
 
-			final PlanarGraphics2D planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
+			var planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
 			planeControl.paintOverlay( view, g2d );
 			planarGraphics2D.dispose();
 		}
 
 		if ( ( subPlaneControl != null ) && ( subPlaneControl.isEnabled() ) )
 		{
-			final Matrix3D  wcs2view   = view.getScene2View();
-			final Matrix3D  plane2view = plane2wcs.multiply( wcs2view );
-			final Projector projector  = view.getProjector();
+			Matrix3D  wcs2view   = view.getScene2View();
+			Matrix3D  plane2view = plane2wcs.multiply( wcs2view );
+			Projector projector  = view.getProjector();
 
-			final PlanarGraphics2D planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
+			var planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
 			subPlaneControl.paint( view, planarGraphics2D );
 			planarGraphics2D.dispose();
 		}
 
-		for ( final ScenePlaneControl scenePlaneControl : scene.getPlaneControls() )
+		for ( ScenePlaneControl scenePlaneControl : scene.getPlaneControls() )
 		{
 			if ( scenePlaneControl.isVisible( view ) )
 			{
-				final Matrix3D controlPlane2wcs = scenePlaneControl.getPlane2Wcs();
-				final Matrix3D wcs2view = view.getScene2View();
-				final Matrix3D plane2view = controlPlane2wcs.multiply( wcs2view );
-				final Projector projector = view.getProjector();
+				Matrix3D controlPlane2wcs = scenePlaneControl.getPlane2Wcs();
+				Matrix3D wcs2view = view.getScene2View();
+				Matrix3D plane2view = controlPlane2wcs.multiply( wcs2view );
+				Projector projector = view.getProjector();
 
-				final PlanarGraphics2D planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
+				var planarGraphics2D = new PlanarGraphics2D( g2d, plane2view, projector );
 				scenePlaneControl.paint( view, planarGraphics2D );
 				planarGraphics2D.dispose();
 			}

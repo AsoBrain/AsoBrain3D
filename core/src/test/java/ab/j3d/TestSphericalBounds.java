@@ -39,7 +39,7 @@ class TestSphericalBounds
 	{
 		{
 			// Bounds containing only the upward direction. Note that the azimuth should be ignored.
-			final SphericalBounds bounds = new SphericalBounds( 0.0, 0.0, 0.0, 0.0 );
+			var bounds = new SphericalBounds( 0.0, 0.0, 0.0, 0.0 );
 			assertTrue( bounds.contains( 0.0, 0.0 ), "Bounds should contain direction." );
 			assertTrue( bounds.contains( 0.0, 2.0 * Math.PI ), "Bounds should contain direction." );
 			assertTrue( bounds.contains( Math.PI, 0.0 ), "Bounds should contain direction." );
@@ -50,7 +50,7 @@ class TestSphericalBounds
 		}
 		{
 			// Bounds containing only the downward direction. Note that the azimuth should be ignored.
-			final SphericalBounds bounds = new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI );
+			var bounds = new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI );
 			assertTrue( bounds.contains( Math.PI, Math.PI ), "Bounds should contain direction." );
 			assertTrue( bounds.contains( Math.PI, 3.0 * Math.PI ), "Bounds should contain direction." );
 			assertTrue( bounds.contains( 2.0 * Math.PI, Math.PI ), "Bounds should contain direction." );
@@ -61,10 +61,10 @@ class TestSphericalBounds
 		}
 		{
 			// Bounds containing all angles in the XY-plane.
-			final SphericalBounds bounds = new SphericalBounds( -Math.PI, Math.PI, 0.5 * Math.PI, 0.5 * Math.PI );
+			var bounds = new SphericalBounds( -Math.PI, Math.PI, 0.5 * Math.PI, 0.5 * Math.PI );
 			for ( double azimuth = -360.0 ; azimuth <= 360.0 ; azimuth += 10.0 )
 			{
-				final double azimuthRad = Math.toRadians( azimuth );
+				double azimuthRad = Math.toRadians( azimuth );
 				assertTrue( bounds.contains( azimuthRad,  Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
 				assertTrue( bounds.contains( azimuthRad, -Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
 				assertTrue( bounds.contains( azimuthRad,  Math.PI * 1.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
@@ -73,10 +73,10 @@ class TestSphericalBounds
 		}
 		{
 			// Bounds consisting of a half-circle on the XZ plane on the side of the positive X-axis.
-			final SphericalBounds bounds = new SphericalBounds( 0.0, 0.0, 0.0, Math.PI );
+			var bounds = new SphericalBounds( 0.0, 0.0, 0.0, Math.PI );
 			for ( double zenith = 0.0 ; zenith <= 180.0 ; zenith += 10.0 )
 			{
-				final double zenithRad = Math.toRadians( zenith );
+				double zenithRad = Math.toRadians( zenith );
 
 				assertTrue( bounds.contains( 0.0, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
 				assertTrue( bounds.contains( 2.0 * Math.PI, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
@@ -100,7 +100,7 @@ class TestSphericalBounds
 	@Test
 	void testContainsBounds()
 	{
-		final SphericalBounds bounds = new SphericalBounds( 1.5, 2.5, 1.0, 2.0 );
+		var bounds = new SphericalBounds( 1.5, 2.5, 1.0, 2.0 );
 		/* Exact match.              */ assertTrue ( bounds.contains( new SphericalBounds( 1.5, 2.5, 1.0, 2.0 ), false ), "Should be inside bounds." );
 		/* Smaller azimuth range.    */ assertTrue ( bounds.contains( new SphericalBounds( 2.0, 2.0, 1.0, 2.0 ), false ), "Should be inside bounds." );
 		/* Smaller zenith range.     */ assertTrue ( bounds.contains( new SphericalBounds( 1.5, 2.5, 1.5, 1.5 ), false ), "Should be inside bounds." );
@@ -118,12 +118,12 @@ class TestSphericalBounds
 	@Test
 	void testFromRangeWithDelta()
 	{
-		final double delta   = Math.toRadians( 0.001 );
-		final double epsilon = 0.001 * delta;
+		double delta   = Math.toRadians( 0.001 );
+		double epsilon = 0.001 * delta;
 
 		{
 			// range from 90 to 270 degrees on the XY plane.
-			final SphericalBounds bounds = SphericalBounds.fromRange( 0.5 * Math.PI, Math.PI, 0.5 * Math.PI, 0.0, delta );
+			SphericalBounds bounds = SphericalBounds.fromRange( 0.5 * Math.PI, Math.PI, 0.5 * Math.PI, 0.0, delta );
 			assertEquals( 0.5 * Math.PI - delta, bounds.getMinimumAzimuth(), epsilon, "Unexpected minimum azimuth." );
 			assertEquals( -0.5 * Math.PI + delta, bounds.getMaximumAzimuth(), epsilon, "Unexpected maximum azimuth." );
 			assertEquals( 0.5 * Math.PI - delta, bounds.getMinimumZenith(), epsilon, "Unexpected minimum zenith." );
@@ -137,7 +137,7 @@ class TestSphericalBounds
 	@Test
 	void testAdd()
 	{
-		SphericalBounds bounds = new SphericalBounds();
+		var bounds = new SphericalBounds();
 
 		bounds = bounds.add( 1.0, 0.5 );
 		assertEquals( new SphericalBounds( 1.0, 0.5 ), bounds, "Unexpected bounds." );

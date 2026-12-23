@@ -33,16 +33,16 @@ class NamedObjectChunk
 {
 	String name;
 
-	Chunk _content;
+	Chunk content;
 
-	NamedObjectChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	NamedObjectChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		name = readCString( in );
@@ -50,10 +50,10 @@ class NamedObjectChunk
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		Chunk content = _content;
+		Chunk content = this.content;
 
 		switch ( chunkType )
 		{
@@ -88,6 +88,6 @@ class NamedObjectChunk
 				skipFully( in, remainingChunkBytes );
 		}
 
-		_content = content;
+		this.content = content;
 	}
 }

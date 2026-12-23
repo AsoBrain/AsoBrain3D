@@ -33,32 +33,32 @@ extends Node3D
 	/**
 	 * Appearance for the north side of the sky box.
 	 */
-	private final Appearance _north;
+	private final Appearance north;
 
 	/**
 	 * Appearance for the east side of the sky box.
 	 */
-	private final Appearance _east;
+	private final Appearance east;
 
 	/**
 	 * Appearance for the south side of the sky box.
 	 */
-	private final Appearance _south;
+	private final Appearance south;
 
 	/**
 	 * Appearance for the west side of the sky box.
 	 */
-	private final Appearance _west;
+	private final Appearance west;
 
 	/**
 	 * Appearance for the ceiling of the sky box.
 	 */
-	private final Appearance _ceiling;
+	private final Appearance ceiling;
 
 	/**
 	 * Appearance for the floor of the sky box.
 	 */
-	private final Appearance _floor;
+	private final Appearance floor;
 
 	/**
 	 * Construct new sky box.
@@ -67,7 +67,7 @@ extends Node3D
 	 *             "-east", "-south", "-west", "-ceiling" and "-floor" to get
 	 *             the names of the color maps on each side of the sky box.
 	 */
-	public SkyBox3D( final String name )
+	public SkyBox3D( String name )
 	{
 		this( createAppearance( name + "-north" ),
 		      createAppearance( name + "-east" ),
@@ -86,9 +86,9 @@ extends Node3D
 	 *
 	 * @return {@link Appearance}.
 	 */
-	private static Appearance createAppearance( final String name )
+	private static Appearance createAppearance( String name )
 	{
-		final BasicAppearance result = new BasicAppearance( name );
+		var result = new BasicAppearance( name );
 		result.setAmbientColor( Color4.WHITE );
 		result.setColorMap( new BasicTextureMap( name + ".jpg" ) );
 		return result;
@@ -104,14 +104,14 @@ extends Node3D
 	 * @param ceiling Appearance to be used for the ceiling of the sky box.
 	 * @param floor   Appearance to be used for the floor of the sky box.
 	 */
-	public SkyBox3D( final Appearance north, final Appearance east, final Appearance south, final Appearance west, final Appearance ceiling, final Appearance floor )
+	public SkyBox3D( Appearance north, Appearance east, Appearance south, Appearance west, Appearance ceiling, Appearance floor )
 	{
-		_north = north;
-		_east = east;
-		_south = south;
-		_west = west;
-		_ceiling = ceiling;
-		_floor = floor;
+		this.north = north;
+		this.east = east;
+		this.south = south;
+		this.west = west;
+		this.ceiling = ceiling;
+		this.floor = floor;
 	}
 
 	/**
@@ -121,7 +121,7 @@ extends Node3D
 	 */
 	public Appearance getNorth()
 	{
-		return _north;
+		return north;
 	}
 
 	/**
@@ -131,7 +131,7 @@ extends Node3D
 	 */
 	public Appearance getEast()
 	{
-		return _east;
+		return east;
 	}
 
 	/**
@@ -141,7 +141,7 @@ extends Node3D
 	 */
 	public Appearance getSouth()
 	{
-		return _south;
+		return south;
 	}
 
 	/**
@@ -151,7 +151,7 @@ extends Node3D
 	 */
 	public Appearance getWest()
 	{
-		return _west;
+		return west;
 	}
 
 	/**
@@ -161,7 +161,7 @@ extends Node3D
 	 */
 	public Appearance getCeiling()
 	{
-		return _ceiling;
+		return ceiling;
 	}
 
 	/**
@@ -171,6 +171,6 @@ extends Node3D
 	 */
 	public Appearance getFloor()
 	{
-		return _floor;
+		return floor;
 	}
 }

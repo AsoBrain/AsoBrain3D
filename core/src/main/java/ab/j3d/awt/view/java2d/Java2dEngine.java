@@ -35,7 +35,7 @@ implements RenderEngine
 	/**
 	 * Background color for the model.
 	 */
-	private final Color _background;
+	private final Color background;
 
 	/**
 	 * Construct new Java 2D render engine.
@@ -53,21 +53,21 @@ implements RenderEngine
 	 *                   background color of the current look and feel is
 	 *                   used.
 	 */
-	public Java2dEngine( final @Nullable Color background )
+	public Java2dEngine( @Nullable Color background )
 	{
-		_background = background;
+		this.background = background;
 	}
 
 	@NotNull
-	public Java2dView createView( final @NotNull Scene scene )
+	public Java2dView createView( @NotNull Scene scene )
 	{
-		return new Java2dView( scene, _background );
+		return new Java2dView( scene, background );
 	}
 
 	@NotNull
-	public Java2dView createOffscreenView( final @NotNull Scene scene )
+	public Java2dView createOffscreenView( @NotNull Scene scene )
 	{
-		return new Java2dView( scene, _background );
+		return new Java2dView( scene, background );
 	}
 
 	public void dispose()

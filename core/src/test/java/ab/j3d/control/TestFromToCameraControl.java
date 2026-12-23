@@ -55,7 +55,7 @@ class TestFromToCameraControl
 	{
 		System.out.println( CLASS_NAME + ".testConstructor()" );
 
-		final FromToCameraControl fromToCameraControl = new FromToCameraControl( new View3D( new Scene( Scene.MM ) )
+		var fromToCameraControl = new FromToCameraControl( new View3D( new Scene( Scene.MM ) )
 			{
 				@Nullable
 				@Override
@@ -90,7 +90,7 @@ class TestFromToCameraControl
 				}
 
 				@Override
-				public void setFrontClipDistance( final double front )
+				public void setFrontClipDistance( double front )
 				{
 				}
 
@@ -101,17 +101,17 @@ class TestFromToCameraControl
 				}
 
 				@Override
-				public void setBackClipDistance( final double back )
+				public void setBackClipDistance( double back )
 				{
 				}
 			} );
 
-		final Matrix3D expected = new Matrix3D(
+		var expected = new Matrix3D(
 			  1.0,  0.0,  0.0,  0.0,
 			  0.0,  0.0,  1.0,  0.0,
 			  0.0, -1.0,  0.0, -1000.0 );
 
-		final Matrix3D actual = fromToCameraControl.getScene2View();
+		Matrix3D actual = fromToCameraControl.getScene2View();
 
 		assertTrue( expected.almostEquals( actual ), "Initial transform failed!\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() );
 	}

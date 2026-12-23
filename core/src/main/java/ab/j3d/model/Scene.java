@@ -81,55 +81,55 @@ public class Scene
 	 * Unit scale factor in this scene. This scale factor, when multiplied,
 	 * converts design units to meters.
 	 */
-	protected final double _unit;
+	protected final double unit;
 
 	/**
 	 * Light intensity of the ambient light in the scene (red component).
 	 */
-	private float _ambientColorRed = 0.0f;
+	private float ambientColorRed = 0.0f;
 
 	/**
 	 * Light intensity of the ambient light in the scene (green component).
 	 */
-	private float _ambientColorGreen = 0.0f;
+	private float ambientColorGreen = 0.0f;
 
 	/**
 	 * Light intensity of the ambient light in the scene (blue component).
 	 */
-	private float _ambientColorBlue = 0.0f;
+	private float ambientColorBlue = 0.0f;
 
 	/**
 	 * Content nodes.
 	 */
-	private final Map<Object, ContentNode> _contentNodes = new LinkedHashMap<Object, ContentNode>();
+	private final Map<Object, ContentNode> contentNodes = new LinkedHashMap<Object, ContentNode>();
 
 	/**
 	 * List of listeners to notify about scene update events.
 	 */
-	private final List<SceneUpdateListener> _sceneUpdateListeners = new ArrayList<SceneUpdateListener>();
+	private final List<SceneUpdateListener> sceneUpdateListeners = new ArrayList<SceneUpdateListener>();
 
 	/**
 	 * Plane controls for the entire scene.
 	 */
-	private final List<ScenePlaneControl> _planeControls;
+	private final List<ScenePlaneControl> planeControls;
 
 	/**
 	 * Cached scene bounds.
 	 */
-	private Bounds3D _bounds;
+	private Bounds3D bounds;
 
 	/**
 	 * Flag to indicate that this scene is animated as opposed to static. An
 	 * animated scene may be rendered continuously in order to see the animation;
 	 * rendering a static scene continuously is a waste of resources.
 	 */
-	private boolean _animated = false;
+	private boolean animated = false;
 
 	/**
 	 * Keeps track of the sequence number of the latest {@link SceneUpdate}
 	 * instance. This is used to determine whether updates are still current.
 	 */
-	private final AtomicInteger _updateSequenceNumber = new AtomicInteger();
+	private final AtomicInteger updateSequenceNumber = new AtomicInteger();
 
 	/**
 	 * Performs tasks needed for scene updates asynchronously.
@@ -139,20 +139,20 @@ public class Scene
 	/**
 	 * Shared listener for content node updates.
 	 */
-	private final ContentNodeUpdateListener _contentNodeUpdateListener = new ContentNodeUpdateListener()
+	private final ContentNodeUpdateListener contentNodeUpdateListener = new ContentNodeUpdateListener()
 	{
-		public void contentsUpdated( final ContentNodeUpdateEvent event )
+		public void contentsUpdated( ContentNodeUpdateEvent event )
 		{
 			invalidateCache();
 			fireContentNodeContentUpdated( (ContentNode)event.getSource() );
 		}
 
-		public void renderingPropertiesUpdated( final ContentNodeUpdateEvent event )
+		public void renderingPropertiesUpdated( ContentNodeUpdateEvent event )
 		{
 			fireContentNodePropertyChanged( (ContentNode)event.getSource() );
 		}
 
-		public void transformUpdated( final ContentNodeUpdateEvent event )
+		public void transformUpdated( ContentNodeUpdateEvent event )
 		{
 			invalidateCache();
 			fireContentNodePropertyChanged( (ContentNode)event.getSource() );
@@ -164,11 +164,11 @@ public class Scene
 	 *
 	 * @param unit Unit scale factor (e.g. {@link Scene#MM}).
 	 */
-	public Scene( final double unit )
+	public Scene( double unit )
 	{
-		_unit = unit;
-		_planeControls = new ArrayList<ScenePlaneControl>();
-		_bounds = null;
+		this.unit = unit;
+		planeControls = new ArrayList<ScenePlaneControl>();
+		bounds = null;
 	}
 
 	/**
@@ -177,7 +177,7 @@ public class Scene
 	 */
 	protected void invalidateCache()
 	{
-		_bounds = null;
+		bounds = null;
 	}
 
 	/**
@@ -190,7 +190,7 @@ public class Scene
 	 */
 	public boolean isAnimated()
 	{
-		return _animated;
+		return animated;
 	}
 
 	/**
@@ -201,33 +201,33 @@ public class Scene
 	 * @param animated <code>true</code> if this scene is animated;
 	 *                 <code>false</code> if this scene is static.
 	 */
-	public void setAnimated( final boolean animated )
+	public void setAnimated( boolean animated )
 	{
-		final boolean oldValue = _animated;
+		boolean oldValue = this.animated;
 		if ( animated != oldValue )
 		{
-			final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+			List<SceneUpdateListener> listeners = sceneUpdateListeners;
 			if ( !listeners.isEmpty() )
 			{
 				if ( animated )
 				{
-					final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.ANIMATION_STARTED, null );
-					for ( final SceneUpdateListener listener : listeners )
+					var event = new SceneUpdateEvent( this, SceneUpdateEvent.ANIMATION_STARTED, null );
+					for ( SceneUpdateListener listener : listeners )
 					{
 						listener.animationStarted( event );
 					}
 				}
 				else
 				{
-					final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.ANIMATION_STOPPED, null );
-					for ( final SceneUpdateListener listener : listeners )
+					var event = new SceneUpdateEvent( this, SceneUpdateEvent.ANIMATION_STOPPED, null );
+					for ( SceneUpdateListener listener : listeners )
 					{
 						listener.animationStopped( event );
 					}
 				}
 			}
 
-			_animated = animated;
+			this.animated = animated;
 		}
 	}
 
@@ -239,13 +239,13 @@ public class Scene
 	 *
 	 * @param scene Scene to add legacy lights to.
 	 */
-	public static void addLegacyLights( @NotNull final Scene scene )
+	public static void addLegacyLights( @NotNull Scene scene )
 	{
 		scene.setAmbient( 0.4f, 0.4f, 0.4f );
 
-		final Light3D directional1 = new DirectionalLight3D( Vector3D.normalize( -0.8, 1.0, -0.6 ) );
-		final Light3D directional2 = new DirectionalLight3D( Vector3D.normalize( 1.0, -1.0, 0.4 ) );
-		final Light3D directional3 = new DirectionalLight3D( Vector3D.normalize( -2.0, 0.0, -1.0 ) );
+		Light3D directional1 = new DirectionalLight3D( Vector3D.normalize( -0.8, 1.0, -0.6 ) );
+		Light3D directional2 = new DirectionalLight3D( Vector3D.normalize( 1.0, -1.0, 0.4 ) );
+		Light3D directional3 = new DirectionalLight3D( Vector3D.normalize( -2.0, 0.0, -1.0 ) );
 
 		directional1.setIntensity( 1.0f );
 		directional1.setCastingShadows( true );
@@ -264,7 +264,7 @@ public class Scene
 	 */
 	public final Set<Object> getContentNodeIDs()
 	{
-		return new HashSet<Object>( _contentNodes.keySet() );
+		return new HashSet<Object>( contentNodes.keySet() );
 	}
 
 	/**
@@ -274,7 +274,7 @@ public class Scene
 	 */
 	public final List<ContentNode> getContentNodes()
 	{
-		return new ArrayList<ContentNode>( _contentNodes.values() );
+		return new ArrayList<ContentNode>( contentNodes.values() );
 	}
 
 	/**
@@ -285,9 +285,9 @@ public class Scene
 	 * @return Content node with the specified ID; <code>null</code> if no node
 	 *         with the specified ID was found.
 	 */
-	public final ContentNode getContentNode( @NotNull final Object id )
+	public final ContentNode getContentNode( @NotNull Object id )
 	{
-		return _contentNodes.get( id );
+		return contentNodes.get( id );
 	}
 
 	/**
@@ -297,16 +297,16 @@ public class Scene
 	 *
 	 * @return Node that was added.
 	 */
-	public final ContentNode addContentNode( @NotNull final ContentNode node )
+	public final ContentNode addContentNode( @NotNull ContentNode node )
 	{
-		if ( !_contentNodes.containsValue( node ) )
+		if ( !contentNodes.containsValue( node ) )
 		{
 			removeContentNode( node.getID() );
 
-			_contentNodes.put( node.getID(), node );
+			contentNodes.put( node.getID(), node );
 			invalidateCache();
 
-			node.addContentNodeUpdateListener( _contentNodeUpdateListener );
+			node.addContentNodeUpdateListener( contentNodeUpdateListener );
 
 			fireContentNodeAdded( node );
 		}
@@ -324,7 +324,7 @@ public class Scene
 	 *
 	 * @return Content node that was added.
 	 */
-	public final ContentNode addContentNode( @NotNull final Object id, final Matrix3D transform, @NotNull final Node3D node3D )
+	public final ContentNode addContentNode( @NotNull Object id, Matrix3D transform, @NotNull Node3D node3D )
 	{
 		return addContentNode( new ContentNode( id, transform, node3D ) );
 	}
@@ -337,7 +337,7 @@ public class Scene
 	 * @return <code>true</code> if a content node with the specified ID was found;
 	 *         <code>false</code> if the scene contains no such content node.
 	 */
-	public final boolean hasContentNode( @NotNull final Object id )
+	public final boolean hasContentNode( @NotNull Object id )
 	{
 		return ( getContentNode( id ) != null );
 	}
@@ -347,13 +347,13 @@ public class Scene
 	 *
 	 * @param id ID of content node.
 	 */
-	public void removeContentNode( @NotNull final Object id )
+	public void removeContentNode( @NotNull Object id )
 	{
-		final ContentNode node = getContentNode( id );
+		ContentNode node = getContentNode( id );
 		if ( node != null )
 		{
-			node.removeContentNodeUpdateListener( _contentNodeUpdateListener );
-			_contentNodes.remove( id );
+			node.removeContentNodeUpdateListener( contentNodeUpdateListener );
+			contentNodes.remove( id );
 			invalidateCache();
 
 			fireContentNodeRemoved( node );
@@ -368,7 +368,7 @@ public class Scene
 	 */
 	public final void removeAllContentNodes()
 	{
-		for ( final Object id : getContentNodeIDs() )
+		for ( Object id : getContentNodeIDs() )
 		{
 			removeContentNode( id );
 		}
@@ -382,15 +382,15 @@ public class Scene
 	@Nullable
 	public Bounds3D getBounds()
 	{
-		Bounds3D result = _bounds;
+		Bounds3D result = bounds;
 
 		if ( result == null )
 		{
-			final Bounds3DBuilder bounds3DBuilder = new Bounds3DBuilder();
+			var bounds3DBuilder = new Bounds3DBuilder();
 
-			for ( final ContentNode node : getContentNodes() )
+			for ( ContentNode node : getContentNodes() )
 			{
-				final Bounds3D nodeBounds = node.getBounds();
+				Bounds3D nodeBounds = node.getBounds();
 				if ( nodeBounds != null )
 				{
 					bounds3DBuilder.addBounds( node.getTransform(), nodeBounds );
@@ -398,7 +398,7 @@ public class Scene
 			}
 
 			result = bounds3DBuilder.getBounds();
-			_bounds = result;
+			bounds = result;
 		}
 
 		return result;
@@ -412,7 +412,7 @@ public class Scene
 	 * @return <code>true</code> if the tree walk was finished normally;
 	 *         <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walk( @NotNull final Node3DVisitor visitor )
+	public boolean walk( @NotNull Node3DVisitor visitor )
 	{
 		return walk( visitor, Matrix3D.IDENTITY );
 	}
@@ -427,13 +427,13 @@ public class Scene
 	 * @return <code>true</code> if the tree walk was finished normally;
 	 *         <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walk( @NotNull final Node3DVisitor visitor, @NotNull final Matrix3D transform )
+	public boolean walk( @NotNull Node3DVisitor visitor, @NotNull Matrix3D transform )
 	{
 		boolean result = true;
 
-		for ( final ContentNode contentNode : getContentNodes() )
+		for ( ContentNode contentNode : getContentNodes() )
 		{
-			final Matrix3D node2scene = contentNode.getTransform();
+			Matrix3D node2scene = contentNode.getTransform();
 			result = Node3DTreeWalker.walk( visitor, node2scene.multiply( transform ), contentNode.getNode3D() );
 			if ( !result )
 			{
@@ -452,7 +452,7 @@ public class Scene
 	 */
 	public double getUnit()
 	{
-		return _unit;
+		return unit;
 	}
 
 	/**
@@ -465,7 +465,7 @@ public class Scene
 	 */
 	public float getAmbientRed()
 	{
-		return _ambientColorRed;
+		return ambientColorRed;
 	}
 
 	/**
@@ -476,7 +476,7 @@ public class Scene
 	 */
 	public float getAmbientGreen()
 	{
-		return _ambientColorGreen;
+		return ambientColorGreen;
 	}
 
 	/**
@@ -487,7 +487,7 @@ public class Scene
 	 */
 	public float getAmbientBlue()
 	{
-		return _ambientColorBlue;
+		return ambientColorBlue;
 	}
 
 	/**
@@ -495,7 +495,7 @@ public class Scene
 	 *
 	 * @param intensity Intensity of ambient light.
 	 */
-	public void setAmbient( final float intensity )
+	public void setAmbient( float intensity )
 	{
 		setAmbient( intensity, intensity, intensity );
 	}
@@ -507,16 +507,16 @@ public class Scene
 	 * @param greenIntensity Intensity of the green color component.
 	 * @param blueIntensity  Intensity of the blue color component.
 	 */
-	public void setAmbient( final float redIntensity, final float greenIntensity, final float blueIntensity )
+	public void setAmbient( float redIntensity, float greenIntensity, float blueIntensity )
 	{
 		//noinspection FloatingPointEquality
-		if ( ( _ambientColorRed != redIntensity ) ||
-		     ( _ambientColorGreen != greenIntensity ) ||
-		     ( _ambientColorBlue != blueIntensity ) )
+		if ( ( ambientColorRed != redIntensity ) ||
+		     ( ambientColorGreen != greenIntensity ) ||
+		     ( ambientColorBlue != blueIntensity ) )
 		{
-			_ambientColorRed = redIntensity;
-			_ambientColorGreen = greenIntensity;
-			_ambientColorBlue = blueIntensity;
+			ambientColorRed = redIntensity;
+			ambientColorGreen = greenIntensity;
+			ambientColorBlue = blueIntensity;
 
 			fireAmbientLightChanged();
 		}
@@ -527,14 +527,14 @@ public class Scene
 	 *
 	 * @param listener Listener to add.
 	 */
-	public void addSceneUpdateListener( @NotNull final SceneUpdateListener listener )
+	public void addSceneUpdateListener( @NotNull SceneUpdateListener listener )
 	{
-		if ( _sceneUpdateListeners.contains( listener ) )
+		if ( sceneUpdateListeners.contains( listener ) )
 		{
 			throw new IllegalArgumentException( "already registered" );
 		}
 
-		_sceneUpdateListeners.add( listener );
+		sceneUpdateListeners.add( listener );
 	}
 
 	/**
@@ -542,9 +542,9 @@ public class Scene
 	 *
 	 * @param listener Listener to remove.
 	 */
-	public void removeSceneUpdateListener( final SceneUpdateListener listener )
+	public void removeSceneUpdateListener( SceneUpdateListener listener )
 	{
-		_sceneUpdateListeners.remove( listener );
+		sceneUpdateListeners.remove( listener );
 	}
 
 	/**
@@ -553,14 +553,14 @@ public class Scene
 	 *
 	 * @param node Content node that was added.
 	 */
-	public void fireContentNodeAdded( final ContentNode node )
+	public void fireContentNodeAdded( ContentNode node )
 	{
-		final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+		List<SceneUpdateListener> listeners = sceneUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_ADDED, node );
+			var event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_ADDED, node );
 
-			for ( final SceneUpdateListener listener : listeners )
+			for ( SceneUpdateListener listener : listeners )
 			{
 				listener.contentNodeAdded( event );
 			}
@@ -573,14 +573,14 @@ public class Scene
 	 *
 	 * @param node Content node that was removed.
 	 */
-	public void fireContentNodeRemoved( final ContentNode node )
+	public void fireContentNodeRemoved( ContentNode node )
 	{
-		final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+		List<SceneUpdateListener> listeners = sceneUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_REMOVED, node );
+			var event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_REMOVED, node );
 
-			for ( final SceneUpdateListener listener : listeners )
+			for ( SceneUpdateListener listener : listeners )
 			{
 				listener.contentNodeRemoved( event );
 			}
@@ -593,14 +593,14 @@ public class Scene
 	 *
 	 * @param node Content node that was updated.
 	 */
-	public void fireContentNodeContentUpdated( final ContentNode node )
+	public void fireContentNodeContentUpdated( ContentNode node )
 	{
-		final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+		List<SceneUpdateListener> listeners = sceneUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_CONTENT_UPDATED, node );
+			var event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_CONTENT_UPDATED, node );
 
-			for ( final SceneUpdateListener listener : listeners )
+			for ( SceneUpdateListener listener : listeners )
 			{
 				listener.contentNodeContentUpdated( event );
 			}
@@ -613,14 +613,14 @@ public class Scene
 	 *
 	 * @param node Content node that was updated.
 	 */
-	public void fireContentNodePropertyChanged( final ContentNode node )
+	public void fireContentNodePropertyChanged( ContentNode node )
 	{
-		final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+		List<SceneUpdateListener> listeners = sceneUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_PROPERTY_CHANGED, node );
+			var event = new SceneUpdateEvent( this, SceneUpdateEvent.CONTENT_NODE_PROPERTY_CHANGED, node );
 
-			for ( final SceneUpdateListener listener : listeners )
+			for ( SceneUpdateListener listener : listeners )
 			{
 				listener.contentNodePropertyChanged( event );
 			}
@@ -633,12 +633,12 @@ public class Scene
 	 */
 	public void fireAmbientLightChanged()
 	{
-		final List<SceneUpdateListener> listeners = _sceneUpdateListeners;
+		List<SceneUpdateListener> listeners = sceneUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final SceneUpdateEvent event = new SceneUpdateEvent( this, SceneUpdateEvent.AMBIENT_LIGHT_CHANGED, null );
+			var event = new SceneUpdateEvent( this, SceneUpdateEvent.AMBIENT_LIGHT_CHANGED, null );
 
-			for ( final SceneUpdateListener listener : listeners )
+			for ( SceneUpdateListener listener : listeners )
 			{
 				listener.ambientLightChanged( event );
 			}
@@ -653,7 +653,7 @@ public class Scene
 	@NotNull
 	public List<ScenePlaneControl> getPlaneControls()
 	{
-		return Collections.unmodifiableList( _planeControls );
+		return Collections.unmodifiableList( planeControls );
 	}
 
 	/**
@@ -661,9 +661,9 @@ public class Scene
 	 *
 	 * @param planeControl Plane control to be added.
 	 */
-	public void addPlaneControl( @NotNull final ScenePlaneControl planeControl )
+	public void addPlaneControl( @NotNull ScenePlaneControl planeControl )
 	{
-		_planeControls.add( planeControl );
+		planeControls.add( planeControl );
 	}
 
 	/**
@@ -671,9 +671,9 @@ public class Scene
 	 *
 	 * @param planeControl Plane control to be removed.
 	 */
-	public void removePlaneControl( @NotNull final ScenePlaneControl planeControl )
+	public void removePlaneControl( @NotNull ScenePlaneControl planeControl )
 	{
-		_planeControls.remove( planeControl );
+		planeControls.remove( planeControl );
 	}
 
 	/**
@@ -694,7 +694,7 @@ public class Scene
 	 */
 	int incrementAndGetUpdateSequenceNumber()
 	{
-		return _updateSequenceNumber.incrementAndGet();
+		return updateSequenceNumber.incrementAndGet();
 	}
 
 	/**
@@ -704,6 +704,6 @@ public class Scene
 	 */
 	int getUpdateSequenceNumber()
 	{
-		return _updateSequenceNumber.get();
+		return updateSequenceNumber.get();
 	}
 }

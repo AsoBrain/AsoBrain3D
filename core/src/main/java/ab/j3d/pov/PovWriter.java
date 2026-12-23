@@ -37,47 +37,47 @@ public class PovWriter
 	/**
 	 * Number format to format numeric as floating-point values.
 	 */
-	private final NumberFormat _floatFormat;
+	private final NumberFormat floatFormat;
 	{
-		final NumberFormat floatFormat = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat floatFormat = NumberFormat.getNumberInstance( Locale.US );
 		floatFormat.setMinimumFractionDigits( 1 );
 		floatFormat.setMaximumFractionDigits( 5 );
 		floatFormat.setGroupingUsed( false );
-		_floatFormat = floatFormat;
+		this.floatFormat = floatFormat;
 	}
 
 	/**
 	 * Number format to format numeric as floating-point values.
 	 */
-	private final NumberFormat _doubleFormat;
+	private final NumberFormat doubleFormat;
 	{
-		final NumberFormat doubleFormat = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat doubleFormat = NumberFormat.getNumberInstance( Locale.US );
 		doubleFormat.setMinimumFractionDigits( 1 );
 		doubleFormat.setMaximumFractionDigits( 16 );
 		doubleFormat.setGroupingUsed( false );
-		_doubleFormat = doubleFormat;
+		this.doubleFormat = doubleFormat;
 	}
 
 	/**
 	 * Flag to indicate that output is a the beginning of a new line.
 	 */
-	private boolean _beginningOfLine = true;
+	private boolean beginningOfLine = true;
 
 	/**
 	 * Current indent depth.
 	 */
-	private int _currentIndent = 0;
+	private int currentIndent = 0;
 
 	/**
 	 * Texture library used to resolve textures to files.
 	 */
 	@Nullable
-	private final TextureLibrary _textureLibrary;
+	private final TextureLibrary textureLibrary;
 
 	/**
 	 * Indenting string.
 	 */
-	private final String _indentString;
+	private final String indentString;
 
 	/**
 	 * Constructor Writer that is able to indent.
@@ -85,7 +85,7 @@ public class PovWriter
 	 * @param out            Writer object to provide the underlying stream.
 	 * @param textureLibrary Texture library used to resolve textures to files.
 	 */
-	public PovWriter( @NotNull final Writer out, @NotNull final TextureLibrary textureLibrary )
+	public PovWriter( @NotNull Writer out, @NotNull TextureLibrary textureLibrary )
 	{
 		this( out, textureLibrary, "    " );
 	}
@@ -98,17 +98,17 @@ public class PovWriter
 	 *                       if {@code null} texture names are used.
 	 * @param indentString   String used for indentation.
 	 */
-	public PovWriter( @NotNull final Writer out, @Nullable final TextureLibrary textureLibrary, @NotNull final String indentString )
+	public PovWriter( @NotNull Writer out, @Nullable TextureLibrary textureLibrary, @NotNull String indentString )
 	{
 		super( out );
-		_textureLibrary = textureLibrary;
-		_indentString = indentString;
+		this.textureLibrary = textureLibrary;
+		this.indentString = indentString;
 	}
 
 	@Nullable
 	public TextureLibrary getTextureLibrary()
 	{
-		return _textureLibrary;
+		return textureLibrary;
 	}
 
 	/**
@@ -121,13 +121,11 @@ public class PovWriter
 	protected void checkWrite()
 		throws IOException
 	{
-		if ( _beginningOfLine)
+		if ( beginningOfLine)
 		{
-			_beginningOfLine = false;
+			beginningOfLine = false;
 
-			final String indentString = _indentString;
-
-			for ( int i = _currentIndent ; i > 0 ; i-- )
+			for ( int i = currentIndent ; i > 0 ; i-- )
 			{
 				write( indentString );
 			}
@@ -139,7 +137,7 @@ public class PovWriter
 	 */
 	public void indentIn()
 	{
-		_currentIndent++;
+		currentIndent++;
 	}
 
 	/**
@@ -147,9 +145,9 @@ public class PovWriter
 	 */
 	public void indentOut()
 	{
-		if ( _currentIndent > 0 )
+		if ( currentIndent > 0 )
 		{
-			_currentIndent--;
+			currentIndent--;
 		}
 	}
 
@@ -162,11 +160,11 @@ public class PovWriter
 		throws IOException
 	{
 		super.write( (int)'\n' );
-		_beginningOfLine = true;
+		beginningOfLine = true;
 	}
 
 	@Override
-	public void write( final char[] cbuf, final int off, final int len )
+	public void write( char[] cbuf, int off, int len )
 		throws IOException
 	{
 		if ( len > 0 )
@@ -178,7 +176,7 @@ public class PovWriter
 	}
 
 	@Override
-	public void write( final int c )
+	public void write( int c )
 		throws IOException
 	{
 		checkWrite();
@@ -187,7 +185,7 @@ public class PovWriter
 	}
 
 	@Override
-	public void write(final String s, final int off, final int len)
+	public void write(String s, int off, int len)
 		throws IOException
 	{
 		if ( len > 0 )
@@ -216,7 +214,7 @@ public class PovWriter
 	 *
 	 * @throws  IOException if output cannot be written.
 	 */
-	public void writeln( final String s )
+	public void writeln( String s )
 		throws IOException
 	{
 		write( s );
@@ -230,9 +228,9 @@ public class PovWriter
 	 *
 	 * @return Formatted string.
 	 */
-	protected String format( final double value )
+	protected String format( double value )
 	{
-		return _floatFormat.format( value + 0.0 ); // Prevent negative zero.
+		return floatFormat.format( value + 0.0 ); // Prevent negative zero.
 	}
 
 	/**
@@ -242,8 +240,8 @@ public class PovWriter
 	 *
 	 * @return Formatted string.
 	 */
-	protected String formatPrecise( final double value )
+	protected String formatPrecise( double value )
 	{
-		return _doubleFormat.format( value + 0.0 ); // Prevent negative zero.
+		return doubleFormat.format( value + 0.0 ); // Prevent negative zero.
 	}
 }

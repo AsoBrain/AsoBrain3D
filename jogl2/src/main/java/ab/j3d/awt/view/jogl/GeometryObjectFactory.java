@@ -53,14 +53,14 @@ public class GeometryObjectFactory
 	 * Implementation to be used. <code>null</code> if not yet determined.
 	 */
 	@Nullable
-	private Implementation _implementation;
+	private Implementation implementation;
 
 	/**
 	 * Constructs a new factory.
 	 */
 	public GeometryObjectFactory()
 	{
-		_implementation = null;
+		implementation = null;
 	}
 
 	/**
@@ -72,11 +72,11 @@ public class GeometryObjectFactory
 	 * @return Geometry object.
 	 */
 	@NotNull
-	public GeometryObject newGeometryObject( final List<FaceGroup> faceGroups, final GeometryType type )
+	public GeometryObject newGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		GeometryObject result = null;
 
-		final Implementation implementation = getImplementation();
+		Implementation implementation = getImplementation();
 		if ( implementation != null )
 		{
 			switch ( implementation )
@@ -102,10 +102,10 @@ public class GeometryObjectFactory
 	 *
 	 * @param implementation Implementation to be used.
 	 */
-	public void setImplementation( @NotNull final Implementation implementation )
+	public void setImplementation( @NotNull Implementation implementation )
 	{
 		System.err.println( "Using " + implementation + " implementation. (explicitly set)" );
-		_implementation = implementation;
+		this.implementation = implementation;
 	}
 
 	/**
@@ -116,10 +116,10 @@ public class GeometryObjectFactory
 	@Nullable
 	public Implementation getImplementation()
 	{
-		Implementation result = _implementation;
+		Implementation result = implementation;
 		if ( result == null )
 		{
-			final GL gl = GLU.getCurrentGL();
+			GL gl = GLU.getCurrentGL();
 			if ( VertexBufferObjectCore.testSupport() )
 			{
 				result = Implementation.VERTEX_BUFFER_OBJECT_CORE;
@@ -135,8 +135,8 @@ public class GeometryObjectFactory
 			if ( result != Implementation.IMMEDIATE_MODE )
 			{
 				// TODO: If the above 'testSupport' calls are sufficiently reliable on Intel hardware, this check may no longer be needed.
-				final String renderer = gl.glGetString( GL.GL_RENDERER );
-				final boolean isCrappyCard = renderer.contains( "Intel" ) && !renderer.contains( "HD" );
+				String renderer = gl.glGetString( GL.GL_RENDERER );
+				boolean isCrappyCard = renderer.contains( "Intel" ) && !renderer.contains( "HD" );
 
 				if ( isCrappyCard )
 				{
@@ -145,7 +145,7 @@ public class GeometryObjectFactory
 				}
 			}
 
-			_implementation = result;
+			implementation = result;
 			System.err.println( "Using " + result + " implementation." );
 		}
 		return result;

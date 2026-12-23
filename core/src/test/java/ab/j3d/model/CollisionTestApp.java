@@ -46,58 +46,58 @@ public class CollisionTestApp
 	 *
 	 * @param args Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
-		final BasicAppearance white = new BasicAppearance();
+		var white = new BasicAppearance();
 		white.setAmbientColor( Color4.WHITE );
 		white.setDiffuseColor( Color4.WHITE );
 		white.setSpecularColor( Color4.WHITE );
 		white.setShininess( 16 );
 
-		final BasicAppearance red = new BasicAppearance();
+		var red = new BasicAppearance();
 		red.setAmbientColor( Color4.RED );
 		red.setDiffuseColor( Color4.RED );
 		red.setSpecularColor( Color4.WHITE );
 		red.setShininess( 16 );
 
-		final Transform3D firstTransform = new Transform3D();
-		final Transform3D secondTransform = new Transform3D();
+		var firstTransform = new Transform3D();
+		var secondTransform = new Transform3D();
 
-		final ContentNode firstNode = new ContentNode( "first", Matrix3D.getTranslation( -1.5, 0.0, 0.0 ), firstTransform );
-		final ContentNode secondNode = new ContentNode( "second", Matrix3D.getTranslation( 1.5, 0.0, 0.0 ), secondTransform );
+		var firstNode = new ContentNode( "first", Matrix3D.getTranslation( -1.5, 0.0, 0.0 ), firstTransform );
+		var secondNode = new ContentNode( "second", Matrix3D.getTranslation( 1.5, 0.0, 0.0 ), secondTransform );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( firstNode );
 		scene.addContentNode( secondNode );
 
-		final Light3D light1 = new Light3D();
-		final Light3D light2 = new Light3D();
+		var light1 = new Light3D();
+		var light2 = new Light3D();
 		light1.setIntensity( 200.0f );
 		light2.setIntensity( 50.0f );
 		scene.addContentNode( "light1", Matrix3D.getTranslation( 10.0, -10.0, 10.0 ), light1 );
 		scene.addContentNode( "light2", Matrix3D.getTranslation( -5.0, 10.0, 5.0 ), light2 );
 
-		final RenderEngine engine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
+		RenderEngine engine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
 
-		final View3D view = engine.createView( scene );
+		View3D view = engine.createView( scene );
 		view.setFrontClipDistance( 0.001 );
 		view.setBackClipDistance( 100.0 );
 		view.setCameraControl( new FromToCameraControl( view, new Vector3D( -5.0, -10.0, 5.0 ), Vector3D.ZERO ) );
 		view.setBackground( Background.createGradient( new Color4f( 192, 192, 192 ), new Color4f( 128, 128, 128) ) );
 
-		final Grid grid = view.getGrid();
+		Grid grid = view.getGrid();
 		grid.setEnabled( true );
 		grid.setCellSize( 1 );
 
-		final JToolBar toolBar = new JToolBar( SwingConstants.HORIZONTAL );
+		var toolBar = new JToolBar( SwingConstants.HORIZONTAL );
 
-		for ( final ContentNode target : Arrays.asList( firstNode, secondNode ) )
+		for ( ContentNode target : Arrays.asList( firstNode, secondNode ) )
 		{
 			toolBar.add( new AbstractAction( "Sphere" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Node3D root = target.getNode3D();
+					Node3D root = target.getNode3D();
 					root.removeAllChildren();
 					root.addChild( new Sphere3D( 1.0, 16, 8, white ) );
 					target.fireContentUpdated();
@@ -106,10 +106,10 @@ public class CollisionTestApp
 
 			toolBar.add( new AbstractAction( "Cube" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Node3D root = target.getNode3D();
-					final Transform3D transform = new Transform3D( Matrix3D.getTranslation( -1.0, -1.0, -1.0 ) );
+					Node3D root = target.getNode3D();
+					var transform = new Transform3D( Matrix3D.getTranslation( -1.0, -1.0, -1.0 ) );
 					transform.addChild( new Box3D( 2.0, 2.0, 2.0, null, white ) );
 					root.removeAllChildren();
 					root.addChild( transform );
@@ -119,10 +119,10 @@ public class CollisionTestApp
 
 			toolBar.add( new AbstractAction( "Cylinder" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Node3D root = target.getNode3D();
-					final Transform3D transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
+					Node3D root = target.getNode3D();
+					var transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
 					transform.addChild( new Cylinder3D( 2.0, 1.0, 16, white, null, true, white, null, white, null, false ) );
 					root.removeAllChildren();
 					root.addChild( transform );
@@ -132,10 +132,10 @@ public class CollisionTestApp
 
 			toolBar.add( new AbstractAction( "Cone" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Node3D root = target.getNode3D();
-					final Transform3D transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
+					Node3D root = target.getNode3D();
+					var transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
 					transform.addChild( new Cone3D( 2.0, 1.0, 0.2, 16, white, null, true, white, null, white, null, false ) );
 					root.removeAllChildren();
 					root.addChild( transform );
@@ -145,12 +145,12 @@ public class CollisionTestApp
 
 			toolBar.add( new AbstractAction( "Prism" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Path2D shape = createShape();
+					Path2D shape = createShape();
 
-					final Node3D root = target.getNode3D();
-					final Transform3D transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
+					Node3D root = target.getNode3D();
+					var transform = new Transform3D( Matrix3D.getTranslation( 0.0, 0.0, -1.0 ) );
 					transform.addChild( new ExtrudedObject2D( shape, new Vector3D( 0.0, 0.0, 2.0 ), null, white, white, white, 0.01, false, false, true ) );
 					root.removeAllChildren();
 					root.addChild( transform );
@@ -160,16 +160,16 @@ public class CollisionTestApp
 
 			toolBar.add( new AbstractAction( "Free-form" )
 			{
-				public void actionPerformed( final ActionEvent e )
+				public void actionPerformed( ActionEvent e )
 				{
-					final Path2D shape = createShape();
+					Path2D shape = createShape();
 
-					final Object3DBuilder builder = new Object3DBuilder();
-					final Tessellator shapeTessellator = ShapeTools.createTessellator( shape, 0.1 );
+					var builder = new Object3DBuilder();
+					Tessellator shapeTessellator = ShapeTools.createTessellator( shape, 0.1 );
 					builder.addExtrudedShape( shapeTessellator, new Vector3D( 0.0, 0.0, 0.2 ), true, Matrix3D.getTranslation( 0.0, 0.0, 0.8 ), true, white, null, false, true, white, null, false, true, white, null, false, false, false, true );
 					builder.addExtrudedShape( shapeTessellator, new Vector3D( 0.0, 0.0, 0.2 ), true, Matrix3D.getTransform( 0.0, 0.0, 90.0, 0.0, 0.0, 0.0 ), true, white, null, false, true, white, null, false, true, white, null, false, false, false, true );
 
-					final Node3D root = target.getNode3D();
+					Node3D root = target.getNode3D();
 					root.removeAllChildren();
 					root.addChild( builder.getObject3D() );
 					target.fireContentUpdated();
@@ -179,42 +179,42 @@ public class CollisionTestApp
 			toolBar.addSeparator();
 		}
 
-		final JPanel panel = new JPanel( new BorderLayout() );
+		var panel = new JPanel( new BorderLayout() );
 		panel.add( toolBar, BorderLayout.PAGE_START );
 		panel.add( view.getComponent() );
 
-		final JFrame frame = new JFrame( "Collision Test" );
+		var frame = new JFrame( "Collision Test" );
 		frame.setDefaultCloseOperation( WindowConstants.DISPOSE_ON_CLOSE );
 		frame.setContentPane( panel );
 		frame.setSize( 1024, 768 );
 		frame.setVisible( true );
 
-		final Matrix3D orbit1 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 1.3 ) );
-		final Matrix3D orbit2 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 0.9 ) );
-		final Matrix3D tumble1 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 0.7 ) );
-		final Matrix3D tumble2 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 1.1 ) );
+		Matrix3D orbit1 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 1.3 ) );
+		Matrix3D orbit2 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 0.9 ) );
+		Matrix3D tumble1 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 0.7 ) );
+		Matrix3D tumble2 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 1.1 ) );
 
-		final List<ContentNode> collisions = new ArrayList<ContentNode>();
+		List<ContentNode> collisions = new ArrayList<ContentNode>();
 
-		final Timer timer = new Timer( 30, new ActionListener()
+		var timer = new Timer( 30, new ActionListener()
 		{
-			public void actionPerformed( final ActionEvent e )
+			public void actionPerformed( ActionEvent e )
 			{
 				{
-					final Matrix3D current = firstTransform.getTransform();
+					Matrix3D current = firstTransform.getTransform();
 					firstTransform.setTransform( current.multiply( tumble1 ) );
 				}
 				{
-					final Matrix3D current = secondTransform.getTransform();
+					Matrix3D current = secondTransform.getTransform();
 					secondTransform.setTransform( current.multiply( tumble2 ) );
 				}
 
 				{
-					final Matrix3D current = firstNode.getTransform();
+					Matrix3D current = firstNode.getTransform();
 					firstNode.setTransform( current.multiply( orbit1 ) );
 				}
 				{
-					final Matrix3D current = secondNode.getTransform();
+					Matrix3D current = secondNode.getTransform();
 					secondNode.setTransform( current.multiply( orbit2 ) );
 				}
 
@@ -234,7 +234,7 @@ public class CollisionTestApp
 		frame.addWindowListener( new WindowAdapter()
 		{
 			@Override
-			public void windowClosed( final WindowEvent e )
+			public void windowClosed( WindowEvent e )
 			{
 				timer.stop();
 			}
@@ -242,7 +242,7 @@ public class CollisionTestApp
 
 		view.appendRenderStyleFilter( new RenderStyleFilter()
 		{
-			public RenderStyle applyFilter( final RenderStyle style, final Object context )
+			public RenderStyle applyFilter( RenderStyle style, Object context )
 			{
 				RenderStyle result = style;
 				if ( collisions.contains( context ) )
@@ -257,7 +257,7 @@ public class CollisionTestApp
 
 	private static Path2D createShape()
 	{
-		final Path2D shape = new Path2D.Double();
+		Path2D shape = new Path2D.Double();
 
 		// A
 		shape.moveTo( -1.0, -1.0 );

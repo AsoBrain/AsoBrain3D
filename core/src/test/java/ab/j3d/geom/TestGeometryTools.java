@@ -48,9 +48,9 @@ class TestGeometryTools
 		System.out.println( CLASS_NAME + ".testTestOrientedBoundingBoxIntersection()" );
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "18.0,0.0,54.75;44.85,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;500.0,764.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "18.0,0.0,54.75;44.85,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;500.0,764.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			0.0, 0.0, 1.0, 0.0,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
@@ -58,9 +58,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "18.0,0.0,54.75;44.85,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "18.0,0.0,54.75;44.85,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.0,
 			0.0, 1.0, 0.0, 10.5 );
@@ -68,9 +68,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;151.85658264160156,480.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;151.85658264160156,480.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			1.0, 0.0, 0.0, 184.3,
 			0.0, 1.0, 0.0, 0.0,
 			0.0, 0.0, 1.0, 195.5 );
@@ -78,9 +78,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;151.85658264160156,480.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;151.85658264160156,480.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			1.0, 0.0, 0.0, 184.3,
 			0.0, 1.0, 0.0, 0.0,
 			0.0, 0.0, 1.0, 195.5 );
@@ -88,9 +88,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;480.0,373.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;480.0,373.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			0.0, 0.0, 1.0, 336.6,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
@@ -98,9 +98,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "309.791845703125,0.0,54.75;336.641845703125,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.1,
 			0.0, 1.0, 0.0, 10.5 );
@@ -108,9 +108,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "555.15,0.0,54.75;582.0,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "555.15,0.0,54.75;582.0,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;578.0,779.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.1,
 			0.0, 1.0, 0.0, 10.5 );
@@ -118,9 +118,9 @@ class TestGeometryTools
 		}
 
 		{
-			final Bounds3D first = Bounds3D.fromString( "555.15,0.0,54.75;582.0,56.5,278.723625994732" );
-			final Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;500.0,764.0,18.0" );
-			final Matrix3D secondToFirst = new Matrix3D(
+			Bounds3D first = Bounds3D.fromString( "555.15,0.0,54.75;582.0,56.5,278.723625994732" );
+			Bounds3D second = Bounds3D.fromString( "0.0,0.0,0.0;500.0,764.0,18.0" );
+			var secondToFirst = new Matrix3D(
 			0.0, 0.0, 1.0, 581.9,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
@@ -139,40 +139,40 @@ class TestGeometryTools
 
 		class Test
 		{
-			final Polygon3D _polygon;
+			final Polygon3D polygon;
 
-			final Ray3D _ray;
+			final Ray3D ray;
 
-			final Vector3D _expected;
+			final Vector3D expected;
 
-			private Test( final Polygon3D polygon, final double rayOriginX, final double rayOriginY, final double rayOriginZ, final double rayDirectionX, final double rayDirectionY, final double rayDirectionZ, final Vector3D expected )
+			private Test( Polygon3D polygon, double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ, Vector3D expected )
 			{
-				_polygon = polygon;
-				_ray = new BasicRay3D( rayOriginX, rayOriginY, rayOriginZ, rayDirectionX, rayDirectionY, rayDirectionZ, true );
-				_expected = expected;
+				this.polygon = polygon;
+				ray = new BasicRay3D( rayOriginX, rayOriginY, rayOriginZ, rayDirectionX, rayDirectionY, rayDirectionZ, true );
+				this.expected = expected;
 			}
 		}
 
 		/*
 		 * Define tests to execute.
 		 */
-		final Vector3D leftFrontBottom = new Vector3D( -1.0, -1.0, -1.0 );
-		final Vector3D leftFrontTop = new Vector3D( -1.0, -1.0, 1.0 );
-		final Vector3D leftRearBottom = new Vector3D( -1.0, 1.0, -1.0 );
-		final Vector3D leftRearTop = new Vector3D( -1.0, 1.0, 1.0 );
-		final Vector3D rightFrontBottom = new Vector3D( 1.0, -1.0, -1.0 );
-		final Vector3D rightFrontTop = new Vector3D( 1.0, -1.0, 1.0 );
-		final Vector3D rightRearBottom = new Vector3D( 1.0, 1.0, -1.0 );
-		final Vector3D rightRearTop = new Vector3D( 1.0, 1.0, 1.0 );
+		var leftFrontBottom = new Vector3D( -1.0, -1.0, -1.0 );
+		var leftFrontTop = new Vector3D( -1.0, -1.0, 1.0 );
+		var leftRearBottom = new Vector3D( -1.0, 1.0, -1.0 );
+		var leftRearTop = new Vector3D( -1.0, 1.0, 1.0 );
+		var rightFrontBottom = new Vector3D( 1.0, -1.0, -1.0 );
+		var rightFrontTop = new Vector3D( 1.0, -1.0, 1.0 );
+		var rightRearBottom = new Vector3D( 1.0, 1.0, -1.0 );
+		var rightRearTop = new Vector3D( 1.0, 1.0, 1.0 );
 
-		final Polygon3D leftSide = new BasicPolygon3D( new Vector3D[] { leftRearBottom, leftRearTop, leftFrontTop, leftFrontBottom }, false );
-		final Polygon3D rightSide = new BasicPolygon3D( new Vector3D[] { rightFrontBottom, rightFrontTop, rightRearTop, rightRearBottom }, false );
-		final Polygon3D frontSide = new BasicPolygon3D( new Vector3D[] { leftFrontBottom, leftFrontTop, rightFrontTop, rightFrontBottom }, false );
-		final Polygon3D rearSide = new BasicPolygon3D( new Vector3D[] { rightRearBottom, rightRearTop, leftRearTop, leftRearBottom }, false );
-		final Polygon3D bottomSide = new BasicPolygon3D( new Vector3D[] { leftRearBottom, leftFrontBottom, rightFrontBottom, rightRearBottom }, false );
-		final Polygon3D topSide = new BasicPolygon3D( new Vector3D[] { leftFrontTop, leftRearTop, rightRearTop, rightFrontTop }, false );
+		Polygon3D leftSide = new BasicPolygon3D( new Vector3D[] { leftRearBottom, leftRearTop, leftFrontTop, leftFrontBottom }, false );
+		Polygon3D rightSide = new BasicPolygon3D( new Vector3D[] { rightFrontBottom, rightFrontTop, rightRearTop, rightRearBottom }, false );
+		Polygon3D frontSide = new BasicPolygon3D( new Vector3D[] { leftFrontBottom, leftFrontTop, rightFrontTop, rightFrontBottom }, false );
+		Polygon3D rearSide = new BasicPolygon3D( new Vector3D[] { rightRearBottom, rightRearTop, leftRearTop, leftRearBottom }, false );
+		Polygon3D bottomSide = new BasicPolygon3D( new Vector3D[] { leftRearBottom, leftFrontBottom, rightFrontBottom, rightRearBottom }, false );
+		Polygon3D topSide = new BasicPolygon3D( new Vector3D[] { leftFrontTop, leftRearTop, rightRearTop, rightFrontTop }, false );
 
-		final Test[] tests =
+		Test[] tests =
 		{
 		/* Test #1  */ new Test( leftSide, -2.0, 0.0, 0.0, 1.0, 0.0, 0.0, Vector3D.NEGATIVE_X_AXIS ),
 		/* Test #2  */ new Test( leftSide, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0, Vector3D.NEGATIVE_X_AXIS ),
@@ -216,12 +216,12 @@ class TestGeometryTools
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test test = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
+			Test test = tests[ i ];
+			String description = "Test #" + ( i + 1 );
 
-			final Vector3D result = getIntersectionBetweenRayAndPolygon( test._polygon, test._ray );
+			Vector3D result = getIntersectionBetweenRayAndPolygon( test.polygon, test.ray );
 
-			assertEquals( test._expected, result, description );
+			assertEquals( test.expected, result, description );
 		}
 	}
 
@@ -238,39 +238,39 @@ class TestGeometryTools
 
 		class Test
 		{
-			final double _planeNormalX;
+			final double planeNormalX;
 
-			final double _planeNormalY;
+			final double planeNormalY;
 
-			final double _planeNormalZ;
+			final double planeNormalZ;
 
-			final double _planeDistance;
+			final double planeDistance;
 
-			final boolean _planeTwoSided;
+			final boolean planeTwoSided;
 
-			final Vector3D _rayOrigin;
+			final Vector3D rayOrigin;
 
-			final Vector3D _rayDirection;
+			final Vector3D rayDirection;
 
-			final Object _expected;
+			final Object expected;
 
-			private Test( final double planeNormalX, final double planeNormalY, final double planeNormalZ, final double planeDistance, final boolean planeTwoSided, final Vector3D rayOrigin, final Vector3D rayDirection, final Vector3D expected )
+			private Test( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean planeTwoSided, Vector3D rayOrigin, Vector3D rayDirection, Vector3D expected )
 			{
-				_planeNormalX = planeNormalX;
-				_planeNormalY = planeNormalY;
-				_planeNormalZ = planeNormalZ;
-				_planeDistance = planeDistance;
-				_planeTwoSided = planeTwoSided;
-				_rayOrigin = rayOrigin;
-				_rayDirection = rayDirection;
-				_expected = expected;
+				this.planeNormalX = planeNormalX;
+				this.planeNormalY = planeNormalY;
+				this.planeNormalZ = planeNormalZ;
+				this.planeDistance = planeDistance;
+				this.planeTwoSided = planeTwoSided;
+				this.rayOrigin = rayOrigin;
+				this.rayDirection = rayDirection;
+				this.expected = expected;
 			}
 		}
 
 		/*
 		 * Define tests to execute.
 		 */
-		final Test[] tests =
+		Test[] tests =
 		{
 		/*
 		 * Tests with plane: Z = -5
@@ -357,26 +357,26 @@ class TestGeometryTools
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test test = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
+			Test test = tests[ i ];
+			String description = "Test #" + ( i + 1 );
 
 			Class<?> expectedException = null;
-			if ( ( test._expected instanceof Class ) && Exception.class.isAssignableFrom( (Class<?>)test._expected ) )
+			if ( ( test.expected instanceof Class ) && Exception.class.isAssignableFrom( (Class<?>)test.expected ) )
 			{
-				expectedException = (Class<?>)test._expected;
+				expectedException = (Class<?>)test.expected;
 			}
 
 			try
 			{
-				final Vector3D result = getIntersectionBetweenRayAndPlane( test._planeNormalX, test._planeNormalY, test._planeNormalZ, test._planeDistance, test._planeTwoSided, test._rayOrigin, test._rayDirection, true );
+				Vector3D result = getIntersectionBetweenRayAndPlane( test.planeNormalX, test.planeNormalY, test.planeNormalZ, test.planeDistance, test.planeTwoSided, test.rayOrigin, test.rayDirection, true );
 				if ( expectedException != null )
 				{
 					fail( description + " should have thrown exception" );
 				}
 
-				assertEquals( test._expected, result, description );
+				assertEquals( test.expected, result, description );
 			}
-			catch ( final Exception e )
+			catch ( Exception e )
 			{
 				if ( expectedException == null )
 				{
@@ -392,7 +392,7 @@ class TestGeometryTools
 	@Test
 	void testGetIntersectionBetweenRayAndBox()
 	{
-		final Bounds3D bounds = new Bounds3D( new Vector3D( -10, -20, -30 ), new Vector3D( 30, 10, 20 ) );
+		var bounds = new Bounds3D( new Vector3D( -10, -20, -30 ), new Vector3D( 30, 10, 20 ) );
 
 		// Ray from X- to X+
 		assertEquals( new Vector3D( -10, 0, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, 0, 0 ), Vector3D.POSITIVE_X_AXIS ), "Unexpected intersection." );
@@ -438,38 +438,38 @@ class TestGeometryTools
 
 		class Test
 		{
-			final Vector3D _p1;
+			final Vector3D p1;
 
-			final Vector3D _p2;
+			final Vector3D p2;
 
-			final Vector3D _p3;
+			final Vector3D p3;
 
-			final Vector3D _expected;
+			final Vector3D expected;
 
-			private Test( final Vector3D p1, final Vector3D p2, final Vector3D p3, final double normalX, final double normalY, final double normalZ )
+			private Test( Vector3D p1, Vector3D p2, Vector3D p3, double normalX, double normalY, double normalZ )
 			{
-				_p1 = p1;
-				_p2 = p2;
-				_p3 = p3;
-				_expected = new Vector3D( normalX, normalY, normalZ );
+				this.p1 = p1;
+				this.p2 = p2;
+				this.p3 = p3;
+				this.expected = new Vector3D( normalX, normalY, normalZ );
 			}
 		}
 
 		/*
 		 * Define tests to execute.
 		 */
-		final Vector3D leftFrontBottom = new Vector3D( -1.0, -1.0, -1.0 );
-		final Vector3D leftFrontTop = new Vector3D( -1.0, -1.0, 1.0 );
-		final Vector3D leftRearBottom = new Vector3D( -1.0, 1.0, -1.0 );
-		final Vector3D leftRearTop = new Vector3D( -1.0, 1.0, 1.0 );
-		final Vector3D rightFrontBottom = new Vector3D( 1.0, -1.0, -1.0 );
-		final Vector3D rightFrontTop = new Vector3D( 1.0, -1.0, 1.0 );
-		final Vector3D rightRearBottom = new Vector3D( 1.0, 1.0, -1.0 );
-		final Vector3D rightRearTop = new Vector3D( 1.0, 1.0, 1.0 );
+		var leftFrontBottom = new Vector3D( -1.0, -1.0, -1.0 );
+		var leftFrontTop = new Vector3D( -1.0, -1.0, 1.0 );
+		var leftRearBottom = new Vector3D( -1.0, 1.0, -1.0 );
+		var leftRearTop = new Vector3D( -1.0, 1.0, 1.0 );
+		var rightFrontBottom = new Vector3D( 1.0, -1.0, -1.0 );
+		var rightFrontTop = new Vector3D( 1.0, -1.0, 1.0 );
+		var rightRearBottom = new Vector3D( 1.0, 1.0, -1.0 );
+		var rightRearTop = new Vector3D( 1.0, 1.0, 1.0 );
 
-		final double hr2 = Math.sqrt( 0.5 );
+		double hr2 = Math.sqrt( 0.5 );
 
-		final Test[] tests =
+		Test[] tests =
 		{
 		/* Test #1  */ new Test( leftRearBottom, leftRearTop, leftFrontTop, -1.0, 0.0, 0.0 ),
 		/* Test #2  */ new Test( rightFrontBottom, rightFrontTop, rightRearTop, 1.0, 0.0, 0.0 ),
@@ -499,11 +499,11 @@ class TestGeometryTools
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test test = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
+			Test test = tests[ i ];
+			String description = "Test #" + ( i + 1 );
 
-			final Vector3D expected = test._expected;
-			final Vector3D actual = getPlaneNormal( test._p1, test._p2, test._p3 );
+			Vector3D expected = test.expected;
+			Vector3D actual = getPlaneNormal( test.p1, test.p2, test.p3 );
 			assertNotNull( actual, description + ": Could not determine plane normal" );
 
 			Vector3DTester.assertEquals( description, expected, actual, 0.0001 );
@@ -522,23 +522,23 @@ class TestGeometryTools
 
 		class Test
 		{
-			final Polygon3D _polygon;
+			final Polygon3D polygon;
 
-			final double _x;
+			final double x;
 
-			final double _y;
+			final double y;
 
-			final double _z;
+			final double z;
 
-			final boolean _expected;
+			final boolean expected;
 
-			private Test( final Polygon3D polygon, final double x, final double y, final double z, final boolean expected )
+			private Test( Polygon3D polygon, double x, double y, double z, boolean expected )
 			{
-				_polygon = polygon;
-				_x = x;
-				_y = y;
-				_z = z;
-				_expected = expected;
+				this.polygon = polygon;
+				this.x = x;
+				this.y = y;
+				this.z = z;
+				this.expected = expected;
 			}
 		}
 
@@ -561,9 +561,9 @@ class TestGeometryTools
 		 *
 		 *                 Z = 5                Z = 5
 		 */
-		final Polygon3D polygon1 = new Polygon3D()
+		Polygon3D polygon1 = new Polygon3D()
 		{
-			private final Vector3D[] _vertices =
+			private final Vector3D[] vertices =
 			{
 			/* 0 */ new Vector3D( 0.0, 20.0, 5.0 ),
 			/* 1 */ new Vector3D( 10.0, 30.0, 5.0 ),
@@ -575,51 +575,50 @@ class TestGeometryTools
 			/* 7 */ new Vector3D( 0.0, 10.0, 5.0 ),
 			};
 
-			private final Vector3D _normal;
+			private final Vector3D normal;
 
 			{
-				final Vector3D[] vertices = _vertices;
-				final Vector3D y = vertices[ 0 ].minus( vertices[ 1 ] );
-				final Vector3D x = vertices[ 2 ].minus( vertices[ 1 ] );
-				final Vector3D cross = Vector3D.cross( x, y );
+				Vector3D y = vertices[ 0 ].minus( vertices[ 1 ] );
+				Vector3D x = vertices[ 2 ].minus( vertices[ 1 ] );
+				Vector3D cross = Vector3D.cross( x, y );
 
-				_normal = cross.normalize();
+				normal = cross.normalize();
 			}
 
 			@Override
 			public int getVertexCount()
 			{
-				return _vertices.length;
+				return vertices.length;
 			}
 
 			@Override
-			public double getX( final int index )
+			public double getX( int index )
 			{
-				return _vertices[ index ].x;
+				return vertices[ index ].x;
 			}
 
 			@Override
-			public double getY( final int index )
+			public double getY( int index )
 			{
-				return _vertices[ index ].y;
+				return vertices[ index ].y;
 			}
 
 			@Override
-			public double getZ( final int index )
+			public double getZ( int index )
 			{
-				return _vertices[ index ].z;
+				return vertices[ index ].z;
 			}
 
 			@Override
 			public double getDistance()
 			{
-				return Vector3D.dot( _normal, _vertices[ 0 ] );
+				return Vector3D.dot( normal, vertices[ 0 ] );
 			}
 
 			@Override
 			public Vector3D getNormal()
 			{
-				return _normal;
+				return normal;
 			}
 
 			@Override
@@ -629,9 +628,9 @@ class TestGeometryTools
 			}
 		};
 
-		final Polygon3D polygon2 = new Polygon3D()
+		Polygon3D polygon2 = new Polygon3D()
 		{
-			private final Vector3D[] _vertices =
+			private final Vector3D[] vertices =
 			{
 			/* 0 */ new Vector3D( -10.0, -10.0, 5.0 ),
 			/* 1 */ new Vector3D( 10.0, -10.0, 5.0 ),
@@ -639,42 +638,42 @@ class TestGeometryTools
 			/* 3 */ new Vector3D( -10.0, 10.0, 5.0 ),
 			};
 
-			private final Vector3D _normal = new Vector3D( 0.0, 0.0, -1.0 );
+			private final Vector3D normal = new Vector3D( 0.0, 0.0, -1.0 );
 
 			@Override
 			public int getVertexCount()
 			{
-				return _vertices.length;
+				return vertices.length;
 			}
 
 			@Override
-			public double getX( final int index )
+			public double getX( int index )
 			{
-				return _vertices[ index ].x;
+				return vertices[ index ].x;
 			}
 
 			@Override
-			public double getY( final int index )
+			public double getY( int index )
 			{
-				return _vertices[ index ].y;
+				return vertices[ index ].y;
 			}
 
 			@Override
-			public double getZ( final int index )
+			public double getZ( int index )
 			{
-				return _vertices[ index ].z;
+				return vertices[ index ].z;
 			}
 
 			@Override
 			public double getDistance()
 			{
-				return Vector3D.dot( _normal, _vertices[ 0 ] );
+				return Vector3D.dot( normal, vertices[ 0 ] );
 			}
 
 			@Override
 			public Vector3D getNormal()
 			{
-				return _normal;
+				return normal;
 			}
 
 			@Override
@@ -684,7 +683,7 @@ class TestGeometryTools
 			}
 		};
 
-		final Test[] tests =
+		Test[] tests =
 		{
 		/* center */
 
@@ -756,11 +755,11 @@ class TestGeometryTools
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test test = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
+			Test test = tests[ i ];
+			String description = "Test #" + ( i + 1 );
 
-			final boolean result = isPointInsidePolygon( test._polygon, test._x, test._y, test._z );
-			assertEquals( test._expected, result, description );
+			boolean result = isPointInsidePolygon( test.polygon, test.x, test.y, test.z );
+			assertEquals( test.expected, result, description );
 		}
 	}
 
@@ -801,17 +800,17 @@ class TestGeometryTools
 	{
 		System.out.println( CLASS_NAME + ".testCylinderContainsPoint" );
 
-		final double height = 50.0;
-		final double radius = 10.0;
+		double height = 50.0;
+		double radius = 10.0;
 
-		for ( final double z : Arrays.asList( 0.0, 0.5 * height, height, -10.0, height + 10.0 ) )
+		for ( double z : Arrays.asList( 0.0, 0.5 * height, height, -10.0, height + 10.0 ) )
 		{
-			for ( final double x : Arrays.asList( 0.0, 0.5 * radius, radius, radius + 5.0 ) )
+			for ( double x : Arrays.asList( 0.0, 0.5 * radius, radius, radius + 5.0 ) )
 			{
 				System.out.println( " - Test: x=" + x + ", z=" + z );
-				final boolean zInRange = ( z >= 0 ) && ( z <= height );
-				final boolean xInRange = ( x >= -radius ) && ( x <= radius );
-				final double diagonal = Math.sqrt( 0.5 ) * x;
+				boolean zInRange = ( z >= 0 ) && ( z <= height );
+				boolean xInRange = ( x >= -radius ) && ( x <= radius );
+				double diagonal = Math.sqrt( 0.5 ) * x;
 
 				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, z, height, radius ), "Unexpected result" );
 				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, z, height, radius ), "Unexpected result" );
@@ -879,30 +878,30 @@ class TestGeometryTools
 		System.out.println( CLASS_NAME + ".testGetTriangleArea" );
 
 		{
-			final Vector2D p1 = Vector2D.ZERO;
-			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
-			final Vector2D p3 = new Vector2D( 10.0, 10.0 );
+			Vector2D p1 = Vector2D.ZERO;
+			var p2 = new Vector2D( 10.0, 0.0 );
+			var p3 = new Vector2D( 10.0, 10.0 );
 			assertEquals( 50.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #1" );
 		}
 
 		{
-			final Vector2D p1 = Vector2D.ZERO;
-			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
-			final Vector2D p3 = new Vector2D( 20.0, 10.0 );
+			Vector2D p1 = Vector2D.ZERO;
+			var p2 = new Vector2D( 10.0, 0.0 );
+			var p3 = new Vector2D( 20.0, 10.0 );
 			assertEquals( 49.999, getTriangleArea( p1, p2, p3 ), 0.001, "Test #2" );
 		}
 
 		{
-			final Vector2D p1 = Vector2D.ZERO;
-			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
-			final Vector2D p3 = new Vector2D( 5.0, 10.0 );
+			Vector2D p1 = Vector2D.ZERO;
+			var p2 = new Vector2D( 10.0, 0.0 );
+			var p3 = new Vector2D( 5.0, 10.0 );
 			assertEquals( 50.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #3" );
 		}
 
 		{
-			final Vector2D p1 = Vector2D.ZERO;
-			final Vector2D p2 = Vector2D.ZERO;
-			final Vector2D p3 = new Vector2D( 0.0, 10.0 );
+			Vector2D p1 = Vector2D.ZERO;
+			Vector2D p2 = Vector2D.ZERO;
+			var p3 = new Vector2D( 0.0, 10.0 );
 			assertEquals( 0.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #4" );
 		}
 	}

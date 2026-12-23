@@ -31,7 +31,7 @@ extends AbstractTextureMap
 	 *
 	 * @param name Name of the texture.
 	 */
-	public BasicTextureMap( final String name )
+	public BasicTextureMap( String name )
 	{
 		super( name, 0, 0 );
 	}
@@ -45,7 +45,7 @@ extends AbstractTextureMap
 	 * @param physicalHeight Physical height in meters (<code>0.0</code> if
 	 *                       unknown).
 	 */
-	public BasicTextureMap( final String name, final float physicalWidth, final float physicalHeight )
+	public BasicTextureMap( String name, float physicalWidth, float physicalHeight )
 	{
 		super( name, physicalWidth, physicalHeight );
 	}

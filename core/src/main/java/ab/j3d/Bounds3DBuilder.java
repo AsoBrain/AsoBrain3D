@@ -32,62 +32,62 @@ public class Bounds3DBuilder
 	/**
 	 * Number of points that were added.
 	 */
-	private int _count;
+	private int count;
 
 	/**
 	 * Minimum X value sofar.
 	 */
-	private double _minX;
+	private double minX;
 
 	/**
 	 * Minimum Y value sofar.
 	 */
-	private double _minY;
+	private double minY;
 
 	/**
 	 * Minimum Z value sofar.
 	 */
-	private double _minZ;
+	private double minZ;
 
 	/**
 	 * Maximum X value sofar.
 	 */
-	private double _maxX;
+	private double maxX;
 
 	/**
 	 * Maximum Y value sofar.
 	 */
-	private double _maxY;
+	private double maxY;
 
 	/**
 	 * Maximum Z value sofar.
 	 */
-	private double _maxZ;
+	private double maxZ;
 
 	/**
 	 * Summarized X values.
 	 */
-	private double _sumX;
+	private double sumX;
 
 	/**
 	 * Summarized Y values.
 	 */
-	private double _sumY;
+	private double sumY;
 
 	/**
 	 * Summarized Z values.
 	 */
-	private double _sumZ;
+	private double sumZ;
 
 	/**
 	 * Cached average point.
 	 */
-	private Vector3D _average;
+	private Vector3D average;
 
 	/**
 	 * Cached bounds.
 	 */
-	private Bounds3D _bounds;
+	private Bounds3D bounds;
 
 	/**
 	 * Construct new {@link Bounds3D} builder.
@@ -99,18 +99,18 @@ public class Bounds3DBuilder
 
 	public void reset()
 	{
-		_count = 0;
-		_minX = Double.POSITIVE_INFINITY;
-		_minY = Double.POSITIVE_INFINITY;
-		_minZ = Double.POSITIVE_INFINITY;
-		_maxX = Double.NEGATIVE_INFINITY;
-		_maxY = Double.NEGATIVE_INFINITY;
-		_maxZ = Double.NEGATIVE_INFINITY;
-		_sumX = 0.0;
-		_sumY = 0.0;
-		_sumZ = 0.0;
-		_average = Vector3D.ZERO;
-		_bounds = Bounds3D.EMPTY;
+		count = 0;
+		minX = Double.POSITIVE_INFINITY;
+		minY = Double.POSITIVE_INFINITY;
+		minZ = Double.POSITIVE_INFINITY;
+		maxX = Double.NEGATIVE_INFINITY;
+		maxY = Double.NEGATIVE_INFINITY;
+		maxZ = Double.NEGATIVE_INFINITY;
+		sumX = 0.0;
+		sumY = 0.0;
+		sumZ = 0.0;
+		average = Vector3D.ZERO;
+		bounds = Bounds3D.EMPTY;
 	}
 
 	/**
@@ -118,7 +118,7 @@ public class Bounds3DBuilder
 	 *
 	 * @param bounds {@link Bounds3D} to add.
 	 */
-	public void addBounds( final Bounds3D bounds )
+	public void addBounds( Bounds3D bounds )
 	{
 		addPoint( bounds.v1 );
 		addPoint( bounds.v2 );
@@ -134,7 +134,7 @@ public class Bounds3DBuilder
 	 * @param y2 Second Y coordinate of bounds.
 	 * @param z2 Second Z coordinate of bounds.
 	 */
-	public void addBounds( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public void addBounds( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		addPoint( x1, y1, z1 );
 		addPoint( x2, y2, z2 );
@@ -146,7 +146,7 @@ public class Bounds3DBuilder
 	 * @param transform Transformation to apply to {@link Bounds3D}.
 	 * @param bounds    {@link Bounds3D} to add.
 	 */
-	public void addBounds( final Matrix3D transform, final Bounds3D bounds )
+	public void addBounds( Matrix3D transform, Bounds3D bounds )
 	{
 		addBounds( transform, bounds.v1.x, bounds.v1.y, bounds.v1.z, bounds.v2.x, bounds.v2.y, bounds.v2.z );
 	}
@@ -162,7 +162,7 @@ public class Bounds3DBuilder
 	 * @param y2        Second Y coordinate of bounds.
 	 * @param z2        Second Z coordinate of bounds.
 	 */
-	public void addBounds( final Matrix3D transform, final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public void addBounds( Matrix3D transform, double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		addPoint( transform, x1, y1, z1 );
 		addPoint( transform, x1, y1, z2 );
@@ -181,7 +181,7 @@ public class Bounds3DBuilder
 	 *
 	 * @throws NullPointerException if {@code point} is {@code null}.
 	 */
-	public void addPoint( final Vector3D point )
+	public void addPoint( Vector3D point )
 	{
 		addPoint( point.x, point.y, point.z );
 	}
@@ -193,43 +193,43 @@ public class Bounds3DBuilder
 	 * @param y Y coordinate of point to add.
 	 * @param z Z coordinate of point to add.
 	 */
-	public void addPoint( final double x, final double y, final double z )
+	public void addPoint( double x, double y, double z )
 	{
-		_count++;
+		count++;
 
-		if ( x < _minX )
+		if ( x < minX )
 		{
-			_minX = x;
+			minX = x;
 		}
 
-		if ( y < _minY )
+		if ( y < minY )
 		{
-			_minY = y;
+			minY = y;
 		}
 
-		if ( z < _minZ )
+		if ( z < minZ )
 		{
-			_minZ = z;
+			minZ = z;
 		}
 
-		if ( x > _maxX )
+		if ( x > maxX )
 		{
-			_maxX = x;
+			maxX = x;
 		}
 
-		if ( y > _maxY )
+		if ( y > maxY )
 		{
-			_maxY = y;
+			maxY = y;
 		}
 
-		if ( z > _maxZ )
+		if ( z > maxZ )
 		{
-			_maxZ = z;
+			maxZ = z;
 		}
 
-		_sumX += x;
-		_sumY += y;
-		_sumZ += z;
+		sumX += x;
+		sumY += y;
+		sumZ += z;
 	}
 
 	/**
@@ -238,7 +238,7 @@ public class Bounds3DBuilder
 	 * @param transform Transformation to apply to point.
 	 * @param point     Point.
 	 */
-	public void addPoint( final Matrix3D transform, final Vector3D point )
+	public void addPoint( Matrix3D transform, Vector3D point )
 	{
 		addPoint( transform, point.x, point.y, point.z );
 	}
@@ -251,7 +251,7 @@ public class Bounds3DBuilder
 	 * @param y         Y coordinate of point.
 	 * @param z         Z coordinate of point.
 	 */
-	public void addPoint( final Matrix3D transform, final double x, final double y, final double z )
+	public void addPoint( Matrix3D transform, double x, double y, double z )
 	{
 		addPoint( transform.transformX( x, y, z ), transform.transformY( x, y, z ), transform.transformZ( x, y, z ) );
 	}
@@ -265,19 +265,19 @@ public class Bounds3DBuilder
 	@NotNull
 	public Vector3D getAveragePoint()
 	{
-		final Vector3D result;
+		Vector3D result;
 
-		if ( _count > 0 )
+		if ( this.count > 0 )
 		{
-			final double count = (double)_count;
-			result = _average.set( _sumX / count, _sumY / count, _sumZ / count );
+			double count = (double)this.count;
+			result = average.set( sumX / count, sumY / count, sumZ / count );
 		}
 		else
 		{
 			result = Vector3D.ZERO;
 		}
 
-		_average = result;
+		average = result;
 
 		return result;
 	}
@@ -291,7 +291,7 @@ public class Bounds3DBuilder
 	@NotNull
 	public Vector3D getCenterPoint()
 	{
-		return ( _count > 0 ) ? new Vector3D( 0.5 * ( _minX + _maxX ), 0.5 * ( _minY + _maxY ), 0.5 * ( _minZ + _maxZ ) ) : Vector3D.ZERO;
+		return ( count > 0 ) ? new Vector3D( 0.5 * ( minX + maxX ), 0.5 * ( minY + maxY ), 0.5 * ( minZ + maxZ ) ) : Vector3D.ZERO;
 	}
 
 	/**
@@ -308,11 +308,11 @@ public class Bounds3DBuilder
 	{
 		Bounds3D result;
 
-		if ( _count > 0 )
+		if ( count > 0 )
 		{
-			result = _bounds;
-			result = result.set( result.v1.set( _minX, _minY, _minZ ), result.v2.set( _maxX, _maxY, _maxZ ) );
-			_bounds = result;
+			result = bounds;
+			result = result.set( result.v1.set( minX, minY, minZ ), result.v2.set( maxX, maxY, maxZ ) );
+			bounds = result;
 		}
 		else
 		{

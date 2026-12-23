@@ -48,11 +48,11 @@ class MonotoneTessellator
 	 *
 	 * @param   mesh    Mesh to tessellate (each region must be monotone).
 	 */
-	public static void tessellateInterior( final Mesh mesh )
+	public static void tessellateInterior( Mesh mesh )
 	{
 		Face next;
 
-		for ( Face f = mesh._faceListHead.next; f != mesh._faceListHead; f = next )
+		for ( Face f = mesh.faceListHead.next; f != mesh.faceListHead; f = next )
 		{
 			/* Make sure we don''t try to tessellate the new triangles. */
 			next = f.next;
@@ -92,7 +92,7 @@ class MonotoneTessellator
 	 *
 	 * @param   face    Face representing monotone region.
 	 */
-	private static void tessellateMonotoneRegion( final Face face )
+	private static void tessellateMonotoneRegion( Face face )
 	{
 		HalfEdge up;
 		HalfEdge lo;
@@ -128,7 +128,7 @@ class MonotoneTessellator
 				while ( lo.ccwAroundLeftFace != up && ( lo.ccwAroundLeftFace.goesLeft()
 					|| Geom.edgeSign( lo.origin, lo.symmetric.origin, lo.ccwAroundLeftFace.symmetric.origin ) <= 0 ) )
 				{
-					final HalfEdge tempHalfEdge = HalfEdge.connectEdges( lo.ccwAroundLeftFace, lo );
+					HalfEdge tempHalfEdge = HalfEdge.connectEdges( lo.ccwAroundLeftFace, lo );
 					lo = tempHalfEdge.symmetric;
 				}
 				lo = lo.ccwAroundOrigin.symmetric;
@@ -139,7 +139,7 @@ class MonotoneTessellator
 				while ( lo.ccwAroundLeftFace != up && ( up.ccwAroundOrigin.symmetric.goesRight()
 					|| Geom.edgeSign( up.symmetric.origin, up.origin, up.ccwAroundOrigin.symmetric.origin ) >= 0 ) )
 				{
-					final HalfEdge tempHalfEdge = HalfEdge.connectEdges( up, up.ccwAroundOrigin.symmetric );
+					HalfEdge tempHalfEdge = HalfEdge.connectEdges( up, up.ccwAroundOrigin.symmetric );
 					up = tempHalfEdge.symmetric;
 				}
 				up = up.ccwAroundLeftFace;
@@ -152,7 +152,7 @@ class MonotoneTessellator
 		assert ( lo.ccwAroundLeftFace != up );
 		while ( lo.ccwAroundLeftFace.ccwAroundLeftFace != up )
 		{
-			final HalfEdge tempHalfEdge = HalfEdge.connectEdges( lo.ccwAroundLeftFace, lo );
+			HalfEdge tempHalfEdge = HalfEdge.connectEdges( lo.ccwAroundLeftFace, lo );
 			lo = tempHalfEdge.symmetric;
 		}
 	}

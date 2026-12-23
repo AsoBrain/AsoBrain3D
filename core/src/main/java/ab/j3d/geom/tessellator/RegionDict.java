@@ -44,13 +44,13 @@ import org.jetbrains.annotations.*;
 
 class RegionDict
 {
-	private final Sweep _sweep;
+	private final Sweep sweep;
 
 	DictNode head;
 
-	RegionDict( final Sweep sweep )
+	RegionDict( Sweep sweep )
 	{
-		_sweep = sweep;
+		this.sweep = sweep;
 		head = new DictNode();
 		head.key = null;
 		head.next = head;
@@ -68,13 +68,13 @@ class RegionDict
 	 * Special case: if both edge destinations are at the sweep event,
 	 * we sort the edges by slope (they would otherwise compare equally).
 	 */
-	public boolean lessOrEqual( final Region region1, final Region region2 )
+	public boolean lessOrEqual( Region region1, Region region2 )
 	{
-		final boolean result;
+		boolean result;
 
-		final Vertex event = _sweep._event;
-		final HalfEdge e1 = region1.upperEdge;
-		final HalfEdge e2 = region2.upperEdge;
+		Vertex event = sweep.event;
+		HalfEdge e1 = region1.upperEdge;
+		HalfEdge e2 = region2.upperEdge;
 
 		if ( e1.symmetric.origin == event )
 		{
@@ -105,15 +105,15 @@ class RegionDict
 		else
 		{
 			/* General case - compute signed distance *from* e1, e2 to event */
-			final double t1 = Geom.edgeEval( e1.symmetric.origin, event, e1.origin );
-			final double t2 = Geom.edgeEval( e2.symmetric.origin, event, e2.origin );
+			double t1 = Geom.edgeEval( e1.symmetric.origin, event, e1.origin );
+			double t2 = Geom.edgeEval( e2.symmetric.origin, event, e2.origin );
 			result = ( t1 >= t2 );
 		}
 
 		return result;
 	}
 
-	DictNode search( final Region key )
+	DictNode search( Region key )
 	{
 		DictNode node = head;
 
@@ -126,7 +126,7 @@ class RegionDict
 		return node;
 	}
 
-	void delete( final DictNode node )
+	void delete( DictNode node )
 	{
 		node.next.prev = node.prev;
 		node.prev.next = node.next;
@@ -143,7 +143,7 @@ class RegionDict
 	}
 
 	@NotNull
-	DictNode insertBefore( DictNode node, final Region key )
+	DictNode insertBefore( DictNode node, Region key )
 	{
 		do
 		{
@@ -151,7 +151,7 @@ class RegionDict
 		}
 		while ( node.key != null && !lessOrEqual( node.key, key ) );
 
-		final DictNode result = new DictNode();
+		var result = new DictNode();
 		result.key = key;
 		result.next = node.next;
 		node.next.prev = result;
@@ -162,7 +162,7 @@ class RegionDict
 	}
 
 	@NotNull
-	DictNode insert( final Region key )
+	DictNode insert( Region key )
 	{
 		return insertBefore( head, key );
 	}

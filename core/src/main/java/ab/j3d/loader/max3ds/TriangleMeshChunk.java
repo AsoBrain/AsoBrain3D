@@ -34,24 +34,24 @@ import ab.j3d.*;
 class TriangleMeshChunk
 	extends Chunk
 {
-	List<Vector3D> _vertices;
+	List<Vector3D> vertices;
 
-	Vector2f[] _textureCoordinates;
+	Vector2f[] textureCoordinates;
 
-	byte _color;
+	byte color;
 
-	FacesChunk _faces;
+	FacesChunk faces;
 
-	Matrix3D _transform;
+	Matrix3D transform;
 
-	TriangleMeshChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	TriangleMeshChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
@@ -69,7 +69,7 @@ class TriangleMeshChunk
 				break;
 
 			case FACES_ARRAY:
-				_faces = new FacesChunk( in, chunkType, remainingChunkBytes );
+				faces = new FacesChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case VERTEX_OPTIONS:
@@ -77,7 +77,7 @@ class TriangleMeshChunk
 				break;
 
 			case MESH_COLOR:
-				_color = readByte( in );
+				color = readByte( in );
 				break;
 
 			case MESH_TEXTURE_INFO:
@@ -89,7 +89,7 @@ class TriangleMeshChunk
 		}
 	}
 
-	private static void readMeshTextureInfo( final InputStream in )
+	private static void readMeshTextureInfo( InputStream in )
 		throws IOException
 	{
 		/*final short type    =*/ readShort( in );
@@ -99,7 +99,7 @@ class TriangleMeshChunk
 		/*final float Yicon   =*/ readFloat( in );
 		/*final float Zicon   =*/ readFloat( in );
 
-		final float[][] matrix = new float[ 4 ][ 3 ];
+		float[][] matrix = new float[ 4 ][ 3 ];
 		for ( int i = 0; i < 4; i++ )
 		{
 			for ( int j = 0; j < 3; j++ )
@@ -114,61 +114,61 @@ class TriangleMeshChunk
 		/*final float cylIconH  =*/ readFloat( in );
 	}
 
-	private static void readOptions( final InputStream in )
+	private static void readOptions( InputStream in )
 		throws IOException
 	{
-		final int numberOfOptions = readUnsignedShort( in );
+		int numberOfOptions = readUnsignedShort( in );
 		for ( int i = 0; i < numberOfOptions; i++ )
 		{
 			/*final short option =*/ readShort( in );
 		}
 	}
 
-	private void readCoordinateSystem( final InputStream in )
+	private void readCoordinateSystem( InputStream in )
 		throws IOException
 	{
-		final double rotationXX = (double)readFloat( in );
-		final double rotationYX = (double)readFloat( in );
-		final double rotationZX = (double)readFloat( in );
-		final double rotationXY = (double)readFloat( in );
-		final double rotationYY = (double)readFloat( in );
-		final double rotationZY = (double)readFloat( in );
-		final double rotationXZ = (double)readFloat( in );
-		final double rotationYZ = (double)readFloat( in );
-		final double rotationZZ = (double)readFloat( in );
-		final double originX    = (double)readFloat( in );
-		final double originY    = (double)readFloat( in );
-		final double originZ    = (double)readFloat( in );
+		double rotationXX = (double)readFloat( in );
+		double rotationYX = (double)readFloat( in );
+		double rotationZX = (double)readFloat( in );
+		double rotationXY = (double)readFloat( in );
+		double rotationYY = (double)readFloat( in );
+		double rotationZY = (double)readFloat( in );
+		double rotationXZ = (double)readFloat( in );
+		double rotationYZ = (double)readFloat( in );
+		double rotationZZ = (double)readFloat( in );
+		double originX    = (double)readFloat( in );
+		double originY    = (double)readFloat( in );
+		double originZ    = (double)readFloat( in );
 
-		_transform = Matrix3D.IDENTITY.set( rotationXX, rotationXY, rotationXZ, originX,
+		transform = Matrix3D.IDENTITY.set( rotationXX, rotationXY, rotationXZ, originX,
 		                                    rotationYX, rotationYY, rotationYZ, originY,
 		                                    rotationZX, rotationZY, rotationZZ, originZ );
 	}
 
-	private void readVertexCoordinates( final InputStream in )
+	private void readVertexCoordinates( InputStream in )
 		throws IOException
 	{
-		final int numberOfVertices = readUnsignedShort( in );
+		int numberOfVertices = readUnsignedShort( in );
 
-		final List<Vector3D> vertices = new ArrayList<Vector3D>( numberOfVertices );
+		List<Vector3D> vertices = new ArrayList<Vector3D>( numberOfVertices );
 		for ( int i = 0; i < numberOfVertices; i++ )
 		{
 			vertices.add( new Vector3D( (double)readFloat( in ), (double)readFloat( in ), (double)readFloat( in ) ) );
 		}
 
-		_vertices = vertices;
+		this.vertices = vertices;
 	}
 
-	private void readTextureCoordinates( final InputStream in )
+	private void readTextureCoordinates( InputStream in )
 		throws IOException
 	{
-		final Vector2f[] textureCoordinates = new Vector2f[ readUnsignedShort( in ) ];
+		Vector2f[] textureCoordinates = new Vector2f[ readUnsignedShort( in ) ];
 
 		for ( int i = 0; i < textureCoordinates.length; i++ )
 		{
 			textureCoordinates[ i ] = new Vector2f( readFloat( in ), readFloat( in ) );
 		}
 
-		_textureCoordinates = textureCoordinates;
+		this.textureCoordinates = textureCoordinates;
 	}
 }

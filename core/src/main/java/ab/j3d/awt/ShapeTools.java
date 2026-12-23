@@ -55,9 +55,9 @@ public class ShapeTools
 	 * @return Contour(s) that were created.
 	 */
 	@NotNull
-	public static List<Contour> createContours( @NotNull final Shape shape, final double flatness, final boolean counterClockwise, final boolean keepOpenPaths )
+	public static List<Contour> createContours( @NotNull Shape shape, double flatness, boolean counterClockwise, boolean keepOpenPaths )
 	{
-		final List<Contour> result = new ArrayList<Contour>();
+		List<Contour> result = new ArrayList<Contour>();
 		addContours( result, shape.getPathIterator( null, flatness ), counterClockwise, keepOpenPaths );
 		return result;
 	}
@@ -72,19 +72,19 @@ public class ShapeTools
 	 * @param makeCounterClockwise Make all contours counter-clockwise.
 	 * @param keepOpenPaths        Keep open paths as contours.
 	 */
-	public static void addContours( @NotNull final Collection<Contour> contours, @NotNull final PathIterator pathIterator, final boolean makeCounterClockwise, final boolean keepOpenPaths )
+	public static void addContours( @NotNull Collection<Contour> contours, @NotNull PathIterator pathIterator, boolean makeCounterClockwise, boolean keepOpenPaths )
 	{
-		final List<Contour.Point> points = new ArrayList<Contour.Point>();
+		List<Contour.Point> points = new ArrayList<Contour.Point>();
 
 		boolean positiveAngles = false; /* encountered positive angles */
 		boolean negativeAngles = false; /* encountered negative angles */
 		double totalAngle = 0.0; /* should finish at 2PI (counter-clockwise) or -2PI (clockwise) for closed non-self-intersecting shapes */
 
-		final double[] coords = new double[ 6 ];
+		double[] coords = new double[ 6 ];
 
 		for (; !pathIterator.isDone(); pathIterator.next() )
 		{
-			final int segmentType = pathIterator.currentSegment( coords );
+			int segmentType = pathIterator.currentSegment( coords );
 
 			switch ( segmentType )
 			{
@@ -92,17 +92,17 @@ public class ShapeTools
 				{
 					if ( keepOpenPaths )
 					{
-						final int pointCount = points.size();
+						int pointCount = points.size();
 						if ( pointCount >= 2 )
 						{
-							final List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
-							final Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
+							List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
+							Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
 							contours.add( new Contour( shapeClass, vertices ) );
 						}
 					}
 
-					final double moveX = coords[ 0 ];
-					final double moveY = coords[ 1 ];
+					double moveX = coords[ 0 ];
+					double moveY = coords[ 1 ];
 					positiveAngles = false;
 					negativeAngles = false;
 					totalAngle = 0.0;
@@ -114,27 +114,27 @@ public class ShapeTools
 
 				case PathIterator.SEG_LINETO:
 				{
-					final int pointIndex = points.size();
+					int pointIndex = points.size();
 					if ( pointIndex == 0 )
 					{
 						throw new IllegalStateException( "Line segment before move encountered" );
 					}
 
-					final double nextX = coords[ 0 ];
-					final double nextY = coords[ 1 ];
+					double nextX = coords[ 0 ];
+					double nextY = coords[ 1 ];
 
-					final Contour.Point current = points.get( pointIndex - 1 );
+					Contour.Point current = points.get( pointIndex - 1 );
 
 					if ( !MathTools.almostEqual( nextX, current.x ) || !MathTools.almostEqual( nextY, current.y ) )
 					{
-						final Contour.Point next = new Contour.Point( nextX, nextY );
+						var next = new Contour.Point( nextX, nextY );
 						points.add( next );
 
 						if ( pointIndex >= 2 )
 						{
-							final Contour.Point previous = points.get( pointIndex - 2 );
+							Contour.Point previous = points.get( pointIndex - 2 );
 
-							final double angle = Contour.getAngle( current.x - previous.x, current.y - previous.y, next.x - current.x, next.y - current.y );
+							double angle = Contour.getAngle( current.x - previous.x, current.y - previous.y, next.x - current.x, next.y - current.y );
 							current.setAngle( angle );
 							positiveAngles |= ( angle > 0.0 );
 							negativeAngles |= ( angle < 0.0 );
@@ -148,7 +148,7 @@ public class ShapeTools
 					int pointCount = points.size();
 					if ( pointCount > 2 )
 					{
-						final Contour.Point start = points.get( 0 );
+						Contour.Point start = points.get( 0 );
 
 						Contour.Point last = points.get( pointCount - 1 );
 						if ( MathTools.almostEqual( start.x, last.x ) && MathTools.almostEqual( start.y, last.y ) )
@@ -157,9 +157,9 @@ public class ShapeTools
 						}
 						else
 						{
-							final Contour.Point previous = points.get( pointCount - 2 );
+							Contour.Point previous = points.get( pointCount - 2 );
 
-							final double angle = Contour.getAngle( last.x - previous.x, last.y - previous.y, start.x - last.x, start.y - last.y );
+							double angle = Contour.getAngle( last.x - previous.x, last.y - previous.y, start.x - last.x, start.y - last.y );
 							last.setAngle( angle );
 							positiveAngles |= ( angle > 0.0 );
 							negativeAngles |= ( angle < 0.0 );
@@ -168,18 +168,18 @@ public class ShapeTools
 
 						if ( pointCount > 2 )
 						{
-							final Contour.Point firstEdge = points.get( 1 );
+							Contour.Point firstEdge = points.get( 1 );
 
-							final double angle = Contour.getAngle( start.x - last.x, start.y - last.y, firstEdge.x - start.x, firstEdge.y - start.y );
+							double angle = Contour.getAngle( start.x - last.x, start.y - last.y, firstEdge.x - start.x, firstEdge.y - start.y );
 							start.setAngle( angle );
 							positiveAngles |= ( angle > 0.0 );
 							negativeAngles |= ( angle < 0.0 );
 							totalAngle += angle;
 
 							boolean counterClockwise = ( totalAngle >= 0.0 );
-							final boolean reverseContour = ( makeCounterClockwise && !counterClockwise );
+							boolean reverseContour = ( makeCounterClockwise && !counterClockwise );
 
-							final List<Contour.Point> vertices;
+							List<Contour.Point> vertices;
 
 							if ( reverseContour )
 							{
@@ -195,7 +195,7 @@ public class ShapeTools
 								vertices = new ArrayList<Contour.Point>( points );
 							}
 
-							final Contour.ShapeClass shapeClass = ( positiveAngles && negativeAngles ) ? counterClockwise ? Contour.ShapeClass.CCW_CONCAVE : Contour.ShapeClass.CW_CONCAVE :
+							Contour.ShapeClass shapeClass = ( positiveAngles && negativeAngles ) ? counterClockwise ? Contour.ShapeClass.CCW_CONCAVE : Contour.ShapeClass.CW_CONCAVE :
 							                                      ( pointCount == 3 ) ? counterClockwise ? Contour.ShapeClass.CCW_TRIANGLE : Contour.ShapeClass.CW_TRIANGLE :
 							                                      ( pointCount == 4 ) ? counterClockwise ? Contour.ShapeClass.CCW_QUAD : Contour.ShapeClass.CW_QUAD :
 							                                      counterClockwise ? Contour.ShapeClass.CCW_CONVEX : Contour.ShapeClass.CW_CONVEX;
@@ -214,11 +214,11 @@ public class ShapeTools
 
 		if ( keepOpenPaths )
 		{
-			final int pointCount = points.size();
+			int pointCount = points.size();
 			if ( pointCount >= 2 )
 			{
-				final List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
-				final Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
+				List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
+				Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
 				contours.add( new Contour( shapeClass, vertices ) );
 				points.clear();
 			}
@@ -236,19 +236,19 @@ public class ShapeTools
 	 *
 	 * @throws NullPointerException if a parameter is {@code null}.
 	 */
-	public static Shape flatten( final Shape shape, final double flatness )
+	public static Shape flatten( Shape shape, double flatness )
 	{
 		if ( shape == null )
 		{
 			throw new IllegalArgumentException( "shape == null" );
 		}
 
-		final Shape result;
+		Shape result;
 
 		if ( containsCurves( shape ) )
 		{
-			final PathIterator it = shape.getPathIterator( null, flatness );
-			final Path2D.Double path = new Path2D.Double( it.getWindingRule() );
+			PathIterator it = shape.getPathIterator( null, flatness );
+			var path = new Path2D.Double( it.getWindingRule() );
 			path.append( it, false );
 			result = path;
 		}
@@ -270,7 +270,7 @@ public class ShapeTools
 	 *
 	 * @throws NullPointerException if a parameter is {@code null}.
 	 */
-	public static boolean containsCurves( final Shape shape )
+	public static boolean containsCurves( Shape shape )
 	{
 		if ( shape == null )
 		{
@@ -297,7 +297,7 @@ public class ShapeTools
 		{
 			result = false;
 
-			final float[] coords = new float[ 6 ];
+			float[] coords = new float[ 6 ];
 			for ( PathIterator i = shape.getPathIterator( null ); !result && !i.isDone(); i.next() )
 			{
 				switch ( i.currentSegment( coords ) )
@@ -322,7 +322,7 @@ public class ShapeTools
 	 *
 	 * @return {@link Tessellator} for the shape.
 	 */
-	public static Tessellator createTessellator( final Shape shape, final double flatness )
+	public static Tessellator createTessellator( Shape shape, double flatness )
 	{
 		return new Tessellator( createTessellatorMesh( shape, flatness ) );
 	}
@@ -337,11 +337,11 @@ public class ShapeTools
 	 *
 	 * @return {@link Mesh} for the shape.
 	 */
-	private static Mesh createTessellatorMesh( @NotNull final Shape shape, final double flatness )
+	private static Mesh createTessellatorMesh( @NotNull Shape shape, double flatness )
 	{
-		final PathIterator pathIterator = shape.getPathIterator( null, flatness );
+		PathIterator pathIterator = shape.getPathIterator( null, flatness );
 
-		final Mesh.WindingRule windingRule;
+		Mesh.WindingRule windingRule;
 
 		switch ( pathIterator.getWindingRule() )
 		{
@@ -357,7 +357,7 @@ public class ShapeTools
 				throw new AssertionError( "Illegal winding rule: " + pathIterator.getWindingRule() );
 		}
 
-		final Mesh result = new Mesh( windingRule );
+		var result = new Mesh( windingRule );
 		addPathToMesh( result, pathIterator );
 		result.finish();
 
@@ -370,10 +370,10 @@ public class ShapeTools
 	 * @param mesh         Mesh to add contours to.
 	 * @param pathIterator Path iterator to create contour from.
 	 */
-	public static void addPathToMesh( final Mesh mesh, @NotNull final PathIterator pathIterator )
+	public static void addPathToMesh( Mesh mesh, @NotNull PathIterator pathIterator )
 	{
-		final DoubleArray points = new DoubleArray();
-		final double[] coords = new double[ 2 ];
+		var points = new DoubleArray();
+		double[] coords = new double[ 2 ];
 		double curX = 0.0;
 		double curY = 0.0;
 
@@ -394,8 +394,8 @@ public class ShapeTools
 
 				case PathIterator.SEG_LINETO:
 				{
-					final double x = coords[ 0 ];
-					final double y = coords[ 1 ];
+					double x = coords[ 0 ];
+					double y = coords[ 1 ];
 					if ( !MathTools.almostEqual( x, curX ) || !MathTools.almostEqual( y, curY ) )
 					{
 						points.add( x );
@@ -411,8 +411,8 @@ public class ShapeTools
 //					System.out.println( "SEG_CLOSE" );
 					if ( points.size() > 4 )
 					{
-						final double[] data = points.getData();
-						final int size = points.size();
+						double[] data = points.getData();
+						int size = points.size();
 
 						double prevX = points.get( size - 4 );
 						double prevY = points.get( size - 3 );
@@ -424,8 +424,8 @@ public class ShapeTools
 
 						for ( int i = 0; i < size; i += 2 )
 						{
-							final double x = data[ i ];
-							final double y = data[ i + 1 ];
+							double x = data[ i ];
+							double y = data[ i + 1 ];
 
 							// add vertex for each point that is not collinear to its predecessor and successor.
 							if ( isPlanar( prevX, prevY, curX, curY, x, y ) )
@@ -483,9 +483,9 @@ public class ShapeTools
 	 * @return {@code true} if the three points define a plane; {@code false} if
 	 *         the three points are equal or collinear.
 	 */
-	private static boolean isPlanar( final double x1, final double y1, final double x2, final double y2, final double x3, final double y3 )
+	private static boolean isPlanar( double x1, double y1, double x2, double y2, double x3, double y3 )
 	{
-		final double cross = ( ( x2 - x1 ) * ( y3 - y1 ) - ( y2 - y1 ) * ( x3 - x1 ) );
+		double cross = ( ( x2 - x1 ) * ( y3 - y1 ) - ( y2 - y1 ) * ( x3 - x1 ) );
 		return ( cross < -0.0001 ) || ( cross > 0.0001 );
 	}
 
@@ -498,18 +498,18 @@ public class ShapeTools
 	 *
 	 * @throws IllegalArgumentException if parameter is {@code null}.
 	 */
-	public static Contour.ShapeClass getShapeClass( final Shape shape )
+	public static Contour.ShapeClass getShapeClass( Shape shape )
 	{
 		if ( shape == null )
 		{
 			throw new IllegalArgumentException( "shape == null" );
 		}
 
-		final Contour.ShapeClass result;
+		Contour.ShapeClass result;
 
 		if ( shape instanceof Rectangle2D )
 		{
-			final Rectangle2D rectangle = (Rectangle2D)shape;
+			Rectangle2D rectangle = (Rectangle2D)shape;
 
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
@@ -522,13 +522,13 @@ public class ShapeTools
 		}
 		else if ( shape instanceof Line2D )
 		{
-			final Line2D line = (Line2D)shape;
+			Line2D line = (Line2D)shape;
 
 			result = ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
 		}
 		else if ( shape instanceof Arc2D )
 		{
-			final Arc2D arc = (Arc2D)shape;
+			Arc2D arc = (Arc2D)shape;
 
 			if ( ( arc.getWidth() <= 0.0 ) || ( arc.getHeight() <= 0.0 ) )
 			{
@@ -545,7 +545,7 @@ public class ShapeTools
 		}
 		else if ( ( shape instanceof Ellipse2D ) || ( shape instanceof RoundRectangle2D ) )
 		{
-			final RectangularShape rectangle = (RectangularShape)shape;
+			RectangularShape rectangle = (RectangularShape)shape;
 
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
@@ -574,9 +574,9 @@ public class ShapeTools
 	 *
 	 * @throws IllegalArgumentException if parameter is {@code null}.
 	 */
-	public static Contour.ShapeClass getShapeClass( final PathIterator pathIterator )
+	public static Contour.ShapeClass getShapeClass( PathIterator pathIterator )
 	{
-		final Contour.ShapeClass result;
+		Contour.ShapeClass result;
 
 		if ( pathIterator == null )
 		{
@@ -589,7 +589,7 @@ public class ShapeTools
 		boolean negativeAngles = false; /* encountered negative angles */
 		boolean multipleSubPaths = false; /* encountered multiple subpaths */
 
-		final double[] coords = new double[ 6 ];
+		double[] coords = new double[ 6 ];
 
 		double moveX = 0.0;
 		double moveY = 0.0;
@@ -604,7 +604,7 @@ public class ShapeTools
 
 		for (; !multipleSubPaths && !pathIterator.isDone(); pathIterator.next() )
 		{
-			final int segmentType = pathIterator.currentSegment( coords );
+			int segmentType = pathIterator.currentSegment( coords );
 			int numCoords = 2;
 
 			switch ( segmentType )
@@ -630,12 +630,12 @@ public class ShapeTools
 				case PathIterator.SEG_LINETO:
 					for ( int i = 0; i < numCoords; i += 2 )
 					{
-						final double nextX = coords[ i ];
-						final double nextY = coords[ i + 1 ];
+						double nextX = coords[ i ];
+						double nextY = coords[ i + 1 ];
 
 						if ( ( nextX != currentX ) || ( nextY != currentY ) )
 						{
-							final double angle = Contour.getAngle( currentX - previousX, currentY - previousY, nextX - currentX, nextY - currentY );
+							double angle = Contour.getAngle( currentX - previousX, currentY - previousY, nextX - currentX, nextY - currentY );
 							totalAngle += angle;
 							positiveAngles |= ( angle > 0.0 );
 							negativeAngles |= ( angle < 0.0 );
@@ -657,14 +657,14 @@ public class ShapeTools
 					break;
 
 				case PathIterator.SEG_CLOSE:
-					final double firstAngle = Contour.getAngle( moveX - currentX, moveY - currentY, firstX - moveX, firstY - moveY );
+					double firstAngle = Contour.getAngle( moveX - currentX, moveY - currentY, firstX - moveX, firstY - moveY );
 					totalAngle += firstAngle;
 					positiveAngles |= ( firstAngle > 0.0 );
 					negativeAngles |= ( firstAngle < 0.0 );
 
 					if ( ( moveX != currentX ) || ( moveY != currentY ) )
 					{
-						final double lastAngle = Contour.getAngle( currentX - previousX, currentY - previousY, moveX - currentX, moveY - currentY );
+						double lastAngle = Contour.getAngle( currentX - previousX, currentY - previousY, moveX - currentX, moveY - currentY );
 						totalAngle += lastAngle;
 						positiveAngles |= ( lastAngle > 0.0 );
 						negativeAngles |= ( lastAngle < 0.0 );
@@ -696,7 +696,7 @@ public class ShapeTools
 		}
 		else
 		{
-			final boolean closed = ( currentX == moveX ) && ( currentY == moveY );
+			boolean closed = ( currentX == moveX ) && ( currentY == moveY );
 			if ( !closed )
 			{
 				result = Contour.ShapeClass.OPEN_PATH;
@@ -735,7 +735,7 @@ public class ShapeTools
 	 * @param end   End point of arc.
 	 * @param angle Included angle in radians.
 	 */
-	public static void appendArcCurves( final Path2D path, final Point2D start, final Point2D end, final double angle )
+	public static void appendArcCurves( Path2D path, Point2D start, Point2D end, double angle )
 	{
 		appendArcCurves( path, start.getX(), start.getY(), end.getX(), end.getY(), angle );
 	}
@@ -752,21 +752,21 @@ public class ShapeTools
 	 * @param endY   End Y coordinate of arc.
 	 * @param angle  Included angle in radians.
 	 */
-	public static void appendArcCurves( final Path2D path, final double startX, final double startY, final double endX, final double endY, final double angle )
+	public static void appendArcCurves( Path2D path, double startX, double startY, double endX, double endY, double angle )
 	{
-		final double chordDeltaX = endX - startX;
-		final double chordDeltaY = endY - startY;
-		final double chordMidX = ( startX + endX ) / 2.0;
-		final double chordMidY = ( startY + endY ) / 2.0;
-		final double chordLength = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
+		double chordDeltaX = endX - startX;
+		double chordDeltaY = endY - startY;
+		double chordMidX = ( startX + endX ) / 2.0;
+		double chordMidY = ( startY + endY ) / 2.0;
+		double chordLength = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
 
-		final double halfChordLength = chordLength / 2.0;
-		final double signedArcHeight = halfChordLength * Math.tan( angle / 4.0 );
-		final double signedRadius = ( halfChordLength * halfChordLength + signedArcHeight * signedArcHeight ) / ( 2.0 * signedArcHeight );
-		final double radius = Math.abs( signedRadius );
-		final double tanApothem = ( signedRadius - signedArcHeight ) / chordLength;
-		final double centerX = chordMidX - chordDeltaY * tanApothem;
-		final double centerY = chordMidY + chordDeltaX * tanApothem;
+		double halfChordLength = chordLength / 2.0;
+		double signedArcHeight = halfChordLength * Math.tan( angle / 4.0 );
+		double signedRadius = ( halfChordLength * halfChordLength + signedArcHeight * signedArcHeight ) / ( 2.0 * signedArcHeight );
+		double radius = Math.abs( signedRadius );
+		double tanApothem = ( signedRadius - signedArcHeight ) / chordLength;
+		double centerX = chordMidX - chordDeltaY * tanApothem;
+		double centerY = chordMidY + chordDeltaX * tanApothem;
 
 		appendArcCurves( path, centerX, centerY, radius, endX, endY, angle );
 	}
@@ -789,7 +789,7 @@ public class ShapeTools
 	 * @param end    End point of arc.
 	 * @param extend Included angle of extend (in radians, may be negative).
 	 */
-	public static void appendArcCurves( final Path2D path, final Point2D center, final double radius, final Point2D end, final double extend )
+	public static void appendArcCurves( Path2D path, Point2D center, double radius, Point2D end, double extend )
 	{
 		appendArcCurves( path, center.getX(), center.getY(), radius, end.getX(), end.getY(), extend );
 	}
@@ -814,14 +814,14 @@ public class ShapeTools
 	 * @param endY    End point of arc.
 	 * @param extend  Included angle of extend (in radians, may be negative).
 	 */
-	public static void appendArcCurves( final Path2D path, final double centerX, final double centerY, final double radius, final double endX, final double endY, final double extend )
+	public static void appendArcCurves( Path2D path, double centerX, double centerY, double radius, double endX, double endY, double extend )
 	{
-		final int segmentCount = (int)Math.ceil( Math.abs( extend ) / HALF_PI );
+		int segmentCount = (int)Math.ceil( Math.abs( extend ) / HALF_PI );
 		if ( segmentCount > 0 )
 		{
-			final double angleIncrement = extend / (double)segmentCount;
+			double angleIncrement = extend / (double)segmentCount;
 
-			final double bezierSegmentLength = 4.0 / 3.0 * Math.sin( angleIncrement / 2.0 ) / ( 1.0 + Math.cos( angleIncrement / 2.0 ) );
+			double bezierSegmentLength = 4.0 / 3.0 * Math.sin( angleIncrement / 2.0 ) / ( 1.0 + Math.cos( angleIncrement / 2.0 ) );
 			if ( bezierSegmentLength != 0.0 )
 			{
 				double currentAngle = Math.atan2( endY - centerY, endX - centerX ) - extend;
@@ -831,15 +831,15 @@ public class ShapeTools
 				for ( int i = 0; i < segmentCount; i++ )
 				{
 					currentAngle += angleIncrement;
-					final double cos2 = Math.cos( currentAngle ) * radius;
-					final double sin2 = Math.sin( currentAngle ) * radius;
+					double cos2 = Math.cos( currentAngle ) * radius;
+					double sin2 = Math.sin( currentAngle ) * radius;
 
-					final double p1x = centerX + cos1 - bezierSegmentLength * sin1;
-					final double p1y = centerY + sin1 + bezierSegmentLength * cos1;
-					final double p2x = centerX + cos2 + bezierSegmentLength * sin2;
-					final double p2y = centerY + sin2 - bezierSegmentLength * cos2;
-					final double p3x = centerX + cos2;
-					final double p3y = centerY + sin2;
+					double p1x = centerX + cos1 - bezierSegmentLength * sin1;
+					double p1y = centerY + sin1 + bezierSegmentLength * cos1;
+					double p2x = centerX + cos2 + bezierSegmentLength * sin2;
+					double p2y = centerY + sin2 - bezierSegmentLength * cos2;
+					double p3x = centerX + cos2;
+					double p3y = centerY + sin2;
 
 					if ( i == segmentCount - 1 )
 					{
@@ -864,18 +864,18 @@ public class ShapeTools
 	 *
 	 * @return Friendly but short string.
 	 */
-	public static String toShortFriendlyString( final Shape shape )
+	public static String toShortFriendlyString( Shape shape )
 	{
-		final String result;
+		String result;
 
-		final NumberFormat df = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat df = NumberFormat.getNumberInstance( Locale.US );
 		df.setGroupingUsed( false );
 		df.setMinimumFractionDigits( 0 );
 		df.setMaximumFractionDigits( 2 );
 
 		if ( shape instanceof Line2D )
 		{
-			final Line2D line = (Line2D)shape;
+			Line2D line = (Line2D)shape;
 			result = "Line2D( p1:[" + df.format( line.getX1() ) +
 			         ',' + df.format( line.getY1() ) +
 			         "], p2:[" + df.format( line.getX2() ) +
@@ -883,7 +883,7 @@ public class ShapeTools
 		}
 		else if ( shape instanceof Rectangle2D )
 		{
-			final Rectangle2D rectangle = (Rectangle2D)shape;
+			Rectangle2D rectangle = (Rectangle2D)shape;
 			result = "Rectangle2D( x:" + df.format( rectangle.getX() ) +
 			         ", y:" + df.format( rectangle.getY() ) +
 			         ", w:" + df.format( rectangle.getWidth() ) +
@@ -891,14 +891,14 @@ public class ShapeTools
 		}
 		else
 		{
-			final StringBuilder sb = new StringBuilder();
+			var sb = new StringBuilder();
 			sb.append( shape );
 			sb.append( " : " );
 
-			final double[] coords = new double[ 6 ];
+			double[] coords = new double[ 6 ];
 			boolean empty = true;
 
-			for ( final PathIterator pathIterator = shape.getPathIterator( null ); !pathIterator.isDone(); pathIterator.next() )
+			for ( PathIterator pathIterator = shape.getPathIterator( null ); !pathIterator.isDone(); pathIterator.next() )
 			{
 				if ( empty )
 				{
@@ -999,9 +999,9 @@ public class ShapeTools
 	 * @throws IllegalArgumentException if the shape is not extruded along the
 	 * z-axis.
 	 */
-	public static void addExtrudedShape( final Object3DBuilder objectBuilder, @NotNull final Shape shape, final double flatness, @NotNull final Vector3D extrusion, @NotNull final Matrix3D transform, @Nullable final Appearance appearance, @Nullable final UVMap uvMap, final boolean flipTexture, final boolean twoSided, final boolean flipNormals, final boolean smooth )
+	public static void addExtrudedShape( Object3DBuilder objectBuilder, @NotNull Shape shape, double flatness, @NotNull Vector3D extrusion, @NotNull Matrix3D transform, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
-		final List<Contour> contours = createContours( shape, flatness, true, true );
+		List<Contour> contours = createContours( shape, flatness, true, true );
 		objectBuilder.addExtrudedShape( contours, extrusion, transform, appearance, uvMap, flipTexture, twoSided, flipNormals, smooth );
 	}
 
@@ -1025,18 +1025,18 @@ public class ShapeTools
 	 * @param sideAppearance   Appearance for side surfaces.
 	 * @param sideMap          UV map for side surfaces.
 	 */
-	public static void addText( final Object3DBuilder objectBuilder, final Matrix3D transform, final String text, final Font font, final double scale, final double alignX, final double alignY, final double alignZ, final double extrusion, final double flatness, final Appearance topAppearance, final BoxUVMap topMap, final Appearance bottomAppearance, final BoxUVMap bottomMap, final Appearance sideAppearance, final BoxUVMap sideMap )
+	public static void addText( Object3DBuilder objectBuilder, Matrix3D transform, String text, Font font, double scale, double alignX, double alignY, double alignZ, double extrusion, double flatness, Appearance topAppearance, BoxUVMap topMap, Appearance bottomAppearance, BoxUVMap bottomMap, Appearance sideAppearance, BoxUVMap sideMap )
 	{
-		final GlyphVector glyphVector = font.createGlyphVector( new FontRenderContext( null, false, true ), text );
-		final Rectangle2D visualBounds = glyphVector.getVisualBounds();
+		GlyphVector glyphVector = font.createGlyphVector( new FontRenderContext( null, false, true ), text );
+		Rectangle2D visualBounds = glyphVector.getVisualBounds();
 
-		final double x = -visualBounds.getMinX() - alignX * visualBounds.getWidth();
-		final double y = visualBounds.getMaxY() - alignY * visualBounds.getHeight();
-		final double z = -alignZ * extrusion;
+		double x = -visualBounds.getMinX() - alignX * visualBounds.getWidth();
+		double y = visualBounds.getMaxY() - alignY * visualBounds.getHeight();
+		double z = -alignZ * extrusion;
 
-		final Matrix3D glyphTransform = Matrix3D.multiply( scale, 0.0, 0.0, scale * x, 0.0, -scale, 0.0, scale * y, 0.0, 0.0, -scale, scale * z, transform );
-		final Vector3D extrusionVector = new Vector3D( 0.0, 0.0, -extrusion );
-		final Tessellator outlineTessellator = createTessellator( glyphVector.getOutline(), flatness );
+		Matrix3D glyphTransform = Matrix3D.multiply( scale, 0.0, 0.0, scale * x, 0.0, -scale, 0.0, scale * y, 0.0, 0.0, -scale, scale * z, transform );
+		var extrusionVector = new Vector3D( 0.0, 0.0, -extrusion );
+		Tessellator outlineTessellator = createTessellator( glyphVector.getOutline(), flatness );
 		objectBuilder.addExtrudedShape( outlineTessellator, extrusionVector, true, glyphTransform, true, topAppearance, topMap, false, true, bottomAppearance, bottomMap, false, true, sideAppearance, sideMap, false, false, false, true );
 	}
 }

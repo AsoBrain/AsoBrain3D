@@ -28,18 +28,18 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class MappingCoordinates
+public class MappingCoordinates
 	extends DataChunk
 {
 	/**
 	 * Texture X-coordinate for each vertex (a.k.a. U-coordinates).
 	 */
-	private float[] _mapX;
+	private float[] mapX;
 
 	/**
 	 * Texture Y-coordinate for each vertex (a.k.a. V-coordinates).
 	 */
-	private float[] _mapY;
+	private float[] mapY;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -47,12 +47,12 @@ public final class MappingCoordinates
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public MappingCoordinates( final int id )
+	public MappingCoordinates( int id )
 	{
 		super( id );
 
-		_mapX = null;
-		_mapY = null;
+		mapX = null;
+		mapY = null;
 
 		if ( Ab3dsFile.DEBUG )
 			System.out.println( "Mapping coordinates" );
@@ -65,9 +65,9 @@ public final class MappingCoordinates
 	 *
 	 * @return  U-coordinate for the vertex.
 	 */
-	public float getMapU( final int vertexIndex )
+	public float getMapU( int vertexIndex )
 	{
-		return _mapX[ vertexIndex ];
+		return mapX[ vertexIndex ];
 	}
 
 	/**
@@ -77,30 +77,30 @@ public final class MappingCoordinates
 	 *
 	 * @return  V-coordinate for the vertex.
 	 */
-	public float getMapV( final int vertexIndex )
+	public float getMapV( int vertexIndex )
 	{
-		return _mapY[ vertexIndex ];
+		return mapY[ vertexIndex ];
 	}
 
 	public long getSize()
 	{
-		return HEADER_SIZE + INT_SIZE + 2 * _mapX.length * FLOAT_SIZE;
+		return HEADER_SIZE + INT_SIZE + 2 * mapX.length * FLOAT_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		final int count = is.readInt();
+		int count = is.readInt();
 
-		_mapX = new float[ count ];
-		_mapY = new float[ count ];
+		mapX = new float[ count ];
+		mapY = new float[ count ];
 
 		for ( int i = 0 ; i < count ; i++ )
 		{
-			_mapX[ i ] = is.readFloat();
-			_mapY[ i ] = is.readFloat();
+			mapX[ i ] = is.readFloat();
+			mapY[ i ] = is.readFloat();
 		}
 
 		if ( Ab3dsFile.DEBUG )
@@ -108,22 +108,22 @@ public final class MappingCoordinates
 			System.out.println( "Mapping" );
 			for ( int i = 0 ; i < count ; i++ )
 			{
-				System.out.println( "Vertex : " + i + " x:" + _mapX[ i ] + " y:" + _mapY[ i ] );
+				System.out.println( "Vertex : " + i + " x:" + mapX[ i ] + " y:" + mapY[ i ] );
 			}
 		}
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
-		os.writeInt( _mapX.length );
+		os.writeInt( mapX.length );
 
-		for ( int i = 0 ; i < _mapX.length ; i++ )
+		for ( int i = 0 ; i < mapX.length ; i++ )
 		{
-			os.writeFloat( _mapX[ i ] );
-			os.writeFloat( _mapY[ i ] );
+			os.writeFloat( mapX[ i ] );
+			os.writeFloat( mapY[ i ] );
 		}
 	}
 

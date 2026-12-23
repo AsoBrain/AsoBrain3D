@@ -110,106 +110,106 @@ public class PovMesh2
 	 * List containing {@link PovVector}s describing all vertices of the mesh.
 	 * The list contains no duplicates.
 	 */
-	private final HashList<PovVector> _vertexVectors = new HashList<>();
+	private final HashList<PovVector> vertexVectors = new HashList<>();
 
 	/**
 	 * List containing {@link PovVector}s describing all U/V-vectors of the
 	 * mesh. The list contains no duplicates.
 	 */
-	private final HashList<PovVector> _uvVectors = new HashList<>();
+	private final HashList<PovVector> uvVectors = new HashList<>();
 
 	/**
 	 * List containing {@link PovVector}s describing all normals of the mesh.
 	 * The list contains no duplicates.
 	 */
-	private final HashList<PovVector> _normalVectors = new HashList<>();
+	private final HashList<PovVector> normalVectors = new HashList<>();
 
 	/**
 	 * List containing all used textures. The duplicates are filtered in the
 	 * write method. The reason for this is that a face index can also have an
 	 * index into the texture list [textureNr].
 	 */
-	private final HashList<PovTexture> _textureList = new HashList<>();
+	private final HashList<PovTexture> textureList = new HashList<>();
 
 	/**
 	 * List containing all triangle in this mesh.
 	 */
-	private final List<Triangle> _triangles = new ArrayList<>();
+	private final List<Triangle> triangles = new ArrayList<>();
 
 	/**
-	 * Whether {@link #_triangles} is sorted.
+	 * Whether {@link #triangles} is sorted.
 	 *
 	 * @see     #sortTriangles()
 	 */
-	private  boolean _trianglesSorted = false;
+	private  boolean trianglesSorted = false;
 
 	/**
 	 * This inner class represents a single triangle in the mesh.
 	 */
 	static class Triangle
 	{
-		final int _vertexIndex1;
-		final int _uvIndex1;
-		final int _normalIndex1;
-		final int _vertexIndex2;
-		final int _uvIndex2;
-		final int _normalIndex2;
-		final int _vertexIndex3;
-		final int _uvIndex3;
-		final int _normalIndex3;
-		final int _textureIndex;
+		final int vertexIndex1;
+		final int uvIndex1;
+		final int normalIndex1;
+		final int vertexIndex2;
+		final int uvIndex2;
+		final int normalIndex2;
+		final int vertexIndex3;
+		final int uvIndex3;
+		final int normalIndex3;
+		final int textureIndex;
 
-		Triangle( final int vertexIndex1, final int uvIndex1, final int normalIndex1,
-		          final int vertexIndex2, final int uvIndex2, final int normalIndex2,
-		          final int vertexIndex3, final int uvIndex3, final int normalIndex3,
-		          final int textureIndex )
+		Triangle( int vertexIndex1, int uvIndex1, int normalIndex1,
+		          int vertexIndex2, int uvIndex2, int normalIndex2,
+		          int vertexIndex3, int uvIndex3, int normalIndex3,
+		          int textureIndex )
 		{
-			_vertexIndex1 = vertexIndex1;
-			_uvIndex1     = uvIndex1;
-			_normalIndex1 = normalIndex1;
-			_vertexIndex2 = vertexIndex2;
-			_uvIndex2     = uvIndex2;
-			_normalIndex2 = normalIndex2;
-			_vertexIndex3 = vertexIndex3;
-			_uvIndex3     = uvIndex3;
-			_normalIndex3 = normalIndex3;
-			_textureIndex = textureIndex;
+			this.vertexIndex1 = vertexIndex1;
+			this.uvIndex1     = uvIndex1;
+			this.normalIndex1 = normalIndex1;
+			this.vertexIndex2 = vertexIndex2;
+			this.uvIndex2     = uvIndex2;
+			this.normalIndex2 = normalIndex2;
+			this.vertexIndex3 = vertexIndex3;
+			this.uvIndex3     = uvIndex3;
+			this.normalIndex3 = normalIndex3;
+			this.textureIndex = textureIndex;
 		}
 
-		void writeFaceIndices( final PovWriter out, final boolean includeTextureIndex )
+		void writeFaceIndices( PovWriter out, boolean includeTextureIndex )
 			throws IOException
 		{
 			out.write( '<' );
-			out.write( Integer.toString( _vertexIndex1 ) );
+			out.write( Integer.toString( vertexIndex1 ) );
 			out.write( ',' );
-			out.write( Integer.toString( _vertexIndex2 ) );
+			out.write( Integer.toString( vertexIndex2 ) );
 			out.write( ',' );
-			out.write( Integer.toString( _vertexIndex3 ) );
+			out.write( Integer.toString( vertexIndex3 ) );
 			out.write( '>' );
 
-			if ( includeTextureIndex && ( _textureIndex >= 0 ) )
+			if ( includeTextureIndex && ( textureIndex >= 0 ) )
 			{
 				out.write( ',' );
-				out.write( Integer.toString( _textureIndex ) );
+				out.write( Integer.toString( textureIndex ) );
 			}
 		}
 
 		boolean hasUV()
 		{
-			return ( ( _uvIndex1 >= 0 ) && ( _uvIndex2 >= 0 ) && ( _uvIndex3 >= 0 ) );
+			return ( ( uvIndex1 >= 0 ) && ( uvIndex2 >= 0 ) && ( uvIndex3 >= 0 ) );
 		}
 
-		void writeUvIndices( final PovWriter out )
+		void writeUvIndices( PovWriter out )
 			throws IOException
 		{
 			if ( hasUV() )
 			{
 				out.write( '<' );
-				out.write( Integer.toString( _uvIndex1 ) );
+				out.write( Integer.toString( uvIndex1 ) );
 				out.write( ',' );
-				out.write( Integer.toString( _uvIndex2 ) );
+				out.write( Integer.toString( uvIndex2 ) );
 				out.write( ',' );
-				out.write( Integer.toString( _uvIndex3 ) );
+				out.write( Integer.toString( uvIndex3 ) );
 				out.write( '>' );
 			}
 			else
@@ -220,45 +220,45 @@ public class PovMesh2
 
 		boolean hasNormals()
 		{
-			return ( ( _normalIndex1 >= 0 ) && ( _normalIndex2 >= 0 ) && ( _normalIndex3 >= 0 ) );
+			return ( ( normalIndex1 >= 0 ) && ( normalIndex2 >= 0 ) && ( normalIndex3 >= 0 ) );
 		}
 
-		void writeNormalIndices( final PovWriter out )
+		void writeNormalIndices( PovWriter out )
 			throws IOException
 		{
 			if ( hasNormals() )
 			{
 				out.write( '<' );
-				out.write( Integer.toString( _normalIndex1 ) );
+				out.write( Integer.toString( normalIndex1 ) );
 				out.write( ',' );
-				out.write( Integer.toString( _normalIndex2 ) );
+				out.write( Integer.toString( normalIndex2 ) );
 				out.write( ',' );
-				out.write( Integer.toString( _normalIndex3 ) );
+				out.write( Integer.toString( normalIndex3 ) );
 				out.write( '>' );
 			}
 		}
 
 		@Override
-		public boolean equals( final Object other )
+		public boolean equals( Object other )
 		{
-			final boolean result;
+			boolean result;
 			if ( other == this )
 			{
 				result = true;
 			}
 			else if ( other instanceof Triangle )
 			{
-				final Triangle triangle = (Triangle)other;
-				result = ( _vertexIndex1 == triangle._vertexIndex1 ) &&
-				         ( _uvIndex1     == triangle._uvIndex1     ) &&
-				         ( _normalIndex1 == triangle._normalIndex1 ) &&
-				         ( _vertexIndex2 == triangle._vertexIndex2 ) &&
-				         ( _uvIndex2     == triangle._uvIndex2     ) &&
-				         ( _normalIndex2 == triangle._normalIndex2 ) &&
-				         ( _vertexIndex3 == triangle._vertexIndex3 ) &&
-				         ( _uvIndex3     == triangle._uvIndex3     ) &&
-				         ( _normalIndex3 == triangle._normalIndex3 ) &&
-				         ( _textureIndex == triangle._textureIndex );
+				Triangle triangle = (Triangle)other;
+				result = ( vertexIndex1 == triangle.vertexIndex1 ) &&
+				         ( uvIndex1     == triangle.uvIndex1     ) &&
+				         ( normalIndex1 == triangle.normalIndex1 ) &&
+				         ( vertexIndex2 == triangle.vertexIndex2 ) &&
+				         ( uvIndex2     == triangle.uvIndex2     ) &&
+				         ( normalIndex2 == triangle.normalIndex2 ) &&
+				         ( vertexIndex3 == triangle.vertexIndex3 ) &&
+				         ( uvIndex3     == triangle.uvIndex3     ) &&
+				         ( normalIndex3 == triangle.normalIndex3 ) &&
+				         ( textureIndex == triangle.textureIndex );
 			}
 			else
 			{
@@ -270,10 +270,10 @@ public class PovMesh2
 		@Override
 		public int hashCode()
 		{
-			return _vertexIndex1      ^ _uvIndex1 << 1 ^ _normalIndex1 << 2 ^
-			       _vertexIndex2 << 3 ^ _uvIndex2 << 4 ^ _normalIndex2 << 5 ^
-			       _vertexIndex3 << 6 ^ _uvIndex3 << 7 ^ _normalIndex3 << 8 ^
-			       _textureIndex << 9;
+			return vertexIndex1      ^ uvIndex1 << 1 ^ normalIndex1 << 2 ^
+			       vertexIndex2 << 3 ^ uvIndex2 << 4 ^ normalIndex2 << 5 ^
+			       vertexIndex3 << 6 ^ uvIndex3 << 7 ^ normalIndex3 << 8 ^
+			       textureIndex << 9;
 		}
 	}
 
@@ -282,7 +282,7 @@ public class PovMesh2
 	 *
 	 * @param meshName The name for this mesh.
 	 */
-	public PovMesh2( final String meshName )
+	public PovMesh2( String meshName )
 	{
 		super( meshName );
 	}
@@ -296,9 +296,9 @@ public class PovMesh2
 	 * @return  Index of vertex;
 	 *          -1 if {@code vertex} is {@code null}.
 	 */
-	int getOrAddVertexVectorIndex( final PovVector vertex )
+	int getOrAddVertexVectorIndex( PovVector vertex )
 	{
-		return getOrAddElementIndex( _vertexVectors, vertex );
+		return getOrAddElementIndex( vertexVectors, vertex );
 	}
 
 	/**
@@ -310,9 +310,9 @@ public class PovMesh2
 	 * @return  Index of uv;
 	 *          -1 if {@code uvVector} is {@code null}.
 	 */
-	int getOrAddUvVectorIndex( final PovVector uvVector )
+	int getOrAddUvVectorIndex( PovVector uvVector )
 	{
-		return getOrAddElementIndex( _uvVectors, uvVector );
+		return getOrAddElementIndex( uvVectors, uvVector );
 	}
 
 	/**
@@ -324,9 +324,9 @@ public class PovMesh2
 	 * @return  Index of normal vector;
 	 *          -1 if {@code normalVector} is {@code null}.
 	 */
-	int getOrAddNormalVectorIndex( final PovVector normalVector )
+	int getOrAddNormalVectorIndex( PovVector normalVector )
 	{
-		return getOrAddElementIndex( _normalVectors, normalVector );
+		return getOrAddElementIndex( normalVectors, normalVector );
 	}
 
 	/**
@@ -338,9 +338,9 @@ public class PovMesh2
 	 * @return  Index of texture;
 	 *          -1 if {@code texture} is {@code null}.
 	 */
-	int getOrAddTextureIndex( final PovTexture texture )
+	int getOrAddTextureIndex( PovTexture texture )
 	{
-		return getOrAddElementIndex( _textureList, texture );
+		return getOrAddElementIndex( textureList, texture );
 	}
 
 	/**
@@ -357,7 +357,7 @@ public class PovMesh2
 	 *
 	 * @throws  NullPointerException if {@code list} is {@code null}.
 	 */
-	private static <T> int getOrAddElementIndex( final @NotNull HashList<T> list, final @Nullable T element )
+	private static <T> int getOrAddElementIndex( @NotNull HashList<T> list, @Nullable T element )
 	{
 		return element == null ? -1 : list.indexOfOrAdd( element );
 	}
@@ -377,10 +377,10 @@ public class PovMesh2
 	 * @param   texture     Texture for this face.
 	 */
 	public void addTriangle(
-		final PovVector v1, final PovVector uv1, final PovVector vn1,
-	    final PovVector v2, final PovVector uv2, final PovVector vn2,
-	    final PovVector v3, final PovVector uv3, final PovVector vn3,
-	    final PovTexture texture )
+		PovVector v1, PovVector uv1, PovVector vn1,
+	    PovVector v2, PovVector uv2, PovVector vn2,
+	    PovVector v3, PovVector uv3, PovVector vn3,
+	    PovTexture texture )
 	{
 		addTriangle(
 			getOrAddVertexVectorIndex( v1 ), getOrAddUvVectorIndex( uv1 ), getOrAddNormalVectorIndex( vn1 ),
@@ -404,23 +404,23 @@ public class PovMesh2
 	 * @param   texture     Texture index for this face.
 	 */
 	public void addTriangle(
-		final int v1, final int uv1, final int vn1,
-	    final int v2, final int uv2, final int vn2,
-	    final int v3, final int uv3, final int vn3,
-	    final int texture )
+		int v1, int uv1, int vn1,
+	    int v2, int uv2, int vn2,
+	    int v3, int uv3, int vn3,
+	    int texture )
 	{
-		_triangles.add( new Triangle( v1, uv1, vn1, v2, uv2, vn2, v3, uv3, vn3, texture ) );
-		_trianglesSorted = false;
+		triangles.add( new Triangle( v1, uv1, vn1, v2, uv2, vn2, v3, uv3, vn3, texture ) );
+		trianglesSorted = false;
 	}
 
 	boolean hasUV()
 	{
-		return _uvVectors.size() > 1;
+		return uvVectors.size() > 1;
 	}
 
 	boolean hasNormals()
 	{
-		return _normalVectors.size() > 1;
+		return normalVectors.size() > 1;
 	}
 
 	/**
@@ -436,11 +436,11 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setVertexVectors( final List<PovVector> vectors )
+	public void setVertexVectors( List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
-			final List<PovVector> vertexVectors = _vertexVectors;
+			List<PovVector> vertexVectors = this.vertexVectors;
 			vertexVectors.clear();
 			vertexVectors.addAll( vectors );
 		}
@@ -459,11 +459,11 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setUvVectors( final List<PovVector> vectors )
+	public void setUvVectors( List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
-			final List<PovVector> uvVectors = _uvVectors;
+			List<PovVector> uvVectors = this.uvVectors;
 			uvVectors.clear();
 			uvVectors.addAll( vectors );
 		}
@@ -482,11 +482,11 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setNormalVectors( final List<PovVector> vectors )
+	public void setNormalVectors( List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
-			final List<PovVector> normalVectors = _normalVectors;
+			List<PovVector> normalVectors = this.normalVectors;
 			normalVectors.clear();
 			normalVectors.addAll( vectors );
 		}
@@ -500,7 +500,7 @@ public class PovMesh2
 	 */
 	public List<PovVector> getVertexVectors()
 	{
-		return Collections.unmodifiableList( _vertexVectors );
+		return Collections.unmodifiableList( vertexVectors );
 	}
 
 	/**
@@ -511,7 +511,7 @@ public class PovMesh2
 	 */
 	public List<PovVector> getUvVectors()
 	{
-		return Collections.unmodifiableList( _uvVectors );
+		return Collections.unmodifiableList( uvVectors );
 	}
 
 	/**
@@ -522,7 +522,7 @@ public class PovMesh2
 	 */
 	public List<PovVector> getNormalVectors()
 	{
-		return Collections.unmodifiableList( _normalVectors );
+		return Collections.unmodifiableList( normalVectors );
 	}
 
 	/**
@@ -532,7 +532,7 @@ public class PovMesh2
 	 */
 	public List<PovTexture> getTextureList()
 	{
-		return Collections.unmodifiableList( _textureList );
+		return Collections.unmodifiableList( textureList );
 	}
 
 	/**
@@ -543,7 +543,7 @@ public class PovMesh2
 	public List<Triangle> getTriangles()
 	{
 		sortTriangles();
-		return Collections.unmodifiableList( _triangles );
+		return Collections.unmodifiableList( triangles );
 	}
 
 	/**
@@ -552,13 +552,13 @@ public class PovMesh2
 	 */
 	private void sortTriangles()
 	{
-		if ( !_trianglesSorted )
+		if ( !trianglesSorted )
 		{
-			_trianglesSorted = true;
-			Collections.sort( _triangles, new Comparator<Triangle>()
+			trianglesSorted = true;
+			Collections.sort( triangles, new Comparator<Triangle>()
 			{
 				@Override
-				public int compare( final Triangle o1, final Triangle o2 )
+				public int compare( Triangle o1, Triangle o2 )
 				{
 					return o1.hasUV() ? o2.hasUV() ? 0 : -1 :
 					       o2.hasUV() ? 1 : 0;
@@ -568,13 +568,13 @@ public class PovMesh2
 	}
 
 	@Override
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
-		final List<Triangle> triangles = getTriangles();
+		List<Triangle> triangles = getTriangles();
 
 		out.write( "mesh2" );
-		final String name = getName();
+		String name = getName();
 		if ( name != null )
 		{
 			out.write( " // " );
@@ -597,9 +597,9 @@ public class PovMesh2
 			out.writeln( "uv_mapping" );
 		}
 
-		if ( _textureList.size() == 1 )
+		if ( textureList.size() == 1 )
 		{
-			final PovTexture texture = _textureList.get( 0 );
+			PovTexture texture = textureList.get( 0 );
 			texture.write( out );
 		}
 
@@ -623,11 +623,11 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeVertexVectors( final PovWriter out )
+	void writeVertexVectors( PovWriter out )
 		throws IOException
 	{
-		final List<PovVector> vertexVectors = _vertexVectors;
-		final int vertexCount = vertexVectors.size();
+		List<PovVector> vertexVectors = this.vertexVectors;
+		int vertexCount = vertexVectors.size();
 
 		out.writeln( "vertex_vectors" );
 		out.writeln( "{" );
@@ -639,7 +639,7 @@ public class PovMesh2
 
 		for ( int i = 0; i < vertexCount; i++ )
 		{
-			final PovVector vector = vertexVectors.get( i );
+			PovVector vector = vertexVectors.get( i );
 
 			writeElementSeparator( out, 3, i );
 			vector.write( out );
@@ -666,13 +666,13 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeUvVectors( final PovWriter out )
+	void writeUvVectors( PovWriter out )
 		throws IOException
 	{
 		if ( hasUV() )
 		{
-			final List<PovVector> uvVectors = _uvVectors;
-			final int uvCount = uvVectors.size();
+			List<PovVector> uvVectors = this.uvVectors;
+			int uvCount = uvVectors.size();
 
 			out.writeln( "uv_vectors" );
 			out.writeln( "{" );
@@ -684,7 +684,7 @@ public class PovMesh2
 
 			for ( int i = 0; i < uvCount; i++ )
 			{
-				final PovVector vector = uvVectors.get( i );
+				PovVector vector = uvVectors.get( i );
 
 				writeElementSeparator( out, 3, i );
 				out.write( '<' );
@@ -716,13 +716,13 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeNormalVectors( final PovWriter out )
+	void writeNormalVectors( PovWriter out )
 		throws IOException
 	{
 		if ( hasNormals() )
 		{
-			final List<PovVector> normalVectors = _normalVectors;
-			final int normalCount = normalVectors.size();
+			List<PovVector> normalVectors = this.normalVectors;
+			int normalCount = normalVectors.size();
 
 			out.writeln( "normal_vectors" );
 			out.writeln( "{" );
@@ -734,7 +734,7 @@ public class PovMesh2
 
 			for ( int i = 0; i < normalCount; i++ )
 			{
-				final PovVector vector = normalVectors.get( i );
+				PovVector vector = normalVectors.get( i );
 
 				writeElementSeparator( out, 3, i );
 				vector.write( out );
@@ -763,11 +763,11 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeTextureList( final PovWriter out )
+	void writeTextureList( PovWriter out )
 		throws IOException
 	{
-		final List<PovTexture> textureList  = _textureList;
-		final int              textureCount = textureList.size();
+		List<PovTexture> textureList  = this.textureList;
+		int              textureCount = textureList.size();
 
 		if ( textureCount > 1 )
 		{
@@ -779,7 +779,7 @@ public class PovMesh2
 			out.write( ',' );
 			out.newLine();
 
-			for ( final PovTexture texture : textureList )
+			for ( PovTexture texture : textureList )
 			{
 				texture.write( out );
 			}
@@ -805,10 +805,10 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeFaceIndices( final PovWriter out, final List<Triangle> triangles )
+	void writeFaceIndices( PovWriter out, List<Triangle> triangles )
 		throws IOException
 	{
-		final boolean includeTextureIndex = ( _textureList.size() > 1 );
+		boolean includeTextureIndex = ( textureList.size() > 1 );
 
 		out.writeln( "face_indices" );
 		out.writeln( "{" );
@@ -821,7 +821,7 @@ public class PovMesh2
 		{
 			writeElementSeparator( out, 6, i );
 
-			final Triangle triangle = triangles.get( i );
+			Triangle triangle = triangles.get( i );
 			triangle.writeFaceIndices( out, includeTextureIndex );
 		}
 		out.newLine();
@@ -846,7 +846,7 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeUvIndices( final PovWriter out, final List<Triangle> triangles )
+	void writeUvIndices( PovWriter out, List<Triangle> triangles )
 		throws IOException
 	{
 		if ( hasUV() )
@@ -860,7 +860,7 @@ public class PovMesh2
 
 			for ( int i = 0; i < triangles.size(); i++ )
 			{
-				final Triangle triangle = triangles.get( i );
+				Triangle triangle = triangles.get( i );
 
 				writeElementSeparator( out, 6, i );
 				triangle.writeUvIndices( out );
@@ -888,7 +888,7 @@ public class PovMesh2
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	void writeNormalIndices( final PovWriter out, final List<Triangle> triangles )
+	void writeNormalIndices( PovWriter out, List<Triangle> triangles )
 		throws IOException
 	{
 		if ( hasNormals() )
@@ -904,7 +904,7 @@ public class PovMesh2
 			{
 				writeElementSeparator( out, 3, i );
 
-				final Triangle triangle = triangles.get( i );
+				Triangle triangle = triangles.get( i );
 				triangle.writeNormalIndices( out );
 			}
 			out.newLine();
@@ -914,7 +914,7 @@ public class PovMesh2
 		}
 	}
 
-	private static void writeElementSeparator( final PovWriter out, final int elementsPerLine, final int elementIndex )
+	private static void writeElementSeparator( PovWriter out, int elementsPerLine, int elementIndex )
 		throws IOException
 	{
 		if ( elementIndex > 0 )

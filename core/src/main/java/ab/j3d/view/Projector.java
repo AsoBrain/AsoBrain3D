@@ -36,52 +36,52 @@ public abstract class Projector
 	/**
 	 * Image width in pixels.
 	 */
-	protected final int _imageWidth;
+	protected final int imageWidth;
 
 	/**
 	 * Image height in pixels.
 	 */
-	protected final int _imageHeight;
+	protected final int imageHeight;
 
 	/**
 	 * Image width in pixels.
 	 */
-	protected final int _imageCenterX;
+	protected final int imageCenterX;
 
 	/**
 	 * Image height in pixels.
 	 */
-	protected final int _imageCenterY;
+	protected final int imageCenterY;
 
 	/**
 	 * Image resolution in meters per pixel.
 	 */
-	protected final double _imageResolution;
+	protected final double imageResolution;
 
 	/**
 	 * View unit in meters per unit (e.g. {@link ab.j3d.model.Scene#MM}).
 	 */
-	protected final double _viewUnit;
+	protected final double viewUnit;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
-	protected final double _frontClipDistance;
+	protected final double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
-	protected final double _backClipDistance;
+	protected final double backClipDistance;
 
 	/**
 	 * Linear zoom factor.
 	 */
-	protected final double _zoomFactor;
+	protected final double zoomFactor;
 
 	/**
 	 * Scale factor from view coordinates to image coordinates (pixels).
 	 */
-	protected final double _view2pixels;
+	protected final double view2pixels;
 
 	/**
 	 * Horizontal limit of view volume.
@@ -103,7 +103,7 @@ public abstract class Projector
 	 * +-------------+
 	 * </pre>
 	 */
-	protected final double _limitX;
+	protected final double limitX;
 
 	/**
 	 * Vertical limit of view volume.
@@ -125,12 +125,12 @@ public abstract class Projector
 	 * +-------------+
 	 * </pre>
 	 */
-	protected final double _limitY;
+	protected final double limitY;
 
 	/**
 	 * Viewing frustum.
 	 */
-	private ViewingFrustum _viewingFrustum;
+	private ViewingFrustum viewingFrustum;
 
 	/**
 	 * Create projector with the specified properties.
@@ -150,9 +150,9 @@ public abstract class Projector
 	 * @throws  IllegalArgumentException if no projector could be created for
 	 *          the specified properties.
 	 */
-	public static Projector createInstance( final ProjectionPolicy projectionPolicy, final int imageWidth, final int imageHeight, final double imageResolution, final double viewUnit, final double frontClipDistance, final double backClipDistance, final double fieldOfView, final double zoomFactor )
+	public static Projector createInstance( ProjectionPolicy projectionPolicy, int imageWidth, int imageHeight, double imageResolution, double viewUnit, double frontClipDistance, double backClipDistance, double fieldOfView, double zoomFactor )
 	{
-		final Projector result;
+		Projector result;
 
 		switch ( projectionPolicy )
 		{
@@ -185,7 +185,7 @@ public abstract class Projector
 	 * @throws  IllegalArgumentException if <code>frontClipDistance</code> is
 	 *          negative, zero or not less than <code>backClipDistance</code>.
 	 */
-	protected Projector( final int imageWidth, final int imageHeight, final double imageResolution, final double viewUnit, final double frontClipDistance, final double backClipDistance, final double zoomFactor )
+	protected Projector( int imageWidth, int imageHeight, double imageResolution, double viewUnit, double frontClipDistance, double backClipDistance, double zoomFactor )
 	{
 		if ( frontClipDistance <= 0.0 )
 		{
@@ -197,22 +197,22 @@ public abstract class Projector
 			throw new IllegalArgumentException( "frontClipDistance >= backClipDistance: " + frontClipDistance + " >= " + backClipDistance );
 		}
 
-		_viewUnit          = viewUnit;
-		_imageWidth        = imageWidth;
-		_imageHeight       = imageHeight;
-		_imageCenterX      = imageWidth / 2;
-		_imageCenterY      = imageHeight / 2;
-		_imageResolution   = imageResolution;
-		_frontClipDistance = frontClipDistance;
-		_backClipDistance  = backClipDistance;
-		_zoomFactor        = zoomFactor;
+		this.viewUnit          = viewUnit;
+		this.imageWidth        = imageWidth;
+		this.imageHeight       = imageHeight;
+		imageCenterX      = imageWidth / 2;
+		imageCenterY      = imageHeight / 2;
+		this.imageResolution   = imageResolution;
+		this.frontClipDistance = frontClipDistance;
+		this.backClipDistance  = backClipDistance;
+		this.zoomFactor        = zoomFactor;
 
-		final double view2pixels = zoomFactor * viewUnit / imageResolution;
+		double view2pixels = zoomFactor * viewUnit / imageResolution;
 
-		_view2pixels = view2pixels;
-		_limitX      = (double)imageWidth  / ( 2.0 * view2pixels );
-		_limitY      = (double)imageHeight / ( 2.0 * view2pixels );
-		_viewingFrustum = null;
+		this.view2pixels = view2pixels;
+		limitX      = (double)imageWidth  / ( 2.0 * view2pixels );
+		limitY      = (double)imageHeight / ( 2.0 * view2pixels );
+		viewingFrustum = null;
 	}
 
 	/**
@@ -223,9 +223,9 @@ public abstract class Projector
 	 *
 	 * @return  <code>true</code> if the bounds intersect the view volume.
 	 */
-	public boolean inViewVolume( final Matrix3D transform, final Bounds3D bounds )
+	public boolean inViewVolume( Matrix3D transform, Bounds3D bounds )
 	{
-		final ViewingFrustum frustum = getViewingFrustum();
+		ViewingFrustum frustum = getViewingFrustum();
 		return ( frustum == null ) || frustum.contains( transform, bounds );
 	}
 
@@ -237,14 +237,14 @@ public abstract class Projector
 	@Nullable
 	public ViewingFrustum getViewingFrustum()
 	{
-		ViewingFrustum result = _viewingFrustum;
+		ViewingFrustum result = viewingFrustum;
 		if ( result == null )
 		{
-			final Matrix4D projectionMatrix = getProjectionMatrix();
+			Matrix4D projectionMatrix = getProjectionMatrix();
 			if ( projectionMatrix != null )
 			{
 				result = new ViewingFrustum( projectionMatrix );
-				_viewingFrustum = result;
+				viewingFrustum = result;
 			}
 		}
 		return result;
@@ -264,11 +264,11 @@ public abstract class Projector
 	 *
 	 * @see     #inViewVolume(double, double, double)
 	 */
-	public final boolean inViewVolume( final Face3D face, final double[] vertexCoordinates )
+	public final boolean inViewVolume( Face3D face, double[] vertexCoordinates )
 	{
 		boolean result = false;
 
-		final int vertexCount = face.getVertexCount();
+		int vertexCount = face.getVertexCount();
 		if ( vertexCount > 0 )
 		{
 //			final int[] vertexIndices = face.getVertexIndices();
@@ -302,7 +302,7 @@ public abstract class Projector
 	 *
 	 * @see     #inViewVolume(double, double, double)
 	 */
-	public final boolean outsideViewVolume( final double[] vertices )
+	public final boolean outsideViewVolume( double[] vertices )
 	{
 		boolean result = false;
 
@@ -347,7 +347,7 @@ public abstract class Projector
 	 * @return  <code>true</code> if the point lies within the view volume;
 	 *          <code>false</code> if the point lies outside the view volume.
 	 */
-	public boolean inViewVolume( final Vector3D point )
+	public boolean inViewVolume( Vector3D point )
 	{
 		return inViewVolume( point.x, point.y, point.z );
 	}
@@ -364,9 +364,9 @@ public abstract class Projector
 	 * @return  Array with projected 2D points (newly created if the supplied
 	 *          <code>target</code> array was <code>null</code> or too small).
 	 */
-	public double[] project( final double[] source, final double[] target, final int pointCount )
+	public double[] project( double[] source, double[] target, int pointCount )
 	{
-		final int resultLength = pointCount * 2;
+		int resultLength = pointCount * 2;
 
 		double[] result = target;
 		if ( ( result == null ) || ( result.length < resultLength ) )
@@ -393,7 +393,7 @@ public abstract class Projector
 	 * @param   resultOffset    Offset in <code>result</code>.
 	 * @param   point           3D point in view to project onto 2D plane.
 	 */
-	public void project( final double[] result, final int resultOffset, final Vector3D point )
+	public void project( double[] result, int resultOffset, Vector3D point )
 	{
 		project( result, resultOffset, point.getX(), point.getY(), point.getZ() );
 	}
@@ -411,7 +411,7 @@ public abstract class Projector
 	 * @param   viewY           Y coordinate of point in view.
 	 * @param   viewZ           Z coordinate of point in view.
 	 */
-	public abstract void project( final double[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ );
+	public abstract void project( double[] result, int resultOffset, double viewX, double viewY, double viewZ );
 
 	/**
 	 * This function projects a set of 3D points in view coordinates onto the 2D
@@ -425,9 +425,9 @@ public abstract class Projector
 	 * @return  Array with projected 2D points (newly created if the supplied
 	 *          <code>target</code> array was <code>null</code> or too small).
 	 */
-	public float[] project( final double[] source, final float[] target, final int pointCount )
+	public float[] project( double[] source, float[] target, int pointCount )
 	{
-		final int resultLength = pointCount * 2;
+		int resultLength = pointCount * 2;
 
 		float[] result = target;
 		if ( ( result == null ) || ( result.length < resultLength ) )
@@ -454,7 +454,7 @@ public abstract class Projector
 	 * @param   resultOffset    Offset in <code>result</code>.
 	 * @param   point           3D point in view to project onto 2D plane.
 	 */
-	public void project( final float[] result, final int resultOffset, final Vector3D point )
+	public void project( float[] result, int resultOffset, Vector3D point )
 	{
 		project( result, resultOffset, point.getX(), point.getY(), point.getZ() );
 	}
@@ -472,7 +472,7 @@ public abstract class Projector
 	 * @param   viewY           Y coordinate of point in view.
 	 * @param   viewZ           Z coordinate of point in view.
 	 */
-	public abstract void project( final float[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ );
+	public abstract void project( float[] result, int resultOffset, double viewX, double viewY, double viewZ );
 
 	/**
 	 * This function projects a set of 3D points in view coordinates onto the 2D
@@ -486,9 +486,9 @@ public abstract class Projector
 	 * @return  Array with projected 2D points (newly created if the supplied
 	 *          <code>target</code> array was <code>null</code> or too small).
 	 */
-	public int[] project( final double[] source, final int[] target, final int pointCount )
+	public int[] project( double[] source, int[] target, int pointCount )
 	{
-		final int resultLength = pointCount * 2;
+		int resultLength = pointCount * 2;
 
 		int[] result = target;
 		if ( ( result == null ) || ( result.length < resultLength ) )
@@ -515,7 +515,7 @@ public abstract class Projector
 	 * @param   resultOffset    Offset in <code>result</code>.
 	 * @param   point           3D point in view to project onto 2D plane.
 	 */
-	public void project( final int[] result, final int resultOffset, final Vector3D point )
+	public void project( int[] result, int resultOffset, Vector3D point )
 	{
 		project( result, resultOffset, point.getX(), point.getY(), point.getZ() );
 	}
@@ -533,7 +533,7 @@ public abstract class Projector
 	 * @param   viewY           Y coordinate of point in view.
 	 * @param   viewZ           Z coordinate of point in view.
 	 */
-	public abstract void project( final int[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ );
+	public abstract void project( int[] result, int resultOffset, double viewX, double viewY, double viewZ );
 
 	/**
 	 * Get image width in pixels.
@@ -542,7 +542,7 @@ public abstract class Projector
 	 */
 	public int getImageWidth()
 	{
-		return _imageWidth;
+		return imageWidth;
 	}
 
 	/**
@@ -552,7 +552,7 @@ public abstract class Projector
 	 */
 	public int getImageHeight()
 	{
-		return _imageHeight;
+		return imageHeight;
 	}
 
 	/**
@@ -562,7 +562,7 @@ public abstract class Projector
 	 */
 	public double getImageResolution()
 	{
-		return _imageResolution;
+		return imageResolution;
 	}
 
 	/**
@@ -572,7 +572,7 @@ public abstract class Projector
 	 */
 	public double getViewUnit()
 	{
-		return _viewUnit;
+		return viewUnit;
 	}
 
 	/**
@@ -582,7 +582,7 @@ public abstract class Projector
 	 */
 	public double getFrontClipDistance()
 	{
-		return _frontClipDistance;
+		return frontClipDistance;
 	}
 
 	/**
@@ -592,7 +592,7 @@ public abstract class Projector
 	 */
 	public double getBackClipDistance()
 	{
-		return _backClipDistance;
+		return backClipDistance;
 	}
 
 	/**
@@ -602,7 +602,7 @@ public abstract class Projector
 	 */
 	public double getZoomFactor()
 	{
-		return _zoomFactor;
+		return zoomFactor;
 	}
 
 	/**
@@ -613,7 +613,7 @@ public abstract class Projector
 	 */
 	public double getView2pixels()
 	{
-		return _view2pixels;
+		return view2pixels;
 	}
 
 	/**
@@ -652,7 +652,7 @@ public abstract class Projector
 	 *
 	 * @return  Ray from pointer into view volume (VCS if not transformed).
 	 */
-	public abstract Ray3D getPointerRay( final Matrix3D transform, final double pointerX, final double pointerY );
+	public abstract Ray3D getPointerRay( Matrix3D transform, double pointerX, double pointerY );
 
 	/**
 	 * Returns a projection matrix for this projection.
@@ -684,7 +684,7 @@ public abstract class Projector
 		/**
 		 * Eye distance in view coordinates.
 		 */
-		private final double _eyeDistance;
+		private final double eyeDistance;
 
 		/**
 		 * Construct perspective projector.
@@ -698,32 +698,29 @@ public abstract class Projector
 		 * @param   fieldOfView         Camera's field of view in radians.
 		 * @param   zoomFactor          Linear zoom factor.
 		 */
-		PerspectiveProjector( final int imageWidth, final int imageHeight, final double imageResolution, final double viewUnit, final double frontClipDistance, final double backClipDistance, final double fieldOfView, final double zoomFactor )
+		PerspectiveProjector( int imageWidth, int imageHeight, double imageResolution, double viewUnit, double frontClipDistance, double backClipDistance, double fieldOfView, double zoomFactor )
 		{
 			super( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, zoomFactor );
 
-			final double view2pixels = _view2pixels;
-			final double viewWidth   = (double)imageWidth / view2pixels;
+			double viewWidth   = (double)imageWidth / view2pixels;
 
-			_eyeDistance = viewWidth / ( 2.0 * Math.tan( fieldOfView / 2.0 ) );
+			eyeDistance = viewWidth / ( 2.0 * Math.tan( fieldOfView / 2.0 ) );
 		}
 
 		@Override
-		public Ray3D getPointerRay( final Matrix3D transform, final double pointerX, final double pointerY )
+		public Ray3D getPointerRay( Matrix3D transform, double pointerX, double pointerY )
 		{
-			final double centerX     = (double)( _imageCenterX );
-			final double centerY     = (double)( _imageCenterY );
-			final double view2pixels = _view2pixels;
-			final double eyeDistance = _eyeDistance;
+			double centerX     = (double)( imageCenterX );
+			double centerY     = (double)( imageCenterY );
 
-			final double viewX = ( pointerX - centerX ) / view2pixels;
-			final double viewY = ( centerY - pointerY ) / view2pixels;
+			double viewX = ( pointerX - centerX ) / view2pixels;
+			double viewY = ( centerY - pointerY ) / view2pixels;
 
-			final double distance = Math.sqrt( viewX * viewX + viewY * viewY + eyeDistance * eyeDistance );
+			double distance = Math.sqrt( viewX * viewX + viewY * viewY + eyeDistance * eyeDistance );
 
-			final double directionX = viewX / distance;
-			final double directionY = viewY / distance;
-			final double directionZ = -eyeDistance / distance;
+			double directionX = viewX / distance;
+			double directionY = viewY / distance;
+			double directionZ = -eyeDistance / distance;
 
 			return new BasicRay3D( transform, viewX - eyeDistance * directionX, viewY - eyeDistance * directionY, -eyeDistance - eyeDistance * directionZ, directionX, directionY, directionZ, true );
 		}
@@ -732,8 +729,8 @@ public abstract class Projector
 		public void project( double[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
 			double f = viewToImageScale( viewZ );
-			double x = _imageCenterX - f * viewX;
-			double y = _imageCenterY + f * viewY;
+			double x = imageCenterX - f * viewX;
+			double y = imageCenterY + f * viewY;
 
 			result[ resultOffset ] = x;
 			result[ resultOffset + 1 ] = y;
@@ -743,8 +740,8 @@ public abstract class Projector
 		public void project( float[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
 			double f = viewToImageScale( viewZ );
-			double x = _imageCenterX - f * viewX;
-			double y = _imageCenterY + f * viewY;
+			double x = imageCenterX - f * viewX;
+			double y = imageCenterY + f * viewY;
 
 			result[ resultOffset ] = (float)x;
 			result[ resultOffset + 1 ] = (float)y;
@@ -754,8 +751,8 @@ public abstract class Projector
 		public void project( int[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
 			double f = viewToImageScale( viewZ );
-			double x = _imageCenterX - f * viewX;
-			double y = _imageCenterY + f * viewY;
+			double x = imageCenterX - f * viewX;
+			double y = imageCenterY + f * viewY;
 
 			result[ resultOffset ] = (int)Math.floor( x + 0.5 );
 			result[ resultOffset + 1 ] = (int)Math.floor( y + 0.5 );
@@ -765,29 +762,29 @@ public abstract class Projector
 		public Vector3D imageToView( double imageX, double imageY, double viewZ )
 		{
 			double f = imageToViewScale( viewZ );
-			double viewX = ( _imageCenterX - imageX ) * f;
-			double viewY = ( imageY - _imageCenterY ) * f;
+			double viewX = ( imageCenterX - imageX ) * f;
+			double viewY = ( imageY - imageCenterY ) * f;
 			return new Vector3D( viewX, viewY, viewZ );
 		}
 
 		private double viewToImageScale( double viewZ )
 		{
-			return _view2pixels / ( ( viewZ + _eyeDistance ) / _eyeDistance - 1.0 );
+			return view2pixels / ( ( viewZ + eyeDistance ) / eyeDistance - 1.0 );
 		}
 
 		@Override
 		public double imageToViewScale( double viewZ )
 		{
-			return ( ( viewZ + _eyeDistance ) / _eyeDistance - 1.0 ) / _view2pixels;
+			return ( ( viewZ + eyeDistance ) / eyeDistance - 1.0 ) / view2pixels;
 		}
 
 		@Override
-		public boolean inViewVolume( final double x, final double y, final double z )
+		public boolean inViewVolume( double x, double y, double z )
 		{
-			final boolean result;
+			boolean result;
 
-			final double depth = -z;
-			if ( ( depth >= _frontClipDistance ) && ( depth <= _backClipDistance ) )
+			double depth = -z;
+			if ( ( depth >= frontClipDistance ) && ( depth <= backClipDistance ) )
 			{
 				result = true;
 //				final double f      = 1.0 - z / _eyeDistance;
@@ -812,16 +809,16 @@ public abstract class Projector
 		 */
 		public double getEyeDistance()
 		{
-			return _eyeDistance;
+			return eyeDistance;
 		}
 
 		@Override
 		public Matrix4D getProjectionMatrix()
 		{
-			final double zNear = getFrontClipDistance();
-			final double zFar = getBackClipDistance();
-			final double aspect = (double)getImageWidth() / (double)getImageHeight();
-			final double f = 2.0 * getEyeDistance() * getView2pixels() / (double)getImageHeight();
+			double zNear = getFrontClipDistance();
+			double zFar = getBackClipDistance();
+			double aspect = (double)getImageWidth() / (double)getImageHeight();
+			double f = 2.0 * getEyeDistance() * getView2pixels() / (double)getImageHeight();
 
 			return new Matrix4D(
 				f / aspect, 0.0, 0.0, 0.0,
@@ -858,59 +855,58 @@ public abstract class Projector
 		 * @param   backClipDistance    Back clipping plane distance in view units.
 		 * @param   zoomFactor          Linear zoom factor.
 		 */
-		ParallelProjector( final int imageWidth, final int imageHeight, final double imageResolution, final double viewUnit, final double frontClipDistance, final double backClipDistance, final double zoomFactor )
+		ParallelProjector( int imageWidth, int imageHeight, double imageResolution, double viewUnit, double frontClipDistance, double backClipDistance, double zoomFactor )
 		{
 			super( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, zoomFactor );
 		}
 
 		@Override
-		public Ray3D getPointerRay( final Matrix3D transform, final double pointerX, final double pointerY )
+		public Ray3D getPointerRay( Matrix3D transform, double pointerX, double pointerY )
 		{
-			final Vector3D origin    = imageToView( pointerX, pointerY, 0.0 );
-			final Vector3D direction = POINTER_DIRECTION;
+			Vector3D origin    = imageToView( pointerX, pointerY, 0.0 );
+			Vector3D direction = POINTER_DIRECTION;
 
 			return new BasicRay3D( transform, origin, direction, false );
 		}
 
 		@Override
-		public void project( final double[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ )
+		public void project( double[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
-			final double x = _imageCenterX + _view2pixels * viewX;
-			final double y = _imageCenterY - _view2pixels * viewY;
+			double x = imageCenterX + view2pixels * viewX;
+			double y = imageCenterY - view2pixels * viewY;
 
 			result[ resultOffset ] = x;
 			result[ resultOffset + 1 ] = y;
 		}
 
 		@Override
-		public void project( final float[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ )
+		public void project( float[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
-			final double x = _imageCenterX + _view2pixels * viewX;
-			final double y = _imageCenterY - _view2pixels * viewY;
+			double x = imageCenterX + view2pixels * viewX;
+			double y = imageCenterY - view2pixels * viewY;
 
 			result[ resultOffset ] = (float)x;
 			result[ resultOffset + 1 ] = (float)y;
 		}
 
 		@Override
-		public void project( final int[] result, final int resultOffset, final double viewX, final double viewY, final double viewZ )
+		public void project( int[] result, int resultOffset, double viewX, double viewY, double viewZ )
 		{
-			final double x = _imageCenterX + _view2pixels * viewX;
-			final double y = _imageCenterY - _view2pixels * viewY;
+			double x = imageCenterX + view2pixels * viewX;
+			double y = imageCenterY - view2pixels * viewY;
 
 			result[ resultOffset ] = (int) Math.floor( x + 0.5);
 			result[ resultOffset + 1 ] = (int) Math.floor( y + 0.5 );
 		}
 
 		@Override
-		public Vector3D imageToView( final double imageX, final double imageY, final double viewZ )
+		public Vector3D imageToView( double imageX, double imageY, double viewZ )
 		{
-			final double centerX     = (double)_imageWidth / 2.0;
-			final double centerY     = (double)_imageHeight / 2.0;
-			final double view2pixels = _view2pixels;
+			double centerX     = (double)imageWidth / 2.0;
+			double centerY     = (double)imageHeight / 2.0;
 
-			final double viewX = ( imageX - centerX ) / view2pixels;
-			final double viewY = ( centerY - imageY ) / view2pixels;
+			double viewX = ( imageX - centerX ) / view2pixels;
+			double viewY = ( centerY - imageY ) / view2pixels;
 
 			return new Vector3D( viewX, viewY, viewZ );
 		}
@@ -918,27 +914,27 @@ public abstract class Projector
 		@Override
 		public double imageToViewScale( double viewZ )
 		{
-			return 1.0 / _view2pixels;
+			return 1.0 / view2pixels;
 		}
 
 		@Override
-		public boolean inViewVolume( final double x, final double y, final double z )
+		public boolean inViewVolume( double x, double y, double z )
 		{
-			final double depth = -z;
-			return ( x >= -_limitX ) && ( x <= _limitX )
-			    && ( y >= -_limitY ) && ( y <= _limitY )
-			    && ( depth >= _frontClipDistance ) && ( depth <= _backClipDistance );
+			double depth = -z;
+			return ( x >= -limitX ) && ( x <= limitX )
+			    && ( y >= -limitY ) && ( y <= limitY )
+			    && ( depth >= frontClipDistance ) && ( depth <= backClipDistance );
 		}
 
 		@Override
 		public Matrix4D getProjectionMatrix()
 		{
-			final double left = -_limitX;
-			final double right = _limitX;
-			final double bottom = -_limitY;
-			final double top = _limitY;
-			final double near = _frontClipDistance;
-			final double far = _backClipDistance;
+			double left = -limitX;
+			double right = limitX;
+			double bottom = -limitY;
+			double top = limitY;
+			double near = frontClipDistance;
+			double far = backClipDistance;
 
 			return new Matrix4D(
 				2.0 / ( right - left ), 0.0, 0.0, -( right + left ) / ( right - left ),

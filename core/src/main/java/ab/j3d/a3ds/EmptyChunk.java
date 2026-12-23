@@ -28,7 +28,7 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class EmptyChunk
+public class EmptyChunk
 	extends DataChunk
 {
 	/**
@@ -36,7 +36,7 @@ public final class EmptyChunk
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public EmptyChunk( final int id )
+	public EmptyChunk( int id )
 	{
 		super( id );
 	}
@@ -46,13 +46,13 @@ public final class EmptyChunk
 		return HEADER_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );

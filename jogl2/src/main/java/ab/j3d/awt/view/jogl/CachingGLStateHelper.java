@@ -33,133 +33,131 @@ import com.jogamp.opengl.fixedfunc.*;
 public class CachingGLStateHelper
 	extends GLStateHelper
 {
-	/** Cached value of 'glColor'. */ private float[] _color;
+	/** Cached value of 'glColor'. */ private float[] color;
 
-	/** Cached value of 'glMaterial(GL_AMBIENT)'.   */ private float[] _materialAmbient;
-	/** Cached value of 'glMaterial(GL_DIFFUSE)'.   */ private float[] _materialDiffuse;
-	/** Cached value of 'glMaterial(GL_SPECULAR)'.  */ private float[] _materialSpecular;
-	/** Cached value of 'glMaterial(GL_EMISSIVE)'.  */ private float[] _materialEmissive;
-	/** Cached value of 'glMaterial(GL_SHININESS)'. */ private float _shininess;
+	/** Cached value of 'glMaterial(GL_AMBIENT)'.   */ private float[] materialAmbient;
+	/** Cached value of 'glMaterial(GL_DIFFUSE)'.   */ private float[] materialDiffuse;
+	/** Cached value of 'glMaterial(GL_SPECULAR)'.  */ private float[] materialSpecular;
+	/** Cached value of 'glMaterial(GL_EMISSIVE)'.  */ private float[] materialEmissive;
+	/** Cached value of 'glMaterial(GL_SHININESS)'. */ private float shininess;
 
-	/** Cached value of 'glBlendFunc'. */ private int _blendFuncSource;
-	/** Cached value of 'glBlendFunc'. */ private int _blendFuncDestination;
+	/** Cached value of 'glBlendFunc'. */ private int blendFuncSource;
+	/** Cached value of 'glBlendFunc'. */ private int blendFuncDestination;
 
 	/**
 	 * Cached values of 'glEnable'/'glDisable'.
 	 */
-	private Map<Integer, Boolean> _enableStates;
+	private Map<Integer, Boolean> enableStates;
 
 	/**
 	 * Number of cached operations.
 	 */
-	private int _cached;
+	private int cached;
 
 	/**
 	 * Total number of operations.
 	 */
-	private int _total;
+	private int total;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param   gl  OpenGL interface.
 	 */
-	public CachingGLStateHelper( final GL gl )
+	public CachingGLStateHelper( GL gl )
 	{
 		super( gl );
 
-		_color = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
+		color = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
 
-		_materialAmbient = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
-		_materialDiffuse = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
-		_materialSpecular = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
-		_materialEmissive = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
-		_shininess = Float.NaN;
+		materialAmbient = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
+		materialDiffuse = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
+		materialSpecular = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
+		materialEmissive = new float[] { Float.NaN, Float.NaN, Float.NaN, Float.NaN };
+		shininess = Float.NaN;
 
-		_blendFuncSource = GL.GL_ONE;
-		_blendFuncDestination = GL.GL_ZERO;
+		blendFuncSource = GL.GL_ONE;
+		blendFuncDestination = GL.GL_ZERO;
 
-		_enableStates = new HashMap<Integer, Boolean>();
+		enableStates = new HashMap<Integer, Boolean>();
 
-		_cached = 0;
-		_total = 0;
+		cached = 0;
+		total = 0;
 	}
 
 	@Override
-	public void setColor( final float red, final float green, final float blue, final float alpha, final float ambientFactor, final float diffuseFactor, final float specularReflectivity, final float shininess )
+	public void setColor( float red, float green, float blue, float alpha, float ambientFactor, float diffuseFactor, float specularReflectivity, float shininess )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
-		if ( update( _color, red, green, blue, alpha ) )
+		if ( update( color, red, green, blue, alpha ) )
 		{
-			gl2.glColor4fv( _color, 0 );
+			gl2.glColor4fv( color, 0 );
 		}
 
-		if ( update( _materialAmbient, ambientFactor * red, ambientFactor * green, ambientFactor * blue, alpha ) )
+		if ( update( materialAmbient, ambientFactor * red, ambientFactor * green, ambientFactor * blue, alpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT, _materialAmbient, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT, materialAmbient, 0 );
 		}
 
-		if ( update( _materialDiffuse, diffuseFactor * red, diffuseFactor * green, diffuseFactor * blue, alpha ) )
+		if ( update( materialDiffuse, diffuseFactor * red, diffuseFactor * green, diffuseFactor * blue, alpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE, _materialDiffuse, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE, materialDiffuse, 0 );
 		}
 
-		if ( update( _materialSpecular, specularReflectivity, specularReflectivity, specularReflectivity, alpha ) )
+		if ( update( materialSpecular, specularReflectivity, specularReflectivity, specularReflectivity, alpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SPECULAR, _materialSpecular, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SPECULAR, materialSpecular, 0 );
 		}
 
-		if ( update( _materialEmissive, 0.0f, 0.0f, 0.0f, alpha ) )
+		if ( update( materialEmissive, 0.0f, 0.0f, 0.0f, alpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_EMISSION, _materialEmissive, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_EMISSION, materialEmissive, 0 );
 		}
 
-		if ( _shininess != shininess )
+		if ( this.shininess != shininess )
 		{
-			_shininess = shininess;
+			this.shininess = shininess;
 			gl2.glMaterialf( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SHININESS, shininess );
 		}
 	}
 
 	@Override
-	protected void setAppearance( final Appearance appearance, final float diffuseRed, final float diffuseGreen, final float diffuseBlue, final float diffuseAlpha )
+	protected void setAppearance( Appearance appearance, float diffuseRed, float diffuseGreen, float diffuseBlue, float diffuseAlpha )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
-		if ( update( _color, diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha ) )
+		if ( update( color, diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha ) )
 		{
-			gl2.glColor4fv( _color, 0 );
+			gl2.glColor4fv( color, 0 );
 		}
 
-		final Color4 ambientColor = appearance.getAmbientColor();
-		if ( update( _materialAmbient, ambientColor.getRedFloat() , ambientColor.getGreenFloat() , ambientColor.getBlueFloat() , diffuseAlpha ) )
+		Color4 ambientColor = appearance.getAmbientColor();
+		if ( update( materialAmbient, ambientColor.getRedFloat() , ambientColor.getGreenFloat() , ambientColor.getBlueFloat() , diffuseAlpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT , _materialAmbient, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT , materialAmbient, 0 );
 		}
 
-		if ( update( _materialDiffuse, diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha ) )
+		if ( update( materialDiffuse, diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE , _materialDiffuse, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE , materialDiffuse, 0 );
 		}
 
-		final Color4 specularColor = appearance.getSpecularColor();
-		if ( update( _materialSpecular, specularColor.getRedFloat() , specularColor.getGreenFloat() , specularColor.getBlueFloat() , diffuseAlpha ) )
+		Color4 specularColor = appearance.getSpecularColor();
+		if ( update( materialSpecular, specularColor.getRedFloat() , specularColor.getGreenFloat() , specularColor.getBlueFloat() , diffuseAlpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SPECULAR, _materialSpecular, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SPECULAR, materialSpecular, 0 );
 		}
 
-		final Color4 emissiveColor = appearance.getEmissiveColor();
-		if ( update( _materialEmissive, emissiveColor.getRedFloat() , emissiveColor.getGreenFloat() , emissiveColor.getBlueFloat() , diffuseAlpha ) )
+		Color4 emissiveColor = appearance.getEmissiveColor();
+		if ( update( materialEmissive, emissiveColor.getRedFloat() , emissiveColor.getGreenFloat() , emissiveColor.getBlueFloat() , diffuseAlpha ) )
 		{
-			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_EMISSION, _materialEmissive, 0 );
+			gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_EMISSION, materialEmissive, 0 );
 		}
 
-		if ( _shininess != (float)appearance.getShininess() )
+		if ( shininess != (float)appearance.getShininess() )
 		{
-			_shininess = (float)appearance.getShininess();
+			shininess = (float)appearance.getShininess();
 			gl2.glMaterialf( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_SHININESS, (float)appearance.getShininess() );
 		}
 	}
@@ -175,9 +173,9 @@ public class CachingGLStateHelper
 	 *
 	 * @return  <code>true</code> if the contents of the array has changed.
 	 */
-	private static boolean update( final float[] current, final float red, final float green, final float blue, final float alpha )
+	private static boolean update( float[] current, float red, float green, float blue, float alpha )
 	{
-		final boolean result = ( current[ 0 ] != red ) || ( current[ 1 ] != green ) || ( current[ 2 ] != blue ) || ( current[ 3 ] != alpha );
+		boolean result = ( current[ 0 ] != red ) || ( current[ 1 ] != green ) || ( current[ 2 ] != blue ) || ( current[ 3 ] != alpha );
 		if ( result )
 		{
 			current[ 0 ] = red;
@@ -208,15 +206,15 @@ public class CachingGLStateHelper
 	 * @param   enabled     <code>true</code> to enable the capability.
 	 * @param   verify      <code>true</code> to verify cached values. (For validity testing only!)
 	 */
-	private void setEnabledCached( final int capability, final boolean enabled, final boolean verify )
+	private void setEnabledCached( int capability, boolean enabled, boolean verify )
 	{
-		final Map<Integer, Boolean> enableStates = _enableStates;
-		final Boolean current = enableStates.get( Integer.valueOf( capability ) );
+		Map<Integer, Boolean> enableStates = this.enableStates;
+		Boolean current = enableStates.get( Integer.valueOf( capability ) );
 
 		// Verify the cached value. For testing only, as it likely exceeds any performance gain from caching.
 		if ( verify && ( current != null ) )
 		{
-			final boolean actual = _gl.glIsEnabled( capability );
+			boolean actual = gl.glIsEnabled( capability );
 			if ( actual != current )
 			{
 				throw new IllegalStateException( "Illegal capability state detected: expected " + current + ", but was " + actual );
@@ -228,11 +226,11 @@ public class CachingGLStateHelper
 			enableStates.put( Integer.valueOf( capability ), Boolean.valueOf( enabled ) );
 			if ( enabled )
 			{
-				_gl.glEnable( capability );
+				gl.glEnable( capability );
 			}
 			else
 			{
-				_gl.glDisable( capability );
+				gl.glDisable( capability );
 			}
 
 			count( false );
@@ -244,13 +242,13 @@ public class CachingGLStateHelper
 	}
 
 	@Override
-	public void setBlendFunc( final int source, final int destination ) // 5%
+	public void setBlendFunc( int source, int destination ) // 5%
 	{
-		if ( ( _blendFuncSource != source ) || ( _blendFuncDestination != destination ) )
+		if ( ( blendFuncSource != source ) || ( blendFuncDestination != destination ) )
 		{
-			_blendFuncSource = source;
-			_blendFuncDestination = destination;
-			_gl.glBlendFunc( source, destination );
+			blendFuncSource = source;
+			blendFuncDestination = destination;
+			gl.glBlendFunc( source, destination );
 //			count( false );
 		}
 		else
@@ -268,17 +266,17 @@ public class CachingGLStateHelper
 	 *
 	 * @noinspection FieldRepeatedlyAccessedInMethod
 	 */
-	private void count( final boolean cached )
+	private void count( boolean cached )
 	{
 		if ( cached )
 		{
-			_cached++;
+			this.cached++;
 		}
-		_total++;
+		total++;
 
-		if ( _total % 100 == 0 )
+		if ( total % 100 == 0 )
 		{
-			System.out.println( "State cache efficiency: " + Math.floor( (double)_cached * 1000.0 / (double)_total ) / 1000.0 + " of " + _total );
+			System.out.println( "State cache efficiency: " + Math.floor( (double)this.cached * 1000.0 / (double)total ) / 1000.0 + " of " + total );
 		}
 	}
 }

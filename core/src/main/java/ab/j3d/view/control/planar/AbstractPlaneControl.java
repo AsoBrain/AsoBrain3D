@@ -39,31 +39,31 @@ public abstract class AbstractPlaneControl
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
-	private boolean _active;
+	private boolean active;
 
 	/**
 	 * Start point of drag operation in WCS.
 	 */
-	private Vector3D _wcsStart;
+	private Vector3D wcsStart;
 
 	/**
 	 * End point of drag operation in WCS.
 	 */
-	private Vector3D _wcsEnd;
+	private Vector3D wcsEnd;
 
 	/**
 	 * List of registered views.
 	 */
-	private final List<View3D> _views = new ArrayList<View3D>();
+	private final List<View3D> views = new ArrayList<View3D>();
 
 	/**
 	 * Construct new control.
 	 */
 	protected AbstractPlaneControl()
 	{
-		_active   = false;
-		_wcsStart = null;
-		_wcsEnd   = null;
+		active   = false;
+		wcsStart = null;
+		wcsEnd   = null;
 	}
 
 	/**
@@ -74,7 +74,7 @@ public abstract class AbstractPlaneControl
 	 */
 	public boolean isActive()
 	{
-		return _active;
+		return active;
 	}
 
 	public boolean isEnabled()
@@ -82,14 +82,14 @@ public abstract class AbstractPlaneControl
 		return true;
 	}
 
-	public void addView( final View3D view )
+	public void addView( View3D view )
 	{
-		_views.add( view );
+		views.add( view );
 	}
 
-	public void removeView( final View3D view )
+	public void removeView( View3D view )
 	{
-		_views.remove( view );
+		views.remove( view );
 	}
 
 	/**
@@ -97,31 +97,31 @@ public abstract class AbstractPlaneControl
 	 */
 	protected void updateViews()
 	{
-		for ( final View3D view : _views )
+		for ( View3D view : views )
 		{
 			view.update();
 		}
 	}
 
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsStart )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode, Vector3D wcsStart )
 	{
-		_wcsStart = wcsStart;
-		_wcsEnd   = null;
-		_active   = true;
+		this.wcsStart = wcsStart;
+		wcsEnd   = null;
+		active   = true;
 
 		return isActive();
 	}
 
-	public void mouseDragged( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsEnd )
+	public void mouseDragged( ControlInputEvent event, ContentNode contentNode, Vector3D wcsEnd )
 	{
-		_wcsEnd = wcsEnd;
+		this.wcsEnd = wcsEnd;
 
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode, final Vector3D wcsEnd )
+	public void mouseReleased( ControlInputEvent event, ContentNode contentNode, Vector3D wcsEnd )
 	{
-		_wcsEnd = wcsEnd;
-		_active = false;
+		this.wcsEnd = wcsEnd;
+		active = false;
 	}
 
 	/**
@@ -131,7 +131,7 @@ public abstract class AbstractPlaneControl
 	 */
 	public Vector3D getWcsStart()
 	{
-		return _wcsStart;
+		return wcsStart;
 	}
 
 	/**
@@ -141,7 +141,7 @@ public abstract class AbstractPlaneControl
 	 */
 	public Vector3D getWcsEnd()
 	{
-		return _wcsEnd;
+		return wcsEnd;
 	}
 
 	/**
@@ -151,7 +151,7 @@ public abstract class AbstractPlaneControl
 	 */
 	public Vector3D getWcsDelta()
 	{
-		return ( _wcsEnd != null ) && ( _wcsStart != null ) ? _wcsEnd.minus( _wcsStart ) : Vector3D.ZERO;
+		return ( wcsEnd != null ) && ( wcsStart != null ) ? wcsEnd.minus( wcsStart ) : Vector3D.ZERO;
 	}
 
 	/**
@@ -162,7 +162,7 @@ public abstract class AbstractPlaneControl
 	 */
 	public Vector3D getPlaneDelta()
 	{
-		final Matrix3D plane2wcs = getPlane2Wcs();
+		Matrix3D plane2wcs = getPlane2Wcs();
 		return plane2wcs.inverseTransform( getWcsDelta() );
 	}
 }

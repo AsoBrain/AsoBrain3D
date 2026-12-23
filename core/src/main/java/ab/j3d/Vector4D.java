@@ -42,7 +42,7 @@ public class Vector4D
 	 * @param   z   Z component of the vector.
 	 * @param   w   W component of the vector.
 	 */
-	public Vector4D( final double x, final double y, final double z, final double w )
+	public Vector4D( double x, double y, double z, double w )
 	{
 		this.x = x;
 		this.y = y;
@@ -64,7 +64,7 @@ public class Vector4D
 	 *
 	 * @return  Dot product of the vectors.
 	 */
-	public static double dot( final double x1, final double y1, final double z1, final double w1, final double x2, final double y2, final double z2, final double w2 )
+	public static double dot( double x1, double y1, double z1, double w1, double x2, double y2, double z2, double w2 )
 	{
 		return x1 * x2 + y1 * y2 + z1 * z2 + w1 * w2;
 	}

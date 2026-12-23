@@ -51,27 +51,27 @@ class TestViewControlInput
 	 *
 	 * @return The plane object
 	 */
-	private static Object3D createPlane( final double size )
+	private static Object3D createPlane( double size )
 	{
-		final double halfSize = size / 2.0;
-		final Vector3D lf = new Vector3D( -halfSize, -halfSize, 0.0 );
-		final Vector3D rf = new Vector3D( halfSize, -halfSize, 0.0 );
-		final Vector3D rb = new Vector3D( halfSize, halfSize, 0.0 );
-		final Vector3D lb = new Vector3D( -halfSize, halfSize, 0.0 );
+		double halfSize = size / 2.0;
+		var lf = new Vector3D( -halfSize, -halfSize, 0.0 );
+		var rf = new Vector3D( halfSize, -halfSize, 0.0 );
+		var rb = new Vector3D( halfSize, halfSize, 0.0 );
+		var lb = new Vector3D( -halfSize, halfSize, 0.0 );
 
-		final BasicAppearance red = new BasicAppearance();
+		var red = new BasicAppearance();
 		red.setAmbientColor( Color4.RED );
 		red.setDiffuseColor( Color4.RED );
 		red.setSpecularColor( Color4.WHITE );
 		red.setShininess( 16 );
 
-		final BasicAppearance green = new BasicAppearance();
+		var green = new BasicAppearance();
 		green.setAmbientColor( Color4.GREEN );
 		green.setDiffuseColor( Color4.GREEN );
 		green.setSpecularColor( Color4.WHITE );
 		green.setShininess( 16 );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		/* top    */
 		builder.addFace( new Vector3D[] { lf, lb, rb, rf }, red, false, false ); // Z =  size
 		/* bottom */
@@ -93,23 +93,23 @@ class TestViewControlInput
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
-		final Object3D plane3 = createPlane( 100.0 );
-		final Object3D plane4 = createPlane( 100.0 );
-		final Object3D plane5 = createPlane( 100.0 );
-		final Object3D plane6 = createPlane( 100.0 );
-		final Object3D plane7 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
+		Object3D plane3 = createPlane( 100.0 );
+		Object3D plane4 = createPlane( 100.0 );
+		Object3D plane5 = createPlane( 100.0 );
+		Object3D plane6 = createPlane( 100.0 );
+		Object3D plane7 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 10.0, -1.0, 0.0 );
-		final Matrix3D transform3 = Matrix3D.getTransform( 90.0, 0.0, 0.0, -10.0, -20.0, 0.0 );
-		final Matrix3D transform4 = Matrix3D.getTransform( 45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
-		final Matrix3D transform5 = Matrix3D.getTransform( -45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
-		final Matrix3D transform6 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 150.0, 0.0, 0.0 );
-		final Matrix3D transform7 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 10.0, -1.0, 0.0 );
+		Matrix3D transform3 = Matrix3D.getTransform( 90.0, 0.0, 0.0, -10.0, -20.0, 0.0 );
+		Matrix3D transform4 = Matrix3D.getTransform( 45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
+		Matrix3D transform5 = Matrix3D.getTransform( -45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
+		Matrix3D transform6 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 150.0, 0.0, 0.0 );
+		Matrix3D transform7 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 		scene.addContentNode( "Plane 3", transform3, plane3 );
@@ -121,7 +121,7 @@ class TestViewControlInput
 		/*
 		 * Perform tests.
 		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
 		List<Face3DIntersection> selection;
 
@@ -184,30 +184,30 @@ class TestViewControlInput
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 
 		/*
 		 * Perform tests.
 		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
 		int modifiers = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.SHIFT_DOWN_MASK;
-		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
+		var e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mousePressed( e );
 
 		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
 		assertSame( e, event.getInputEvent(), "Should get event back" );
 
-		final int lastNumber = event.getSequenceNumber();
+		int lastNumber = event.getSequenceNumber();
 
 		modifiers = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.CTRL_DOWN_MASK;
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 50, 50, 1, false, MouseEvent.BUTTON2 );
@@ -235,30 +235,30 @@ class TestViewControlInput
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 
 		/*
 		 * Perform tests.
 		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
 		int modifiers = MouseEvent.SHIFT_DOWN_MASK;
-		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
+		var e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mouseReleased( e );
 
 		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
 
 		assertSame( e, event.getInputEvent(), "Should get event back" );
-		final int lastNumber = event.getSequenceNumber();
+		int lastNumber = event.getSequenceNumber();
 
 		modifiers = MouseEvent.CTRL_DOWN_MASK;
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON3 );
@@ -280,25 +280,25 @@ class TestViewControlInput
 		/**
 		 * Last event that was handled.
 		 */
-		private EventObject _lastEvent;
+		private EventObject lastEvent;
 
 		/**
 		 * Create view control input used in tests.
 		 *
 		 * @param view {@link View3D} whose input events to monitor.
 		 */
-		public ViewControlTestInput( final View3D view )
+		public ViewControlTestInput( View3D view )
 		{
 			super( view );
 
-			_lastEvent = null;
+			lastEvent = null;
 
 			addControlInputListener( new ControlInputListener()
 			{
 				@Override
-				public void inputReceived( final ControlInputEvent event )
+				public void inputReceived( ControlInputEvent event )
 				{
-					_lastEvent = event;
+					lastEvent = event;
 				}
 			} );
 		}
@@ -332,7 +332,7 @@ class TestViewControlInput
 		 */
 		public EventObject getLastEvent()
 		{
-			return _lastEvent;
+			return lastEvent;
 		}
 	}
 }

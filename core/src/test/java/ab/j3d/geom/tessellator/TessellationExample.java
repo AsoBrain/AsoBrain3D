@@ -52,7 +52,7 @@ public class TessellationExample
 	 *
 	 * @param args Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		new TessellationExample();
 	}
@@ -62,7 +62,7 @@ public class TessellationExample
 	 */
 	private TessellationExample()
 	{
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		Scene.addLegacyLights( scene );
 		double x = -140.0;
 		x += createSituation1( scene, x, 40.0 ) + 10.0;
@@ -79,36 +79,36 @@ public class TessellationExample
 	 *
 	 * @param   scene   SCene to show.
 	 */
-	private static void showScene( final Scene scene )
+	private static void showScene( Scene scene )
 	{
-		final RenderEngine engine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
+		RenderEngine engine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
 
-		final View3D view = engine.createView( scene );
+		View3D view = engine.createView( scene );
 		view.setRenderingPolicy( RenderingPolicy.SKETCH );
 		view.setFrontClipDistance( 10.0 );
 		view.setBackClipDistance( 2000.0 );
 		view.setCameraControl( new FromToCameraControl( view, new Vector3D( 0.0, 0.0, 500.0 ), Vector3D.ZERO )
 		{
 			@Override
-			protected boolean isDragFromAroundToEvent( final ControlInputEvent event )
+			protected boolean isDragFromAroundToEvent( ControlInputEvent event )
 			{
 				return ( event.getSupportedModifiers() == InputEvent.BUTTON1_DOWN_MASK ) || super.isDragFromAroundToEvent( event );
 			}
 		} );
 
-		final JPanel viewPanel = new JPanel( new BorderLayout() );
+		var viewPanel = new JPanel( new BorderLayout() );
 		viewPanel.add( view.getComponent(), BorderLayout.CENTER );
 		viewPanel.add( View3DPanel.createToolBar( view, Locale.ENGLISH ), BorderLayout.NORTH );
 
-		final JFrame frame = new JFrame( String.valueOf( TessellationExample.class ) );
+		var frame = new JFrame( String.valueOf( TessellationExample.class ) );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
 		frame.setContentPane( viewPanel );
 		frame.setSize( 800, 600 );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width  + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 
@@ -124,12 +124,12 @@ public class TessellationExample
 	 *
 	 * @return  Size of content along X-axis.
 	 */
-	private static double createSituation1( final Scene scene, final double x, final double y  )
+	private static double createSituation1( Scene scene, double x, double y  )
 	{
-		final Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
-		final Shape negative = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
+		Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
+		Shape negative = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
 
-		final List<Shape> negativeShapes = Arrays.asList( negative );
+		List<Shape> negativeShapes = Arrays.asList( negative );
 
 		addToScene( scene, x, y, "situation1", positive, negativeShapes, 60.0 );
 
@@ -145,12 +145,12 @@ public class TessellationExample
 	 *
 	 * @return  Size of content along X-axis.
 	 */
-	private static double createSituation2( final Scene scene, final double x, final double y  )
+	private static double createSituation2( Scene scene, double x, double y  )
 	{
-		final Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
-		final Shape negative1 = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
-		final Shape negative2 = new Rectangle2D.Double( 15.0, 0.0, 20.0, 30.0 );
-		final List<Shape> negativeShapes = Arrays.asList( negative1, negative2 );
+		Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
+		Shape negative1 = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
+		Shape negative2 = new Rectangle2D.Double( 15.0, 0.0, 20.0, 30.0 );
+		List<Shape> negativeShapes = Arrays.asList( negative1, negative2 );
 
 		addToScene( scene, x, y, "situation2", positive, negativeShapes, 60.0 );
 
@@ -166,12 +166,12 @@ public class TessellationExample
 	 *
 	 * @return  Size of content along X-axis.
 	 */
-	private static double createSituation3( final Scene scene, final double x, final double y  )
+	private static double createSituation3( Scene scene, double x, double y  )
 	{
-		final Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
-		final Shape negative1 = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
-		final Shape negative2 = new Rectangle2D.Double( 25.0, 15.0, 10.0, 30.0 );
-		final List<Shape> negativeShapes = Arrays.asList( negative1, negative2 );
+		Shape positive = new Rectangle2D.Double( 10.0, 10.0, 40.0, 40.0 );
+		Shape negative1 = new Rectangle2D.Double( 0.0, 20.0, 20.0, 20.0 );
+		Shape negative2 = new Rectangle2D.Double( 25.0, 15.0, 10.0, 30.0 );
+		List<Shape> negativeShapes = Arrays.asList( negative1, negative2 );
 
 		addToScene( scene, x, y, "situation3", positive, negativeShapes, 60.0 );
 
@@ -187,9 +187,9 @@ public class TessellationExample
 	 *
 	 * @return  Size of content along X-axis.
 	 */
-	private static double createSituation4( final Scene scene, final double x, final double y  )
+	private static double createSituation4( Scene scene, double x, double y  )
 	{
-		final Path2D.Double positive = new Path2D.Double( Path2D.WIND_EVEN_ODD );
+		var positive = new Path2D.Double( Path2D.WIND_EVEN_ODD );
 		positive.moveTo( 10.0, 10.0 );
 		positive.lineTo( 50.0, 50.0 );
 		positive.lineTo( 10.0, 50.0 );
@@ -210,16 +210,16 @@ public class TessellationExample
 	 *
 	 * @return  Size of content along X-axis.
 	 */
-	private static double createSituation5( final Scene scene, final double x, final double y  )
+	private static double createSituation5( Scene scene, double x, double y  )
 	{
-		final Path2D.Double positive = new Path2D.Double( Path2D.WIND_EVEN_ODD );
+		var positive = new Path2D.Double( Path2D.WIND_EVEN_ODD );
 		positive.moveTo( 10.0, 10.0 );
 		positive.lineTo( 50.0, 50.0 );
 		positive.lineTo( 10.0, 50.0 );
 		positive.lineTo( 50.0, 10.0 );
 		positive.closePath();
 
-		final Shape negative = new Rectangle2D.Double( 20.0, 20.0, 20.0, 20.0 );
+		Shape negative = new Rectangle2D.Double( 20.0, 20.0, 20.0, 20.0 );
 
 		addToScene( scene, x, y, "situation5", positive, Arrays.asList( negative ), 60.0 );
 
@@ -233,50 +233,50 @@ public class TessellationExample
 	 * @param   x       Position in scene to add content at.
 	 * @param   y       Position in scene to add content at.
 	 */
-	private static void createSituation6( final Scene scene, final double x, final double y  )
+	private static void createSituation6( Scene scene, double x, double y  )
 	{
-		final FontRenderContext renderContext = new FontRenderContext( new AffineTransform( 1.0, 0.0, 0.0, 1.0, 0.0, 0.0), false, true );
+		var renderContext = new FontRenderContext( new AffineTransform( 1.0, 0.0, 0.0, 1.0, 0.0, 0.0), false, true );
 
-		final Font font = new Font( "serif", Font.PLAIN, 30 );
+		var font = new Font( "serif", Font.PLAIN, 30 );
 
-		final GlyphVector glyphVector = font.createGlyphVector( renderContext, "abcefghjkmoqrsxy" );
-		final int numGlyphs = glyphVector.getNumGlyphs();
+		GlyphVector glyphVector = font.createGlyphVector( renderContext, "abcefghjkmoqrsxy" );
+		int numGlyphs = glyphVector.getNumGlyphs();
 		for ( int i = 0; i < numGlyphs; i++ )
 		{
-			final Shape outline = glyphVector.getGlyphOutline( i );
-			final Point2D position = glyphVector.getGlyphPosition( i );
+			Shape outline = glyphVector.getGlyphOutline( i );
+			Point2D position = glyphVector.getGlyphPosition( i );
 			addToScene( scene, x + 0.3 * position.getX(), y + position.getY(), "text-" + i, outline, Collections.<Shape>emptyList(), 30.0 );
 		}
 	}
 
-	private static void addToScene( final Scene scene, final double x, final double y, final String name, final Shape positive, final List<Shape> negativeShapes, final double offsetY )
+	private static void addToScene( Scene scene, double x, double y, String name, Shape positive, List<Shape> negativeShapes, double offsetY )
 	{
-		final Area area = new Area( positive );
-		for ( final Shape shape : negativeShapes )
+		var area = new Area( positive );
+		for ( Shape shape : negativeShapes )
 		{
 			area.subtract( new Area( shape ) );
 		}
 
-		final Matrix3D flipY = Matrix3D.getTransform( 180.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D flipY = Matrix3D.getTransform( 180.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
 
 		{
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			builder.addFilledShape2D( flipY, ShapeTools.createTessellator( area, 0.1 ), BasicAppearances.GREEN, UV_MAP, false, true, false );
 			scene.addContentNode( name + "-1" , Matrix3D.getTranslation( x, y, 0.0), builder.getObject3D() );
 		}
 
-		final Tessellator areaTessellator = ShapeTools.createTessellator( area, 0.1 );
+		Tessellator areaTessellator = ShapeTools.createTessellator( area, 0.1 );
 
 		{
-			final Object3DBuilder builder = new Object3DBuilder();
-			final Vector3D extrusionPos = new Vector3D( 0.0, 0.0, 5.0 );
+			var builder = new Object3DBuilder();
+			var extrusionPos = new Vector3D( 0.0, 0.0, 5.0 );
 			builder.addExtrudedShape( areaTessellator, extrusionPos, true, flipY, true, BasicAppearances.BLUE, UV_MAP, false, true, BasicAppearances.RED, UV_MAP, false, true, BasicAppearances.YELLOW, UV_MAP, false, false, false, false );
 			scene.addContentNode( name + "-2" , Matrix3D.getTranslation( x, y - offsetY, 0.0), builder.getObject3D() );
 		}
 
 		{
-			final Object3DBuilder builder = new Object3DBuilder();
-			final Vector3D extrusionNeg = new Vector3D( 0.0, 0.0, -5.0 );
+			var builder = new Object3DBuilder();
+			var extrusionNeg = new Vector3D( 0.0, 0.0, -5.0 );
 			builder.addExtrudedShape( areaTessellator, extrusionNeg, true, flipY, true, BasicAppearances.SILVER, UV_MAP, false, true, BasicAppearances.CHROME, UV_MAP, false, true, BasicAppearances.GOLD, UV_MAP, false, false, false, false );
 			scene.addContentNode( name + "-3" , Matrix3D.getTranslation( x, y - 2 * offsetY, 0.0), builder.getObject3D() );
 		}

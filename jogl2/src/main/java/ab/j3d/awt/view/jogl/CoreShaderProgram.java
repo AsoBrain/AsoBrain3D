@@ -38,32 +38,32 @@ public class CoreShaderProgram
 	 * Name of the program, intended for traceability; not used by OpenGL.
 	 */
 	@Nullable
-	private final String _name;
+	private final String name;
 
 	/**
 	 * Shader program object.
 	 */
-	private final int _program;
+	private final int program;
 
 	/**
 	 * Whether the program is linked.
 	 */
-	private boolean _linked;
+	private boolean linked;
 
 	/**
 	 * Constructs a new shader program.
 	 *
 	 * @param name Name for the program, for traceability.
 	 */
-	public CoreShaderProgram( @Nullable final String name )
+	public CoreShaderProgram( @Nullable String name )
 	{
-		_name = name;
-		_linked = false;
+		this.name = name;
+		linked = false;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 
-		_program = gl2.glCreateProgram();
+		program = gl2.glCreateProgram();
 	}
 
 	/**
@@ -73,66 +73,65 @@ public class CoreShaderProgram
 	 */
 	public int getProgramObject()
 	{
-		return _program;
+		return program;
 	}
 
 	@Override
-	public void attach( final Shader shader )
+	public void attach( Shader shader )
 	{
 		if ( !( shader instanceof CoreShader ) )
 		{
 			throw new IllegalArgumentException( "Incompatible shader: " + shader );
 		}
-		final CoreShader coreShader = (CoreShader)shader;
+		CoreShader coreShader = (CoreShader)shader;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		gl2.glAttachShader( _program, coreShader.getShaderObject() );
-		_linked = false;
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		gl2.glAttachShader( program, coreShader.getShaderObject() );
+		linked = false;
 	}
 
 	@Override
-	public void detach( final Shader shader )
+	public void detach( Shader shader )
 	{
 		if ( !( shader instanceof CoreShader ) )
 		{
 			throw new IllegalArgumentException( "Incompatible shader: " + shader );
 		}
-		final CoreShader coreShader = (CoreShader)shader;
+		CoreShader coreShader = (CoreShader)shader;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		gl2.glDetachShader( _program, coreShader.getShaderObject() );
-		_linked = false;
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		gl2.glDetachShader( program, coreShader.getShaderObject() );
+		linked = false;
 	}
 
 	@Override
 	public void link()
 	{
-		if ( !_linked )
+		if ( !linked )
 		{
-			final GL gl = GLU.getCurrentGL();
-			final GL2ES2 gl2 = gl.getGL2ES2();
-			final int program = _program;
+			GL gl = GLU.getCurrentGL();
+			GL2ES2 gl2 = gl.getGL2ES2();
 
 			/*
 			 * Link the program.
 			 */
 			gl2.glLinkProgram( program );
 
-			final int[] linkStatus = new int[ 1 ];
+			int[] linkStatus = new int[ 1 ];
 			gl2.glGetProgramiv( program, GL2ES2.GL_LINK_STATUS, linkStatus, 0 );
 
-			final String infoLog = getInfoLog();
+			String infoLog = getInfoLog();
 			if ( linkStatus[ 0 ] == GL.GL_FALSE )
 			{
-				throw new GLException( ( infoLog == null ) ? ( "'" + _name + "' shader(s) failed to link (sorry, no details available)." ) : ( "Linking of '" + _name + "' shader(s) failed: " + infoLog ) );
+				throw new GLException( ( infoLog == null ) ? ( "'" + name + "' shader(s) failed to link (sorry, no details available)." ) : ( "Linking of '" + name + "' shader(s) failed: " + infoLog ) );
 			}
 
 			// Shaders can be detached after successful linking (https://registry.khronos.org/OpenGL-Refpages/gl4/html/glLinkProgram.xhtml)
 			detachShaders( gl2 );
 
-			_linked = true;
+			linked = true;
 		}
 	}
 
@@ -143,29 +142,28 @@ public class CoreShaderProgram
 		// after linking, but alas, that breaks shadow maps on my machine.
 		int[] count = new int[ 1 ];
 		int[] ids = new int[ 100 ];
-		gl2.glGetAttachedShaders( _program, ids.length, count, 0, ids, 0 );
+		gl2.glGetAttachedShaders( program, ids.length, count, 0, ids, 0 );
 		for ( int i = 0; i < count[ 0 ]; i++ )
 		{
-			gl2.glDetachShader( _program, ids[ i ] );
+			gl2.glDetachShader( program, ids[ i ] );
 		}
 	}
 
 	@Override
 	public void validate()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int program = _program;
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 
 		gl2.glValidateProgram( program );
 
-		final int[] validateStatus = new int[ 1 ];
+		int[] validateStatus = new int[ 1 ];
 		gl2.glGetProgramiv( program, GL2ES2.GL_VALIDATE_STATUS, validateStatus, 0 );
 
-		final String infoLog = getInfoLog();
+		String infoLog = getInfoLog();
 		if ( validateStatus[ 0 ] == GL.GL_FALSE )
 		{
-			throw new GLException( ( infoLog == null ) ? ( "Validation of '" + _name + "' shader(s) failed (sorry, no details available)." ) : ( "Validation of '" + _name + "' shader(s) failed: " + infoLog ) );
+			throw new GLException( ( infoLog == null ) ? ( "Validation of '" + name + "' shader(s) failed (sorry, no details available)." ) : ( "Validation of '" + name + "' shader(s) failed: " + infoLog ) );
 		}
 	}
 
@@ -173,20 +171,20 @@ public class CoreShaderProgram
 	@Override
 	public String getInfoLog()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int[] infoLogLength = new int[ 1 ];
-		gl2.glGetProgramiv( _program, GL2ES2.GL_INFO_LOG_LENGTH, infoLogLength, 0 );
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		int[] infoLogLength = new int[ 1 ];
+		gl2.glGetProgramiv( program, GL2ES2.GL_INFO_LOG_LENGTH, infoLogLength, 0 );
 
-		final String infoLog;
+		String infoLog;
 		if ( infoLogLength[ 0 ] == 0 )
 		{
 			infoLog = null;
 		}
 		else
 		{
-			final byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
-			gl2.glGetProgramInfoLog( _program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
+			byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
+			gl2.glGetProgramInfoLog( program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
 			infoLog = new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
 		}
 		return infoLog;
@@ -195,35 +193,35 @@ public class CoreShaderProgram
 	@Override
 	public void enable()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 		link();
-		gl2.glUseProgram( _program );
+		gl2.glUseProgram( program );
 	}
 
 	@Override
 	public void disable()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 		gl2.glUseProgram( 0 );
 	}
 
 	@Override
 	public void dispose()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 		detachShaders( gl2 );
-		gl2.glDeleteProgram( _program );
+		gl2.glDeleteProgram( program );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final float value )
+	public void setUniform( String identifier, float value )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int variable = gl2.glGetUniformLocation( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		int variable = gl2.glGetUniformLocation( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform1f( variable, value );
@@ -231,11 +229,11 @@ public class CoreShaderProgram
 	}
 
 	@Override
-	public void setUniform( final String identifier, final int value )
+	public void setUniform( String identifier, int value )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int variable = gl2.glGetUniformLocation( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		int variable = gl2.glGetUniformLocation( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform1i( variable, value );
@@ -243,23 +241,23 @@ public class CoreShaderProgram
 	}
 
 	@Override
-	public void setUniform( final String identifier, final boolean value )
+	public void setUniform( String identifier, boolean value )
 	{
 		setUniform( identifier, value ? GL.GL_TRUE : GL.GL_FALSE );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final Vector3D value )
+	public void setUniform( String identifier, Vector3D value )
 	{
 		setUniform( identifier, (float)value.x, (float)value.y, (float)value.z );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final float x, final float y, final float z )
+	public void setUniform( String identifier, float x, float y, float z )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int variable = gl2.glGetUniformLocation( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		int variable = gl2.glGetUniformLocation( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform3f( variable, x, y, z );
@@ -269,6 +267,6 @@ public class CoreShaderProgram
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[" + _name + "]";
+		return super.toString() + "[" + name + "]";
 	}
 }

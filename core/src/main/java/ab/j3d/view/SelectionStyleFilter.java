@@ -38,13 +38,13 @@ public abstract class SelectionStyleFilter
 	{
 	}
 
-	public RenderStyle applyFilter( final RenderStyle style, final Object context )
+	public RenderStyle applyFilter( RenderStyle style, Object context )
 	{
 		RenderStyle result = style;
 
 		if ( context instanceof ContentNode )
 		{
-			final ContentNode contentNode = (ContentNode)context;
+			ContentNode contentNode = (ContentNode)context;
 			if ( isNodeSelected( contentNode ) )
 			{
 				result = applySelectionStyle( style, contentNode );
@@ -76,7 +76,7 @@ public abstract class SelectionStyleFilter
 	 * @return  <code>true</code> if selected;
 	 *          <code>false</code> otherwise.
 	 */
-	protected abstract boolean isNodeSelected( final ContentNode node );
+	protected abstract boolean isNodeSelected( ContentNode node );
 
 	/**
 	 * Apply style for selected nodes.
@@ -86,7 +86,7 @@ public abstract class SelectionStyleFilter
 	 *
 	 * @return  Filtered style.
 	 */
-	protected abstract RenderStyle applySelectionStyle( final RenderStyle style, final ContentNode node );
+	protected abstract RenderStyle applySelectionStyle( RenderStyle style, ContentNode node );
 
 	/**
 	 * Apply style for unselected nodes.
@@ -96,5 +96,5 @@ public abstract class SelectionStyleFilter
 	 *
 	 * @return  Filtered style.
 	 */
-	protected abstract RenderStyle applyUnselectedStyle( final RenderStyle style, final ContentNode node );
+	protected abstract RenderStyle applyUnselectedStyle( RenderStyle style, ContentNode node );
 }

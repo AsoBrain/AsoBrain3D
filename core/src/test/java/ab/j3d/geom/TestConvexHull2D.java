@@ -52,7 +52,7 @@ class TestConvexHull2D
 	@Test
 	void testSize()
 	{
-		final ConvexHull2D convex = new ConvexHull2D( 6 );
+		var convex = new ConvexHull2D( 6 );
 		convex.add( -1.0, -1.0 ); // A
 		convex.add( 1.0, 2.0 );   // B
 		convex.add( 1.0, 0.0 );   // C
@@ -83,7 +83,7 @@ class TestConvexHull2D
 	@Test
 	void testArea()
 	{
-		final ConvexHull2D convex = new ConvexHull2D( 6 );
+		var convex = new ConvexHull2D( 6 );
 		convex.add( -1.0, -1.0 ); // A
 		convex.add( 1.0, 2.0 );   // B
 		convex.add( 1.0, 0.0 );   // C

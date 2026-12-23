@@ -36,11 +36,11 @@ import ab.j3d.*;
 class ColorChunk
 	extends Chunk
 {
-	Color4 _color;
+	Color4 color;
 
-	Color4 _gamaColor;
+	Color4 gamaColor;
 
-	ColorChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	ColorChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
@@ -48,26 +48,26 @@ class ColorChunk
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 //		System.out.println( "ColorChunk.processChildChunk( " + chunkType + " )" );
 		switch ( chunkType )
 		{
 			case COLOR_BYTE :
-				_color = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
+				color = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
 				break;
 
 			case COLOR_FLOAT :
-				_color = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+				color = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				break;
 
 			case CLR_BYTE_GAMA :
-				_gamaColor = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
+				gamaColor = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
 				break;
 
 			case CLR_FLOAT_GAMA :
-				_gamaColor = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+				gamaColor = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				break;
 
 			default : // Ignore unknown chunks
@@ -78,6 +78,6 @@ class ColorChunk
 
 	public Color4 getColor()
 	{
-		return ( _color == null ) ? _gamaColor : _color;
+		return ( color == null ) ? gamaColor : color;
 	}
 }

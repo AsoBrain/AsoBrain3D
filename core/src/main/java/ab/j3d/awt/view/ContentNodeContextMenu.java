@@ -37,17 +37,17 @@ public class ContentNodeContextMenu
 	/**
 	 * {@link ControlInputEvent} that triggered this popup.
 	 */
-	private final ControlInputEvent _controlInputEvent;
+	private final ControlInputEvent controlInputEvent;
 
 	/**
 	 * {@link ContentNode} for which this popup is created.
 	 */
-	private final ContentNode _contentNode;
+	private final ContentNode contentNode;
 
 	/**
 	 * {@link Face3DIntersection} between node and pointer.
 	 */
-	private final Face3DIntersection _face3DIntersection;
+	private final Face3DIntersection face3DIntersection;
 
 	/**
 	 * Create a {@link ContentNodeContextMenu} with the specified properties.
@@ -58,12 +58,12 @@ public class ContentNodeContextMenu
 	 * @param   contentNode         {@link ContentNode} for which this popup is created.
 	 * @param   face3DIntersection  {@link Face3DIntersection} between node and pointer.
 	 */
-	public ContentNodeContextMenu( final String label, final ControlInputEvent controlInputEvent, final ContentNode contentNode, final Face3DIntersection face3DIntersection )
+	public ContentNodeContextMenu( String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
 	{
 		super( label );
-		_contentNode = contentNode;
-		_controlInputEvent  = controlInputEvent;
-		_face3DIntersection = face3DIntersection;
+		this.contentNode = contentNode;
+		this.controlInputEvent  = controlInputEvent;
+		this.face3DIntersection = face3DIntersection;
 	}
 
 	/**
@@ -73,7 +73,7 @@ public class ContentNodeContextMenu
 	 */
 	public ControlInputEvent getControlInputEvent()
 	{
-		return _controlInputEvent;
+		return controlInputEvent;
 	}
 
 	/**
@@ -83,7 +83,7 @@ public class ContentNodeContextMenu
 	 */
 	public ContentNode getContentNode()
 	{
-		return _contentNode;
+		return contentNode;
 	}
 
 	/**
@@ -93,6 +93,6 @@ public class ContentNodeContextMenu
 	 */
 	public Face3DIntersection getFace3DIntersection()
 	{
-		return _face3DIntersection;
+		return face3DIntersection;
 	}
 }

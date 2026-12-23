@@ -28,52 +28,52 @@ import com.jogamp.opengl.glu.*;
  */
 public class Renderbuffer
 {
-	private final int _renderbuffer;
+	private final int renderbuffer;
 
 	/**
 	 * Constructs a new instance.
 	 */
 	public Renderbuffer()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final int[] renderbuffers = new int[ 1 ];
+		GL gl = GLU.getCurrentGL();
+		int[] renderbuffers = new int[ 1 ];
 		gl.glGenRenderbuffers( 1, renderbuffers, 0 );
-		_renderbuffer = renderbuffers[ 0 ];
+		renderbuffer = renderbuffers[ 0 ];
 	}
 
 	public int getRenderbuffer()
 	{
-		return _renderbuffer;
+		return renderbuffer;
 	}
 
 	public void bind()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindRenderbuffer( GL.GL_RENDERBUFFER, _renderbuffer );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindRenderbuffer( GL.GL_RENDERBUFFER, renderbuffer );
 	}
 
 	public int getWidth()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final int[] size = new int[ 1 ];
+		GL gl = GLU.getCurrentGL();
+		int[] size = new int[ 1 ];
 		gl.glGetRenderbufferParameteriv( GL.GL_RENDERBUFFER, GL.GL_RENDERBUFFER_WIDTH, size, 0 );
 		return size[ 0 ];
 	}
 
 	public int getHeight()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final int[] size = new int[ 1 ];
+		GL gl = GLU.getCurrentGL();
+		int[] size = new int[ 1 ];
 		gl.glGetRenderbufferParameteriv( GL.GL_RENDERBUFFER, GL.GL_RENDERBUFFER_HEIGHT, size, 0 );
 		return size[ 0 ];
 	}
 
-	public void storage( final int width, final int height )
+	public void storage( int width, int height )
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindRenderbuffer( GL.GL_RENDERBUFFER, _renderbuffer );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindRenderbuffer( GL.GL_RENDERBUFFER, renderbuffer );
 
-		final int[] size = new int[ 2 ];
+		int[] size = new int[ 2 ];
 		gl.glGetRenderbufferParameteriv( GL.GL_RENDERBUFFER, GL.GL_RENDERBUFFER_WIDTH, size, 0 );
 		gl.glGetRenderbufferParameteriv( GL.GL_RENDERBUFFER, GL.GL_RENDERBUFFER_HEIGHT, size, 1 );
 
@@ -85,7 +85,7 @@ public class Renderbuffer
 
 	public void delete()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glDeleteRenderbuffers( 1, new int[] { _renderbuffer }, 0 );
+		GL gl = GLU.getCurrentGL();
+		gl.glDeleteRenderbuffers( 1, new int[] { renderbuffer }, 0 );
 	}
 }

@@ -32,29 +32,29 @@ import java.util.*;
 class FacesChunk
 	extends Chunk
 {
-	int _numberOfFaces;
+	int numberOfFaces;
 
-	int[][] _faces;
+	int[][] faces;
 
-	int[] _smoothingGroups;
+	int[] smoothingGroups;
 
-	List<String> _materialNames;
+	List<String> materialNames;
 
-	List<int[]> _materialIndices;
+	List<int[]> materialIndices;
 
-	FacesChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	FacesChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		final int numberOfFaces = readUnsignedShort( in );
+		int numberOfFaces = readUnsignedShort( in );
 
-		final int[][] faces = new int[ numberOfFaces ][];
+		int[][] faces = new int[ numberOfFaces ][];
 
 		for ( int i = 0; i < numberOfFaces; i++ )
 		{
@@ -62,17 +62,17 @@ class FacesChunk
 			/*short flag =*/ readShort( in );
 		}
 
-		_materialNames = new ArrayList<String>();
-		_materialIndices = new ArrayList<int[]>();
-		_numberOfFaces = numberOfFaces;
-		_faces = faces;
+		materialNames = new ArrayList<String>();
+		materialIndices = new ArrayList<int[]>();
+		this.numberOfFaces = numberOfFaces;
+		this.faces = faces;
 
 		super.processChunk( in, chunkType, remainingChunkBytes - ( 2 + numberOfFaces * ( 3 * 2 + 2 ) ) );
 	}
 
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
@@ -90,34 +90,34 @@ class FacesChunk
 		}
 	}
 
-	private void readMeshMaterialGroup( final InputStream in )
+	private void readMeshMaterialGroup( InputStream in )
 		throws IOException
 	{
-		final String name = readCString( in );
+		String name = readCString( in );
 
-		final int numberOfFaces = readUnsignedShort( in );
+		int numberOfFaces = readUnsignedShort( in );
 
-		final int[] appliedFacesIndexes = new int[ numberOfFaces ];
+		int[] appliedFacesIndexes = new int[ numberOfFaces ];
 		for ( int i = 0; i < numberOfFaces; i++ )
 		{
 			appliedFacesIndexes[ i ] = readUnsignedShort( in );
 		}
 
-		_materialNames.add( name );
-		_materialIndices.add( appliedFacesIndexes );
+		materialNames.add( name );
+		materialIndices.add( appliedFacesIndexes );
 	}
 
-	private void readSmoothing( final InputStream in )
+	private void readSmoothing( InputStream in )
 		throws IOException
 	{
-		final int numberOfFaces = _numberOfFaces;
+		int numberOfFaces = this.numberOfFaces;
 
-		final int[] smoothingGroups = new int[ numberOfFaces ];
+		int[] smoothingGroups = new int[ numberOfFaces ];
 		for ( int i = 0; i < numberOfFaces; i++ )
 		{
 			smoothingGroups[ i ] = readInt( in );
 		}
 
-		_smoothingGroups = smoothingGroups;
+		this.smoothingGroups = smoothingGroups;
 	}
 }

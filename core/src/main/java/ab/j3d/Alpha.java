@@ -33,7 +33,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction LINEAR = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return linearFunction( time );
 		}
@@ -45,7 +45,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUADRATIC_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quadraticInFunction( time );
 		}
@@ -57,7 +57,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUADRATIC_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quadraticOutFunction( time );
 		}
@@ -69,7 +69,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUADRATIC_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quadraticInOutFunction( time );
 		}
@@ -81,7 +81,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CUBIC_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return cubicInFunction( time );
 		}
@@ -93,7 +93,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CUBIC_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return cubicOutFunction( time );
 		}
@@ -105,7 +105,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CUBIC_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return cubicInOutFunction( time );
 		}
@@ -117,7 +117,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUARTIC_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quarticInFunction( time );
 		}
@@ -129,7 +129,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUARTIC_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quarticOutFunction( time );
 		}
@@ -141,7 +141,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUARTIC_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quarticInOutFunction( time );
 		}
@@ -153,7 +153,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUINTIC_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quinticInFunction( time );
 		}
@@ -165,7 +165,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUINTIC_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quinticOutFunction( time );
 		}
@@ -177,7 +177,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction QUINTIC_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return quinticInOutFunction( time );
 		}
@@ -189,7 +189,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction EXPONENTIAL_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return exponentialInFunction( time );
 		}
@@ -201,7 +201,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction EXPONENTIAL_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return exponentialOutFunction( time );
 		}
@@ -213,7 +213,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction EXPONENTIAL_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return exponentialInOutFunction( time );
 		}
@@ -225,7 +225,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CIRCULAR_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return circularInFunction( time );
 		}
@@ -237,7 +237,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CIRCULAR_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return circularOutFunction( time );
 		}
@@ -249,7 +249,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction CIRCULAR_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return circularInOutFunction( time );
 		}
@@ -261,7 +261,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction SINUSIODAL_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return sinusoidalInFunction( time );
 		}
@@ -273,7 +273,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction SINUSIODAL_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return sinusoidalOutFunction( time );
 		}
@@ -285,7 +285,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction SINUSIODAL_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return sinusoidalInOutFunction( time );
 		}
@@ -296,7 +296,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BACK_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return backInFunction( time );
 		}
@@ -307,7 +307,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BACK_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return backOutFunction( time );
 		}
@@ -318,7 +318,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BACK_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return backInOutFunction( time );
 		}
@@ -329,7 +329,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BOUNCE_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return bounceInFunction( time );
 		}
@@ -340,7 +340,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BOUNCE_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return bounceOutFunction( time );
 		}
@@ -351,7 +351,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction BOUNCE_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return bounceInOutFunction( time );
 		}
@@ -362,7 +362,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction ELASTIC_IN = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return elasticInFunction( time );
 		}
@@ -373,7 +373,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction ELASTIC_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return elasticOutFunction( time );
 		}
@@ -384,7 +384,7 @@ public class Alpha
 	 */
 	public static final InterpolationFunction ELASTIC_IN_OUT = new InterpolationFunction()
 	{
-		public double getValue( final double time )
+		public double getValue( double time )
 		{
 			return elasticInOutFunction( time );
 		}
@@ -394,38 +394,38 @@ public class Alpha
 	 * Time to start the first period at. This time is relative to the {@link
 	 * System#currentTimeMillis()} and may be in the past, present, or future.
 	 */
-	private long _startAt = System.currentTimeMillis();
+	private long startAt = System.currentTimeMillis();
 
 	/**
 	 * Length of period. Set zero or less to run forever.
 	 */
-	private long _length = 0L;
+	private long length = 0L;
 
 	/**
 	 * Delay in milliseconds between periods. If set to a negative value, only one
 	 * period exists.
 	 */
-	private long _repeatDelay = -1L;
+	private long repeatDelay = -1L;
 
 	/**
 	 * Value to return before the first period is started.
 	 */
-	private double _valueBeforeStart = 0.0;
+	private double valueBeforeStart = 0.0;
 
 	/**
 	 * Value to return after a period has ended.
 	 */
-	private double _valueAfterEnd = 0.0;
+	private double valueAfterEnd = 0.0;
 
 	/**
 	 * Constant value used to calculate result of {@link #getFunction}.
 	 */
-	private double _constant = 0.0;
+	private double constant = 0.0;
 
 	/**
 	 * Linear factor used to calculate result of {@link #getFunction}.
 	 */
-	private double _linearFactor = 1.0;
+	private double linearFactor = 1.0;
 
 	/**
 	 * Interpolation function. This function has an input time scale of 0.0 to 1.0
@@ -435,7 +435,7 @@ public class Alpha
 	 * #LINEAR} interpolation.
 	 */
 	@NotNull
-	private InterpolationFunction _interpolationFunction = LINEAR;
+	private InterpolationFunction interpolationFunction = LINEAR;
 
 	/**
 	 * Construct alpha with default settings.
@@ -451,7 +451,7 @@ public class Alpha
 	 * @param length      Length of period in ms (<= 0 if infinite).
 	 * @param repeatDelay Repeat delay (<0 if not repatitive).
 	 */
-	public Alpha( final long startAt, final long length, final long repeatDelay )
+	public Alpha( long startAt, long length, long repeatDelay )
 	{
 		this();
 		setStartAt( startAt );
@@ -467,7 +467,7 @@ public class Alpha
 	 */
 	public long getStartAt()
 	{
-		return _startAt;
+		return startAt;
 	}
 
 	/**
@@ -476,9 +476,9 @@ public class Alpha
 	 *
 	 * @param time Time to start the first period at.
 	 */
-	public void setStartAt( final long time )
+	public void setStartAt( long time )
 	{
-		_startAt = time;
+		startAt = time;
 	}
 
 	/**
@@ -488,7 +488,7 @@ public class Alpha
 	 */
 	public long getLength()
 	{
-		return _length;
+		return length;
 	}
 
 	/**
@@ -496,9 +496,9 @@ public class Alpha
 	 *
 	 * @param length Length of period in ms (<= 0 if infinite).
 	 */
-	public void setLength( final long length )
+	public void setLength( long length )
 	{
-		_length = length;
+		this.length = length;
 	}
 
 	/**
@@ -509,7 +509,7 @@ public class Alpha
 	 */
 	public long getRepeatDelay()
 	{
-		return _repeatDelay;
+		return repeatDelay;
 	}
 
 	/**
@@ -518,9 +518,9 @@ public class Alpha
 	 *
 	 * @param delay Repeat delay (<0 if not repatitive).
 	 */
-	public void setRepeatDelay( final long delay )
+	public void setRepeatDelay( long delay )
 	{
-		_repeatDelay = delay;
+		repeatDelay = delay;
 	}
 
 	/**
@@ -530,7 +530,7 @@ public class Alpha
 	 */
 	public double getValueBeforeStart()
 	{
-		return _valueBeforeStart;
+		return valueBeforeStart;
 	}
 
 	/**
@@ -538,9 +538,9 @@ public class Alpha
 	 *
 	 * @param value Value to return before the first period is started.
 	 */
-	public void setValueBeforeStart( final double value )
+	public void setValueBeforeStart( double value )
 	{
-		_valueBeforeStart = value;
+		valueBeforeStart = value;
 	}
 
 	/**
@@ -550,7 +550,7 @@ public class Alpha
 	 */
 	public double getValueAfterEnd()
 	{
-		return _valueAfterEnd;
+		return valueAfterEnd;
 	}
 
 	/**
@@ -558,9 +558,9 @@ public class Alpha
 	 *
 	 * @param value Value to return after a period has ended.
 	 */
-	public void setValueAfterEnd( final double value )
+	public void setValueAfterEnd( double value )
 	{
-		_valueAfterEnd = value;
+		valueAfterEnd = value;
 	}
 
 	/**
@@ -570,7 +570,7 @@ public class Alpha
 	 */
 	public double getConstant()
 	{
-		return _constant;
+		return constant;
 	}
 
 	/**
@@ -578,9 +578,9 @@ public class Alpha
 	 *
 	 * @param constant Constant value.
 	 */
-	public void setConstant( final double constant )
+	public void setConstant( double constant )
 	{
-		_constant = constant;
+		this.constant = constant;
 	}
 
 	/**
@@ -590,7 +590,7 @@ public class Alpha
 	 */
 	public double getLinearFactor()
 	{
-		return _linearFactor;
+		return linearFactor;
 	}
 
 	/**
@@ -598,9 +598,9 @@ public class Alpha
 	 *
 	 * @param factor Linear factor.
 	 */
-	public void setLinearFactor( final double factor )
+	public void setLinearFactor( double factor )
 	{
-		_linearFactor = factor;
+		linearFactor = factor;
 	}
 
 	/**
@@ -615,7 +615,7 @@ public class Alpha
 	@NotNull
 	public InterpolationFunction getInterpolationFunction()
 	{
-		return _interpolationFunction;
+		return interpolationFunction;
 	}
 
 	/**
@@ -627,9 +627,9 @@ public class Alpha
 	 *
 	 * @param interpolationFunction Interpolation function.
 	 */
-	public void setInterpolationFunction( @NotNull final InterpolationFunction interpolationFunction )
+	public void setInterpolationFunction( @NotNull InterpolationFunction interpolationFunction )
 	{
-		_interpolationFunction = interpolationFunction;
+		this.interpolationFunction = interpolationFunction;
 	}
 
 	/**
@@ -639,7 +639,7 @@ public class Alpha
 	 */
 	public double get()
 	{
-		final double result;
+		double result;
 
 		long time = getTime();
 		if ( time < 0L )
@@ -648,7 +648,7 @@ public class Alpha
 		}
 		else
 		{
-			final long length = getLength();
+			long length = getLength();
 			if ( length <= 0L ) /* infinite */
 			{
 				result = getFunction( 0.0 );
@@ -659,7 +659,7 @@ public class Alpha
 			}
 			else
 			{
-				final long repeatDelay = getRepeatDelay();
+				long repeatDelay = getRepeatDelay();
 				if ( repeatDelay < 0L ) /* after one-shot */
 				{
 					result = getValueAfterEnd();
@@ -690,7 +690,7 @@ public class Alpha
 	 *
 	 * @return Value to return.
 	 */
-	public double getFunction( final double time )
+	public double getFunction( double time )
 	{
 		return getConstant() + getInterpolationFunction().getValue( time ) * getLinearFactor();
 	}
@@ -702,7 +702,7 @@ public class Alpha
 	 */
 	protected long getTime()
 	{
-		return System.currentTimeMillis() - _startAt;
+		return System.currentTimeMillis() - startAt;
 	}
 
 	/**
@@ -728,7 +728,7 @@ public class Alpha
 		 *
 		 * @return Interpolation value between 0.0 and 1.0.
 		 */
-		double getValue( final double time );
+		double getValue( double time );
 	}
 
 	/**
@@ -738,7 +738,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double linearFunction( final double time )
+	public static double linearFunction( double time )
 	{
 		return time;
 	}
@@ -750,7 +750,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quadraticInFunction( final double time )
+	public static double quadraticInFunction( double time )
 	{
 		return time * time;
 	}
@@ -762,7 +762,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quadraticOutFunction( final double time )
+	public static double quadraticOutFunction( double time )
 	{
 		return -time * ( time - 2 );
 	}
@@ -774,16 +774,16 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quadraticInOutFunction( final double time )
+	public static double quadraticInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
-			final double t = time * 2.0;
+			double t = time * 2.0;
 			return 0.5 * t * t;
 		}
 		else
 		{
-			final double t = ( time - 0.5 ) * 2.0;
+			double t = ( time - 0.5 ) * 2.0;
 			return -0.5 * ( t * ( t - 2.0 ) - 1.0 );
 		}
 	}
@@ -795,7 +795,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double cubicInFunction( final double time )
+	public static double cubicInFunction( double time )
 	{
 		return time * time * time;
 	}
@@ -807,9 +807,9 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double cubicOutFunction( final double time )
+	public static double cubicOutFunction( double time )
 	{
-		final double t = time - 1.0;
+		double t = time - 1.0;
 		return ( t * t * t + 1 );
 	}
 
@@ -820,16 +820,16 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double cubicInOutFunction( final double time )
+	public static double cubicInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
-			final double t = time * 2.0;
+			double t = time * 2.0;
 			return 0.5 * t * t * t;
 		}
 		else
 		{
-			final double t = time * 2.0 - 1.0;
+			double t = time * 2.0 - 1.0;
 			return 0.5 * ( t * t * t + 2 );
 		}
 	}
@@ -841,7 +841,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quarticInFunction( final double time )
+	public static double quarticInFunction( double time )
 	{
 		return time * time * time * time;
 	}
@@ -853,9 +853,9 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quarticOutFunction( final double time )
+	public static double quarticOutFunction( double time )
 	{
-		final double x = time - 1.0;
+		double x = time - 1.0;
 		return 1.0 - x * x * x * x;
 	}
 
@@ -866,16 +866,16 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quarticInOutFunction( final double time )
+	public static double quarticInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
-			final double x = 2.0 * time;
+			double x = 2.0 * time;
 			return 0.5 * x * x * x * x;
 		}
 		else
 		{
-			final double x = 2.0 * ( time - 0.5 );
+			double x = 2.0 * ( time - 0.5 );
 			return 1.0 - 0.5 * x * x * x * x;
 		}
 	}
@@ -887,9 +887,9 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quinticInFunction( final double time )
+	public static double quinticInFunction( double time )
 	{
-		final double t = time - 1;
+		double t = time - 1;
 		return t * t * t * t * t + 1;
 	}
 
@@ -900,7 +900,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quinticOutFunction( final double time )
+	public static double quinticOutFunction( double time )
 	{
 		return time * time * time * time * time;
 	}
@@ -912,16 +912,16 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double quinticInOutFunction( final double time )
+	public static double quinticInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
-			final double x = 2.0 * time;
+			double x = 2.0 * time;
 			return 0.5 * x * x * x * x * x;
 		}
 		else
 		{
-			final double x = 2.0 * ( time - 0.5 ) - 1.0;
+			double x = 2.0 * ( time - 0.5 ) - 1.0;
 			return 1.0 + 0.5 * x * x * x * x * x;
 		}
 	}
@@ -933,7 +933,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double exponentialInFunction( final double time )
+	public static double exponentialInFunction( double time )
 	{
 		return ( time == 0 ) ? 0.0 : pow( 2.0, 10.0 * ( time - 1.0 ) );
 	}
@@ -945,7 +945,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double exponentialOutFunction( final double time )
+	public static double exponentialOutFunction( double time )
 	{
 		return ( time >= 1.0 ) ? 1.0 : 1.0 - pow( 2.0, -10.0 * time );
 	}
@@ -957,7 +957,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double exponentialInOutFunction( final double time )
+	public static double exponentialInOutFunction( double time )
 	{
 		if ( time <= 0 )
 		{
@@ -969,12 +969,12 @@ public class Alpha
 		}
 		else if ( time < 0.5 )
 		{
-			final double t = time * 2.0 - 1.0;
+			double t = time * 2.0 - 1.0;
 			return 0.5 * pow( 2.0, 10.0 * t );
 		}
 		else
 		{
-			final double t = time * 2.0 - 1.0;
+			double t = time * 2.0 - 1.0;
 			return 0.5 * ( -pow( 2.0, -10.0 * t ) + 2.0 );
 		}
 	}
@@ -986,7 +986,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double circularInFunction( final double time )
+	public static double circularInFunction( double time )
 	{
 		return ( 1 - sqrt( 1 - time * time ) );
 	}
@@ -998,9 +998,9 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double circularOutFunction( final double time )
+	public static double circularOutFunction( double time )
 	{
-		final double x = time - 1;
+		double x = time - 1;
 		return sqrt( 1 - x * x );
 	}
 
@@ -1011,16 +1011,16 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double circularInOutFunction( final double time )
+	public static double circularInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
-			final double t = time * 2.0;
+			double t = time * 2.0;
 			return -0.5 * ( sqrt( 1 - t * t ) - 1 );
 		}
 		else
 		{
-			final double t = ( time - 1.0 ) * 2.0;
+			double t = ( time - 1.0 ) * 2.0;
 			return 0.5 * ( sqrt( 1 - t * t ) + 1 );
 		}
 	}
@@ -1032,7 +1032,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double sinusoidalInFunction( final double time )
+	public static double sinusoidalInFunction( double time )
 	{
 		return -cos( time * Math.PI / 2 );
 	}
@@ -1044,7 +1044,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double sinusoidalOutFunction( final double time )
+	public static double sinusoidalOutFunction( double time )
 	{
 		return sin( time * Math.PI / 2 );
 	}
@@ -1056,7 +1056,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double sinusoidalInOutFunction( final double time )
+	public static double sinusoidalInOutFunction( double time )
 	{
 		return 0.5 * ( 1 - cos( time * Math.PI ) );
 	}
@@ -1068,9 +1068,9 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double backInFunction( final double time )
+	public static double backInFunction( double time )
 	{
-		final double overshoot = 1.70158;
+		double overshoot = 1.70158;
 		return time * time * ( ( overshoot + 1 ) * time - overshoot );
 	}
 
@@ -1081,10 +1081,10 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double backOutFunction( final double time )
+	public static double backOutFunction( double time )
 	{
-		final double overshoot = 1.70158;
-		final double x = time - 1.0;
+		double overshoot = 1.70158;
+		double x = time - 1.0;
 		return 1 + x * x * ( ( overshoot + 1 ) * x + overshoot );
 	}
 
@@ -1095,18 +1095,18 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double backInOutFunction( final double time )
+	public static double backInOutFunction( double time )
 	{
 		double overshoot = 1.70158;
 
 		if ( time < 0.5 )
 		{
-			final double t = time * 2.0;
+			double t = time * 2.0;
 			return 0.5 * ( t * t * ( ( ( overshoot *= ( 1.525 ) ) + 1 ) * t - overshoot ) );
 		}
 		else
 		{
-			final double t = ( time - 0.5 ) * 2.0;
+			double t = ( time - 0.5 ) * 2.0;
 			return 0.5 * ( t * t * ( ( ( overshoot *= ( 1.525 ) ) + 1 ) * t + overshoot ) + 2 );
 		}
 	}
@@ -1118,7 +1118,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double bounceInFunction( final double time )
+	public static double bounceInFunction( double time )
 	{
 		return 1.0 - bounceOutFunction( 1.0 - time );
 	}
@@ -1130,7 +1130,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double bounceOutFunction( final double time )
+	public static double bounceOutFunction( double time )
 	{
 		if ( time < ( 1 / 2.75 ) )
 		{
@@ -1138,17 +1138,17 @@ public class Alpha
 		}
 		else if ( time < ( 2 / 2.75 ) )
 		{
-			final double x = time - ( 1.5 / 2.75 );
+			double x = time - ( 1.5 / 2.75 );
 			return ( 7.5625 * x * x + 0.75 );
 		}
 		else if ( time < ( 2.5 / 2.75 ) )
 		{
-			final double x = time - ( 2.25 / 2.75 );
+			double x = time - ( 2.25 / 2.75 );
 			return ( 7.5625 * x * x + 0.9375 );
 		}
 		else
 		{
-			final double x = time - ( 2.625 / 2.75 );
+			double x = time - ( 2.625 / 2.75 );
 			return ( 7.5625 * x * x + 0.984375 );
 		}
 	}
@@ -1160,7 +1160,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double bounceInOutFunction( final double time )
+	public static double bounceInOutFunction( double time )
 	{
 		if ( time < 0.5 )
 		{
@@ -1179,7 +1179,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double elasticInFunction( final double time )
+	public static double elasticInFunction( double time )
 	{
 		if ( time == 0 )
 		{
@@ -1192,8 +1192,8 @@ public class Alpha
 		else
 		{
 			double amplitude = 0;
-			final double period = 0.3;
-			final double scale;
+			double period = 0.3;
+			double scale;
 			if ( ( amplitude == 0.0 ) || ( amplitude < 1.0 ) )
 			{
 				amplitude = 1.0;
@@ -1215,7 +1215,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double elasticOutFunction( final double time )
+	public static double elasticOutFunction( double time )
 	{
 
 		if ( time == 0 )
@@ -1229,8 +1229,8 @@ public class Alpha
 		else
 		{
 			double amplitude = 0.0;
-			final double scale;
-			final double period = 0.3;
+			double scale;
+			double period = 0.3;
 			if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
 			{
 				amplitude = 1.0;
@@ -1252,7 +1252,7 @@ public class Alpha
 	 *
 	 * @return Function result on 0.0 to 1.0 scale.
 	 */
-	public static double elasticInOutFunction( final double time )
+	public static double elasticInOutFunction( double time )
 	{
 		if ( time <= 0.0 )
 		{
@@ -1265,8 +1265,8 @@ public class Alpha
 		else
 		{
 			double amplitude = 0;
-			final double period = ( 0.3 * 1.5 );
-			final double scale;
+			double period = ( 0.3 * 1.5 );
+			double scale;
 			if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
 			{
 				amplitude = 1.0;
@@ -1277,7 +1277,7 @@ public class Alpha
 				scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
 			}
 
-			final double t = time * 2.0 - 1.0;
+			double t = time * 2.0 - 1.0;
 			if ( time < 0.5 )
 			{
 				return -0.5 * ( amplitude * pow( 2.0, 10.0 * t ) * sin( ( t - scale ) * Math.PI / 2 / period ) );

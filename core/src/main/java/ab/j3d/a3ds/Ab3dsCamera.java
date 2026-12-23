@@ -35,48 +35,48 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsCamera
+public class Ab3dsCamera
 	extends HierarchyChunk
 {
 	/**
 	 * X-position of camera.
 	 */
-	private float _x;
+	private float x;
 
 	/**
 	 * Y-position of camera.
 	 */
-	private float _y;
+	private float y;
 
 	/**
 	 * Z-position of camera.
 	 */
-	private float _z;
+	private float z;
 
 	/**
 	 * Target X-position of camera.
 	 */
-	private float _tx;
+	private float tx;
 
 	/**
 	 * Target Y-position of camera.
 	 */
-	private float _ty;
+	private float ty;
 
 	/**
 	 * Target Z-position of camera.
 	 */
-	private float _tz;
+	private float tz;
 
 	/**
 	 * Camera angle (tilt).
 	 */
-	private float _bank;
+	private float bank;
 
 	/**
 	 * Lens specification in mm.
 	 */
-	private float _lens;
+	private float lens;
 
 	/**
 	 * Default constructor. ID of chuck is always <code>OBJ_CAMERA</code>.
@@ -87,14 +87,14 @@ public final class Ab3dsCamera
 	{
 		super( OBJ_CAMERA );
 
-		_x    = 0;
-		_y    = 0;
-		_z    = 0;
-		_tx   = 0;
-		_ty   = 0;
-		_tz   = 0;
-		_bank = 0;
-		_lens = 0;
+		x    = 0;
+		y    = 0;
+		z    = 0;
+		tx   = 0;
+		ty   = 0;
+		tz   = 0;
+		bank = 0;
+		lens = 0;
 	}
 
 	/**
@@ -114,21 +114,21 @@ public final class Ab3dsCamera
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		_x = is.readFloat();
-		_y = is.readFloat();
-		_z = is.readFloat();
+		x = is.readFloat();
+		y = is.readFloat();
+		z = is.readFloat();
 
-		_tx = is.readFloat();
-		_ty = is.readFloat();
-		_tz = is.readFloat();
+		tx = is.readFloat();
+		ty = is.readFloat();
+		tz = is.readFloat();
 
-		_bank = is.readFloat();
-		_lens = is.readFloat();
+		bank = is.readFloat();
+		lens = is.readFloat();
 
 		readSubChunks( is );
 	}
@@ -145,16 +145,16 @@ public final class Ab3dsCamera
 	 * @param   bank    Camera angle (tilt).
 	 * @param   lens    Lens specification in mm.
 	 */
-	public void set( final float x , final float y , final float z , final float tx , final float ty , final float tz , final float bank , final float lens )
+	public void set( float x , float y , float z , float tx , float ty , float tz , float bank , float lens )
 	{
-		_x = x;
-		_y = y;
-		_z = z;
-		_tx = tx;
-		_ty = ty;
-		_tz = tz;
-		_bank = bank;
-		_lens = lens;
+		this.x = x;
+		this.y = y;
+		this.z = z;
+		this.tx = tx;
+		this.ty = ty;
+		this.tz = tz;
+		this.bank = bank;
+		this.lens = lens;
 	}
 
 	/**
@@ -164,21 +164,21 @@ public final class Ab3dsCamera
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
-		os.writeFloat( _x );
-		os.writeFloat( _y );
-		os.writeFloat( _z );
+		os.writeFloat( x );
+		os.writeFloat( y );
+		os.writeFloat( z );
 
-		os.writeFloat( _tx );
-		os.writeFloat( _ty );
-		os.writeFloat( _tz );
+		os.writeFloat( tx );
+		os.writeFloat( ty );
+		os.writeFloat( tz );
 
-		os.writeFloat( _bank );
-		os.writeFloat( _lens );
+		os.writeFloat( bank );
+		os.writeFloat( lens );
 
 		writeSubChunks( os );
 	}

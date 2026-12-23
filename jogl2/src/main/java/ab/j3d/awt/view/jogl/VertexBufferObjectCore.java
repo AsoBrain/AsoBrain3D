@@ -41,7 +41,7 @@ public class VertexBufferObjectCore
 	/**
 	 * Identifies the vertex buffer object.
 	 */
-	private int _vertexBufferObject;
+	private int vertexBufferObject;
 
 	/**
 	 * Constructs a new vertex buffer object for the geometry of the given
@@ -50,22 +50,22 @@ public class VertexBufferObjectCore
 	 * @param   faceGroups  Face groups.
 	 * @param   type        Type of geometry to be created.
 	 */
-	public VertexBufferObjectCore( @NotNull final List<FaceGroup> faceGroups, @NotNull final GeometryType type )
+	public VertexBufferObjectCore( @NotNull List<FaceGroup> faceGroups, @NotNull GeometryType type )
 	{
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 
 		/*
 		 * Allocate a vertex buffer object.
 		 */
-		final int[] ids = new int[ 1 ];
+		int[] ids = new int[ 1 ];
 		gl.glGenBuffers( ids.length, ids, 0 );
-		final int vertexBufferObject = ids[ 0 ];
-		_vertexBufferObject = vertexBufferObject;
+		int vertexBufferObject = ids[ 0 ];
+		this.vertexBufferObject = vertexBufferObject;
 
 		/*
 		 * Create the buffer data.
 		 */
-		final ByteBuffer vertexBuffer = createBufferData( faceGroups, type );
+		ByteBuffer vertexBuffer = createBufferData( faceGroups, type );
 
 		/*
 		 * Copy the buffered data into the vertex buffer object.
@@ -77,16 +77,16 @@ public class VertexBufferObjectCore
 
 	public void draw()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindBuffer( GL.GL_ARRAY_BUFFER, _vertexBufferObject );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindBuffer( GL.GL_ARRAY_BUFFER, vertexBufferObject );
 		performDrawOperations( gl );
 		gl.glBindBuffer( GL.GL_ARRAY_BUFFER, 0 );
 	}
 
 	public void delete()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glDeleteBuffers( 1, new int[] { _vertexBufferObject }, 0 );
+		GL gl = GLU.getCurrentGL();
+		gl.glDeleteBuffers( 1, new int[] { vertexBufferObject }, 0 );
 	}
 
 	/**
@@ -102,12 +102,12 @@ public class VertexBufferObjectCore
 	{
 		boolean result = false;
 
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 		if ( gl.isFunctionAvailable( "glGenBuffers" ) && gl.isFunctionAvailable( "glBindBuffer" ) )
 		{
 			try
 			{
-				final VertexBufferObjectCore instance = new VertexBufferObjectCore( Collections.<FaceGroup>emptyList(), GeometryType.FACES );
+				var instance = new VertexBufferObjectCore( Collections.<FaceGroup>emptyList(), GeometryType.FACES );
 				instance.delete();
 				result = true;
 			}

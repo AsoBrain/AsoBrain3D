@@ -31,37 +31,37 @@ public class JOGLConfiguration
 	/**
 	 * Whether per-pixel lighting should be enabled.
 	 */
-	private boolean _perPixelLightingEnabled = true;
+	private boolean perPixelLightingEnabled = true;
 
 	/**
 	 * Maximum number of OpenGL lights to use in a single rendering pass.
 	 */
-	private int _maximumNumberOfLights = 3;
+	private int maximumNumberOfLights = 3;
 
 	/**
 	 * Whether reflection maps should be enabled.
 	 */
-	private boolean _reflectionMapsEnabled = true;
+	private boolean reflectionMapsEnabled = true;
 
 	/**
 	 * Whether full scene anti-aliasing should be enabled.
 	 */
-	private boolean _fsaaEnabled = true;
+	private boolean fsaaEnabled = true;
 
 	/**
 	 * Whether shadow mapping should be enabled.
 	 */
-	private boolean _shadowEnabled = false;
+	private boolean shadowEnabled = false;
 
 	/**
 	 * Whether multisample (soft) shadows should be enabled.
 	 */
-	private boolean _shadowMultisampleEnabled = false;
+	private boolean shadowMultisampleEnabled = false;
 
 	/**
 	 * Whether vertex buffer objects should be enabled.
 	 */
-	private boolean _vertexBufferObjectsEnabled = true;
+	private boolean vertexBufferObjectsEnabled = true;
 
 	/**
 	 * Constructs a new JOGL configuration with default settings.
@@ -79,7 +79,7 @@ public class JOGLConfiguration
 	@NotNull
 	public static JOGLConfiguration createDefaultInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setDefaultOptions();
 		return result;
 	}
@@ -107,7 +107,7 @@ public class JOGLConfiguration
 	@NotNull
 	public static JOGLConfiguration createSafeInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setSafeOptions();
 		return result;
 	}
@@ -135,7 +135,7 @@ public class JOGLConfiguration
 	@NotNull
 	public static JOGLConfiguration createLusciousInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setLusciousOptions();
 		return result;
 	}
@@ -161,7 +161,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isPerPixelLightingEnabled()
 	{
-		return _perPixelLightingEnabled;
+		return perPixelLightingEnabled;
 	}
 
 	/**
@@ -170,9 +170,9 @@ public class JOGLConfiguration
 	 * @param   perPixelLightingEnabled     <code>true</code> if per-pixel
 	 *                                      lighting should be used.
 	 */
-	public void setPerPixelLightingEnabled( final boolean perPixelLightingEnabled )
+	public void setPerPixelLightingEnabled( boolean perPixelLightingEnabled )
 	{
-		_perPixelLightingEnabled = perPixelLightingEnabled;
+		this.perPixelLightingEnabled = perPixelLightingEnabled;
 	}
 
 	/**
@@ -183,7 +183,7 @@ public class JOGLConfiguration
 	 */
 	public int getMaximumNumberOfLights()
 	{
-		return _maximumNumberOfLights;
+		return maximumNumberOfLights;
 	}
 
 	/**
@@ -192,9 +192,9 @@ public class JOGLConfiguration
 	 *
 	 * @param   lights  Maximum number of lights per rendering pass.
 	 */
-	public void setMaximumNumberOfLights( final int lights )
+	public void setMaximumNumberOfLights( int lights )
 	{
-		_maximumNumberOfLights = lights;
+		maximumNumberOfLights = lights;
 	}
 
 	/**
@@ -204,7 +204,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isReflectionMapsEnabled()
 	{
-		return _reflectionMapsEnabled;
+		return reflectionMapsEnabled;
 	}
 
 	/**
@@ -213,9 +213,9 @@ public class JOGLConfiguration
 	 * @param   reflectionMapsEnabled   <code>true</code> if reflection maps
 	 *                                  should be enabled.
 	 */
-	public void setReflectionMapsEnabled( final boolean reflectionMapsEnabled )
+	public void setReflectionMapsEnabled( boolean reflectionMapsEnabled )
 	{
-		_reflectionMapsEnabled = reflectionMapsEnabled;
+		this.reflectionMapsEnabled = reflectionMapsEnabled;
 	}
 
 	/**
@@ -225,7 +225,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isFSAAEnabled()
 	{
-		return _fsaaEnabled;
+		return fsaaEnabled;
 	}
 
 	/**
@@ -234,9 +234,9 @@ public class JOGLConfiguration
 	 * @param   fsaaEnabled     <code>true</code> to use full scene
 	 *                          anti-aliasing.
 	 */
-	public void setFSAAEnabled( final boolean fsaaEnabled )
+	public void setFSAAEnabled( boolean fsaaEnabled )
 	{
-		_fsaaEnabled = fsaaEnabled;
+		this.fsaaEnabled = fsaaEnabled;
 	}
 
 	/**
@@ -246,7 +246,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isShadowEnabled()
 	{
-		return _shadowEnabled;
+		return shadowEnabled;
 	}
 
 	/**
@@ -254,9 +254,9 @@ public class JOGLConfiguration
 	 *
 	 * @param   shadowEnabled   <code>true</code> if shadows should be enabled.
 	 */
-	public void setShadowEnabled( final boolean shadowEnabled )
+	public void setShadowEnabled( boolean shadowEnabled )
 	{
-		_shadowEnabled = shadowEnabled;
+		this.shadowEnabled = shadowEnabled;
 	}
 
 	/**
@@ -266,7 +266,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isShadowMultisampleEnabled()
 	{
-		return _shadowMultisampleEnabled;
+		return shadowMultisampleEnabled;
 	}
 
 	/**
@@ -275,9 +275,9 @@ public class JOGLConfiguration
 	 * @param   shadowMultisampleEnabled    <code>true</code> if multisample
 	 *                                      (soft) shadows should be enabled.
 	 */
-	public void setShadowMultisampleEnabled( final boolean shadowMultisampleEnabled )
+	public void setShadowMultisampleEnabled( boolean shadowMultisampleEnabled )
 	{
-		_shadowMultisampleEnabled = shadowMultisampleEnabled;
+		this.shadowMultisampleEnabled = shadowMultisampleEnabled;
 	}
 
 	/**
@@ -287,7 +287,7 @@ public class JOGLConfiguration
 	 */
 	public boolean isVertexBufferObjectsEnabled()
 	{
-		return _vertexBufferObjectsEnabled;
+		return vertexBufferObjectsEnabled;
 	}
 
 	/**
@@ -296,8 +296,8 @@ public class JOGLConfiguration
 	 * @param   vertexBufferObjects     <code>true</code> if vertex buffer
 	 *                                  objects should be enabled.
 	 */
-	public void setVertexBufferObjectsEnabled( final boolean vertexBufferObjects )
+	public void setVertexBufferObjectsEnabled( boolean vertexBufferObjects )
 	{
-		_vertexBufferObjectsEnabled = vertexBufferObjects;
+		vertexBufferObjectsEnabled = vertexBufferObjects;
 	}
 }

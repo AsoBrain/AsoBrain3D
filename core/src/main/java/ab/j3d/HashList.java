@@ -46,7 +46,7 @@ extends ArrayList<E>
 	/**
 	 * Maps {@link Object#hashCode()} to {@link HashSet}s with element indices.
 	 */
-	private final Map<Integer, List<Entry<E>>> _indexHashMap = new HashMap<>();
+	private final Map<Integer, List<Entry<E>>> indexHashMap = new HashMap<>();
 
 	/**
 	 * Construct empty list.
@@ -60,13 +60,13 @@ extends ArrayList<E>
 	 *
 	 * @param collection Collection with initial contents.
 	 */
-	public HashList( final Collection<? extends E> collection )
+	public HashList( Collection<? extends E> collection )
 	{
 		addAll( collection );
 	}
 
 	@Override
-	public boolean add( final E element )
+	public boolean add( E element )
 	{
 		add( size(), element );
 		return true;
@@ -82,16 +82,16 @@ extends ArrayList<E>
 	 *
 	 * @return Index of object in list.
 	 */
-	public int indexOfOrAdd( final @NotNull E element )
+	public int indexOfOrAdd( @NotNull E element )
 	{
-		final Entry<E> entry = getOrAddEntry( element );
-		int result = entry._index;
+		Entry<E> entry = getOrAddEntry( element );
+		int result = entry.index;
 
 		if ( result < 0 )
 		{
 			result = size();
-			entry._index = result;
-			entry._lastIndex = result;
+			entry.index = result;
+			entry.lastIndex = result;
 			super.add( result, element );
 		}
 
@@ -99,7 +99,7 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public void add( final int index, final E element )
+	public void add( int index, E element )
 	{
 		if ( element == null )
 		{
@@ -117,16 +117,16 @@ extends ArrayList<E>
 		/*
 		 * Add index to map.
 		 */
-		final Entry<E> entry = getOrAddEntry( element );
+		Entry<E> entry = getOrAddEntry( element );
 		entry.add( index );
 
 		super.add( index, element );
 	}
 
 	@Override
-	public boolean addAll( final Collection<? extends E> collection )
+	public boolean addAll( Collection<? extends E> collection )
 	{
-		for ( final E element : collection )
+		for ( E element : collection )
 		{
 			add( element );
 		}
@@ -135,11 +135,11 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public boolean addAll( final int index, final Collection<? extends E> collection )
+	public boolean addAll( int index, Collection<? extends E> collection )
 	{
 		int i = index;
 
-		for ( final E element : collection )
+		for ( E element : collection )
 		{
 			add( i++, element );
 		}
@@ -151,21 +151,21 @@ extends ArrayList<E>
 	public void clear()
 	{
 		super.clear();
-		_indexHashMap.clear();
+		indexHashMap.clear();
 	}
 
 	@Override
-	public boolean contains( final @Nullable Object object )
+	public boolean contains( @Nullable Object object )
 	{
 		return ( indexOf( object ) >= 0 );
 	}
 
 	@Override
-	public boolean containsAll( final Collection<?> collection )
+	public boolean containsAll( Collection<?> collection )
 	{
 		boolean result = true;
 
-		for ( final Object element : collection )
+		for ( Object element : collection )
 		{
 			if ( !contains( element ) )
 			{
@@ -178,20 +178,20 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public int indexOf( final @Nullable Object object )
+	public int indexOf( @Nullable Object object )
 	{
 		int result = -1;
 
 		if ( object != null )
 		{
-			final List<Entry<E>> entries = _indexHashMap.get( object.hashCode() );
+			List<Entry<E>> entries = indexHashMap.get( object.hashCode() );
 			if ( entries != null )
 			{
-				for ( final Entry<E> entry : entries )
+				for ( Entry<E> entry : entries )
 				{
-					if ( object.equals( entry._element ) )
+					if ( object.equals( entry.element ) )
 					{
-						result = entry._index;
+						result = entry.index;
 						break;
 					}
 				}
@@ -202,20 +202,20 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public int lastIndexOf( final Object object )
+	public int lastIndexOf( Object object )
 	{
 		int result = -1;
 
 		if ( object != null )
 		{
-			final List<Entry<E>> entries = _indexHashMap.get( object.hashCode() );
+			List<Entry<E>> entries = indexHashMap.get( object.hashCode() );
 			if ( entries != null )
 			{
-				for ( final Entry<E> entry : entries )
+				for ( Entry<E> entry : entries )
 				{
-					if ( object.equals( entry._element ) )
+					if ( object.equals( entry.element ) )
 					{
-						result = entry._lastIndex;
+						result = entry.lastIndex;
 						break;
 					}
 				}
@@ -232,9 +232,9 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public E remove( final int index )
+	public E remove( int index )
 	{
-		final E element = get( index );
+		E element = get( index );
 
 		removeFromEntry( index, element );
 
@@ -252,11 +252,11 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public boolean remove( final Object object )
+	public boolean remove( Object object )
 	{
-		final boolean result;
+		boolean result;
 
-		final int index = indexOf( object );
+		int index = indexOf( object );
 		if ( index >= 0 )
 		{
 			remove( index );
@@ -271,13 +271,13 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public boolean removeAll( final Collection<?> collection )
+	public boolean removeAll( Collection<?> collection )
 	{
 		return removeOrRetainAll( collection, true );
 	}
 
 	@Override
-	public boolean retainAll( final Collection<?> collection )
+	public boolean retainAll( Collection<?> collection )
 	{
 		return removeOrRetainAll( collection, false );
 	}
@@ -290,7 +290,7 @@ extends ArrayList<E>
 	 *
 	 * @return {@code true} if the list changed.
 	 */
-	private boolean removeOrRetainAll( final @Nullable Collection<?> collection, final boolean remove )
+	private boolean removeOrRetainAll( @Nullable Collection<?> collection, boolean remove )
 	{
 		if ( collection == null )
 		{
@@ -302,7 +302,7 @@ extends ArrayList<E>
 		int index = 0;
 		while ( index < size() )
 		{
-			final E element = get( index );
+			E element = get( index );
 			if ( collection.contains( element ) == remove )
 			{
 				remove( index );
@@ -318,7 +318,7 @@ extends ArrayList<E>
 	}
 
 	@Override
-	protected void removeRange( final int fromIndex, final int toIndex )
+	protected void removeRange( int fromIndex, int toIndex )
 	{
 		for ( int toRemove = toIndex - fromIndex; toRemove > 0; toRemove-- )
 		{
@@ -327,9 +327,9 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public E set( final int index, final E element )
+	public E set( int index, E element )
 	{
-		final E oldElement = get( index );
+		E oldElement = get( index );
 
 		if ( !element.equals( oldElement ) )
 		{
@@ -342,7 +342,7 @@ extends ArrayList<E>
 
 	/**
 	 * Iterator for {@link HashList}. This extends {@link ListIterator} to
-	 * make sure {@link HashList#_indexHashMap} is updated when changes are
+	 * make sure {@link HashList#indexHashMap} is updated when changes are
 	 * made using the {@link #add}, {@link #set} or {@link #remove} methods.
 	 */
 	private class HashListIterator
@@ -351,30 +351,30 @@ extends ArrayList<E>
 		/**
 		 * Index of current element.
 		 */
-		int _index = 0;
+		int index = 0;
 
 		/**
 		 * Index that can be removed with {@link #remove()}.
 		 */
-		int _lastIndex = -1;
+		int lastIndex = -1;
 
 		@Override
-		public void add( final E element )
+		public void add( E element )
 		{
-			HashList.this.add( _index++, element );
-			_lastIndex = -1;
+			HashList.this.add( index++, element );
+			lastIndex = -1;
 		}
 
 		@Override
 		public boolean hasNext()
 		{
-			return _index < size();
+			return index < size();
 		}
 
 		@Override
 		public boolean hasPrevious()
 		{
-			return ( _index > 0 );
+			return ( index > 0 );
 		}
 
 		@Override
@@ -386,14 +386,14 @@ extends ArrayList<E>
 				throw new NoSuchElementException();
 			}
 
-			_lastIndex = _index;
-			return get( _index++ );
+			lastIndex = index;
+			return get( index++ );
 		}
 
 		@Override
 		public int nextIndex()
 		{
-			return _index;
+			return index;
 		}
 
 		@Override
@@ -405,8 +405,8 @@ extends ArrayList<E>
 				throw new NoSuchElementException();
 			}
 
-			final int index = --_index;
-			_lastIndex = index;
+			int index = --this.index;
+			lastIndex = index;
 
 			return get( index );
 		}
@@ -414,31 +414,31 @@ extends ArrayList<E>
 		@Override
 		public int previousIndex()
 		{
-			return _index - 1;
+			return index - 1;
 		}
 
 		@Override
 		public void remove()
 		{
-			if ( _lastIndex == -1 )
+			if ( lastIndex == -1 )
 			{
 				throw new IllegalStateException( "call next or previous first" );
 			}
 
-			HashList.this.remove( _lastIndex );
-			_index = _lastIndex;
-			_lastIndex = -1;
+			HashList.this.remove( lastIndex );
+			index = lastIndex;
+			lastIndex = -1;
 		}
 
 		@Override
-		public void set( final E value )
+		public void set( E value )
 		{
-			if ( _lastIndex == -1 )
+			if ( lastIndex == -1 )
 			{
 				throw new IllegalStateException( "call next or previous first" );
 			}
 
-			HashList.this.set( _lastIndex, value );
+			HashList.this.set( lastIndex, value );
 		}
 	}
 
@@ -450,12 +450,12 @@ extends ArrayList<E>
 	 *
 	 * @return Entry for the element; {@code null} if not found.
 	 */
-	private @Nullable Entry<E> findEntry( final @NotNull E element, final @NotNull List<Entry<E>> entries )
+	private @Nullable Entry<E> findEntry( @NotNull E element, @NotNull List<Entry<E>> entries )
 	{
 		Entry<E> result = null;
-		for ( final Entry<E> index : entries )
+		for ( Entry<E> index : entries )
 		{
-			if ( element.equals( index._element ) )
+			if ( element.equals( index.element ) )
 			{
 				result = index;
 				break;
@@ -472,10 +472,10 @@ extends ArrayList<E>
 	 *
 	 * @return Entry for the element.
 	 */
-	private @NotNull Entry<E> getOrAddEntry( final @NotNull E element )
+	private @NotNull Entry<E> getOrAddEntry( @NotNull E element )
 	{
-		final Integer hashCode = element.hashCode();
-		final List<Entry<E>> entries = _indexHashMap.computeIfAbsent( hashCode, k -> new ArrayList<>() );
+		Integer hashCode = element.hashCode();
+		List<Entry<E>> entries = indexHashMap.computeIfAbsent( hashCode, k -> new ArrayList<>() );
 		Entry<E> entry = findEntry( element, entries );
 		if ( entry == null )
 		{
@@ -492,20 +492,20 @@ extends ArrayList<E>
 	 * @param index   Index where the element was removed.
 	 * @param element Removed element.
 	 */
-	private void removeFromEntry( final int index, final @NotNull E element )
+	private void removeFromEntry( int index, @NotNull E element )
 	{
 		/*
 		 * Remove index from map.
 		 */
-		final Integer hashCode = element.hashCode();
+		Integer hashCode = element.hashCode();
 
-		final List<Entry<E>> entries = _indexHashMap.get( hashCode );
-		final Entry<E> entry = findEntry( element, entries );
+		List<Entry<E>> entries = indexHashMap.get( hashCode );
+		Entry<E> entry = findEntry( element, entries );
 		assert entry != null : "There must be an entry for every index.";
 
-		if ( entry._index == index )
+		if ( entry.index == index )
 		{
-			if ( entry._lastIndex == index )
+			if ( entry.lastIndex == index )
 			{
 				// Only occurrence of this element. Remove the entry.
 				entries.remove( entry );
@@ -513,14 +513,14 @@ extends ArrayList<E>
 				// Clean up the hash map if needed.
 				if ( entries.isEmpty() )
 				{
-					_indexHashMap.remove( hashCode );
+					indexHashMap.remove( hashCode );
 				}
 			}
 			else
 			{
 				// This is the first occurrence. Find the next index.
 				int newIndex = -1;
-				for ( int i = index + 1, n = entry._lastIndex; i <= n; i++ )
+				for ( int i = index + 1, n = entry.lastIndex; i <= n; i++ )
 				{
 					if ( element.equals( get( i ) ) )
 					{
@@ -529,14 +529,14 @@ extends ArrayList<E>
 					}
 				}
 				assert newIndex != -1 : "Element must at least be present at last index.";
-				entry._index = newIndex;// + ( decrementFix ? 1 : 0 ); // In case the index will be decremented during the same operation.
+				entry.index = newIndex;// + ( decrementFix ? 1 : 0 ); // In case the index will be decremented during the same operation.
 			}
 		}
-		else if ( entry._lastIndex == index )
+		else if ( entry.lastIndex == index )
 		{
 			// This is the last occurrence. Find the previous index.
 			int newLastIndex = -1;
-			for ( int i = index - 1, n = entry._index; i >= n; i-- )
+			for ( int i = index - 1, n = entry.index; i >= n; i-- )
 			{
 				if ( element.equals( get( i ) ) )
 				{
@@ -545,7 +545,7 @@ extends ArrayList<E>
 				}
 			}
 			assert newLastIndex != -1 : "Element must at least be present at last index.";
-			entry._lastIndex = newLastIndex;
+			entry.lastIndex = newLastIndex;
 		}
 	}
 
@@ -554,20 +554,20 @@ extends ArrayList<E>
 	 *
 	 * @param index Start index.
 	 */
-	private void incrementIndices( final int index )
+	private void incrementIndices( int index )
 	{
-		for ( final Map.Entry<Integer, List<Entry<E>>> hashEntry : _indexHashMap.entrySet() )
+		for ( Map.Entry<Integer, List<Entry<E>>> hashEntry : indexHashMap.entrySet() )
 		{
-			for ( final Entry<E> entry : hashEntry.getValue() )
+			for ( Entry<E> entry : hashEntry.getValue() )
 			{
-				if ( entry._index >= index )
+				if ( entry.index >= index )
 				{
-					entry._index++;
-					entry._lastIndex++;
+					entry.index++;
+					entry.lastIndex++;
 				}
-				else if ( entry._lastIndex >= index )
+				else if ( entry.lastIndex >= index )
 				{
-					entry._lastIndex++;
+					entry.lastIndex++;
 				}
 			}
 		}
@@ -578,20 +578,20 @@ extends ArrayList<E>
 	 *
 	 * @param index Start index.
 	 */
-	private void decrementIndices( final int index )
+	private void decrementIndices( int index )
 	{
-		for ( final Map.Entry<Integer, List<Entry<E>>> hashEntry : _indexHashMap.entrySet() )
+		for ( Map.Entry<Integer, List<Entry<E>>> hashEntry : indexHashMap.entrySet() )
 		{
-			for ( final Entry<E> entry : hashEntry.getValue() )
+			for ( Entry<E> entry : hashEntry.getValue() )
 			{
-				if ( entry._index >= index )
+				if ( entry.index >= index )
 				{
-					entry._index--;
-					entry._lastIndex--;
+					entry.index--;
+					entry.lastIndex--;
 				}
-				else if ( entry._lastIndex >= index )
+				else if ( entry.lastIndex >= index )
 				{
-					entry._lastIndex--;
+					entry.lastIndex--;
 				}
 			}
 		}
@@ -607,28 +607,28 @@ extends ArrayList<E>
 		/**
 		 * Element represented by this entry.
 		 */
-		private final @NotNull E _element;
+		private final @NotNull E element;
 
 		/**
 		 * First index in the list.
 		 */
-		private int _index;
+		private int index;
 
 		/**
 		 * Last index in the list.
 		 */
-		private int _lastIndex;
+		private int lastIndex;
 
 		/**
 		 * Constructs a new instance.
 		 *
 		 * @param element Element to track first and last index for.
 		 */
-		private Entry( final @NotNull E element )
+		private Entry( @NotNull E element )
 		{
-			_element = element;
-			_index = -1;
-			_lastIndex = -1;
+			this.element = element;
+			index = -1;
+			lastIndex = -1;
 		}
 
 		/**
@@ -636,16 +636,16 @@ extends ArrayList<E>
 		 *
 		 * @param index Index where the element is added.
 		 */
-		public void add( final int index )
+		public void add( int index )
 		{
 			assert index >= 0;
-			if ( ( _index == -1 ) || ( index < _index ) )
+			if ( ( this.index == -1 ) || ( index < this.index ) )
 			{
-				_index = index;
+				this.index = index;
 			}
-			if ( ( _lastIndex == -1 ) || ( index > _lastIndex ) )
+			if ( ( lastIndex == -1 ) || ( index > lastIndex ) )
 			{
-				_lastIndex = index;
+				lastIndex = index;
 			}
 		}
 	}

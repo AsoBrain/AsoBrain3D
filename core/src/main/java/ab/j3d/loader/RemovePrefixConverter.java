@@ -32,23 +32,23 @@ implements TextureNameConverter
 	/**
 	 * Prefix to remove.
 	 */
-	private final String _removePrefix;
+	private final String removePrefix;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param removePrefix Prefix to remove.
 	 */
-	public RemovePrefixConverter( @NotNull final String removePrefix )
+	public RemovePrefixConverter( @NotNull String removePrefix )
 	{
-		_removePrefix = removePrefix;
+		this.removePrefix = removePrefix;
 	}
 
 	@NotNull
-	public String convert( @NotNull final String name )
+	public String convert( @NotNull String name )
 	{
 		String result = name;
-		final String removeUrlPrefix = _removePrefix;
+		String removeUrlPrefix = removePrefix;
 		if ( result.startsWith( removeUrlPrefix ) )
 		{
 			result = result.substring( removeUrlPrefix.length() );

@@ -38,38 +38,37 @@ public class QuadList
 	/**
 	 * Vertices that define the quad strip.
 	 */
-	protected final int[] _vertices;
+	protected final int[] vertices;
 
 	/**
 	 * Cached triangles.
 	 */
-	private int[] _triangles;
+	private int[] triangles;
 
 	/**
 	 * Construct quad strip.
 	 *
 	 * @param   vertices    Vertices that define the strip.
 	 */
-	public QuadList( final int[] vertices )
+	public QuadList( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_vertices = vertices;
-		_triangles = null;
+		this.vertices = vertices;
+		triangles = null;
 	}
 
 	public int[] getVertices()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	public int[] getTriangles()
 	{
-		int[] result = _triangles;
+		int[] result = triangles;
 		if ( result == null )
 		{
-			final int[] vertices = _vertices;
-			final int vertexCount = vertices.length;
+			int vertexCount = vertices.length;
 			if ( vertexCount < 4 )
 			{
 				result = NO_TRIANGLES;
@@ -83,17 +82,17 @@ public class QuadList
 				 * result[ 3 ] = { vertices[4], vertices[6], vertices[7] }
 				 * result[ 4 ] = { vertices[8], vertices[9], vertices[10] }
 				*/
-				final int resultLength = ( vertexCount / 4 ) * 6;
+				int resultLength = ( vertexCount / 4 ) * 6;
 				result = new int[ resultLength ];
 				int resultIndex = 0;
 
 				int vertexIndex = 0;
 				while ( resultIndex < resultLength )
 				{
-					final int v0 = vertices[ vertexIndex++ ];
-					final int v1 = vertices[ vertexIndex++ ];
-					final int v2 = vertices[ vertexIndex++ ];
-					final int v3 = vertices[ vertexIndex++ ];
+					int v0 = vertices[ vertexIndex++ ];
+					int v1 = vertices[ vertexIndex++ ];
+					int v2 = vertices[ vertexIndex++ ];
+					int v3 = vertices[ vertexIndex++ ];
 
 					result[ resultIndex++ ] = v0;
 					result[ resultIndex++ ] = v1;
@@ -105,7 +104,7 @@ public class QuadList
 				}
 			}
 
-			_triangles = result;
+			triangles = result;
 		}
 
 		return result;
@@ -114,27 +113,27 @@ public class QuadList
 	@Override
 	public String toString()
 	{
-		return super.toString() + "{vertices=" + Arrays.toString( _vertices ) + '}';
+		return super.toString() + "{vertices=" + Arrays.toString( vertices ) + '}';
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Arrays.hashCode( _vertices );
+		return Arrays.hashCode( vertices );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 		if ( obj == this )
 		{
 			result = true;
 		}
 		else if ( obj instanceof QuadList )
 		{
-			final QuadList other = (QuadList)obj;
-			result = Arrays.equals( _vertices, other._vertices );
+			QuadList other = (QuadList)obj;
+			result = Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{

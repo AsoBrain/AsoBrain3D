@@ -35,12 +35,12 @@ public class Floor
 	/**
 	 * The floor size in the x dimension.
 	 */
-	private double _xSize;
+	private double xSize;
 
 	/**
 	 * The floor size in the y dimension.
 	 */
-	private double _ySize;
+	private double ySize;
 
 	/**
 	 * Construct new Floor.
@@ -48,10 +48,10 @@ public class Floor
 	 * @param   sizeX   Floor size in the x dimension
 	 * @param   sizeY   Floor size in the y dimension
 	 */
-	public Floor( final double sizeX, final double sizeY )
+	public Floor( double sizeX, double sizeY )
 	{
-		_xSize = sizeX;
-		_ySize = sizeY;
+		xSize = sizeX;
+		ySize = sizeY;
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class Floor
 	 */
 	public double getXSize()
 	{
-		return _xSize;
+		return xSize;
 	}
 
 	/**
@@ -69,9 +69,9 @@ public class Floor
 	 *
 	 * @param x The new x dimension of this element.
 	 */
-	public void setXSize( final double x )
+	public void setXSize( double x )
 	{
-		_xSize = x;
+		xSize = x;
 		elementChanged();
 	}
 
@@ -82,7 +82,7 @@ public class Floor
 	 */
 	public double getYSize()
 	{
-		return _ySize;
+		return ySize;
 	}
 
 	/**
@@ -90,9 +90,9 @@ public class Floor
 	 *
 	 * @param y new y dimension of this element.
 	 */
-	public void setYSize( final double y )
+	public void setYSize( double y )
 	{
-		_ySize = y;
+		ySize = y;
 		elementChanged();
 	}
 

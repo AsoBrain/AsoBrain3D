@@ -46,7 +46,7 @@ public class HelloWorld
 	 *
 	 * @throws Exception if the application crashes.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	throws Exception
 	{
 		SwingUtilities.invokeAndWait( new Runnable()
@@ -54,7 +54,7 @@ public class HelloWorld
 			@Override
 			public void run()
 			{
-				final HelloWorld demo = new HelloWorld();
+				var demo = new HelloWorld();
 				Ab3dExample.createFrame( demo.getClass().getSimpleName(), 800, 600, demo.init( "default" ) );
 //				Ab3dExample.createFrame( demo.getClass().getSimpleName(), 800, 600, demo.init( "luscious" ) );
 			}
@@ -70,16 +70,16 @@ public class HelloWorld
 	 *
 	 * @see     {@link Ab3dExample#createRenderEngine(String)}
 	 */
-	public Component init( final String engineName )
+	public Component init( String engineName )
 	{
-		final RenderEngine engine = Ab3dExample.createRenderEngine( engineName );
+		RenderEngine engine = Ab3dExample.createRenderEngine( engineName );
 
-		final Scene scene = createScene();
+		Scene scene = createScene();
 
-		final Vector3D lookFrom = new Vector3D( 6.45, -8.21, 1.89 );
-		final Vector3D lookAt = new Vector3D( 0.21, 1.20, -0.59 );
+		var lookFrom = new Vector3D( 6.45, -8.21, 1.89 );
+		var lookAt = new Vector3D( 0.21, 1.20, -0.59 );
 
-		final View3D view = engine.createView( scene );
+		View3D view = engine.createView( scene );
 		view.setBackground( Background.createSolid( new Color4f( 0.0f, 0.0f, 0.0f ) ) );
 		view.setCameraControl( new FromToCameraControl( view, lookFrom, lookAt, Vector3D.POSITIVE_Z_AXIS ) );
 		return view.getComponent();
@@ -92,19 +92,19 @@ public class HelloWorld
 	 */
 	protected Scene createScene()
 	{
-		final Scene scene = new Scene( Scene.M );
+		var scene = new Scene( Scene.M );
 		scene.addContentNode( "Hello world", Matrix3D.IDENTITY, createHelloWorld3D() );
 
 		scene.setAmbient( 0.3f, 0.3f, 0.3f );
 
-		final SpotLight3D spotLight = new SpotLight3D( Vector3D.normalize( -10.0, 6.0, -2.0 ), 6.0f );
+		var spotLight = new SpotLight3D( Vector3D.normalize( -10.0, 6.0, -2.0 ), 6.0f );
 		spotLight.setIntensity( 3.0f );
 		spotLight.setAttenuation( 1.0f, 0.0f, 0.0f );
 		spotLight.setConcentration( 1.0f );
 		spotLight.setCastingShadows( true );
 		scene.addContentNode( "spotLight", Matrix3D.getTranslation( 11.0, -6.0, 2.0 ), spotLight );
 
-		final DirectionalLight3D directionalLight = new DirectionalLight3D( Vector3D.normalize( 1.0, 1.0, 1.0 ), 1.0f );
+		var directionalLight = new DirectionalLight3D( Vector3D.normalize( 1.0, 1.0, 1.0 ), 1.0f );
 		scene.addContentNode( "directionalLight", Matrix3D.IDENTITY, directionalLight );
 
 		return scene;
@@ -117,10 +117,10 @@ public class HelloWorld
 	 */
 	public static Object3D createHelloWorld3D()
 	{
-		final String text = "Hello world";
-		final Font font = new Font( "serif", Font.PLAIN, 2 );
-		final Object3DBuilder builder = new Object3DBuilder();
-		final BoxUVMap uvMap = new BoxUVMap( Scene.M );
+		String text = "Hello world";
+		var font = new Font( "serif", Font.PLAIN, 2 );
+		var builder = new Object3DBuilder();
+		var uvMap = new BoxUVMap( Scene.M );
 		ShapeTools.addText( builder, Matrix3D.getTransform( -90.0, 0.0, 0.0, 0.0, 0.0, 0.0 ), text, font, 1.0, 0.5, 0.5, 0.5, 0.5, 0.025, BasicAppearances.CHROME, uvMap, BasicAppearances.CHROME, uvMap, BasicAppearances.GOLD, uvMap );
 		return builder.getObject3D();
 	}

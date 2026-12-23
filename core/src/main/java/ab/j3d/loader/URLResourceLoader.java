@@ -39,16 +39,16 @@ public class URLResourceLoader
 	 * Base URL to load resources from.
 	 */
 	@NotNull
-	private final URL _baseUrl;
+	private final URL baseUrl;
 
 	/**
 	 * Construct resource loader.
 	 *
 	 * @param   baseUrl     Base URL to load resources from.
 	 */
-	public URLResourceLoader( @NotNull final URL baseUrl )
+	public URLResourceLoader( @NotNull URL baseUrl )
 	{
-		_baseUrl = baseUrl;
+		this.baseUrl = baseUrl;
 	}
 
 	/**
@@ -56,13 +56,13 @@ public class URLResourceLoader
 	 *
 	 * @param   baseFile   Image file.
 	 */
-	public URLResourceLoader( @NotNull final File baseFile )
+	public URLResourceLoader( @NotNull File baseFile )
 	{
-		final URI uri = baseFile.toURI();
+		URI uri = baseFile.toURI();
 		try
 		{
-			final URL url = uri.toURL();
-			_baseUrl = url;
+			URL url = uri.toURL();
+			baseUrl = url;
 		}
 		catch ( MalformedURLException e )
 		{
@@ -71,11 +71,11 @@ public class URLResourceLoader
 		}
 	}
 
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
 		try
 		{
-			return new URL( _baseUrl, path );
+			return new URL( baseUrl, path );
 		}
 		catch ( MalformedURLException e )
 		{
@@ -83,11 +83,11 @@ public class URLResourceLoader
 		}
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
 		InputStream result = null;
 
-		final URL url = getResource( path );
+		URL url = getResource( path );
 		if ( url != null )
 		{
 			try

@@ -73,19 +73,19 @@ class TestObject3DSlicer
 	void testSliceOutline()
 	throws Exception
 	{
-		final String where = CLASS_NAME + ".testSliceOutline()";
+		String where = CLASS_NAME + ".testSliceOutline()";
 
 		boolean closed = true;
 		do
 		{
 			System.out.println( where + " - closed=" + closed );
 
-			final Object3D object = new Object3D();
-			final Matrix3D faceTransform = Matrix3D.getPlaneTransform( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, true );
-			final Plane3D facePlane = new BasicPlane3D( faceTransform, true );
-			final Face3DBuilder faceBuilder = new Face3DBuilder( object, facePlane.getNormal() );
+			var object = new Object3D();
+			Matrix3D faceTransform = Matrix3D.getPlaneTransform( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, true );
+			Plane3D facePlane = new BasicPlane3D( faceTransform, true );
+			var faceBuilder = new Face3DBuilder( object, facePlane.getNormal() );
 
-			final IntArray outline = new IntArray( 20 );
+			var outline = new IntArray( 20 );
 			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 70.0, 110.0, 0.0 ), 0.0f, 0.0f ) ); //  0
 			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 105.0, 95.0, 0.0 ), 0.0f, 0.0f ) ); //  1
 			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 125.0, 75.0, 0.0 ), 0.0f, 0.0f ) ); //  2
@@ -113,9 +113,9 @@ class TestObject3DSlicer
 
 			object.addFace( BasicAppearances.BLUE, false, true, faceBuilder.buildFace3D() );
 
-			final Plane3D cuttingPlane = new BasicPlane3D( Vector3D.POSITIVE_Z_AXIS, 50.0, true );
+			Plane3D cuttingPlane = new BasicPlane3D( Vector3D.POSITIVE_Z_AXIS, 50.0, true );
 
-			final Object3DSlicer slicer = new Object3DSlicer();
+			var slicer = new Object3DSlicer();
 			slicer.setTopEnabled( true );
 			slicer.setTopCapped( true );
 			slicer.setBottomEnabled( true );
@@ -123,23 +123,23 @@ class TestObject3DSlicer
 			slicer.setSliceEnabled( true );
 			slicer.slice( object, cuttingPlane );
 
-			final Object3D topObject = slicer.getTopObject();
+			Object3D topObject = slicer.getTopObject();
 
-			final List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
+			List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
 			assertEquals( 1, topFaceGroups.size(), "Unexpected number of top face groups" );
-			final FaceGroup topFaceGroup = topFaceGroups.get( 0 );
-			final List<Face3D> topFaces = topFaceGroup.getFaces();
+			FaceGroup topFaceGroup = topFaceGroups.get( 0 );
+			List<Face3D> topFaces = topFaceGroup.getFaces();
 			assertEquals( 1, topFaces.size(), "Unexpected number of top faces" );
-			final Face3D topFace = topFaces.get( 0 );
-			final Tessellation topTessellation = topFace.getTessellation();
+			Face3D topFace = topFaces.get( 0 );
+			Tessellation topTessellation = topFace.getTessellation();
 
-			final List<int[]> topOutlines = topTessellation.getOutlines();
-			final List<List<Integer>> outlineVertexIndices = new ArrayList<List<Integer>>();
+			List<int[]> topOutlines = topTessellation.getOutlines();
+			List<List<Integer>> outlineVertexIndices = new ArrayList<List<Integer>>();
 
-			for ( final int[] topOutline : topOutlines )
+			for ( int[] topOutline : topOutlines )
 			{
-				final List<Integer> faceVertexIndices = new ArrayList<Integer>();
-				for ( final int vi : topOutline )
+				List<Integer> faceVertexIndices = new ArrayList<Integer>();
+				for ( int vi : topOutline )
 				{
 					faceVertexIndices.add( faceBuilder.getVertexIndex( topFace.getVertex( vi ).point, 0.0f, 0.0f ) );
 				}

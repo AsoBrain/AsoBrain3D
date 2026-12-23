@@ -45,19 +45,19 @@ class TestCone3D
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testConstructor" );
-		final BasicAppearance appearance = new BasicAppearance();
+		var appearance = new BasicAppearance();
 		appearance.setDiffuseColor( Color4.WHITE );
 		appearance.setSpecularColor( Color4.WHITE );
 		appearance.setColorMap( new BasicTextureMap( "test", 123.0f, 456.0f ) );
 
-		final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
+		var uvMap = new BoxUVMap( Scene.MM );
 
-		final double[] radiusBottom = { 0.0, 50.0, 50.0, 25.0 };
-		final double[] radiusTop = { 50.0, 0.0, 25.0, 50.0 };
+		double[] radiusBottom = { 0.0, 50.0, 50.0, 25.0 };
+		double[] radiusTop = { 50.0, 0.0, 25.0, 50.0 };
 
 		for ( int i = 0; i <= 0xFF; i++ )
 		{
-			final Cone3D cone3d = new Cone3D( 100.0,
+			var cone3d = new Cone3D( 100.0,
 			                                  radiusBottom[ i & 0x03 ],
 			                                  radiusTop[ i & 0x03 ], 32,
 			                                  ( ( i & 0x04 ) == 0 ) ? appearance : null,

@@ -41,22 +41,22 @@ public class PovCylinder
 	/**
 	 * Lower center of cylinder/cone.
 	 */
-	private PovVector _p1;
+	private PovVector p1;
 
 	/**
 	 * Upper center of cylinder/cone.
 	 */
-	private PovVector _p2;
+	private PovVector p2;
 
 	/**
 	 * The radius of the cylinder/cone at p1.
 	 */
-	private double _r1;
+	private double r1;
 
 	/**
 	 * The radius of the cylinder/cone at p2.
 	 */
-	private double _r2;
+	private double r2;
 
 	/**
 	 * Creates a cylinder with name, bounds and texture using 8 doubles.
@@ -72,7 +72,7 @@ public class PovCylinder
 	 * @param   r2          Radius of cylinder at upper cap.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovCylinder( final String name , final double x1 , final double y1 , final double z1 , final double r1 , final double x2 , final double y2 , final double z2 , final double r2 , final PovTexture texture )
+	public PovCylinder( String name , double x1 , double y1 , double z1 , double r1 , double x2 , double y2 , double z2 , double r2 , PovTexture texture )
 	{
 		this( name , new PovVector( x1 , y1 , z1 ) , r1 , new PovVector( x2 , y2 , z2 ) , r2 , texture );
 	}
@@ -89,7 +89,7 @@ public class PovCylinder
 	 * @param   r2          Radius of cylinder at upper cap.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovCylinder( final String name , final double x , final double y , final double z , final double h , final double r1 , final double r2 , final PovTexture texture )
+	public PovCylinder( String name , double x , double y , double z , double h , double r1 , double r2 , PovTexture texture )
 	{
 		this( name , x , y , z , r1 , x , y , z + h , r2 , texture );
 	}
@@ -105,7 +105,7 @@ public class PovCylinder
 	 * @param   r           Radius of cylinder.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovCylinder( final String name , final double x , final double y , final double z , final double h , final double r , final PovTexture texture )
+	public PovCylinder( String name , double x , double y , double z , double h , double r , PovTexture texture )
 	{
 		this( name , x , y , z , r , x , y , z + h , r , texture );
 	}
@@ -121,14 +121,14 @@ public class PovCylinder
 	 * @param   r2          Radius of cylinder at upper cap.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovCylinder( final String name , final PovVector p1 , final double r1 , final PovVector p2 , final double r2 , final PovTexture texture )
+	public PovCylinder( String name , PovVector p1 , double r1 , PovVector p2 , double r2 , PovTexture texture )
 	{
 		super( name , texture );
 
-		_p1 = p1;
-		_r1 = r1;
-		_p2 = p2;
-		_r2 = r2;
+		this.p1 = p1;
+		this.r1 = r1;
+		this.p2 = p2;
+		this.r2 = r2;
 	}
 
 	/**
@@ -138,7 +138,7 @@ public class PovCylinder
 	 */
 	public final PovVector getP1()
 	{
-		return _p1;
+		return p1;
 	}
 
 	/**
@@ -146,9 +146,9 @@ public class PovCylinder
 	 *
 	 * @param   p1  Lower center of cylinder/cone.
 	 */
-	public final void setP1( final PovVector p1 )
+	public final void setP1( PovVector p1 )
 	{
-		_p1 = p1;
+		this.p1 = p1;
 	}
 
 	/**
@@ -158,7 +158,7 @@ public class PovCylinder
 	 */
 	public final PovVector getP2()
 	{
-		return _p2;
+		return p2;
 	}
 
 	/**
@@ -166,9 +166,9 @@ public class PovCylinder
 	 *
 	 * @param   p2  Upper center of cylinder/cone.
 	 */
-	public final void setP2( final PovVector p2 )
+	public final void setP2( PovVector p2 )
 	{
-		_p2 = p2;
+		this.p2 = p2;
 	}
 
 	/**
@@ -178,7 +178,7 @@ public class PovCylinder
 	 */
 	public final double getR1()
 	{
-		return _r1;
+		return r1;
 	}
 
 	/**
@@ -186,9 +186,9 @@ public class PovCylinder
 	 *
 	 * @param   r1  Radius of the cylinder/cone at p1.
 	 */
-	public final void setR1( final double r1 )
+	public final void setR1( double r1 )
 	{
-		_r1 = r1;
+		this.r1 = r1;
 	}
 
 	/**
@@ -198,7 +198,7 @@ public class PovCylinder
 	 */
 	public final double getR2()
 	{
-		return _r2;
+		return r2;
 	}
 
 	/**
@@ -206,16 +206,16 @@ public class PovCylinder
 	 *
 	 * @param   r2  Radius of the cylinder/cone at p2.
 	 */
-	public final void setR2( final double r2 )
+	public final void setR2( double r2 )
 	{
-		_r2 = r2;
+		this.r2 = r2;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( "cone" );
-		final String name = getName();
+		String name = getName();
 		if ( name != null )
 		{
 			out.write( " // " );
@@ -225,13 +225,13 @@ public class PovCylinder
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector p1 = getP1();
+		PovVector p1 = getP1();
 		p1.write( out );
 		out.write( (int)',' );
 		out.write( out.format( getR1() ) );
 		out.newLine();
 
-		final PovVector p2 = getP2();
+		PovVector p2 = getP2();
 		p2.write( out );
 		out.write( (int)',' );
 		out.write( out.format( getR2() ) );

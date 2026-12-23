@@ -60,36 +60,36 @@ class TestFace3D
 		 */
 		class Test
 		{
-			final Face3D _face;
-			final double _expected;
+			final Face3D face;
+			final double expected;
 
-			private Test( final Vector3D[] vertices, final double distance )
+			private Test( Vector3D[] vertices, double distance )
 			{
-				final Object3DBuilder builder = new Object3DBuilder();
+				var builder = new Object3DBuilder();
 				builder.addFace( vertices, null, false, false );
-				final Object3D object = builder.getObject3D();
+				Object3D object = builder.getObject3D();
 
-				final List<FaceGroup> faceGroups = object.getFaceGroups();
-				final FaceGroup faceGroup = faceGroups.get( 0 );
-				final List<Face3D> faces = faceGroup.getFaces();
-				_face     = faces.get( 0 );
-				_expected = distance;
+				List<FaceGroup> faceGroups = object.getFaceGroups();
+				FaceGroup faceGroup = faceGroups.get( 0 );
+				List<Face3D> faces = faceGroup.getFaces();
+				this.face     = faces.get( 0 );
+				this.expected = distance;
 			}
 		}
 
 		/*
 		 * Define tests to execute.
 		 */
-		final Vector3D leftFrontBottom  = new Vector3D( -1.0, -1.0, -1.0 );
-		final Vector3D leftFrontTop     = new Vector3D( -1.0, -1.0,  1.0 );
-		final Vector3D leftRearBottom   = new Vector3D( -1.0,  1.0, -1.0 );
-		final Vector3D leftRearTop      = new Vector3D( -1.0,  1.0,  1.0 );
-		final Vector3D rightFrontBottom = new Vector3D(  1.0, -1.0, -1.0 );
-		final Vector3D rightFrontTop    = new Vector3D(  1.0, -1.0,  1.0 );
-		final Vector3D rightRearBottom  = new Vector3D(  1.0,  1.0, -1.0 );
-		final Vector3D rightRearTop     = new Vector3D(  1.0,  1.0,  1.0 );
+		var leftFrontBottom  = new Vector3D( -1.0, -1.0, -1.0 );
+		var leftFrontTop     = new Vector3D( -1.0, -1.0,  1.0 );
+		var leftRearBottom   = new Vector3D( -1.0,  1.0, -1.0 );
+		var leftRearTop      = new Vector3D( -1.0,  1.0,  1.0 );
+		var rightFrontBottom = new Vector3D(  1.0, -1.0, -1.0 );
+		var rightFrontTop    = new Vector3D(  1.0, -1.0,  1.0 );
+		var rightRearBottom  = new Vector3D(  1.0,  1.0, -1.0 );
+		var rightRearTop     = new Vector3D(  1.0,  1.0,  1.0 );
 
-		final Test[] tests =
+		Test[] tests =
 		{
 			/* normal = on XY plane */
 
@@ -130,12 +130,12 @@ class TestFace3D
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test   test        = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
-			final Face3D face        = test._face;
+			Test   test        = tests[ i ];
+			String description = "Test #" + ( i + 1 );
+			Face3D face        = test.face;
 
-			final double expected = test._expected;
-			final double actual   = face.getDistance();
+			double expected = test.expected;
+			double actual   = face.getDistance();
 
 			assertEquals( expected, actual, 0.0001, description );
 		}
@@ -159,38 +159,38 @@ class TestFace3D
 		 */
 		class Test
 		{
-			final Face3D   _face;
-			final Vector3D _expected;
+			final Face3D   face;
+			final Vector3D expected;
 
-			private Test( final Vector3D[] vertices, final double normalX, final double normalY, final double normalZ )
+			private Test( Vector3D[] vertices, double normalX, double normalY, double normalZ )
 			{
-				final Object3DBuilder builder = new Object3DBuilder();
+				var builder = new Object3DBuilder();
 				builder.addFace( vertices, null, false, false );
-				final Object3D object = builder.getObject3D();
+				Object3D object = builder.getObject3D();
 
-				final List<FaceGroup> faceGroups = object.getFaceGroups();
-				final FaceGroup faceGroup = faceGroups.get( 0 );
-				final List<Face3D> faces = faceGroup.getFaces();
-				_face     = faces.get( 0 );
-				_expected = new Vector3D( normalX, normalY, normalZ );
+				List<FaceGroup> faceGroups = object.getFaceGroups();
+				FaceGroup faceGroup = faceGroups.get( 0 );
+				List<Face3D> faces = faceGroup.getFaces();
+				this.face     = faces.get( 0 );
+				this.expected = new Vector3D( normalX, normalY, normalZ );
 			}
 		}
 
 		/*
 		 * Define tests to execute.
 		 */
-		final Vector3D leftFrontBottom  = new Vector3D( -1.0, -1.0, -1.0 );
-		final Vector3D leftFrontTop     = new Vector3D( -1.0, -1.0,  1.0 );
-		final Vector3D leftRearBottom   = new Vector3D( -1.0,  1.0, -1.0 );
-		final Vector3D leftRearTop      = new Vector3D( -1.0,  1.0,  1.0 );
-		final Vector3D rightFrontBottom = new Vector3D(  1.0, -1.0, -1.0 );
-		final Vector3D rightFrontTop    = new Vector3D(  1.0, -1.0,  1.0 );
-		final Vector3D rightRearBottom  = new Vector3D(  1.0,  1.0, -1.0 );
-		final Vector3D rightRearTop     = new Vector3D(  1.0,  1.0,  1.0 );
+		var leftFrontBottom  = new Vector3D( -1.0, -1.0, -1.0 );
+		var leftFrontTop     = new Vector3D( -1.0, -1.0,  1.0 );
+		var leftRearBottom   = new Vector3D( -1.0,  1.0, -1.0 );
+		var leftRearTop      = new Vector3D( -1.0,  1.0,  1.0 );
+		var rightFrontBottom = new Vector3D(  1.0, -1.0, -1.0 );
+		var rightFrontTop    = new Vector3D(  1.0, -1.0,  1.0 );
+		var rightRearBottom  = new Vector3D(  1.0,  1.0, -1.0 );
+		var rightRearTop     = new Vector3D(  1.0,  1.0,  1.0 );
 
-		final double hr2 = Math.sqrt( 0.5 );
+		double hr2 = Math.sqrt( 0.5 );
 
-		final Test[] tests =
+		Test[] tests =
 		{
 			/* Test #1  */ new Test( new Vector3D[] { leftRearBottom,   leftRearTop,      leftFrontTop,     leftFrontBottom  }, -1.0,  0.0,  0.0 ), /* left   */
 			/* Test #2  */ new Test( new Vector3D[] { rightFrontBottom, rightFrontTop,    rightRearTop,     rightRearBottom  },  1.0,  0.0,  0.0 ), /* right  */
@@ -220,12 +220,12 @@ class TestFace3D
 		 */
 		for ( int i = 0; i < tests.length; i++ )
 		{
-			final Test   test        = tests[ i ];
-			final String description = "Test #" + ( i + 1 );
-			final Face3D face        = test._face;
+			Test   test        = tests[ i ];
+			String description = "Test #" + ( i + 1 );
+			Face3D face        = test.face;
 
-			final Vector3D expected = test._expected;
-			final Vector3D actual   = face.getNormal();
+			Vector3D expected = test.expected;
+			Vector3D actual   = face.getNormal();
 
 			Vector3DTester.assertEquals( description, expected, actual, 0.0001 );
 		}
@@ -239,41 +239,41 @@ class TestFace3D
 	{
 		System.out.println( CLASS_NAME + ".testGetNormal2" );
 
-		final Vector3D lfb = new Vector3D( -1.0, -1.0, -1.0 );
-		final Vector3D rfb = new Vector3D(  1.0, -1.0, -1.0 );
-		final Vector3D rbb = new Vector3D(  1.0,  1.0, -1.0 );
-		final Vector3D lbb = new Vector3D( -1.0,  1.0, -1.0 );
-		final Vector3D lft = new Vector3D( -1.0, -1.0,  1.0 );
-		final Vector3D rft = new Vector3D(  1.0, -1.0,  1.0 );
-		final Vector3D rbt = new Vector3D(  1.0,  1.0,  1.0 );
-		final Vector3D lbt = new Vector3D( -1.0,  1.0,  1.0 );
+		var lfb = new Vector3D( -1.0, -1.0, -1.0 );
+		var rfb = new Vector3D(  1.0, -1.0, -1.0 );
+		var rbb = new Vector3D(  1.0,  1.0, -1.0 );
+		var lbb = new Vector3D( -1.0,  1.0, -1.0 );
+		var lft = new Vector3D( -1.0, -1.0,  1.0 );
+		var rft = new Vector3D(  1.0, -1.0,  1.0 );
+		var rbt = new Vector3D(  1.0,  1.0,  1.0 );
+		var lbt = new Vector3D( -1.0,  1.0,  1.0 );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		/* top    */ builder.addFace( new Vector3D[] { lft, lbt, rbt, rft }, null, false, false );
 		/* bottom */ builder.addFace( new Vector3D[] { lbb, lfb, rfb, rbb }, null, false, false );
 		/* front  */ builder.addFace( new Vector3D[] { lfb, lft, rft, rfb }, null, false, false );
 		/* back   */ builder.addFace( new Vector3D[] { rbb, rbt, lbt, lbb }, null, false, false );
 		/* left   */ builder.addFace( new Vector3D[] { lbb, lbt, lft, lfb }, null, false, false );
 		/* right  */ builder.addFace( new Vector3D[] { rfb, rft, rbt, rbb }, null, false, false );
-		final Object3D cube = builder.getObject3D();
+		Object3D cube = builder.getObject3D();
 
-		final List<FaceGroup> faceGroups = cube.getFaceGroups();
-		final FaceGroup faceGroup = faceGroups.get( 0 );
-		final List<Face3D> faces = faceGroup.getFaces();
+		List<FaceGroup> faceGroups = cube.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.get( 0 );
+		List<Face3D> faces = faceGroup.getFaces();
 
-		final Face3D face0 = faces.get( 0 );
-		final Face3D face1 = faces.get( 1 );
-		final Face3D face2 = faces.get( 2 );
-		final Face3D face3 = faces.get( 3 );
-		final Face3D face4 = faces.get( 4 );
-		final Face3D face5 = faces.get( 5 );
+		Face3D face0 = faces.get( 0 );
+		Face3D face1 = faces.get( 1 );
+		Face3D face2 = faces.get( 2 );
+		Face3D face3 = faces.get( 3 );
+		Face3D face4 = faces.get( 4 );
+		Face3D face5 = faces.get( 5 );
 
-		final Vector3D normal0 = face0.getNormal();
-		final Vector3D normal1 = face1.getNormal();
-		final Vector3D normal2 = face2.getNormal();
-		final Vector3D normal3 = face3.getNormal();
-		final Vector3D normal4 = face4.getNormal();
-		final Vector3D normal5 = face5.getNormal();
+		Vector3D normal0 = face0.getNormal();
+		Vector3D normal1 = face1.getNormal();
+		Vector3D normal2 = face2.getNormal();
+		Vector3D normal3 = face3.getNormal();
+		Vector3D normal4 = face4.getNormal();
+		Vector3D normal5 = face5.getNormal();
 
 		assertEquals( 0.0, normal0.x, 0.001, "Normal(top).x" );
 		assertEquals( 0.0, normal0.y, 0.001, "Normal(top).y" );

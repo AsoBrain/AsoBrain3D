@@ -39,38 +39,37 @@ public class TriangleStrip
 	/**
 	 * Vertices that define the triangle strip.
 	 */
-	protected final int[] _vertices;
+	protected final int[] vertices;
 
 	/**
 	 * Cached triangles.
 	 */
-	private int[] _triangles;
+	private int[] triangles;
 
 	/**
 	 * Construct triangle strip.
 	 *
 	 * @param   vertices    Vertices that define the strip.
 	 */
-	public TriangleStrip( final int[] vertices )
+	public TriangleStrip( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_vertices = vertices;
-		_triangles = null;
+		this.vertices = vertices;
+		triangles = null;
 	}
 
 	public int[] getVertices()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	public int[] getTriangles()
 	{
-		int[] result = _triangles;
+		int[] result = triangles;
 		if ( result == null )
 		{
-			final int[] vertices = _vertices;
-			final int vertexCount = vertices.length;
+			int vertexCount = vertices.length;
 			if ( vertexCount < 3 )
 			{
 				result = NO_TRIANGLES;
@@ -107,7 +106,7 @@ public class TriangleStrip
 				}
 			}
 
-			_triangles = result;
+			triangles = result;
 		}
 
 		return result;
@@ -116,27 +115,27 @@ public class TriangleStrip
 	@Override
 	public String toString()
 	{
-		return super.toString() + "{vertices=" + Arrays.toString( _vertices ) + '}';
+		return super.toString() + "{vertices=" + Arrays.toString( vertices ) + '}';
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Arrays.hashCode( _vertices );
+		return Arrays.hashCode( vertices );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 		if ( obj == this )
 		{
 			result = true;
 		}
 		else if ( obj instanceof TriangleStrip )
 		{
-			final TriangleStrip other = (TriangleStrip)obj;
-			result = Arrays.equals( _vertices, other._vertices );
+			TriangleStrip other = (TriangleStrip)obj;
+			result = Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{

@@ -45,28 +45,28 @@ class TestAbstractTriangle3D
 		 */
 		class Test
 		{
-			Vector3D _p1;
-			Vector3D _p2;
-			Vector3D _p3;
+			Vector3D p1;
+			Vector3D p2;
+			Vector3D p3;
 
-			double _expectedPerimeter;
-			double _expectedArea;
+			double expectedPerimeter;
+			double expectedArea;
 
-			Test( final Vector3D p1, final Vector3D p2, final Vector3D p3, final double expectedPerimeter, final double expectedArea )
+			Test( Vector3D p1, Vector3D p2, Vector3D p3, double expectedPerimeter, double expectedArea )
 			{
-				_p1 = p1;
-				_p2 = p2;
-				_p3 = p3;
+				this.p1 = p1;
+				this.p2 = p2;
+				this.p3 = p3;
 
-				_expectedPerimeter = expectedPerimeter;
-				_expectedArea      = expectedArea;
+				this.expectedPerimeter = expectedPerimeter;
+				this.expectedArea      = expectedArea;
 			}
 		}
 
 		/*
 		 * Create tests.
 		 */
-		final Test[] tests =
+		Test[] tests =
 			{
 				/* Test 1 */ new Test( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 10.0, 10.0,  0.0 ), 34.142, 50.000 ),
 				/* Test 2 */ new Test( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 20.0, 10.0,  0.0 ), 46.502, 49.999 ),
@@ -79,15 +79,15 @@ class TestAbstractTriangle3D
 		 */
 		int testNr = 1;
 
-		for ( final Test test : tests )
+		for ( Test test : tests )
 		{
-			final String desc = "Test #" + ( testNr++ ) + ": ";
+			String desc = "Test #" + ( testNr++ ) + ": ";
 
-			final double actualPerimeter = AbstractTriangle3D.calculatePerimeter( test._p1, test._p2, test._p3 );
-			assertTrue( MathTools.almostEqual( test._expectedPerimeter, actualPerimeter ), desc + "Invalid perimeter calculated. Expected: " + test._expectedPerimeter + " Actual: " + actualPerimeter );
+			double actualPerimeter = AbstractTriangle3D.calculatePerimeter( test.p1, test.p2, test.p3 );
+			assertTrue( MathTools.almostEqual( test.expectedPerimeter, actualPerimeter ), desc + "Invalid perimeter calculated. Expected: " + test.expectedPerimeter + " Actual: " + actualPerimeter );
 
-			final double actualArea = AbstractTriangle3D.calculateArea( test._p1, test._p2, test._p3 );
-			assertTrue( MathTools.almostEqual( test._expectedArea, actualArea ), desc + "Invalid area calculated. Expected: " + test._expectedArea + " Actual: " + actualArea );
+			double actualArea = AbstractTriangle3D.calculateArea( test.p1, test.p2, test.p3 );
+			assertTrue( MathTools.almostEqual( test.expectedArea, actualArea ), desc + "Invalid area calculated. Expected: " + test.expectedArea + " Actual: " + actualArea );
 		}
 	}
 }

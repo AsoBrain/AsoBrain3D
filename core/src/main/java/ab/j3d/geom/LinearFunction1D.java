@@ -30,12 +30,12 @@ public class LinearFunction1D
 	/**
 	 * Gradient a in f(x) = ax + b.
 	 */
-	private double _gradient;
+	private double gradient;
 
 	/**
 	 * Constant b in f(x) = ax + b.
 	 */
-	private double _constant;
+	private double constant;
 
 	/**
 	 * Finds a specific linear function f(x) = ax + b based on the given points
@@ -54,12 +54,12 @@ public class LinearFunction1D
 	 *
 	 * @return Specified linear function.
 	 */
-	public static LinearFunction1D fromPoints( final double parameterA, final double valueA, final double parameterB, final double valueB )
+	public static LinearFunction1D fromPoints( double parameterA, double valueA, double parameterB, double valueB )
 	{
-		final double epsilon = 1.0e-8;
+		double epsilon = 1.0e-8;
 
-		final double gradient;
-		final double constant;
+		double gradient;
+		double constant;
 
 		if ( MathTools.almostEqual( valueA, valueB, epsilon ) )
 		{
@@ -86,10 +86,10 @@ public class LinearFunction1D
 	 * @param gradient Gradient a in f(x) = ax + b.
 	 * @param constant Constant b in f(x) = ax + b.
 	 */
-	public LinearFunction1D( final double gradient, final double constant )
+	public LinearFunction1D( double gradient, double constant )
 	{
-		_constant = constant;
-		_gradient = gradient;
+		this.constant = constant;
+		this.gradient = gradient;
 	}
 
 	/**
@@ -99,7 +99,7 @@ public class LinearFunction1D
 	 */
 	public double getGradient()
 	{
-		return _gradient;
+		return gradient;
 	}
 
 	/**
@@ -107,9 +107,9 @@ public class LinearFunction1D
 	 *
 	 * @param gradient Gradient.
 	 */
-	public void setGradient( final double gradient )
+	public void setGradient( double gradient )
 	{
-		_gradient = gradient;
+		this.gradient = gradient;
 	}
 
 	/**
@@ -119,7 +119,7 @@ public class LinearFunction1D
 	 */
 	public double getConstant()
 	{
-		return _constant;
+		return constant;
 	}
 
 	/**
@@ -127,9 +127,9 @@ public class LinearFunction1D
 	 *
 	 * @param constant Constant.
 	 */
-	public void setConstant( final double constant )
+	public void setConstant( double constant )
 	{
-		_constant = constant;
+		this.constant = constant;
 	}
 
 	/**
@@ -139,15 +139,15 @@ public class LinearFunction1D
 	 *
 	 * @return Value of the function.
 	 */
-	public double get( final double parameter )
+	public double get( double parameter )
 	{
-		return _gradient * parameter + _constant;
+		return gradient * parameter + constant;
 	}
 
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[f(v) = " + _gradient + " * v + " + _constant + ']';
+		return super.toString() + "[f(v) = " + gradient + " * v + " + constant + ']';
 	}
 
 	/**
@@ -158,8 +158,8 @@ public class LinearFunction1D
 	 */
 	public String toFriendlyString()
 	{
-		final Class<?> clazz = getClass();
-		return clazz.getSimpleName() + "[ f(v) = " + _gradient + " * v + " + _constant + " ]";
+		Class<?> clazz = getClass();
+		return clazz.getSimpleName() + "[ f(v) = " + gradient + " * v + " + constant + " ]";
 	}
 
 	/**
@@ -169,7 +169,7 @@ public class LinearFunction1D
 	 *
 	 * @return Sum of the two functions.
 	 */
-	public LinearFunction1D plus( final LinearFunction1D other )
+	public LinearFunction1D plus( LinearFunction1D other )
 	{
 		return new LinearFunction1D( getGradient() + other.getGradient(), getConstant() + other.getConstant() );
 	}
@@ -181,7 +181,7 @@ public class LinearFunction1D
 	 *
 	 * @return (Signed) difference of the two functions.
 	 */
-	public LinearFunction1D minus( final LinearFunction1D other )
+	public LinearFunction1D minus( LinearFunction1D other )
 	{
 		return new LinearFunction1D( getGradient() - other.getGradient(), getConstant() - other.getConstant() );
 	}

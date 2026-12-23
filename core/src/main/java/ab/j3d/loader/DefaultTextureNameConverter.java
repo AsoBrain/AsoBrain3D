@@ -32,7 +32,7 @@ implements TextureNameConverter
 {
 	@Override
 	@NotNull
-	public String convert( @NotNull final String name )
+	public String convert( @NotNull String name )
 	{
 		return name;
 	}

@@ -47,16 +47,16 @@ class TestCylinder3D
 	void testConstructor()
 	{
 		System.out.println( CLASS_NAME + ".testConstructor" );
-		final BasicAppearance appearance = new BasicAppearance();
+		var appearance = new BasicAppearance();
 		appearance.setDiffuseColor( Color4.WHITE );
 		appearance.setSpecularColor( Color4.WHITE );
 		appearance.setColorMap( new BasicTextureMap( "test", 123.0f, 456.0f ) );
 
-		final UVMap uvMap = new BoxUVMap( Scene.MM );
+		UVMap uvMap = new BoxUVMap( Scene.MM );
 
 		for ( int i = 0; i <= 0x7F; i++ )
 		{
-			final Cylinder3D cylinder3d = new Cylinder3D( ( ( i & 0x01 ) == 0 ) ? 50.0 : 0.0, 100.0, 19,
+			var cylinder3d = new Cylinder3D( ( ( i & 0x01 ) == 0 ) ? 50.0 : 0.0, 100.0, 19,
 			                                              ( ( i & 0x02 ) == 0 ) ? appearance : null,
 			                                              ( ( i & 0x04 ) == 0 ) ? uvMap : null, false,
 			                                              ( ( i & 0x08 ) == 0 ) ? appearance : null,
@@ -78,14 +78,14 @@ class TestCylinder3D
 		System.out.println( CLASS_NAME + ".testNormals()" );
 
 		System.out.println( " - Regular normals" );
-		final Cylinder3D regularCylinder = new Cylinder3D( 1.0, 2.0, 4, BasicAppearances.WHITE, null, true, null, null, null, null, false );
-		final Vector3D[] regularNormals = { Vector3D.POSITIVE_Y_AXIS, Vector3D.POSITIVE_X_AXIS, Vector3D.NEGATIVE_Y_AXIS, Vector3D.NEGATIVE_X_AXIS };
+		var regularCylinder = new Cylinder3D( 1.0, 2.0, 4, BasicAppearances.WHITE, null, true, null, null, null, null, false );
+		Vector3D[] regularNormals = { Vector3D.POSITIVE_Y_AXIS, Vector3D.POSITIVE_X_AXIS, Vector3D.NEGATIVE_Y_AXIS, Vector3D.NEGATIVE_X_AXIS };
 		SceneIntegrityChecker.ensureIntegrity( regularCylinder );
 		assertNormals( "regular cylinder", regularNormals, regularCylinder );
 
 		System.out.println( " - Flipped normals" );
-		final Cylinder3D flippedCylinder = new Cylinder3D( 1.0, 2.0, 4, BasicAppearances.WHITE, null, true, null, null, null, null, true );
-		final Vector3D[] flippedNormals = { Vector3D.NEGATIVE_Y_AXIS, Vector3D.POSITIVE_X_AXIS, Vector3D.POSITIVE_Y_AXIS, Vector3D.NEGATIVE_X_AXIS };
+		var flippedCylinder = new Cylinder3D( 1.0, 2.0, 4, BasicAppearances.WHITE, null, true, null, null, null, null, true );
+		Vector3D[] flippedNormals = { Vector3D.NEGATIVE_Y_AXIS, Vector3D.POSITIVE_X_AXIS, Vector3D.POSITIVE_Y_AXIS, Vector3D.NEGATIVE_X_AXIS };
 		SceneIntegrityChecker.ensureIntegrity( flippedCylinder );
 		assertNormals( "flipped cylinder", flippedNormals, flippedCylinder );
 	}
@@ -97,22 +97,22 @@ class TestCylinder3D
 	 * @param expectedNormals Expected vertex normal vectors.
 	 * @param actual          Actual cylinder.
 	 */
-	private static void assertNormals( final String message, final Vector3D[] expectedNormals, final Cylinder3D actual )
+	private static void assertNormals( String message, Vector3D[] expectedNormals, Cylinder3D actual )
 	{
-		final List<FaceGroup> faceGroups = actual.getFaceGroups();
+		List<FaceGroup> faceGroups = actual.getFaceGroups();
 		// Only 1 face group for a cylinder without caps.
 		assertEquals( 1, faceGroups.size(), message + ": unexpected number of face groups" );
-		final FaceGroup faceGroup = faceGroups.get( 0 );
+		FaceGroup faceGroup = faceGroups.get( 0 );
 
-		final List<Face3D> faces = faceGroup.getFaces();
+		List<Face3D> faces = faceGroup.getFaces();
 		assertEquals( faces.size(), expectedNormals.length, message + ": unexpected number of faces" );
 
 		for ( int i = 0; i < expectedNormals.length; i++ )
 		{
-			final Face3D face = faces.get( i );
+			Face3D face = faces.get( i );
 			assertEquals( 4, face.getVertexCount(), "Invalid face vertex count" );
 
-			final int j = ( i + 1 ) % expectedNormals.length;
+			int j = ( i + 1 ) % expectedNormals.length;
 			Vector3DTester.assertEquals( message + ", face " + i + ", vertex 0: unexpected normal", expectedNormals[ j ], face.getVertexNormal( 0 ), 1.0e-8 );
 			Vector3DTester.assertEquals( message + ", face " + i + ", vertex 1: unexpected normal", expectedNormals[ i ], face.getVertexNormal( 1 ), 1.0e-8 );
 			Vector3DTester.assertEquals( message + ", face " + i + ", vertex 2: unexpected normal", expectedNormals[ i ], face.getVertexNormal( 2 ), 1.0e-8 );
@@ -126,12 +126,12 @@ class TestCylinder3D
 	@Test
 	void testCollidesWith()
 	{
-		final String where = CLASS_NAME + ".testCollidesWith()";
+		String where = CLASS_NAME + ".testCollidesWith()";
 		System.out.println( where );
 
-		final Appearance appearance = BasicAppearances.WHITE;
-		final Cylinder3D cylinder1 = new Cylinder3D( 10, 50, 16, appearance, null, false, appearance, null, appearance, null, false );
-		final Cylinder3D cylinder2 = new Cylinder3D( 5, 20, 16, appearance, null, false, appearance, null, appearance, null, false );
+		Appearance appearance = BasicAppearances.WHITE;
+		var cylinder1 = new Cylinder3D( 10, 50, 16, appearance, null, false, appearance, null, appearance, null, false );
+		var cylinder2 = new Cylinder3D( 5, 20, 16, appearance, null, false, appearance, null, appearance, null, false );
 
 		// Along X-axis
 		checkCollision( "Outside", cylinder1, cylinder2, Matrix3D.getTranslation( -80, 0, 2.5 ), false );
@@ -169,12 +169,12 @@ class TestCylinder3D
 	 * @param fromSecondToFirst Transform from second to first.
 	 * @param expected          Whether a collision is expected.
 	 */
-	private static void checkCollision( final String message, final Cylinder3D first, final Cylinder3D second, final Matrix3D fromSecondToFirst, final boolean expected )
+	private static void checkCollision( String message, Cylinder3D first, Cylinder3D second, Matrix3D fromSecondToFirst, boolean expected )
 	{
-		final boolean firstResult = first.collidesWith( fromSecondToFirst, second );
+		boolean firstResult = first.collidesWith( fromSecondToFirst, second );
 		assertEquals( expected, firstResult, message + ", first.collidesWith(second)" );
 
-		final boolean secondResult = second.collidesWith( fromSecondToFirst.inverse(), first );
+		boolean secondResult = second.collidesWith( fromSecondToFirst.inverse(), first );
 		assertEquals( expected, secondResult, message + ", second.collidesWith(first)" );
 	}
 }

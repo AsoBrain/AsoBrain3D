@@ -33,75 +33,75 @@ import ab.j3d.*;
 class SpotLightChunk
 	extends Chunk
 {
-	Vector3f _target;
+	Vector3f target;
 
-	float _hotSpot;
+	float hotSpot;
 
-	float _fallOff;
+	float fallOff;
 
-	boolean _shadowed;
+	boolean shadowed;
 
-	float _roll;
+	float roll;
 
-	short _shadowSize;
+	short shadowSize;
 
-	float _bias;
+	float bias;
 
-	float _shadowFilter;
+	float shadowFilter;
 
-	float _shadowBias;
+	float shadowBias;
 
-	boolean _seeCone;
+	boolean seeCone;
 
-	boolean _spotOvershoot;
+	boolean spotOvershoot;
 
-	SpotLightChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	SpotLightChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_target = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-		_hotSpot = readFloat( in );
-		_fallOff = readFloat( in );
+		target = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+		hotSpot = readFloat( in );
+		fallOff = readFloat( in );
 
 		super.processChunk( in, chunkType, remainingChunkBytes - 5 * 4 );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
 			case LIGHT_SPOT_ROLL :
-				_roll = readFloat( in );
+				roll = readFloat( in );
 				break;
 
 			case LIGHT_SPOT_SHADOWED :
-				_shadowed = true;
+				shadowed = true;
 				break;
 
 			case LIGHT_SPOT_BIAS :
-				_bias = readFloat( in );
+				bias = readFloat( in );
 				break;
 
 			case LIGHT_LOC_SHADOW :
-				_shadowBias   = readFloat( in );
-				_shadowFilter = readFloat( in );
-				_shadowSize   = readShort( in );
+				shadowBias   = readFloat( in );
+				shadowFilter = readFloat( in );
+				shadowSize   = readShort( in );
 				break;
 
 			case LIGHT_SEE_CONE :
-				_seeCone = true;
+				seeCone = true;
 				break;
 
 			case LIGHT_SPOT_OVERSHOOT :
-				_spotOvershoot = true;
+				spotOvershoot = true;
 				break;
 
 			default : // Ignore unknown chunks

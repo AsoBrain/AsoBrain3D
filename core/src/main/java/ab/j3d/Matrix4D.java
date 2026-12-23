@@ -76,7 +76,7 @@ public class Matrix4D
 	 * @param   wz  Z quotient for W component.
 	 * @param   ww  W quotient for W component.
 	 */
-	public Matrix4D( final double xx, final double xy, final double xz, final double xw, final double yx, final double yy, final double yz, final double yw, final double zx, final double zy, final double zz, final double zw, final double wx, final double wy, final double wz, final double ww )
+	public Matrix4D( double xx, double xy, double xz, double xw, double yx, double yy, double yz, double yw, double zx, double zy, double zz, double zw, double wx, double wy, double wz, double ww )
 	{
 		this.xx = xx;
 		this.xy = xy;
@@ -102,7 +102,7 @@ public class Matrix4D
 	 *
 	 * @param   matrix  Matrix to be copied.
 	 */
-	public Matrix4D( final Matrix3D matrix )
+	public Matrix4D( Matrix3D matrix )
 	{
 		xx = matrix.xx;
 		xy = matrix.xy;
@@ -144,7 +144,7 @@ public class Matrix4D
 	 *
 	 * @return  Result of the multiplication.
 	 */
-	public Matrix4D multiply( final Matrix4D matrix )
+	public Matrix4D multiply( Matrix4D matrix )
 	{
 		return new Matrix4D(
 			xx * matrix.xx + xy * matrix.yx + xz * matrix.zx + xw * matrix.wx,
@@ -177,7 +177,7 @@ public class Matrix4D
 	 *
 	 * @return  Result of the multiplication.
 	 */
-	public Matrix4D multiply( final Matrix3D matrix )
+	public Matrix4D multiply( Matrix3D matrix )
 	{
 		return new Matrix4D(
 			xx * matrix.xx + xy * matrix.yx + xz * matrix.zx,
@@ -210,7 +210,7 @@ public class Matrix4D
 	 *
 	 * @return  Transformed vector.
 	 */
-	public Vector3D transform( final Vector3D vector )
+	public Vector3D transform( Vector3D vector )
 	{
 		return transform( vector.x, vector.y, vector.z );
 	}
@@ -225,12 +225,12 @@ public class Matrix4D
 	 *
 	 * @return  Transformed vector.
 	 */
-	public Vector3D transform( final double x, final double y, final double z )
+	public Vector3D transform( double x, double y, double z )
 	{
-		final double rx = x * xx + y * xy + z * xz + xw;
-		final double ry = x * yx + y * yy + z * yz + yw;
-		final double rz = x * zx + y * zy + z * zz + zw;
-		final double rw = x * wx + y * wy + z * wz + ww;
+		double rx = x * xx + y * xy + z * xz + xw;
+		double ry = x * yx + y * yy + z * yz + yw;
+		double rz = x * zx + y * zy + z * zz + zw;
+		double rw = x * wx + y * wy + z * wz + ww;
 		return new Vector3D( rx / rw, ry / rw, rz / rw );
 	}
 

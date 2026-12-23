@@ -71,7 +71,7 @@ public class Cone3D
 	 * @param   bottomMap           UV map for bottom cap.
 	 * @param   flipNormals         If set, flip normals.
 	 */
-	public Cone3D( final double height, final double radiusBottom, final double radiusTop, final int numEdges, @Nullable final Appearance sideAppearance, @Nullable final UVMap sideMap, final boolean smoothCircumference, @Nullable final Appearance topAppearance, @Nullable final UVMap topMap, @Nullable final Appearance bottomAppearance, @Nullable final UVMap bottomMap, final boolean flipNormals )
+	public Cone3D( double height, double radiusBottom, double radiusTop, int numEdges, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean smoothCircumference, @Nullable Appearance topAppearance, @Nullable UVMap topMap, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean flipNormals )
 	{
 		if ( ( radiusBottom < 0.0 ) || ( radiusTop < 0.0 ) || ( radiusTop == radiusBottom ) || ( height <= 0.0 ) || ( numEdges < 3 ) )
 		{
@@ -85,19 +85,19 @@ public class Cone3D
 		/*
 		 * Setup properties of cone.
 		 */
-		final boolean hasBottom = ( radiusBottom > 0.0 );
-		final boolean hasTop    = ( radiusTop > 0.0 );
+		boolean hasBottom = ( radiusBottom > 0.0 );
+		boolean hasTop    = ( radiusTop > 0.0 );
 
-		final int vertexCount = ( hasBottom ? numEdges : 1 ) + ( hasTop ? numEdges : 1 );
-		final Vector3D[] vertexCoordinatesArray = new Vector3D[ vertexCount ];
-		final List<Vector3D> vertexCoordinates = Arrays.asList( vertexCoordinatesArray );
+		int vertexCount = ( hasBottom ? numEdges : 1 ) + ( hasTop ? numEdges : 1 );
+		Vector3D[] vertexCoordinatesArray = new Vector3D[ vertexCount ];
+		List<Vector3D> vertexCoordinates = Arrays.asList( vertexCoordinatesArray );
 
-		final double radStep = 2.0 * Math.PI / (double)numEdges;
+		double radStep = 2.0 * Math.PI / (double)numEdges;
 
 		/*
 		 * Generate vertices.
 		 */
-		final int topCoordinatesOffset = hasBottom ? numEdges : 1;
+		int topCoordinatesOffset = hasBottom ? numEdges : 1;
 
 		if ( !hasBottom )
 		{
@@ -111,9 +111,9 @@ public class Cone3D
 
 		for ( int i = 0 ; i < numEdges ; i++ )
 		{
-			final double rad = (double)i * radStep;
-			final double x   =  Math.sin( rad );
-			final double y   = -Math.cos( rad );
+			double rad = (double)i * radStep;
+			double x   =  Math.sin( rad );
+			double y   = -Math.cos( rad );
 
 			if ( hasBottom )
 			{
@@ -133,26 +133,26 @@ public class Cone3D
 		 */
 		if ( hasBottom && ( bottomAppearance != null ) )
 		{
-			final int[] vertexIndices = new int[ numEdges ];
+			int[] vertexIndices = new int[ numEdges ];
 			for ( int i = 0 ; i < numEdges ; i++ )
 			{
 				vertexIndices[ i ] = flipNormals ? ( numEdges - 1 - i ) : i;
 			}
 
-			final float[] texturePoints = ( bottomMap != null ) ? bottomMap.generate( bottomAppearance.getColorMap(), vertexCoordinates, vertexIndices, false ) : null;
-			final FaceGroup faceGroup = getFaceGroup( bottomAppearance, false, false );
+			float[] texturePoints = ( bottomMap != null ) ? bottomMap.generate( bottomAppearance.getColorMap(), vertexCoordinates, vertexIndices, false ) : null;
+			FaceGroup faceGroup = getFaceGroup( bottomAppearance, false, false );
 			faceGroup.addFace( new Face3D( this, vertexIndices, texturePoints, null ) );
 		}
 
 		/*
 		 * Circumference.
 		 */
-		final FaceGroup sideFaceGroup = getFaceGroup( sideAppearance, smoothCircumference, false );
+		FaceGroup sideFaceGroup = getFaceGroup( sideAppearance, smoothCircumference, false );
 		for ( int i1 = 0 ; i1 < numEdges ; i1++ )
 		{
-			final int   i2 = ( i1 + 1 ) % numEdges;
+			int   i2 = ( i1 + 1 ) % numEdges;
 
-			final int[] vertexIndices;
+			int[] vertexIndices;
 
 			if ( !hasTop )
 			{
@@ -167,8 +167,8 @@ public class Cone3D
 				vertexIndices = flipNormals ? new int[] { numEdges + i2, numEdges + i1, i1, i2 } : new int[] { i2, i1, numEdges + i1, numEdges + i2 };
 			}
 
-			final TextureMap colorMap = ( sideAppearance == null ) ? null : sideAppearance.getColorMap();
-			final float[] texturePoints = ( sideMap != null ) ? sideMap.generate( colorMap, vertexCoordinates, vertexIndices, false ) : null;
+			TextureMap colorMap = ( sideAppearance == null ) ? null : sideAppearance.getColorMap();
+			float[] texturePoints = ( sideMap != null ) ? sideMap.generate( colorMap, vertexCoordinates, vertexIndices, false ) : null;
 			sideFaceGroup.addFace( new Face3D( this, vertexIndices, texturePoints, null ) );
 		}
 
@@ -177,17 +177,17 @@ public class Cone3D
 		 */
 		if ( hasTop && ( topAppearance != null ) )
 		{
-			final int[] vertexIndices = new int[ numEdges ];
+			int[] vertexIndices = new int[ numEdges ];
 
-			final int lastVertex = ( hasBottom ? numEdges : 1 ) + numEdges - 1;
+			int lastVertex = ( hasBottom ? numEdges : 1 ) + numEdges - 1;
 
 			for ( int i = 0 ; i < numEdges ; i++ )
 			{
 				vertexIndices[ i ] = flipNormals ? ( lastVertex - numEdges + 1 + i ) : ( lastVertex - i );
 			}
 
-			final float[] texturePoints = ( topMap != null ) ? topMap.generate( topAppearance.getColorMap(), vertexCoordinates, vertexIndices, false ) : null;
-			final FaceGroup faceGroup = getFaceGroup( topAppearance, false, false );
+			float[] texturePoints = ( topMap != null ) ? topMap.generate( topAppearance.getColorMap(), vertexCoordinates, vertexIndices, false ) : null;
+			FaceGroup faceGroup = getFaceGroup( topAppearance, false, false );
 			faceGroup.addFace( new Face3D( this, vertexIndices, texturePoints, null ) );
 		}
 	}
@@ -196,7 +196,7 @@ public class Cone3D
 	protected Bounds3D calculateOrientedBoundingBox()
 
 	{
-		final double radius = Math.max( radiusTop, radiusBottom );
+		double radius = Math.max( radiusTop, radiusBottom );
 		return new Bounds3D( -radius, -radius, 0.0, radius, radius, height );
 	}
 }

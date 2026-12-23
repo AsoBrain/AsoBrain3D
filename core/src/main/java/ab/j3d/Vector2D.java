@@ -79,7 +79,7 @@ implements Serializable
 	 * @param x X-coordinate of vector.
 	 * @param y Y-coordinate of vector.
 	 */
-	public Vector2D( final double x, final double y )
+	public Vector2D( double x, double y )
 	{
 		this.x = x;
 		this.y = y;
@@ -113,7 +113,7 @@ implements Serializable
 	 *
 	 * @return angle between vectors in radians.
 	 */
-	public static double angle( final Vector2D v1, final Vector2D v2 )
+	public static double angle( Vector2D v1, Vector2D v2 )
 	{
 		return Math.acos( cosAngle( v1, v2 ) );
 	}
@@ -127,7 +127,7 @@ implements Serializable
 	 * @return {@code true} if the vectors are parallel;
 	 * {@code false} if not.
 	 */
-	public static boolean areParallel( final Vector2D v1, final Vector2D v2 )
+	public static boolean areParallel( Vector2D v1, Vector2D v2 )
 	{
 		return GeometryTools.almostEqual( Math.abs( cosAngle( v1, v2 ) ), 1.0 );
 	}
@@ -141,7 +141,7 @@ implements Serializable
 	 * @return {@code true} if the vectors define the same direction;
 	 * {@code false} if not.
 	 */
-	public static boolean areSameDirection( final Vector2D v1, final Vector2D v2 )
+	public static boolean areSameDirection( Vector2D v1, Vector2D v2 )
 	{
 		return GeometryTools.almostEqual( cosAngle( v1, v2 ), 1.0 );
 	}
@@ -155,7 +155,7 @@ implements Serializable
 	 * @return {@code true} if the vectors are perpendicular;
 	 * {@code false} if not.
 	 */
-	public static boolean arePerpendicular( final Vector2D v1, final Vector2D v2 )
+	public static boolean arePerpendicular( Vector2D v1, Vector2D v2 )
 	{
 		return GeometryTools.almostEqual( dot( v1, v2 ), 0.0 );
 	}
@@ -169,9 +169,9 @@ implements Serializable
 	 *
 	 * @return cos(angle) between vectors.
 	 */
-	public static double cosAngle( final Vector2D v1, final Vector2D v2 )
+	public static double cosAngle( Vector2D v1, Vector2D v2 )
 	{
-		final double l = v1.length() * v2.length();
+		double l = v1.length() * v2.length();
 		return ( l == 0.0 ) ? 0.0 : ( dot( v1, v2 ) / l );
 	}
 
@@ -186,9 +186,9 @@ implements Serializable
 	 *
 	 * @return cos(angle) between vectors.
 	 */
-	public static double cosAngle( final double x1, final double y1, final double x2, final double y2 )
+	public static double cosAngle( double x1, double y1, double x2, double y2 )
 	{
-		final double l = length( x1, y1 ) * length( x2, y2 );
+		double l = length( x1, y1 ) * length( x2, y2 );
 		return ( l == 0.0 ) ? 0.0 : ( x1 * y1 + x2 * y2 ) / l;
 	}
 
@@ -203,9 +203,9 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public static double sinAngle( final double x1, final double y1, final double x2, final double y2 )
+	public static double sinAngle( double x1, double y1, double x2, double y2 )
 	{
-		final double l = length( x1, y1 ) * length( x2, y2 );
+		double l = length( x1, y1 ) * length( x2, y2 );
 		return ( l == 0.0 ) ? 0.0 : ( x1 * y2 - y1 * x2 ) / l;
 	}
 
@@ -217,7 +217,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public static double crossZ( final Vector2D v1, final Vector2D v2 )
+	public static double crossZ( Vector2D v1, Vector2D v2 )
 	{
 		return crossZ( v1.getX(), v1.getY(), v2.getX(), v2.getY() );
 	}
@@ -232,7 +232,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public static double crossZ( final double x1, final double y1, final double x2, final double y2 )
+	public static double crossZ( double x1, double y1, double x2, double y2 )
 	{
 		return x1 * y2 - y1 * x2;
 	}
@@ -245,7 +245,7 @@ implements Serializable
 	 *
 	 * @return Distance between this and the specified other vector.
 	 */
-	public static double distanceBetween( final Vector2D p1, final Vector2D p2 )
+	public static double distanceBetween( Vector2D p1, Vector2D p2 )
 	{
 		return length( p1.getX() - p2.getX(), p1.getY() - p2.getY() );
 	}
@@ -257,7 +257,7 @@ implements Serializable
 	 *
 	 * @return Distance between this and the other vector.
 	 */
-	public double distanceTo( final Vector2D other )
+	public double distanceTo( Vector2D other )
 	{
 		return distanceBetween( this, other );
 	}
@@ -270,7 +270,7 @@ implements Serializable
 	 *
 	 * @return Direction from from-point to to-point.
 	 */
-	public static Vector2D direction( final Vector2D from, final Vector2D to )
+	public static Vector2D direction( Vector2D from, Vector2D to )
 	{
 		return direction( from.getX(), from.getY(), to.getX(), to.getY() );
 	}
@@ -285,7 +285,7 @@ implements Serializable
 	 *
 	 * @return Direction from from-point to to-point.
 	 */
-	public static Vector2D direction( final double x1, final double y1, final double x2, final double y2 )
+	public static Vector2D direction( double x1, double y1, double x2, double y2 )
 	{
 		return normalize( x2 - x1, y2 - y1 );
 	}
@@ -297,7 +297,7 @@ implements Serializable
 	 *
 	 * @return Direction from this to the other vector.
 	 */
-	public Vector2D directionTo( final Vector2D other )
+	public Vector2D directionTo( Vector2D other )
 	{
 		return direction( getX(), getY(), other.getX(), other.getY() );
 	}
@@ -310,7 +310,7 @@ implements Serializable
 	 *
 	 * @return Direction from this to the other vector.
 	 */
-	public Vector2D directionTo( final double x, final double y )
+	public Vector2D directionTo( double x, double y )
 	{
 		return direction( getX(), getY(), x, y );
 	}
@@ -323,7 +323,7 @@ implements Serializable
 	 *
 	 * @return Average vector (i.e. center point).
 	 */
-	public static Vector2D average( final Vector2D v1, final Vector2D v2 )
+	public static Vector2D average( Vector2D v1, Vector2D v2 )
 	{
 		return v1.equals( v2 ) ? v1 : new Vector2D( 0.5 * ( v1.getX() + v2.getX() ), 0.5 * ( v1.getY() + v2.getY() ) );
 	}
@@ -339,7 +339,7 @@ implements Serializable
 	 *
 	 * @return Dot product.
 	 */
-	public static double dot( final double x1, final double y1, final double x2, final double y2 )
+	public static double dot( double x1, double y1, double x2, double y2 )
 	{
 		return x1 * x2 + y1 * y2;
 	}
@@ -358,7 +358,7 @@ implements Serializable
 	 *
 	 * @return Dot product.
 	 */
-	public static double dot( final Vector2D v1, final Vector2D v2 )
+	public static double dot( Vector2D v1, Vector2D v2 )
 	{
 		return dot( v1.getX(), v1.getY(), v2.getX(), v2.getY() );
 	}
@@ -373,7 +373,7 @@ implements Serializable
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( final Vector2D other )
+	public boolean almostEquals( Vector2D other )
 	{
 		return ( other == this ) || ( ( other != null ) && almostEquals( other.getX(), other.getY() ) );
 	}
@@ -389,7 +389,7 @@ implements Serializable
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( final double otherX, final double otherY )
+	public boolean almostEquals( double otherX, double otherY )
 	{
 		return GeometryTools.almostEqual( getX(), otherX ) &&
 		       GeometryTools.almostEqual( getY(), otherY );
@@ -404,15 +404,15 @@ implements Serializable
 	 * @return {@code true} if vectors are equal;
 	 * {@code false} if not.
 	 */
-	public boolean equals( final double otherX, final double otherY )
+	public boolean equals( double otherX, double otherY )
 	{
 		return ( ( otherX == getX() ) && ( otherY == getY() ) );
 	}
 
 	@Override
-	public boolean equals( final Object other )
+	public boolean equals( Object other )
 	{
-		final boolean result;
+		boolean result;
 
 		if ( other == this )
 		{
@@ -424,7 +424,7 @@ implements Serializable
 		}
 		else
 		{
-			final Vector2D v = (Vector2D)other;
+			Vector2D v = (Vector2D)other;
 			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) );
 		}
 
@@ -452,21 +452,21 @@ implements Serializable
 	 * @throws NumberFormatException if any of the numeric components are badly formatted.
 	 * @see #toString()
 	 */
-	public static Vector2D fromString( final String value )
+	public static Vector2D fromString( String value )
 	{
 		if ( value == null )
 		{
 			throw new NullPointerException( "value" );
 		}
 
-		final int comma = value.indexOf( ',' );
+		int comma = value.indexOf( ',' );
 		if ( comma < 1 )
 		{
 			throw new IllegalArgumentException( value );
 		}
 
-		final double x = Double.parseDouble( value.substring( 0, comma ) );
-		final double y = Double.parseDouble( value.substring( comma + 1 ) );
+		double x = Double.parseDouble( value.substring( 0, comma ) );
+		double y = Double.parseDouble( value.substring( comma + 1 ) );
 
 		return ZERO.getInstance( x, y );
 	}
@@ -489,7 +489,7 @@ implements Serializable
 	 *
 	 * @return Length of vector.
 	 */
-	public static double length( final double x, final double y )
+	public static double length( double x, double y )
 	{
 		return Math.sqrt( x * x + y * y );
 	}
@@ -501,7 +501,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D minus( final Vector2D other )
+	public Vector2D minus( Vector2D other )
 	{
 		return minus( other.getX(), other.getY() );
 	}
@@ -514,7 +514,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D minus( final double otherX, final double otherY )
+	public Vector2D minus( double otherX, double otherY )
 	{
 		return getInstance( getX() - otherX, getY() - otherY );
 	}
@@ -526,7 +526,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D multiply( final double factor )
+	public Vector2D multiply( double factor )
 	{
 		return getInstance( getX() * factor, getY() * factor );
 	}
@@ -539,7 +539,7 @@ implements Serializable
 	 */
 	public Vector2D normalize()
 	{
-		final double l = length();
+		double l = length();
 		return ( ( l == 0.0 ) || ( l == 1.0 ) ) ? this : getInstance( getX() / l, getY() / l );
 	}
 
@@ -552,9 +552,9 @@ implements Serializable
 	 *
 	 * @return Normalized vector.
 	 */
-	public static Vector2D normalize( final double x, final double y )
+	public static Vector2D normalize( double x, double y )
 	{
-		final double l = length( x, y );
+		double l = length( x, y );
 		return ( l == 0.0 ) ? ZERO : new Vector2D( x / l, y / l );
 	}
 
@@ -565,7 +565,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D plus( final Vector2D other )
+	public Vector2D plus( Vector2D other )
 	{
 		return plus( other.getX(), other.getY() );
 	}
@@ -578,7 +578,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D plus( final double otherX, final double otherY )
+	public Vector2D plus( double otherX, double otherY )
 	{
 		return getInstance( getX() + otherX, getY() + otherY );
 	}
@@ -591,7 +591,7 @@ implements Serializable
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector2D getInstance( final double x, final double y )
+	public Vector2D getInstance( double x, double y )
 	{
 		return ZERO.equals( x, y ) ? ZERO : equals( x, y ) ? this : new Vector2D( x, y );
 	}
@@ -626,7 +626,7 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of {@link Vector2D} object.
 	 */
-	public static String toFriendlyString( final Vector2D vector )
+	public static String toFriendlyString( Vector2D vector )
 	{
 		return ( vector == null ) ? "null" : toFriendlyString( vector.getX(), vector.getY() );
 	}
@@ -639,9 +639,9 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of vector.
 	 */
-	public static String toFriendlyString( final double x, final double y )
+	public static String toFriendlyString( double x, double y )
 	{
-		final NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
 		twoDecimals.setMinimumFractionDigits( 2 );
 		twoDecimals.setMaximumFractionDigits( 2 );
 		twoDecimals.setGroupingUsed( false );
@@ -665,7 +665,7 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of {@link Vector2D} object.
 	 */
-	public static String toShortFriendlyString( final Vector2D vector )
+	public static String toShortFriendlyString( Vector2D vector )
 	{
 		return ( vector == null ) ? "null" : toShortFriendlyString( vector.getX(), vector.getY() );
 	}
@@ -678,9 +678,9 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of vector.
 	 */
-	public static String toShortFriendlyString( final double x, final double y )
+	public static String toShortFriendlyString( double x, double y )
 	{
-		final NumberFormat oneDecimal = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat oneDecimal = NumberFormat.getNumberInstance( Locale.US );
 		oneDecimal.setMinimumFractionDigits( 1 );
 		oneDecimal.setMaximumFractionDigits( 1 );
 		oneDecimal.setGroupingUsed( false );

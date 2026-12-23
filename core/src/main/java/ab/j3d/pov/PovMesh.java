@@ -47,7 +47,7 @@ public class PovMesh
 	/**
 	 * Collection of all triangles of the mesh.
 	 */
-	private List<Triangle> _triangles = new ArrayList<Triangle>();
+	private List<Triangle> triangles = new ArrayList<Triangle>();
 
 	/**
 	 * The inside vector of a mesh can be used to make it solid. Which, in turn,
@@ -55,7 +55,7 @@ public class PovMesh
 	 * to perform boolean operations, like {@link PovBool#DIFFERENCE} to make
 	 * holes.
 	 */
-	private PovVector _insideVector;
+	private PovVector insideVector;
 
 	/**
 	 * Represents one triangle of the mesh.
@@ -63,30 +63,30 @@ public class PovMesh
 	private static class Triangle
 		extends PovObject
 	{
-		public final PovVector _p1;
-		public final PovVector _p2;
-		public final PovVector _p3;
-		public final boolean   _smooth;
-		public PovTexture      _texture;
+		public final PovVector p1;
+		public final PovVector p2;
+		public final PovVector p3;
+		public final boolean   smooth;
+		public PovTexture      texture;
 
-		Triangle( final PovVector p1, final PovVector p2, final PovVector p3, final boolean smooth )
+		Triangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth )
 		{
 			this( p1, p2, p3, smooth, null );
 		}
 
-		Triangle( final PovVector p1, final PovVector p2, final PovVector p3, final boolean smooth, final PovTexture texture )
+		Triangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth, PovTexture texture )
 		{
-			_p1      = p1;
-			_p2      = p2;
-			_p3      = p3;
-			_smooth  = smooth;
-			_texture = texture;
+			this.p1      = p1;
+			this.p2      = p2;
+			this.p3      = p3;
+			this.smooth  = smooth;
+			this.texture = texture;
 		}
 
-		public void write( final PovWriter out )
+		public void write( PovWriter out )
 			throws IOException
 		{
-			final PovTexture texture    = _texture;
+			PovTexture texture    = this.texture;
 
 			if ( ( texture != null ) && !texture.isDeclared() )
 			{
@@ -96,11 +96,11 @@ public class PovMesh
 			}
 
 			out.write( "triangle { " );
-			_p1.write( out );
+			p1.write( out );
 			out.write( ", " );
-			_p2.write( out );
+			p2.write( out );
 			out.write( ", " );
-			_p3.write( out );
+			p3.write( out );
 			out.write( (int)' ' );
 
 			if ( texture != null )
@@ -122,11 +122,11 @@ public class PovMesh
 	 * @param   name        Name of the shape.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovMesh( final String name, final PovTexture texture )
+	public PovMesh( String name, PovTexture texture )
 	{
 		super( name, texture );
 
-		_insideVector = null;
+		insideVector = null;
 	}
 
 	/**
@@ -140,7 +140,7 @@ public class PovMesh
 	 */
 	public PovVector getInsideVector()
 	{
-		return _insideVector;
+		return insideVector;
 	}
 
 	/**
@@ -153,9 +153,9 @@ public class PovMesh
 	 *                          (typically <code>&lt;0,0,1&gt;</code>;
 	 *                          <code>null</code> to make the mesh not solid).
 	 */
-	public void setInsideVector( final PovVector insideVector )
+	public void setInsideVector( PovVector insideVector )
 	{
-		_insideVector = insideVector;
+		this.insideVector = insideVector;
 	}
 
 	/**
@@ -167,9 +167,9 @@ public class PovMesh
 	 * @param   smooth      The triangle is used to immitate a smooth surface.
 	 * @param   texture     Texture applied to triangle.
 	 */
-	public void addTriangle( final PovVector p1, final PovVector p2, final PovVector p3, final boolean smooth, final PovTexture texture )
+	public void addTriangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth, PovTexture texture )
 	{
-		_triangles.add( new Triangle( p1, p2, p3, smooth, texture ) );
+		triangles.add( new Triangle( p1, p2, p3, smooth, texture ) );
 	}
 
 	/**
@@ -181,19 +181,19 @@ public class PovMesh
 	 * @param   smooth      Face is smooth.
 	 * @param   texture     Texture of the face (may be <code>null</code>).
 	 */
-	public void addPolygon( final PovVector[] points, final boolean smooth, final PovTexture texture )
+	public void addPolygon( PovVector[] points, boolean smooth, PovTexture texture )
 	{
 		for ( int i = 0 ; i < points.length - 2 ; i++ )
 			addTriangle( points[ 0 ], points[ i + 1 ], points[ i + 2 ], smooth, texture );
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		/*
 		 * No triangles, no mesh.
 		 */
-		final List<Triangle> triangles = _triangles;
+		List<Triangle> triangles = this.triangles;
 		if ( !triangles.isEmpty() )
 		{
 			out.write( "mesh //" );
@@ -202,7 +202,7 @@ public class PovMesh
 			out.newLine();
 			out.indentIn();
 
-			final PovVector insideVector = getInsideVector();
+			PovVector insideVector = getInsideVector();
 			if ( insideVector != null )
 			{
 				out.write( "inside_vector " );
@@ -216,18 +216,18 @@ public class PovMesh
 			boolean allTrianglesSame = true;
 			boolean allTrianglesNull = true;
 
-			final PovTexture first = triangles.get( 0 )._texture;
+			PovTexture first = triangles.get( 0 ).texture;
 
 			for ( int i = 1 ; i < triangles.size() ; i++ )
 			{
-				final Triangle   triangle = triangles.get( i );
-				final PovTexture texture  = triangle._texture;
+				Triangle   triangle = triangles.get( i );
+				PovTexture texture  = triangle.texture;
 
 				allTrianglesNull &= ( texture == null );
 				allTrianglesSame &= ( texture != null ) && texture.equals( first );
 			}
 
-			final PovTexture defaultTexture = getTexture();
+			PovTexture defaultTexture = getTexture();
 			PovTexture main = defaultTexture;
 
 			/*
@@ -238,13 +238,13 @@ public class PovMesh
 			{
 				main = first;
 
-				for ( final Triangle triangle : triangles )
+				for ( Triangle triangle : triangles )
 				{
-					triangle._texture = null;
+					triangle.texture = null;
 				}
 			}
 
-			for ( final Triangle triangle : triangles )
+			for ( Triangle triangle : triangles )
 			{
 				triangle.write( out );
 			}
@@ -260,9 +260,9 @@ public class PovMesh
 
 			if ( allTrianglesSame && !allTrianglesNull )
 			{
-				for ( final Triangle triangle : triangles )
+				for ( Triangle triangle : triangles )
 				{
-					triangle._texture = main;
+					triangle.texture = main;
 				}
 			}
 

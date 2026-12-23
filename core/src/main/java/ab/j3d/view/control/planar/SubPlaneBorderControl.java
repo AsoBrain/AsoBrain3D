@@ -40,7 +40,7 @@ public abstract class SubPlaneBorderControl
 	/**
 	 * Size of border to distinguish manipulation areas.
 	 */
-	private final double _borderSize;
+	private final double borderSize;
 
 	/**
 	 * Manipulation mode.
@@ -61,29 +61,29 @@ public abstract class SubPlaneBorderControl
 	/**
 	 * Current manipulation mode.
 	 */
-	private ManipulationMode _manipulationMode;
+	private ManipulationMode manipulationMode;
 
 	/**
 	 * Construct control.
 	 */
 	protected SubPlaneBorderControl()
 	{
-		_manipulationMode = ManipulationMode.NONE;
-		_borderSize = 100.0;
+		manipulationMode = ManipulationMode.NONE;
+		borderSize = 100.0;
 	}
 
 	@Override
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode, final double x, final double y )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode, double x, double y )
 	{
-		final boolean result = super.mousePressed( event, contentNode, x, y );
+		boolean result = super.mousePressed( event, contentNode, x, y );
 
 		if ( result )
 		{
-			final double min  = _borderSize;
-			final double maxX = getPlaneWidth() - min;
-			final double maxY = getPlaneHeight() - min;
+			double min  = borderSize;
+			double maxX = getPlaneWidth() - min;
+			double maxY = getPlaneHeight() - min;
 
-			_manipulationMode = ( x < min  ) ? ( y < min  ) ? ManipulationMode.BOTTOM_LEFT :
+			manipulationMode = ( x < min  ) ? ( y < min  ) ? ManipulationMode.BOTTOM_LEFT :
 			                                   ( y > maxY ) ? ManipulationMode.TOP_LEFT :
 			                                                  ManipulationMode.LEFT :
 			                    ( x > maxX ) ? ( y < min  ) ? ManipulationMode.BOTTOM_RIGHT :
@@ -104,7 +104,7 @@ public abstract class SubPlaneBorderControl
 	 */
 	public ManipulationMode getManipulationMode()
 	{
-		return _manipulationMode;
+		return manipulationMode;
 	}
 
 	/**
@@ -115,12 +115,12 @@ public abstract class SubPlaneBorderControl
 	 */
 	public Rectangle2D getResizeRectangle()
 	{
-		final Rectangle2D result;
+		Rectangle2D result;
 
-		final double endX = getEndX();
-		final double endY = getEndY();
-		final double maxX = getPlaneWidth();
-		final double maxY = getPlaneHeight();
+		double endX = getEndX();
+		double endY = getEndY();
+		double maxX = getPlaneWidth();
+		double maxY = getPlaneHeight();
 
 		switch ( getManipulationMode() )
 		{
@@ -141,11 +141,11 @@ public abstract class SubPlaneBorderControl
 		return result;
 	}
 
-	public void paint( final View3D view, final Graphics2D g2d )
+	public void paint( View3D view, Graphics2D g2d )
 	{
 		if ( isActive() )
 		{
-			final Rectangle2D rectangle = getResizeRectangle();
+			Rectangle2D rectangle = getResizeRectangle();
 			if ( rectangle != null )
 			{
 				g2d.setColor( Color.BLUE );

@@ -35,7 +35,7 @@ implements TextureLibrary
 {
 	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public BufferedImage loadImage( @NotNull TextureMap textureMap )
 	throws IOException
 	{
 		return null;
@@ -43,7 +43,7 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public InputStream openImageStream( @NotNull TextureMap textureMap )
 	throws IOException
 	{
 		return null;
@@ -51,14 +51,14 @@ implements TextureLibrary
 
 	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public File getFile( @NotNull TextureMap textureMap )
 	{
 		return null;
 	}
 
 	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public URL getUrl( @NotNull TextureMap textureMap )
 	{
 		return null;
 	}

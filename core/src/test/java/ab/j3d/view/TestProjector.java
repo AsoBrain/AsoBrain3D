@@ -58,9 +58,9 @@ class TestProjector
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PERSPECTIVE, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
 
-		Vector3D screen = new Vector3D( 0.0, 100.0, 100.0 );
+		var screen = new Vector3D( 0.0, 100.0, 100.0 );
 		Vector3D world = projector.imageToView( screen.x, screen.y, screen.z );
-		Vector3D expected = new Vector3D( 41.42, 41.42, 100.0 );
+		var expected = new Vector3D( 41.42, 41.42, 100.0 );
 		System.out.println( "    > testing " + screen );
 		assertTrue( world.distanceTo( expected ) < 1.0, "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString() );
 
@@ -94,9 +94,9 @@ class TestProjector
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PARALLEL, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
 
-		Vector3D screen = new Vector3D( 0.0, 0.0, 100.0 );
+		var screen = new Vector3D( 0.0, 0.0, 100.0 );
 		Vector3D world = projector.imageToView( screen.x, screen.y, screen.z );
-		Vector3D expected = new Vector3D( -50.0, 50.0, 100.0 );
+		var expected = new Vector3D( -50.0, 50.0, 100.0 );
 		System.out.println( "    > testing " + screen );
 		assertTrue( world.distanceTo( expected ) < 1.0, "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString() );
 

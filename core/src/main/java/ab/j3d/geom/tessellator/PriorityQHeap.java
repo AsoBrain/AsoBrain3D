@@ -57,7 +57,7 @@ class PriorityQHeap
 
 	Comparator leq;
 
-	protected PriorityQHeap( final Comparator leq )
+	protected PriorityQHeap( Comparator leq )
 	{
 		size = 0;
 		max = INIT_SIZE;
@@ -81,9 +81,9 @@ class PriorityQHeap
 
 	void floatDown( int curr )
 	{
-		final PQnode[] n = nodes;
-		final PQhandleElem[] h = handles;
-		final int hCurr;
+		PQnode[] n = nodes;
+		PQhandleElem[] h = handles;
+		int hCurr;
 		int hChild;
 		int child;
 
@@ -115,9 +115,9 @@ class PriorityQHeap
 
 	void floatUp( int curr )
 	{
-		final PQnode[] n = nodes;
-		final PQhandleElem[] h = handles;
-		final int hCurr;
+		PQnode[] n = nodes;
+		PQhandleElem[] h = handles;
+		int hCurr;
 		int hParent;
 		int parent;
 
@@ -154,17 +154,17 @@ class PriorityQHeap
 
 	/* returns LONG_MAX iff out of memory */
 	@Override
-	int pqInsert( final Object keyNew )
+	int pqInsert( Object keyNew )
 	{
-		final int curr;
-		final int free;
+		int curr;
+		int free;
 
 		curr = ++size;
 		if ( ( curr * 2 ) > max )
 		{
 			/* If the heap overflows, double its size. */
 			max <<= 1;
-			final PQnode[] pqNodes = new PQnode[max + 1];
+			PQnode[] pqNodes = new PQnode[max + 1];
 			System.arraycopy( nodes, 0, pqNodes, 0, nodes.length );
 			for ( int i = nodes.length; i < pqNodes.length; i++ )
 			{
@@ -172,7 +172,7 @@ class PriorityQHeap
 			}
 			nodes = pqNodes;
 
-			final PQhandleElem[] pqHandles = new PQhandleElem[max + 1];
+			PQhandleElem[] pqHandles = new PQhandleElem[max + 1];
 			System.arraycopy( handles, 0, pqHandles, 0, handles.length );
 			for ( int i = handles.length; i < pqHandles.length; i++ )
 			{
@@ -207,10 +207,10 @@ class PriorityQHeap
 	@Override
 	Object pqExtractMin()
 	{
-		final PQnode[] n = nodes;
-		final PQhandleElem[] h = handles;
-		final int hMin = n[ 1 ].handle;
-		final Object min = h[ hMin ].key;
+		PQnode[] n = nodes;
+		PQhandleElem[] h = handles;
+		int hMin = n[ 1 ].handle;
+		Object min = h[ hMin ].key;
 
 		if ( size > 0 )
 		{
@@ -230,11 +230,11 @@ class PriorityQHeap
 	}
 
 	@Override
-	void pqDelete( final int hCurr )
+	void pqDelete( int hCurr )
 	{
-		final PQnode[] n = nodes;
-		final PQhandleElem[] h = handles;
-		final int curr;
+		PQnode[] n = nodes;
+		PQhandleElem[] h = handles;
+		int curr;
 
 		assert ( hCurr >= 1 && hCurr <= max && h[ hCurr ].key != null );
 

@@ -28,13 +28,13 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class FloatChunk
+public class FloatChunk
 	extends DataChunk
 {
 	/**
 	 * Float value of chunk.
 	 */
-	private float _value;
+	private float value;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used when the Chunk is read from
@@ -42,10 +42,10 @@ public final class FloatChunk
 	 *
 	 * @param   id  ID of the chunk.
 	 */
-	public FloatChunk( final int id )
+	public FloatChunk( int id )
 	{
 		super( id );
-		_value = 0;
+		value = 0;
 	}
 
 	public long getSize()
@@ -53,17 +53,17 @@ public final class FloatChunk
 		return HEADER_SIZE + FLOAT_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
-		_value = is.readFloat();
+		value = is.readFloat();
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
-		os.writeFloat( _value );
+		os.writeFloat( value );
 	}
 }

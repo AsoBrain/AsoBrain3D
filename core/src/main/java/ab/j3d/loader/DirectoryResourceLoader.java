@@ -34,16 +34,16 @@ implements ResourceLoader
 	/**
 	 * ZIP file.
 	 */
-	private final File _directory;
+	private final File directory;
 
 	/**
 	 * Constructs resource loader for ZIP file.
 	 *
 	 * @param directory ZIP file.
 	 */
-	public DirectoryResourceLoader( @NotNull final File directory )
+	public DirectoryResourceLoader( @NotNull File directory )
 	{
-		_directory = directory;
+		this.directory = directory;
 		if ( !directory.isDirectory() )
 		{
 			throw new IllegalArgumentException( directory + " is not a directory" );
@@ -51,13 +51,13 @@ implements ResourceLoader
 	}
 
 	@Nullable
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
 		try
 		{
-			return new File( _directory, path ).toURI().toURL();
+			return new File( directory, path ).toURI().toURL();
 		}
-		catch ( final MalformedURLException e )
+		catch ( MalformedURLException e )
 		{
 			throw new IllegalArgumentException( path, e );
 		}
@@ -65,16 +65,16 @@ implements ResourceLoader
 
 	@SuppressWarnings ( "IOResourceOpenedButNotSafelyClosed" )
 	@Nullable
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
 
 		InputStream result = null;
 
 		try
 		{
-			result = new FileInputStream( new File( _directory, path ) );
+			result = new FileInputStream( new File( directory, path ) );
 		}
-		catch ( final IOException ignored )
+		catch ( IOException ignored )
 		{
 		}
 

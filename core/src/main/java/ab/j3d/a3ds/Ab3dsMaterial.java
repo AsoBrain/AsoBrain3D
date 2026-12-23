@@ -49,7 +49,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsMaterial
+public class Ab3dsMaterial
 	extends DataChunk
 {
 	/**
@@ -75,31 +75,31 @@ public final class Ab3dsMaterial
 	/*
 	 * Material properties.
 	 */
-	private String _name;
-	private Ab3dsRGB _ambient;
-	private Ab3dsRGB _diffuse;
-	private Ab3dsRGB _specular;
-	private int _shininess; // Max: Glossiness
-	private int _shinstrength; // Max: Specular level
-	private int _transparency = 0; // Max: 0 = opacity 100%
-	private int _transfalloff = 0;
-	private int _reflectblur = 0;
-	private boolean _twoSided = false;
-	private int _type;
-	private int _selfilum;
-	private float _wireThickness;
+	private String name;
+	private Ab3dsRGB ambient;
+	private Ab3dsRGB diffuse;
+	private Ab3dsRGB specular;
+	private int shininess; // Max: Glossiness
+	private int shinstrength; // Max: Specular level
+	private int transparency = 0; // Max: 0 = opacity 100%
+	private int transfalloff = 0;
+	private int reflectblur = 0;
+	private boolean twoSided = false;
+	private int type;
+	private int selfilum;
+	private float wireThickness;
 
 	/*
 	 * Texture maps.
 	 */
-	private TextureMap _texture1Map;
-	private TextureMap _texture2Map;
-	private TextureMap _opacityMap;
-	private TextureMap _bumpMap;
-	private TextureMap _specularMap;
-	private TextureMap _shininessMap;
-	private TextureMap _illuminationMap;
-	private TextureMap _reflectionMap;
+	private TextureMap texture1Map;
+	private TextureMap texture2Map;
+	private TextureMap opacityMap;
+	private TextureMap bumpMap;
+	private TextureMap specularMap;
+	private TextureMap shininessMap;
+	private TextureMap illuminationMap;
+	private TextureMap reflectionMap;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -107,7 +107,7 @@ public final class Ab3dsMaterial
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public Ab3dsMaterial( final int id )
+	public Ab3dsMaterial( int id )
 	{
 		super( id );
 	}
@@ -117,115 +117,115 @@ public final class Ab3dsMaterial
 	 *
 	 * @param   name    Name of the new material.
 	 */
-	public Ab3dsMaterial( final String name )
+	public Ab3dsMaterial( String name )
 	{
 		this( EDIT_MATERIAL );
-		_name = name;
+		this.name = name;
 	}
 
 	public String getName()
 	{
-		return _name;
+		return name;
 	}
 
 	public Ab3dsRGB getAmbient()
 	{
-		return _ambient;
+		return ambient;
 	}
 
 	public Ab3dsRGB getDiffuse()
 	{
-		return _diffuse;
+		return diffuse;
 	}
 
 	public Ab3dsRGB getSpecular()
 	{
-		return _specular;
+		return specular;
 	}
 
 	public int getShininess()
 	{
-		return _shininess;
+		return shininess;
 	}
 
 	public int getShinstrength()
 	{
-		return _shinstrength;
+		return shinstrength;
 	}
 
 	public float getTransparency()
 	{
-		return (float)_transparency / 255.0f;
+		return (float)transparency / 255.0f;
 	}
 
 	public int getTransfalloff()
 	{
-		return _transfalloff;
+		return transfalloff;
 	}
 
 	public int getReflectblur()
 	{
-		return _reflectblur;
+		return reflectblur;
 	}
 
 	public boolean isTwoSided()
 	{
-		return _twoSided;
+		return twoSided;
 	}
 
 	public int getType()
 	{
-		return _type;
+		return type;
 	}
 
 	public int getSelfilum()
 	{
-		return _selfilum;
+		return selfilum;
 	}
 
 	public float getWireThickness()
 	{
-		return _wireThickness;
+		return wireThickness;
 	}
 
 	public TextureMap getTexture1Map()
 	{
-		return _texture1Map;
+		return texture1Map;
 	}
 
 	public TextureMap getTexture2Map()
 	{
-		return _texture2Map;
+		return texture2Map;
 	}
 
 	public TextureMap getOpacityMap()
 	{
-		return _opacityMap;
+		return opacityMap;
 	}
 
 	public TextureMap getBumpMap()
 	{
-		return _bumpMap;
+		return bumpMap;
 	}
 
 	public TextureMap getSpecularMap()
 	{
-		return _specularMap;
+		return specularMap;
 	}
 
 	public TextureMap getShininessMap()
 	{
-		return _shininessMap;
+		return shininessMap;
 	}
 
 	public TextureMap getIlluminationMap()
 	{
-		return _illuminationMap;
+		return illuminationMap;
 	}
 
 	public TextureMap getReflectionMap()
 	{
-		return _reflectionMap;
+		return reflectionMap;
 	}
 
 	/**
@@ -237,22 +237,22 @@ public final class Ab3dsMaterial
 	{
 		long size = HEADER_SIZE;					// chunk itself.
 
-		size+= HEADER_SIZE + STRING_SIZE( _name );	// name
-		size+= HEADER_SIZE + _ambient.getSize();	// ambient color
-		size+= HEADER_SIZE + _diffuse.getSize();	// diffuse color
-		size+= HEADER_SIZE + _specular.getSize();	// specular color
+		size+= HEADER_SIZE + STRING_SIZE( name );	// name
+		size+= HEADER_SIZE + ambient.getSize();	// ambient color
+		size+= HEADER_SIZE + diffuse.getSize();	// diffuse color
+		size+= HEADER_SIZE + specular.getSize();	// specular color
 		size+= 6 * (2*HEADER_SIZE + INT_SIZE);		// shininess, shinystr, trans, transfalloff, relfect, illum
 		size+= HEADER_SIZE + INT_SIZE;				// type
 		size+= HEADER_SIZE + FLOAT_SIZE;			// wire thickness
 
-		if ( _texture1Map != null ) 	size+= _texture1Map.getSize();
-		if ( _texture2Map != null ) 	size+= _texture2Map.getSize();
-		if ( _opacityMap != null ) 		size+= _opacityMap.getSize();
-		if ( _bumpMap != null ) 		size+= _bumpMap.getSize();
-		if ( _specularMap != null ) 	size+= _specularMap.getSize();
-		if ( _shininessMap != null ) 	size+= _shininessMap.getSize();
-		if ( _illuminationMap != null ) size+= _illuminationMap.getSize();
-		if ( _reflectionMap != null ) 	size+= _reflectionMap.getSize();
+		if ( texture1Map != null ) 	size+= texture1Map.getSize();
+		if ( texture2Map != null ) 	size+= texture2Map.getSize();
+		if ( opacityMap != null ) 		size+= opacityMap.getSize();
+		if ( bumpMap != null ) 		size+= bumpMap.getSize();
+		if ( specularMap != null ) 	size+= specularMap.getSize();
+		if ( shininessMap != null ) 	size+= shininessMap.getSize();
+		if ( illuminationMap != null ) size+= illuminationMap.getSize();
+		if ( reflectionMap != null ) 	size+= reflectionMap.getSize();
 
 		return size;
 	}
@@ -264,7 +264,7 @@ public final class Ab3dsMaterial
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
@@ -274,37 +274,37 @@ public final class Ab3dsMaterial
 		 */
 		int id = is.readInt();
 		long size = is.readLong();
-		while ( !is.isEOF() && is.getPointer() < _chunkEnd )
+		while ( !is.isEOF() && is.getPointer() < chunkEnd )
 		{
 			switch ( id )
 			{
-				case MAT_NAME			: _name = is.readString(); 				break;
-				case MAT_AMBIENT		: _ambient = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_DIFFUSE		: _diffuse = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_SPECULAR		: _specular = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_SHININESS  	: _shininess = readDoubleByte( is );	break;
-				case MAT_SHINSTRENGTH  	: _shinstrength = readDoubleByte( is );	break;
-				case MAT_TRANSPARENCY  	: _transparency = readDoubleByte( is );	break;
-				case MAT_TRANSFALLOFF  	: _transfalloff = readDoubleByte( is );	break;
-				case MAT_REFLECTBLUR   	: _reflectblur = readDoubleByte( is );	break;
-				case MAT_TWO_SIDED      : _twoSided = true; is.skip( size - HEADER_SIZE ); break;
-				case MAT_TYPE			: _type = is.readInt();					break;
-				case MAT_ILLUMINATION	: _selfilum = readDoubleByte( is );		break;
-				case MAT_WIRETHICKNESS	: _wireThickness = is.readFloat();		break;
+				case MAT_NAME			: name = is.readString(); 				break;
+				case MAT_AMBIENT		: ambient = readColor( is, size - HEADER_SIZE ); break;
+				case MAT_DIFFUSE		: diffuse = readColor( is, size - HEADER_SIZE ); break;
+				case MAT_SPECULAR		: specular = readColor( is, size - HEADER_SIZE ); break;
+				case MAT_SHININESS  	: shininess = readDoubleByte( is );	break;
+				case MAT_SHINSTRENGTH  	: shinstrength = readDoubleByte( is );	break;
+				case MAT_TRANSPARENCY  	: transparency = readDoubleByte( is );	break;
+				case MAT_TRANSFALLOFF  	: transfalloff = readDoubleByte( is );	break;
+				case MAT_REFLECTBLUR   	: reflectblur = readDoubleByte( is );	break;
+				case MAT_TWO_SIDED      : twoSided = true; is.skip( size - HEADER_SIZE ); break;
+				case MAT_TYPE			: type = is.readInt();					break;
+				case MAT_ILLUMINATION	: selfilum = readDoubleByte( is );		break;
+				case MAT_WIRETHICKNESS	: wireThickness = is.readFloat();		break;
 
-				case MAT_TEXT1_MAP		: _texture1Map = readMap( is , id ); 	break;
-				case MAT_TEXT2_MAP		: _texture2Map = readMap( is , id ); 	break;
-				case MAT_OPACITY_MAP	: _opacityMap = readMap( is , id ); 	break;
-				case MAT_BUMP_MAP		: _bumpMap = readMap( is , id ); 		break;
-				case MAT_SPECULAR_MAP	: _specularMap = readMap( is , id ); 	break;
-				case MAT_SHINI_MAP		: _shininessMap = readMap( is , id ); 	break;
-				case MAT_ILLUM_MAP		: _illuminationMap = readMap( is , id );break;
-				case MAT_REFLECT_MAP	: _reflectionMap = readMap( is , id );	break;
+				case MAT_TEXT1_MAP		: texture1Map = readMap( is , id ); 	break;
+				case MAT_TEXT2_MAP		: texture2Map = readMap( is , id ); 	break;
+				case MAT_OPACITY_MAP	: opacityMap = readMap( is , id ); 	break;
+				case MAT_BUMP_MAP		: bumpMap = readMap( is , id ); 		break;
+				case MAT_SPECULAR_MAP	: specularMap = readMap( is , id ); 	break;
+				case MAT_SHINI_MAP		: shininessMap = readMap( is , id ); 	break;
+				case MAT_ILLUM_MAP		: illuminationMap = readMap( is , id );break;
+				case MAT_REFLECT_MAP	: reflectionMap = readMap( is , id );	break;
 
 				default 				: is.skip( size - HEADER_SIZE );		// skip unknown chunks.
 			}
 
-			if ( is.getPointer() < _chunkEnd )
+			if ( is.getPointer() < chunkEnd )
 			{
 				id = is.readInt();
 				size = is.readLong();
@@ -313,7 +313,7 @@ public final class Ab3dsMaterial
 
 		if ( Ab3dsFile.DEBUG )
 		{
-			System.out.println( "Material : " + _name );
+			System.out.println( "Material : " + name );
 			//System.out.println( "Ambient  : " + _ambient );
 			//System.out.println( "Diffuse  : " + _diffuse );
 			//System.out.println( "Specular : " + _specular );
@@ -339,14 +339,14 @@ public final class Ab3dsMaterial
 	 *
 	 * @throws  IOException when an io error occurred.
 	 */
-	private static TextureMap readMap( final Ab3dsInputStream is , final int id )
+	private static TextureMap readMap( Ab3dsInputStream is , int id )
 		throws IOException
 	{
 		/*
 		 * Go back 4 bytes, cause we've already read the size.
 		 */
 		is.skip( -4 );
-		final TextureMap map = new TextureMap( id );
+		var map = new TextureMap( id );
 		map.read( is );
 		return map;
 	}
@@ -358,9 +358,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..1).
 	 * @param   b   Blue segment (0..1).
 	 */
-	public void setAmbient( final float r , final float g , final float b )
+	public void setAmbient( float r , float g , float b )
 	{
-		_ambient = new Ab3dsRGB( r , g , b );
+		ambient = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -370,9 +370,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..255).
 	 * @param   b   Blue segment (0..255).
 	 */
-	public void setAmbient( final int r , final int g , final int b )
+	public void setAmbient( int r , int g , int b )
 	{
-		_ambient = new Ab3dsRGB( r , g , b );
+		ambient = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -385,14 +385,14 @@ public final class Ab3dsMaterial
 	 * @param   selfilum        Selfilum percentage.
 	 * @param   wireThickness   Thickness of wires in wireframe view.
 	 */
-	public void setBasic( final int type , final int shininess , final int shinstrength , final int transparency , final int selfilum , final int wireThickness )
+	public void setBasic( int type , int shininess , int shinstrength , int transparency , int selfilum , int wireThickness )
 	{
-		_type = type;
-		_shininess = shininess;
-		_shinstrength = shinstrength;
-		_transparency = transparency;
-		_selfilum = selfilum;
-		_wireThickness = wireThickness;
+		this.type = type;
+		this.shininess = shininess;
+		this.shinstrength = shinstrength;
+		this.transparency = transparency;
+		this.selfilum = selfilum;
+		this.wireThickness = wireThickness;
 	}
 
 	/**
@@ -402,9 +402,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..1).
 	 * @param   b   Blue segment (0..1).
 	 */
-	public void setDiffuse( final float r , final float g , final float b )
+	public void setDiffuse( float r , float g , float b )
 	{
-		_diffuse = new Ab3dsRGB( r , g , b );
+		diffuse = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -414,9 +414,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..255).
 	 * @param   b   Blue segment (0..255).
 	 */
-	public void setDiffuse( final int r , final int g , final int b )
+	public void setDiffuse( int r , int g , int b )
 	{
-		_diffuse = new Ab3dsRGB( r , g , b );
+		diffuse = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -426,9 +426,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..1).
 	 * @param   b   Blue segment (0..1).
 	 */
-	public void setSpecular( final float r , final float g , final float b )
+	public void setSpecular( float r , float g , float b )
 	{
-		_specular = new Ab3dsRGB( r , g , b );
+		specular = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -438,9 +438,9 @@ public final class Ab3dsMaterial
 	 * @param   g   Green segment (0..255).
 	 * @param   b   Blue segment (0..255).
 	 */
-	public void setSpecular( final int r , final int g , final int b )
+	public void setSpecular( int r , int g , int b )
 	{
-		_specular = new Ab3dsRGB( r , g , b );
+		specular = new Ab3dsRGB( r , g , b );
 	}
 
 	/**
@@ -448,9 +448,9 @@ public final class Ab3dsMaterial
 	 *
 	 * @param   map     New primary texture map.
 	 */
-	public void setTexture1Map( final TextureMap map )
+	public void setTexture1Map( TextureMap map )
 	{
-		_texture1Map = map;
+		texture1Map = map;
 	}
 
 	/**
@@ -460,42 +460,42 @@ public final class Ab3dsMaterial
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
 		os.writeInt( MAT_NAME );
-		os.writeLong( HEADER_SIZE + STRING_SIZE( _name ) );
-		os.writeString( _name );
+		os.writeLong( HEADER_SIZE + STRING_SIZE( name ) );
+		os.writeString( name );
 
-		writeColor( os , MAT_AMBIENT , _ambient );
-		writeColor( os , MAT_DIFFUSE , _diffuse );
-		writeColor( os , MAT_SPECULAR , _specular );
+		writeColor( os , MAT_AMBIENT , ambient );
+		writeColor( os , MAT_DIFFUSE , diffuse );
+		writeColor( os , MAT_SPECULAR , specular );
 
-		writeDoubleByte( os , MAT_SHININESS , _shininess );
-		writeDoubleByte( os , MAT_SHINSTRENGTH , _shinstrength );
-		writeDoubleByte( os , MAT_TRANSPARENCY , _transparency );
-		writeDoubleByte( os , MAT_TRANSFALLOFF , _transfalloff );
-		writeDoubleByte( os , MAT_REFLECTBLUR , _reflectblur );
+		writeDoubleByte( os , MAT_SHININESS , shininess );
+		writeDoubleByte( os , MAT_SHINSTRENGTH , shinstrength );
+		writeDoubleByte( os , MAT_TRANSPARENCY , transparency );
+		writeDoubleByte( os , MAT_TRANSFALLOFF , transfalloff );
+		writeDoubleByte( os , MAT_REFLECTBLUR , reflectblur );
 
 		os.writeInt( MAT_TYPE );
 		os.writeLong( HEADER_SIZE + INT_SIZE );
-		os.writeInt( _type );
+		os.writeInt( type );
 
-		writeDoubleByte( os , MAT_ILLUMINATION , _selfilum );
+		writeDoubleByte( os , MAT_ILLUMINATION , selfilum );
 
 		os.writeInt( MAT_WIRETHICKNESS );
 		os.writeLong( HEADER_SIZE + FLOAT_SIZE );
-		os.writeFloat( _wireThickness );
+		os.writeFloat( wireThickness );
 
-		if ( _texture1Map     != null ) _texture1Map    .write( os );
-		if ( _texture2Map     != null ) _texture2Map    .write( os );
-		if ( _opacityMap      != null ) _opacityMap     .write( os );
-		if ( _bumpMap         != null ) _bumpMap        .write( os );
-		if ( _specularMap     != null ) _specularMap    .write( os );
-		if ( _shininessMap    != null ) _shininessMap   .write( os );
-		if ( _illuminationMap != null ) _illuminationMap.write( os );
-		if ( _reflectionMap   != null ) _reflectionMap  .write( os );
+		if ( texture1Map     != null ) texture1Map    .write( os );
+		if ( texture2Map     != null ) texture2Map    .write( os );
+		if ( opacityMap      != null ) opacityMap     .write( os );
+		if ( bumpMap         != null ) bumpMap        .write( os );
+		if ( specularMap     != null ) specularMap    .write( os );
+		if ( shininessMap    != null ) shininessMap   .write( os );
+		if ( illuminationMap != null ) illuminationMap.write( os );
+		if ( reflectionMap   != null ) reflectionMap  .write( os );
 	}
 }

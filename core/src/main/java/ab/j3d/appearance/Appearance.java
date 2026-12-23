@@ -170,5 +170,5 @@ public interface Appearance
 	 * @param key   Property key.
 	 * @param value Property value.
 	 */
-	void setProperty( @NotNull final String key, @Nullable final Object value );
+	void setProperty( @NotNull String key, @Nullable Object value );
 }

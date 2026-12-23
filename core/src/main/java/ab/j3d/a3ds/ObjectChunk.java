@@ -40,7 +40,7 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class ObjectChunk extends HierarchyChunk
+public class ObjectChunk extends HierarchyChunk
 {
 	/**
 	 * Name of object.
@@ -52,7 +52,7 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public ObjectChunk( final int id )
+	public ObjectChunk( int id )
 	{
 		super( id );
 		if ( Ab3dsFile.DEBUG ) System.out.println( "Found object: " + getHex( id ) );
@@ -63,7 +63,7 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @param   name	the name of the object.
 	 */
-	public ObjectChunk( final String name )
+	public ObjectChunk( String name )
 	{
 		super( EDIT_OBJECT );
 		this.name = name;
@@ -86,7 +86,7 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
@@ -116,7 +116,7 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG ) System.out.println( "Writing object : 4000" );

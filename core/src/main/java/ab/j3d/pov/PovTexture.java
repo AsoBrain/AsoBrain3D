@@ -82,84 +82,84 @@ extends PovObject
 	/**
 	 * Name of texture (for declaration).
 	 */
-	private String _name;
+	private String name;
 
 	/**
 	 * A free material.
 	 */
-	private String _free;
+	private String free;
 
 	/**
 	 * Indicates the texture has been declared, so when used we only have to
 	 * specify reference name.
 	 */
-	private boolean _declared;
+	private boolean declared;
 
 	/**
 	 * In case of RGB texture, the rgb value.
 	 */
-	private PovVector _rgb;
+	private PovVector rgb;
 
 	/**
 	 * In case of image map, name of the image file.
 	 */
-	private TextureMap _image;
+	private TextureMap image;
 
 	/**
 	 * Ambient reflectivity factor.
 	 */
-	private PovVector _ambient;
+	private PovVector ambient;
 
 	/**
 	 * Diffuse reflectivity factor.
 	 */
-	private double _diffuse;
+	private double diffuse;
 
 	/**
 	 * Specular reflectivity factor.
 	 */
-	private double _specular;
+	private double specular;
 
 	/**
 	 * Reflection factor parallel to surface normal.
 	 */
-	private PovVector _reflectionMin;
+	private PovVector reflectionMin;
 
 	/**
 	 * Reflection factor perpendicular to surface normal.
 	 */
-	private PovVector _reflectionMax;
+	private PovVector reflectionMax;
 
 	/**
 	 * Metallic texture flag.
 	 */
-	private boolean _metallic;
+	private boolean metallic;
 
 	/**
 	 * Specifies the amount of filtered transparency of a substance.
 	 */
-	private double _filter;
+	private double filter;
 
 	/**
 	 * Specifies the amount of non-filtered light that is transmitted through a
 	 * surface.
 	 */
-	private double _transmit;
+	private double transmit;
 
 	/**
 	 * Phong highlight amount.
 	 */
-	private double _phong;
+	private double phong;
 
 	/**
 	 * Phong highlight spot size.
 	 */
-	private double _phongSize;
+	private double phongSize;
 
 	/**
 	 * Scaling factor for texture image maps.
 	 */
-	private PovVector _scale;
+	private PovVector scale;
 
 	/**
 	 * Modified reference to a Texture. Currently only support rotation.
@@ -170,12 +170,12 @@ extends PovObject
 		/**
 		 * The texture that is referenced.
 		 */
-		private final PovTexture _reference;
+		private final PovTexture reference;
 
 		/**
 		 * The rotation of the texture.
 		 */
-		private final PovVector _rotation;
+		private final PovVector rotation;
 
 		/**
 		 * Construct reference to PovTexture instance.
@@ -183,16 +183,16 @@ extends PovObject
 		 * @param reference Referenced texture.
 		 * @param rotation  Rotation to be applied.
 		 */
-		public Reference( final PovTexture reference, final PovVector rotation )
+		public Reference( PovTexture reference, PovVector rotation )
 		{
-			super( getReferenceCode( reference._name, rotation ) );
+			super( getReferenceCode( reference.name, rotation ) );
 
-			_rotation = rotation;
-			_reference = reference;
+			this.rotation = rotation;
+			this.reference = reference;
 		}
 
 		@Override
-		public void write( final PovWriter out )
+		public void write( PovWriter out )
 		throws IOException
 		{
 			if ( isDeclared() )
@@ -204,12 +204,12 @@ extends PovObject
 			else
 			{
 				out.write( "texture { " );
-				out.write( _reference._name );
+				out.write( reference.name );
 
-				if ( _rotation != null )
+				if ( rotation != null )
 				{
 					out.write( " rotate " );
-					_rotation.write( out );
+					rotation.write( out );
 				}
 
 				out.write( " }" );
@@ -219,21 +219,19 @@ extends PovObject
 		@Override
 		public final boolean isDeclared()
 		{
-			return ( ( _rotation == null ) ? _reference.isDeclared() : super.isDeclared() );
+			return ( ( rotation == null ) ? reference.isDeclared() : super.isDeclared() );
 		}
 
 		@Override
-		public final void declare( final PovWriter out )
+		public final void declare( PovWriter out )
 		throws IOException
 		{
-			final PovTexture reference = _reference;
-
 			if ( !reference.isDeclared() )
 			{
 				reference.declare( out );
 			}
 
-			if ( _rotation != null )
+			if ( rotation != null )
 			{
 				out.write( "#declare " );
 				out.write( getName() );
@@ -244,7 +242,7 @@ extends PovObject
 				out.indentOut();
 			}
 
-			reference._declared = true;
+			reference.declared = true;
 		}
 	}
 
@@ -255,22 +253,22 @@ extends PovObject
 	 */
 	private PovTexture()
 	{
-		_name = null;
-		_free = null;
-		_declared = false;
-		_rgb = null;
-		_image = null;
-		_phong = 0.0;
-		_phongSize = 0.0;
-		_ambient = null;
-		_diffuse = 0.0;
-		_specular = 0.0;
-		_reflectionMin = null;
-		_reflectionMax = null;
-		_filter = 0.0;
-		_transmit = 0.0;
-		_scale = null;
-		_metallic = false;
+		name = null;
+		free = null;
+		declared = false;
+		rgb = null;
+		image = null;
+		phong = 0.0;
+		phongSize = 0.0;
+		ambient = null;
+		diffuse = 0.0;
+		specular = 0.0;
+		reflectionMin = null;
+		reflectionMax = null;
+		filter = 0.0;
+		transmit = 0.0;
+		scale = null;
+		metallic = false;
 	}
 
 	/**
@@ -280,10 +278,10 @@ extends PovObject
 	 *
 	 * @param name Name of the texture.
 	 */
-	protected PovTexture( final String name )
+	protected PovTexture( String name )
 	{
 		this();
-		_name = name;
+		this.name = name;
 	}
 
 	/**
@@ -294,11 +292,11 @@ extends PovObject
 	 * @param g    Green value of the color.
 	 * @param b    Blue value of the color.
 	 */
-	public PovTexture( final String name, final double r, final double g, final double b )
+	public PovTexture( String name, double r, double g, double b )
 	{
 		this();
-		_name = name;
-		_rgb = new PovVector( r, g, b );
+		this.name = name;
+		rgb = new PovVector( r, g, b );
 	}
 
 	/**
@@ -307,11 +305,11 @@ extends PovObject
 	 * @param name  Name of the texture.
 	 * @param image Image map to use.
 	 */
-	public PovTexture( final String name, final TextureMap image )
+	public PovTexture( String name, TextureMap image )
 	{
 		this();
-		_name = name;
-		_image = image;
+		this.name = name;
+		this.image = image;
 	}
 
 	/**
@@ -319,27 +317,27 @@ extends PovObject
 	 *
 	 * @param appearance {@link Appearance} to construct texture from.
 	 */
-	public PovTexture( final Appearance appearance )
+	public PovTexture( Appearance appearance )
 	{
 		this();
-		_name = getName( appearance );
+		name = getName( appearance );
 
-		final Color4 ambientColor = appearance.getAmbientColor();
-		final Color4 diffuseColor = appearance.getDiffuseColor();
-		final Color4 specularColor = appearance.getSpecularColor();
+		Color4 ambientColor = appearance.getAmbientColor();
+		Color4 diffuseColor = appearance.getDiffuseColor();
+		Color4 specularColor = appearance.getSpecularColor();
 
-		final int shininess = appearance.getShininess();
-		final CubeMap reflectionMap = appearance.getReflectionMap();
+		int shininess = appearance.getShininess();
+		CubeMap reflectionMap = appearance.getReflectionMap();
 
-		final double diffuseRed = Math.max( (double)diffuseColor.getRedFloat(), 0.001 );
-		final double diffuseGreen = Math.max( (double)diffuseColor.getGreenFloat(), 0.001 );
-		final double diffuseBlue = Math.max( (double)diffuseColor.getBlueFloat(), 0.001 );
-		final double ambientRed = (double)ambientColor.getRedFloat() / diffuseRed;
-		final double ambientGreen = (double)ambientColor.getGreenFloat() / diffuseGreen;
-		final double ambientBlue = (double)ambientColor.getBlueFloat() / diffuseBlue;
+		double diffuseRed = Math.max( (double)diffuseColor.getRedFloat(), 0.001 );
+		double diffuseGreen = Math.max( (double)diffuseColor.getGreenFloat(), 0.001 );
+		double diffuseBlue = Math.max( (double)diffuseColor.getBlueFloat(), 0.001 );
+		double ambientRed = (double)ambientColor.getRedFloat() / diffuseRed;
+		double ambientGreen = (double)ambientColor.getGreenFloat() / diffuseGreen;
+		double ambientBlue = (double)ambientColor.getBlueFloat() / diffuseBlue;
 
-		_rgb = new PovVector( diffuseRed, diffuseGreen, diffuseBlue );
-		_image = appearance.getColorMap();
+		rgb = new PovVector( diffuseRed, diffuseGreen, diffuseBlue );
+		image = appearance.getColorMap();
 		setAmbient( new PovVector( ambientRed, ambientGreen, ambientBlue ) );
 		setDiffuse( 1.0 );
 		setTransmit( (double)( 1.0f - diffuseColor.getAlphaFloat() ) );
@@ -348,17 +346,17 @@ extends PovObject
 
 		if ( reflectionMap != null )
 		{
-			final double min = (double)appearance.getReflectionMin();
-			final double max = (double)appearance.getReflectionMax();
+			double min = (double)appearance.getReflectionMin();
+			double max = (double)appearance.getReflectionMax();
 			if ( ( min > 0.0 ) || ( max > 0.0 ) )
 			{
-				final Color4 reflectionColor = appearance.getReflectionColor();
-				final double red = (double)reflectionColor.getRedFloat();
-				final double green = (double)reflectionColor.getGreenFloat();
-				final double blue = (double)reflectionColor.getBlueFloat();
+				Color4 reflectionColor = appearance.getReflectionColor();
+				double red = (double)reflectionColor.getRedFloat();
+				double green = (double)reflectionColor.getGreenFloat();
+				double blue = (double)reflectionColor.getBlueFloat();
 
-				final PovVector reflectionMin = new PovVector( min * red, min * green, min * blue );
-				final PovVector reflectionMax = new PovVector( max * red, max * green, max * blue );
+				var reflectionMin = new PovVector( min * red, min * green, min * blue );
+				var reflectionMax = new PovVector( max * red, max * green, max * blue );
 				setReflection( reflectionMin, reflectionMax );
 			}
 		}
@@ -372,7 +370,7 @@ extends PovObject
 	 * @return Texture name based on the given appearance.
 	 */
 	@NotNull
-	public static String getName( final Appearance appearance )
+	public static String getName( Appearance appearance )
 	{
 		return "APPEARANCE_" + Integer.toHexString( System.identityHashCode( appearance ) );
 	}
@@ -386,9 +384,9 @@ extends PovObject
 	 *
 	 * @return Name of texture with specified rotation if it is referenced.
 	 */
-	public static String getReferenceCode( final String parentCode, final PovVector rotation )
+	public static String getReferenceCode( String parentCode, PovVector rotation )
 	{
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append( parentCode );
 
 		if ( rotation == null )
@@ -397,9 +395,9 @@ extends PovObject
 		}
 		else
 		{
-			final int rx = (int)Math.round( rotation.getX() );
-			final int ry = (int)Math.round( rotation.getY() );
-			final int rz = (int)Math.round( rotation.getZ() );
+			int rx = (int)Math.round( rotation.getX() );
+			int ry = (int)Math.round( rotation.getY() );
+			int rz = (int)Math.round( rotation.getZ() );
 
 			sb.append( ( rx < 0 ) ? "_m" : "_" );
 			sb.append( ( rx < 0 ) ? -rx : rx );
@@ -419,9 +417,9 @@ extends PovObject
 	 *
 	 * @return Name of the texture for the specified code.
 	 */
-	public static String getTextureCode( final String code )
+	public static String getTextureCode( String code )
 	{
-		final String fixed = code.replaceAll( "[/\\-:]", "_" );
+		String fixed = code.replaceAll( "[/\\-:]", "_" );
 		return !code.startsWith( "TEX_" ) ? "TEX_" + fixed : fixed;
 	}
 
@@ -432,9 +430,9 @@ extends PovObject
 	 *
 	 * @return Name of the pigment for the specified code.
 	 */
-	public static String getPigmentCode( final String code )
+	public static String getPigmentCode( String code )
 	{
-		final String fixed = code.replaceAll( "[/\\-:]", "_" );
+		String fixed = code.replaceAll( "[/\\-:]", "_" );
 		return !code.startsWith( "PIG_" ) ? "PIG_" + fixed : fixed;
 	}
 
@@ -445,7 +443,7 @@ extends PovObject
 	 */
 	public final String getName()
 	{
-		return _name;
+		return name;
 	}
 
 	/**
@@ -455,7 +453,7 @@ extends PovObject
 	 */
 	public final PovVector getAmbient()
 	{
-		return _ambient;
+		return ambient;
 	}
 
 	/**
@@ -463,9 +461,9 @@ extends PovObject
 	 *
 	 * @param ambient Ambient reflectivity factor (<code>null</code> if absent).
 	 */
-	public final void setAmbient( final PovVector ambient )
+	public final void setAmbient( PovVector ambient )
 	{
-		_ambient = ambient;
+		this.ambient = ambient;
 	}
 
 	/**
@@ -473,7 +471,7 @@ extends PovObject
 	 *
 	 * @param ambient Ambient reflectivity factor.
 	 */
-	public final void setAmbient( final double ambient )
+	public final void setAmbient( double ambient )
 	{
 		setAmbient( ( ambient <= 0.0 ) ? null : new PovVector( ambient, ambient, ambient ) );
 	}
@@ -485,7 +483,7 @@ extends PovObject
 	 */
 	public final double getDiffuse()
 	{
-		return _diffuse;
+		return diffuse;
 	}
 
 	/**
@@ -493,9 +491,9 @@ extends PovObject
 	 *
 	 * @param diffuse Diffuse reflectivity factor.
 	 */
-	public final void setDiffuse( final double diffuse )
+	public final void setDiffuse( double diffuse )
 	{
-		_diffuse = diffuse;
+		this.diffuse = diffuse;
 	}
 
 	/**
@@ -505,7 +503,7 @@ extends PovObject
 	 */
 	public final double getSpecular()
 	{
-		return _specular;
+		return specular;
 	}
 
 	/**
@@ -516,9 +514,9 @@ extends PovObject
 	 *
 	 * @param specular Specular highlight reflectivity factor.
 	 */
-	public final void setSpecular( final double specular )
+	public final void setSpecular( double specular )
 	{
-		_specular = specular;
+		this.specular = specular;
 	}
 
 	/**
@@ -529,7 +527,7 @@ extends PovObject
 	 */
 	public PovVector getReflectionMin()
 	{
-		return _reflectionMin;
+		return reflectionMin;
 	}
 
 	/**
@@ -540,7 +538,7 @@ extends PovObject
 	 */
 	public PovVector getReflectionMax()
 	{
-		return _reflectionMax;
+		return reflectionMax;
 	}
 
 	/**
@@ -552,15 +550,15 @@ extends PovObject
 	 * @param reflectionMin Reflection factor parallel to surface normal.
 	 * @param reflectionMax Reflection factor perpendicular to surface normal.
 	 */
-	public final void setReflection( final PovVector reflectionMin, final PovVector reflectionMax )
+	public final void setReflection( PovVector reflectionMin, PovVector reflectionMax )
 	{
 		if ( ( reflectionMin == null ) != ( reflectionMax == null ) )
 		{
 			throw new NullPointerException( "arguments must either both or neither be null" );
 		}
 
-		_reflectionMin = reflectionMin;
-		_reflectionMax = reflectionMax;
+		this.reflectionMin = reflectionMin;
+		this.reflectionMax = reflectionMax;
 	}
 
 	/**
@@ -571,7 +569,7 @@ extends PovObject
 	 *
 	 * @param reflection Reflection factor.
 	 */
-	public final void setReflection( final double reflection )
+	public final void setReflection( double reflection )
 	{
 		if ( reflection == 0.0 )
 		{
@@ -579,7 +577,7 @@ extends PovObject
 		}
 		else
 		{
-			final PovVector vector = new PovVector( reflection, reflection, reflection );
+			var vector = new PovVector( reflection, reflection, reflection );
 			setReflection( vector, vector );
 		}
 	}
@@ -591,7 +589,7 @@ extends PovObject
 	 */
 	public final boolean isMetallic()
 	{
-		return _metallic;
+		return metallic;
 	}
 
 	/**
@@ -599,9 +597,9 @@ extends PovObject
 	 *
 	 * @param metallic Metallic texture flag.
 	 */
-	public final void setMetallic( final boolean metallic )
+	public final void setMetallic( boolean metallic )
 	{
-		_metallic = metallic;
+		this.metallic = metallic;
 	}
 
 	/**
@@ -611,7 +609,7 @@ extends PovObject
 	 */
 	public final double getFilter()
 	{
-		return _filter;
+		return filter;
 	}
 
 	/**
@@ -626,9 +624,9 @@ extends PovObject
 	 * @param filter Filtered transparency, typically between 0.0 (opaque) and 1.0
 	 *               (transparent).
 	 */
-	public final void setFilter( final double filter )
+	public final void setFilter( double filter )
 	{
-		_filter = filter;
+		this.filter = filter;
 	}
 
 	/**
@@ -639,7 +637,7 @@ extends PovObject
 	 */
 	public double getTransmit()
 	{
-		return _transmit;
+		return transmit;
 	}
 
 	/**
@@ -653,9 +651,9 @@ extends PovObject
 	 * @param transmit Amount of non-filtered light, typically between 0.0 (opaque)
 	 *                 and 1.0 (transparent).
 	 */
-	public void setTransmit( final double transmit )
+	public void setTransmit( double transmit )
 	{
-		_transmit = transmit;
+		this.transmit = transmit;
 	}
 
 	/**
@@ -665,7 +663,7 @@ extends PovObject
 	 */
 	public final double getPhong()
 	{
-		return _phong;
+		return phong;
 	}
 
 	/**
@@ -673,9 +671,9 @@ extends PovObject
 	 *
 	 * @param phong Phong highlight amount.
 	 */
-	public final void setPhong( final double phong )
+	public final void setPhong( double phong )
 	{
-		_phong = phong;
+		this.phong = phong;
 	}
 
 	/**
@@ -685,7 +683,7 @@ extends PovObject
 	 */
 	public final double getPhongSize()
 	{
-		return _phongSize;
+		return phongSize;
 	}
 
 	/**
@@ -693,9 +691,9 @@ extends PovObject
 	 *
 	 * @param phongSize Phong highlight spot size.
 	 */
-	public final void setPhongSize( final double phongSize )
+	public final void setPhongSize( double phongSize )
 	{
-		_phongSize = phongSize;
+		this.phongSize = phongSize;
 	}
 
 	/**
@@ -705,7 +703,7 @@ extends PovObject
 	 */
 	public final PovVector getScale()
 	{
-		return _scale;
+		return scale;
 	}
 
 	/**
@@ -713,9 +711,9 @@ extends PovObject
 	 *
 	 * @param scale Scaling factor for texture image maps.
 	 */
-	public final void setScale( final PovVector scale )
+	public final void setScale( PovVector scale )
 	{
-		_scale = scale;
+		this.scale = scale;
 	}
 
 	/**
@@ -727,7 +725,7 @@ extends PovObject
 	 */
 	public final boolean isWhite()
 	{
-		final PovVector rgb = _rgb;
+		PovVector rgb = this.rgb;
 		return ( ( rgb != null ) && ( rgb.getX() == 1.0 ) && ( rgb.getY() == 1.0 ) && ( rgb.getZ() == 1.0 ) );
 	}
 
@@ -740,12 +738,12 @@ extends PovObject
 	 *         has no extension.
 	 */
 	@Nullable
-	private String getImageType( @NotNull final File file )
+	private String getImageType( @NotNull File file )
 	{
 		String result = null;
 
-		final String filename = file.getName();
-		final int dot = filename.lastIndexOf( '.' );
+		String filename = file.getName();
+		int dot = filename.lastIndexOf( '.' );
 		if ( dot >= 0 )
 		{
 			result = filename.substring( dot + 1 );
@@ -765,7 +763,7 @@ extends PovObject
 	 */
 	public final boolean hasImageMap()
 	{
-		return ( _image != null );
+		return ( image != null );
 	}
 
 	/**
@@ -777,7 +775,7 @@ extends PovObject
 	 */
 	public boolean isDeclared()
 	{
-		return _declared;
+		return declared;
 	}
 
 	/**
@@ -785,7 +783,7 @@ extends PovObject
 	 */
 	public final void setDeclared()
 	{
-		_declared = true;
+		declared = true;
 	}
 
 	/**
@@ -798,15 +796,15 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void declare( final PovWriter out )
+	public void declare( PovWriter out )
 	throws IOException
 	{
 		out.write( "#declare " );
-		out.write( getTextureCode( _name ) );
+		out.write( getTextureCode( name ) );
 		out.write( " =" );
 		out.newLine();
 		out.indentIn();
-		_declared = true;
+		declared = true;
 		writeTexture( out );
 		out.indentOut();
 	}
@@ -821,23 +819,23 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void declarePigments( final PovWriter out )
+	public void declarePigments( PovWriter out )
 	throws IOException
 	{
 		out.write( "#declare " );
-		out.write( getPigmentCode( _name ) + "_RGB" );
+		out.write( getPigmentCode( name ) + "_RGB" );
 		out.write( " =" );
 		out.newLine();
 		out.indentIn();
-		_declared = true;
+		declared = true;
 		writeColorPigment( out );
 		out.indentOut();
 		out.write( "#declare " );
-		out.write( getPigmentCode( _name ) + "_IMG" );
+		out.write( getPigmentCode( name ) + "_IMG" );
 		out.write( " =" );
 		out.newLine();
 		out.indentIn();
-		_declared = true;
+		declared = true;
 		writeTexturePigment( out );
 		out.indentOut();
 	}
@@ -852,33 +850,33 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void declarePigmentMap( final PovWriter out )
+	public void declarePigmentMap( PovWriter out )
 	throws IOException
 	{
 		out.write( "#declare " );
-		out.write( getTextureCode( _name ) );
+		out.write( getTextureCode( name ) );
 		out.write( " =" );
 		out.newLine();
 		out.indentIn();
-		_declared = true;
+		declared = true;
 		writePigmentMap( out );
 		out.indentOut();
 	}
 
 	@Override
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 	throws IOException
 	{
 		if ( isDeclared() )
 		{
 			out.write( "texture { " );
-			out.write( getTextureCode( _name ) );
+			out.write( getTextureCode( name ) );
 			out.write( " }" );
 			out.newLine();
 		}
-		else if ( _free != null )
+		else if ( free != null )
 		{
-			out.writeln( _free );
+			out.writeln( free );
 		}
 		else
 		{
@@ -894,7 +892,7 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	private void writeTexture( final PovWriter out )
+	private void writeTexture( PovWriter out )
 	throws IOException
 	{
 		out.writeln( "texture" );
@@ -905,19 +903,19 @@ extends PovObject
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector rgb = _rgb;
+		PovVector rgb = this.rgb;
 
-		final TextureMap image = _image;
+		TextureMap image = this.image;
 		if ( image != null )
 		{
-			final TextureLibrary textureLibrary = out.getTextureLibrary();
-			final File imageFile = textureLibrary == null ? new File( image.getName() ) : textureLibrary.getFile( image );
+			TextureLibrary textureLibrary = out.getTextureLibrary();
+			File imageFile = textureLibrary == null ? new File( image.getName() ) : textureLibrary.getFile( image );
 			if ( imageFile == null )
 			{
 				throw new IOException( "Failed to resolve texture '" + image.getName() + "' to a local file." );
 			}
 
-			final String imageType = getImageType( imageFile );
+			String imageType = getImageType( imageFile );
 
 			out.write( "image_map" );
 			out.newLine();
@@ -935,8 +933,8 @@ extends PovObject
 			out.write( '"' );
 			out.newLine();
 
-			final double filter = getFilter();
-			final double transmit = getTransmit();
+			double filter = getFilter();
+			double transmit = getTransmit();
 
 			if ( filter != 0.0 )
 			{
@@ -962,7 +960,7 @@ extends PovObject
 			rgb.write( out );
 			out.newLine();
 
-			final double filter = getFilter();
+			double filter = getFilter();
 			if ( filter != 0.0 )
 			{
 				out.write( "filter     " );
@@ -970,7 +968,7 @@ extends PovObject
 				out.newLine();
 			}
 
-			final double transmit = getTransmit();
+			double transmit = getTransmit();
 			if ( transmit != 0.0 )
 			{
 				out.write( "transmit   " );
@@ -986,7 +984,7 @@ extends PovObject
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector ambient = getAmbient();
+		PovVector ambient = getAmbient();
 		if ( ambient != null )
 		{
 			out.write( "ambient    " );
@@ -1002,7 +1000,7 @@ extends PovObject
 			out.newLine();
 		}
 
-		final double diffuse = getDiffuse();
+		double diffuse = getDiffuse();
 		if ( diffuse > 0.0 )
 		{
 			out.write( "diffuse    " );
@@ -1017,7 +1015,7 @@ extends PovObject
 			out.indentOut();
 			out.writeln( "}" );
 
-			final PovVector scale = getScale();
+			PovVector scale = getScale();
 			if ( scale != null )
 			{
 				out.write( "scale " );
@@ -1049,13 +1047,13 @@ extends PovObject
 			out.indentIn();
 		}
 
-		final double phong = getPhong();
+		double phong = getPhong();
 		if ( phong > 0.0 )
 		{
 			out.write( "phong      " );
 			out.writeln( out.format( phong ) );
 
-			final double phongSize = getPhongSize();
+			double phongSize = getPhongSize();
 			if ( phongSize > 0.0 )
 			{
 				out.write( "phong_size " );
@@ -1063,21 +1061,21 @@ extends PovObject
 			}
 		}
 
-		final double specular = getSpecular();
+		double specular = getSpecular();
 		if ( specular > 0.0 )
 		{
 			out.write( "specular   " );
 			out.writeln( out.format( specular ) );
 		}
 
-		final boolean metallic = isMetallic();
+		boolean metallic = isMetallic();
 		if ( metallic )
 		{
 			out.writeln( "metallic" );
 		}
 
-		final PovVector reflectionMin = getReflectionMin();
-		final PovVector reflectionMax = getReflectionMax();
+		PovVector reflectionMin = getReflectionMin();
+		PovVector reflectionMax = getReflectionMax();
 		if ( ( reflectionMin != null ) && ( reflectionMax != null ) )
 		{
 			out.write( "reflection { " );
@@ -1090,7 +1088,7 @@ extends PovObject
 		out.indentOut();
 		out.writeln( "}" );
 
-		final PovVector scale = getScale();
+		PovVector scale = getScale();
 		if ( scale != null )
 		{
 			out.write( "scale " );
@@ -1110,7 +1108,7 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	private void writePigmentMap( final PovWriter out )
+	private void writePigmentMap( PovWriter out )
 	throws IOException
 	{
 		out.writeln( "texture" );
@@ -1126,7 +1124,7 @@ extends PovObject
 		out.writeln( "{" );
 		out.indentIn();
 
-		final String pigmentCode = getPigmentCode( _name );
+		String pigmentCode = getPigmentCode( name );
 		out.writeln( "[ 1.0 " + pigmentCode + "_RGB ]" );
 		out.writeln( "[ 1.0 " + pigmentCode + "_IMG ]" );
 
@@ -1140,7 +1138,7 @@ extends PovObject
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector ambient = getAmbient();
+		PovVector ambient = getAmbient();
 		if ( ambient != null )
 		{
 			out.write( "ambient    " );
@@ -1156,42 +1154,42 @@ extends PovObject
 			out.newLine();
 		}
 
-		final double diffuse = getDiffuse();
+		double diffuse = getDiffuse();
 		if ( diffuse > 0.0 )
 		{
 			out.write( "diffuse    " );
 			out.writeln( out.format( diffuse ) );
 		}
 
-		final double phong = getPhong();
+		double phong = getPhong();
 		if ( phong > 0.0 )
 		{
 			out.write( "phong      " );
 			out.writeln( out.format( phong ) );
 		}
 
-		final double phongSize = getPhongSize();
+		double phongSize = getPhongSize();
 		if ( phongSize > 0.0 )
 		{
 			out.write( "phong_size " );
 			out.writeln( out.format( phongSize ) );
 		}
 
-		final double specular = getSpecular();
+		double specular = getSpecular();
 		if ( specular > 0.0 )
 		{
 			out.write( "specular   " );
 			out.writeln( out.format( specular ) );
 		}
 
-		final boolean metallic = isMetallic();
+		boolean metallic = isMetallic();
 		if ( metallic )
 		{
 			out.writeln( "metallic" );
 		}
 
-		final PovVector reflectionMin = getReflectionMin();
-		final PovVector reflectionMax = getReflectionMax();
+		PovVector reflectionMin = getReflectionMin();
+		PovVector reflectionMax = getReflectionMax();
 		if ( ( reflectionMin != null ) && ( reflectionMax != null ) )
 		{
 			out.write( "reflection { " );
@@ -1204,7 +1202,7 @@ extends PovObject
 		out.indentOut();
 		out.writeln( "}" );
 
-		final PovVector scale = getScale();
+		PovVector scale = getScale();
 		if ( scale != null )
 		{
 			out.write( "scale " );
@@ -1225,24 +1223,24 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	private void writeTexturePigment( final PovWriter out )
+	private void writeTexturePigment( PovWriter out )
 	throws IOException
 	{
 		out.writeln( "pigment" );
 		out.writeln( "{" );
 		out.indentIn();
 
-		final TextureMap image = _image;
+		TextureMap image = this.image;
 		if ( image != null )
 		{
-			final TextureLibrary textureLibrary = out.getTextureLibrary();
-			final File imageFile = textureLibrary == null ? new File( image.getName() ) : textureLibrary.getFile( image );
+			TextureLibrary textureLibrary = out.getTextureLibrary();
+			File imageFile = textureLibrary == null ? new File( image.getName() ) : textureLibrary.getFile( image );
 			if ( imageFile == null )
 			{
 				throw new IOException( "Failed to resolve texture '" + image.getName() + "' to a local file." );
 			}
 
-			final String imageType = getImageType( imageFile );
+			String imageType = getImageType( imageFile );
 
 			out.write( "image_map  { " );
 			if ( imageType != null )
@@ -1255,7 +1253,7 @@ extends PovObject
 			out.write( "\" }" );
 			out.newLine();
 
-			final double filter = getFilter();
+			double filter = getFilter();
 			if ( filter != 0.0 )
 			{
 				out.write( "filter all " );
@@ -1263,7 +1261,7 @@ extends PovObject
 				out.newLine();
 			}
 
-			final double transmit = getTransmit();
+			double transmit = getTransmit();
 			if ( transmit != 0.0 )
 			{
 				out.write( "transmit all " );
@@ -1285,14 +1283,14 @@ extends PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	private void writeColorPigment( final PovWriter out )
+	private void writeColorPigment( PovWriter out )
 	throws IOException
 	{
 		out.writeln( "pigment" );
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector rgb = _rgb;
+		PovVector rgb = this.rgb;
 		if ( rgb != null )
 		{
 			out.write( "color rgb " );
@@ -1300,7 +1298,7 @@ extends PovObject
 			out.newLine();
 		}
 
-		final double filter = getFilter();
+		double filter = getFilter();
 		if ( filter != 0.0 )
 		{
 			out.write( "filter     " );
@@ -1308,7 +1306,7 @@ extends PovObject
 			out.newLine();
 		}
 
-		final double transmit = getTransmit();
+		double transmit = getTransmit();
 		if ( transmit != 0.0 )
 		{
 			out.write( "transmit   " );
@@ -1324,9 +1322,9 @@ extends PovObject
 	@Override
 	public int hashCode()
 	{
-		final int result;
+		int result;
 
-		String name = _name;
+		String name = this.name;
 		if ( name != null )
 		{
 			name = name.toUpperCase();
@@ -1341,14 +1339,14 @@ extends PovObject
 	}
 
 	@Override
-	public final boolean equals( final Object other )
+	public final boolean equals( Object other )
 	{
-		final boolean equals;
+		boolean equals;
 
 		if ( other instanceof PovTexture )
 		{
-			final PovTexture texture = (PovTexture)other;
-			equals = _name.equalsIgnoreCase( texture._name );
+			PovTexture texture = (PovTexture)other;
+			equals = name.equalsIgnoreCase( texture.name );
 		}
 		else
 		{

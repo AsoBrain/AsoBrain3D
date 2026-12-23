@@ -34,7 +34,7 @@ import ab.j3d.geom.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
-public final class Polyline2D
+public class Polyline2D
 {
 	/**
 	 * Type of poyline: unknown.
@@ -109,38 +109,38 @@ public final class Polyline2D
 	/**
 	 * Collection of control points that describe the polyline.
 	 */
-	private final List<PolyPoint2D> _points;
+	private final List<PolyPoint2D> points;
 
 	/**
 	 * Cache for line's type. This value will reset when points
 	 * are added/removed.
 	 */
-	private int _typeCache;
+	private int typeCache;
 
 	/**
 	 * Cache for line's bounds. This value will reset when points
 	 * are added/removed.
 	 */
-	private Rectangle2D _boundsCache;
+	private Rectangle2D boundsCache;
 
 	/**
 	 * Cache for enclosed rectangel of a convex shape.
 	 *
 	 * @see     #getEnclosedRectangle
 	 */
-	private Rectangle2D _encloseCache;
+	private Rectangle2D encloseCache;
 
 	/**
 	 * Constructor for polyline.
 	 *
 	 * @param   capacity    Capacity of polyline (number of control points).
 	 */
-	public Polyline2D( final int capacity )
+	public Polyline2D( int capacity )
 	{
-		_points       = new ArrayList<PolyPoint2D>( capacity );
-		_typeCache    = UNKNOWN;
-		_boundsCache  = null;
-		_encloseCache = null;
+		points       = new ArrayList<PolyPoint2D>( capacity );
+		typeCache    = UNKNOWN;
+		boundsCache  = null;
+		encloseCache = null;
 	}
 
 	/**
@@ -156,19 +156,19 @@ public final class Polyline2D
 	 *
 	 * @param   original    Polyline to clone.
 	 */
-	public Polyline2D( final Polyline2D original )
+	public Polyline2D( Polyline2D original )
 	{
-		final List<PolyPoint2D> originalPoints = original._points;
-		final int               pointCount     = originalPoints.size();
-		final List<PolyPoint2D> clonedPoints   = new ArrayList( pointCount );
+		List<PolyPoint2D> originalPoints = original.points;
+		int               pointCount     = originalPoints.size();
+		List<PolyPoint2D> clonedPoints   = new ArrayList( pointCount );
 
 		for ( int i = 0 ; i < pointCount ; i++ )
 			clonedPoints.add( new PolyPoint2D( originalPoints.get( i ) ) );
 
-		_points       = clonedPoints;
-		_typeCache    = original._typeCache;
-		_boundsCache  = original._boundsCache;
-		_encloseCache = original._encloseCache;
+		points       = clonedPoints;
+		typeCache    = original.typeCache;
+		boundsCache  = original.boundsCache;
+		encloseCache = original.encloseCache;
 	}
 
 	/**
@@ -193,9 +193,9 @@ public final class Polyline2D
 	 * @param   dx      Delta-X (may be 0).
 	 * @param   dy      Delta-Y (may be 0).
 	 */
-	public Polyline2D( final double dx , final double dy )
+	public Polyline2D( double dx , double dy )
 	{
-		_points = new ArrayList();
+		points = new ArrayList();
 
 		addStartPoint( 0.0 , 0.0 );
 		if ( dx != 0.0 )
@@ -219,17 +219,16 @@ public final class Polyline2D
 	 *
 	 * @param   original    Polyline to copy.
 	 */
-	public void copy( final Polyline2D original )
+	public void copy( Polyline2D original )
 	{
-		final List<PolyPoint2D> points = _points;
 		points.clear();
-		points.addAll( original._points ); // use this because there is no 'List.ensureCapacity()' or something
+		points.addAll( original.points ); // use this because there is no 'List.ensureCapacity()' or something
 		for ( int i = 0 ; i < points.size() ; i++ )
 			points.set( i , new PolyPoint2D( points.get( i ) ) );
 
-		_typeCache    = original._typeCache;
-		_boundsCache  = original._boundsCache;
-		_encloseCache = original._encloseCache;
+		typeCache    = original.typeCache;
+		boundsCache  = original.boundsCache;
+		encloseCache = original.encloseCache;
 	}
 
 
@@ -238,11 +237,11 @@ public final class Polyline2D
 	 */
 	public void clear()
 	{
-		_points.clear();
+		points.clear();
 
-		_typeCache    = UNKNOWN;
-		_boundsCache  = null;
-		_encloseCache = null;
+		typeCache    = UNKNOWN;
+		boundsCache  = null;
+		encloseCache = null;
 	}
 
 	/**
@@ -252,7 +251,7 @@ public final class Polyline2D
 	 * @param   y       Y coordinate of control point.
 	 * @param   bulge  Bulge factor (only meaningful for arc segments).
 	 */
-	private void addImpl( final double x , final double y , final double bulge )
+	private void addImpl( double x , double y , double bulge )
 	{
 		addImpl( new PolyPoint2D( x , y , bulge ) );
 	}
@@ -262,13 +261,13 @@ public final class Polyline2D
 	 *
 	 * @param   point   Control point.
 	 */
-	private void addImpl( final PolyPoint2D point )
+	private void addImpl( PolyPoint2D point )
 	{
-		_points.add( point );
+		points.add( point );
 
-		_typeCache    = UNKNOWN;
-		_boundsCache  = null;
-		_encloseCache = null;
+		typeCache    = UNKNOWN;
+		boundsCache  = null;
+		encloseCache = null;
 	}
 
 	/**
@@ -281,7 +280,7 @@ public final class Polyline2D
 	 * @see     #addArcSegmentWithAngle
 	 * @see     #addArcSegmentWithBulge
 	 */
-	public void addStartPoint( final double x , final double y )
+	public void addStartPoint( double x , double y )
 	{
 		if ( getPointCount() != 0 )
 			throw new IllegalStateException( "can't add second start point" );
@@ -299,7 +298,7 @@ public final class Polyline2D
 	 * @see     #addArcSegmentWithAngle
 	 * @see     #addArcSegmentWithBulge
 	 */
-	public void addLineSegment( final double endX , final double endY )
+	public void addLineSegment( double endX , double endY )
 	{
 		if ( getPointCount() == 0 )
 			throw new IllegalStateException( "can't add segment without start point" );
@@ -318,7 +317,7 @@ public final class Polyline2D
 	 * @see     #addLineSegment
 	 * @see     #addArcSegmentWithBulge
 	 */
-	public void addArcSegmentWithAngle( final double endX , final double endY , final double angle )
+	public void addArcSegmentWithAngle( double endX , double endY , double angle )
 	{
 		if ( angle == 0.0 )
 			throw new IllegalArgumentException( "angle can't be 0.0" );
@@ -337,7 +336,7 @@ public final class Polyline2D
 	 * @see     #addLineSegment
 	 * @see     #addArcSegmentWithAngle
 	 */
-	public void addArcSegmentWithBulge( final double endX , final double endY , final double bulge )
+	public void addArcSegmentWithBulge( double endX , double endY , double bulge )
 	{
 		if ( bulge == 0.0 )
 			throw new IllegalArgumentException( "bulge can't be 0.0" );
@@ -355,7 +354,7 @@ public final class Polyline2D
 	 *
 	 * @throws  NullPointerException if <code>point</code> is <code>null</code>.
 	 */
-	public void addCopyOf( final PolyPoint2D point )
+	public void addCopyOf( PolyPoint2D point )
 	{
 		addImpl( point.x , point.y , point.bulge );
 	}
@@ -365,19 +364,19 @@ public final class Polyline2D
 	 */
 	public void close()
 	{
-		final int pointCount = getPointCount();
+		int pointCount = getPointCount();
 		if ( pointCount > 2 )
 		{
-			final PolyPoint2D first = getPoint( 0 );
-			final PolyPoint2D last  = getPoint( pointCount - 1 );
+			PolyPoint2D first = getPoint( 0 );
+			PolyPoint2D last  = getPoint( pointCount - 1 );
 
 			if ( ( first.x != last.x ) || ( first.y != last.y ) )
 			{
 				addImpl( first.x , first.y , 0.0 );
 
-				_typeCache    = UNKNOWN;
-				_boundsCache  = null;
-				_encloseCache = null;
+				typeCache    = UNKNOWN;
+				boundsCache  = null;
+				encloseCache = null;
 			}
 		}
 	}
@@ -394,7 +393,7 @@ public final class Polyline2D
 	 *          the adjustment changes the structure of the polyline, e.g.
 	 *          number of segments).
 	 */
-	public boolean adjustSegment( final int startIndex , final double adjustment)
+	public boolean adjustSegment( int startIndex , double adjustment)
 	{
 		/*
 		 * Ignore 0-adjustments.
@@ -402,21 +401,21 @@ public final class Polyline2D
 		if ( adjustment < 0.001 && adjustment > -0.001 )
 			return true;
 
-		final boolean isClosed = isClosed();
+		boolean isClosed = isClosed();
 
 		/*
 		 * Determin prev/start/end/next index (ignore bad indices);
 		 */
-		final int maxIndex = getPointCount() - 1;
+		int maxIndex = getPointCount() - 1;
 		if ( startIndex < 0 || startIndex >= maxIndex )
 			return false;
 
-		final int endIndex = startIndex + 1;
+		int endIndex = startIndex + 1;
 
-		final PolyPoint2D prev  = ( startIndex > 0 ) ? getPoint( startIndex - 1 ) : isClosed ? getPoint( maxIndex - 1 ) : null;
-		final PolyPoint2D start = getPoint( startIndex );
-		final PolyPoint2D end   = getPoint( endIndex );
-		final PolyPoint2D next  = ( endIndex < maxIndex ) ? getPoint( endIndex + 1 ) : isClosed ? getPoint( 1 ) : null;
+		PolyPoint2D prev  = ( startIndex > 0 ) ? getPoint( startIndex - 1 ) : isClosed ? getPoint( maxIndex - 1 ) : null;
+		PolyPoint2D start = getPoint( startIndex );
+		PolyPoint2D end   = getPoint( endIndex );
+		PolyPoint2D next  = ( endIndex < maxIndex ) ? getPoint( endIndex + 1 ) : isClosed ? getPoint( 1 ) : null;
 
 		/*
 		 * Determine length and direction of segment (ignore 0-length segments).
@@ -427,13 +426,13 @@ public final class Polyline2D
 		if ( l < 0.001 )
 			return false;
 
-		final double baseDirX = x / l;
-		final double baseDirY = y / l;
+		double baseDirX = x / l;
+		double baseDirY = y / l;
 
 		/*
 		 * Adjust start point using the previous control point. Assume 90 degree angle if no such point exists.
 		 */
-		final PolyPoint2D newStart;
+		PolyPoint2D newStart;
 		if ( prev != null )
 		{
 			x = prev.x - start.x;
@@ -442,19 +441,19 @@ public final class Polyline2D
 			if ( l < 0.001 )
 				return false;
 
-			final double prevDirX = x / l;
-			final double prevDirY = y / l;
+			double prevDirX = x / l;
+			double prevDirY = y / l;
 
-			final double cos = prevDirX * baseDirX + prevDirY * baseDirY;
+			double cos = prevDirX * baseDirX + prevDirY * baseDirY;
 			if ( cos < -0.999 || cos > 0.999 )
 				return false;
 
-			final double sin = 1.0 - ( cos * cos );
+			double sin = 1.0 - ( cos * cos );
 			double hyp = Math.sqrt( ( adjustment * adjustment ) / sin  );
 			if ( hyp > l )
 				return false;
 
-			final double f = prevDirX * ( baseDirY + prevDirY ) - prevDirY * ( baseDirX + prevDirX );
+			double f = prevDirX * ( baseDirY + prevDirY ) - prevDirY * ( baseDirX + prevDirX );
 			if ( ( f < -0.001 ) ^ ( adjustment > 0.0 ) )
 				hyp = -hyp;
 
@@ -468,7 +467,7 @@ public final class Polyline2D
 		/*
 		 * Adjust end point using the next control point. Assume 90 degree angle if no such point exists.
 		 */
-		final PolyPoint2D newEnd;
+		PolyPoint2D newEnd;
 
 		if ( next != null )
 		{
@@ -478,19 +477,19 @@ public final class Polyline2D
 			if ( l < 0.001 )
 				return false;
 
-			final double nextDirX = x / l;
-			final double nextDirY = y / l;
+			double nextDirX = x / l;
+			double nextDirY = y / l;
 
-			final double cos = nextDirX * baseDirX + nextDirY * baseDirY;
+			double cos = nextDirX * baseDirX + nextDirY * baseDirY;
 			if ( cos < -0.999 || cos > 0.999 )
 				return false;
 
-			final double sin = 1.0 - ( cos * cos );
+			double sin = 1.0 - ( cos * cos );
 			double hyp = Math.sqrt( ( adjustment * adjustment ) / sin  );
 			if ( hyp > l )
 				return false;
 
-			final double f = nextDirX * ( baseDirY + nextDirY ) - nextDirY * ( baseDirX + nextDirX );
+			double f = nextDirX * ( baseDirY + nextDirY ) - nextDirY * ( baseDirX + nextDirX );
 			if ( ( f < -0.001 ) ^ ( adjustment > 0.0 ) )
 				hyp = -hyp;
 
@@ -504,12 +503,12 @@ public final class Polyline2D
 		/*
 		 * Set new start and end of polyline segement (clear cached properties).
 		 */
-		_points.set(  startIndex , newStart );
-		_points.set( endIndex , newEnd );
+		points.set(  startIndex , newStart );
+		points.set( endIndex , newEnd );
 
-		_typeCache = UNKNOWN;
-		_boundsCache = null;
-		_encloseCache = null;
+		typeCache = UNKNOWN;
+		boundsCache = null;
+		encloseCache = null;
 
 		/*
 		 * If the polyline was closed, make sure the first and last control point are synchronized.
@@ -517,10 +516,10 @@ public final class Polyline2D
 		if ( isClosed )
 		{
 			if ( startIndex == 0 )
-				_points.set( maxIndex , newStart );
+				points.set( maxIndex , newStart );
 
 			if ( endIndex == maxIndex )
-				_points.set( 0 , newEnd );
+				points.set( 0 , newEnd );
 		}
 
 		return true;
@@ -540,7 +539,7 @@ public final class Polyline2D
 	 *          extruded surface can be constructed (invalid segment, segment is not
 	 *          straight, ....).
 	 */
-	public Matrix3D extrudeSurface( final int index )
+	public Matrix3D extrudeSurface( int index )
 	{
 		Matrix3D result = null;
 
@@ -549,8 +548,8 @@ public final class Polyline2D
 		 */
 		if ( ( index >= 0 ) && ( index < getPointCount() - 1 ) )
 		{
-			final PolyPoint2D p1 = getPoint( index );
-			final PolyPoint2D p2 = getPoint( index + 1 );
+			PolyPoint2D p1 = getPoint( index );
+			PolyPoint2D p2 = getPoint( index + 1 );
 
 			/*
 			 * @FIXME should check here if the segment is straight.
@@ -562,7 +561,7 @@ public final class Polyline2D
 			double dirX = p2.x - p1.x;
 			double dirY = p2.y - p1.y;
 
-			final double l = Math.sqrt( dirX * dirX + dirY * dirY );
+			double l = Math.sqrt( dirX * dirX + dirY * dirY );
 			if ( l > 0.0 )
 			{
 				dirX /= l;
@@ -592,7 +591,7 @@ public final class Polyline2D
 	 */
 	public Rectangle2D getBounds()
 	{
-		Rectangle2D result = _boundsCache;
+		Rectangle2D result = boundsCache;
 		if ( result == null )
 		{
 			int pointIndex = getPointCount();
@@ -605,7 +604,7 @@ public final class Polyline2D
 
 				while ( --pointIndex >= 0 )
 				{
-					final PolyPoint2D p = getPoint( pointIndex );
+					PolyPoint2D p = getPoint( pointIndex );
 
 					if ( p.x < minX )
 					{
@@ -629,7 +628,7 @@ public final class Polyline2D
 				}
 
 				result = new Rectangle2D.Double( minX , minY , maxX - minX , maxY - minY );
-				_boundsCache = result;
+				boundsCache = result;
 			}
 		}
 
@@ -643,7 +642,7 @@ public final class Polyline2D
 	 */
 	public double getWidth()
 	{
-		final Rectangle2D bounds = getBounds();
+		Rectangle2D bounds = getBounds();
 		return ( bounds == null ) ? 0.0 : bounds.getWidth();
 	}
 
@@ -654,7 +653,7 @@ public final class Polyline2D
 	 */
 	public double getHeight()
 	{
-		final Rectangle2D bounds = getBounds();
+		Rectangle2D bounds = getBounds();
 		return ( bounds == null ) ? 0.0 : bounds.getHeight();
 	}
 
@@ -678,13 +677,13 @@ public final class Polyline2D
 		if ( getType() != CONVEX )
 			throw new RuntimeException( "Polyline2D.getEnclosedRectangle() is for convex shapes only!" );
 
-		Rectangle2D result = _encloseCache;
+		Rectangle2D result = encloseCache;
 		if ( result == null )
 		{
 			/*
 			 * Get bounds.
 			 */
-			final Rectangle2D bounds = getBounds();
+			Rectangle2D bounds = getBounds();
 			if ( bounds != null )
 			{
 				/*
@@ -698,8 +697,8 @@ public final class Polyline2D
 				/*
 				 * Amount to move when line is not in shape.
 				 */
-				final double horizontalStep = ( maxX - minX ) / 30.0;
-				final double verticalStep = ( maxY - minY ) / 30.0;
+				double horizontalStep = ( maxX - minX ) / 30.0;
+				double verticalStep = ( maxY - minY ) / 30.0;
 
 				/*
 				 * The four outer points and wether they are intersecting with convex.
@@ -767,7 +766,7 @@ public final class Polyline2D
 				}
 
 				result = new Rectangle2D.Double( minX , minY , maxX - minX , maxY - minY );
-				_encloseCache = result;
+				encloseCache = result;
 			}
 		}
 
@@ -785,9 +784,9 @@ public final class Polyline2D
 	 * @return  Shape describing the intersecting shape;
 	 *          <code>null</code> if no intersection was found.
 	 */
-	public Polyline2D getIntersection( final Polyline2D other )
+	public Polyline2D getIntersection( Polyline2D other )
 	{
-		final Polyline2D result;
+		Polyline2D result;
 
 		if ( other == null )
 		{
@@ -826,16 +825,16 @@ public final class Polyline2D
 
 						case PATH:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionPath_Line( other , getPoint( 0 ) , getPoint( 1 ) ) : null;
 							}
 							break;
 
 						case CONVEX:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionConvex_Line( other , this ) : null;
 							}
 							break;
@@ -858,24 +857,24 @@ public final class Polyline2D
 
 						case LINE:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionPath_Line( this , other.getPoint( 0 ) , other.getPoint( 1 ) ) : null;
 							}
 							break;
 
 						case CONVEX:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionConvex_Path( other , this ) : null;
 							}
 							break;
 
 						case PATH:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionPath_Path( this , other ) : null;
 							}
 							break;
@@ -898,24 +897,24 @@ public final class Polyline2D
 
 						case LINE:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionConvex_Line( this , other ) : null;
 							}
 							break;
 
 						case CONVEX:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionConvex_Convex( this , other ) : null;
 							}
 							break;
 
 						case PATH:
 							{
-								final Rectangle2D thisBounds  = getBounds();
-								final Rectangle2D otherBounds = other.getBounds();
+								Rectangle2D thisBounds  = getBounds();
+								Rectangle2D otherBounds = other.getBounds();
 								result = isIntersectingRectangleRectangle( thisBounds , otherBounds ) ? getIntersectionConvex_Path( this , other ) : null;
 							}
 							break;
@@ -933,16 +932,16 @@ public final class Polyline2D
 		return result;
 	}
 
-	public boolean contains( final PolyPoint2D point )
+	public boolean contains( PolyPoint2D point )
 	{
 		return contains( point.x , point.y );
 	}
 
-	public boolean contains( final double x , final double y )
+	public boolean contains( double x , double y )
 	{
-		final boolean result;
+		boolean result;
 
-		final int type = getType();
+		int type = getType();
 		switch ( type )
 		{
 			case VOID :
@@ -950,7 +949,7 @@ public final class Polyline2D
 				break;
 
 			case POINT  :
-				final PolyPoint2D other = getPoint( 0 );
+				PolyPoint2D other = getPoint( 0 );
 				result = ( x == other.x ) && ( y == other.y );
 				break;
 
@@ -1024,19 +1023,19 @@ public final class Polyline2D
 	 *
 	 * @return  the intersecting area of the two convex polylines.
 	 */
-	private static Polyline2D getIntersectionConvex_Convex( final Polyline2D convex1 , final Polyline2D convex2 )
+	private static Polyline2D getIntersectionConvex_Convex( Polyline2D convex1 , Polyline2D convex2 )
 	{
-		final int INSIDE  = -1;
-		final int UNKNOWN = 0;
-		final int OUTSIDE = 1;
+		int INSIDE  = -1;
+		int UNKNOWN = 0;
+		int OUTSIDE = 1;
 
 		/*
 		 * This is where we gather the intersecting segments.
 		 * After this is done we only have to sort them and
 		 * create a new polyline.
 		 */
-		final PolyPoint2D[] collect1 = new PolyPoint2D[ 2 * convex1.getPointCount() ];
-		final PolyPoint2D[] collect2 = new PolyPoint2D[ 2 * convex2.getPointCount() ];
+		PolyPoint2D[] collect1 = new PolyPoint2D[ 2 * convex1.getPointCount() ];
+		PolyPoint2D[] collect2 = new PolyPoint2D[ 2 * convex2.getPointCount() ];
 		int collect1Pos = 0;
 		int collect2Pos = 0;
 
@@ -1063,8 +1062,8 @@ public final class Polyline2D
 		for ( int x = 0 ; x < 2 ; x++ ) // loop twice
 		{
 			//System.out.println( "------- X = " + x );
-			final Polyline2D poly1 = ( x == 0 ) ? convex1 : convex2;
-			final Polyline2D poly2 = ( x == 1 ) ? convex1 : convex2;
+			Polyline2D poly1 = ( x == 0 ) ? convex1 : convex2;
+			Polyline2D poly2 = ( x == 1 ) ? convex1 : convex2;
 
 			/*
 			 * Gather all line peaces of convex1 that intersect with convex2.
@@ -1158,7 +1157,7 @@ public final class Polyline2D
 				{
 					if ( PolyPoint2D.getLength( this1 , sect2 ) < PolyPoint2D.getLength( this1 , sect1 ) )
 					{
-						final PolyPoint2D temp = sect1;
+						PolyPoint2D temp = sect1;
 						sect1 = sect2; sect2 = temp;
 					}
 				}
@@ -1264,8 +1263,8 @@ public final class Polyline2D
 			}
 		}
 
-		final int collect1Count = collect1Pos / 2;
-		final int collect2Count = collect2Pos / 2;
+		int collect1Count = collect1Pos / 2;
+		int collect2Count = collect2Pos / 2;
 
 		//System.out.println( "Collect1 : " );
 		//for ( i = 0 ; i < collect1Count ; i++ )
@@ -1280,7 +1279,7 @@ public final class Polyline2D
 		 * place the segments in order, then we have the intersection.
 		 * Walk true all segments to position them head to tail.
 		 */
-		final Polyline2D result = new Polyline2D();
+		var result = new Polyline2D();
 
 		if ( collect1Count < 2 && collect2Count < 2 )
 		{
@@ -1293,10 +1292,10 @@ public final class Polyline2D
 
 		if ( true )
 		{
-			final List<Polyline2D> segments = new ArrayList<Polyline2D>( collect1Count + collect2Count );
+			List<Polyline2D> segments = new ArrayList<Polyline2D>( collect1Count + collect2Count );
 			for ( i = 0 ; i < collect1Count ; i++ )
 			{
-				final Polyline2D add = new Polyline2D();
+				var add = new Polyline2D();
 				add.addImpl( collect1[ i * 2 ] );
 
 				if ( collect1[ i * 2 + 1 ] != null )
@@ -1307,7 +1306,7 @@ public final class Polyline2D
 
 			for ( i = 0 ; i < collect2Count ; i++ )
 			{
-				final Polyline2D add = new Polyline2D();
+				var add = new Polyline2D();
 				add.addImpl( collect2[ i * 2 ] );
 
 				if ( collect2[ i * 2 + 1 ] != null )
@@ -1457,12 +1456,12 @@ public final class Polyline2D
 	 *
 	 * @return  PolyLine2D describing the intersection between the two.
 	 */
-	private static Polyline2D getIntersectionConvex_Line( final Polyline2D convex , final Polyline2D line )
+	private static Polyline2D getIntersectionConvex_Line( Polyline2D convex , Polyline2D line )
 	{
-		final PolyPoint2D p1 = line.getPoint( 0 );
-		final PolyPoint2D p2 = line.getPoint( 1 );
-		final boolean p1Inside = isIntersectingConvex_Point( convex , p1 );
-		final boolean p2Inside = isIntersectingConvex_Point( convex , p2 );
+		PolyPoint2D p1 = line.getPoint( 0 );
+		PolyPoint2D p2 = line.getPoint( 1 );
+		boolean p1Inside = isIntersectingConvex_Point( convex , p1 );
+		boolean p2Inside = isIntersectingConvex_Point( convex , p2 );
 
 		/*
 		 * If both points are inside, intersection is line.
@@ -1473,7 +1472,7 @@ public final class Polyline2D
 		/*
 		 * All found intersection points.
 		 */
-		final PolyPoint2D[] iPoints = new PolyPoint2D[ convex.getPointCount() ];
+		PolyPoint2D[] iPoints = new PolyPoint2D[ convex.getPointCount() ];
 		int iPointCount = 0;
 
 		PolyPoint2D[] sect = new PolyPoint2D[2];
@@ -1507,7 +1506,7 @@ public final class Polyline2D
 		/*
 		 * No intersection.
 		 */
-		final Polyline2D result;
+		Polyline2D result;
 
 		if ( iPointCount == 0 )
 		{
@@ -1531,7 +1530,7 @@ public final class Polyline2D
 		 */
 		if ( iPointCount == 1 || ( iPointCount == 2 && iPoints[0].almostEquals( iPoints[1] ) ) )
 		{
-			final PolyPoint2D intersection = iPoints[0];
+			PolyPoint2D intersection = iPoints[0];
 
 			if ( p1Inside && !p1.almostEquals( intersection ) )
 				result.addCopyOf( p1 );
@@ -1572,8 +1571,8 @@ public final class Polyline2D
 		for ( i = 1 ; i < iPointCount ; i++ )
 		{
 			p = iPoints[i];
-			final double p1Length = PolyPoint2D.getLength( p , p1 );
-			final double p2Length = PolyPoint2D.getLength( p , p2 );
+			double p1Length = PolyPoint2D.getLength( p , p1 );
+			double p2Length = PolyPoint2D.getLength( p , p2 );
 			if ( p1Length < p1CloseLength )
 			{
 				p1Close = p;
@@ -1621,13 +1620,13 @@ public final class Polyline2D
 	 *
 	 * @see     #getIntersectionConvex_Convex
 	 */
-	private static Polyline2D getIntersectionConvex_Path( final Polyline2D convex , final Polyline2D path )
+	private static Polyline2D getIntersectionConvex_Path( Polyline2D convex , Polyline2D path )
 	{
-		final int INSIDE  = -1;
-		final int UNKNOWN =  0;
-		final int OUTSIDE =  1;
+		int INSIDE  = -1;
+		int UNKNOWN =  0;
+		int OUTSIDE =  1;
 
-		final Polyline2D result = new Polyline2D();
+		var result = new Polyline2D();
 
 		/*
 		 * Helpers
@@ -1639,7 +1638,7 @@ public final class Polyline2D
 		/*
 		 * Gather all line peaces of the path that intersect with the convex.
 		 */
-		final int pathLength = path.getPointCount();
+		int pathLength = path.getPointCount();
 		int ni =0;
 		int nj;
 
@@ -1676,7 +1675,7 @@ public final class Polyline2D
 			result.addStartPoint( l1.x , l1.y );
 		}
 
-		final int convexPathLength = convex.getPointCount();
+		int convexPathLength = convex.getPointCount();
 
 		while ( ni < pathLength )
 		{
@@ -1845,11 +1844,11 @@ public final class Polyline2D
 	 *
 	 * @return  Polyline describing the intersection.
 	 */
-	private static Polyline2D getIntersectionLine_Line( final PolyPoint2D p1 , final PolyPoint2D p2 , final PolyPoint2D p3 , final PolyPoint2D p4 )
+	private static Polyline2D getIntersectionLine_Line( PolyPoint2D p1 , PolyPoint2D p2 , PolyPoint2D p3 , PolyPoint2D p4 )
 	{
-		final Polyline2D result;
+		Polyline2D result;
 
-		final Vector2D[] intersection = GeometryTools.getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
+		Vector2D[] intersection = GeometryTools.getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
 		if ( intersection != null )
 		{
 			result = new Polyline2D( intersection.length );
@@ -1880,11 +1879,11 @@ public final class Polyline2D
 	 * @return  Array of points describing the intersection between the two
 	 *          (can be 0..2 points).
 	 */
-	public static PolyPoint2D[] getIntersectionLine_Line( final PolyPoint2D p1 , final PolyPoint2D p2 , final PolyPoint2D p3 , final PolyPoint2D p4 , PolyPoint2D[] cache )
+	public static PolyPoint2D[] getIntersectionLine_Line( PolyPoint2D p1 , PolyPoint2D p2 , PolyPoint2D p3 , PolyPoint2D p4 , PolyPoint2D[] cache )
 	{
-		final PolyPoint2D[] result;
+		PolyPoint2D[] result;
 
-		final Vector2D[] intersection = GeometryTools.getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
+		Vector2D[] intersection = GeometryTools.getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
 		if ( intersection != null )
 		{
 			result = ( ( cache != null ) && ( cache.length == 2 ) ) ? cache : new PolyPoint2D[ 2 ];
@@ -1910,14 +1909,14 @@ public final class Polyline2D
 	 *
 	 * @return  Polyline describing the intersection.
 	 */
-	private static Polyline2D getIntersectionPath_Line( final Polyline2D path , final PolyPoint2D p1 , final PolyPoint2D p2 )
+	private static Polyline2D getIntersectionPath_Line( Polyline2D path , PolyPoint2D p1 , PolyPoint2D p2 )
 	{
 		/*
 		 * First gather all intersecting points and lines.
 		 */
-		final Polyline2D[] iPoints = new Polyline2D[ path.getPointCount() ];
+		Polyline2D[] iPoints = new Polyline2D[ path.getPointCount() ];
 		int iPointCount = 0;
-		final Polyline2D[]  iLines = new Polyline2D[ path.getPointCount() ];
+		Polyline2D[]  iLines = new Polyline2D[ path.getPointCount() ];
 		int iLineCount = 0;
 		Polyline2D sect;
 
@@ -2013,12 +2012,12 @@ public final class Polyline2D
 	 *
 	 * @return  Polyline describing the intersection.
 	 */
-	private static Polyline2D getIntersectionPath_Path( final Polyline2D path1 , final Polyline2D path2 )
+	private static Polyline2D getIntersectionPath_Path( Polyline2D path1 , Polyline2D path2 )
 	{
 		/*
 		 * First gather all intersecting points and lines.
 		 */
-		final List<Polyline2D> segments = new ArrayList( path1.getPointCount() + path2.getPointCount() );
+		List<Polyline2D> segments = new ArrayList( path1.getPointCount() + path2.getPointCount() );
 		Polyline2D sect;
 
 		int i = path1.getPointCount();
@@ -2064,9 +2063,9 @@ public final class Polyline2D
 	 * @return  Length of segment, or -1 if the length of the specified segment can not
 	 *          be determined (invalid index).
 	 */
-	public double getLength( final int index )
+	public double getLength( int index )
 	{
-		final double result;
+		double result;
 
 		if ( ( ( index < 0 ) || ( index >= getPointCount() - 1 ) ) )
 		{
@@ -2074,8 +2073,8 @@ public final class Polyline2D
 		}
 		else
 		{
-			final PolyPoint2D p1 = getPoint( index );
-			final PolyPoint2D p2 = getPoint( index + 1 );
+			PolyPoint2D p1 = getPoint( index );
+			PolyPoint2D p2 = getPoint( index + 1 );
 
 			result = PolyPoint2D.getLength( p1 , p2 );
 		}
@@ -2090,9 +2089,9 @@ public final class Polyline2D
 	 *
 	 * @return  PolyPoint2D instance at specified index.
 	 */
-	public PolyPoint2D getPoint( final int index )
+	public PolyPoint2D getPoint( int index )
 	{
-		return (PolyPoint2D)_points.get( index );
+		return (PolyPoint2D)points.get( index );
 	}
 
 	/**
@@ -2102,7 +2101,7 @@ public final class Polyline2D
 	 */
 	public int getPointCount()
 	{
-		return _points.size();
+		return points.size();
 	}
 
 	/**
@@ -2113,35 +2112,35 @@ public final class Polyline2D
 	 */
 	public int getType()
 	{
-		if ( _typeCache == UNKNOWN )
+		if ( typeCache == UNKNOWN )
 		{
 			/*
 			 * If we have no control points, it's the void.
 			 */
 			if ( getPointCount() < 1 )
-				_typeCache = VOID;
+				typeCache = VOID;
 
 			/*
 			 * Single control point => point
 			 */
 			else if ( getPointCount() == 1 )
-				_typeCache = POINT;
+				typeCache = POINT;
 
 			/*
 			 * Two control points => line.
 			 */
 			else if ( getPointCount() == 2 )
-				_typeCache = LINE;
+				typeCache = LINE;
 
 			else
 			{
 				/*
 				 * All points at same coordinates => point
 				 */
-				final PolyPoint2D first    = getPoint( 0 );
-				final double      x        = first.x;
-				final double      y        = first.y;
-				final boolean     isClosed = isClosed();
+				PolyPoint2D first    = getPoint( 0 );
+				double      x        = first.x;
+				double      y        = first.y;
+				boolean     isClosed = isClosed();
 
 				boolean isPoint        = true;
 				boolean hasOrientation = false;
@@ -2149,9 +2148,9 @@ public final class Polyline2D
 
 				for ( int i = 1 ; i < getPointCount() ; i++ )
 				{
-					final PolyPoint2D previous = getPoint( i - 1 );
-					final PolyPoint2D current  = getPoint( i );
-					final PolyPoint2D next     = getPoint( ( i + 1 ) % getPointCount() );
+					PolyPoint2D previous = getPoint( i - 1 );
+					PolyPoint2D current  = getPoint( i );
+					PolyPoint2D next     = getPoint( ( i + 1 ) % getPointCount() );
 
 					/*
 					 * Point detection
@@ -2165,13 +2164,13 @@ public final class Polyline2D
 					 */
 					if ( isClosed )
 					{
-						final double f = ( current.x - previous.x ) * ( next.y - previous.y ) - ( current.y - previous.y ) * ( next.x - previous.x );
+						double f = ( current.x - previous.x ) * ( next.y - previous.y ) - ( current.y - previous.y ) * ( next.x - previous.x );
 
 						if ( f > 0 ) /* left orientation */
 						{
 							if ( hasOrientation && !isLeftOriented )
 							{
-								_typeCache = CONCAVE;
+								typeCache = CONCAVE;
 								break;
 							}
 
@@ -2182,7 +2181,7 @@ public final class Polyline2D
 						{
 							if ( hasOrientation && isLeftOriented )
 							{
-								_typeCache = CONCAVE;
+								typeCache = CONCAVE;
 								break;
 							}
 
@@ -2193,13 +2192,13 @@ public final class Polyline2D
 					}
 				}
 
-				if ( _typeCache == UNKNOWN )
+				if ( typeCache == UNKNOWN )
 				{
 					/*
 					 * If all control points are at the same coordinates, the result is a point.
 					 */
 					if ( isPoint )
-						_typeCache = POINT;
+						typeCache = POINT;
 
 					/*
 					 * If we found an orientation (only possible if the polyline is closed),
@@ -2207,18 +2206,18 @@ public final class Polyline2D
 					 * loop above immediately.
 					 */
 					else if ( hasOrientation )
-						_typeCache = CONVEX;
+						typeCache = CONVEX;
 
 					/*
 					 * We have no better clue, so it should be a path.
 					 */
 					else
-						_typeCache = PATH;
+						typeCache = PATH;
 				}
 			}
 		}
 
-		return _typeCache;
+		return typeCache;
 	}
 
 	/**
@@ -2229,7 +2228,7 @@ public final class Polyline2D
 	 * @return  <code>true</code> if the transformation has effect on 2D polylines;
 	 *          <code>false</code> otherwise.
 	 */
-	private static boolean hasEffect( final Matrix3D xform )
+	private static boolean hasEffect( Matrix3D xform )
 	{
 		return ( xform != null )
 		    && ( ( xform.xx != 1.0 ) || ( xform.xy != 0.0 ) || ( xform.xo != 0.0 )
@@ -2246,7 +2245,7 @@ public final class Polyline2D
 	 */
 	public boolean isClosed()
 	{
-		final boolean result;
+		boolean result;
 
 		if ( getPointCount() < 2 )
 		{
@@ -2254,8 +2253,8 @@ public final class Polyline2D
 		}
 		else
 		{
-			final PolyPoint2D first = getPoint( 0 );
-			final PolyPoint2D last  = getPoint( getPointCount() - 1 );
+			PolyPoint2D first = getPoint( 0 );
+			PolyPoint2D last  = getPoint( getPointCount() - 1 );
 
 			result = ( first == last ) || first.equals( last );
 		}
@@ -2271,7 +2270,7 @@ public final class Polyline2D
 	 * @return  <code>true</code> if shapes are intersecting;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean isIntersecting( final Polyline2D other )
+	public boolean isIntersecting( Polyline2D other )
 	{
 		boolean result = false;
 
@@ -2281,10 +2280,10 @@ public final class Polyline2D
 		}
 		else if ( other != null )
 		{
-			final int myType = getType();
+			int myType = getType();
 			if ( myType != VOID )
 			{
-				final int otherType = other.getType();
+				int otherType = other.getType();
 				if ( otherType != VOID )
 				{
 					if ( isIntersectingRectangleRectangle( getBounds() , other.getBounds() ) ) // Check bounding box.
@@ -2331,7 +2330,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingConvex_Convex( final Polyline2D convex1 , final Polyline2D convex2 )
+	private static boolean isIntersectingConvex_Convex( Polyline2D convex1 , Polyline2D convex2 )
 	{
 		/*
 		 * First check if a point on convex1 is inside convex2
@@ -2360,7 +2359,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingConvex_Line( final Polyline2D convex , final Polyline2D line )
+	private static boolean isIntersectingConvex_Line( Polyline2D convex , Polyline2D line )
 	{
 		if ( isIntersectingConvex_Point( convex , line.getPoint( 0 ) ) )
 			return true;
@@ -2380,7 +2379,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingConvex_Path( final Polyline2D convex , final Polyline2D path )
+	private static boolean isIntersectingConvex_Path( Polyline2D convex , Polyline2D path )
 	{
 		/*
 		 * First check if a point on the path is inside the convex
@@ -2410,7 +2409,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingConvex_Point( final Polyline2D convex , final PolyPoint2D point )
+	private static boolean isIntersectingConvex_Point( Polyline2D convex , PolyPoint2D point )
 	{
 		PolyPoint2D p;
 		double x1;
@@ -2420,8 +2419,8 @@ public final class Polyline2D
 
 		int i = convex.getPointCount();
 
-		final double px = point.x;
-		final double py = point.y;
+		double px = point.x;
+		double py = point.y;
 		p  = convex.getPoint( --i );
 		x2 = p.x;
 		y2 = p.y;
@@ -2435,7 +2434,7 @@ public final class Polyline2D
 			x1 = x2; x2 = p.x;
 			y1 = y2; y2 = p.y;
 
-			final double f = ( x2 - x1 ) * ( py - y1 ) - ( y2 - y1 ) * ( px - x1 );
+			double f = ( x2 - x1 ) * ( py - y1 ) - ( y2 - y1 ) * ( px - x1 );
 
 			if ( f > 0 ) /* point is on left side */
 			{
@@ -2462,7 +2461,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingLine_Line( final Polyline2D line1 , final Polyline2D line2 )
+	private static boolean isIntersectingLine_Line( Polyline2D line1 , Polyline2D line2 )
 	{
 		return isIntersectingLine_Line( line1.getPoint( 0 ) , line1.getPoint( 1 ) , line2.getPoint( 0 ) , line2.getPoint( 1 ) );
 	}
@@ -2478,7 +2477,7 @@ public final class Polyline2D
 	 * @return  <code>true</code> if lines intersect;
 	 *          <code>false</code> otherwise.
 	 */
-	private static boolean isIntersectingLine_Line( final Point2D p1 , final Point2D p2 , final Point2D p3 , final Point2D p4 )
+	private static boolean isIntersectingLine_Line( Point2D p1 , Point2D p2 , Point2D p3 , Point2D p4 )
 	{
 		return ( GeometryTools.getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() ) != null );
 	}
@@ -2491,18 +2490,18 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingLine_Point( final Polyline2D line , final PolyPoint2D point )
+	private static boolean isIntersectingLine_Point( Polyline2D line , PolyPoint2D point )
 	{
-		final double px = point.x;
-		final double py = point.y;
+		double px = point.x;
+		double py = point.y;
 
-		final PolyPoint2D p1  = line.getPoint( 0 );
-		final double x1 = p1.x;
-		final double y1 = p1.y;
+		PolyPoint2D p1  = line.getPoint( 0 );
+		double x1 = p1.x;
+		double y1 = p1.y;
 
-		final PolyPoint2D p2  = line.getPoint( 1 );
-		final double x2 = p2.x;
-		final double y2 = p2.y;
+		PolyPoint2D p2  = line.getPoint( 1 );
+		double x2 = p2.x;
+		double y2 = p2.y;
 
 		if ( ( ( x1 < x2 ) ? ( px >= x1 && px <= x2 ) : ( px >= x2 && px <= x1 ) )
 		  && ( ( y1 < y2 ) ? ( py >= y1 && py <= y2 ) : ( py >= y2 && py <= y1 ) ) )
@@ -2526,10 +2525,10 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingPath_Line( final Polyline2D path , final Polyline2D line )
+	private static boolean isIntersectingPath_Line( Polyline2D path , Polyline2D line )
 	{
-		final PolyPoint2D p1 = line.getPoint( 0 );
-		final PolyPoint2D p2 = line.getPoint( 1 );
+		PolyPoint2D p1 = line.getPoint( 0 );
+		PolyPoint2D p2 = line.getPoint( 1 );
 
 		int i = path.getPointCount();
 
@@ -2557,7 +2556,7 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingPath_Path( final Polyline2D path1 , final Polyline2D path2 )
+	private static boolean isIntersectingPath_Path( Polyline2D path1 , Polyline2D path2 )
 	{
 		PolyPoint2D p1;
 		PolyPoint2D p2;
@@ -2598,12 +2597,12 @@ public final class Polyline2D
 	 *
 	 * @return  true if shapes are intersecting, otherwise false.
 	 */
-	private static boolean isIntersectingPath_Point( final Polyline2D path , final PolyPoint2D point )
+	private static boolean isIntersectingPath_Point( Polyline2D path , PolyPoint2D point )
 	{
 		int i = path.getPointCount();
 
-		final double px = point.x;
-		final double py = point.y;
+		double px = point.x;
+		double py = point.y;
 
 		PolyPoint2D p = path.getPoint( --i );
 		double x1;
@@ -2647,7 +2646,7 @@ public final class Polyline2D
 	 * @return  <code>true</code> if the rectangles intersect or touch;
 	 *          <code>false</code> if the rectangles are disjunct.
 	 */
-	private static boolean isIntersectingRectangleRectangle( final Rectangle2D rectangle1 , final Rectangle2D rectangle2 )
+	private static boolean isIntersectingRectangleRectangle( Rectangle2D rectangle1 , Rectangle2D rectangle2 )
 	{
 
 		return ( ( rectangle1.getMinX() <= rectangle2.getMaxX() ) &&
@@ -2671,18 +2670,18 @@ public final class Polyline2D
 		if ( getPointCount() != 5 || !isClosed() )
 			return false;
 
-		final double squareCos = Math.cos( Math.PI / 2.0 );
+		double squareCos = Math.cos( Math.PI / 2.0 );
 
 		/*
 		 * Check if all 4 angles are 90 degrees.
 		 */
 		for ( int i = 0 ; i < 4 ; i++ )
 		{
-			final PolyPoint2D p1 = getPoint( i );
-			final PolyPoint2D p2 = getPoint( i + 1 );
-			final PolyPoint2D p3 = getPoint( ( i + 2 ) % 5 );
+			PolyPoint2D p1 = getPoint( i );
+			PolyPoint2D p2 = getPoint( i + 1 );
+			PolyPoint2D p3 = getPoint( ( i + 2 ) % 5 );
 
-			final double angleCos = (p2.x - p1.x) * (p2.x - p3.x) + (p2.y - p1.y) * (p2.y - p3.y);
+			double angleCos = (p2.x - p1.x) * (p2.x - p3.x) + (p2.y - p1.y) * (p2.y - p3.y);
 
 			/*
 			 * Not quite precise measurement, but that is not really
@@ -2704,7 +2703,7 @@ public final class Polyline2D
 	 *
 	 * @return  The segments put together.
 	 */
-	private static Polyline2D placeHeadToTail( final List<Polyline2D> segments )
+	private static Polyline2D placeHeadToTail( List<Polyline2D> segments )
 	{
 		if ( segments.size() == 0 )
 			return null;
@@ -2722,7 +2721,7 @@ public final class Polyline2D
 				//System.out.println( "" );
 		//}
 
-		final Polyline2D result = new Polyline2D();
+		var result = new Polyline2D();
 
 		Polyline2D segment = segments.get( 0 );
 		PolyPoint2D firstHead = segment.getPointCount() > 1 ? segment.getPoint( 0 ) : null;
@@ -2820,12 +2819,12 @@ public final class Polyline2D
 	 *
 	 * @return  Polyline that was created (never <code>null</code>).
 	 */
-	public static Polyline2D createInstance( final String str )
+	public static Polyline2D createInstance( String str )
 	{
 		if ( ( str == null ) || ( str.length() == 0 ) )
 			throw new IllegalArgumentException( str );
 
-		final Polyline2D result = new Polyline2D();
+		var result = new Polyline2D();
 
 		int start = 0;
 		while ( start < str.length() )
@@ -2834,7 +2833,7 @@ public final class Polyline2D
 			if ( end < 0 )
 				end = str.length();
 
-			final String pointStr = str.substring( start , end );
+			String pointStr = str.substring( start , end );
 			result.addImpl( PolyPoint2D.createInstance( pointStr.trim() ) );
 
 			start = end + 1;
@@ -2850,9 +2849,9 @@ public final class Polyline2D
 	 */
 	public Shape getShape()
 	{
-		final Path2D result = new Path2D.Double();
+		Path2D result = new Path2D.Double();
 
-		final int pointCount = getPointCount();
+		int pointCount = getPointCount();
 		if ( pointCount > 0 )
 		{
 			PolyPoint2D p1 = getPoint( 0 );
@@ -2860,10 +2859,10 @@ public final class Polyline2D
 
 			for ( int i = 1 ; i < pointCount ; i++ )
 			{
-				final PolyPoint2D p2 = getPoint( i );
+				PolyPoint2D p2 = getPoint( i );
 				if ( p2.isArcSegment() )
 				{
-					final double[] curves = PolyPoint2D.calculateArcCurves( p1.x , p1.y , p2.x , p2.y , p2.bulge );
+					double[] curves = PolyPoint2D.calculateArcCurves( p1.x , p1.y , p2.x , p2.y , p2.bulge );
 					for ( int j = 0 ; j < curves.length ; j += 6 )
 					{
 						result.curveTo( curves[ j     ] , curves[ j + 1 ] ,
@@ -2890,7 +2889,7 @@ public final class Polyline2D
 	 */
 	public synchronized String toString()
 	{
-		final StringBuffer sb = new StringBuffer();
+		var sb = new StringBuffer();
 		for ( int i = 0 ; i < getPointCount() ; i++ )
 		{
 			if ( i > 0 ) sb.append( '|' );
@@ -2906,12 +2905,12 @@ public final class Polyline2D
 	 */
 	public Polyline2D reversed()
 	{
-		final Polyline2D result = new Polyline2D();
+		var result = new Polyline2D();
 
-		final int nrPoints = getPointCount();
+		int nrPoints = getPointCount();
 		for ( int i = 0 ; i < nrPoints ; i++ )
 		{
-			final PolyPoint2D p = getPoint( nrPoints - i - 1 );
+			PolyPoint2D p = getPoint( nrPoints - i - 1 );
 			result.addImpl( new PolyPoint2D( p.x , p.x , p.bulge ) );
 		}
 
@@ -2929,9 +2928,9 @@ public final class Polyline2D
 	 * @return  Polyline2D that is the result of the transformation (may return
 	 *          this instance if the transformation has no effect).
 	 */
-	public Polyline2D transform( final Matrix3D xform )
+	public Polyline2D transform( Matrix3D xform )
 	{
-		final Polyline2D result;
+		Polyline2D result;
 
 		if ( !hasEffect( xform ) )
 		{
@@ -2941,13 +2940,13 @@ public final class Polyline2D
 		{
 			result = new Polyline2D();
 
-			final int nrPoints = getPointCount();
+			int nrPoints = getPointCount();
 			for ( int i = 0 ; i < nrPoints ; i++ )
 			{
-				final PolyPoint2D p = getPoint( i );
+				PolyPoint2D p = getPoint( i );
 
-				final double tx = p.x * xform.xx + p.y * xform.xy + xform.xo;
-				final double ty = p.x * xform.yx + p.y * xform.yy + xform.yo;
+				double tx = p.x * xform.xx + p.y * xform.xy + xform.xo;
+				double ty = p.x * xform.yx + p.y * xform.yy + xform.yo;
 
 				result.addImpl( new PolyPoint2D( tx , ty , p.bulge ) );
 			}
@@ -2966,7 +2965,7 @@ public final class Polyline2D
 	 * @return  <code>true</code> if the specified object is almost equal to this;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean almostEquals( final Object obj )
+	public boolean almostEquals( Object obj )
 	{
 		boolean result = false;
 
@@ -2976,16 +2975,16 @@ public final class Polyline2D
 		}
 		else if ( obj instanceof Polyline2D )
 		{
-			final Polyline2D other = (Polyline2D)obj;
+			Polyline2D other = (Polyline2D)obj;
 
 			if ( getPointCount() == other.getPointCount() )
 			{
 				result = true;
 
-				for ( int i = 0 ; result && i < _points.size() ; i++ )
+				for ( int i = 0 ; result && i < points.size() ; i++ )
 				{
-					final PolyPoint2D thisPoint  = getPoint( i );
-					final PolyPoint2D otherPoint = other.getPoint( i );
+					PolyPoint2D thisPoint  = getPoint( i );
+					PolyPoint2D otherPoint = other.getPoint( i );
 
 					if ( !thisPoint.almostEquals( otherPoint ) )
 						result = false;
@@ -2996,7 +2995,7 @@ public final class Polyline2D
 		return result;
 	}
 
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
 		boolean result = false;
 
@@ -3006,16 +3005,16 @@ public final class Polyline2D
 		}
 		else if ( obj instanceof Polyline2D )
 		{
-			final Polyline2D other = (Polyline2D)obj;
+			Polyline2D other = (Polyline2D)obj;
 
 			if ( getPointCount() == other.getPointCount() )
 			{
 				result = true;
 
-				for ( int i = 0 ; result && i < _points.size() ; i++ )
+				for ( int i = 0 ; result && i < points.size() ; i++ )
 				{
-					final PolyPoint2D thisPoint  = getPoint( i );
-					final PolyPoint2D otherPoint = other.getPoint( i );
+					PolyPoint2D thisPoint  = getPoint( i );
+					PolyPoint2D otherPoint = other.getPoint( i );
 
 					if ( !thisPoint.equals( otherPoint ) )
 						result = false;

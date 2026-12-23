@@ -35,14 +35,14 @@ public class CoreShaderImplementation
 {
 	@Override
 	@NotNull
-	public Shader createShader( @NotNull final Shader.Type type )
+	public Shader createShader( @NotNull Shader.Type type )
 	{
 		return new CoreShader( type );
 	}
 
 	@Override
 	@NotNull
-	public ShaderProgram createProgram( @Nullable final String name )
+	public ShaderProgram createProgram( @Nullable String name )
 	{
 		return new CoreShaderProgram( name );
 	}

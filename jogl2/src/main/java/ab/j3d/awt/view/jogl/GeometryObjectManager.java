@@ -35,17 +35,17 @@ public class GeometryObjectManager
 	/**
 	 * Factory used to create geometry objects.
 	 */
-	private final GeometryObjectFactory _geometryObjectFactory;
+	private final GeometryObjectFactory geometryObjectFactory;
 
 	/**
 	 * Geometry objects being managed.
 	 */
-	private final Map<Key, GeometryObject> _geometryObjects = new HashMap<Key, GeometryObject>();
+	private final Map<Key, GeometryObject> geometryObjects = new HashMap<Key, GeometryObject>();
 
 	/**
 	 * Geometry objects that were not used during the last frame.
 	 */
-	private final Set<Key> _usedGeometryObjects = new HashSet<Key>();
+	private final Set<Key> usedGeometryObjects = new HashSet<Key>();
 
 	/**
 	 * Constructs a new manager for geometry objects.
@@ -60,9 +60,9 @@ public class GeometryObjectManager
 	 *
 	 * @param geometryObjectFactory Creates the managed geometry objects.
 	 */
-	public GeometryObjectManager( final GeometryObjectFactory geometryObjectFactory )
+	public GeometryObjectManager( GeometryObjectFactory geometryObjectFactory )
 	{
-		_geometryObjectFactory = geometryObjectFactory;
+		this.geometryObjectFactory = geometryObjectFactory;
 	}
 
 	/**
@@ -74,10 +74,8 @@ public class GeometryObjectManager
 	 * @return Geometry object.
 	 */
 	@NotNull
-	public GeometryObject getGeometryObject( @NotNull final FaceGroup faceGroup, @NotNull final GeometryType type )
+	public GeometryObject getGeometryObject( @NotNull FaceGroup faceGroup, @NotNull GeometryType type )
 	{
-		final Map<Key, GeometryObject> geometryObjects = _geometryObjects;
-
 		// Ensure that all vertex normals are generated. Otherwise Key.hashCode/equals are likely to change!
 		for ( Face3D face : faceGroup.getFaces() )
 		{
@@ -87,16 +85,16 @@ public class GeometryObjectManager
 			}
 		}
 
-		final Key key = new Key( faceGroup, type );
+		var key = new Key( faceGroup, type );
 		GeometryObject result = geometryObjects.get( key );
 
 		if ( result == null )
 		{
-			result = _geometryObjectFactory.newGeometryObject( Collections.singletonList( faceGroup ), type );
+			result = geometryObjectFactory.newGeometryObject( Collections.singletonList( faceGroup ), type );
 			geometryObjects.put( key, result );
 		}
 
-		_usedGeometryObjects.add( key );
+		usedGeometryObjects.add( key );
 
 		return result;
 	}
@@ -106,8 +104,7 @@ public class GeometryObjectManager
 	 */
 	public void frameRendered()
 	{
-		Map<Key, GeometryObject> geometryObjects = _geometryObjects;
-		Set<Key> usedKeys = _usedGeometryObjects;
+		Set<Key> usedKeys = usedGeometryObjects;
 
 		/*
 		 * Copy all used entries to a new cache.
@@ -138,13 +135,13 @@ public class GeometryObjectManager
 	 */
 	public void dispose()
 	{
-		for ( final GeometryObject geometryObject : _geometryObjects.values() )
+		for ( GeometryObject geometryObject : geometryObjects.values() )
 		{
 			geometryObject.delete();
 		}
-		_geometryObjects.clear();
+		geometryObjects.clear();
 
-		_usedGeometryObjects.clear();
+		usedGeometryObjects.clear();
 	}
 
 	/**
@@ -155,12 +152,12 @@ public class GeometryObjectManager
 		/**
 		 * Faces to be included in the geometry.
 		 */
-		private final FaceGroup _faceGroup;
+		private final FaceGroup faceGroup;
 
 		/**
 		 * Type of geometry.
 		 */
-		private final GeometryType _type;
+		private final GeometryType type;
 
 		/**
 		 * Construct key.
@@ -168,20 +165,20 @@ public class GeometryObjectManager
 		 * @param   faceGroup   Faces to be included in the geometry.
 		 * @param   type        Type of geometry.
 		 */
-		private Key( final FaceGroup faceGroup, final GeometryType type )
+		private Key( FaceGroup faceGroup, GeometryType type )
 		{
-			_faceGroup = faceGroup;
-			_type = type;
+			this.faceGroup = faceGroup;
+			this.type = type;
 		}
 
-		public boolean equals( final Object obj )
+		public boolean equals( Object obj )
 		{
-			final boolean result;
+			boolean result;
 
 			if ( obj instanceof Key )
 			{
-				final Key other = (Key)obj;
-				result = ( _type == other._type ) && _faceGroup.equals( other._faceGroup );
+				Key other = (Key)obj;
+				result = ( type == other.type ) && faceGroup.equals( other.faceGroup );
 			}
 			else
 			{
@@ -193,8 +190,8 @@ public class GeometryObjectManager
 
 		public int hashCode()
 		{
-			return ( ( _faceGroup != null ) ? _faceGroup.hashCode() : 0 ) ^
-			       ( ( _type != null ) ? _type.hashCode() : 0 );
+			return ( ( faceGroup != null ) ? faceGroup.hashCode() : 0 ) ^
+			       ( ( type != null ) ? type.hashCode() : 0 );
 		}
 
 	}

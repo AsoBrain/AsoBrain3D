@@ -46,71 +46,71 @@ class TestTessellator
 	throws Exception
 	{
 		{
-			final Shape emptyPath = new Path2D.Float();
+			Shape emptyPath = new Path2D.Float();
 
-			final Tessellator tessellator = ShapeTools.createTessellator( emptyPath, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( emptyPath, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
-			final Path2D point = new Path2D.Float();
+			Path2D point = new Path2D.Float();
 			point.moveTo( 10.0, 10.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
-			final Path2D point = new Path2D.Float();
+			Path2D point = new Path2D.Float();
 			point.moveTo( 10.0, 10.0 );
 			point.closePath();
 
-			final Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
-			final Path2D line = new Path2D.Float();
+			Path2D line = new Path2D.Float();
 			line.moveTo( 10.0, 10.0 );
 			line.lineTo( 20.0, 30.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( line, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( line, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
-			final Path2D clockwise = new Path2D.Float();
+			Path2D clockwise = new Path2D.Float();
 			clockwise.moveTo( 10.0, 10.0 );
 			clockwise.lineTo( 20.0, 30.0 );
 			clockwise.lineTo( 15.0, 5.0 );
 			clockwise.closePath();
 
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertFalse( primitives.isEmpty(), "Expected primitives." );
 		}
 
 		{
-			final Path2D clockwise = new Path2D.Float();
+			Path2D clockwise = new Path2D.Float();
 			clockwise.moveTo( 10.0, 10.0 );
 			clockwise.lineTo( 20.0, 30.0 );
 			clockwise.lineTo( 15.0, 5.0 );
@@ -120,16 +120,16 @@ class TestTessellator
 			clockwise.lineTo( 115.0, 5.0 );
 			clockwise.closePath();
 
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			tessellator.getCounterClockwiseOutlines();
 
 			assertFalse( primitives.isEmpty(), "Expected primitives." );
 		}
 
 		{
-			final Path2D clockwise = new Path2D.Float();
+			Path2D clockwise = new Path2D.Float();
 			clockwise.moveTo( 10.0, 10.0 );
 			clockwise.lineTo( 20.0, 30.0 );
 			clockwise.lineTo( 15.0, 5.0 );
@@ -138,9 +138,9 @@ class TestTessellator
 			clockwise.lineTo( 120.0, 30.0 );
 			clockwise.lineTo( 115.0, 5.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
+			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
 			assertFalse( primitives.isEmpty(), "Expected primitives." );
@@ -171,7 +171,7 @@ class TestTessellator
 		 *  |            |
 		 *  +------------+
 		 */
-		final Path2D path = new Path2D.Float();
+		Path2D path = new Path2D.Float();
 		path.moveTo( 35.0, -0.65 );
 		path.lineTo( 35.0, 0.65 );
 		path.lineTo( 1.3, 0.65 );
@@ -187,12 +187,12 @@ class TestTessellator
 		path.lineTo( 35.0, -0.65 );
 		path.closePath();
 
-		final Tessellator tessellator = ShapeTools.createTessellator( path, 0.2 );
+		Tessellator tessellator = ShapeTools.createTessellator( path, 0.2 );
 		checkIntegrity( tessellator );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.addExtrudedShape( tessellator, false, Matrix3D.IDENTITY, Matrix3D.getTranslation( 0.0, 0.0, 500.0 ), true, true, null, null, false, true, null, null, false, true, null, null, false, false, false, false );
-		final Object3D object = builder.getObject3D();
+		Object3D object = builder.getObject3D();
 
 		SceneIntegrityChecker.ensureIntegrity( object );
 	}
@@ -202,19 +202,19 @@ class TestTessellator
 	 *
 	 * @param tessellator Tessellator to check result of.
 	 */
-	public static void checkIntegrity( final Tessellator tessellator )
+	public static void checkIntegrity( Tessellator tessellator )
 	{
-		final List<Vector2D> vertices = tessellator.getVertexList();
-		final List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
-		final List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
-		final List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
-		final List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
+		List<Vector2D> vertices = tessellator.getVertexList();
+		List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
+		List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
+		List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
+		List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
 
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 
 		for ( int vertexIndex = 0; vertexIndex < vertices.size(); vertexIndex++ )
 		{
-			final Vector2D vertex = vertices.get( vertexIndex );
+			Vector2D vertex = vertices.get( vertexIndex );
 
 			if ( Double.isNaN( vertex.x ) || Double.isNaN( vertex.y ) )
 			{
@@ -227,16 +227,16 @@ class TestTessellator
 
 		for ( int clock = 0; clock < 2; clock++ )
 		{
-			final boolean clockwise = ( clock == 1 );
-			final String prefix = clockwise ? "cw" : "ccw";
-			final List<TessellationPrimitive> primitives = clockwise ? cwPrimitives : ccwPrimitives;
-			final List<int[]> outlines = clockwise ? cwOutlines : ccwOutlines;
+			boolean clockwise = ( clock == 1 );
+			String prefix = clockwise ? "cw" : "ccw";
+			List<TessellationPrimitive> primitives = clockwise ? cwPrimitives : ccwPrimitives;
+			List<int[]> outlines = clockwise ? cwOutlines : ccwOutlines;
 
 			for ( int primitiveIndex = 0; primitiveIndex < primitives.size(); primitiveIndex++ )
 			{
-				final TessellationPrimitive primitive = primitives.get( primitiveIndex );
+				TessellationPrimitive primitive = primitives.get( primitiveIndex );
 
-				final int[] triangles = primitive.getTriangles();
+				int[] triangles = primitive.getTriangles();
 				if ( ( triangles.length == 0 ) || ( ( triangles.length % 3 ) != 0 ) )
 				{
 					sb.append( "\n\t" );
@@ -251,11 +251,11 @@ class TestTessellator
 
 				for ( int triangleIndex = 0; triangleIndex < triangles.length; triangleIndex += 3 )
 				{
-					final Vector2D v1 = vertices.get( triangles[ triangleIndex ] );
-					final Vector2D v2 = vertices.get( triangles[ triangleIndex + 1 ] );
-					final Vector2D v3 = vertices.get( triangles[ triangleIndex + 2 ] );
+					Vector2D v1 = vertices.get( triangles[ triangleIndex ] );
+					Vector2D v2 = vertices.get( triangles[ triangleIndex + 1 ] );
+					Vector2D v3 = vertices.get( triangles[ triangleIndex + 2 ] );
 
-					final double area = GeometryTools.getTriangleArea( v1, v2, v3 );
+					double area = GeometryTools.getTriangleArea( v1, v2, v3 );
 					if ( area == 0.0 )
 					{
 						sb.append( "\n\t" );
@@ -280,7 +280,7 @@ class TestTessellator
 
 			for ( int outlineIndex = 0; outlineIndex < outlines.size(); outlineIndex++ )
 			{
-				final int[] outline = outlines.get( outlineIndex );
+				int[] outline = outlines.get( outlineIndex );
 				if ( outline.length < 2 )
 				{
 					sb.append( "\n\t" );
@@ -303,13 +303,13 @@ class TestTessellator
 		}
 	}
 
-	private static void appendTessellatorProperties( final StringBuilder sb, final Tessellator tessellator )
+	private static void appendTessellatorProperties( StringBuilder sb, Tessellator tessellator )
 	{
-		final List<Vector2D> vertices = tessellator.getVertexList();
-		final List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
-		final List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
-		final List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
-		final List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
+		List<Vector2D> vertices = tessellator.getVertexList();
+		List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
+		List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
+		List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
+		List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
 
 		sb.append( "\nTessellator properties:" );
 		sb.append( "\n\tvertex count    = " );
@@ -322,7 +322,7 @@ class TestTessellator
 		sb.append( "\n\tCounter-clockwise primitives:" );
 		for ( int i = 0; i < ccwPrimitives.size(); i++ )
 		{
-			final TessellationPrimitive primitive = ccwPrimitives.get( i );
+			TessellationPrimitive primitive = ccwPrimitives.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
@@ -333,7 +333,7 @@ class TestTessellator
 		sb.append( "\n\tClockwise primitives:" );
 		for ( int i = 0; i < cwPrimitives.size(); i++ )
 		{
-			final TessellationPrimitive primitive = cwPrimitives.get( i );
+			TessellationPrimitive primitive = cwPrimitives.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
@@ -344,7 +344,7 @@ class TestTessellator
 		sb.append( "\n\tCounter-clockwise outlines:" );
 		for ( int i = 0; i < ccwOutlines.size(); i++ )
 		{
-			final int[] outline = ccwOutlines.get( i );
+			int[] outline = ccwOutlines.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
@@ -355,7 +355,7 @@ class TestTessellator
 		sb.append( "\n\tClockwise outlines:" );
 		for ( int i = 0; i < cwOutlines.size(); i++ )
 		{
-			final int[] outline = cwOutlines.get( i );
+			int[] outline = cwOutlines.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
@@ -366,7 +366,7 @@ class TestTessellator
 		sb.append( "\n\tVertices:" );
 		for ( int i = 0; i < vertices.size(); i++ )
 		{
-			final Vector2D vertex = vertices.get( i );
+			Vector2D vertex = vertices.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]=" );

@@ -35,16 +35,16 @@ public class GLStateHelper
 	/**
 	 * OpenGL interface.
 	 */
-	protected final GL _gl;
+	protected final GL gl;
 
 	/**
 	 * Constructs a new instance.
 	 *
 	 * @param   gl  OpenGL interface.
 	 */
-	public GLStateHelper( final GL gl )
+	public GLStateHelper( GL gl )
 	{
-		_gl = gl;
+		this.gl = gl;
 	}
 
 	/**
@@ -52,7 +52,7 @@ public class GLStateHelper
 	 *
 	 * @param   color   Color to set.
 	 */
-	public final void setColor( final Color4 color )
+	public final void setColor( Color4 color )
 	{
 		setColor( color.getRedFloat(), color.getGreenFloat(), color.getBlueFloat(), color.getAlphaFloat() );
 	}
@@ -65,7 +65,7 @@ public class GLStateHelper
 	 * @param   blue    Blue component.
 	 * @param   alpha   Alpha component.
 	 */
-	public final void setColor( final float red, final float green, final float blue, final float alpha )
+	public final void setColor( float red, float green, float blue, float alpha )
 	{
 		setColor( red, green, blue, alpha, 0.2f, 0.8f, 0.1f, 32.0f );
 	}
@@ -79,7 +79,7 @@ public class GLStateHelper
 	 * @param   specularReflectivity    Specular reflectivity (always white).
 	 * @param   shininess               Shininess (128=dull, 16=very shiny)
 	 */
-	public final void setColor( final Color4f color, final float ambientFactor, final float diffuseFactor, final float specularReflectivity, final float shininess )
+	public final void setColor( Color4f color, float ambientFactor, float diffuseFactor, float specularReflectivity, float shininess )
 	{
 		setColor( color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha(), ambientFactor, diffuseFactor, specularReflectivity, shininess );
 	}
@@ -96,10 +96,9 @@ public class GLStateHelper
 	 * @param   specularReflectivity    Specular reflectivity (always white).
 	 * @param   shininess               Shininess (128=dull, 16=very shiny)
 	 */
-	public void setColor( final float red, final float green, final float blue, final float alpha, final float ambientFactor, final float diffuseFactor, final float specularReflectivity, final float shininess )
+	public void setColor( float red, float green, float blue, float alpha, float ambientFactor, float diffuseFactor, float specularReflectivity, float shininess )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glColor4f( red, green, blue, alpha );
 		gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT, new float[] { ambientFactor * red, ambientFactor * green, ambientFactor * blue, alpha }, 0 );
 		gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE, new float[] { diffuseFactor * red, diffuseFactor * green, diffuseFactor * blue, alpha }, 0 );
@@ -116,9 +115,9 @@ public class GLStateHelper
 	 * @param   style       Render style to be applied.
 	 * @param   extraAlpha  Extra alpha multiplier.
 	 */
-	public final void setAppearance( final Appearance appearance, final RenderStyle style, final float extraAlpha )
+	public final void setAppearance( Appearance appearance, RenderStyle style, float extraAlpha )
 	{
-		final Color4 diffuseColor = appearance.getDiffuseColor();
+		Color4 diffuseColor = appearance.getDiffuseColor();
 
 		float red = diffuseColor.getRedFloat();
 		float green = diffuseColor.getGreenFloat();
@@ -127,7 +126,7 @@ public class GLStateHelper
 
 		if ( style.isFillEnabled() )
 		{
-			final Color4 blended = RenderStyle.blendColors( style.getFillColor(), red, green, blue, alpha );
+			Color4 blended = RenderStyle.blendColors( style.getFillColor(), red, green, blue, alpha );
 			red = blended.getRedFloat();
 			green = blended.getGreenFloat();
 			blue  = blended.getBlueFloat();
@@ -149,14 +148,13 @@ public class GLStateHelper
 	 * @param   diffuseBlue     Blue component of the diffuse color to be set.
 	 * @param   alpha           Alpha value to be set.
 	 */
-	protected void setAppearance( final Appearance appearance, final float diffuseRed, final float diffuseGreen, final float diffuseBlue, final float alpha )
+	protected void setAppearance( Appearance appearance, float diffuseRed, float diffuseGreen, float diffuseBlue, float alpha )
 	{
-		final Color4 ambientColor = appearance.getAmbientColor();
-		final Color4 specularColor = appearance.getSpecularColor();
-		final Color4 emissiveColor = appearance.getEmissiveColor();
+		Color4 ambientColor = appearance.getAmbientColor();
+		Color4 specularColor = appearance.getSpecularColor();
+		Color4 emissiveColor = appearance.getEmissiveColor();
 
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glColor4f( diffuseRed, diffuseGreen, diffuseBlue, alpha );
 		gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_AMBIENT, new float[] { ambientColor.getRedFloat(), ambientColor.getGreenFloat(), ambientColor.getBlueFloat(), alpha }, 0 );
 		gl2.glMaterialfv( GL.GL_FRONT_AND_BACK, GLLightingFunc.GL_DIFFUSE, new float[] { diffuseRed, diffuseGreen, diffuseBlue, alpha }, 0 );
@@ -171,15 +169,15 @@ public class GLStateHelper
 	 * @param   capability  Capability to be enabled or disabled.
 	 * @param   enabled     <code>true</code> to enable the capability.
 	 */
-	public void setEnabled( final int capability, final boolean enabled )
+	public void setEnabled( int capability, boolean enabled )
 	{
 		if ( enabled )
 		{
-			_gl.glEnable( capability );
+			gl.glEnable( capability );
 		}
 		else
 		{
-			_gl.glDisable( capability );
+			gl.glDisable( capability );
 		}
 	}
 
@@ -189,8 +187,8 @@ public class GLStateHelper
 	 * @param   source          Source factor.
 	 * @param   destination     Destination factory.
 	 */
-	public void setBlendFunc( final int source, final int destination ) // 5%
+	public void setBlendFunc( int source, int destination ) // 5%
 	{
-		_gl.glBlendFunc( source, destination );
+		gl.glBlendFunc( source, destination );
 	}
 }

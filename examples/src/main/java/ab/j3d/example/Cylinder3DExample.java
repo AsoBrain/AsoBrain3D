@@ -44,20 +44,20 @@ public class Cylinder3DExample
 	 *
 	 * @throws Exception if the application crashes.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	throws Exception
 	{
-		final Cylinder3DExample example = new Cylinder3DExample();
+		var example = new Cylinder3DExample();
 
-		final JFrame frame = new JFrame( "Cylinder3D Example" );
+		var frame = new JFrame( "Cylinder3D Example" );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
-		frame.setContentPane( example._viewPanel );
+		frame.setContentPane( example.viewPanel );
 		frame.setSize( 1024, 700 );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 
@@ -67,16 +67,16 @@ public class Cylinder3DExample
 	/**
 	 * Panel with 3D view.
 	 */
-	private final JPanel _viewPanel;
+	private final JPanel viewPanel;
 
 	/**
 	 * Construct example.
 	 */
 	private Cylinder3DExample()
 	{
-		final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
+		var uvMap = new BoxUVMap( Scene.MM );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		Scene.addLegacyLights( scene );
 		scene.addContentNode( "cyl1", Matrix3D.getTranslation( -100.0, 0.0, 0.0 ), new Cylinder3D( 40.0, 10.0, 11, BasicAppearances.BLUE, uvMap, true, BasicAppearances.GREEN, uvMap, BasicAppearances.RED, uvMap, true ) );
 		scene.addContentNode( "cyl2", Matrix3D.getTranslation( -50.0, 0.0, 0.0 ), new Cylinder3D( 40.0, 15.0, 11, BasicAppearances.BLUE, null, true, null, null, null, null, false ) );
@@ -85,17 +85,17 @@ public class Cylinder3DExample
 		scene.addContentNode( "cyl5", Matrix3D.getTranslation( 100.0, 0.0, 0.0 ), new Cylinder3D( 0.0, 15.0, 11, BasicAppearances.BLUE, uvMap, true, BasicAppearances.GREEN, uvMap, BasicAppearances.RED, uvMap, false ) );
 		scene.addContentNode( "cyl6", Matrix3D.getTranslation( 150.0, 0.0, 0.0 ), new Cylinder3D( 0.0, 15.0, 11, BasicAppearances.BLUE, uvMap, true, BasicAppearances.GREEN, uvMap, BasicAppearances.RED, uvMap, true ) );
 
-		final RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new NullTextureLibrary(), JOGLConfiguration.createDefaultInstance() );
+		RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new NullTextureLibrary(), JOGLConfiguration.createDefaultInstance() );
 
-		final View3D view = renderEngine.createView( scene );
+		View3D view = renderEngine.createView( scene );
 		view.setRenderingPolicy( RenderingPolicy.SKETCH );
 		view.setBackground( Background.createGradient( new Color4f( 0x67, 0x79, 0x88 ), new Color4f( 0x17, 0x47, 0x72 ), new Color4f( 0x85, 0xA4, 0xBF ), new Color4f( 0x9F, 0xB8, 0xCE ) ) );
 		view.setCameraControl( new FromToCameraControl( view, new Vector3D( 0.0, -1500.0, 250.0 ), Vector3D.ZERO ) );
 
-		final JPanel viewPanel = new JPanel( new BorderLayout() );
+		var viewPanel = new JPanel( new BorderLayout() );
 		viewPanel.add( view.getComponent(), BorderLayout.CENTER );
 		viewPanel.add( View3DPanel.createToolBar( view, new Locale( "nl" ) ), BorderLayout.SOUTH );
-		_viewPanel = viewPanel;
+		this.viewPanel = viewPanel;
 	}
 
 	/**
@@ -105,6 +105,6 @@ public class Cylinder3DExample
 	 */
 	public JPanel getViewPanel()
 	{
-		return _viewPanel;
+		return viewPanel;
 	}
 }

@@ -38,18 +38,18 @@ public class MouseControl
 	 * Event dispatcher that is used for capture.
 	 */
 	@Nullable
-	private ViewControlInput _capturedSource = null;
+	private ViewControlInput capturedSource = null;
 
 	/**
 	 * Number of event sequence being captured. Set to <code>-1</code> if no
 	 * capture is active.
 	 */
-	private int _capturedSequence = -1;
+	private int capturedSequence = -1;
 
 	/**
 	 * Event sequence to be captured on the next mouse dragged event.
 	 */
-	private ControlInputEvent _captureOnDrag = null;
+	private ControlInputEvent captureOnDrag = null;
 
 	/**
 	 * Test if this control is currently enabled.
@@ -62,13 +62,13 @@ public class MouseControl
 		return true;
 	}
 
-	public void inputReceived( final ControlInputEvent event )
+	public void inputReceived( ControlInputEvent event )
 	{
 		/*
 		 * Stop capture if event is out of sequence.
 		 */
-		final ViewControlInput capturedSource = _capturedSource;
-		final int capturedSequence = _capturedSequence;
+		ViewControlInput capturedSource = this.capturedSource;
+		int capturedSequence = this.capturedSequence;
 		if ( ( capturedSource != event.getSource() ) || ( ( capturedSequence >= 0 ) && ( capturedSequence != event.getSequenceNumber() ) ) )
 		{
 			stopCapture();
@@ -88,7 +88,7 @@ public class MouseControl
 	 *
 	 * @param   event   Event from {@link ViewControlInput}.
 	 */
-	protected void handleMouseEvent( final ControlInputEvent event )
+	protected void handleMouseEvent( ControlInputEvent event )
 	{
 		switch ( event.getID() )
 		{
@@ -101,17 +101,17 @@ public class MouseControl
 				break;
 
 			case MouseEvent.MOUSE_DRAGGED :
-				final ControlInputEvent captureOnDrag = _captureOnDrag;
+				ControlInputEvent captureOnDrag = this.captureOnDrag;
 				if ( captureOnDrag != null )
 				{
 					startCapture( captureOnDrag );
-					_captureOnDrag = null;
+					this.captureOnDrag = null;
 				}
 				mouseDragged( event );
 				break;
 
 			case MouseEvent.MOUSE_RELEASED :
-				_captureOnDrag = null;
+				this.captureOnDrag = null;
 				mouseReleased( event );
 				break;
 
@@ -140,9 +140,9 @@ public class MouseControl
 	 *
 	 * @see     #startCapture
 	 */
-	protected void startCaptureOnDrag( final ControlInputEvent event )
+	protected void startCaptureOnDrag( ControlInputEvent event )
 	{
-		_captureOnDrag = event;
+		captureOnDrag = event;
 	}
 
 	/**
@@ -157,16 +157,16 @@ public class MouseControl
 	 *
 	 * @see     #stopCapture
 	 */
-	protected void startCapture( final ControlInputEvent event )
+	protected void startCapture( ControlInputEvent event )
 	{
-		final ViewControlInput source = event.getSource();
+		ViewControlInput source = event.getSource();
 		if ( !source.hasFocus( this ) )
 		{
 			source.requestFocus( this );
 		}
 
-		_capturedSource = source;
-		_capturedSequence = event.getSequenceNumber();
+		capturedSource = source;
+		capturedSequence = event.getSequenceNumber();
 	}
 
 	/**
@@ -174,13 +174,13 @@ public class MouseControl
 	 */
 	protected void stopCapture()
 	{
-		final ViewControlInput capturedSource = _capturedSource;
+		ViewControlInput capturedSource = this.capturedSource;
 		if ( capturedSource != null )
 		{
 			capturedSource.releaseFocus();
 		}
-		_capturedSource = null;
-		_capturedSequence = -1;
+		this.capturedSource = null;
+		capturedSequence = -1;
 	}
 
 	/**
@@ -191,7 +191,7 @@ public class MouseControl
 	 */
 	protected boolean isCaptured()
 	{
-		return ( ( _capturedSource != null ) && ( _capturedSequence >= 0 ) );
+		return ( ( capturedSource != null ) && ( capturedSequence >= 0 ) );
 	}
 
 	/**
@@ -202,7 +202,7 @@ public class MouseControl
 	 *
 	 * @see     MouseEvent#MOUSE_CLICKED
 	 */
-	public void mouseClicked( final ControlInputEvent event )
+	public void mouseClicked( ControlInputEvent event )
 	{
 	}
 
@@ -211,7 +211,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseWheelMoved( final ControlInputEvent event )
+	public void mouseWheelMoved( ControlInputEvent event )
 	{
 	}
 
@@ -220,7 +220,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseMoved( final ControlInputEvent event )
+	public void mouseMoved( ControlInputEvent event )
 	{
 	}
 
@@ -229,7 +229,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
 	}
 
@@ -238,7 +238,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 	}
 
@@ -248,7 +248,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseReleased( final ControlInputEvent event )
+	public void mouseReleased( ControlInputEvent event )
 	{
 		if ( isCaptured() && !event.isMouseButtonDown() )
 		{
@@ -261,7 +261,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseEntered( final ControlInputEvent event )
+	public void mouseEntered( ControlInputEvent event )
 	{
 	}
 
@@ -270,7 +270,7 @@ public class MouseControl
 	 *
 	 * @param   event   Control input event.
 	 */
-	public void mouseExited( final ControlInputEvent event )
+	public void mouseExited( ControlInputEvent event )
 	{
 	}
 }

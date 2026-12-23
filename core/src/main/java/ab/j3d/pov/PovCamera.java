@@ -43,22 +43,22 @@ public class PovCamera
 	/**
 	 * Location of camera.
 	 */
-	private PovVector _location;
+	private PovVector location;
 
 	/**
 	 * Direction/target of camera.
 	 */
-	private PovVector _lookAt;
+	private PovVector lookAt;
 
 	/**
 	 * Right vector of camera. Also determines aspect ratio (e.g. "&lt;1.33 , 0.0 , 0.0&gt;" for a 4:3 aspect ratio).
 	 */
-	private PovVector _right;
+	private PovVector right;
 
 	/**
 	 * Camera opening angle in decimal degrees (aperture; typically 45).
 	 */
-	private double _angle;
+	private double angle;
 
 	/**
 	 * Construct camera.
@@ -76,7 +76,7 @@ public class PovCamera
 	 * @param   aspectRatio     Aspect ratio of image (for square pixels:
 	 *                          width / height).
 	 */
-	public PovCamera( final String name, final Matrix3D view2scene, final double angle, final double aspectRatio )
+	public PovCamera( String name, Matrix3D view2scene, double angle, double aspectRatio )
 	{
 		this( name, null, null, new PovVector( aspectRatio, 0.0, 0.0 ), angle );
 
@@ -101,7 +101,7 @@ public class PovCamera
 	 * @param   tz          Z coordinate location of target point in scene.
 	 * @param   angle       Camera opening angle in decimal degrees (aperture; typically 45).
 	 */
-	public PovCamera( final String name , final double x , final double y , final double z , final double tx , final double ty , final double tz , final double angle )
+	public PovCamera( String name , double x , double y , double z , double tx , double ty , double tz , double angle )
 	{
 		this( name , new PovVector( x , y , z ) , new PovVector( tx , ty , tz ) , null , angle );
 	}
@@ -114,7 +114,7 @@ public class PovCamera
 	 * @param   lookAt      Location of target point in scene.
 	 * @param   angle       Camera opening angle in decimal degrees (aperture; typically 45).
 	 */
-	public PovCamera( final String name , final PovVector location , final PovVector lookAt , final double angle )
+	public PovCamera( String name , PovVector location , PovVector lookAt , double angle )
 	{
 		this ( name , location , lookAt , null , angle );
 	}
@@ -128,22 +128,22 @@ public class PovCamera
 	 * @param   right       Right vector of camera (optional).
 	 * @param   angle       Camera opening angle in decimal degrees (aperture; typically 45).
 	 */
-	public PovCamera( final String name , final PovVector location , final PovVector lookAt , final PovVector right , final double angle )
+	public PovCamera( String name , PovVector location , PovVector lookAt , PovVector right , double angle )
 	{
 		super( name );
 
-		_location = location;
-		_lookAt   = lookAt;
-		_angle    = angle;
-		_right    = ( ( right != null ) && ( right.getX() > 0.0 ) ) ? right : new PovVector( 1.33 , 0.0 , 0.0 );
+		this.location = location;
+		this.lookAt   = lookAt;
+		this.angle    = angle;
+		this.right    = ( ( right != null ) && ( right.getX() > 0.0 ) ) ? right : new PovVector( 1.33 , 0.0 , 0.0 );
 	}
 
 	@Override
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( "camera" );
-		final String name = getName();
+		String name = getName();
 		if ( name != null )
 		{
 			out.write( " // " );
@@ -153,7 +153,7 @@ public class PovCamera
 		out.writeln( "{" );
 		out.indentIn();
 
-		final PovVector right = getRight();
+		PovVector right = getRight();
 		out.write( "right  " );
 		right.write( out );
 		out.newLine();
@@ -162,8 +162,8 @@ public class PovCamera
 		out.write( out.format( getAngle() ) );
 		out.newLine();
 
-		final PovVector location = getLocation();
-		final PovVector lookAt   = getLookAt();
+		PovVector location = getLocation();
+		PovVector lookAt   = getLookAt();
 
 		if ( ( location != null ) && ( lookAt != null ) )
 		{
@@ -193,7 +193,7 @@ public class PovCamera
 	 */
 	public final PovVector getLocation()
 	{
-		return _location;
+		return location;
 	}
 
 	/**
@@ -201,9 +201,9 @@ public class PovCamera
 	 *
 	 * @param   location    Location of camera.
 	 */
-	public final void setLocation( final PovVector location )
+	public final void setLocation( PovVector location )
 	{
-		_location = location;
+		this.location = location;
 	}
 
 	/**
@@ -213,7 +213,7 @@ public class PovCamera
 	 */
 	public final PovVector getLookAt()
 	{
-		return _lookAt;
+		return lookAt;
 	}
 
 	/**
@@ -221,9 +221,9 @@ public class PovCamera
 	 *
 	 * @param   lookAt  Direction/target of camera.
 	 */
-	public final void setLookAt( final PovVector lookAt )
+	public final void setLookAt( PovVector lookAt )
 	{
-		_lookAt = lookAt;
+		this.lookAt = lookAt;
 	}
 
 	/**
@@ -234,7 +234,7 @@ public class PovCamera
 	 */
 	public final PovVector getRight()
 	{
-		return _right;
+		return right;
 	}
 
 	/**
@@ -243,9 +243,9 @@ public class PovCamera
 	 *
 	 * @param   right   Right vector of camera.
 	 */
-	public final void setRight( final PovVector right )
+	public final void setRight( PovVector right )
 	{
-		_right = right;
+		this.right = right;
 	}
 
 	/**
@@ -255,7 +255,7 @@ public class PovCamera
 	 */
 	public final double getAngle()
 	{
-		return _angle;
+		return angle;
 	}
 
 	/**
@@ -263,8 +263,8 @@ public class PovCamera
 	 *
 	 * @param   angle   Camera opening angle (decimal degrees; typically 45).
 	 */
-	public final void setAngle( final double angle )
+	public final void setAngle( double angle )
 	{
-		_angle = angle;
+		this.angle = angle;
 	}
 }

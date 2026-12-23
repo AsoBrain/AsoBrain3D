@@ -34,45 +34,45 @@ import ab.j3d.appearance.*;
 class MaterialChunk
 	extends Chunk
 {
-	String _name;
+	String name;
 
-	BasicAppearance _appearance;
+	BasicAppearance appearance;
 
-	TextureMapChunk _textureMapOne;
+	TextureMapChunk textureMapOne;
 
-	TextureMapChunk _textureMapTwo;
+	TextureMapChunk textureMapTwo;
 
-	TextureMapChunk _reflectionMap;
+	TextureMapChunk reflectionMap;
 
-	TextureMapChunk _bumpMap;
+	TextureMapChunk bumpMap;
 
-	MaterialChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	MaterialChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_appearance = new BasicAppearance();
+		appearance = new BasicAppearance();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		final BasicAppearance appearance = _appearance;
+		BasicAppearance appearance = this.appearance;
 
-		final ColorChunk colorChunk;
+		ColorChunk colorChunk;
 
 		switch ( chunkType )
 		{
 			case MAT_NAME:
-				_name = readCString( in );
+				name = readCString( in );
 				break;
 
 			case MAT_AMB_COLOR:
@@ -91,12 +91,12 @@ class MaterialChunk
 				break;
 
 			case MAT_SHINE:
-				appearance.setShininess( (int)( 128.0f * new PercentageChunk( in, chunkType, remainingChunkBytes )._percentage ) );
+				appearance.setShininess( (int)( 128.0f * new PercentageChunk( in, chunkType, remainingChunkBytes ).percentage ) );
 				break;
 
 			case MAT_ALPHA:
-				final Color4 oldDiffuseColor = appearance.getDiffuseColor();
-				final float newAlpha = 1.0f - new PercentageChunk( in, chunkType, remainingChunkBytes )._percentage;
+				Color4 oldDiffuseColor = appearance.getDiffuseColor();
+				float newAlpha = 1.0f - new PercentageChunk( in, chunkType, remainingChunkBytes ).percentage;
 				if ( newAlpha != oldDiffuseColor.getAlphaFloat() )
 				{
 					appearance.setDiffuseColor( new Color4f( oldDiffuseColor.getRedFloat(), oldDiffuseColor.getGreenFloat(), oldDiffuseColor.getBlueFloat(), newAlpha ) );
@@ -107,11 +107,11 @@ class MaterialChunk
 				break;
 
 			case TEXMAP_ONE:
-				_textureMapOne = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+				textureMapOne = new TextureMapChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case MAT_TEX_BUMPMAP:
-				_bumpMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+				bumpMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case MAT_SOFTEN:
@@ -124,7 +124,7 @@ class MaterialChunk
 				break;
 
 			case MAT_REFLECT_MAP:
-				_reflectionMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+				reflectionMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case MAT_TWO_SIDED:
@@ -138,7 +138,7 @@ class MaterialChunk
 				break;
 
 			case MAT_TEX2MAP:
-				_textureMapTwo = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+				textureMapTwo = new TextureMapChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			default:

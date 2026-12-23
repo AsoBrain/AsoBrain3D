@@ -49,29 +49,29 @@ class TestObject3D
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersectionsWithRay" );
 
-		final Vector3D lf = new Vector3D( -( 100.0 / 2.0 ), -( 100.0 / 2.0 ), 0.0 );
-		final Vector3D rf = new Vector3D( 100.0 / 2.0, -( 100.0 / 2.0 ), 0.0 );
-		final Vector3D rb = new Vector3D( 100.0 / 2.0, 100.0 / 2.0, 0.0 );
-		final Vector3D lb = new Vector3D( -( 100.0 / 2.0 ), 100.0 / 2.0, 0.0 );
+		var lf = new Vector3D( -( 100.0 / 2.0 ), -( 100.0 / 2.0 ), 0.0 );
+		var rf = new Vector3D( 100.0 / 2.0, -( 100.0 / 2.0 ), 0.0 );
+		var rb = new Vector3D( 100.0 / 2.0, 100.0 / 2.0, 0.0 );
+		var lb = new Vector3D( -( 100.0 / 2.0 ), 100.0 / 2.0, 0.0 );
 
-		final BasicAppearance red = new BasicAppearance();
+		var red = new BasicAppearance();
 		red.setAmbientColor( Color4.RED );
 		red.setDiffuseColor( Color4.RED );
 		red.setSpecularColor( Color4.WHITE );
 
-		final BasicAppearance green = new BasicAppearance();
+		var green = new BasicAppearance();
 		green.setAmbientColor( Color4.GREEN );
 		green.setDiffuseColor( Color4.GREEN );
 		green.setSpecularColor( Color4.WHITE );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.addFace( new Vector3D[] { lf, lb, rb, rf }, red, false, false ); // Z =  size
 		builder.addFace( new Vector3D[] { lb, lf, rf, rb }, green, false, false ); // Z = -size
-		final Object3D twoSidedPlaneOnZ0 = builder.getObject3D();
+		Object3D twoSidedPlaneOnZ0 = builder.getObject3D();
 		twoSidedPlaneOnZ0.setTag( "Plane" );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
 
 		List<Face3DIntersection> selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, Matrix3D.IDENTITY, twoSidedPlaneOnZ0 ), Matrix3D.IDENTITY, new BasicRay3D( 0.0, 0.0, -500.0, 0.0, 0.0, 1.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );

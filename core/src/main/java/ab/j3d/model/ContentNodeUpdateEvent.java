@@ -49,7 +49,7 @@ public class ContentNodeUpdateEvent
 	/**
 	 * Event ID.
 	 */
-	private final int _id;
+	private final int id;
 
 	/**
 	 * Serialized data version.
@@ -62,10 +62,10 @@ public class ContentNodeUpdateEvent
 	 * @param   node    Origin of event.
 	 * @param   id      Event ID.
 	 */
-	public ContentNodeUpdateEvent( final ContentNode node, final int id )
+	public ContentNodeUpdateEvent( ContentNode node, int id )
 	{
 		super( node );
-		_id = id;
+		this.id = id;
 	}
 
 	/**
@@ -75,6 +75,6 @@ public class ContentNodeUpdateEvent
 	 */
 	public int getId()
 	{
-		return _id;
+		return id;
 	}
 }

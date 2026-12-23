@@ -69,16 +69,16 @@ public abstract class CameraControl
 	/**
 	 * View being controlled.
 	 */
-	protected final View3D _view;
+	protected final View3D view;
 
 	/**
 	 * Construct camera control.
 	 *
 	 * @param   view    View to be controlled.
 	 */
-	protected CameraControl( final View3D view )
+	protected CameraControl( View3D view )
 	{
-		_view = view;
+		this.view = view;
 	}
 
 	/**
@@ -88,7 +88,7 @@ public abstract class CameraControl
 	 */
 	public Matrix3D getScene2View()
 	{
-		return _view.getScene2View();
+		return view.getScene2View();
 	}
 
 	/**
@@ -96,15 +96,15 @@ public abstract class CameraControl
 	 *
 	 * @param   transform   View transform.
 	 */
-	protected void setScene2View( final Matrix3D transform )
+	protected void setScene2View( Matrix3D transform )
 	{
-		_view.setScene2View( transform );
+		view.setScene2View( transform );
 	}
 
 	@Override
-	public void mouseClicked( final ControlInputEvent event )
+	public void mouseClicked( ControlInputEvent event )
 	{
-		final MouseEvent mouseEvent = (MouseEvent)event.getInputEvent();
+		MouseEvent mouseEvent = (MouseEvent)event.getInputEvent();
 		if ( mouseEvent.getClickCount() == 2 )
 		{
 			switch ( mouseEvent.getButton() )
@@ -121,7 +121,7 @@ public abstract class CameraControl
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
 		if ( !isCaptured() && isDragStartEvent( event ) )
 		{
@@ -138,7 +138,7 @@ public abstract class CameraControl
 	 * @return  {@code true} if the event is a match;
 	 *          {@code false} otherwise.
 	 */
-	protected abstract boolean isDragStartEvent( final ControlInputEvent event );
+	protected abstract boolean isDragStartEvent( ControlInputEvent event );
 
 	/**
 	 * Adjust view to fit scene contents.
@@ -147,7 +147,7 @@ public abstract class CameraControl
 	 */
 	public void zoomToFit()
 	{
-		_view.zoomToFitScene();
+		view.zoomToFitScene();
 	}
 
 	/**

@@ -34,135 +34,135 @@ import ab.j3d.*;
 class EditableObjectChunk
 	extends Chunk
 {
-	Map<String,MaterialChunk> _materials;
+	Map<String,MaterialChunk> materials;
 
-	Map<String,TriangleMeshChunk> _meshes;
+	Map<String,TriangleMeshChunk> meshes;
 
-	Map<String,LightChunk> _lights;
+	Map<String,LightChunk> lights;
 
-	Map<String,CameraChunk> _cameras;
+	Map<String,CameraChunk> cameras;
 
-	float _masterScale;
+	float masterScale;
 
-	float _shadowMapRange;
+	float shadowMapRange;
 
-	float _rayTraceBias;
+	float rayTraceBias;
 
-	Vector3f _oConstPlanes;
+	Vector3f oConstPlanes;
 
-	Color4 _ambientColor;
+	Color4 ambientColor;
 
-	Color4 _backgroundColor;
+	Color4 backgroundColor;
 
-	String _backgroundBigMap;
+	String backgroundBigMap;
 
-	boolean _useBackgroundColor;
+	boolean useBackgroundColor;
 
-	float _shadowBias;
+	float shadowBias;
 
-	short _shadowMapSize;
+	short shadowMapSize;
 
-	LayeredFogChunk _fogOptions;
+	LayeredFogChunk fogOptions;
 
-	FogChunk _fog;
+	FogChunk fog;
 
-	DistanceQueueChunk _distanceQueue;
+	DistanceQueueChunk distanceQueue;
 
-	EditableObjectChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	EditableObjectChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_materials = new HashMap<String,MaterialChunk>();
-		_meshes = new HashMap<String,TriangleMeshChunk>();
-		_lights = new HashMap<String,LightChunk>();
-		_cameras = new HashMap<String,CameraChunk>();
+		materials = new HashMap<String,MaterialChunk>();
+		meshes = new HashMap<String,TriangleMeshChunk>();
+		lights = new HashMap<String,LightChunk>();
+		cameras = new HashMap<String,CameraChunk>();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		final ColorChunk colorChunk;
+		ColorChunk colorChunk;
 
 		switch ( chunkType )
 		{
 			case MASTER_SCALE :
-				_masterScale = readFloat( in );
+				masterScale = readFloat( in );
 				break;
 
 			case SHADOW_MAP_RANGE :
-				_shadowMapRange = readFloat( in );
+				shadowMapRange = readFloat( in );
 				break;
 
 			case RAYTRACE_BIAS :
-				_rayTraceBias = readFloat( in );
+				rayTraceBias = readFloat( in );
 				break;
 
 			case O_CONSTS :
-				_oConstPlanes = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+				oConstPlanes = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				break;
 
 			case GEN_AMB_COLOR :
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
-				_ambientColor = colorChunk.getColor();
+				ambientColor = colorChunk.getColor();
 				break;
 
 			case BACKGRD_COLOR :
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
-				_backgroundColor = colorChunk.getColor();
+				backgroundColor = colorChunk.getColor();
 				break;
 
 			case BACKGRD_BITMAP :
-				_backgroundBigMap = readCString( in );
+				backgroundBigMap = readCString( in );
 				break;
 
 			case USE_BCK_COLOR :
-				_useBackgroundColor = true;
+				useBackgroundColor = true;
 				break;
 
 			case FOG_FLAG :
-				_fog = new FogChunk( in, chunkType, remainingChunkBytes );
+				fog = new FogChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case SHADOW_BIAS :
-				_shadowBias = readFloat( in );
+				shadowBias = readFloat( in );
 				break;
 
 			case SHADOW_MAP_SIZE :
-				_shadowMapSize = readShort( in );
+				shadowMapSize = readShort( in );
 				break;
 
 			case LAYERED_FOG_OPT :
-				_fogOptions = new LayeredFogChunk( in, chunkType, remainingChunkBytes );
+				fogOptions = new LayeredFogChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case DISTANCE_QUEUE :
-				_distanceQueue = new DistanceQueueChunk( in, chunkType, remainingChunkBytes );
+				distanceQueue = new DistanceQueueChunk( in, chunkType, remainingChunkBytes );
 				break;
 
 			case NAMED_OBJECT :
-				final NamedObjectChunk namedObjectChunk = new NamedObjectChunk( in, chunkType, remainingChunkBytes );
+				var namedObjectChunk = new NamedObjectChunk( in, chunkType, remainingChunkBytes );
 
-				final Chunk content = namedObjectChunk._content;
+				Chunk content = namedObjectChunk.content;
 				if ( content instanceof TriangleMeshChunk )
 				{
-					_meshes.put( namedObjectChunk.name, (TriangleMeshChunk)content );
+					meshes.put( namedObjectChunk.name, (TriangleMeshChunk)content );
 				}
 				else if ( content instanceof LightChunk )
 				{
-					_lights.put( namedObjectChunk.name, (LightChunk)content );
+					lights.put( namedObjectChunk.name, (LightChunk)content );
 				}
 				else if ( content instanceof CameraChunk )
 				{
-					_cameras.put( namedObjectChunk.name, (CameraChunk)content );
+					cameras.put( namedObjectChunk.name, (CameraChunk)content );
 				}
 				else
 				{
@@ -171,8 +171,8 @@ class EditableObjectChunk
 				break;
 
 			case MAT_BLOCK :
-				final MaterialChunk material = new MaterialChunk( in, chunkType, remainingChunkBytes );
-				_materials.put( material._name, material );
+				var material = new MaterialChunk( in, chunkType, remainingChunkBytes );
+				materials.put( material.name, material );
 				break;
 
 			default : // Ignore unknown chunks

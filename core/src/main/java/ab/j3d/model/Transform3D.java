@@ -36,7 +36,7 @@ public class Transform3D
 	 * Transformation matrix.
 	 */
 	@NotNull
-	private Matrix3D _transform = Matrix3D.IDENTITY;
+	private Matrix3D transform = Matrix3D.IDENTITY;
 
 	/**
 	 * Default constructor. Initializes node to an identity transform.
@@ -50,7 +50,7 @@ public class Transform3D
 	 *
 	 * @param   transform   Transformation matrix to initialize node to.
 	 */
-	public Transform3D( @NotNull final Matrix3D transform )
+	public Transform3D( @NotNull Matrix3D transform )
 	{
 		setTransform( transform );
 	}
@@ -61,7 +61,7 @@ public class Transform3D
 	 * @param   transform   Transformation matrix to initialize node to.
 	 * @param   children    Nodes to add as children to this node.
 	 */
-	public Transform3D( @NotNull final Matrix3D transform, final Node3D... children )
+	public Transform3D( @NotNull Matrix3D transform, Node3D... children )
 	{
 		this( transform );
 		addChildren( children );
@@ -75,7 +75,7 @@ public class Transform3D
 	@NotNull
 	public Matrix3D getTransform()
 	{
-		return _transform;
+		return transform;
 	}
 
 	/**
@@ -83,16 +83,16 @@ public class Transform3D
 	 *
 	 * @param   transform   Transformation matrix.
 	 */
-	public void setTransform( @NotNull final Matrix3D transform )
+	public void setTransform( @NotNull Matrix3D transform )
 	{
-		_transform = transform;
+		this.transform = transform;
 	}
 
 	@Override
 	public String toString()
 	{
-		final Class<? extends Node3D> clazz = getClass();
-		final Matrix3D transform = getTransform();
+		Class<? extends Node3D> clazz = getClass();
+		Matrix3D transform = getTransform();
 		return clazz.getSimpleName() + '@' + Integer.toHexString( hashCode() ) + "{tag=" + getTag() + ",transform=" + transform.toShortFriendlyString() + '}';
 	}
 }

@@ -33,7 +33,7 @@ import java.io.*;
  *
  * @author Sjoerd Bouwman
  */
-public final class PovLight
+public class PovLight
 	extends PovGeometry
 {
 	/** Fade power constant: no falloff.        */ public static final int FADE_NONE      = 0;
@@ -43,25 +43,25 @@ public final class PovLight
 	/**
 	 * The location of the light.
 	 */
-	private PovVector _location;
+	private PovVector location;
 
 	/**
 	 * The color of the light.
 	 */
-	private PovVector _color;
+	private PovVector color;
 
 	/**
 	 * If true, this light casts shadows (default in pov).
 	 * If false it is equal to the 'shadowless' parameter in pov.
 	 */
-	private boolean _castShadows;
+	private boolean castShadows;
 
 	/**
 	 * Indicates whether the light is a spotlight, i.e. a light which casts a
 	 * cone of light that is bright in the center and falls of to darkness in a
 	 * soft fringe effect at the edge.
 	 */
-	private boolean _spotlight;
+	private boolean spotlight;
 
 	/**
 	 * Spotlight and parallel light parameter, which tells the light to point at
@@ -69,7 +69,7 @@ public final class PovLight
 	 * the spotlight to the 'pointAt' coordinate forms the center line of the
 	 * cone of light.
 	 */
-	private PovVector _pointAt;
+	private PovVector pointAt;
 
 	/**
 	 * Spotlight parameter, which specifies the overall size of the cone of
@@ -77,7 +77,7 @@ public final class PovLight
 	 * float value you specify is the angle, in degrees, between the edge of the
 	 * cone and center line.
 	 */
-	private double _fallOff;
+	private double fallOff;
 
 	/**
 	 * Spotlight parameter, which specifies the size of the "hot-spot" at the
@@ -88,7 +88,7 @@ public final class PovLight
 	 * intensity. The light between the inner and outer cones tapers off to
 	 * zero.
 	 */
-	private double _radius;
+	private double radius;
 
 	/**
 	 * The tightness of a spotlight specifies an additional exponential
@@ -100,7 +100,7 @@ public final class PovLight
 	 * and the edges sharper. Higher values will dim the spotlight, making the
 	 * spot tighter and the edges softer. Values from 0 to 100 are acceptable.
 	 */
-	private double _tightness;
+	private double tightness;
 
 	/**
 	 * Area light parameter that, when enabled, causes the positions of point
@@ -108,48 +108,48 @@ public final class PovLight
 	 * banding that may occur. The jittering is completely random from render to
 	 * render and should not be used when generating animations.
 	 */
-	private boolean _jitter;
+	private boolean jitter;
 
 	/**
 	 * Light is an area light to soften shadows.
 	 */
-	private boolean _arealight;
+	private boolean arealight;
 
 	/**
 	 * Parallel lights are useful for simulating very distant light sources,
 	 * such as sunlight. As the name suggests, it makes the light rays parallel.
 	 */
-	private boolean _parallel;
+	private boolean parallel;
 
 	/**
 	 * Horizontal range vector of area array.
 	 */
-	private PovVector _areaHorSize;
+	private PovVector areaHorSize;
 
 	/**
 	 * Vertical range vector of  area array.
 	 */
-	private PovVector _areaVerSize;
+	private PovVector areaVerSize;
 
 	/**
 	 * Number of horizontal lights.
 	 */
-	private int _areaHorCount;
+	private int areaHorCount;
 
 	/**
 	 * Number of vertical lights.
 	 */
-	private int _areaVerCount;
+	private int areaVerCount;
 
 	/**
 	 * Distance at which the light reaches its specified intensity.
 	 */
-	private double _fadeDistance = 0.0;
+	private double fadeDistance = 0.0;
 
 	/**
 	 * Indicates the falloff rate of the light.
 	 */
-	private int _fadePower = FADE_NONE;
+	private int fadePower = FADE_NONE;
 
 	/**
 	 * Creates a light with name, color, and optional shadow cast flag.
@@ -161,27 +161,27 @@ public final class PovLight
 	 * @param   color           Color of light using a PovVector.
 	 * @param   castShadows     Light casts a shadow (default in POV).
 	 */
-	public PovLight( final String name , final double x , final double y , final double z , final PovVector color , final boolean castShadows )
+	public PovLight( String name , double x , double y , double z , PovVector color , boolean castShadows )
 	{
 		super( name );
 
-		_location      = new PovVector( x , y , z );
-		_color         = color;
-		_castShadows   = castShadows;
+		location      = new PovVector( x , y , z );
+		this.color         = color;
+		this.castShadows   = castShadows;
 
-		_spotlight     = false;
-		_pointAt       = new PovVector( 0.0 , 0.0 , 0.0 );
-		_radius        = 30.0;
-		_fallOff       = 45.0;
-		_tightness     =  0.0;
+		spotlight     = false;
+		pointAt       = new PovVector( 0.0 , 0.0 , 0.0 );
+		radius        = 30.0;
+		fallOff       = 45.0;
+		tightness     =  0.0;
 
-		_arealight     = false;
-		_parallel      = false;
-		_areaHorSize   = null;
-		_areaVerSize   = null;
-		_areaHorCount  = 1;
-		_areaVerCount  = 1;
-		_jitter        = false;
+		arealight     = false;
+		parallel      = false;
+		areaHorSize   = null;
+		areaVerSize   = null;
+		areaHorCount  = 1;
+		areaVerCount  = 1;
+		jitter        = false;
 	}
 
 	/**
@@ -192,13 +192,13 @@ public final class PovLight
 	 * @param   verSize     Vertical range vector of  area array.
 	 * @param   verCount    Number of vertical lights.
 	 */
-	public void makeArea( final PovVector horSize , final int horCount , final PovVector verSize , final int verCount )
+	public void makeArea( PovVector horSize , int horCount , PovVector verSize , int verCount )
 	{
-		_arealight    = true;
-		_areaHorSize  = horSize;
-		_areaVerSize  = verSize;
-		_areaHorCount = horCount;
-		_areaVerCount = verCount;
+		arealight    = true;
+		areaHorSize  = horSize;
+		areaVerSize  = verSize;
+		areaHorCount = horCount;
+		areaVerCount = verCount;
 	}
 
 	/**
@@ -210,7 +210,7 @@ public final class PovLight
 	 */
 	public boolean isJitter()
 	{
-		return _jitter;
+		return jitter;
 	}
 
 	/**
@@ -222,9 +222,9 @@ public final class PovLight
 	 * @param   jitter  <code>true</code> to enabled jittering;
 	 *                  <code>false</code> otherwise.
 	 */
-	public void setJitter( final boolean jitter )
+	public void setJitter( boolean jitter )
 	{
-		_jitter = jitter;
+		this.jitter = jitter;
 	}
 
 	/**
@@ -237,7 +237,7 @@ public final class PovLight
 	 */
 	public boolean isSpotlight()
 	{
-		return _spotlight;
+		return spotlight;
 	}
 
 	/**
@@ -248,9 +248,9 @@ public final class PovLight
 	 * @param   spotlight   <code>true</code> to make the light a spotlight;
 	 *                      <code>false</code> otherwise.
 	 */
-	public void setSpotlight( final boolean spotlight )
+	public void setSpotlight( boolean spotlight )
 	{
-		_spotlight = spotlight;
+		this.spotlight = spotlight;
 	}
 
 	/**
@@ -262,7 +262,7 @@ public final class PovLight
 	 */
 	public PovVector getPointAt()
 	{
-		return _pointAt;
+		return pointAt;
 	}
 
 	/**
@@ -272,9 +272,9 @@ public final class PovLight
 	 *
 	 * @param   pointAt     Coordinate to point at.
 	 */
-	public void setPointAt( final PovVector pointAt )
+	public void setPointAt( PovVector pointAt )
 	{
-		_pointAt = pointAt;
+		this.pointAt = pointAt;
 	}
 
 	/**
@@ -287,7 +287,7 @@ public final class PovLight
 	 */
 	public double getFallOff()
 	{
-		return _fallOff;
+		return fallOff;
 	}
 
 	/**
@@ -298,9 +298,9 @@ public final class PovLight
 	 * @param   fallOff     Angle between the edge of the cone and the center
 	 *                      line of the spotlight, in degrees.
 	 */
-	public void setFallOff( final double fallOff )
+	public void setFallOff( double fallOff )
 	{
-		_fallOff = fallOff;
+		this.fallOff = fallOff;
 	}
 
 	/**
@@ -316,7 +316,7 @@ public final class PovLight
 	 */
 	public double getRadius()
 	{
-		return _radius;
+		return radius;
 	}
 
 	/**
@@ -330,9 +330,9 @@ public final class PovLight
 	 * @param   radius  Angle between the bright inner cone and the center line
 	 *                  of the spotlight, in degrees.
 	 */
-	public void setRadius( final double radius )
+	public void setRadius( double radius )
 	{
-		_radius = radius;
+		this.radius = radius;
 	}
 
 	/**
@@ -343,7 +343,7 @@ public final class PovLight
 	 */
 	public double getTightness()
 	{
-		return _tightness;
+		return tightness;
 	}
 
 	/**
@@ -365,12 +365,12 @@ public final class PovLight
 	 * @throws  IllegalArgumentException if the given tightness falls outside of
 	 *          the allowed range from 0 to 100 (inclusive).
 	 */
-	public void setTightness( final double tightness )
+	public void setTightness( double tightness )
 	{
 		if ( ( tightness < 0.0 ) || ( tightness > 100.0 ) )
 			throw new IllegalArgumentException( "tightness" );
 
-		_tightness = tightness;
+		this.tightness = tightness;
 	}
 
 	/**
@@ -383,7 +383,7 @@ public final class PovLight
 	 */
 	public boolean isParallel()
 	{
-		return _parallel;
+		return parallel;
 	}
 
 	/**
@@ -394,16 +394,16 @@ public final class PovLight
 	 * @param   parallel    <code>true</code> to make the light rays parallel;
 	 *                      <code>false</code> otherwise.
 	 */
-	public void setParallel( final boolean parallel )
+	public void setParallel( boolean parallel )
 	{
-		_parallel = parallel;
+		this.parallel = parallel;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( "light_source" );
-		final String name = getName();
+		String name = getName();
 		if ( name != null )
 		{
 			out.write( " // " );
@@ -413,86 +413,86 @@ public final class PovLight
 		out.writeln( "{" );
 		out.indentIn();
 
-		_location.write( out );
+		location.write( out );
 		out.newLine();
 
 		out.write( "color " );
-		_color.write( out );
+		color.write( out );
 		out.newLine();
 
-		if( !_castShadows )
+		if( !castShadows )
 		{
 			out.writeln( "shadowless" );
 		}
 
-		if ( _spotlight )
+		if ( spotlight )
 		{
 			out.writeln( "spotlight" );
 
 			out.write( "point_at " );
-			_pointAt.write( out );
+			pointAt.write( out );
 			out.newLine();
 
-			if ( _radius != 30.0 )
+			if ( radius != 30.0 )
 			{
 				out.write( "radius " );
-				out.write( out.format( _radius ) );
+				out.write( out.format( radius ) );
 				out.newLine();
 			}
 
-			if ( _fallOff != 45.0 )
+			if ( fallOff != 45.0 )
 			{
 				out.write( "falloff " );
-				out.write( out.format( _fallOff ) );
+				out.write( out.format( fallOff ) );
 				out.newLine();
 			}
 
-			if ( _tightness != 0.0 )
+			if ( tightness != 0.0 )
 			{
 				out.write( "tightness " );
-				out.write( out.format( _tightness ) );
+				out.write( out.format( tightness ) );
 				out.newLine();
 			}
 
-			if ( _jitter )
+			if ( jitter )
 			{
 				out.writeln( "jitter" );
 			}
 		}
 
-		if ( _arealight )
+		if ( arealight )
 		{
 			out.write( "area_light " );
-			_areaHorSize.write( out );
+			areaHorSize.write( out );
 			out.write( " , " );
-			_areaVerSize.write( out );
+			areaVerSize.write( out );
 			out.write( " , " );
-			out.write( Integer.toString( _areaHorCount ) );
+			out.write( Integer.toString( areaHorCount ) );
 			out.write( " , " );
-			out.write( Integer.toString( _areaVerCount ) );
+			out.write( Integer.toString( areaVerCount ) );
 			out.newLine();
 
-			if ( _jitter )
+			if ( jitter )
 			{
 				out.writeln( "jitter" );
 			}
 		}
 
-		if ( _parallel )
+		if ( parallel )
 		{
 			out.write( "parallel " );
 			out.write( "point_at " );
-			_pointAt.write( out );
+			pointAt.write( out );
 			out.newLine();
 		}
 
-		if ( _fadePower != FADE_NONE )
+		if ( fadePower != FADE_NONE )
 		{
 			out.write( "fade_distance " );
-			out.write( out.format( _fadeDistance ) );
+			out.write( out.format( fadeDistance ) );
 			out.newLine();
 			out.write( "fade_power " );
-			out.write( Integer.toString( _fadePower ) );
+			out.write( Integer.toString( fadePower ) );
 			out.newLine();
 		}
 
@@ -509,7 +509,7 @@ public final class PovLight
 	 */
 	public double getFadeDistance()
 	{
-		return _fadeDistance;
+		return fadeDistance;
 	}
 
 	/**
@@ -519,13 +519,13 @@ public final class PovLight
 	 *
 	 * @throws  IllegalArgumentException if <code>fadeDistance &lt; 0.0</code>.
 	 */
-	public void setFadeDistance( final double fadeDistance )
+	public void setFadeDistance( double fadeDistance )
 	{
 		if ( fadeDistance < 0.0 )
 		{
 			throw new IllegalArgumentException( "fadeDistance" );
 		}
-		_fadeDistance = fadeDistance;
+		this.fadeDistance = fadeDistance;
 	}
 
 	/**
@@ -536,7 +536,7 @@ public final class PovLight
 	 */
 	public int getFadePower()
 	{
-		return _fadePower;
+		return fadePower;
 	}
 
 	/**
@@ -548,12 +548,12 @@ public final class PovLight
 	 * @throws  IllegalArgumentException if <code>fadePower</code> is not one
 	 *          of the specified values.
 	 */
-	public void setFadePower( final int fadePower )
+	public void setFadePower( int fadePower )
 	{
 		if ( ( fadePower != FADE_NONE ) && ( fadePower != FADE_LINEAR ) && ( fadePower != FADE_QUADRATIC ) )
 		{
 			throw new IllegalArgumentException( "fadePower" );
 		}
-		_fadePower = fadePower;
+		this.fadePower = fadePower;
 	}
 }

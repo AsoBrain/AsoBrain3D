@@ -47,20 +47,20 @@ public class Object3DSlicerExample
 	 *
 	 * @throws Exception if the application crashes.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	throws Exception
 	{
-		final Object3DSlicerExample example = new Object3DSlicerExample();
+		var example = new Object3DSlicerExample();
 
-		final JFrame frame = new JFrame( "Slicer Demo" );
+		var frame = new JFrame( "Slicer Demo" );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
-		frame.setContentPane( example._viewPanel );
+		frame.setContentPane( example.viewPanel );
 		frame.setSize( 1024, 700 );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 
@@ -70,77 +70,77 @@ public class Object3DSlicerExample
 	/**
 	 * 3D scene.
 	 */
-	private final Scene _scene;
+	private final Scene scene;
 
 	/**
 	 * Appearance for 3D object.
 	 */
-	private final Appearance _objectAppearance = BasicAppearance.createForColor( new Color4f( 1.0f, 1.0f, 1.0f, 0.3f ) );
+	private final Appearance objectAppearance = BasicAppearance.createForColor( new Color4f( 1.0f, 1.0f, 1.0f, 0.3f ) );
 
 	/**
 	 * Override appearance to use for top object.
 	 */
-	private final Appearance _topAppearance = BasicAppearances.BLUE;
+	private final Appearance topAppearance = BasicAppearances.BLUE;
 
 	/**
 	 * Override appearance to use for bottom object.
 	 */
-	private final Appearance _bottomAppearance = BasicAppearances.RED;
+	private final Appearance bottomAppearance = BasicAppearances.RED;
 
 	/**
 	 * Appearance for slice.
 	 */
-	private final Appearance _sliceAppearance = BasicAppearances.ALU_PLATE;
+	private final Appearance sliceAppearance = BasicAppearances.ALU_PLATE;
 
 	/**
 	 * Appearance to use for cutting plane.
 	 */
-	private final BasicAppearance _planeAppearance = BasicAppearance.createForColor( new Color4f( 0.3f, 0.3f, 0.3f, 0.3f ) );
+	private final BasicAppearance planeAppearance = BasicAppearance.createForColor( new Color4f( 0.3f, 0.3f, 0.3f, 0.3f ) );
 
 	/**
 	 * UV-map to use for all textures.
 	 */
-	private final BoxUVMap _uvMap = new BoxUVMap( Scene.MM );
+	private final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
 
 	/**
 	 * The object slicer.
 	 */
-	private final Object3DSlicer _slicer;
+	private final Object3DSlicer slicer;
 
 	/**
 	 * Show cutting plane.
 	 */
-	private boolean _showCuttingPlane = true;
+	private boolean showCuttingPlane = true;
 
 	/**
 	 * Size of shown cutting plane.
 	 */
-	private double _cuttingPlaneSize = 300.0;
+	private double cuttingPlaneSize = 300.0;
 
 	/**
 	 * Object to slice.
 	 */
-	private final Object3D _object;
+	private final Object3D object;
 
 	/**
 	 * Panel with 3D view of result.
 	 */
-	private final JPanel _viewPanel;
+	private final JPanel viewPanel;
 
 	/**
 	 * Cutting plane rotation parameter.
 	 */
-	private double _cuttingPlaneRx = 0.0;
+	private double cuttingPlaneRx = 0.0;
 
 	/**
 	 * Cutting plane rotation parameter.
 	 */
-	private double _cuttingPlaneRy = 0.0;
+	private double cuttingPlaneRy = 0.0;
 
 	/**
 	 * Cutting plane translation parameter.
 	 */
-	private double _cuttingPlaneDistance = 0.0;
+	private double cuttingPlaneDistance = 0.0;
 
 	/**
 	 * Construct demo.
@@ -150,36 +150,36 @@ public class Object3DSlicerExample
 	private Object3DSlicerExample()
 	throws IOException
 	{
-		final Object3D object = loadObject( Matrix3D.IDENTITY, getUrl( "data/bordatore.stl" ), true, true );
-		final Bounds3D objectBounds = object.getOrientedBoundingBox();
-		final Vector3D objectCenter = objectBounds.center();
-		_object = object;
+		Object3D object = loadObject( Matrix3D.IDENTITY, getUrl( "data/bordatore.stl" ), true, true );
+		Bounds3D objectBounds = object.getOrientedBoundingBox();
+		Vector3D objectCenter = objectBounds.center();
+		this.object = object;
 
-		final Vector3D viewFrom = objectCenter.plus( 0.0, -2000.0, 250.0 );
-		final Vector3D viewAt = objectCenter;
+		Vector3D viewFrom = objectCenter.plus( 0.0, -2000.0, 250.0 );
+		Vector3D viewAt = objectCenter;
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		Scene.addLegacyLights( scene );
 		scene.addContentNode( "object", Matrix3D.IDENTITY, object );
-		_scene = scene;
+		this.scene = scene;
 
-		final Object3DSlicer slicer = new Object3DSlicer();
+		var slicer = new Object3DSlicer();
 		slicer.setTopEnabled( true );
 		slicer.setTopCapped( true );
-		slicer.setTopAppearance( _topAppearance );
+		slicer.setTopAppearance( topAppearance );
 		slicer.setSliceEnabled( true );
-		slicer.setSliceAppearance( _sliceAppearance );
-		slicer.setSliceUVMap( _uvMap );
+		slicer.setSliceAppearance( sliceAppearance );
+		slicer.setSliceUVMap( uvMap );
 		slicer.setBottomEnabled( true );
 		slicer.setBottomCapped( true );
-		slicer.setBottomAppearance( _bottomAppearance );
-		_slicer = slicer;
+		slicer.setBottomAppearance( bottomAppearance );
+		this.slicer = slicer;
 
 		update();
 
-		final JPanel viewPanel = createView( viewFrom, viewAt );
+		JPanel viewPanel = createView( viewFrom, viewAt );
 		viewPanel.add( createOptionsPanel(), BorderLayout.EAST );
-		_viewPanel = viewPanel;
+		this.viewPanel = viewPanel;
 	}
 
 	/**
@@ -187,24 +187,21 @@ public class Object3DSlicerExample
 	 */
 	private void update()
 	{
-		final Scene scene = _scene;
+		Bounds3D objectBounds = object.getOrientedBoundingBox();
+		Vector3D objectCenter = objectBounds.center();
 
-		final Object3D object = _object;
-		final Bounds3D objectBounds = object.getOrientedBoundingBox();
-		final Vector3D objectCenter = objectBounds.center();
-
-		Matrix3D plane2object = Matrix3D.getTransform( _cuttingPlaneRy, _cuttingPlaneRx, 0.0, objectCenter.x, objectCenter.y, objectCenter.z );
-		final double planeDistance = _cuttingPlaneDistance;
-		final Vector3D planeNormal = new Vector3D( plane2object.xz, plane2object.yz, plane2object.zz );
+		Matrix3D plane2object = Matrix3D.getTransform( cuttingPlaneRy, cuttingPlaneRx, 0.0, objectCenter.x, objectCenter.y, objectCenter.z );
+		double planeDistance = cuttingPlaneDistance;
+		var planeNormal = new Vector3D( plane2object.xz, plane2object.yz, plane2object.zz );
 		plane2object = plane2object.setTranslation( plane2object.rotate( 0.0, 0.0, planeDistance ) );
 
-		if ( _showCuttingPlane )
+		if ( showCuttingPlane )
 		{
-			final Object3D planeObject = new Object3D();
-			final Appearance planeAppearance = _planeAppearance;
-			final FaceGroup planeGroup = planeObject.getFaceGroup( planeAppearance, false, true );
-			final Face3DBuilder planeFaceBuilder = new Face3DBuilder( planeObject, Vector3D.POSITIVE_Z_AXIS );
-			final double size = _cuttingPlaneSize;
+			var planeObject = new Object3D();
+			Appearance planeAppearance = this.planeAppearance;
+			FaceGroup planeGroup = planeObject.getFaceGroup( planeAppearance, false, true );
+			var planeFaceBuilder = new Face3DBuilder( planeObject, Vector3D.POSITIVE_Z_AXIS );
+			double size = cuttingPlaneSize;
 			planeFaceBuilder.addQuad( new Vector3D( -size, -size, 0.0 ), new Vector3D( size, -size, 0.0 ), new Vector3D( size, size, 0.0 ), new Vector3D( -size, size, 0.0 ) );
 			planeGroup.addFace( planeFaceBuilder.buildFace3D() );
 			scene.addContentNode( "cuttingPlane", plane2object, planeObject );
@@ -214,14 +211,13 @@ public class Object3DSlicerExample
 			scene.removeContentNode( "cuttingPlane" );
 		}
 
-		final Object3DSlicer slicer = _slicer;
 		slicer.setCuttingPlane( plane2object );
 		slicer.slice( object );
 
-		final boolean objectShown = ( scene.getContentNode( "object" ) != null );
-		final Object3D topObject = slicer.getTopObject();
-		final Object3D sliceObject = slicer.getSliceObject();
-		final Object3D bottomObject = slicer.getBottomObject();
+		boolean objectShown = ( scene.getContentNode( "object" ) != null );
+		Object3D topObject = slicer.getTopObject();
+		Object3D sliceObject = slicer.getSliceObject();
+		Object3D bottomObject = slicer.getBottomObject();
 
 		double planeOffset = 0.0;
 
@@ -271,66 +267,66 @@ public class Object3DSlicerExample
 	 *
 	 * @return 3D view panel.
 	 */
-	private JPanel createView( final Vector3D viewFrom, final Vector3D viewAt )
+	private JPanel createView( Vector3D viewFrom, Vector3D viewAt )
 	{
-		final JOGLConfiguration configuration = JOGLConfiguration.createSafeInstance();
+		JOGLConfiguration configuration = JOGLConfiguration.createSafeInstance();
 		configuration.setFSAAEnabled( true );
 		configuration.setPerPixelLightingEnabled( true );
 		configuration.setVertexBufferObjectsEnabled( true );
 
-		final RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new ClassLoaderTextureLibrary( getClass().getClassLoader() ), configuration );
+		RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new ClassLoaderTextureLibrary( getClass().getClassLoader() ), configuration );
 
-		final View3D view = renderEngine.createView( _scene );
+		View3D view = renderEngine.createView( scene );
 		view.setRenderingPolicy( RenderingPolicy.SKETCH );
 		view.setBackground( Background.createGradient( new Color4f( 0x67, 0x79, 0x88 ), new Color4f( 0x17, 0x47, 0x72 ), new Color4f( 0x85, 0xA4, 0xBF ), new Color4f( 0x9F, 0xB8, 0xCE ) ) );
-		final FromToCameraControl cameraControl = new FromToCameraControl( view, viewFrom, viewAt );
+		var cameraControl = new FromToCameraControl( view, viewFrom, viewAt );
 		cameraControl.setPanEventModifiers( 0 );
 		view.setCameraControl( cameraControl );
 
-		final ViewControlInput controlInput = view.getControlInput();
+		ViewControlInput controlInput = view.getControlInput();
 		controlInput.addControlInputListener( new MouseControl()
 		{
 			/**
-			 * {@link Object3DSlicerExample#_cuttingPlaneRx} at drag start.
+			 * {@link Object3DSlicerExample#cuttingPlaneRx} at drag start.
 			 */
-			private double _dragStartCuttingPlaneRx = 0.0;
+			private double dragStartCuttingPlaneRx = 0.0;
 
 			/**
-			 * {@link Object3DSlicerExample#_cuttingPlaneRy} at drag start.
+			 * {@link Object3DSlicerExample#cuttingPlaneRy} at drag start.
 			 */
-			private double _dragStartCuttingPlaneRy = 0.0;
+			private double dragStartCuttingPlaneRy = 0.0;
 
 			/**
-			 * {@link Object3DSlicerExample#_cuttingPlaneDistance} at drag start.
+			 * {@link Object3DSlicerExample#cuttingPlaneDistance} at drag start.
 			 */
-			private double _dragStartCuttingPlaneDistance = 0.0;
+			private double dragStartCuttingPlaneDistance = 0.0;
 
 			@Override
-			public void mousePressed( final ControlInputEvent event )
+			public void mousePressed( ControlInputEvent event )
 			{
 				if ( event.getMouseButtonDown() == 2 )
 				{
-					_dragStartCuttingPlaneRx = _cuttingPlaneRx;
-					_dragStartCuttingPlaneRy = _cuttingPlaneRy;
+					dragStartCuttingPlaneRx = cuttingPlaneRx;
+					dragStartCuttingPlaneRy = cuttingPlaneRy;
 				}
 				else if ( event.getMouseButtonDown() == 3 )
 				{
-					_dragStartCuttingPlaneDistance = _cuttingPlaneDistance;
+					dragStartCuttingPlaneDistance = cuttingPlaneDistance;
 				}
 			}
 
 			@Override
-			public void mouseDragged( final ControlInputEvent event )
+			public void mouseDragged( ControlInputEvent event )
 			{
 				if ( event.getMouseButtonDown() == 2 )
 				{
-					_cuttingPlaneRx = _dragStartCuttingPlaneRx + event.getDragDeltaX();
-					_cuttingPlaneRy = _dragStartCuttingPlaneRy - event.getDragDeltaY();
+					cuttingPlaneRx = dragStartCuttingPlaneRx + event.getDragDeltaX();
+					cuttingPlaneRy = dragStartCuttingPlaneRy - event.getDragDeltaY();
 					update();
 				}
 				else if ( event.getMouseButtonDown() == 3 )
 				{
-					_cuttingPlaneDistance = _dragStartCuttingPlaneDistance + event.getDragDeltaX() - event.getDragDeltaY();
+					cuttingPlaneDistance = dragStartCuttingPlaneDistance + event.getDragDeltaX() - event.getDragDeltaY();
 					update();
 				}
 
@@ -338,7 +334,7 @@ public class Object3DSlicerExample
 			}
 		} );
 
-		final JPanel viewPanel = new JPanel( new BorderLayout() );
+		var viewPanel = new JPanel( new BorderLayout() );
 		viewPanel.add( view.getComponent(), BorderLayout.CENTER );
 		viewPanel.add( View3DPanel.createToolBar( view, new Locale( "nl" ) ), BorderLayout.SOUTH );
 		return viewPanel;
@@ -351,54 +347,54 @@ public class Object3DSlicerExample
 	 */
 	private JComponent createOptionsPanel()
 	{
-		final Box result = new Box( BoxLayout.Y_AXIS );
+		var result = new Box( BoxLayout.Y_AXIS );
 
-		final JCheckBox objectEnabledCheckBox = new JCheckBox( "Object enabled" );
+		var objectEnabledCheckBox = new JCheckBox( "Object enabled" );
 		result.add( objectEnabledCheckBox );
 		objectEnabledCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return ( _scene.getContentNode( "object" ) != null );
+				return ( scene.getContentNode( "object" ) != null );
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
 					if ( value )
 					{
-						_scene.addContentNode( "object", Matrix3D.IDENTITY, _object );
+						scene.addContentNode( "object", Matrix3D.IDENTITY, object );
 					}
 					else
 					{
-						_scene.removeContentNode( "object" );
+						scene.removeContentNode( "object" );
 					}
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox planeEnabledCheckBox = new JCheckBox( "Show cutting plane" );
+		var planeEnabledCheckBox = new JCheckBox( "Show cutting plane" );
 		result.add( planeEnabledCheckBox );
 		planeEnabledCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _showCuttingPlane;
+				return showCuttingPlane;
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_showCuttingPlane = value;
+					showCuttingPlane = value;
 					update();
 				}
 			}
@@ -406,67 +402,67 @@ public class Object3DSlicerExample
 
 		result.add( Box.createVerticalStrut( 10 ) );
 
-		final JCheckBox topEnabledCheckBox = new JCheckBox( "Top enabled" );
+		var topEnabledCheckBox = new JCheckBox( "Top enabled" );
 		result.add( topEnabledCheckBox );
 		topEnabledCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isTopEnabled();
+				return slicer.isTopEnabled();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setTopEnabled( value );
+					slicer.setTopEnabled( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox topCappedCheckBox = new JCheckBox( "Top capped" );
+		var topCappedCheckBox = new JCheckBox( "Top capped" );
 		result.add( topCappedCheckBox );
 		topCappedCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isTopCapped();
+				return slicer.isTopCapped();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setTopCapped( value );
+					slicer.setTopCapped( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox topAppearanceOverrideCheckBox = new JCheckBox( "Top appearance override" );
+		var topAppearanceOverrideCheckBox = new JCheckBox( "Top appearance override" );
 		result.add( topAppearanceOverrideCheckBox );
 		topAppearanceOverrideCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return ( _slicer.getTopAppearance() != null );
+				return ( slicer.getTopAppearance() != null );
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setTopAppearance( value ? _topAppearance : null );
+					slicer.setTopAppearance( value ? topAppearance : null );
 					update();
 				}
 			}
@@ -474,67 +470,67 @@ public class Object3DSlicerExample
 
 		result.add( Box.createVerticalStrut( 10 ) );
 
-		final JCheckBox bottomEnabledCheckBox = new JCheckBox( "Bottom enabled" );
+		var bottomEnabledCheckBox = new JCheckBox( "Bottom enabled" );
 		result.add( bottomEnabledCheckBox );
 		bottomEnabledCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isBottomEnabled();
+				return slicer.isBottomEnabled();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setBottomEnabled( value );
+					slicer.setBottomEnabled( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox bottomCappedCheckBox = new JCheckBox( "Bottom capped" );
+		var bottomCappedCheckBox = new JCheckBox( "Bottom capped" );
 		result.add( bottomCappedCheckBox );
 		bottomCappedCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isBottomCapped();
+				return slicer.isBottomCapped();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setBottomCapped( value );
+					slicer.setBottomCapped( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox bottomAppearanceOverrideCheckBox = new JCheckBox( "Bottom appearance override" );
+		var bottomAppearanceOverrideCheckBox = new JCheckBox( "Bottom appearance override" );
 		result.add( bottomAppearanceOverrideCheckBox );
 		bottomAppearanceOverrideCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return ( _slicer.getBottomAppearance() != null );
+				return ( slicer.getBottomAppearance() != null );
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setBottomAppearance( value ? _bottomAppearance : null );
+					slicer.setBottomAppearance( value ? bottomAppearance : null );
 					update();
 				}
 			}
@@ -542,67 +538,67 @@ public class Object3DSlicerExample
 
 		result.add( Box.createVerticalStrut( 10 ) );
 
-		final JCheckBox sliceEnabledCheckBox = new JCheckBox( "Slice enabled" );
+		var sliceEnabledCheckBox = new JCheckBox( "Slice enabled" );
 		result.add( sliceEnabledCheckBox );
 		sliceEnabledCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isSliceEnabled();
+				return slicer.isSliceEnabled();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setSliceEnabled( value );
+					slicer.setSliceEnabled( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox intersectFacesCheckBox = new JCheckBox( "Intersect faces" );
+		var intersectFacesCheckBox = new JCheckBox( "Intersect faces" );
 		result.add( intersectFacesCheckBox );
 		intersectFacesCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isIntersectFaces();
+				return slicer.isIntersectFaces();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setIntersectFaces( value );
+					slicer.setIntersectFaces( value );
 					update();
 				}
 			}
 		} );
 
-		final JCheckBox intersectTrianglesCheckBox = new JCheckBox( "Intersect triangles" );
+		var intersectTrianglesCheckBox = new JCheckBox( "Intersect triangles" );
 		result.add( intersectTrianglesCheckBox );
 		intersectTrianglesCheckBox.setModel( new JToggleButton.ToggleButtonModel()
 		{
 			@Override
 			public boolean isSelected()
 			{
-				return _slicer.isIntersectTriangles();
+				return slicer.isIntersectTriangles();
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 				if ( value != isSelected() )
 				{
-					_slicer.setIntersectTriangles( value );
+					slicer.setIntersectTriangles( value );
 					update();
 				}
 			}
@@ -625,21 +621,21 @@ public class Object3DSlicerExample
 	 *
 	 * @throws IOException if an error occurs while loading the 3D object.
 	 */
-	private Object3D loadObject( final Matrix3D transform, final URL url, final boolean smooth, final boolean generateUv )
+	private Object3D loadObject( Matrix3D transform, URL url, boolean smooth, boolean generateUv )
 	throws IOException
 	{
-		final Appearance appearance = _objectAppearance;
+		Appearance appearance = objectAppearance;
 
-		final Object3D object;
+		Object3D object;
 
-		final String path = url.getFile();
-		final String filename = path.substring( path.lastIndexOf( '/' ) + 1 );
+		String path = url.getFile();
+		String filename = path.substring( path.lastIndexOf( '/' ) + 1 );
 
 		if ( filename.regionMatches( true, filename.length() - 4, ".stl", 0, 4 ) )
 		{
-			final StlLoader loader = new StlLoader();
+			var loader = new StlLoader();
 			loader.setAppearance( appearance );
-			final InputStream in = url.openStream();
+			InputStream in = url.openStream();
 			try
 			{
 				object = loader.load( transform, in );
@@ -651,7 +647,7 @@ public class Object3DSlicerExample
 		}
 		else if ( filename.regionMatches( true, filename.length() - 4, ".obj", 0, 4 ) )
 		{
-			final ObjLoader loader = new ObjLoader( transform );
+			var loader = new ObjLoader( transform );
 			object = loader.load( new URLResourceLoader( url ), filename );
 		}
 		else
@@ -666,14 +662,14 @@ public class Object3DSlicerExample
 
 		if ( generateUv )
 		{
-			final BoxUVMap boxMap = _uvMap;
-			for ( final FaceGroup faceGroup : object.getFaceGroups() )
+			BoxUVMap boxMap = uvMap;
+			for ( FaceGroup faceGroup : object.getFaceGroups() )
 			{
-				for ( final Face3D face3D : faceGroup.getFaces() )
+				for ( Face3D face3D : faceGroup.getFaces() )
 				{
-					final UVGenerator uvGenerator = UVGenerator.getColorMapInstance( appearance, boxMap, face3D.getNormal(), false );
+					UVGenerator uvGenerator = UVGenerator.getColorMapInstance( appearance, boxMap, face3D.getNormal(), false );
 
-					for ( final Vertex3D vertex3D : face3D.getVertices() )
+					for ( Vertex3D vertex3D : face3D.getVertices() )
 					{
 						uvGenerator.generate( vertex3D.point );
 						vertex3D.colorMapU = uvGenerator.getU();
@@ -693,9 +689,9 @@ public class Object3DSlicerExample
 	 *
 	 * @return Resource file URL.
 	 */
-	private static URL getUrl( final String path )
+	private static URL getUrl( String path )
 	{
-		final URL url = Object3DSlicerExample.class.getResource( path );
+		URL url = Object3DSlicerExample.class.getResource( path );
 		if ( url == null )
 		{
 			throw new RuntimeException( "Demo data not found!" );

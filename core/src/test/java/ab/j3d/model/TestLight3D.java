@@ -38,7 +38,7 @@ class TestLight3D
 	@Test
 	void testHalfAttenuationDistance()
 	{
-		final Light3D light3D = new Light3D();
+		var light3D = new Light3D();
 
 		light3D.setAttenuation( 0.0f, 0.0f, 1.0f );
 		assertEquals( (float)Math.sqrt( 2.0 ), light3D.getHalfIntensityDistance(), 0.0f, "For inverse square attenuation, distance should be sqrt(2)" );
@@ -69,7 +69,7 @@ class TestLight3D
 	@Test
 	void testFallOff()
 	{
-		final Light3D light3D = new Light3D();
+		var light3D = new Light3D();
 
 		light3D.setFallOff( 200000.0 );
 		assertEquals( 200000.0f, light3D.getHalfIntensityDistance(), 1.0e-6f, "Half attenuation distance must match fall-off." );

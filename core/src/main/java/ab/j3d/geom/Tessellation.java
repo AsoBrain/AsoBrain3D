@@ -381,7 +381,7 @@ public class Tessellation
 	 * Primitives that the tessellation consists of.
 	 */
 	@NotNull
-	protected final List<TessellationPrimitive> _primitives;
+	protected final List<TessellationPrimitive> primitives;
 
 	/**
 	 * Outlines of tessellated shapes. Each entry in this list is an array with
@@ -389,7 +389,7 @@ public class Tessellation
 	 * strip.
 	 */
 	@NotNull
-	private List<int[]> _outlines;
+	private List<int[]> outlines;
 
 	/**
 	 * Constructs a new tessellation.
@@ -402,37 +402,37 @@ public class Tessellation
 	 * @param outlines   Outlines of tessellated shapes.
 	 * @param primitives Primitives that define the tessellation.
 	 */
-	public Tessellation( @NotNull final List<int[]> outlines, @NotNull final List<TessellationPrimitive> primitives )
+	public Tessellation( @NotNull List<int[]> outlines, @NotNull List<TessellationPrimitive> primitives )
 	{
-		_outlines = outlines;
-		_primitives = primitives;
+		this.outlines = outlines;
+		this.primitives = primitives;
 	}
 
 	@NotNull
 	public List<TessellationPrimitive> getPrimitives()
 	{
-		return _primitives;
+		return primitives;
 	}
 
 	@NotNull
 	public List<int[]> getOutlines()
 	{
-		return _outlines;
+		return outlines;
 	}
 
-	public void setOutlines( @NotNull final List<int[]> outlines )
+	public void setOutlines( @NotNull List<int[]> outlines )
 	{
-		_outlines = outlines;
+		this.outlines = outlines;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _primitives.hashCode() * 31 + _outlines.hashCode();
+		return primitives.hashCode() * 31 + outlines.hashCode();
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
 		boolean result = false;
 		if ( obj == this )
@@ -441,14 +441,14 @@ public class Tessellation
 		}
 		else if ( obj instanceof Tessellation )
 		{
-			final Tessellation other = (Tessellation)obj;
-			result = _primitives.equals( other._primitives ) &&
-			         _outlines.size() == other._outlines.size();
+			Tessellation other = (Tessellation)obj;
+			result = primitives.equals( other.primitives ) &&
+			         outlines.size() == other.outlines.size();
 			if ( result )
 			{
-				for ( int i = 0; i < _outlines.size(); i++ )
+				for ( int i = 0; i < outlines.size(); i++ )
 				{
-					if ( !Arrays.equals( _outlines.get( i ), other._outlines.get( i ) ) )
+					if ( !Arrays.equals( outlines.get( i ), other.outlines.get( i ) ) )
 					{
 						result = false;
 						break;

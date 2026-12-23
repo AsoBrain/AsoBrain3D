@@ -74,12 +74,12 @@ public class SceneUpdateEvent
 	/**
 	 * Event ID.
 	 */
-	private final int _id;
+	private final int id;
 
 	/**
 	 * Related node.
 	 */
-	private final ContentNode _node;
+	private final ContentNode node;
 
 	/**
 	 * Construct event.
@@ -88,11 +88,11 @@ public class SceneUpdateEvent
 	 * @param   id      Event ID.
 	 * @param   node    Related node.
 	 */
-	public SceneUpdateEvent( final Scene scene, final int id, final ContentNode node )
+	public SceneUpdateEvent( Scene scene, int id, ContentNode node )
 	{
 		super( scene );
-		_id = id;
-		_node = node;
+		this.id = id;
+		this.node = node;
 	}
 
 	/**
@@ -102,7 +102,7 @@ public class SceneUpdateEvent
 	 */
 	public int getId()
 	{
-		return _id;
+		return id;
 	}
 
 	/**
@@ -112,6 +112,6 @@ public class SceneUpdateEvent
 	 */
 	public ContentNode getNode()
 	{
-		return _node;
+		return node;
 	}
 }

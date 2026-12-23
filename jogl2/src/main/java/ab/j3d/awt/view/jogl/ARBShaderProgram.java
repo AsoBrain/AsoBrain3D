@@ -39,32 +39,32 @@ public class ARBShaderProgram
 	 * Name of the program, intended for traceability; not used by OpenGL.
 	 */
 	@Nullable
-	private final String _name;
+	private final String name;
 
 	/**
 	 * Shader program object.
 	 */
-	private final long _program;
+	private final long program;
 
 	/**
 	 * Whether the program is linked.
 	 */
-	private boolean _linked;
+	private boolean linked;
 
 	/**
 	 * Constructs a new shader program.
 	 *
 	 * @param   name    Name for the program, for traceability.
 	 */
-	public ARBShaderProgram( @Nullable final String name )
+	public ARBShaderProgram( @Nullable String name )
 	{
-		_name = name;
-		_linked = false;
+		this.name = name;
+		linked = false;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		_program = gl2.glCreateProgramObjectARB();
+		program = gl2.glCreateProgramObjectARB();
 	}
 
 	/**
@@ -74,82 +74,80 @@ public class ARBShaderProgram
 	 */
 	public long getProgramObject()
 	{
-		return _program;
+		return program;
 	}
 
 	@Override
-	public void attach( final Shader shader )
+	public void attach( Shader shader )
 	{
 		if ( !( shader instanceof ARBShader ) )
 		{
 			throw new IllegalArgumentException( "Incompatible shader: " + shader );
 		}
-		final ARBShader arbShader = (ARBShader)shader;
+		ARBShader arbShader = (ARBShader)shader;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		gl2.glAttachObjectARB( _program , arbShader.getShaderObject() );
-		_linked = false;
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		gl2.glAttachObjectARB( program , arbShader.getShaderObject() );
+		linked = false;
 	}
 
 	@Override
-	public void detach( final Shader shader )
+	public void detach( Shader shader )
 	{
 		if ( !( shader instanceof ARBShader ) )
 		{
 			throw new IllegalArgumentException( "Incompatible shader: " + shader );
 		}
-		final ARBShader arbShader = (ARBShader)shader;
+		ARBShader arbShader = (ARBShader)shader;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		gl2.glDetachObjectARB( _program, arbShader.getShaderObject() );
-		_linked = false;
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		gl2.glDetachObjectARB( program, arbShader.getShaderObject() );
+		linked = false;
 	}
 
 	@Override
 	public void link()
 	{
-		if ( !_linked )
+		if ( !linked )
 		{
-			final GL gl = GLU.getCurrentGL();
-			final GL2 gl2 = gl.getGL2();
-			final long program = _program;
+			GL gl = GLU.getCurrentGL();
+			GL2 gl2 = gl.getGL2();
 
 			/*
 			 * Link the program.
 			 */
 			gl2.glLinkProgramARB( program );
 
-			final int[] linkStatus = new int[ 1 ];
+			int[] linkStatus = new int[ 1 ];
 			gl2.glGetObjectParameterivARB( program, GL2.GL_OBJECT_LINK_STATUS_ARB, linkStatus, 0 );
 
-			final String infoLog = getInfoLog();
+			String infoLog = getInfoLog();
 			if ( linkStatus[ 0 ] == GL.GL_FALSE )
 			{
-				throw new GLException( ( infoLog == null ) ? ( "'" + _name + "' shader(s) failed to link (sorry, no details available)." ) : ( "Linking of '" + _name + "' shader(s) failed: " + infoLog ) );
+				throw new GLException( ( infoLog == null ) ? ( "'" + name + "' shader(s) failed to link (sorry, no details available)." ) : ( "Linking of '" + name + "' shader(s) failed: " + infoLog ) );
 			}
 
-			_linked = true;
+			linked = true;
 		}
 	}
 
 	@Override
 	public void validate()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final long program = _program;
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
 		gl2.glValidateProgramARB( program );
 
-		final int[] validateStatus = new int[ 1 ];
+		int[] validateStatus = new int[ 1 ];
 		gl2.glGetObjectParameterivARB( program, GL2.GL_OBJECT_VALIDATE_STATUS_ARB, validateStatus, 0 );
 
-		final String infoLog = getInfoLog();
+		String infoLog = getInfoLog();
 		if ( validateStatus[ 0 ] == GL.GL_FALSE )
 		{
-			throw new GLException( ( infoLog == null ) ? ( "Validation of '" + _name + "' shader(s) failed (sorry, no details available)." ) : ( "Validation of '" + _name + "' shader(s) failed: " + infoLog ) );
+			throw new GLException( ( infoLog == null ) ? ( "Validation of '" + name + "' shader(s) failed (sorry, no details available)." ) : ( "Validation of '" + name + "' shader(s) failed: " + infoLog ) );
 		}
 	}
 
@@ -157,20 +155,20 @@ public class ARBShaderProgram
 	@Override
 	public String getInfoLog()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final int[] infoLogLength = new int[ 1 ];
-		gl2.glGetObjectParameterivARB( _program, GL2.GL_OBJECT_INFO_LOG_LENGTH_ARB, infoLogLength, 0 );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		int[] infoLogLength = new int[ 1 ];
+		gl2.glGetObjectParameterivARB( program, GL2.GL_OBJECT_INFO_LOG_LENGTH_ARB, infoLogLength, 0 );
 
-		final String infoLog;
+		String infoLog;
 		if( infoLogLength[ 0 ] == 0 )
 		{
 			infoLog = null;
 		}
 		else
 		{
-			final byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
-			gl2.glGetInfoLogARB( _program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
+			byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
+			gl2.glGetInfoLogARB( program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
 			infoLog = new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
 		}
 		return infoLog;
@@ -179,34 +177,34 @@ public class ARBShaderProgram
 	@Override
 	public void enable()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 		link();
-		gl2.glUseProgramObjectARB( _program );
+		gl2.glUseProgramObjectARB( program );
 	}
 
 	@Override
 	public void disable()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 		gl2.glUseProgramObjectARB( 0 );
 	}
 
 	@Override
 	public void dispose()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		gl2.glDeleteObjectARB( _program );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		gl2.glDeleteObjectARB( program );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final float value )
+	public void setUniform( String identifier, float value )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final int variable = gl2.glGetUniformLocationARB( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		int variable = gl2.glGetUniformLocationARB( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform1fARB( variable, value );
@@ -214,11 +212,11 @@ public class ARBShaderProgram
 	}
 
 	@Override
-	public void setUniform( final String identifier, final int value )
+	public void setUniform( String identifier, int value )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final int variable = gl2.glGetUniformLocationARB( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		int variable = gl2.glGetUniformLocationARB( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform1iARB( variable, value );
@@ -226,23 +224,23 @@ public class ARBShaderProgram
 	}
 
 	@Override
-	public void setUniform( final String identifier, final boolean value )
+	public void setUniform( String identifier, boolean value )
 	{
 		setUniform( identifier, value ? GL.GL_TRUE : GL.GL_FALSE );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final Vector3D value )
+	public void setUniform( String identifier, Vector3D value )
 	{
 		setUniform( identifier, (float)value.x, (float)value.y, (float)value.z );
 	}
 
 	@Override
-	public void setUniform( final String identifier, final float x, final float y, final float z )
+	public void setUniform( String identifier, float x, float y, float z )
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final int variable = gl2.glGetUniformLocationARB( _program, identifier );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		int variable = gl2.glGetUniformLocationARB( program, identifier );
 		if ( variable != -1 )
 		{
 			gl2.glUniform3fARB( variable, x, y, z );
@@ -252,6 +250,6 @@ public class ARBShaderProgram
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[" + _name + "]";
+		return super.toString() + "[" + name + "]";
 	}
 }

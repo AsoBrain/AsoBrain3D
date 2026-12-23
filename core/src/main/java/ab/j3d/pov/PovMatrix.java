@@ -55,14 +55,14 @@ public class PovMatrix
 	 *   <tr><td>   11</td><td>{@link Matrix3D#zo}   </td></tr>
 	 * </table>
 	 */
-	private final double[] _data;
+	private final double[] data;
 
 	/**
 	 * Construct matrix from a {@link Matrix3D}.
 	 *
 	 * @param   m       {@link Matrix3D} instance to use as template.
 	 */
-	public PovMatrix( final Matrix3D m )
+	public PovMatrix( Matrix3D m )
 	{
 		this( new double[]
 			{
@@ -94,9 +94,9 @@ public class PovMatrix
 	 *
 	 * @param   data    Matrix data.
 	 */
-	public PovMatrix( final double[] data )
+	public PovMatrix( double[] data )
 	{
-		_data = data;
+		this.data = data;
 	}
 
 	/**
@@ -108,8 +108,6 @@ public class PovMatrix
 	 */
 	public Matrix3D getMatrix3D()
 	{
-		final double[] data = _data;
-
 		return Matrix3D.IDENTITY.set(
 			data[  0 ], data[  3 ], data[  6 ], data[  9 ],
 			data[  1 ], data[  4 ], data[  7 ], data[ 10 ],
@@ -117,11 +115,9 @@ public class PovMatrix
 	}
 
 	@Override
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
-		final double[]     data        = _data;
-
 		out.write( "matrix < " );
 		out.write( out.formatPrecise( data[ 0 ] ) ); out.write( ", " );
 		out.write( out.formatPrecise( data[ 1 ] ) ); out.write( ", " );
@@ -154,11 +150,9 @@ public class PovMatrix
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	public void writeShort( final PovWriter out )
+	public void writeShort( PovWriter out )
 		throws IOException
 	{
-		final double[] data = _data;
-
 		out.write( (int)'<' );
 		out.write( out.formatPrecise( data[ 0 ] ) ); out.write( (int)',' );
 		out.write( out.formatPrecise( data[ 1 ] ) ); out.write( (int)',' );

@@ -45,20 +45,20 @@ class TestVector3D
 
 		System.out.println( " - null-arguments" );
 		{
-			final Properties p = new Properties();
-			final Vector3D v = Vector3D.getProperty( p, "vector" );
+			var p = new Properties();
+			Vector3D v = Vector3D.getProperty( p, "vector" );
 			assertNull( v, "get for default vector failed" );
 		}
 
 		System.out.println( " - default values" );
 		{
-			final Properties p = new Properties();
-			final Vector3D v = Vector3D.getProperty( p, "vector" );
+			var p = new Properties();
+			Vector3D v = Vector3D.getProperty( p, "vector" );
 			assertNull( v, "get for default vector failed" );
 		}
 
 		System.out.println( " - test set" );
-		final Vector3D[] testVectors =
+		Vector3D[] testVectors =
 		{
 		null,
 		Vector3D.ZERO,
@@ -69,12 +69,12 @@ class TestVector3D
 		Vector3D.ZERO.set( 1.0, 0.0, 0.0 ),
 		};
 
-		for ( final Vector3D in : testVectors )
+		for ( Vector3D in : testVectors )
 		{
-			final Properties p = new Properties();
+			var p = new Properties();
 			p.setProperty( "vector", String.valueOf( in ) );
 
-			final Vector3D out = Vector3D.getProperty( p, "vector" );
+			Vector3D out = Vector3D.getProperty( p, "vector" );
 
 			assertEquals( in, out, "set/get for vector (" + in + ") failed" );
 		}

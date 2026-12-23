@@ -42,7 +42,7 @@ class TestObject3DBuilder
 	{
 		System.out.println( CLASS_NAME + ".testGetVertexIndex" );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		assertEquals( 0, builder.getVertexCount(), "[pre] vertexCount" );
 
 		assertEquals( 0, builder.getVertexIndex( Vector3D.ZERO ), "test1 - vertexIndex" );

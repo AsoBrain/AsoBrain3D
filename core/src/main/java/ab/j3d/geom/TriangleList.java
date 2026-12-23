@@ -32,55 +32,55 @@ public class TriangleList
 	/**
 	 * Vertices that define the triangles.
 	 */
-	protected final int[] _vertices;
+	protected final int[] vertices;
 
 	/**
 	 * Construct triangle list.
 	 *
 	 * @param   vertices    Vertices that define the triangles.
 	 */
-	public TriangleList( final int[] vertices )
+	public TriangleList( int[] vertices )
 	{
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_vertices = vertices;
+		this.vertices = vertices;
 	}
 
 	public int[] getVertices()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	public int[] getTriangles()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _vertices;
+		return vertices;
 	}
 
 	@Override
 	public String toString()
 	{
-		return super.toString() + "{vertices=" + Arrays.toString( _vertices ) + '}';
+		return super.toString() + "{vertices=" + Arrays.toString( vertices ) + '}';
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Arrays.hashCode( _vertices );
+		return Arrays.hashCode( vertices );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( Object obj )
 	{
-		final boolean result;
+		boolean result;
 		if ( obj == this )
 		{
 			result = true;
 		}
 		else if ( obj instanceof TriangleList )
 		{
-			final TriangleList other = (TriangleList)obj;
-			result = Arrays.equals( _vertices, other._vertices );
+			TriangleList other = (TriangleList)obj;
+			result = Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{

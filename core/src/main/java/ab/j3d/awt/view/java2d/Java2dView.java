@@ -41,38 +41,38 @@ extends OffscreenView3D
 	 * Component through which a rendering of the view is shown.
 	 */
 	@NotNull
-	private final Java2dViewComponent _viewComponent;
+	private final Java2dViewComponent viewComponent;
 
 	/**
 	 * The SceneInputTranslator for this View.
 	 */
 	@NotNull
-	private final ViewControlInput _controlInput;
+	private final ViewControlInput controlInput;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
-	private double _frontClipDistance;
+	private double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
-	private double _backClipDistance;
+	private double backClipDistance;
 
 	/**
 	 * Binary Space Partitioning Tree ({@link BSPTree}) of the scene.
 	 *
 	 * <p>The tree is only calculated when the scene changes (indicated by
-	 * the {@link #_bspTreeDirty} field).
+	 * the {@link #bspTreeDirty} field).
 	 */
 	@NotNull
-	private final BSPTree _bspTree;
+	private final BSPTree bspTree;
 
 	/**
 	 * This internal flag is set to indicate that the scene is
 	 * changed, so the {@link BSPTree} needs to be re-calculated.
 	 */
-	private boolean _bspTreeDirty;
+	private boolean bspTreeDirty;
 
 	/**
 	 * Construct new view.
@@ -83,122 +83,122 @@ extends OffscreenView3D
 	 *                   background color of the current look and feel is
 	 *                   used.
 	 */
-	public Java2dView( final @NotNull Scene scene, final @Nullable Color background )
+	public Java2dView( @NotNull Scene scene, @Nullable Color background )
 	{
 		super( scene );
 
-		_frontClipDistance = 0.1 / scene.getUnit();
-		_backClipDistance = 100.0 / scene.getUnit();
+		frontClipDistance = 0.1 / scene.getUnit();
+		backClipDistance = 100.0 / scene.getUnit();
 
 		/*
 		 * Create view component.
 		 */
-		final Java2dViewComponent viewComponent = new Java2dViewComponent( this );
+		var viewComponent = new Java2dViewComponent( this );
 		viewComponent.setOpaque( true );
 		if ( background != null )
 		{
 			viewComponent.setBackground( background );
 		}
-		_viewComponent = viewComponent;
+		this.viewComponent = viewComponent;
 
-		final ViewControlInput controlInput = new ViewControlInput( this );
-		_controlInput = controlInput;
+		var controlInput = new ViewControlInput( this );
+		this.controlInput = controlInput;
 
-		final DefaultViewControl defaultViewControl = new DefaultViewControl();
+		var defaultViewControl = new DefaultViewControl();
 		controlInput.addControlInputListener( defaultViewControl );
 		addOverlay( defaultViewControl );
 
-		_bspTree = new BSPTree();
-		_bspTreeDirty = true;
+		bspTree = new BSPTree();
+		bspTreeDirty = true;
 
 		update();
 	}
 
 	@Override
-	public void setBackground( @NotNull final Background background )
+	public void setBackground( @NotNull Background background )
 	{
-		final Color4 color = background.getColor();
-		_viewComponent.setBackground( new Color( color.getRedFloat(), color.getGreenFloat(), color.getBlueFloat(), color.getAlphaFloat() ) );
+		Color4 color = background.getColor();
+		viewComponent.setBackground( new Color( color.getRedFloat(), color.getGreenFloat(), color.getBlueFloat(), color.getAlphaFloat() ) );
 	}
 
 	@Override
 	public double getFrontClipDistance()
 	{
-		return _frontClipDistance;
+		return frontClipDistance;
 	}
 
 	@Override
-	public void setFrontClipDistance( final double front )
+	public void setFrontClipDistance( double front )
 	{
-		_frontClipDistance = front;
+		frontClipDistance = front;
 		update();
 	}
 
 	@Override
 	public double getBackClipDistance()
 	{
-		return _backClipDistance;
+		return backClipDistance;
 	}
 
 	@Override
-	public void setBackClipDistance( final double back )
+	public void setBackClipDistance( double back )
 	{
-		_backClipDistance = back;
+		backClipDistance = back;
 		update();
 	}
 
 	@Override
 	public Component getComponent()
 	{
-		return _viewComponent;
+		return viewComponent;
 	}
 
 	@Override
-	public void contentNodeAdded( final @NotNull SceneUpdateEvent event )
+	public void contentNodeAdded( @NotNull SceneUpdateEvent event )
 	{
-		_bspTreeDirty = true;
+		bspTreeDirty = true;
 		super.contentNodeAdded( event );
 	}
 
 	@Override
-	public void contentNodeContentUpdated( final @NotNull SceneUpdateEvent event )
+	public void contentNodeContentUpdated( @NotNull SceneUpdateEvent event )
 	{
-		_bspTreeDirty = true;
+		bspTreeDirty = true;
 		super.contentNodeContentUpdated( event );
 	}
 
 	@Override
-	public void contentNodePropertyChanged( final @NotNull SceneUpdateEvent event )
+	public void contentNodePropertyChanged( @NotNull SceneUpdateEvent event )
 	{
-		_bspTreeDirty = true;
+		bspTreeDirty = true;
 		super.contentNodePropertyChanged( event );
 	}
 
 	@Override
-	public void contentNodeRemoved( final @NotNull SceneUpdateEvent event )
+	public void contentNodeRemoved( @NotNull SceneUpdateEvent event )
 	{
-		_bspTreeDirty = true;
+		bspTreeDirty = true;
 		super.contentNodeRemoved( event );
 	}
 
 	@Override
 	public void update()
 	{
-		_viewComponent.repaint();
+		viewComponent.repaint();
 	}
 
 	@NotNull
 	public BSPTree getBspTree()
 	{
-		final BSPTree result = _bspTree;
+		BSPTree result = bspTree;
 
-		if ( _bspTreeDirty )
+		if ( bspTreeDirty )
 		{
 			result.reset();
 			result.addScene( getScene() );
 			result.build();
 
-			_bspTreeDirty = false;
+			bspTreeDirty = false;
 		}
 
 		return result;
@@ -207,24 +207,23 @@ extends OffscreenView3D
 	@Override
 	public Projector getProjector()
 	{
-		final Java2dViewComponent viewComponent = _viewComponent;
-		final Insets insets = viewComponent.getInsets( null );
-		final int imageWidth = viewComponent.getWidth() - insets.left - insets.right;
-		final int imageHeight = viewComponent.getHeight() - insets.top - insets.bottom;
+		Insets insets = viewComponent.getInsets( null );
+		int imageWidth = viewComponent.getWidth() - insets.left - insets.right;
+		int imageHeight = viewComponent.getHeight() - insets.top - insets.bottom;
 
-		final Scene scene = getScene();
-		final double viewUnit = scene.getUnit();
+		Scene scene = getScene();
+		double viewUnit = scene.getUnit();
 
-		final double fieldOfView = getFieldOfView();
-		final double zoomFactor = getZoomFactor();
-		final double frontClipDistance = _frontClipDistance;
-		final double backClipDistance = _backClipDistance;
+		double fieldOfView = getFieldOfView();
+		double zoomFactor = getZoomFactor();
+		double frontClipDistance = this.frontClipDistance;
+		double backClipDistance = this.backClipDistance;
 
 		return Projector.createInstance( getProjectionPolicy(), imageWidth, imageHeight, getResolution(), viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
 	}
 
 	@Override
-	protected void paintOverlay( @NotNull final Graphics2D g2d )
+	protected void paintOverlay( @NotNull Graphics2D g2d )
 	{
 		super.paintOverlay( g2d );
 	}
@@ -232,22 +231,22 @@ extends OffscreenView3D
 	@Override
 	public ViewControlInput getControlInput()
 	{
-		return _controlInput;
+		return controlInput;
 	}
 
 	@Override
-	public void setSize( final int width, final int height )
+	public void setSize( int width, int height )
 	{
-		_viewComponent.setSize( width, height );
+		viewComponent.setSize( width, height );
 	}
 
 	@Override
-	public BufferedImage renderImage( final int width, final int height )
+	public BufferedImage renderImage( int width, int height )
 	{
-		_viewComponent.setSize( width, height );
-		final BufferedImage result = new BufferedImage( width, height, BufferedImage.TYPE_INT_ARGB );
-		final Graphics2D g2d = result.createGraphics();
-		_viewComponent.paintComponent( g2d );
+		viewComponent.setSize( width, height );
+		var result = new BufferedImage( width, height, BufferedImage.TYPE_INT_ARGB );
+		Graphics2D g2d = result.createGraphics();
+		viewComponent.paintComponent( g2d );
 		g2d.dispose();
 		return result;
 	}

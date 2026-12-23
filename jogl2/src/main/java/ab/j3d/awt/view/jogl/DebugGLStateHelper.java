@@ -38,29 +38,28 @@ public class DebugGLStateHelper
 	 *
 	 * @param   gl  OpenGL interface.
 	 */
-	public DebugGLStateHelper( final GL gl )
+	public DebugGLStateHelper( GL gl )
 	{
 		super( gl );
 	}
 
 	@Override
-	public void setColor( final float red, final float green, final float blue, final float alpha, final float ambientFactor, final float diffuseFactor, final float specularReflectivity, final float shininess )
+	public void setColor( float red, float green, float blue, float alpha, float ambientFactor, float diffuseFactor, float specularReflectivity, float shininess )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		super.setColor( red, green, blue, alpha, ambientFactor, diffuseFactor, specularReflectivity, shininess );
 
 		{
-			final float[] expected = { red, green, blue, alpha };
-			final float[] actual = new float[4];
+			float[] expected = { red, green, blue, alpha };
+			float[] actual = new float[4];
 			gl.glGetFloatv( GL2ES1.GL_CURRENT_COLOR, actual, 0 );
 			assertEquals( expected, actual );
 		}
 
 		{
-			final float[] expected = { ambientFactor * red, ambientFactor * green, ambientFactor * blue, alpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { ambientFactor * red, ambientFactor * green, ambientFactor * blue, alpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_AMBIENT, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_AMBIENT, actual, 0 );
@@ -68,8 +67,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { diffuseFactor * red, diffuseFactor * green, diffuseFactor * blue, alpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { diffuseFactor * red, diffuseFactor * green, diffuseFactor * blue, alpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_DIFFUSE, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_DIFFUSE, actual, 0 );
@@ -77,8 +76,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { specularReflectivity, specularReflectivity, specularReflectivity, alpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { specularReflectivity, specularReflectivity, specularReflectivity, alpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_SPECULAR, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_SPECULAR, actual, 0 );
@@ -86,8 +85,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { 0.0f, 0.0f, 0.0f, alpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { 0.0f, 0.0f, 0.0f, alpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_EMISSION, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_EMISSION, actual, 0 );
@@ -95,8 +94,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { shininess };
-			final float[] actual = new float[ 1 ];
+			float[] expected = { shininess };
+			float[] actual = new float[ 1 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_SHININESS, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_SHININESS, actual, 0 );
@@ -105,24 +104,23 @@ public class DebugGLStateHelper
 	}
 
 	@Override
-	protected void setAppearance( final Appearance appearance, final float diffuseRed, final float diffuseGreen, final float diffuseBlue, final float diffuseAlpha )
+	protected void setAppearance( Appearance appearance, float diffuseRed, float diffuseGreen, float diffuseBlue, float diffuseAlpha )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		super.setAppearance( appearance, diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha );
 
 		{
-			final float[] expected = { diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha };
+			float[] actual = new float[ 4 ];
 			gl.glGetFloatv( GL2.GL_CURRENT_COLOR, actual, 0 );
 			assertEquals( expected, actual );
 		}
 
 		{
-			final Color4 ambientColor = appearance.getAmbientColor();
-			final float[] expected = { ambientColor.getRedFloat(), ambientColor.getGreenFloat(), ambientColor.getBlueFloat(), diffuseAlpha };
-			final float[] actual = new float[ 4 ];
+			Color4 ambientColor = appearance.getAmbientColor();
+			float[] expected = { ambientColor.getRedFloat(), ambientColor.getGreenFloat(), ambientColor.getBlueFloat(), diffuseAlpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_AMBIENT, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_AMBIENT, actual, 0 );
@@ -130,8 +128,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha };
-			final float[] actual = new float[ 4 ];
+			float[] expected = { diffuseRed, diffuseGreen, diffuseBlue, diffuseAlpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_DIFFUSE, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_DIFFUSE, actual, 0 );
@@ -139,9 +137,9 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final Color4 specularColor = appearance.getSpecularColor();
-			final float[] expected = { specularColor.getRedFloat(), specularColor.getGreenFloat(), specularColor.getBlueFloat(), diffuseAlpha };
-			final float[] actual = new float[ 4 ];
+			Color4 specularColor = appearance.getSpecularColor();
+			float[] expected = { specularColor.getRedFloat(), specularColor.getGreenFloat(), specularColor.getBlueFloat(), diffuseAlpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_SPECULAR, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_SPECULAR, actual, 0 );
@@ -149,9 +147,9 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final Color4 emissiveColor = appearance.getEmissiveColor();
-			final float[] expected = { emissiveColor.getRedFloat(), emissiveColor.getGreenFloat(), emissiveColor.getBlueFloat(), diffuseAlpha };
-			final float[] actual = new float[ 4 ];
+			Color4 emissiveColor = appearance.getEmissiveColor();
+			float[] expected = { emissiveColor.getRedFloat(), emissiveColor.getGreenFloat(), emissiveColor.getBlueFloat(), diffuseAlpha };
+			float[] actual = new float[ 4 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_EMISSION, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_EMISSION, actual, 0 );
@@ -159,8 +157,8 @@ public class DebugGLStateHelper
 		}
 
 		{
-			final float[] expected = { (float)appearance.getShininess() };
-			final float[] actual = new float[ 1 ];
+			float[] expected = { (float)appearance.getShininess() };
+			float[] actual = new float[ 1 ];
 			gl2.glGetMaterialfv( GL.GL_FRONT, GLLightingFunc.GL_SHININESS, actual, 0 );
 			assertEquals( expected, actual );
 			gl2.glGetMaterialfv( GL.GL_BACK, GLLightingFunc.GL_SHININESS, actual, 0 );
@@ -169,12 +167,11 @@ public class DebugGLStateHelper
 	}
 
 	@Override
-	public void setBlendFunc( final int source, final int destination )
+	public void setBlendFunc( int source, int destination )
 	{
 		super.setBlendFunc( source, destination );
 
-		final GL gl = _gl;
-		final int[] actual = new int[ 4 ];
+		int[] actual = new int[ 4 ];
 		gl.glGetIntegerv( GL.GL_BLEND_SRC_RGB  , actual, 0 );
 		gl.glGetIntegerv( GL.GL_BLEND_SRC_ALPHA, actual, 1 );
 		gl.glGetIntegerv( GL.GL_BLEND_DST_RGB  , actual, 2 );
@@ -182,7 +179,7 @@ public class DebugGLStateHelper
 		assertEquals( new int[] { source, source, destination, destination }, actual );
 	}
 
-	private static void assertEquals( final float[] expected, final float[] actual )
+	private static void assertEquals( float[] expected, float[] actual )
 	{
 		for ( int i = 0; i < Math.min( expected.length, actual.length ); i++ )
 		{
@@ -198,7 +195,7 @@ public class DebugGLStateHelper
 		}
 	}
 
-	private static void assertEquals( final int[] expected, final int[] actual )
+	private static void assertEquals( int[] expected, int[] actual )
 	{
 		for ( int i = 0; i < Math.min( expected.length, actual.length ); i++ )
 		{

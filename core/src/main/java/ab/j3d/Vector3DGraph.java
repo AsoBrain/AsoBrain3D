@@ -32,11 +32,11 @@ public class Vector3DGraph
 	extends Graph<Vector3D>
 {
 	@Override
-	public Node<Vector3D> get( final Vector3D data )
+	public Node<Vector3D> get( Vector3D data )
 	{
 		Node<Vector3D> result = null;
 
-		for ( final Node<Vector3D> node : this )
+		for ( Node<Vector3D> node : this )
 		{
 			if ( ( data == null ) ? ( node.getData() == null ) : data.almostEquals( node.getData() ) )
 			{
