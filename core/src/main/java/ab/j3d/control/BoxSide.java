@@ -21,6 +21,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 
@@ -84,6 +85,8 @@ public abstract class BoxSide
 	/**
 	 * Behavior of the side, excluding the edges.
 	 */
+	@Getter
+	@Setter
 	private Behavior behavior = Behavior.PLANE;
 
 	/**
@@ -102,41 +105,51 @@ public abstract class BoxSide
 	/**
 	 * Hints what the behavior of this side is.
 	 */
+	@Getter
+	@Setter
 	private BehaviorHint behaviorHint = BehaviorHint.NONE;
 
 	/**
 	 * Behavior of the edges (and corners) of the side.
 	 */
+	@Getter
+	@Setter
 	private Behavior edgeBehavior = Behavior.PLANE;
 
 	/**
 	 * Listener for this side of the box.
 	 */
+	@Setter
 	private @Nullable BoxControlDelegate listener = null;
 
 	/**
 	 * Edge on the X- side (in local plane coordinates).
 	 */
+	@Getter
 	private BoxEdge edgeX1 = new BoxEdge();
 
 	/**
 	 * Edge on the X+ side (in local plane coordinates).
 	 */
+	@Getter
 	private BoxEdge edgeX2 = new BoxEdge();
 
 	/**
 	 * Edge on the Y- side (in local plane coordinates).
 	 */
+	@Getter
 	private BoxEdge edgeY1 = new BoxEdge();
 
 	/**
 	 * Edge on the Y+ side (in local plane coordinates).
 	 */
+	@Getter
 	private BoxEdge edgeY2 = new BoxEdge();
 
 	/**
 	 * Whether the mouse is currently positioned inside the box side.
 	 */
+	@Getter
 	private boolean hover = false;
 
 	/**
@@ -166,11 +179,13 @@ public abstract class BoxSide
 	/**
 	 * Color for this side of the box.
 	 */
+	@Setter
 	private @Nullable Color color = null;
 
 	/**
 	 * Color for corners of the box, used where edges overlap.
 	 */
+	@Setter
 	private @Nullable Color cornerColor = null;
 
 	/**
@@ -202,56 +217,6 @@ public abstract class BoxSide
 	public @Nullable BoxControlDelegate getListener()
 	{
 		return listener;
-	}
-
-	/**
-	 * Sets the listener associated with this side.
-	 *
-	 * @param   listener    Listener to be set.
-	 */
-	public void setListener( @Nullable BoxControlDelegate listener )
-	{
-		this.listener = listener;
-	}
-
-	/**
-	 * Returns the dragging behavior on this side.
-	 *
-	 * @return  Dragging behavior.
-	 */
-	public Behavior getBehavior()
-	{
-		return behavior;
-	}
-
-	/**
-	 * Sets the dragging behavior on this side.
-	 *
-	 * @param   behavior    Dragging behavior to be set.
-	 */
-	public void setBehavior( Behavior behavior )
-	{
-		this.behavior = behavior;
-	}
-
-	/**
-	 * Returns the behavior hint for this side.
-	 *
-	 * @return  Behavior hint.
-	 */
-	public BehaviorHint getBehaviorHint()
-	{
-		return behaviorHint;
-	}
-
-	/**
-	 * Sets the behavior hint for this side.
-	 *
-	 * @param   behaviorHint    Behavior hint.
-	 */
-	public void setBehaviorHint( BehaviorHint behaviorHint )
-	{
-		this.behaviorHint = behaviorHint;
 	}
 
 	/**
@@ -295,26 +260,6 @@ public abstract class BoxSide
 	}
 
 	/**
-	 * Returns the dragging behavior of edges on this side.
-	 *
-	 * @return  Dragging behavior.
-	 */
-	public Behavior getEdgeBehavior()
-	{
-		return edgeBehavior;
-	}
-
-	/**
-	 * Sets the dragging behavior of edges on this side.
-	 *
-	 * @param   edgeBehavior    Dragging behavior to be set.
-	 */
-	public void setEdgeBehavior( Behavior edgeBehavior )
-	{
-		this.edgeBehavior = edgeBehavior;
-	}
-
-	/**
 	 * Sets the width of all edges on this side.
 	 *
 	 * @param   width   Width to be set.
@@ -328,46 +273,6 @@ public abstract class BoxSide
 	}
 
 	/**
-	 * Returns the edge on the X- side (in local plane coordinates).
-	 *
-	 * @return  Edge on the X- side.
-	 */
-	public BoxEdge getEdgeX1()
-	{
-		return edgeX1;
-	}
-
-	/**
-	 * Returns the edge on the X+ side (in local plane coordinates).
-	 *
-	 * @return  Edge on the X+ side.
-	 */
-	public BoxEdge getEdgeX2()
-	{
-		return edgeX2;
-	}
-
-	/**
-	 * Returns the edge on the Y- side (in local plane coordinates).
-	 *
-	 * @return  Edge on the Y- side.
-	 */
-	public BoxEdge getEdgeY1()
-	{
-		return edgeY1;
-	}
-
-	/**
-	 * Returns the edge on the Y+ side (in local plane coordinates).
-	 *
-	 * @return  Edge on the Y+ side.
-	 */
-	public BoxEdge getEdgeY2()
-	{
-		return edgeY2;
-	}
-
-	/**
 	 * Returns the color of this side.
 	 *
 	 * @return  Color of this side;
@@ -376,17 +281,6 @@ public abstract class BoxSide
 	public @Nullable Color getColor()
 	{
 		return color;
-	}
-
-	/**
-	 * Sets the color of this side.
-	 *
-	 * @param   color   Color of this side;
-	 *                  if <code>null</code>, the side is not painted.
-	 */
-	public void setColor( @Nullable Color color )
-	{
-		this.color = color;
 	}
 
 	/**
@@ -412,18 +306,6 @@ public abstract class BoxSide
 	public @Nullable Color getCornerColor()
 	{
 		return cornerColor;
-	}
-
-	/**
-	 * Sets the color of corners on this side. Corners are only painted where
-	 * edges overlap.
-	 *
-	 * @param   cornerColor     Corner color;
-	 *                          <code>null</code> if corners are not painted.
-	 */
-	public void setCornerColor( @Nullable Color cornerColor )
-	{
-		this.cornerColor = cornerColor;
 	}
 
 	/**
@@ -754,18 +636,6 @@ public abstract class BoxSide
 			View3D view = source.getView();
 			view.update();
 		}
-	}
-
-	/**
-	 * Returns whether the mouse is currently hovering over this side. The value
-	 * of this property is automatically updated for each {@code mouseMoved}
-	 * event.
-	 *
-	 * @return  {@code true} if the mouse hovers over this side.
-	 */
-	public boolean isHover()
-	{
-		return hover;
 	}
 
 	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode )

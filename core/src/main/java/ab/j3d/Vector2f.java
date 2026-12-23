@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
@@ -59,11 +60,15 @@ public class Vector2f
 	/**
 	 * X component of 2D vector.
 	 */
+	@Getter
+	@Setter
 	private float x;
 
 	/**
 	 * Y component of 2D vector.
 	 */
+	@Getter
+	@Setter
 	private float y;
 
 	/**
@@ -74,46 +79,6 @@ public class Vector2f
 	public Vector2f( float x, float y )
 	{
 		this.x = x;
-		this.y = y;
-	}
-
-	/**
-	 * Get X component of 2D vector.
-	 *
-	 * @return  X component of 2D vector.
-	 */
-	public float getX()
-	{
-		return x;
-	}
-
-	/**
-	 * Get Y component of 2D vector.
-	 *
-	 * @return  Y component of 2D vector.
-	 */
-	public float getY()
-	{
-		return y;
-	}
-
-	/**
-	 * Set X component of 2D vector.
-	 *
-	 * @param   x   X component of 2D vector.
-	 */
-	public void setX( float x )
-	{
-		this.x = x;
-	}
-
-	/**
-	 * Set Y component of 2D vector.
-	 *
-	 * @param   y   component of 2D vector.
-	 */
-	public void setY( float y )
-	{
 		this.y = y;
 	}
 

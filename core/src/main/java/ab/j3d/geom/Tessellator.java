@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -42,6 +43,7 @@ public class Tessellator
 	/**
 	 * List of 2D vertices used in results.
 	 */
+	@Getter
 	private final HashList<Vector2D> vertexList;
 
 	/**
@@ -195,13 +197,4 @@ public class Tessellator
 		return result;
 	}
 
-	/**
-	 * Get vertices that are used in the results.
-	 *
-	 * @return  Vertices that are used in the results.
-	 */
-	public HashList<Vector2D> getVertexList()
-	{
-		return vertexList;
-	}
 }

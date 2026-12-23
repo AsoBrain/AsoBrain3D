@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.model.*;
@@ -380,6 +381,7 @@ public class Tessellation
 	/**
 	 * Primitives that the tessellation consists of.
 	 */
+	@Getter
 	protected final List<TessellationPrimitive> primitives;
 
 	/**
@@ -387,27 +389,14 @@ public class Tessellation
 	 * a list of indices in {@link Face3D#getVertices()} that forms a line
 	 * strip.
 	 */
+	@Getter
+	@Setter
 	private List<int[]> outlines;
 
 	public Tessellation( List<int[]> outlines, List<TessellationPrimitive> primitives )
 	{
 		this.outlines = outlines;
 		this.primitives = primitives;
-	}
-
-	public List<TessellationPrimitive> getPrimitives()
-	{
-		return primitives;
-	}
-
-	public List<int[]> getOutlines()
-	{
-		return outlines;
-	}
-
-	public void setOutlines( List<int[]> outlines )
-	{
-		this.outlines = outlines;
 	}
 
 	@Override

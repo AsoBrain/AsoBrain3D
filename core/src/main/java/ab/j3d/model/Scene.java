@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 import java.util.concurrent.atomic.*;
 
@@ -81,6 +82,7 @@ public class Scene
 	 * Unit scale factor in this scene. This scale factor, when multiplied,
 	 * converts design units to meters.
 	 */
+	@Getter
 	protected final double unit;
 
 	/**
@@ -120,6 +122,7 @@ public class Scene
 	 * animated scene may be rendered continuously in order to see the animation;
 	 * rendering a static scene continuously is a waste of resources.
 	 */
+	@Getter
 	private boolean animated = false;
 
 	/**
@@ -175,19 +178,6 @@ public class Scene
 	protected void invalidateCache()
 	{
 		bounds = null;
-	}
-
-	/**
-	 * Flag to indicate that this scene is animated as opposed to static. An
-	 * animated scene may be rendered continuously in order to see the animation;
-	 * rendering a static scene continuously is a waste of resources.
-	 *
-	 * @return <code>true</code> if this scene is animated; <code>false</code> if
-	 *         this scene is static.
-	 */
-	public boolean isAnimated()
-	{
-		return animated;
 	}
 
 	/**
@@ -433,17 +423,6 @@ public class Scene
 		}
 
 		return result;
-	}
-
-	/**
-	 * Unit scale factor in this scene in meters per unit. This factor, when
-	 * multiplied, converts units to meters.
-	 *
-	 * @return Unit scale (meters per unit).
-	 */
-	public double getUnit()
-	{
-		return unit;
 	}
 
 	/**

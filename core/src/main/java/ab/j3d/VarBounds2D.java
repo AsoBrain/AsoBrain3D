@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 /**
  * This is an implementation of {@link Bounds2D} with variable properties.
  *
@@ -32,21 +33,25 @@ public class VarBounds2D
 	/**
 	 * Minimum X coordinate of these bounds.
 	 */
+	@Getter
 	private double minX;
 
 	/**
 	 * Minimum Y coordinate of these bounds.
 	 */
+	@Getter
 	private double minY;
 
 	/**
 	 * Maximum X coordinate of these bounds.
 	 */
+	@Getter
 	private double maxX;
 
 	/**
 	 * Maximum Y coordinate of these bounds.
 	 */
+	@Getter
 	private double maxY;
 
 	/**
@@ -96,17 +101,6 @@ public class VarBounds2D
 	}
 
 	/**
-	 * Get minimum X coordinate of bounds.
-	 *
-	 * @return  Minimum X coordinate of bounds.
-	 */
-	@Override
-	public double getMinX()
-	{
-		return minX;
-	}
-
-	/**
 	 * Set minimum X coordinate of bounds.
 	 *
 	 * @return  Minimum X coordinate of bounds.
@@ -114,17 +108,6 @@ public class VarBounds2D
 	public double setMinX()
 	{
 		return minX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of bounds.
-	 *
-	 * @return  Minimum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMinY()
-	{
-		return minY;
 	}
 
 	/**
@@ -138,17 +121,6 @@ public class VarBounds2D
 	}
 
 	/**
-	 * Get maximum X coordinate of bounds.
-	 *
-	 * @return  Maximum X coordinate of bounds.
-	 */
-	@Override
-	public double getMaxX()
-	{
-		return maxX;
-	}
-
-	/**
 	 * Set maximum X coordinate of bounds.
 	 *
 	 * @return  Maximum X coordinate of bounds.
@@ -156,17 +128,6 @@ public class VarBounds2D
 	public double setMaxX()
 	{
 		return maxX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of bounds.
-	 *
-	 * @return  Maximum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMaxY()
-	{
-		return maxY;
 	}
 
 	/**

@@ -18,6 +18,7 @@
  */
 package ab.j3d.appearance;
 
+import lombok.*;
 import ab.j3d.*;
 import org.jspecify.annotations.*;
 
@@ -29,16 +30,22 @@ import org.jspecify.annotations.*;
 public abstract class AbstractTextureMap
 	implements TextureMap
 {
+	@Getter
+	@Setter
 	private @Nullable String name = null;
 
 	/**
 	 * Physical width of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
+	@Getter
+	@Setter
 	private float physicalWidth;
 
 	/**
 	 * Physical height of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
+	@Getter
+	@Setter
 	private float physicalHeight;
 
 	protected AbstractTextureMap()
@@ -52,53 +59,6 @@ public abstract class AbstractTextureMap
 	{
 		this.name = name;
 		this.physicalWidth = physicalWidth;
-		this.physicalHeight = physicalHeight;
-	}
-
-	@Override
-	public String getName()
-	{
-		return name;
-	}
-
-	public void setName( String name )
-	{
-		this.name = name;
-	}
-
-	@Override
-	public float getPhysicalWidth()
-	{
-		return physicalWidth;
-	}
-
-	/**
-	 * Set physical width of map in meters. If available, this can be used to
-	 * correctly scale the map in a virtual environment.
-	 *
-	 * @param   physicalWidth   Physical width of map in meters;
-	 *                          <code>0.0</code> if indeterminate.
-	 */
-	public void setPhysicalWidth( float physicalWidth )
-	{
-		this.physicalWidth = physicalWidth;
-	}
-
-	@Override
-	public float getPhysicalHeight()
-	{
-		return physicalHeight;
-	}
-
-	/**
-	 * Set physical height of map in meters. If available, this can be used to
-	 * correctly scale the map in a virtual environment.
-	 *
-	 * @param   physicalHeight  Physical height of map in meters;
-	 *                          <code>0.0</code> if indeterminate.
-	 */
-	public void setPhysicalHeight( float physicalHeight )
-	{
 		this.physicalHeight = physicalHeight;
 	}
 

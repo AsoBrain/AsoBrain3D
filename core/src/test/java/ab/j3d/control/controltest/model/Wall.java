@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -37,16 +38,19 @@ public class Wall
 	/**
 	 * The x coordinate of the location of this wall.
 	 */
+	@Getter
 	private double x;
 
 	/**
 	 * The y coordinate of the location of this wall.
 	 */
+	@Getter
 	private double y;
 
 	/**
 	 * This wall's rotation around the z-axis.
 	 */
+	@Getter
 	private double rotation;
 
 	/**
@@ -92,16 +96,6 @@ public class Wall
 	}
 
 	/**
-	 * Returns the x coordinate of the location of this wall.
-	 *
-	 * @return  X coordinate of the location of this wall
-	 */
-	public double getX()
-	{
-		return x;
-	}
-
-	/**
 	 * Sets the x coordinate of the location of this wall.
 	 *
 	 * @param   x   new x coordinate.
@@ -110,16 +104,6 @@ public class Wall
 	{
 		this.x = x;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the y coordinate of the location of this wall.
-	 *
-	 * @return  Y coordinate of the location of this wall
-	 */
-	public double getY()
-	{
-		return y;
 	}
 
 	/**
@@ -144,17 +128,6 @@ public class Wall
 		this.x = x;
 		this.y = y;
 		elementChanged();
-	}
-
-	/**
-	 * Returns this wall's rotation. This is always a rotation around the
-	 * z-axis, in degrees.
-	 *
-	 * @return  This wall's rotation in degrees.
-	 */
-	public double getRotation()
-	{
-		return rotation;
 	}
 
 	/**

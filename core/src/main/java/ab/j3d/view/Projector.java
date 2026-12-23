@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -36,11 +37,13 @@ public abstract class Projector
 	/**
 	 * Image width in pixels.
 	 */
+	@Getter
 	protected final int imageWidth;
 
 	/**
 	 * Image height in pixels.
 	 */
+	@Getter
 	protected final int imageHeight;
 
 	/**
@@ -56,31 +59,37 @@ public abstract class Projector
 	/**
 	 * Image resolution in meters per pixel.
 	 */
+	@Getter
 	protected final double imageResolution;
 
 	/**
 	 * View unit in meters per unit (e.g. {@link ab.j3d.model.Scene#MM}).
 	 */
+	@Getter
 	protected final double viewUnit;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
+	@Getter
 	protected final double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
+	@Getter
 	protected final double backClipDistance;
 
 	/**
 	 * Linear zoom factor.
 	 */
+	@Getter
 	protected final double zoomFactor;
 
 	/**
 	 * Scale factor from view coordinates to image coordinates (pixels).
 	 */
+	@Getter
 	protected final double view2pixels;
 
 	/**
@@ -525,87 +534,6 @@ public abstract class Projector
 	public abstract void project( int[] result, int resultOffset, double viewX, double viewY, double viewZ );
 
 	/**
-	 * Get image width in pixels.
-	 *
-	 * @return  Image width in pixels.
-	 */
-	public int getImageWidth()
-	{
-		return imageWidth;
-	}
-
-	/**
-	 * Get image height in pixels.
-	 *
-	 * @return  Image height in pixels.
-	 */
-	public int getImageHeight()
-	{
-		return imageHeight;
-	}
-
-	/**
-	 * Get image resolution in meters per pixel.
-	 *
-	 * @return  Image resolution in meters per pixel.
-	 */
-	public double getImageResolution()
-	{
-		return imageResolution;
-	}
-
-	/**
-	 * Get view unit in meters per unit.
-	 *
-	 * @return  View unit in meters per unit (e.g. {@link ab.j3d.model.Scene#MM}).
-	 */
-	public double getViewUnit()
-	{
-		return viewUnit;
-	}
-
-	/**
-	 * Get front clipping plane distance in view units.
-	 *
-	 * @return  Front clipping plane distance in view units.
-	 */
-	public double getFrontClipDistance()
-	{
-		return frontClipDistance;
-	}
-
-	/**
-	 * Get back clipping plane distance in view units.
-	 *
-	 * @return  Back clipping plane distance in view units.
-	 */
-	public double getBackClipDistance()
-	{
-		return backClipDistance;
-	}
-
-	/**
-	 * Get linear zoom factor.
-	 *
-	 * @return  Linear zoom factor.
-	 */
-	public double getZoomFactor()
-	{
-		return zoomFactor;
-	}
-
-	/**
-	 * Get multiplicative scale factor from view coordinates to image
-	 * coordinates (pixels).
-	 *
-	 * @return  Scale factor from view units to pixels.
-	 */
-	public double getView2pixels()
-	{
-		return view2pixels;
-	}
-
-	/**
 	 * This method does the oposite of project. Where project returns a point on
 	 * the screen for a given point in the 3D view, this method returns the
 	 * point in the view for a given point on the screen. <code>x</code> and
@@ -673,6 +601,7 @@ public abstract class Projector
 		/**
 		 * Eye distance in view coordinates.
 		 */
+		@Getter
 		private final double eyeDistance;
 
 		/**
@@ -789,16 +718,6 @@ public abstract class Projector
 			}
 
 			return result;
-		}
-
-		/**
-		 * Returns the eye distance.
-		 *
-		 * @return  Distance from the screen to the user's eye(s).
-		 */
-		public double getEyeDistance()
-		{
-			return eyeDistance;
 		}
 
 		@Override

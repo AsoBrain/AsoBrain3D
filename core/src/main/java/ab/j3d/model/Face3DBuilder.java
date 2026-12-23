@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -37,6 +38,8 @@ public class Face3DBuilder
 	 *
 	 * @see Object3D#getVertexIndex
 	 */
+	@Getter
+	@Setter
 	private @Nullable Object3D object = null;
 
 	/**
@@ -68,6 +71,8 @@ public class Face3DBuilder
 	/**
 	 * Face normal ({@code null} => derive from vertices).
 	 */
+	@Getter
+	@Setter
 	private @Nullable Vector3D normal = null;
 
 	public Face3DBuilder()
@@ -336,26 +341,6 @@ public class Face3DBuilder
 	}
 
 	/**
-	 * Get face normal.
-	 *
-	 * @return Face normal ({@code null} => derive from vertices).
-	 */
-	public Vector3D getNormal()
-	{
-		return normal;
-	}
-
-	/**
-	 * Get 3D object for which face(s) are built.
-	 *
-	 * @return 3D object for which face(s) are built.
-	 */
-	public Object3D getObject()
-	{
-		return object;
-	}
-
-	/**
 	 * Get index of vertex. If this face did not already contain the vertex, it
 	 * will be added; otherwise, the index of the existing vertex is returned.
 	 *
@@ -424,26 +409,4 @@ public class Face3DBuilder
 		quads.clear();
 	}
 
-	/**
-	 * Set face normal.
-	 *
-	 * @param normal Face normal ({@code null} => derive from vertices).
-	 */
-	public void setNormal( Vector3D normal )
-	{
-		this.normal = normal;
-	}
-
-	/**
-	 * Set 3D object to build face(s) for. Only used for vertex coordinate
-	 * indices.
-	 *
-	 * @param object 3D object to build face(s) for.
-	 *
-	 * @see Object3D#getVertexIndex
-	 */
-	public void setObject( Object3D object )
-	{
-		this.object = object;
-	}
 }

@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
 import java.io.*;
 import java.util.regex.*;
 
@@ -123,37 +124,22 @@ public class StlLoader
 	/**
 	 * Appearance to use for resulting 3D object.
 	 */
+	@Getter
+	@Setter
 	Appearance appearance = BasicAppearances.ALUMINIUM;
 
 	/**
 	 * UV-map applied to loaded objects.
 	 */
+	@Setter
 	@Nullable UVMap uvMap = null;
 
 	/**
 	 * Whether face normals should be flipped.
 	 */
+	@Getter
+	@Setter
 	private boolean flipNormals;
-
-	/**
-	 * Get appearance used for resulting 3D object.
-	 *
-	 * @return  Appearance used for resulting 3D object.
-	 */
-	public Appearance getAppearance()
-	{
-		return appearance;
-	}
-
-	/**
-	 * Set appearance to use for resulting 3D object.
-	 *
-	 * @param   appearance    Appearance to use for resulting 3D object.
-	 */
-	public void setAppearance( Appearance appearance )
-	{
-		this.appearance = appearance;
-	}
 
 	/**
 	 * Returns the UV-map applied to loaded objects.
@@ -163,38 +149,6 @@ public class StlLoader
 	public @Nullable UVMap getUvMap()
 	{
 		return uvMap;
-	}
-
-	/**
-	 * Sets the UV-map to be applied to loaded objects.
-	 *
-	 * @param   uvMap   UV-map to be used.
-	 */
-	public void setUvMap( @Nullable UVMap uvMap )
-	{
-		this.uvMap = uvMap;
-	}
-
-	/**
-	 * Returns whether face normals should be flipped. This can be used to fix
-	 * models that appear inside-out.
-	 *
-	 * @return  <code>true</code> to flip face normals.
-	 */
-	public boolean isFlipNormals()
-	{
-		return flipNormals;
-	}
-
-	/**
-	 * Sets whether face normals should be flipped. This can be used to fix
-	 * models that appear inside-out.
-	 *
-	 * @param   flipNormals     <code>true</code> to flip face normals.
-	 */
-	public void setFlipNormals( boolean flipNormals )
-	{
-		this.flipNormals = flipNormals;
 	}
 
 	/**

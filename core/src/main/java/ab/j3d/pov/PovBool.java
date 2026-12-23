@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
@@ -58,6 +59,7 @@ public class PovBool
 	 * The type of this operation ({@link #UNION}, {@link #INTERSECTION},
 	 * {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
 	 */
+	@Getter
 	private final int type;
 
 	/**
@@ -82,17 +84,6 @@ public class PovBool
 		super( name , texture );
 
 		this.type = type;
-	}
-
-	/**
-	 * Get type of this operation.
-	 *
-	 * @return  Type of this operation ({@link #UNION}, {@link #INTERSECTION},
-	 *          {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
-	 */
-	public int getType()
-	{
-		return type;
 	}
 
 	/**

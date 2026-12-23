@@ -20,6 +20,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -45,6 +46,7 @@ public class ViewControlInput
 	/**
 	 * {@link View3D} whose input events to monitor.
 	 */
+	@Getter
 	private final View3D view;
 
 	/**
@@ -286,16 +288,6 @@ public class ViewControlInput
 		}
 
 		return intersectionVisitor.intersections;
-	}
-
-	/**
-	 * Get {@link View3D} being monitored for input events.
-	 *
-	 * @return  {@link View3D} being monitored for input events.
-	 */
-	public View3D getView()
-	{
-		return view;
 	}
 
 	/**

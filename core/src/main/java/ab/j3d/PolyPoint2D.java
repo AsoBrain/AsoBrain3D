@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.geom.*;
 
@@ -50,11 +51,13 @@ public class PolyPoint2D
 	/**
 	 * X coordinate of control point.
 	 */
+	@Getter
 	public final double x;
 
 	/**
 	 * Y coordinate of control point.
 	 */
+	@Getter
 	public final double y;
 
 	/**
@@ -559,18 +562,6 @@ public class PolyPoint2D
 		}
 
 		return result;
-	}
-
-	@Override
-	public double getX()
-	{
-		return x;
-	}
-
-	@Override
-	public double getY()
-	{
-		return y;
 	}
 
 	@Override

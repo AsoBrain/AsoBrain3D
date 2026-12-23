@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -40,6 +41,7 @@ public class IntArray
 	/**
 	 * Number of elements in the array.
 	 */
+	@Getter
 	private int size;
 
 	/**
@@ -275,16 +277,6 @@ public class IntArray
 		}
 
 		return data[ size -1 ];
-	}
-
-	/**
-	 * Get number of elements in this array.
-	 *
-	 * @return number of elements in this array.
-	 */
-	public int getSize()
-	{
-		return size;
 	}
 
 	/**

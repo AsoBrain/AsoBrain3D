@@ -18,6 +18,7 @@
  */
 package ab.j3d.appearance;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 /**
  * A cube map consists of six images, each projected onto a side of a cup.
@@ -27,6 +28,7 @@ import org.jspecify.annotations.*;
  */
 public class CubeMap
 {
+	@Getter
 	private String name;
 
 	/**
@@ -79,11 +81,6 @@ public class CubeMap
 		this.right = right;
 		this.rear = rear;
 		this.top = top;
-	}
-
-	public String getName()
-	{
-		return name;
 	}
 
 	/**

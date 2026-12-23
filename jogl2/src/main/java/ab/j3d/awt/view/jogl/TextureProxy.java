@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.image.*;
 import java.io.*;
@@ -52,6 +53,7 @@ implements Callable<TextureData>
 	/**
 	 * Future that will provide texture data, when it becomes available.
 	 */
+	@Setter
 	private @Nullable Future<TextureData> textureData;
 
 	/**
@@ -169,16 +171,6 @@ implements Callable<TextureData>
 		}
 
 		return result;
-	}
-
-	/**
-	 * Sets a future that will provide texture data when it becomes available.
-	 *
-	 * @param textureData Future providing texture data.
-	 */
-	public void setTextureData( Future<TextureData> textureData )
-	{
-		this.textureData = textureData;
 	}
 
 	/**

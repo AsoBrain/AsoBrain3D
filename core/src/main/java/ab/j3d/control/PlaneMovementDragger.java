@@ -20,6 +20,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
@@ -73,6 +74,7 @@ public class PlaneMovementDragger
 	 *
 	 * @see     #getWcsEnd
 	 */
+	@Getter
 	private Vector3D wcsEnd;
 
 	/**
@@ -88,6 +90,7 @@ public class PlaneMovementDragger
 	 *
 	 * @see     #getWcsStart
 	 */
+	@Getter
 	private final Vector3D wcsStart;
 
 	/**
@@ -224,17 +227,6 @@ public class PlaneMovementDragger
 	}
 
 	/**
-	 * Get end location of dragged object in the world coordinate system
-	 * (WCS).
-	 *
-	 * @return  End location of object in WCS.
-	 */
-	public Vector3D getWcsEnd()
-	{
-		return wcsEnd;
-	}
-
-	/**
 	 * Get object drag movement relative the its original location in the
 	 * world coordinate system (WCS).
 	 *
@@ -252,14 +244,4 @@ public class PlaneMovementDragger
 		return result;
 	}
 
-	/**
-	 * Get start location of dragged object in the world coordinate system
-	 * (WCS).
-	 *
-	 * @return  Start location of object in WCS.
-	 */
-	public Vector3D getWcsStart()
-	{
-		return wcsStart;
-	}
 }

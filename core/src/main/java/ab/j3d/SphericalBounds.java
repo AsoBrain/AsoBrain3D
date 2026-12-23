@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 /**
  * Defines bounds in polar/spherical coordinates by specifying minimum and
@@ -31,15 +32,19 @@ import org.jspecify.annotations.*;
 public class SphericalBounds
 {
 	/** Minimum azimuth, in the range from -pi to pi. */
+	@Getter
 	private final double minimumAzimuth;
 
 	/** Maximum azimuth, in the range from -pi to pi. */
+	@Getter
 	private final double maximumAzimuth;
 
 	/** Minimum zenith, in the range from 0.0 to pi. */
+	@Getter
 	private final double minimumZenith;
 
 	/** Maximum zenith, in the range from 0.0 to pi. */
+	@Getter
 	private final double maximumZenith;
 
 	/**
@@ -204,16 +209,6 @@ public class SphericalBounds
 	}
 
 	/**
-	 * Returns the minimum azimuth included in the bounds.
-	 *
-	 * @return  Minimum azimuth, in the range from -pi to pi (both inclusive).
-	 */
-	public double getMinimumAzimuth()
-	{
-		return minimumAzimuth;
-	}
-
-	/**
 	 * Returns the azimuth inside the bounds equidistant to both the minimum and
 	 * maximum azimuth.
 	 *
@@ -234,26 +229,6 @@ public class SphericalBounds
 	}
 
 	/**
-	 * Returns the maximum azimuth included in the bounds.
-	 *
-	 * @return  Maximum azimuth, in the range from -pi to pi (both inclusive).
-	 */
-	public double getMaximumAzimuth()
-	{
-		return maximumAzimuth;
-	}
-
-	/**
-	 * Returns the minimum zenith included in the bounds.
-	 *
-	 * @return  Minimum zenith, in the range from -pi to pi (both inclusive).
-	 */
-	public double getMinimumZenith()
-	{
-		return minimumZenith;
-	}
-
-	/**
 	 * Returns the zenith inside the bounds equidistant to both the minimum and
 	 * maximum zenith.
 	 *
@@ -262,16 +237,6 @@ public class SphericalBounds
 	private double getCenterZenith()
 	{
 		return ( minimumZenith + maximumZenith ) / 2.0;
-	}
-
-	/**
-	 * Returns the maximum zenith included in the bounds.
-	 *
-	 * @return  Maximum zenith, in the range from -pi to pi (both inclusive).
-	 */
-	public double getMaximumZenith()
-	{
-		return maximumZenith;
 	}
 
 	/**

@@ -18,6 +18,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -52,11 +53,47 @@ public class OrbitCameraControl
 	private double originX;
 	private double originY;
 	private double originZ;
+	/**
+	 * Get rotation around X axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double rotationX;
+	/**
+	 * Get rotation around Y axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double rotationY;
+	/**
+	 * Get rotation around Z axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double rotationZ;
+	/**
+	 * Get translation along X axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double translationX;
+	/**
+	 * Get translation along Y axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double translationY;
+	/**
+	 * Get translation along Z axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
 	private double translationZ;
 
 	private double dragStartRotationX;
@@ -298,123 +335,4 @@ public class OrbitCameraControl
 		updateTransform();
 	}
 
-	/**
-	 * Get rotation around X axis (in degrees).
-	 *
-	 * @return  Rotation around X axis (in degrees).
-	 */
-	public double getRotationX()
-	{
-		return rotationX;
-	}
-
-	/**
-	 * Set rotation around X axis (in degrees).
-	 *
-	 * @param   value   Rotation around X axis (in degrees).
-	 */
-	public void setRotationX( double value )
-	{
-		rotationX = value;
-	}
-
-	/**
-	 * Get rotation around Y axis (in degrees).
-	 *
-	 * @return  Rotation around Y axis (in degrees).
-	 */
-	public double getRotationY()
-	{
-		return rotationY;
-	}
-
-	/**
-	 * Set rotation around Y axis (in degrees).
-	 *
-	 * @param   value   Rotation around Y axis (in degrees).
-	 */
-	public void setRotationY( double value )
-	{
-		rotationY = value;
-	}
-
-	/**
-	 * Get rotation around Z axis (in degrees).
-	 *
-	 * @return  Rotation around Z axis (in degrees).
-	 */
-	public double getRotationZ()
-	{
-		return rotationZ;
-	}
-
-	/**
-	 * Set rotation around Z axis (in degrees).
-	 *
-	 * @param   value   Rotation around Z axis (in degrees).
-	 */
-	public void setRotationZ( double value )
-	{
-		rotationZ = value;
-	}
-
-	/**
-	 * Get translation along X axis (in model units).
-	 *
-	 * @return  Translation along X axis (in model units).
-	 */
-	public double getTranslationX()
-	{
-		return translationX;
-	}
-
-	/**
-	 * Set translation along X axis (in model units).
-	 *
-	 * @param   value   Translation along X axis (in model units).
-	 */
-	public void setTranslationX( double value )
-	{
-		translationX = value;
-	}
-
-	/**
-	 * Get translation along Y axis (in model units).
-	 *
-	 * @return  Translation along Y axis (in model units).
-	 */
-	public double getTranslationY()
-	{
-		return translationY;
-	}
-
-	/**
-	 * Set translation along Y axis (in model units).
-	 *
-	 * @param   value   Translation along Y axis (in model units).
-	 */
-	public void setTranslationY( double value )
-	{
-		translationY = value;
-	}
-
-	/**
-	 * Get translation along Z axis (in model units).
-	 *
-	 * @return  Translation along Z axis (in model units).
-	 */
-	public double getTranslationZ()
-	{
-		return translationZ;
-	}
-
-	/**
-	 * Set translation along Z axis (in model units).
-	 *
-	 * @param   value   Translation along Z axis (in model units).
-	 */
-	public void setTranslationZ( double value )
-	{
-		translationZ = value;
-	}
 }

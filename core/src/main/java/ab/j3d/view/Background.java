@@ -20,6 +20,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -70,6 +71,8 @@ public class Background
 	/**
 	 * Solid background color.
 	 */
+	@Getter
+	@Setter
 	private Color4 color;
 
 	/**
@@ -96,16 +99,6 @@ public class Background
 	{
 		setColor( background.getColor() );
 		setGradient( background.getGradient() );
-	}
-
-	public Color4 getColor()
-	{
-		return color;
-	}
-
-	public void setColor( Color4 color )
-	{
-		this.color = color;
 	}
 
 	/**

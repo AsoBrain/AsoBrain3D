@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import org.jspecify.annotations.*;
@@ -36,6 +37,7 @@ public class Node3DCollector
 	/**
 	 * List with paths to collected nodes.
 	 */
+	@Getter
 	private final List<Node3DPath> collectedNodes;
 
 	/**
@@ -58,16 +60,6 @@ public class Node3DCollector
 	{
 		this.collectedNodeType = collectedNodeType;
 		this.collectedNodes = collectedNodes;
-	}
-
-	/**
-	 * Get collection with paths to collected nodes.
-	 *
-	 * @return  Paths to collected nodes.
-	 */
-	public List<Node3DPath> getCollectedNodes()
-	{
-		return collectedNodes;
 	}
 
 	@Override

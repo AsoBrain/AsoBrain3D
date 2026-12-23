@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import static java.lang.Math.*;
 
 /**
@@ -390,37 +391,51 @@ public class Alpha
 	 * Time to start the first period at. This time is relative to the {@link
 	 * System#currentTimeMillis()} and may be in the past, present, or future.
 	 */
+	@Getter
+	@Setter
 	private long startAt = System.currentTimeMillis();
 
 	/**
 	 * Length of period. Set zero or less to run forever.
 	 */
+	@Getter
+	@Setter
 	private long length = 0L;
 
 	/**
 	 * Delay in milliseconds between periods. If set to a negative value, only one
 	 * period exists.
 	 */
+	@Getter
+	@Setter
 	private long repeatDelay = -1L;
 
 	/**
 	 * Value to return before the first period is started.
 	 */
+	@Getter
+	@Setter
 	private double valueBeforeStart = 0.0;
 
 	/**
 	 * Value to return after a period has ended.
 	 */
+	@Getter
+	@Setter
 	private double valueAfterEnd = 0.0;
 
 	/**
 	 * Constant value used to calculate result of {@link #getFunction}.
 	 */
+	@Getter
+	@Setter
 	private double constant = 0.0;
 
 	/**
 	 * Linear factor used to calculate result of {@link #getFunction}.
 	 */
+	@Getter
+	@Setter
 	private double linearFactor = 1.0;
 
 	/**
@@ -430,6 +445,8 @@ public class Alpha
 	 * adding {@link #getConstant()}. By default, the alpha is set to {@link
 	 * #LINEAR} interpolation.
 	 */
+	@Getter
+	@Setter
 	private InterpolationFunction interpolationFunction = LINEAR;
 
 	public Alpha()
@@ -449,178 +466,6 @@ public class Alpha
 		setStartAt( startAt );
 		setLength( length );
 		setRepeatDelay( repeatDelay );
-	}
-
-	/**
-	 * Get time to start the first period at. This time is relative to the {@link
-	 * System#currentTimeMillis()} and may be in the past, present, or future.
-	 *
-	 * @return Time to start the first period at.
-	 */
-	public long getStartAt()
-	{
-		return startAt;
-	}
-
-	/**
-	 * Set time to start the first period at. This time is relative to the {@link
-	 * System#currentTimeMillis()} and may be in the past, present, or future.
-	 *
-	 * @param time Time to start the first period at.
-	 */
-	public void setStartAt( long time )
-	{
-		startAt = time;
-	}
-
-	/**
-	 * Get length of period. Set zero or less to run forever.
-	 *
-	 * @return Length of period in ms (<= 0 if infinite).
-	 */
-	public long getLength()
-	{
-		return length;
-	}
-
-	/**
-	 * Set length of period. Set zero or less to run forever.
-	 *
-	 * @param length Length of period in ms (<= 0 if infinite).
-	 */
-	public void setLength( long length )
-	{
-		this.length = length;
-	}
-
-	/**
-	 * Get delay in milliseconds between periods. If set to a negative value, only
-	 * one period exists.
-	 *
-	 * @return Repeat delay (<0 if not repatitive).
-	 */
-	public long getRepeatDelay()
-	{
-		return repeatDelay;
-	}
-
-	/**
-	 * Set delay in milliseconds between periods. If set to a negative value, only
-	 * one period exists.
-	 *
-	 * @param delay Repeat delay (<0 if not repatitive).
-	 */
-	public void setRepeatDelay( long delay )
-	{
-		repeatDelay = delay;
-	}
-
-	/**
-	 * Get value to return before the first period is started.
-	 *
-	 * @return Value to return before the first period is started.
-	 */
-	public double getValueBeforeStart()
-	{
-		return valueBeforeStart;
-	}
-
-	/**
-	 * Set value to return before the first period is started.
-	 *
-	 * @param value Value to return before the first period is started.
-	 */
-	public void setValueBeforeStart( double value )
-	{
-		valueBeforeStart = value;
-	}
-
-	/**
-	 * Get value to return after a period has ended.
-	 *
-	 * @return Value to return after a period has ended.
-	 */
-	public double getValueAfterEnd()
-	{
-		return valueAfterEnd;
-	}
-
-	/**
-	 * Set value to return after a period has ended.
-	 *
-	 * @param value Value to return after a period has ended.
-	 */
-	public void setValueAfterEnd( double value )
-	{
-		valueAfterEnd = value;
-	}
-
-	/**
-	 * Get constant value used to calculate result of {@link #getFunction}.
-	 *
-	 * @return Constant value.
-	 */
-	public double getConstant()
-	{
-		return constant;
-	}
-
-	/**
-	 * Set constant value used to calculate result of {@link #getFunction}.
-	 *
-	 * @param constant Constant value.
-	 */
-	public void setConstant( double constant )
-	{
-		this.constant = constant;
-	}
-
-	/**
-	 * Get linear factor used to calculate result of {@link #getFunction}.
-	 *
-	 * @return Linear factor.
-	 */
-	public double getLinearFactor()
-	{
-		return linearFactor;
-	}
-
-	/**
-	 * Set linear factor used to calculate result of {@link #getFunction}.
-	 *
-	 * @param factor Linear factor.
-	 */
-	public void setLinearFactor( double factor )
-	{
-		linearFactor = factor;
-	}
-
-	/**
-	 * Get interpolation function. This function has an input time scale of 0.0 to
-	 * 1.0 and an output scale of 0.0 to 1.0. The alpha value is calculated by
-	 * multiplying the value of this function by the {@link #getLinearFactor()} and
-	 * adding {@link #getConstant()}. By default, the alpha is set to {@link
-	 * #LINEAR} interpolation.
-	 *
-	 * @return Interpolation function.
-	 */
-	public InterpolationFunction getInterpolationFunction()
-	{
-		return interpolationFunction;
-	}
-
-	/**
-	 * Set interpolation function. This function has an input time scale of 0.0 to
-	 * 1.0 and an output scale of 0.0 to 1.0. The alpha value is calculated by
-	 * multiplying the value of this function by the {@link #getLinearFactor()} and
-	 * adding {@link #getConstant()}. By default, the alpha is set to {@link
-	 * #LINEAR} interpolation.
-	 *
-	 * @param interpolationFunction Interpolation function.
-	 */
-	public void setInterpolationFunction( InterpolationFunction interpolationFunction )
-	{
-		this.interpolationFunction = interpolationFunction;
 	}
 
 	/**

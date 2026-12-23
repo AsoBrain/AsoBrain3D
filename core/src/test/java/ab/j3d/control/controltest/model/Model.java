@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.beans.*;
 import java.util.*;
@@ -78,11 +79,13 @@ public class Model
 	/**
 	 * The selected TetraHedron (may be null if nothing is selected).
 	 */
+	@Getter
 	private @Nullable SceneElement selection;
 
 	/**
 	 * The selected TetraHedron face.
 	 */
+	@Getter
 	private @Nullable PaintableTriangle selectedFace;
 
 	/**
@@ -112,18 +115,6 @@ public class Model
 	}
 
 	/**
-	 * Returns the selected {@link SceneElement}. This method may return null,
-	 * if nothing is selected.
-	 *
-	 * @return  currently selected {@link SceneElement}. <code>null</code> if
-	 *          nothing is selected.
-	 */
-	public SceneElement getSelection()
-	{
-		return selection;
-	}
-
-	/**
 	 * Set the selected {@link SceneElement}. If <code>element</code> is null,
 	 * nothing will be selected.<p>
 	 * If the selection changes because of a call to this method, a
@@ -143,17 +134,6 @@ public class Model
 		selection = element;
 
 		pcs.firePropertyChange( SELECTION_CHANGED, old, element );
-	}
-
-	/**
-	 * Returns the selected {@link PaintableTriangle}. This may return null, if
-	 * nothing is selected.
-	 *
-	 * @return  Selected {@link PaintableTriangle}.
-	 */
-	public PaintableTriangle getSelectedFace()
-	{
-		return selectedFace;
 	}
 
 	/**

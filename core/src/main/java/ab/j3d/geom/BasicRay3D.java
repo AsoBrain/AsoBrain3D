@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 import org.jspecify.annotations.*;
 
@@ -37,16 +38,22 @@ public class BasicRay3D
 	/**
 	 * Direction of ray in 3D space.
 	 */
+	@Getter
+	@Setter
 	private Vector3D direction;
 
 	/**
 	 * Origin of ray in 3D space.
 	 */
+	@Getter
+	@Setter
 	private Vector3D origin;
 
 	/**
 	 * If true, this ray is a half-ray; otherwise, this is a complete ray.
 	 */
+	@Getter
+	@Setter
 	private boolean halfRay;
 
 	/**
@@ -150,54 +157,6 @@ public class BasicRay3D
 		this.origin = origin;
 		this.direction = direction;
 		this.halfRay = halfRay;
-	}
-
-	public Vector3D getDirection()
-	{
-		return direction;
-	}
-
-	public Vector3D getOrigin()
-	{
-		return origin;
-	}
-
-	public boolean isHalfRay()
-	{
-		return halfRay;
-	}
-
-	/**
-	 * Set direction of ray in 3D space.
-	 *
-	 * @param   direction   Direction of ray in 3D space.
-	 */
-	public void setDirection( Vector3D direction )
-	{
-		this.direction = direction;
-	}
-
-	/**
-	 * Mark this ray as a half-ray or complete ray. A half-ray has a distinct
-	 * point of origin and extends indefinitely into one direction; a complete
-	 * ray has neither a distinct origin, nor a direction.
-	 *
-	 * @param   halfRay     If <code>true</code>, mark this as a half-ray;
-	 *                      if <code>false</code>, mark this as a complete ray.
-	 */
-	public void setHalfRay( boolean halfRay )
-	{
-		this.halfRay = halfRay;
-	}
-
-	/**
-	 * Set origin of ray in 3D space.
-	 *
-	 * @param   origin  Origin of ray in 3D space.
-	 */
-	public void setOrigin( Vector3D origin )
-	{
-		this.origin = origin;
 	}
 
 	public String toString()

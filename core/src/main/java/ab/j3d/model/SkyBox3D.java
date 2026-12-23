@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 
@@ -33,31 +34,37 @@ extends Node3D
 	/**
 	 * Appearance for the north side of the sky box.
 	 */
+	@Getter
 	private final Appearance north;
 
 	/**
 	 * Appearance for the east side of the sky box.
 	 */
+	@Getter
 	private final Appearance east;
 
 	/**
 	 * Appearance for the south side of the sky box.
 	 */
+	@Getter
 	private final Appearance south;
 
 	/**
 	 * Appearance for the west side of the sky box.
 	 */
+	@Getter
 	private final Appearance west;
 
 	/**
 	 * Appearance for the ceiling of the sky box.
 	 */
+	@Getter
 	private final Appearance ceiling;
 
 	/**
 	 * Appearance for the floor of the sky box.
 	 */
+	@Getter
 	private final Appearance floor;
 
 	/**
@@ -104,63 +111,4 @@ extends Node3D
 		this.floor = floor;
 	}
 
-	/**
-	 * Returns the appearance of the north side of the sky box.
-	 *
-	 * @return Appearance of the north side.
-	 */
-	public Appearance getNorth()
-	{
-		return north;
-	}
-
-	/**
-	 * Returns the appearance of the east side of the sky box.
-	 *
-	 * @return Appearance of the east side.
-	 */
-	public Appearance getEast()
-	{
-		return east;
-	}
-
-	/**
-	 * Returns the appearance of the south side of the sky box.
-	 *
-	 * @return Appearance of the south side.
-	 */
-	public Appearance getSouth()
-	{
-		return south;
-	}
-
-	/**
-	 * Returns the appearance of the west side of the sky box.
-	 *
-	 * @return Appearance of the west side.
-	 */
-	public Appearance getWest()
-	{
-		return west;
-	}
-
-	/**
-	 * Returns the appearance of the ceiling of the sky box.
-	 *
-	 * @return Appearance of the ceiling.
-	 */
-	public Appearance getCeiling()
-	{
-		return ceiling;
-	}
-
-	/**
-	 * Returns the appearance of the floor of the sky box.
-	 *
-	 * @return Appearance of the floor.
-	 */
-	public Appearance getFloor()
-	{
-		return floor;
-	}
 }

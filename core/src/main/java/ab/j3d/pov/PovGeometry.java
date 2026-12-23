@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -71,6 +72,8 @@ public abstract class PovGeometry
 	 * }
 	 * </pre>
 	 */
+	@Getter
+	@Setter
 	private boolean hollow;
 
 	/**
@@ -90,6 +93,8 @@ public abstract class PovGeometry
 	 * <code>internal_highlights</code> keywords depend upon the inside/outside
 	 * status of an object.
 	 */
+	@Getter
+	@Setter
 	private boolean inverse;
 
 	/**
@@ -100,6 +105,8 @@ public abstract class PovGeometry
 	 * laser beams or other unreal effects. During test rendering it speeds
 	 * things up if no_shadow is applied.
 	 */
+	@Getter
+	@Setter
 	private boolean noShadow;
 
 	/**
@@ -173,104 +180,6 @@ public abstract class PovGeometry
 	public final void setName( String name )
 	{
 		this.name = name;
-	}
-
-	/**
-	 * Test if object is hollow. POV-Ray by default assumes that objects are
-	 * made of a solid material that completely fills the interior of an object.
-	 *
-	 * @return  <code>true</code> if this object is explicitly hollow;
-	 *          <code>false</code> otherwise (may be hollow due to hollow parent).
-	 */
-	public boolean isHollow()
-	{
-		return hollow;
-	}
-
-	/**
-	 * Set object explicitly to hollow. POV-Ray by default assumes that objects
-	 * are made of a solid material that completely fills the interior of an
-	 * object. Hollow objects are very useful if you want atmospheric effects to
-	 * exist inside an object. It is even required for objects containing an
-	 * interior media.
-	 * <p>
-	 * In order to get a hollow CSG object you just have to make the top level
-	 * object hollow. All children will assume the same hollow state except
-	 * their state is explicitly set.
-	 *
-	 * @param   hollow      If <code>true</code>, the object is explicitly set
-	 *                      to hollow (may still be implicitly hollow due to
-	 *                      hollow parent).
-	 */
-	public void setHollow( boolean hollow )
-	{
-		this.hollow = hollow;
-	}
-
-	/**
-	 * Test if object is inside-out. The appearance of the object is not
-	 * changed, just the way that POV-Ray perceives it. If set to inverse, the
-	 * inside of the shape is flipped to become the outside and vice versa.
-	 *
-	 * @return  <code>true</code> if the object is inside-out;
-	 *          <code>false</code> if the object is outside-out.
-	 */
-	public boolean isInverse()
-	{
-		return inverse;
-	}
-
-	/**
-	 * Set object to be inside-out. When using CSG it is often useful to invert
-	 * an object so that it'll be inside-out. The appearance of the object is
-	 * not changed, just the way that POV-Ray perceives it. If set to inverse,
-	 * the inside of the shape is flipped to become the outside and vice versa.
-	 * <p>
-	 * The inside/outside distinction is also important when attaching interior
-	 * to an object especially if media is also used. Atmospheric media and fog
-	 * also do not work as expected if your camera is inside an object. Using
-	 * inverse is useful to correct that problem.
-	 * <p>
-	 * Finally the <code>internal_reflections</code> and
-	 * <code>internal_highlights</code> keywords depend upon the inside/outside
-	 * status of an object.
-	 *
-	 * @param   inverse     If <code>true</code>, the object is inside-out.
-	 */
-	public void setInverse( boolean inverse )
-	{
-		this.inverse = inverse;
-	}
-
-	/**
-	 * Test if object casts no shadow. This is useful for special effects and for
-	 * creating the illusion that a light source actually is visible. It is
-	 * useful for creating things like laser beams or other unreal effects.
-	 * During test rendering it speeds things up if no_shadow is applied.
-	 * Flag to indicate that an object casts no shadow.
-	 * <pre>
-	 * This is useful for special effects and for creating the illusion that a
-	 * light source actually is visible. It is useful for creating things like
-	 * laser beams or other unreal effects. During test rendering it speeds
-	 * things up if no_shadow is applied.
-	 */
-	public boolean isNoShadow()
-	{
-		return noShadow;
-	}
-
-	/**
-	 * Set object to cast no shadow. This is useful for special effects and for
-	 * creating the illusion that a light source actually is visible. It is
-	 * useful for creating things like laser beams or other unreal effects.
-	 * During test rendering it speeds things up if no_shadow is applied.
-	 *
-	 * @param   noShadow        If <code>true</code>, the object casts no
-	 *                          shadow.
-	 */
-	public void setNoShadow( boolean noShadow )
-	{
-		this.noShadow = noShadow;
 	}
 
 	/**

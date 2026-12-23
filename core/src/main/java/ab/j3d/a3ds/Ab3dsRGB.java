@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.*;
 
 /**
@@ -38,6 +39,7 @@ public class Ab3dsRGB extends DataChunk
 	/**
 	 * <code>true</code> is the color is gamma-corrected.
 	 */
+	@Getter
 	private boolean gamma;
 
 	/**
@@ -228,13 +230,4 @@ public class Ab3dsRGB extends DataChunk
 		return floats ? fb : byteToFloat( b );
 	}
 
-	/**
-	 * Returns whether the color is gamma-corrected.
-	 *
-	 * @return  <code>true</code> if the color is gamma-corrected.
-	 */
-	public boolean isGamma()
-	{
-		return gamma;
-	}
 }

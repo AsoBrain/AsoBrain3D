@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import com.jogamp.opengl.*;
 
 /**
@@ -30,6 +31,7 @@ class TextureObject
 	/**
 	 * OpenGL texture object.
 	 */
+	@Getter
 	private final int texture;
 
 	public TextureObject()
@@ -38,11 +40,6 @@ class TextureObject
 		int[] textures = new int[ 1 ];
 		gl.glGenTextures( textures.length, textures, 0 );
 		texture = textures[ 0 ];
-	}
-
-	public int getTexture()
-	{
-		return texture;
 	}
 
 	public void bind()

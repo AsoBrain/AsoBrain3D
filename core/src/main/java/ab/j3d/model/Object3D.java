@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -61,6 +62,8 @@ extends Node3D
 	/**
 	 * Low-detail representation of the object.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Node3D lowDetail = null;
 
 	/**
@@ -69,6 +72,8 @@ extends Node3D
 	 * the approximated area occupied by the object is smaller, the low-detail
 	 * representation will be rendered instead.
 	 */
+	@Getter
+	@Setter
 	private double lowDetailThreshold = 0.0;
 
 	/**
@@ -818,57 +823,6 @@ extends Node3D
 		Node3D lowDetail = this.lowDetail;
 		//noinspection ObjectEquality
 		return ( area >= getLowDetailThreshold() ) ? this : ( ( lowDetail instanceof Object3D od ) && ( lowDetail != this ) ) ? od.getLevelOfDetail( area ) : lowDetail;
-	}
-
-	/**
-	 * Returns a low-detail representation of the object. If {@code null} is
-	 * returned, the object will not be rendered at low detail levels. Objects that
-	 * should always be rendered at full detail may return {@code this}.
-	 *
-	 * @return Low-detail representation of the object.
-	 */
-	public Node3D getLowDetail()
-	{
-		return lowDetail;
-	}
-
-	/**
-	 * Sets the low-detail representation of the object. If {@code null} is
-	 * returned, the object will not be rendered below the {@link
-	 * #getLowDetailThreshold() low-detail threshold}. Objects that should always
-	 * be rendered at full detail may return {@code this}.
-	 *
-	 * @param lowDetail Low-detail representation of the object.
-	 */
-	public void setLowDetail( Node3D lowDetail )
-	{
-		this.lowDetail = lowDetail;
-	}
-
-	/**
-	 * Returns the threshold value for using the low-detail representation of the
-	 * object, specified as the area in pixels occupied by the object in image
-	 * space. If the approximated area occupied by the object is smaller, the
-	 * low-detail representation will be rendered instead.
-	 *
-	 * @return Low-detail threshold, in pixels.
-	 */
-	public double getLowDetailThreshold()
-	{
-		return lowDetailThreshold;
-	}
-
-	/**
-	 * Sets the threshold value for using the low-detail representation of the
-	 * object, specified as the area in pixels occupied by the object in image
-	 * space. If the approximated area occupied by the object is smaller, the
-	 * low-detail representation will be rendered instead.
-	 *
-	 * @param lowDetailThreshold Low-detail threshold, in pixels.
-	 */
-	public void setLowDetailThreshold( double lowDetailThreshold )
-	{
-		this.lowDetailThreshold = lowDetailThreshold;
 	}
 
 	/**

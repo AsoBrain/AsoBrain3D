@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -30,11 +31,15 @@ public class LinearFunction1D
 	/**
 	 * Gradient a in f(x) = ax + b.
 	 */
+	@Getter
+	@Setter
 	private double gradient;
 
 	/**
 	 * Constant b in f(x) = ax + b.
 	 */
+	@Getter
+	@Setter
 	private double constant;
 
 	/**
@@ -84,46 +89,6 @@ public class LinearFunction1D
 	{
 		this.constant = constant;
 		this.gradient = gradient;
-	}
-
-	/**
-	 * Returns the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @return Gradient.
-	 */
-	public double getGradient()
-	{
-		return gradient;
-	}
-
-	/**
-	 * Sets the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @param gradient Gradient.
-	 */
-	public void setGradient( double gradient )
-	{
-		this.gradient = gradient;
-	}
-
-	/**
-	 * Returns the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @return Constant.
-	 */
-	public double getConstant()
-	{
-		return constant;
-	}
-
-	/**
-	 * Sets the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @param constant Constant.
-	 */
-	public void setConstant( double constant )
-	{
-		this.constant = constant;
 	}
 
 	/**

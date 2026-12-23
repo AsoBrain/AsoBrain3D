@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -37,6 +38,7 @@ public class Object3DSlicer
 	/**
 	 * Cutting plane that slices the object.
 	 */
+	@Getter
 	private @Nullable Plane3D cuttingPlane = null;
 
 	/**
@@ -60,12 +62,16 @@ public class Object3DSlicer
 	 * This flag indicates whether faces are intersected. If this is disabled,
 	 * intersecting faces are simply omitted from the result.
 	 */
+	@Getter
+	@Setter
 	private boolean intersectFaces = true;
 
 	/**
 	 * This flag indicates whether triangles are intersected. If this is
 	 * disabled, intersecting triangles are simply omitted from the result.
 	 */
+	@Getter
+	@Setter
 	private boolean intersectTriangles = true;
 
 	/**
@@ -76,11 +82,15 @@ public class Object3DSlicer
 	 * required look-ups may not be worth the cost (duplicate vertices are only
 	 * created for intersection points).
 	 */
+	@Getter
+	@Setter
 	private boolean removeDuplicateVertices = true;
 
 	/**
 	 * Is intersection slice enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean sliceEnabled = false;
 
 	/**
@@ -95,6 +105,8 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Appearance sliceAppearance = null;
 
 	/**
@@ -102,6 +114,8 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
+	@Getter
+	@Setter
 	private @Nullable UVMap sliceUVMap = null;
 
 	/**
@@ -121,6 +135,7 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
+	@Setter
 	private @Nullable Appearance topAppearance = null;
 
 	/**
@@ -129,14 +144,43 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
+	@Setter
 	private @Nullable Appearance bottomAppearance = null;
 
+	/**
+	 * Test whether creation of the top object is enabled.
+	 *
+	 * top object is never created.
+	 */
+	@Getter
+	@Setter
 	private boolean topEnabled = false;
 
+	/**
+	 * Test whether creation of the bottom object is enabled.
+	 *
+	 * a bottom object is never created.
+	 */
+	@Getter
+	@Setter
 	private boolean bottomEnabled = false;
 
+	/**
+	 * Test whether the top object should be capped.
+	 *
+	 * top object is not capped.
+	 */
+	@Getter
+	@Setter
 	private boolean topCapped = true;
 
+	/**
+	 * Test whether the bottom object should be capped.
+	 *
+	 * bottom object is not capped.
+	 */
+	@Getter
+	@Setter
 	private boolean bottomCapped = true;
 
 	/**
@@ -242,11 +286,6 @@ public class Object3DSlicer
 		processObject( object );
 	}
 
-	public Plane3D getCuttingPlane()
-	{
-		return cuttingPlane;
-	}
-
 	/**
 	 * Set cutting plane.
 	 *
@@ -289,62 +328,6 @@ public class Object3DSlicer
 	}
 
 	/**
-	 * Set appearance for top object. This overrides the appearance of the
-	 * original object.
-	 *
-	 * @param appearance Appearance override for top object; {@code null} to
-	 *                   keep original appearance.
-	 */
-	public void setTopAppearance( @Nullable Appearance appearance )
-	{
-		topAppearance = appearance;
-	}
-
-	/**
-	 * Test whether the top object should be capped.
-	 *
-	 * @return {@code true} if the top object is capped; {@code false} if the
-	 * top object is not capped.
-	 */
-	public boolean isTopCapped()
-	{
-		return topCapped;
-	}
-
-	/**
-	 * Set whether the top object should be capped.
-	 *
-	 * @param enabled {@code true} if the top object should be capped; {@code
-	 *                false} if the top object should not be capped.
-	 */
-	public void setTopCapped( boolean enabled )
-	{
-		topCapped = enabled;
-	}
-
-	/**
-	 * Test whether creation of the top object is enabled.
-	 *
-	 * @return {@code true} if a top object may be created; {@code false} if a
-	 * top object is never created.
-	 */
-	public boolean isTopEnabled()
-	{
-		return topEnabled;
-	}
-
-	/**
-	 * Set whether creation of the top object is enabled.
-	 *
-	 * @param enabled {@code true} if a top object may be created; {@code false}
-	 *                if a top object should not be created.
-	 */
-	public void setTopEnabled( boolean enabled )
-	{
-		topEnabled = enabled;
-	}
-
-	/**
 	 * Get 3D object with top part of last sliced object.
 	 *
 	 * @return Top part of last sliced object; {@code null} the sliced object
@@ -362,150 +345,6 @@ public class Object3DSlicer
 			}
 		}
 		return result;
-	}
-
-	/**
-	 * Get whether faces are intersected. If this is disabled, intersecting
-	 * faces are simply omitted from the result.
-	 *
-	 * @return {@code true} if faces are intersected; {@code false} if
-	 * intersecting faces are removed.
-	 */
-	public boolean isIntersectFaces()
-	{
-		return intersectFaces;
-	}
-
-	/**
-	 * Set whether faces are intersected. If this is disabled, intersecting
-	 * faces are simply omitted from the result.
-	 *
-	 * @param enabled {@code true} if faces are intersected; {@code false} if
-	 *                intersecting faces are removed.
-	 */
-	public void setIntersectFaces( boolean enabled )
-	{
-		intersectFaces = enabled;
-	}
-
-	/**
-	 * Get whether triangles are intersected. If this is disabled, intersecting
-	 * triangles are simply omitted from the result.
-	 *
-	 * @return {@code true} if triangles are intersected; {@code false} if
-	 * intersecting triangles are removed.
-	 */
-	public boolean isIntersectTriangles()
-	{
-		return intersectTriangles;
-	}
-
-	/**
-	 * Set whether triangles are intersected. If this is disabled, intersecting
-	 * triangles are simply omitted from the result.
-	 *
-	 * @param enabled {@code true} if triangles are intersected; {@code false}
-	 *                if intersecting triangles are removed.
-	 */
-	public void setIntersectTriangles( boolean enabled )
-	{
-		intersectTriangles = enabled;
-	}
-
-	/**
-	 * Get flag that indicates whether duplicate vertices will be removed from
-	 * resulting objects.
-	 *
-	 * It may be wise to set this to {@code false} for large meshes, because the
-	 * required look-ups may not be worth the cost (duplicate vertices are only
-	 * created for intersection points).
-	 *
-	 * @return {@code true} if duplicate object vertices are removed; {@code
-	 * false} if duplicate vertices are accepted.
-	 */
-	public boolean isRemoveDuplicateVertices()
-	{
-		return removeDuplicateVertices;
-	}
-
-	/**
-	 * Get flag that indicates whether duplicate vertices will be removed from
-	 * resulting objects.
-	 *
-	 * It may be wise to set this to {@code false} for large meshes, because the
-	 * required look-ups may not be worth the cost (duplicate vertices are only
-	 * created for intersection points).
-	 *
-	 * @param enabled {@code true} if duplicate object vertices are removed;
-	 *                {@code false} if duplicate vertices are accepted.
-	 */
-	public void setRemoveDuplicateVertices( boolean enabled )
-	{
-		removeDuplicateVertices = enabled;
-	}
-
-	/**
-	 * Get appearance for faces on the cutting plane.
-	 *
-	 * @return Appearance for faces on the cutting plane.
-	 */
-	public Appearance getSliceAppearance()
-	{
-		return sliceAppearance;
-	}
-
-	/**
-	 * Set appearance for faces on the cutting plane.
-	 *
-	 * @param appearance Appearance for faces on the cutting plane.
-	 */
-	public void setSliceAppearance( Appearance appearance )
-	{
-		sliceAppearance = appearance;
-	}
-
-	/**
-	 * Test whether creation of the slice object is enabled.
-	 *
-	 * @return {@code true} if a slice object may be created; {@code false} if a
-	 * slice object is never created.
-	 */
-	public boolean isSliceEnabled()
-	{
-		return sliceEnabled;
-	}
-
-	/**
-	 * Set whether creation of the slice object is enabled.
-	 *
-	 * @param enabled {@code true} if a slice object may be created; {@code
-	 *                false} if a slice object should not be created.
-	 */
-	public void setSliceEnabled( boolean enabled )
-	{
-		sliceEnabled = enabled;
-	}
-
-	/**
-	 * Get UV-map used for face of slice.
-	 *
-	 * @return UV-map used for face of slice; {@code null} if no UV-map is used.
-	 */
-	public UVMap getSliceUVMap()
-	{
-		return sliceUVMap;
-	}
-
-	/**
-	 * Set UV-map for face of slice.
-	 *
-	 * This should be set before a slice operation is started.
-	 *
-	 * @param uvMap UV-map for face of slice; {@code null} to use no UV-map.
-	 */
-	public void setSliceUVMap( UVMap uvMap )
-	{
-		sliceUVMap = uvMap;
 	}
 
 	/**
@@ -534,50 +373,6 @@ public class Object3DSlicer
 	}
 
 	/**
-	 * Test whether the bottom object should be capped.
-	 *
-	 * @return {@code true} if the bottom object is capped; {@code false} if the
-	 * bottom object is not capped.
-	 */
-	public boolean isBottomCapped()
-	{
-		return bottomCapped;
-	}
-
-	/**
-	 * Set whether the bottom object should be capped.
-	 *
-	 * @param enabled {@code true} if the bottom object should be capped; {@code
-	 *                false} if the bottom object should not be capped.
-	 */
-	public void setBottomCapped( boolean enabled )
-	{
-		bottomCapped = enabled;
-	}
-
-	/**
-	 * Test whether creation of the bottom object is enabled.
-	 *
-	 * @return {@code true} if a bottom object may be created; {@code false} if
-	 * a bottom object is never created.
-	 */
-	public boolean isBottomEnabled()
-	{
-		return bottomEnabled;
-	}
-
-	/**
-	 * Set whether creation of the bottom object is enabled.
-	 *
-	 * @param enabled {@code true} if a bottom object may be created; {@code
-	 *                false} if a bottom object should not be created.
-	 */
-	public void setBottomEnabled( boolean enabled )
-	{
-		bottomEnabled = enabled;
-	}
-
-	/**
 	 * Get appearance for bottom object. This overrides the appearance of the
 	 * original object.
 	 *
@@ -587,18 +382,6 @@ public class Object3DSlicer
 	public @Nullable Appearance getBottomAppearance()
 	{
 		return bottomAppearance;
-	}
-
-	/**
-	 * Set appearance for bottom object. This overrides the appearance of the
-	 * original object.
-	 *
-	 * @param appearance Appearance override for bottom object; {@code null} to
-	 *                   keep original appearance.
-	 */
-	public void setBottomAppearance( @Nullable Appearance appearance )
-	{
-		bottomAppearance = appearance;
 	}
 
 	/**

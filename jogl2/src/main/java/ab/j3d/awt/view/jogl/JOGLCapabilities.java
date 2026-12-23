@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.logging.*;
 
@@ -136,6 +137,7 @@ public class JOGLCapabilities
 	/**
 	 * Number of supported texture units.
 	 */
+	@Getter
 	private int maxTextureUnits = 1;
 
 	/**
@@ -294,17 +296,6 @@ public class JOGLCapabilities
 		var probe = new JOGLRendererShadersProbe();
 		probe.invokeAndWait();
 		return probe.result;
-	}
-
-	/**
-	 * Returns the maximum number of regular texture units, as defined by
-	 * ARB_multitexture and OpenGL 1.3.
-	 *
-	 * @return Maximum number of texture units; at least <code>2</code>.
-	 */
-	public int getMaxTextureUnits()
-	{
-		return maxTextureUnits;
 	}
 
 	/**

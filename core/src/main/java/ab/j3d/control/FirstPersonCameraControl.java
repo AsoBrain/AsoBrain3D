@@ -20,6 +20,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.event.*;
 import java.util.*;
 
@@ -65,12 +66,14 @@ public class FirstPersonCameraControl
 	/**
 	 * Primary up-vector (must be normalized).
 	 */
+	@Setter
 	private Vector3D upPrimary;
 
 	/**
 	 * Secondary up vector. This up-vector is used in case the from-to vector is
 	 * parallel to the primary up-vector (must be normalized).
 	 */
+	@Setter
 	private Vector3D upSecondary;
 
 	/**
@@ -219,31 +222,6 @@ public class FirstPersonCameraControl
 			this.to = to;
 			setScene2View( Matrix3D.getFromToTransform( from, to, upPrimary, upSecondary ) );
 		}
-	}
-
-	/**
-	 * Set primary up-vector.
-	 *
-	 * @param   upPrimary   Primary up-vector (must be normalized).
-	 *
-	 * @see     #setUpSecondary(Vector3D)
-	 */
-	public void setUpPrimary( Vector3D upPrimary )
-	{
-		this.upPrimary = upPrimary;
-	}
-
-	/**
-	 * Set secondary up vector. This up-vector is used in case the from-to
-	 * vector is parallel to the primary up-vector.
-	 *
-	 * @param   upSecondary     Secondary up vector (must be normalized).
-	 *
-	 * @see     #setUpPrimary(Vector3D)
-	 */
-	public void setUpSecondary( Vector3D upSecondary )
-	{
-		this.upSecondary = upSecondary;
 	}
 
 	@Override

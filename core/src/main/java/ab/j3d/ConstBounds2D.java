@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 /**
  * This is an implementation of {@link Bounds2D} with constant properties.
  *
@@ -32,21 +33,25 @@ public class ConstBounds2D
 	/**
 	 * Minimum X coordinate of these bounds.
 	 */
+	@Getter
 	private final double minX;
 
 	/**
 	 * Minimum Y coordinate of these bounds.
 	 */
+	@Getter
 	private final double minY;
 
 	/**
 	 * Maximum X coordinate of these bounds.
 	 */
+	@Getter
 	private final double maxX;
 
 	/**
 	 * Maximum Y coordinate of these bounds.
 	 */
+	@Getter
 	private final double maxY;
 
 	/**
@@ -79,47 +84,4 @@ public class ConstBounds2D
 		return new VarBounds2D( this );
 	}
 
-	/**
-	 * Get minimum X coordinate of bounds.
-	 *
-	 * @return  Minimum X coordinate of bounds.
-	 */
-	@Override
-	public double getMinX()
-	{
-		return minX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of bounds.
-	 *
-	 * @return  Minimum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMinY()
-	{
-		return minY;
-	}
-
-	/**
-	 * Get maximum X coordinate of bounds.
-	 *
-	 * @return  Maximum X coordinate of bounds.
-	 */
-	@Override
-	public double getMaxX()
-	{
-		return maxX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of bounds.
-	 *
-	 * @return  Maximum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMaxY()
-	{
-		return maxY;
-	}
 }

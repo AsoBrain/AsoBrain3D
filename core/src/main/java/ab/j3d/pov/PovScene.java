@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.io.*;
 import java.util.*;
 
@@ -53,8 +54,16 @@ public class PovScene
 	/**
 	 * Background color of the scene.
 	 */
+	@Getter
+	@Setter
 	private @Nullable PovVector background = new PovVector( 0.0f, 0.0f, 0.0f );
 
+	/**
+	 * Returns the scene's ambient light intensity.
+	 *
+	 */
+	@Getter
+	@Setter
 	private PovVector ambientLight = new PovVector( 0.0f, 0.0f, 0.0f );
 
 	/**
@@ -65,6 +74,8 @@ public class PovScene
 	/**
 	 * Indicates whether radiosity is enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean radiosity = false;
 
 	/**
@@ -74,6 +85,7 @@ public class PovScene
 	 * strong you can reduce this. Larger values lead to quite strange results
 	 * in most cases.
 	 */
+	@Getter
 	private double radiosityBrightness = 1.0;
 
 	/**
@@ -85,6 +97,8 @@ public class PovScene
 	 * (as in the case that you have a bump map or if you have a strong texture)
 	 * then by all means use a lower number.
 	 */
+	@Getter
+	@Setter
 	private int radiosityCount = 35;
 
 	/**
@@ -93,6 +107,7 @@ public class PovScene
 	 * the shadows even flatter. Extremely low values can lead to very good
 	 * results, but the rendering time can become very long.
 	 */
+	@Getter
 	private double radiosityErrorBound = 1.8;
 
 	/**
@@ -106,6 +121,8 @@ public class PovScene
 	 * illumination near inside edges, since it reuses.
 	 * The default value is <code>0.015</code>.
 	 */
+	@Getter
+	@Setter
 	private double radiosityMinimumReuse = 0.015;
 
 	/**
@@ -217,46 +234,6 @@ public class PovScene
 	}
 
 	/**
-	 * Returns the background color of the scene.
-	 *
-	 * @return  Background color.
-	 */
-	public PovVector getBackground()
-	{
-		return background;
-	}
-
-	/**
-	 * Sets the background color of the scene.
-	 *
-	 * @param   background  Background color to be set.
-	 */
-	public void setBackground( PovVector background )
-	{
-		this.background = background;
-	}
-
-	/**
-	 * Returns the scene's ambient light intensity.
-	 *
-	 * @return  Ambient light.
-	 */
-	public PovVector getAmbientLight()
-	{
-		return ambientLight;
-	}
-
-	/**
-	 * Sets the scene's ambient light intensity.
-	 *
-	 * @param   ambientLight    Ambient light to be set.
-	 */
-	public void setAmbientLight( PovVector ambientLight )
-	{
-		this.ambientLight = ambientLight;
-	}
-
-	/**
 	 * Get assumed gamma level.
 	 *
 	 * @return  Assumed gamma level.
@@ -274,38 +251,6 @@ public class PovScene
 	public final void setAssumedGamma( double assumedGamma )
 	{
 		this.assumedGamma = assumedGamma;
-	}
-
-	/**
-	 * Returns whether radiosity is enabled.
-	 *
-	 * @return  <code>true</code> if radiosity is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isRadiosity()
-	{
-		return radiosity;
-	}
-
-	/**
-	 * Sets whether radiosity is enabled.
-	 *
-	 * @param   radiosity   <code>true</code> to enable radiosity;
-	 *                      <code>false</code> to disable radiosity.
-	 */
-	public void setRadiosity( boolean radiosity )
-	{
-		this.radiosity = radiosity;
-	}
-
-	/**
-	 * Returns the value that specifies the intensity of radiosity effects.
-	 *
-	 * @return  Brightness of radiosity effects.
-	 */
-	public double getRadiosityBrightness()
-	{
-		return radiosityBrightness;
 	}
 
 	/**
@@ -332,44 +277,6 @@ public class PovScene
 	}
 
 	/**
-	 * Returns the number of rays that are sent out whenever a new radiosity
-	 * value has to be calculated.
-	 *
-	 * @return  Number of rays for radiosity calculations.
-	 */
-	public int getRadiosityCount()
-	{
-		return radiosityCount;
-	}
-
-	/**
-	 * Sets the number of rays that are sent out whenever a new radiosity
-	 * value has to be calculated.
-	 *
-	 * <p>A value of 35 is the default, the maximum is 1600. When this value is
-	 * too low, the light level will tend to look a little bit blotchy, as if
-	 * the surfaces you are looking at were slightly warped. If this is not
-	 * important to your scene (as in the case that you have a bump map or if
-	 * you have a strong texture) then by all means use a lower number.
-	 *
-	 * @param   radiosityCount  Number of rays for radiosity calculations.
-	 */
-	public void setRadiosityCount( int radiosityCount )
-	{
-		this.radiosityCount = radiosityCount;
-	}
-
-	/**
-	 * Returns the value of the 'error_bound' setting for radiosity effects.
-	 *
-	 * @return  Error bound for radiosity effects.
-	 */
-	public double getRadiosityErrorBound()
-	{
-		return radiosityErrorBound;
-	}
-
-	/**
 	 * Sets the value of the 'error_bound' setting for radiosity effects.
 	 *
 	 * <p>This value mainly affects the structures of the shadows. Values larger
@@ -389,37 +296,6 @@ public class PovScene
 		}
 
 		this.radiosityErrorBound = radiosityErrorBound;
-	}
-
-	/**
-	 * Returns the fraction of the image width which sets the minimum radius of
-	 * reuse for each sample point (actually, it is the fraction of the distance
-	 * from the eye but the two are roughly equal).
-	 *
-	 * @return  Minimum reuse for radiosity effects.
-	 */
-	public double getRadiosityMinimumReuse()
-	{
-		return radiosityMinimumReuse;
-	}
-
-	/**
-	 * Sets the fraction of the image width which sets the minimum radius of
-	 * reuse for each sample point (actually, it is the fraction of the distance
-	 * from the eye but the two are roughly equal).
-	 *
-	 * <p>The theory is that you do not want to calculate values for every pixel
-	 * into every crevice everywhere in the scene, it will take too long. If
-	 * this value is too low, (which it should be in theory) rendering gets
-	 * slow, and inside corners can get a little grainy. If it is set too high,
-	 * you do not get the natural darkening of illumination near inside edges,
-	 * since it reuses. The default value is <code>0.015</code>.
-	 *
-	 * @param   radiosityMinimumReuse   Minimum reuse for radiosity effects.
-	 */
-	public void setRadiosityMinimumReuse( double radiosityMinimumReuse )
-	{
-		this.radiosityMinimumReuse = radiosityMinimumReuse;
 	}
 
 	/**

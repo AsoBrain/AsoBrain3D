@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -34,21 +35,25 @@ public class BasicTriangle3D
 	/**
 	 * First point of the triangle.
 	 */
+	@Getter
 	private final Vector3D p1;
 
 	/**
 	 * Second point of the triangle.
 	 */
+	@Getter
 	private final Vector3D p2;
 
 	/**
 	 * Third point of the triangle.
 	 */
+	@Getter
 	private final Vector3D p3;
 
 	/**
 	 * Plane is two-sided.
 	 */
+	@Getter
 	private final boolean twoSided;
 
 	public BasicTriangle3D( Vector3D p1, Vector3D p2, Vector3D p3, boolean twoSided )
@@ -57,26 +62,6 @@ public class BasicTriangle3D
 		this.p2 = p2;
 		this.p3 = p3;
 		this.twoSided = twoSided;
-	}
-
-	public Vector3D getP1()
-	{
-		return p1;
-	}
-
-	public Vector3D getP2()
-	{
-		return p2;
-	}
-
-	public Vector3D getP3()
-	{
-		return p3;
-	}
-
-	public boolean isTwoSided()
-	{
-		return twoSided;
 	}
 
 }

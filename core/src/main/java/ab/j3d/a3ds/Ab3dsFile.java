@@ -18,6 +18,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.*;
 import java.util.*;
 
@@ -50,6 +51,7 @@ public class Ab3dsFile
 	/**
 	 * The main entrance point of the model.
 	 */
+	@Getter
 	private HierarchyChunk main;
 
 	/**
@@ -322,16 +324,6 @@ public class Ab3dsFile
 		return createModel( materials, materialChunks );
 	}
 
-
-	/**
-	 * Get main chunk of 3DS file.
-	 *
-	 * @return Main chunk of 3DS file.
-	 */
-	public HierarchyChunk getMain()
-	{
-		return main;
-	}
 
 	/**
 	 * Get map from material names in the last loaded model to appearances.

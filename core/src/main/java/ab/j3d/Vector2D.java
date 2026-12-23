@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
@@ -62,11 +63,13 @@ implements Serializable
 	/**
 	 * X component of 2D vector.
 	 */
+	@Getter
 	public final double x;
 
 	/**
 	 * Y component of 2D vector.
 	 */
+	@Getter
 	public final double y;
 
 	/**
@@ -78,26 +81,6 @@ implements Serializable
 	{
 		this.x = x;
 		this.y = y;
-	}
-
-	/**
-	 * Get X-coordinate of vector.
-	 *
-	 * @return X-coordinate of vector.
-	 */
-	public double getX()
-	{
-		return x;
-	}
-
-	/**
-	 * Get Y-coordinate of vector.
-	 *
-	 * @return Y-coordinate of vector.
-	 */
-	public double getY()
-	{
-		return y;
 	}
 
 	/**

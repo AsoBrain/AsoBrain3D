@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -39,17 +40,23 @@ public class PlanarUVMap
 	 * Scale applied to model coordinates when calculating the texture
 	 * U-coordinates.
 	 */
+	@Getter
+	@Setter
 	private float scaleU;
 
 	/**
 	 * Scale applied to model coordinates when calculating the texture
 	 * V-coordinates.
 	 */
+	@Getter
+	@Setter
 	private float scaleV;
 
 	/**
 	 * Transforms plane coordinates to model coordinates in model units.
 	 */
+	@Getter
+	@Setter
 	private Matrix3D plane2wcs;
 
 	/**
@@ -117,68 +124,6 @@ public class PlanarUVMap
 	{
 		this.scaleU = scaleU;
 		this.scaleV = scaleV;
-		this.plane2wcs = plane2wcs;
-	}
-
-	/**
-	 * Returns the scale of the UV-map in the U-direction.
-	 *
-	 * @return  Scale of the UV-map in the U-direction.
-	 */
-	public float getScaleU()
-	{
-		return scaleU;
-	}
-
-	/**
-	 * Sets the scale of the UV-map in the U-direction.
-	 *
-	 * @param   scaleU  Scale of the UV-map in the U-direction.
-	 */
-	public void setScaleU( float scaleU )
-	{
-		this.scaleU = scaleU;
-	}
-
-	/**
-	 * Returns the scale of the UV-map in the V-direction.
-	 *
-	 * @return  Scale of the UV-map in the V-direction.
-	 */
-	public float getScaleV()
-	{
-		return scaleV;
-	}
-
-	/**
-	 * Sets the scale of the UV-map in the V-direction.
-	 *
-	 * @param   scaleV  Scale of the UV-map in the V-direction.
-	 */
-	public void setScaleV( float scaleV )
-	{
-		this.scaleV = scaleV;
-	}
-
-	/**
-	 * Returns the matrix that transforms plane coordinates to model
-	 * coordinates. No scaling is performed by the matrix.
-	 *
-	 * @return  Plane to world coordinate transformation matrix.
-	 */
-	public Matrix3D getPlane2wcs()
-	{
-		return plane2wcs;
-	}
-
-	/**
-	 * Sets the matrix that transforms plane coordinates to model coordinates.
-	 * No scaling is performed by the matrix.
-	 *
-	 * @param   plane2wcs   Plane to world coordinate transformation matrix.
-	 */
-	public void setPlane2wcs( Matrix3D plane2wcs )
-	{
 		this.plane2wcs = plane2wcs;
 	}
 

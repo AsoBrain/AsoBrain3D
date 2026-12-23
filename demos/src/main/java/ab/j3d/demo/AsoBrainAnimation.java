@@ -18,6 +18,7 @@
  */
 package ab.j3d.demo;
 
+import lombok.*;
 import java.awt.*;
 
 import ab.j3d.*;
@@ -206,6 +207,8 @@ public class AsoBrainAnimation
 		/**
 		 * {@link Alpha} used for light intensity.
 		 */
+		@Getter
+		@Setter
 		Alpha intensityAlpha;
 
 
@@ -213,26 +216,6 @@ public class AsoBrainAnimation
 		{
 			super( direction, spreadAngle );
 			this.intensityAlpha = intensityAlpha;
-		}
-
-		/**
-		 * Get alpha to use for light intensity.
-		 *
-		 * @return  Alpha to use for light intensity.
-		 */
-		public Alpha getIntensityAlpha()
-		{
-			return intensityAlpha;
-		}
-
-		/**
-		 * Set alpha to use for light intensity.
-		 *
-		 * @param   alpha   Alpha to use for light intensity.
-		 */
-		public void setIntensityAlpha( Alpha alpha )
-		{
-			intensityAlpha = alpha;
 		}
 
 		/**

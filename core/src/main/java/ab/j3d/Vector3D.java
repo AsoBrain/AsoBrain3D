@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.text.*;
 import java.util.*;
@@ -70,6 +71,7 @@ extends Vector2D
 	/**
 	 * Z component of 3D vector.
 	 */
+	@Getter
 	public final double z;
 
 	/**
@@ -81,16 +83,6 @@ extends Vector2D
 	{
 		super( nx, ny );
 		z = nz;
-	}
-
-	/**
-	 * Get Z component of this vector.
-	 *
-	 * @return Z component of this vector.
-	 */
-	public double getZ()
-	{
-		return z;
 	}
 
 	/**

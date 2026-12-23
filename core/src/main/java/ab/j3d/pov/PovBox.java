@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -49,11 +50,15 @@ public class PovBox
 	/**
 	 * Lower left front corner of box.
 	 */
+	@Getter
+	@Setter
 	private PovVector p1;
 
 	/**
 	 * Upper right back corner of box.
 	 */
+	@Getter
+	@Setter
 	private PovVector p2;
 
 	/**
@@ -74,46 +79,6 @@ public class PovBox
 		super( name , texture );
 
 		this.p1 = p1;
-		this.p2 = p2;
-	}
-
-	/**
-	 * Get lower-left-front corner of box.
-	 *
-	 * @return  Lower-left-front corner of box.
-	 */
-	public PovVector getP1()
-	{
-		return p1;
-	}
-
-	/**
-	 * Set lower-left-front corner of box.
-	 *
-	 * @param   p1  Lower-left-front corner of box.
-	 */
-	public void setP1( PovVector p1 )
-	{
-		this.p1 = p1;
-	}
-
-	/**
-	 * Get upper-right-back corner of box.
-	 *
-	 * @return  Upper-right-back corner of box.
-	 */
-	public PovVector getP2()
-	{
-		return p2;
-	}
-
-	/**
-	 * Set upper-right-back corner of box.
-	 *
-	 * @param   p2  Upper-right-back corner of box.
-	 */
-	public void setP2( PovVector p2 )
-	{
 		this.p2 = p2;
 	}
 

@@ -18,6 +18,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -156,6 +157,8 @@ public class ObjLoader
 	/**
 	 * If set, skip loading MTL files.
 	 */
+	@Getter
+	@Setter
 	private boolean skipMtl = false;
 
 	/**
@@ -777,28 +780,6 @@ public class ObjLoader
 	public Map<String, Appearance> getMaterials()
 	{
 		return Collections.unmodifiableMap( materials );
-	}
-
-	/**
-	 * Get whether MTL files are skipped.
-	 *
-	 * @return  {@code true} if MTL files are skipped (not loaded);
-	 *          {@code false} if MTL files are loaded (default).
-	 */
-	public boolean isSkipMtl()
-	{
-		return skipMtl;
-	}
-
-	/**
-	 * Set whether MTL files are skipped.
-	 *
-	 * @param   skipMtl     {@code true} to skip MTL files (not loaded);
-	 *                      {@code false} to load MTL files (default).
-	 */
-	public void setSkipMtl( boolean skipMtl )
-	{
-		this.skipMtl = skipMtl;
 	}
 
 	/**

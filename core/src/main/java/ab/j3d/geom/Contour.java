@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -141,6 +142,11 @@ public class Contour
 		}
 	}
 
+	/**
+	 * Get {@link ShapeClass} of this contour.
+	 *
+	 */
+	@Getter
 	final ShapeClass shapeClass;
 
 	/**
@@ -152,16 +158,6 @@ public class Contour
 	{
 		this.shapeClass = shapeClass;
 		this.points = points;
-	}
-
-	/**
-	 * Get {@link ShapeClass} of this contour.
-	 *
-	 * @return  {@link ShapeClass} of this contour.
-	 */
-	public ShapeClass getShapeClass()
-	{
-		return shapeClass;
 	}
 
 	/**
@@ -232,6 +228,8 @@ public class Contour
 		/**
 		 * Angle between the two segments connected by this point.
 		 */
+		@Getter
+		@Setter
 		double angle;
 
 		public Point( double x, double y )
@@ -239,28 +237,5 @@ public class Contour
 			super( x, y );
 		}
 
-		/**
-		 * Get angle in radians between the two segments connected by this
-		 * point.
-		 *
-		 * @return  Angle in radians between the two segments connected by this
-		 *          point.
-		 */
-		public double getAngle()
-		{
-			return angle;
-		}
-
-		/**
-		 * Set angle in radians between the two segments connected by this
-		 * point.
-		 *
-		 * @return  Angle in radians between the two segments connected by this
-		 *          point.
-		 */
-		public void setAngle( double angle )
-		{
-			this.angle = angle;
-		}
 	}
 }

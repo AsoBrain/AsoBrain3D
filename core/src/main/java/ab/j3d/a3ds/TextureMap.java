@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.*;
 
 /**
@@ -32,22 +33,17 @@ import java.io.*;
 public class TextureMap extends DataChunk
 {
 	private int amount;
+	/**
+	 * Peturns the path to the texture image.
+	 *
+	 */
+	@Getter
 	private String path;
 	private int options;
 	private float blur;
 	public TextureMap( int id )
 	{
 		super( id );
-	}
-
-	/**
-	 * Peturns the path to the texture image.
-	 *
-	 * @return  Texture image path.
-	 */
-	public String getPath()
-	{
-		return path;
 	}
 
 	/**

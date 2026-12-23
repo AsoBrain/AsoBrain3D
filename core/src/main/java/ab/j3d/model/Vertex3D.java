@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -56,6 +57,7 @@ public class Vertex3D
 	/**
 	 * Vertex normal ({@code null} if undetermined).
 	 */
+	@Setter
 	@Nullable Vector3D normal;
 
 	public Vertex3D( Vector3D point, int vertexCoordinateIndex, float colorMapU, float colorMapV )
@@ -101,16 +103,6 @@ public class Vertex3D
 	public @Nullable Vector3D getNormal()
 	{
 		return normal;
-	}
-
-	/**
-	 * Set vertex normal.
-	 *
-	 * @param   normal  Vertex normal.
-	*/
-	public void setNormal( @Nullable Vector3D normal )
-	{
-		this.normal = normal;
 	}
 
 	@Override

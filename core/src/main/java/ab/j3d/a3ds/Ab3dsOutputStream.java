@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.IOException;
 import java.io.OutputStream;
 
@@ -39,22 +40,13 @@ public class Ab3dsOutputStream
 	/**
 	 * Current file pointer.
 	 */
+	@Getter
 	private long pointer;
 
 	public Ab3dsOutputStream( OutputStream os )
 	{
 		this.os = os;
 		pointer = 0;
-	}
-
-	/**
-	 * Gets the current filepointer of the stream.
-	 *
-	 * @return  Current position in the file.
-	 */
-	public long getPointer()
-	{
-		return pointer;
 	}
 
 	/**

@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import java.io.*;
 
 /**
@@ -40,21 +41,25 @@ public class Color4f
 	/**
 	 * Red component (0.0 - 1.0).
 	 */
+	@Getter
 	private final float red;
 
 	/**
 	 * Green component (0.0 - 1.0).
 	 */
+	@Getter
 	private final float green;
 
 	/**
 	 * Blue component (0.0 - 1.0).
 	 */
+	@Getter
 	private final float blue;
 
 	/**
 	 * Alpha value (0.0 - 1.0 = transparent - opaque).
 	 */
+	@Getter
 	private final float alpha;
 
 	/**
@@ -114,16 +119,6 @@ public class Color4f
 		this( (float)red / 255.0f, (float)green / 255.0f, (float)blue / 255.0f, (float)alpha / 255.0f );
 	}
 
-	/**
-	 * Get red component.
-	 *
-	 * @return  Red component (0.0 - 1.0).
-	 */
-	public float getRed()
-	{
-		return red;
-	}
-
 	public float getRedFloat()
 	{
 		return getRed();
@@ -132,16 +127,6 @@ public class Color4f
 	public int getRedInt()
 	{
 		return Math.round( getRed() * 255.0f );
-	}
-
-	/**
-	 * Get green component.
-	 *
-	 * @return  Green component (0.0 - 1.0).
-	 */
-	public float getGreen()
-	{
-		return green;
 	}
 
 	public float getGreenFloat()
@@ -154,16 +139,6 @@ public class Color4f
 		return Math.round( getGreen() * 255.0f );
 	}
 
-	/**
-	 * Get blue component.
-	 *
-	 * @return  Blue component (0.0 - 1.0).
-	 */
-	public float getBlue()
-	{
-		return blue;
-	}
-
 	public float getBlueFloat()
 	{
 		return getBlue();
@@ -172,16 +147,6 @@ public class Color4f
 	public int getBlueInt()
 	{
 		return Math.round( getBlue() * 255.0f );
-	}
-
-	/**
-	 * Get alpha value.
-	 *
-	 * @return  Alpha value (0.0 - 1.0 = transparent - opaque).
-	 */
-	public float getAlpha()
-	{
-		return alpha;
 	}
 
 	public float getAlphaFloat()

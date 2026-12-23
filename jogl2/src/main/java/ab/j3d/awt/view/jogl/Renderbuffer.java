@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
 
@@ -28,6 +29,7 @@ import com.jogamp.opengl.glu.*;
  */
 public class Renderbuffer
 {
+	@Getter
 	private final int renderbuffer;
 
 	public Renderbuffer()
@@ -36,11 +38,6 @@ public class Renderbuffer
 		int[] renderbuffers = new int[ 1 ];
 		gl.glGenRenderbuffers( 1, renderbuffers, 0 );
 		renderbuffer = renderbuffers[ 0 ];
-	}
-
-	public int getRenderbuffer()
-	{
-		return renderbuffer;
 	}
 
 	public void bind()

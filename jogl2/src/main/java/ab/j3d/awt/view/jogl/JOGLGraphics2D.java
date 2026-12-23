@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.font.*;
@@ -55,38 +56,53 @@ public class JOGLGraphics2D
 	/**
 	 * Current clip shape.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Shape clip = null;
 
 	/**
 	 * Current transform.
 	 */
+	@Getter
+	@Setter
 	private AffineTransform transform = new AffineTransform();
 
 	/**
 	 * Current background.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Color background = null;
 
 	/**
 	 * Current paint.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Paint paint = null;
 
 	/**
 	 * Current stroke.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Stroke stroke = null;
 
 	/**
 	 * Current composite.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Composite composite = null;
 
 	/**
 	 * Current font.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Font font = null;
 
+	@Getter
 	private final RenderingHints renderingHints = new RenderingHints( Collections.<RenderingHints.Key,Object>emptyMap() );
 
 	/**
@@ -265,12 +281,6 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public RenderingHints getRenderingHints()
-	{
-		return renderingHints;
-	}
-
-	@Override
 	public void addRenderingHints( Map<?,?> hints )
 	{
 		renderingHints.putAll( hints );
@@ -296,18 +306,6 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Color getBackground()
-	{
-		return background;
-	}
-
-	@Override
-	public void setBackground( Color color )
-	{
-		background = color;
-	}
-
-	@Override
 	public @Nullable Color getColor()
 	{
 		Paint p = getPaint();
@@ -321,30 +319,6 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Paint getPaint()
-	{
-		return paint;
-	}
-
-	@Override
-	public void setPaint( Paint paint )
-	{
-		this.paint = paint;
-	}
-
-	@Override
-	public Stroke getStroke()
-	{
-		return stroke;
-	}
-
-	@Override
-	public void setStroke( Stroke stroke )
-	{
-		this.stroke = stroke;
-	}
-
-	@Override
 	public void setPaintMode()
 	{
 		notImplemented();
@@ -354,18 +328,6 @@ public class JOGLGraphics2D
 	public void setXORMode( Color color )
 	{
 		notImplemented();
-	}
-
-	@Override
-	public Shape getClip()
-	{
-		return clip;
-	}
-
-	@Override
-	public void setClip( Shape clip )
-	{
-		this.clip = clip;
 	}
 
 	@Override
@@ -404,18 +366,6 @@ public class JOGLGraphics2D
 	public void setClip( int x , int y , int width , int height )
 	{
 		setClip( new Rectangle2D.Float( (float)x , (float)y , (float)width , (float)height ) );
-	}
-
-	@Override
-	public AffineTransform getTransform()
-	{
-		return transform;
-	}
-
-	@Override
-	public void setTransform( AffineTransform transform )
-	{
-		this.transform = transform;
 	}
 
 	@Override
@@ -605,30 +555,6 @@ public class JOGLGraphics2D
 		}
 
 		glEnd2D();
-	}
-
-	@Override
-	public Composite getComposite()
-	{
-		return composite;
-	}
-
-	@Override
-	public void setComposite( Composite composite )
-	{
-		this.composite = composite;
-	}
-
-	@Override
-	public Font getFont()
-	{
-		return font;
-	}
-
-	@Override
-	public void setFont( Font font )
-	{
-		this.font = font;
 	}
 
 	@Override

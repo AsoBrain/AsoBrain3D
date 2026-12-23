@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 /**
@@ -46,6 +47,7 @@ public class ContentNodeUpdateEvent
 	 */
 	public static final int CONTENT_UPDATED = 2;
 
+	@Getter
 	private final int id;
 
 	/**
@@ -59,8 +61,4 @@ public class ContentNodeUpdateEvent
 		this.id = id;
 	}
 
-	public int getId()
-	{
-		return id;
-	}
 }

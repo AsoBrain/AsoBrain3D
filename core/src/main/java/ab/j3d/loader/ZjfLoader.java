@@ -18,6 +18,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -819,6 +820,7 @@ public class ZjfLoader
 	{
 		private int alpha;
 		private Color4f color;
+		@Getter
 		private String name;
 		private List<Vector3D> vertexCoordinates = new ArrayList<>();
 		private String mid;
@@ -828,10 +830,6 @@ public class ZjfLoader
 		private List<Integer> softPoints;
 		private List<Thread> threads = new ArrayList<>();
 
-		public String getName()
-		{
-			return name;
-		}
 	}
 
 	private static class Triangle

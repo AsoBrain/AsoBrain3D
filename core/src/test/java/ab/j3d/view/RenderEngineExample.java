@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -40,6 +41,7 @@ import ab.j3d.view.control.planar.*;
  */
 public abstract class RenderEngineExample
 {
+	@Getter( AccessLevel.PROTECTED )
 	private final TextureLibrary textureLibrary;
 
 	/**
@@ -48,11 +50,6 @@ public abstract class RenderEngineExample
 	protected RenderEngineExample()
 	{
 		textureLibrary = new ClassLoaderTextureLibrary( getClass().getClassLoader() );
-	}
-
-	protected TextureLibrary getTextureLibrary()
-	{
-		return textureLibrary;
 	}
 
 	/**
@@ -342,21 +339,12 @@ public abstract class RenderEngineExample
 	private static class TextOverlay
 	implements ViewOverlay
 	{
+		@Setter
 		private @Nullable String text;
 
 		private TextOverlay()
 		{
 			text = null;
-		}
-
-		/**
-		 * Set text.
-		 *
-		 * @param text Text to paint.
-		 */
-		public void setText( String text )
-		{
-			this.text = text;
 		}
 
 		public void addView( View3D view )

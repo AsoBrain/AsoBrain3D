@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -56,6 +57,8 @@ public class PovLight
 	 * cone of light that is bright in the center and falls of to darkness in a
 	 * soft fringe effect at the edge.
 	 */
+	@Getter
+	@Setter
 	private boolean spotlight;
 
 	/**
@@ -64,6 +67,8 @@ public class PovLight
 	 * the spotlight to the 'pointAt' coordinate forms the center line of the
 	 * cone of light.
 	 */
+	@Getter
+	@Setter
 	private PovVector pointAt;
 
 	/**
@@ -72,6 +77,8 @@ public class PovLight
 	 * float value you specify is the angle, in degrees, between the edge of the
 	 * cone and center line.
 	 */
+	@Getter
+	@Setter
 	private double fallOff;
 
 	/**
@@ -83,6 +90,8 @@ public class PovLight
 	 * intensity. The light between the inner and outer cones tapers off to
 	 * zero.
 	 */
+	@Getter
+	@Setter
 	private double radius;
 
 	/**
@@ -95,6 +104,7 @@ public class PovLight
 	 * and the edges sharper. Higher values will dim the spotlight, making the
 	 * spot tighter and the edges softer. Values from 0 to 100 are acceptable.
 	 */
+	@Getter
 	private double tightness;
 
 	/**
@@ -103,6 +113,8 @@ public class PovLight
 	 * banding that may occur. The jittering is completely random from render to
 	 * render and should not be used when generating animations.
 	 */
+	@Getter
+	@Setter
 	private boolean jitter;
 
 	/**
@@ -114,6 +126,8 @@ public class PovLight
 	 * Parallel lights are useful for simulating very distant light sources,
 	 * such as sunlight. As the name suggests, it makes the light rays parallel.
 	 */
+	@Getter
+	@Setter
 	private boolean parallel;
 
 	/**
@@ -139,11 +153,13 @@ public class PovLight
 	/**
 	 * Distance at which the light reaches its specified intensity.
 	 */
+	@Getter
 	private double fadeDistance = 0.0;
 
 	/**
 	 * Indicates the falloff rate of the light.
 	 */
+	@Getter
 	private int fadePower = FADE_NONE;
 
 	/**
@@ -197,151 +213,6 @@ public class PovLight
 	}
 
 	/**
-	 * Returns whether the positions of point lights that make up an area light
-	 * are randomly jittered to eliminate any shadow banding that may occur.
-
-	 * @return  <code>true</code> if jittering is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isJitter()
-	{
-		return jitter;
-	}
-
-	/**
-	 * Sets whether the positions of point lights that make up an area light are
-	 * randomly jittered to eliminate any shadow banding that may occur. The
-	 * jittering is completely random from render to render and should not be
-	 * used when generating animations.
-
-	 * @param   jitter  <code>true</code> to enabled jittering;
-	 *                  <code>false</code> otherwise.
-	 */
-	public void setJitter( boolean jitter )
-	{
-		this.jitter = jitter;
-	}
-
-	/**
-	 * Returns whether the light is a spotlight, i.e. a light which casts a cone
-	 * of light that is bright in the center and falls of to darkness in a soft
-	 * fringe effect at the edge.
-	 *
-	 * @return  <code>true</code> if the light is a spotlight;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isSpotlight()
-	{
-		return spotlight;
-	}
-
-	/**
-	 * Sets whether the light is a spotlight, i.e. a light which casts a cone of
-	 * light that is bright in the center and falls of to darkness in a soft
-	 * fringe effect at the edge.
-	 *
-	 * @param   spotlight   <code>true</code> to make the light a spotlight;
-	 *                      <code>false</code> otherwise.
-	 */
-	public void setSpotlight( boolean spotlight )
-	{
-		this.spotlight = spotlight;
-	}
-
-	/**
-	 * Returns the 3D coordinate that the spotlight or parallel light points at.
-	 * For spotlights, a line from the location of the spotlight to the
-	 * 'pointAt' coordinate forms the center line of the cone of light.
-	 *
-	 * @return  Coordinate that the light points at.
-	 */
-	public PovVector getPointAt()
-	{
-		return pointAt;
-	}
-
-	/**
-	 * Sets the 3D coordinate that the spotlight or parallel light points at.
-	 * For spotlights, a line from the location of the spotlight to the
-	 * 'pointAt' coordinate forms the center line of the cone of light.
-	 *
-	 * @param   pointAt     Coordinate to point at.
-	 */
-	public void setPointAt( PovVector pointAt )
-	{
-		this.pointAt = pointAt;
-	}
-
-	/**
-	 * Returns the overall size of the cone of light. This is the point where
-	 * the light falls off to zero intensity. The float value you specify is the
-	 * angle, in degrees, between the edge of the cone and center line.
-	 *
-	 * @return  Angle between the edge of the cone and the center line of the
-	 *          spotlight, in degrees.
-	 */
-	public double getFallOff()
-	{
-		return fallOff;
-	}
-
-	/**
-	 * Sets the overall size of the cone of light. This is the point where
-	 * the light falls off to zero intensity. The float value you specify is the
-	 * angle, in degrees, between the edge of the cone and center line.
-	 *
-	 * @param   fallOff     Angle between the edge of the cone and the center
-	 *                      line of the spotlight, in degrees.
-	 */
-	public void setFallOff( double fallOff )
-	{
-		this.fallOff = fallOff;
-	}
-
-	/**
-	 * Returns the size of the "hot-spot" at the center of the cone of light.
-	 * The "hot-spot" is a brighter cone of light inside the spotlight cone and
-	 * has the same center line. The radius value specifies the angle, in
-	 * degrees, between the edge of this bright, inner cone and the center line.
-	 * The light inside the inner cone is of uniform intensity. The light
-	 * between the inner and outer cones tapers off to zero.
-	 *
-	 * @return  Angle between the bright inner cone and the center line of the
-	 *          spotlight, in degrees.
-	 */
-	public double getRadius()
-	{
-		return radius;
-	}
-
-	/**
-	 * Returns the size of the "hot-spot" at the center of the cone of light.
-	 * The "hot-spot" is a brighter cone of light inside the spotlight cone and
-	 * has the same center line. The radius value specifies the angle, in
-	 * degrees, between the edge of this bright, inner cone and the center line.
-	 * The light inside the inner cone is of uniform intensity. The light
-	 * between the inner and outer cones tapers off to zero.
-	 *
-	 * @param   radius  Angle between the bright inner cone and the center line
-	 *                  of the spotlight, in degrees.
-	 */
-	public void setRadius( double radius )
-	{
-		this.radius = radius;
-	}
-
-	/**
-	 * Returns the the tightness of a spotlight, which specifies an additional
-	 * exponential softening of the edges.
-	 *
-	 * @return  Tightness of the spotlight.
-	 */
-	public double getTightness()
-	{
-		return tightness;
-	}
-
-	/**
 	 * Sets the the tightness of a spotlight, which specifies an additional
 	 * exponential softening of the edges. If the light isn't a spotlight, this
 	 * parameter has no effect.
@@ -366,32 +237,6 @@ public class PovLight
 			throw new IllegalArgumentException( "tightness" );
 
 		this.tightness = tightness;
-	}
-
-	/**
-	 * Returns whether the light is a parallel light. Parallel lights are useful
-	 * for simulating very distant light sources, such as sunlight. As the name
-	 * suggests, it makes the light rays parallel.
-	 *
-	 * @return  <code>true</code> if the light emits parallel light rays;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isParallel()
-	{
-		return parallel;
-	}
-
-	/**
-	 * Sets whether the light is a parallel light. Parallel lights are useful
-	 * for simulating very distant light sources, such as sunlight. As the name
-	 * suggests, it makes the light rays parallel.
-	 *
-	 * @param   parallel    <code>true</code> to make the light rays parallel;
-	 *                      <code>false</code> otherwise.
-	 */
-	public void setParallel( boolean parallel )
-	{
-		this.parallel = parallel;
 	}
 
 	public void write( PovWriter out )
@@ -498,16 +343,6 @@ public class PovLight
 	}
 
 	/**
-	 * Returns the distance at which the light reaches its specified intensity.
-	 *
-	 * @return  Distance of 100% light intensity.
-	 */
-	public double getFadeDistance()
-	{
-		return fadeDistance;
-	}
-
-	/**
 	 * Sets the distance at which the light reaches its specified intensity.
 	 *
 	 * @param   fadeDistance    Distance of 100% light intensity.
@@ -521,17 +356,6 @@ public class PovLight
 			throw new IllegalArgumentException( "fadeDistance" );
 		}
 		this.fadeDistance = fadeDistance;
-	}
-
-	/**
-	 * Indicates the fall-off rate of the light.
-	 *
-	 * @return  One of: {@link #FADE_NONE}, {@link #FADE_LINEAR},
-	 *          {@link #FADE_QUADRATIC}.
-	 */
-	public int getFadePower()
-	{
-		return fadePower;
 	}
 
 	/**

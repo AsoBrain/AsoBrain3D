@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -45,36 +46,43 @@ public class Face3DIntersection
 	/**
 	 * ID of intersected object.
 	 */
+	@Getter
 	private final Object objectID;
 
 	/**
 	 * Transforms {@link Object3D} to world coordinates.
 	 */
+	@Getter
 	private final Matrix3D object2world;
 
 	/**
 	 * Object that was tested.
 	 */
+	@Getter
 	private final Object3D object;
 
 	/**
 	 * Path in scene graph to <code>object</code>.
 	 */
+	@Getter
 	private final Node3DPath path;
 
 	/**
 	 * Intersected face.
 	 */
+	@Getter
 	private final Face3D face;
 
 	/**
 	 * Intersection point in world coordinates.
 	 */
+	@Getter
 	private final Vector3D intersectionPoint;
 
 	/**
 	 * Ray that intersected the face.
 	 */
+	@Getter
 	private final Ray3D ray;
 
 	/**
@@ -171,74 +179,4 @@ public class Face3DIntersection
 		return result;
 	}
 
-	/**
-	 * Get path in scene graph to <code>object</code>.
-	 *
-	 * @return  Path in scene graph to <code>object</code>.
-	 */
-	public Node3DPath getPath()
-	{
-		return path;
-	}
-
-	/**
-	 * Get the face that was intersected.
-	 *
-	 * @return  Face that was intersected.
-	 */
-	public Face3D getFace()
-	{
-		return face;
-	}
-
-	/**
-	 * Get intersection point in world coordinates.
-	 *
-	 * @return  Intersection point in world coordinates.
-	 */
-	public Vector3D getIntersectionPoint()
-	{
-		return intersectionPoint;
-	}
-
-	/**
-	 * Get the {@link Object3D} that was intersected.
-	 *
-	 * @return  {@link Object3D} that was intersected.
-	 */
-	public Object3D getObject()
-	{
-		return object;
-	}
-
-	/**
-	 * Get transformation matrix from the {@link Object3D} that was intersected with.
-	 * This matrix transforms {@link Object3D} to world coordinates.
-	 *
-	 * @return  Transformation matrix from {@link Object3D} to world coordinates.
-	 */
-	public Matrix3D getObject2world()
-	{
-		return object2world;
-	}
-
-	/**
-	 * Returns the ID of the intersected object.
-	 *
-	 * @return  ID of the intersected object.
-	 */
-	public Object getObjectID()
-	{
-		return objectID;
-	}
-
-	/**
-	 * Get ray that intersected the face.
-	 *
-	 * @return  {@link Ray3D} that intersected the face.
-	 */
-	public Ray3D getRay()
-	{
-		return ray;
-	}
 }

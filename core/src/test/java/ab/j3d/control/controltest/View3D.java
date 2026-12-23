@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest;
 
+import lombok.*;
 import java.awt.*;
 
 import ab.j3d.*;
@@ -80,6 +81,7 @@ public class View3D
 	/**
 	 * The {@link Component} that displays the 3d scene.
 	 */
+	@Getter
 	private final Component component;
 
 	/**
@@ -106,16 +108,6 @@ public class View3D
 
 		setProjection( perspective );
 		setViewType( viewType );
-	}
-
-	/**
-	 * The {@link Component} that holds the 3d view.
-	 *
-	 * @return  The {@link Component} that holds the 3d view.
-	 */
-	public Component getComponent()
-	{
-		return component;
 	}
 
 	/**

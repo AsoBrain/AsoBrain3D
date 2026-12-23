@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import static ab.j3d.MathTools.*;
 
 /**
@@ -30,21 +31,29 @@ public class HSL
 	/**
 	 * Hue, in degrees.
 	 */
+	@Getter
+	@Setter
 	private float hue;
 
 	/**
 	 * Saturation, between 0 and 1.
 	 */
+	@Getter
+	@Setter
 	private float saturation;
 
 	/**
 	 * Lightness, between 0 and 1.
 	 */
+	@Getter
+	@Setter
 	private float lightness;
 
 	/**
 	 * Alpha, between 0 and 1.
 	 */
+	@Getter
+	@Setter
 	private float alpha;
 
 	/**
@@ -73,46 +82,6 @@ public class HSL
 		this.saturation = (float)clamp( saturation, 0, 1 );
 		this.lightness = (float)clamp( lightness, 0, 1 );
 		this.alpha = (float)clamp( alpha, 0, 1 );
-	}
-
-	public float getHue()
-	{
-		return hue;
-	}
-
-	public void setHue( float hue )
-	{
-		this.hue = hue;
-	}
-
-	public float getSaturation()
-	{
-		return saturation;
-	}
-
-	public void setSaturation( float saturation )
-	{
-		this.saturation = saturation;
-	}
-
-	public float getLightness()
-	{
-		return lightness;
-	}
-
-	public void setLightness( float lightness )
-	{
-		this.lightness = lightness;
-	}
-
-	public float getAlpha()
-	{
-		return alpha;
-	}
-
-	public void setAlpha( float alpha )
-	{
-		this.alpha = alpha;
 	}
 
 	/**

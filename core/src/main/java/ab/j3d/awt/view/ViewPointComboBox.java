@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -278,16 +279,19 @@ extends JComboBox
 	 */
 	public static class ViewPoint
 	{
+		@Getter
 		final String name;
 
 		/**
 		 * Transform for view point.
 		 */
+		@Getter
 		final Matrix3D scene2view;
 
 		/**
 		 * View point is for perspective projection.
 		 */
+		@Getter
 		final boolean perspective;
 
 		/**
@@ -307,32 +311,6 @@ extends JComboBox
 			this.name = name;
 			this.scene2view = scene2view;
 			this.perspective = perspective;
-		}
-
-		public String getName()
-		{
-			return name;
-		}
-
-		/**
-		 * Get transform for view point.
-		 *
-		 * @return Transform for view point.
-		 */
-		public Matrix3D getScene2view()
-		{
-			return scene2view;
-		}
-
-		/**
-		 * Get whether the view point is for perspective projection.
-		 *
-		 * @return {@code false} if view point is for perspective projection;
-		 * {@code false} if view point is for parallel projection.
-		 */
-		public boolean isPerspective()
-		{
-			return perspective;
 		}
 
 		@Override

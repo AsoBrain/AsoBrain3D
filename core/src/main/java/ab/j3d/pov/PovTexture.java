@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -93,6 +94,7 @@ extends PovObject
 	 * Indicates the texture has been declared, so when used we only have to
 	 * specify reference name.
 	 */
+	@Getter
 	private boolean declared;
 
 	/**
@@ -123,11 +125,13 @@ extends PovObject
 	/**
 	 * Reflection factor parallel to surface normal.
 	 */
+	@Getter
 	private @Nullable PovVector reflectionMin;
 
 	/**
 	 * Reflection factor perpendicular to surface normal.
 	 */
+	@Getter
 	private @Nullable PovVector reflectionMax;
 
 	/**
@@ -144,6 +148,8 @@ extends PovObject
 	 * Specifies the amount of non-filtered light that is transmitted through a
 	 * surface.
 	 */
+	@Getter
+	@Setter
 	private double transmit;
 
 	/**
@@ -503,28 +509,6 @@ extends PovObject
 	}
 
 	/**
-	 * Returns the specular reflection factor at an angle parallel to the surface
-	 * normal.
-	 *
-	 * @return Reflection factor.
-	 */
-	public PovVector getReflectionMin()
-	{
-		return reflectionMin;
-	}
-
-	/**
-	 * Returns the specular reflection factor at angles perpendicular to the
-	 * surface normal.
-	 *
-	 * @return Reflection factor.
-	 */
-	public PovVector getReflectionMax()
-	{
-		return reflectionMax;
-	}
-
-	/**
 	 * Set specular reflection factors.
 	 *
 	 * <p> This value is used to produce mirror-like reflections. For specular
@@ -610,33 +594,6 @@ extends PovObject
 	public final void setFilter( double filter )
 	{
 		this.filter = filter;
-	}
-
-	/**
-	 * Returns the amount of non-filtered light that is transmitted through a
-	 * surface.
-	 *
-	 * @return Amount of non-filtered light that is transmitted through a surface.
-	 */
-	public double getTransmit()
-	{
-		return transmit;
-	}
-
-	/**
-	 * Sets the amount of non-filtered light that is transmitted through a surface.
-	 * Some real-world examples of non-filtered transparency are thin see-through
-	 * cloth, fine mesh netting and dust on a surface. In these examples, all
-	 * frequencies of light are allowed to pass through tiny holes in the surface.
-	 * Although the amount of light passing through is diminished, the color of the
-	 * light passing through is unchanged.
-	 *
-	 * @param transmit Amount of non-filtered light, typically between 0.0 (opaque)
-	 *                 and 1.0 (transparent).
-	 */
-	public void setTransmit( double transmit )
-	{
-		this.transmit = transmit;
 	}
 
 	/**
@@ -746,18 +703,6 @@ extends PovObject
 	public final boolean hasImageMap()
 	{
 		return ( image != null );
-	}
-
-	/**
-	 * Checks if this texture is already declared. If it is declared, it should not
-	 * be added completely when printing, only the reference to the declaration
-	 * should be printed.
-	 *
-	 * @return true if declared.
-	 */
-	public boolean isDeclared()
-	{
-		return declared;
 	}
 
 	/**

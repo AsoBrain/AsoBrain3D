@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -72,11 +73,13 @@ public class SceneUpdateEvent
 	 */
 	private static final long serialVersionUID = -6457043864762971513L;
 
+	@Getter
 	private final int id;
 
 	/**
 	 * Related node.
 	 */
+	@Getter
 	private final ContentNode node;
 
 	public SceneUpdateEvent( Scene scene, int id, @Nullable ContentNode node )
@@ -86,18 +89,4 @@ public class SceneUpdateEvent
 		this.node = node;
 	}
 
-	public int getId()
-	{
-		return id;
-	}
-
-	/**
-	 * Get related node.
-	 *
-	 * @return  Related node.
-	 */
-	public ContentNode getNode()
-	{
-		return node;
-	}
 }

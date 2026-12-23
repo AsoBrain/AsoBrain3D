@@ -21,6 +21,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.*;
 
 import org.jspecify.annotations.*;
@@ -38,13 +39,18 @@ public class BoxEdge
 	/**
 	 * Delegate that handles actions performed on the edge.
 	 */
+	@Getter
+	@Setter
 	private @Nullable BoxControlDelegate listener;
 
+	@Setter
 	private @Nullable Color color;
 
 	/**
 	 * Width of the edge, in scene units.
 	 */
+	@Getter
+	@Setter
 	private double width;
 
 	public BoxEdge()
@@ -55,26 +61,6 @@ public class BoxEdge
 	}
 
 	/**
-	 * Returns the delegate that handles actions performed on the edge.
-	 *
-	 * @return  Delegate for this edge.
-	 */
-	public BoxControlDelegate getListener()
-	{
-		return listener;
-	}
-
-	/**
-	 * Sets the delegate that handles actions performed on the edge.
-	 *
-	 * @param   listener    Delegate to be set.
-	 */
-	public void setListener( BoxControlDelegate listener )
-	{
-		this.listener = listener;
-	}
-
-	/**
 	 * Returns the color of the edge.
 	 *
 	 * @return  Edge color; <code>null</code> for invisible.
@@ -82,26 +68,6 @@ public class BoxEdge
 	public @Nullable Color getColor()
 	{
 		return color;
-	}
-
-	public void setColor( @Nullable Color color )
-	{
-		this.color = color;
-	}
-
-	/**
-	 * Returns the width of the edge.
-	 *
-	 * @return  Edge width, in scene units.
-	 */
-	public double getWidth()
-	{
-		return width;
-	}
-
-	public void setWidth( double width )
-	{
-		this.width = width;
 	}
 
 	/**

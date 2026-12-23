@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -34,6 +35,8 @@ public class Transform3D
 	/**
 	 * Transformation matrix.
 	 */
+	@Getter
+	@Setter
 	private Matrix3D transform = Matrix3D.IDENTITY;
 
 	public Transform3D()
@@ -60,26 +63,6 @@ public class Transform3D
 	{
 		this( transform );
 		addChildren( children );
-	}
-
-	/**
-	 * Get transformation matrix.
-	 *
-	 * @return  Transformation matrix.
-	 */
-	public Matrix3D getTransform()
-	{
-		return transform;
-	}
-
-	/**
-	 * Set transformation matrix.
-	 *
-	 * @param   transform   Transformation matrix.
-	 */
-	public void setTransform( Matrix3D transform )
-	{
-		this.transform = transform;
 	}
 
 	@Override

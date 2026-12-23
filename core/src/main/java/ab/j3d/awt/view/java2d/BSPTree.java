@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -44,9 +45,12 @@ public class BSPTree
 {
 	private class BSPTreeNode
 	{
+		@Getter
 		private @Nullable RenderedPolygon       partitionPlane;
 		private List<RenderedPolygon> nodePolygons;
+		@Getter
 		private @Nullable BSPTreeNode           front;
+		@Getter
 		private @Nullable BSPTreeNode           back;
 
 		private BSPTreeNode()
@@ -79,11 +83,6 @@ public class BSPTree
 			}
 		}
 
-		public RenderedPolygon getPartitionPlane()
-		{
-			return partitionPlane;
-		}
-
 		public void setFront( BSPTreeNode front )
 		{
 			if ( this.front == null )
@@ -94,11 +93,6 @@ public class BSPTree
 			{
 				throw new IllegalStateException( "Front tree node for this node was already set." );
 			}
-		}
-
-		public BSPTreeNode getFront()
-		{
-			return front;
 		}
 
 		public void setBack( BSPTreeNode back )
@@ -113,10 +107,6 @@ public class BSPTree
 			}
 		}
 
-		public BSPTreeNode getBack()
-		{
-			return back;
-		}
 	}
 
 	/**

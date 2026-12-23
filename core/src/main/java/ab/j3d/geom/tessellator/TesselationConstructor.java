@@ -57,6 +57,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -470,6 +471,7 @@ class TesselationConstructor
 		/**
 		 * Number of triangles that will be in the resulting primitive.
 		 */
+		@Getter
 		private final int triangleCount;
 
 		/**
@@ -518,11 +520,6 @@ class TesselationConstructor
 			startEdge = counterClockwise ? rightEdge : leftEdge;
 			this.triangleCount = triangleCount;
 			this.counterClockwise = counterClockwise;
-		}
-
-		public int getTriangleCount()
-		{
-			return triangleCount;
 		}
 
 		public TriangleFan createPrimitive( HashList<Vector2D> vertexList )
@@ -588,6 +585,7 @@ class TesselationConstructor
 		/**
 		 * Number of triangles that will be in the resulting primitive.
 		 */
+		@Getter
 		private final int triangleCount;
 
 		/**
@@ -673,11 +671,6 @@ class TesselationConstructor
 			this.counterClockwise = counterClockwise;
 			this.startEdge = startEdge;
 			this.triangleCount = triangleCount;
-		}
-
-		public int getTriangleCount()
-		{
-			return triangleCount;
 		}
 
 		public TriangleStrip createPrimitive( HashList<Vector2D> vertexList )

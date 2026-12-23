@@ -20,6 +20,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -74,6 +75,7 @@ public class ControlInputEvent
 	/**
 	 * The original mouse event.
 	 */
+	@Getter
 	private final InputEvent inputEvent;
 
 	/**
@@ -81,6 +83,7 @@ public class ControlInputEvent
 	 * event, this number is increased. This makes it easy to see if for example
 	 * a mouse press and a mouse release event are from the same mouse click.
 	 */
+	@Getter
 	private final int sequenceNumber;
 
 	/**
@@ -91,11 +94,13 @@ public class ControlInputEvent
 	/**
 	 * X coordinate of pointer when drag operation was started.
 	 */
+	@Getter
 	private final int dragStartX;
 
 	/**
 	 * X coordinate of pointer when drag operation was started.
 	 */
+	@Getter
 	private final int dragStartY;
 
 	/**
@@ -173,26 +178,6 @@ public class ControlInputEvent
 	}
 
 	/**
-	 * Get start X coordinate of drag operation (pixels).
-	 *
-	 * @return  Start X coordinate of drag operation (pixels).
-	 */
-	public int getDragStartX()
-	{
-		return dragStartX;
-	}
-
-	/**
-	 * Get start Y coordinate of drag operation (pixels).
-	 *
-	 * @return  Start Y coordinate of drag operation (pixels).
-	 */
-	public int getDragStartY()
-	{
-		return dragStartY;
-	}
-
-	/**
 	 * Returns the value returned by {@link java.awt.AWTEvent#getID()} for the
 	 * encapsulated event.
 	 *
@@ -219,16 +204,6 @@ public class ControlInputEvent
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get input event.
-	 *
-	 * @return  {@link InputEvent} (never <code>null</code>).
-	 */
-	public InputEvent getInputEvent()
-	{
-		return inputEvent;
 	}
 
 	/**
@@ -306,18 +281,6 @@ public class ControlInputEvent
 	public Projector getProjector()
 	{
 		return controlInput.getProjector();
-	}
-
-	/**
-	 * Get sequence number of this event. After each MOUSE_RELEASED event, this
-	 * number is increased. This makes it easy to see if for example a mouse
-	 * press and a mouse release event are from the same mouse click.
-	 *
-	 * @return  The number of this event.
-	 */
-	public int getSequenceNumber()
-	{
-		return sequenceNumber;
 	}
 
 	/**

@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.net.*;
@@ -43,8 +44,18 @@ import ab.j3d.view.*;
  */
 public class AbPovTestModel
 {
+	/**
+	 * Get a reference to the used scene.
+	 *
+	 */
+	@Getter
 	private final Scene scene = new Scene( Scene.MM );
 
+	/**
+	 * Get a reference to the used model.
+	 *
+	 */
+	@Getter
 	private final View3D view;
 
 	public AbPovTestModel()
@@ -73,26 +84,6 @@ public class AbPovTestModel
 		View3D view = new Java2dView( scene, null );
 		view.setCameraControl( new FromToCameraControl( view, viewFrom, viewAt ) );
 		this.view = view;
-	}
-
-	/**
-	 * Get a reference to the used scene.
-	 *
-	 * @return The test scene.
-	 */
-	public Scene getScene()
-	{
-		return scene;
-	}
-
-	/**
-	 * Get a reference to the used model.
-	 *
-	 * @return The test model.
-	 */
-	public View3D getView()
-	{
-		return view;
 	}
 
 	/**

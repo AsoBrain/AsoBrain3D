@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
@@ -32,11 +33,17 @@ import com.jogamp.opengl.*;
 public class JOGLEngine
 	implements RenderEngine
 {
+	/**
+	 * Returns the model's texture cache.
+	 *
+	 */
+	@Getter( AccessLevel.PACKAGE )
 	private final TextureCache textureCache;
 
 	/**
 	 * Configuration settings.
 	 */
+	@Getter
 	private JOGLConfiguration configuration;
 
 	/**
@@ -74,16 +81,6 @@ public class JOGLEngine
 		{
 			sharedDrawable.destroy();
 		}
-	}
-
-	/**
-	 * Returns the configuration settings to be used.
-	 *
-	 * @return  Configuration.
-	 */
-	public JOGLConfiguration getConfiguration()
-	{
-		return configuration;
 	}
 
 	@Override
@@ -134,13 +131,4 @@ public class JOGLEngine
 		return sharedDrawable;
 	}
 
-	/**
-	 * Returns the model's texture cache.
-	 *
-	 * @return  Texture cache.
-	 */
-	TextureCache getTextureCache()
-	{
-		return textureCache;
-	}
 }

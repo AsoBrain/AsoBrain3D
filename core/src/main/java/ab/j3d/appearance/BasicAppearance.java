@@ -18,6 +18,7 @@
  */
 package ab.j3d.appearance;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -38,61 +39,81 @@ public class BasicAppearance
 	 */
 	private final Map<String, Object> properties = new HashMap<>();
 
+	@Setter
 	private @Nullable String name;
 
 	/**
 	 * Red component of ambient reflection color.
 	 */
+	@Getter
+	@Setter
 	private Color4 ambientColor = Color4.BLACK;
 
 	/**
 	 * Red component of diffuse reflection color.
 	 */
+	@Getter
+	@Setter
 	private Color4 diffuseColor = Color4.BLACK;
 
 	/**
 	 * Specular highlight exponent.
 	 */
+	@Getter
+	@Setter
 	private int shininess = 0;
 
 	/**
 	 * Red component of specular highlight color.
 	 */
+	@Getter
+	@Setter
 	private Color4 specularColor = Color4.BLACK;
 
 	/**
 	 * Color map to use.
 	 */
+	@Setter
 	private @Nullable TextureMap colorMap = null;
 
 	/**
 	 * Bump map to use.
 	 */
+	@Setter
 	private @Nullable TextureMap bumpMap = null;
 
 	/**
 	 * Map to use for reflections.
 	 */
+	@Setter
 	private @Nullable CubeMap reflectionMap = null;
 
 	/**
 	 * Reflectivity of the material when viewed parallel to its normal.
 	 */
+	@Getter
+	@Setter
 	private float reflectionMin = 0.0f;
 
 	/**
 	 * Reflectivity of the material when viewed perpendicular to its normal.
 	 */
+	@Getter
+	@Setter
 	private float reflectionMax = 1.0f;
 
 	/**
 	 * Red component of emissive color.
 	 */
+	@Getter
+	@Setter
 	private Color4 emissiveColor = Color4.BLACK;
 
 	/**
 	 * Reflection color/intensity of (specular) reflections.
 	 */
+	@Getter
+	@Setter
 	private Color4 reflectionColor = Color4.WHITE;
 
 	/**
@@ -162,17 +183,6 @@ public class BasicAppearance
 		return name;
 	}
 
-	public void setName( @Nullable String name )
-	{
-		this.name = name;
-	}
-
-	@Override
-	public Color4 getAmbientColor()
-	{
-		return ambientColor;
-	}
-
 	/**
 	 * Set ambient reflection color.
 	 * <p>
@@ -189,28 +199,6 @@ public class BasicAppearance
 	public void setAmbientColor( float red, float green, float blue )
 	{
 		setAmbientColor( new Color4f( red, green, blue ) );
-	}
-
-	/**
-	 * Set ambient reflection color.
-	 * <p>
-	 * This determines the amount of reflected light from ambient sources
-	 * (normally just 1). This value may range from almost 0 for objects
-	 * that absorb most ambient light to near 1 for objects that are highly
-	 * reflective. Typical values range from 0.1 to 0.2 for dull surfaces
-	 * and 0,7 to 0,8 for bright surfaces.
-	 *
-	 * @param   color   Ambient reflection color.
-	 */
-	public void setAmbientColor( Color4 color )
-	{
-		ambientColor = color;
-	}
-
-	@Override
-	public Color4 getDiffuseColor()
-	{
-		return diffuseColor;
 	}
 
 	/**
@@ -233,28 +221,6 @@ public class BasicAppearance
 	}
 
 	/**
-	 * Set diffuse reflection color and opacity.
-	 * <p>
-	 * This determines the amount of reflected light from diffuse sources.
-	 * This value may range from almost 0 for objects that absorb most
-	 * diffuse light to near 1 for objects that are highly reflective.
-	 * Typical values range from 0.1 to 0.2 for dull surfaces and 0.7 to
-	 * 0.8 for bright surfaces.
-	 *
-	 * @param   color   Diffuse reflection color and opacity.
-	 */
-	public void setDiffuseColor( Color4 color )
-	{
-		diffuseColor = color;
-	}
-
-	@Override
-	public Color4 getSpecularColor()
-	{
-		return specularColor;
-	}
-
-	/**
 	 * Set specular reflection color.
 	 * <p>
 	 * Specular reflection is total or near total reflection of incoming
@@ -268,42 +234,6 @@ public class BasicAppearance
 	public void setSpecularColor( float red, float green, float blue )
 	{
 		setSpecularColor( new Color4f( red, green, blue ) );
-	}
-
-	/**
-	 * Set specular reflection color.
-	 * <p>
-	 * Specular reflection is total or near total reflection of incoming
-	 * light in a concentrated region. It can be used to create highlights
-	 * on shiny surfaces.
-	 *
-	 * @param   color   Specular reflection color.
-	 */
-	public void setSpecularColor( Color4 color )
-	{
-		specularColor = color;
-	}
-
-	@Override
-	public int getShininess()
-	{
-		return shininess;
-	}
-
-	/**
-	 * Specular highlight exponent.
-	 *
-	 * @param   shininess   Specular highlight exponent.
-	 */
-	public void setShininess( int shininess )
-	{
-		this.shininess = shininess;
-	}
-
-	@Override
-	public Color4 getEmissiveColor()
-	{
-		return emissiveColor;
 	}
 
 	/**
@@ -321,33 +251,10 @@ public class BasicAppearance
 		setEmissiveColor( new Color4f( red, green, blue ) );
 	}
 
-	/**
-	 * Set emissive color.
-	 * <p>
-	 * This determines the amount of light emitted by this material.
-	 * Note that this automatically implies a light source.
-	 *
-	 * @param   color   Emissive color.
-	 */
-	public void setEmissiveColor( Color4 color )
-	{
-		emissiveColor = color;
-	}
-
 	@Override
 	public @Nullable TextureMap getColorMap()
 	{
 		return colorMap;
-	}
-
-	/**
-	 * Color map to use.
-	 *
-	 * @param   map     Color map; <code>null</code> if none.
-	 */
-	public void setColorMap( @Nullable TextureMap map )
-	{
-		colorMap = map;
 	}
 
 	@Override
@@ -356,70 +263,12 @@ public class BasicAppearance
 		return bumpMap;
 	}
 
-	/**
-	 * Name of bump map to use.
-	 *
-	 * @param   map     Bump map; <code>null</code> if none.
-	 */
-	public void setBumpMap( @Nullable TextureMap map )
-	{
-		bumpMap = map;
-	}
-
 	@Override
 	public @Nullable CubeMap getReflectionMap()
 	{
 		return reflectionMap;
 	}
 
-	/**
-	 * Map to use for reflections.
-	 *
-	 * @param   map     Reflection map; <code>null</code> if none.
-	 */
-	public void setReflectionMap( @Nullable CubeMap map )
-	{
-		reflectionMap = map;
-	}
-
-
-	@Override
-	public float getReflectionMin()
-	{
-		return reflectionMin;
-	}
-
-	/**
-	 * Get reflectivity of the material when viewed parallel to its normal.
-	 *
-	 * @param   reflectivity    Reflectivity if view is parallel to normal.
-	 */
-	public void setReflectionMin( float reflectivity )
-	{
-		reflectionMin = reflectivity;
-	}
-
-	@Override
-	public float getReflectionMax()
-	{
-		return reflectionMax;
-	}
-
-	/**
-	 * Get reflectivity of the material when viewed perpendicular to its normal.
-	 *
-	 * @param   reflectivity    Reflectivity if view is perpendicular to normal.
-	 */
-	public void setReflectionMax( float reflectivity )
-	{
-		reflectionMax = reflectivity;
-	}
-
-	@Override
-	public Color4 getReflectionColor()
-	{
-		return reflectionColor;
-	}
 
 	/**
 	 * Set reflection color/intensity of (specular) reflections.
@@ -431,16 +280,6 @@ public class BasicAppearance
 	public void setReflectionColor( float red, float green, float blue )
 	{
 		setReflectionColor( new Color4f( red, green, blue ) );
-	}
-
-	/**
-	 * Set reflection color/intensity of (specular) reflections.
-	 *
-	 * @param   color     Reflection color/intensity.
-	 */
-	public void setReflectionColor( Color4 color )
-	{
-		reflectionColor = color;
 	}
 
 	@Override

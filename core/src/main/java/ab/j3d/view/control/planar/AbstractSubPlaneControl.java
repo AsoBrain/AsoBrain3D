@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import java.awt.geom.*;
 
 import ab.j3d.*;
@@ -49,16 +50,19 @@ public abstract class AbstractSubPlaneControl
 	/**
 	 * End X coordinate of drag operation.
 	 */
+	@Getter
 	private double endX;
 
 	/**
 	 * End Y coordinate of drag operation.
 	 */
+	@Getter
 	private double endY;
 
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
+	@Getter
 	private boolean active;
 
 	protected AbstractSubPlaneControl()
@@ -97,26 +101,6 @@ public abstract class AbstractSubPlaneControl
 		endX   = x;
 		endY   = y;
 		active = false;
-	}
-
-	/**
-	 * Get end X coordinate of drag operation.
-	 *
-	 * @return  End X coordinate of drag operation.
-	 */
-	public double getEndX()
-	{
-		return endX;
-	}
-
-	/**
-	 * Get end Y coordinate of drag operation.
-	 *
-	 * @return  End Y coordinate of drag operation.
-	 */
-	public double getEndY()
-	{
-		return endY;
 	}
 
 	/**
@@ -367,14 +351,4 @@ public abstract class AbstractSubPlaneControl
 		return new Line2D.Double( startX, startY, endX, endY );
 	}
 
-	/**
-	 * Test if this behavior is active. Meaning that is currently being used.
-	 *
-	 * @return  <code>true</code> if this behavior is active;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isActive()
-	{
-		return active;
-	}
 }

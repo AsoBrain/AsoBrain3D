@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -36,6 +37,8 @@ public class DirectionalLight3D
 	/**
 	 * Direction in which light is emitted.
 	 */
+	@Getter
+	@Setter
 	private Vector3D direction = Vector3D.ZERO;
 
 	/**
@@ -62,23 +65,4 @@ public class DirectionalLight3D
 		setIntensity( intensity );
 	}
 
-	/**
-	 * Returns the direction that the light shines towards.
-	 *
-	 * @return  Direction of the light.
-	 */
-	public Vector3D getDirection()
-	{
-		return direction;
-	}
-
-	/**
-	 * Sets the direction in which light is emitted.
-	 *
-	 * @param   direction   Light direction.
-	 */
-	public void setDirection( Vector3D direction )
-	{
-		this.direction = direction;
-	}
 }

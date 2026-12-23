@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 /**
  * A point light emits lights in all directions equally from a single point.
  * Point lights are an efficient means to model many common light sources, such
@@ -82,21 +83,26 @@ extends Node3D
 	/**
 	 * Constant attenuation factor.
 	 */
+	@Getter
 	private float constantAttenuation = 0;
 
 	/**
 	 * Linear attenuation factor.
 	 */
+	@Getter
 	private float linearAttenuation = 0;
 
 	/**
 	 * Quadratic attenuation factor.
 	 */
+	@Getter
 	private float quadraticAttenuation = 0;
 
 	/**
 	 * Whether the light casts shadows.
 	 */
+	@Getter
+	@Setter
 	private boolean castingShadows = false;
 
 	/**
@@ -241,21 +247,6 @@ extends Node3D
 		specularColorRed = Math.max( 0, red );
 		specularColorGreen = Math.max( 0, green );
 		specularColorBlue = Math.max( 0, blue );
-	}
-
-	public float getConstantAttenuation()
-	{
-		return constantAttenuation;
-	}
-
-	public float getLinearAttenuation()
-	{
-		return linearAttenuation;
-	}
-
-	public float getQuadraticAttenuation()
-	{
-		return quadraticAttenuation;
 	}
 
 	/**
@@ -428,13 +419,4 @@ extends Node3D
 		}
 	}
 
-	public boolean isCastingShadows()
-	{
-		return castingShadows;
-	}
-
-	public void setCastingShadows( boolean castingShadows )
-	{
-		this.castingShadows = castingShadows;
-	}
 }

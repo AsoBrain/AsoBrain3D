@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
@@ -91,11 +92,13 @@ public class ShadowMap
 	/**
 	 * Texture used as the framebuffer's color attachment.
 	 */
+	@Getter
 	private int colorTexture;
 
 	/**
 	 * Texture used as the framebuffer's depth attachment.
 	 */
+	@Getter
 	private int depthTexture;
 
 	/**
@@ -361,23 +364,4 @@ public class ShadowMap
 		gl2.glMultMatrixd( modelviewMatrix, 0 );
 	}
 
-	/**
-	 * Returns the depth texture.
-	 *
-	 * @return OpenGL texture.
-	 */
-	public int getDepthTexture()
-	{
-		return depthTexture;
-	}
-
-	/**
-	 * Returns the color texture, if any.
-	 *
-	 * @return OpenGL texture.
-	 */
-	public int getColorTexture()
-	{
-		return colorTexture;
-	}
 }

@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.image.*;
 
@@ -45,16 +46,19 @@ extends OffscreenView3D
 	/**
 	 * The SceneInputTranslator for this View.
 	 */
+	@Getter
 	private final ViewControlInput controlInput;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
+	@Getter
 	private double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
+	@Getter
 	private double backClipDistance;
 
 	/**
@@ -119,22 +123,10 @@ extends OffscreenView3D
 	}
 
 	@Override
-	public double getFrontClipDistance()
-	{
-		return frontClipDistance;
-	}
-
-	@Override
 	public void setFrontClipDistance( double front )
 	{
 		frontClipDistance = front;
 		update();
-	}
-
-	@Override
-	public double getBackClipDistance()
-	{
-		return backClipDistance;
 	}
 
 	@Override
@@ -222,12 +214,6 @@ extends OffscreenView3D
 	protected void paintOverlay( Graphics2D g2d )
 	{
 		super.paintOverlay( g2d );
-	}
-
-	@Override
-	public ViewControlInput getControlInput()
-	{
-		return controlInput;
 	}
 
 	@Override

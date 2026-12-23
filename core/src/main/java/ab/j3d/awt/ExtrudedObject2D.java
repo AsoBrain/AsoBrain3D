@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 
@@ -40,12 +41,14 @@ extends Object3D
 	/**
 	 * 2D shape to extrude.
 	 */
+	@Getter
 	private final Shape shape;
 
 	/**
 	 * Extrusion vector (control-point displacement). This is a displacement
 	 * relative to the shape being extruded.
 	 */
+	@Getter
 	private final Vector3D extrusion;
 
 	/**
@@ -55,21 +58,25 @@ extends Object3D
 	 * @see FlatteningPathIterator
 	 * @see Shape#getPathIterator(AffineTransform, double)
 	 */
+	@Getter
 	private final double flatness;
 
 	/**
 	 * Flag to indicate if extruded faces have a back-face.
 	 */
+	@Getter
 	private final boolean twoSided;
 
 	/**
 	 * Indicates whether normals are flipped.
 	 */
+	@Getter
 	private final boolean flipNormals;
 
 	/**
 	 * Indicates whether the top and bottom are capped.
 	 */
+	@Getter
 	private final boolean caps;
 
 	/**
@@ -109,36 +116,6 @@ extends Object3D
 		{
 			builder.addExtrudedShape( ShapeTools.createContours( shape, flatness, true, true ), extrusion, Matrix3D.IDENTITY, sideAppearance, uvMap, false, twoSided, flipNormals, false );
 		}
-	}
-
-	public Shape getShape()
-	{
-		return shape;
-	}
-
-	public Vector3D getExtrusion()
-	{
-		return extrusion;
-	}
-
-	public double getFlatness()
-	{
-		return flatness;
-	}
-
-	public boolean isTwoSided()
-	{
-		return twoSided;
-	}
-
-	public boolean isFlipNormals()
-	{
-		return flipNormals;
-	}
-
-	public boolean isCaps()
-	{
-		return caps;
 	}
 
 	@Override

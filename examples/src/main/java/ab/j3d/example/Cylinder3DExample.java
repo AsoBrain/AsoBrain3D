@@ -18,6 +18,7 @@
  */
 package ab.j3d.example;
 
+import lombok.*;
 import java.awt.*;
 import java.util.*;
 import javax.swing.*;
@@ -67,6 +68,7 @@ public class Cylinder3DExample
 	/**
 	 * Panel with 3D view.
 	 */
+	@Getter
 	private final JPanel viewPanel;
 
 	/**
@@ -98,13 +100,4 @@ public class Cylinder3DExample
 		this.viewPanel = viewPanel;
 	}
 
-	/**
-	 * Get panel with 3D view.
-	 *
-	 * @return Panel with 3D view.
-	 */
-	public JPanel getViewPanel()
-	{
-		return viewPanel;
-	}
 }

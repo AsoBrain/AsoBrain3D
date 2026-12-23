@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -55,21 +56,25 @@ public class TetraHedron
 	/**
 	 * The X coordinate of the location of this tetrahedron.
 	 */
+	@Getter
 	private double x;
 
 	/**
 	 * The Y coordinate of the location of this tetrahedron.
 	 */
+	@Getter
 	private double y;
 
 	/**
 	 * This tetrahedron's rotation around the Z-axis.
 	 */
+	@Getter
 	private double rotation;
 
 	/**
 	 * The size of this tetrahedron. This is the length of all edges.
 	 */
+	@Getter
 	private double size;
 
 	/**
@@ -115,16 +120,6 @@ public class TetraHedron
 	}
 
 	/**
-	 * Returns the x coordinate of the location of this tetrahedron.
-	 *
-	 * @return  X coordinate of the location of this tetrahedron
-	 */
-	public double getX()
-	{
-		return x;
-	}
-
-	/**
 	 * Sets the x coordinate of the location of this tetrahedron.
 	 *
 	 * @param   x   new x coordinate.
@@ -133,16 +128,6 @@ public class TetraHedron
 	{
 		this.x = x;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the y coordinate of the location of this tetrahedron.
-	 *
-	 * @return  Y coordinate of the location of this tetrahedron
-	 */
-	public double getY()
-	{
-		return y;
 	}
 
 	/**
@@ -170,17 +155,6 @@ public class TetraHedron
 	}
 
 	/**
-	 * Returns this tetrahedron's rotation. This is always a rotation around the
-	 * z-axis, in degrees.
-	 *
-	 * @return  This tetrahedron's rotation.
-	 */
-	public double getRotation()
-	{
-		return rotation;
-	}
-
-	/**
 	 * Sets the new rotation of this tetrahedron. This is the rotation around
 	 * the z axis, in degrees
 	 *
@@ -190,16 +164,6 @@ public class TetraHedron
 	{
 		rotation = r;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the size of the edges of this tetrahedron.
-	 *
-	 * @return  size of the edges of this tetrahedron.
-	 */
-	public double getSize()
-	{
-		return size;
 	}
 
 	/**

@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
@@ -72,16 +73,22 @@ public class Vector3f
 	/**
 	 * X component of 3D vector.
 	 */
+	@Getter
+	@Setter
 	private float x;
 
 	/**
 	 * Y component of 3D vector.
 	 */
+	@Getter
+	@Setter
 	private float y;
 
 	/**
 	 * Z component of 3D vector.
 	 */
+	@Getter
+	@Setter
 	private float z;
 
 	/**
@@ -93,66 +100,6 @@ public class Vector3f
 	{
 		this.x = x;
 		this.y = y;
-		this.z = z;
-	}
-
-	/**
-	 * Get X component of 3D vector.
-	 *
-	 * @return  X component of 3D vector.
-	 */
-	public float getX()
-	{
-		return x;
-	}
-
-	/**
-	 * Get Y component of 3D vector.
-	 *
-	 * @return  Y component of 3D vector.
-	 */
-	public float getY()
-	{
-		return y;
-	}
-
-	/**
-	 * Get Z component of 3D vector.
-	 *
-	 * @return  Z component of 3D vector.
-	 */
-	public float getZ()
-	{
-		return z;
-	}
-
-	/**
-	 * Set X component of 3D vector.
-	 *
-	 * @param   x   X component of 3D vector.
-	 */
-	public void setX( float x)
-	{
-		this.x = x;
-	}
-
-	/**
-	 * Set Y component of 3D vector.
-	 *
-	 * @param   y   component of 3D vector.
-	 */
-	public void setY( float y )
-	{
-		this.y = y;
-	}
-
-	/**
-	 * Set Z component of 3D vector.
-	 *
-	 * @param   z   Z component of 3D vector.
-	 */
-	public void setZ( float z )
-	{
 		this.z = z;
 	}
 

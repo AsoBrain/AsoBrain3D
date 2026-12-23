@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.IOException;
 
 /**
@@ -34,6 +35,8 @@ public class IntChunk
 	/**
 	 * Integer value of chunk.
 	 */
+	@Getter
+	@Setter
 	public int value;
 
 	/**
@@ -50,26 +53,6 @@ public class IntChunk
 	public IntChunk( int id , int value )
 	{
 		super( id );
-		this.value = value;
-	}
-
-	/**
-	 * Get integer value of chunk.
-	 *
-	 * @return  Integer value of chunk.
-	 */
-	public int getValue()
-	{
-		return value;
-	}
-
-	/**
-	 * Set integer value of chunk.
-	 *
-	 * @param   value   Integer value of chunk.
-	 */
-	public void setValue( int value )
-	{
 		this.value = value;
 	}
 

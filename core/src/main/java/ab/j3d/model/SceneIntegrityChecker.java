@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.text.*;
 import java.util.*;
 
@@ -48,6 +49,8 @@ public class SceneIntegrityChecker
 	/**
 	 * Whether to fix problems when possible.
 	 */
+	@Getter
+	@Setter
 	private boolean fixErrors = true;
 
 	/**
@@ -432,26 +435,6 @@ public class SceneIntegrityChecker
 	public boolean isFailed()
 	{
 		return !errors.isEmpty();
-	}
-
-	/**
-	 * Get whether to fix problems when possible.
-	 *
-	 * @return Whether to fix problems when possible.
-	 */
-	public boolean isFixErrors()
-	{
-		return fixErrors;
-	}
-
-	/**
-	 * Set whether to fix problems when possible.
-	 *
-	 * @param fixErrors Whether to fix problems when possible.
-	 */
-	public void setFixErrors( boolean fixErrors )
-	{
-		this.fixErrors = fixErrors;
 	}
 
 	/**

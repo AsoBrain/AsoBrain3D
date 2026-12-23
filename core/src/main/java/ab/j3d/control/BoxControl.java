@@ -21,6 +21,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -85,22 +86,28 @@ public class BoxControl
 	 * Listener to be used as a fallback, when no part of the box has captured
 	 * an event.
 	 */
+	@Getter
+	@Setter
 	private @Nullable ContentNodeControl listener = null;
 
 	/**
 	 * Precedence of the control relative to other content node controls.
 	 */
+	@Getter
+	@Setter
 	private int precedence = 0;
 
 	/**
 	 * An arbitrary object that will be included in the {@link #toString} of
 	 * the control for easily recognizing a particular control.
 	 */
+	@Setter
 	private @Nullable Object tag = null;
 
 	/**
 	 * Whether the mouse is currently positioned inside the box.
 	 */
+	@Getter
 	private boolean hover;
 
 	/**
@@ -130,16 +137,6 @@ public class BoxControl
 		this.sides = sides;
 	}
 
-	public int getPrecedence()
-	{
-		return precedence;
-	}
-
-	public void setPrecedence( int precedence )
-	{
-		this.precedence = precedence;
-	}
-
 	/**
 	 * Returns the object used to tag this control.
 	 *
@@ -148,38 +145,6 @@ public class BoxControl
 	public @Nullable Object getTag()
 	{
 		return tag;
-	}
-
-	/**
-	 * Sets an arbitrary object used to tag this control (e.g. for debugging).
-	 *
-	 * @param   tag     Tag object.
-	 */
-	public void setTag( @Nullable Object tag )
-	{
-		this.tag = tag;
-	}
-
-	/**
-	 * Returns the control that handles events for the entire box, if no sides
-	 * or edges handle a given event.
-	 *
-	 * @return  Control for the entire box.
-	 */
-	public ContentNodeControl getListener()
-	{
-		return listener;
-	}
-
-	/**
-	 * Sets a control to handle events for the entire box, if no sides or edges
-	 * handle a given event.
-	 *
-	 * @param   listener    Control to be set.
-	 */
-	public void setListener( ContentNodeControl listener )
-	{
-		this.listener = listener;
 	}
 
 	public void setListener( BoxSide.Side side, BoxControlDelegate listener )
@@ -282,16 +247,6 @@ public class BoxControl
 		{
 			listener.mouseMoved( event, contentNode );
 		}
-	}
-
-	/**
-	 * Returns whether the mouse is hovering above the box.
-	 *
-	 * @return  {@code true} if the mouse is hovering above the box.
-	 */
-	public boolean isHover()
-	{
-		return hover;
 	}
 
 	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode )

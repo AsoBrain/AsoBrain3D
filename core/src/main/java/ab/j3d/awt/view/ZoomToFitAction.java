@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import java.awt.event.*;
 import java.net.*;
 import java.util.*;
@@ -45,6 +46,8 @@ public class ZoomToFitAction
 	/**
 	 * View to perform action on.
 	 */
+	@Getter
+	@Setter
 	private View3D view;
 
 	/**
@@ -90,23 +93,4 @@ public class ZoomToFitAction
 		}
 	}
 
-	/**
-	 * Get view to perform action on.
-	 *
-	 * @return  View to perform action on.
-	 */
-	public View3D getView()
-	{
-		return view;
-	}
-
-	/**
-	 * Set view to perform action on.
-	 *
-	 * @return  View to perform action on.
-	 */
-	public void setView( View3D view )
-	{
-		this.view = view;
-	}
 }

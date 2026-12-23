@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import javax.swing.*;
 
@@ -38,16 +39,19 @@ public class ContentNodeContextMenu
 	/**
 	 * {@link ControlInputEvent} that triggered this popup.
 	 */
+	@Getter
 	private final ControlInputEvent controlInputEvent;
 
 	/**
 	 * {@link ContentNode} for which this popup is created.
 	 */
+	@Getter
 	private final ContentNode contentNode;
 
 	/**
 	 * {@link Face3DIntersection} between node and pointer.
 	 */
+	@Getter
 	private final Face3DIntersection face3DIntersection;
 
 	public ContentNodeContextMenu( @Nullable String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
@@ -58,33 +62,4 @@ public class ContentNodeContextMenu
 		this.face3DIntersection = face3DIntersection;
 	}
 
-	/**
-	 * Get {@link ControlInputEvent} that triggered this popup.
-	 *
-	 * @return  {@link ControlInputEvent} that triggered this popup.
-	 */
-	public ControlInputEvent getControlInputEvent()
-	{
-		return controlInputEvent;
-	}
-
-	/**
-	 * Get {@link ContentNode} for which this popup is created.
-	 *
-	 * @return  {@link ContentNode} for which this popup is created.
-	 */
-	public ContentNode getContentNode()
-	{
-		return contentNode;
-	}
-
-	/**
-	 * Get {@link Face3DIntersection} between node and pointer.
-	 *
-	 * @return  {@link Face3DIntersection} between node and pointer.
-	 */
-	public Face3DIntersection getFace3DIntersection()
-	{
-		return face3DIntersection;
-	}
 }

@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import java.awt.image.*;
 import java.io.*;
 import java.util.*;
@@ -53,6 +54,7 @@ public class TextureCache
 	/**
 	 * Library providing texture images.
 	 */
+	@Setter
 	private @Nullable TextureLibrary textureLibrary;
 
 	/**
@@ -73,16 +75,19 @@ public class TextureCache
 	/**
 	 * Maximum allowed texture size.
 	 */
+	@Getter
 	private int maximumTextureSize = 0;
 
 	/**
 	 * Whether non-power-of-two textures are supported.
 	 */
+	@Getter
 	private boolean nonPowerOfTwo = false;
 
 	/**
 	 * Whether OpenGL 1.2 support is available.
 	 */
+	@Getter
 	private boolean isOpenGL12 = false;
 
 	/**
@@ -93,14 +98,11 @@ public class TextureCache
 	/**
 	 * Whether textures should be loaded asynchronously.
 	 */
+	@Getter
+	@Setter
 	private boolean asynchronous = true;
 
 	public TextureCache( @Nullable TextureLibrary textureLibrary )
-	{
-		this.textureLibrary = textureLibrary;
-	}
-
-	public void setTextureLibrary( TextureLibrary textureLibrary )
 	{
 		this.textureLibrary = textureLibrary;
 	}
@@ -168,21 +170,6 @@ public class TextureCache
 		{
 			Thread.currentThread().interrupt();
 		}
-	}
-
-	public int getMaximumTextureSize()
-	{
-		return maximumTextureSize;
-	}
-
-	public boolean isNonPowerOfTwo()
-	{
-		return nonPowerOfTwo;
-	}
-
-	public boolean isOpenGL12()
-	{
-		return isOpenGL12;
 	}
 
 	/**
@@ -382,16 +369,6 @@ public class TextureCache
 	protected void fireTextureChange( TextureProxy textureProxy )
 	{
 		SwingUtilities.invokeLater( () -> listeners.forEach( listener -> listener.textureChanged( this, textureProxy ) ) );
-	}
-
-	public void setAsynchronous( boolean asynchronous )
-	{
-		this.asynchronous = asynchronous;
-	}
-
-	public boolean isAsynchronous()
-	{
-		return asynchronous;
 	}
 
 	/**

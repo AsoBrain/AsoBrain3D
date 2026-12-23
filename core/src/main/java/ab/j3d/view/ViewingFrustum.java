@@ -21,6 +21,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -39,31 +40,37 @@ public class ViewingFrustum
 	/**
 	 * Left side of the viewing frustum.
 	 */
+	@Getter
 	private Vector4D leftPlane;
 
 	/**
 	 * Right side of the viewing frustum.
 	 */
+	@Getter
 	private Vector4D rightPlane;
 
 	/**
 	 * Bottom side of the viewing frustum.
 	 */
+	@Getter
 	private Vector4D bottomPlane;
 
 	/**
 	 * Top side of the viewing frustum.
 	 */
+	@Getter
 	private Vector4D topPlane;
 
 	/**
 	 * Near side of the viewing frustum, i.e. the near clipping plane.
 	 */
+	@Getter
 	private Vector4D nearPlane;
 
 	/**
 	 * Far side of the viewing frustum, i.e. the far clipping plane.
 	 */
+	@Getter
 	private Vector4D farPlane;
 
 	/**
@@ -188,63 +195,4 @@ public class ViewingFrustum
 		return Vector4D.dot( plane.x, plane.y, plane.z, plane.w, x, y, z, 1.0 ) >= 0.0;
 	}
 
-	/**
-	 * Returns the left side of the viewing frustum.
-	 *
-	 * @return  Left side of the viewing frustum.
-	 */
-	public Vector4D getLeftPlane()
-	{
-		return leftPlane;
-	}
-
-	/**
-	 * Returns the right side of the viewing frustum.
-	 *
-	 * @return  Right side of the viewing frustum.
-	 */
-	public Vector4D getRightPlane()
-	{
-		return rightPlane;
-	}
-
-	/**
-	 * Returns the bottom side of the viewing frustum.
-	 *
-	 * @return  Bottom side of the viewing frustum.
-	 */
-	public Vector4D getBottomPlane()
-	{
-		return bottomPlane;
-	}
-
-	/**
-	 * Returns the top side of the viewing frustum.
-	 *
-	 * @return  Top side of the viewing frustum.
-	 */
-	public Vector4D getTopPlane()
-	{
-		return topPlane;
-	}
-
-	/**
-	 * Returns the near side of the viewing frustum.
-	 *
-	 * @return  Near side of the viewing frustum.
-	 */
-	public Vector4D getNearPlane()
-	{
-		return nearPlane;
-	}
-
-	/**
-	 * Returns the far side of the viewing frustum.
-	 *
-	 * @return  Far side of the viewing frustum.
-	 */
-	public Vector4D getFarPlane()
-	{
-		return farPlane;
-	}
 }

@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -35,27 +36,19 @@ public class Floor
 	/**
 	 * The floor size in the x dimension.
 	 */
+	@Getter
 	private double xSize;
 
 	/**
 	 * The floor size in the y dimension.
 	 */
+	@Getter
 	private double ySize;
 
 	public Floor( double sizeX, double sizeY )
 	{
 		xSize = sizeX;
 		ySize = sizeY;
-	}
-
-	/**
-	 * Returns the size of this element in the x dimension.
-	 *
-	 * @return x dimension of this element.
-	 */
-	public double getXSize()
-	{
-		return xSize;
 	}
 
 	/**
@@ -67,16 +60,6 @@ public class Floor
 	{
 		xSize = x;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the size of this element in the y dimension.
-	 *
-	 * @return The y dimension of this element.
-	 */
-	public double getYSize()
-	{
-		return ySize;
 	}
 
 	/**

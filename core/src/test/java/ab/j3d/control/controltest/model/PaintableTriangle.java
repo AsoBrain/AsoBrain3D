@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 /**
  * A PaintableTriangle models a triangle in a {@link TetraHedron}. Its surface
  * is paintable with {@link #paintAt}.
@@ -44,6 +45,8 @@ public class PaintableTriangle
 	/**
 	 * The length of all edges in this triangle.
 	 */
+	@Getter
+	@Setter( AccessLevel.PROTECTED )
 	private double size;
 
 	public PaintableTriangle( TetraHedron hedron, int face, double size )
@@ -73,26 +76,6 @@ public class PaintableTriangle
 	public int getFaceNumber()
 	{
 		return face;
-	}
-
-	/**
-	 * Sets a new size for the edges of this triangle.
-	 *
-	 * @param   size    The new size for the edges of this triangle.
-	 */
-	protected void setSize( double size )
-	{
-		this.size = size;
-	}
-
-	/**
-	 * Returns the size of the edges of this triangle.
-	 *
-	 * @return  size of the edges of this triangle.
-	 */
-	public double getSize()
-	{
-		return size;
 	}
 
 	/**

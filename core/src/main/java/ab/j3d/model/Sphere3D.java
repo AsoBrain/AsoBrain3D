@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -35,6 +36,7 @@ extends Object3D
 	/**
 	 * Radius of sphere.
 	 */
+	@Getter
 	private final double radius;
 
 	/**
@@ -158,16 +160,6 @@ extends Object3D
 				faceGroup.addFace( face );
 			}
 		}
-	}
-
-	/**
-	 * Get radius of sphere.
-	 *
-	 * @return Radius of sphere.
-	 */
-	public double getRadius()
-	{
-		return radius;
 	}
 
 	@Override

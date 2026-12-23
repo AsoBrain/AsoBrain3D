@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 
@@ -61,6 +62,7 @@ public abstract class SubPlaneBorderControl
 	/**
 	 * Current manipulation mode.
 	 */
+	@Getter
 	private ManipulationMode manipulationMode;
 
 	protected SubPlaneBorderControl()
@@ -92,11 +94,6 @@ public abstract class SubPlaneBorderControl
 		}
 
 		return result;
-	}
-
-	public ManipulationMode getManipulationMode()
-	{
-		return manipulationMode;
 	}
 
 	/**

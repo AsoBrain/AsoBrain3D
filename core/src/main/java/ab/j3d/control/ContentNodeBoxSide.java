@@ -21,6 +21,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.model.*;
 
@@ -41,6 +42,8 @@ public class ContentNodeBoxSide
 	/**
 	 * Precedence of this side.
 	 */
+	@Getter
+	@Setter
 	private int precedence = 0;
 
 	public ContentNodeBoxSide( ContentNode node, Side side, boolean insideOfBox )
@@ -61,18 +64,4 @@ public class ContentNodeBoxSide
 		return node.getBounds();
 	}
 
-	public int getPrecedence()
-	{
-		return precedence;
-	}
-
-	/**
-	 * Sets the precedence of this side.
-	 *
-	 * @param   precedence  Precedence to be set.
-	 */
-	public void setPrecedence( int precedence )
-	{
-		this.precedence = precedence;
-	}
 }

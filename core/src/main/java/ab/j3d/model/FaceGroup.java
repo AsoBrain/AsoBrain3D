@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.appearance.*;
@@ -41,11 +42,14 @@ public class FaceGroup
 	 * typically used to adjust the shading algorithm, e.g. by interpolating
 	 * vertex normals across the surface (Phong shading).
 	 */
+	@Getter
+	@Setter
 	private boolean smooth;
 
 	/**
 	 * Appearance of faces in this group.
 	 */
+	@Setter
 	private @Nullable Appearance appearance;
 
 	/**
@@ -53,6 +57,8 @@ public class FaceGroup
 	 * single-sided. This means, that the plane is 'visible' on both sides (no
 	 * back-face culling is performed).
 	 */
+	@Getter
+	@Setter
 	private boolean twoSided;
 
 	/**
@@ -111,34 +117,9 @@ public class FaceGroup
 		faces.remove( face );
 	}
 
-	public boolean isSmooth()
-	{
-		return smooth;
-	}
-
-	public void setSmooth( boolean smooth )
-	{
-		this.smooth = smooth;
-	}
-
 	public @Nullable Appearance getAppearance()
 	{
 		return appearance;
-	}
-
-	public void setAppearance( @Nullable Appearance appearance )
-	{
-		this.appearance = appearance;
-	}
-
-	public boolean isTwoSided()
-	{
-		return twoSided;
-	}
-
-	public void setTwoSided( boolean twoSided )
-	{
-		this.twoSided = twoSided;
 	}
 
 	@Override

@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -30,11 +31,15 @@ public class LinearFunction3D
 	/**
 	 * Gradient a in f(x) = ax + b.
 	 */
+	@Getter
+	@Setter
 	private Vector3D gradient;
 
 	/**
 	 * Constant b in f(x) = ax + b.
 	 */
+	@Getter
+	@Setter
 	private Vector3D constant;
 
 	/**
@@ -134,46 +139,6 @@ public class LinearFunction3D
 	public LinearFunction3D( LinearFunction1D x, LinearFunction1D y, LinearFunction1D z )
 	{
 		this( new Vector3D( x.getGradient(), y.getGradient(), z.getGradient() ), new Vector3D( x.getConstant(), y.getConstant(), z.getConstant() ) );
-	}
-
-	/**
-	 * Returns the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @return Gradient.
-	 */
-	public Vector3D getGradient()
-	{
-		return gradient;
-	}
-
-	/**
-	 * Sets the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @param gradient Gradient.
-	 */
-	public void setGradient( Vector3D gradient )
-	{
-		this.gradient = gradient;
-	}
-
-	/**
-	 * Returns the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @return Constant.
-	 */
-	public Vector3D getConstant()
-	{
-		return constant;
-	}
-
-	/**
-	 * Sets the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @param constant Constant.
-	 */
-	public void setConstant( Vector3D constant )
-	{
-		this.constant = constant;
 	}
 
 	/**

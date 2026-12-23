@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 import javax.swing.*;
 
@@ -41,16 +42,19 @@ public class ContentNode
 	/**
 	 * Transform for this node.
 	 */
+	@Getter
 	private Matrix3D transform;
 
 	/**
 	 * Use alternate color.
 	 */
+	@Getter
 	private boolean alternate = false;
 
 	/**
 	 * Root in the 3D scene associated with this node.
 	 */
+	@Getter
 	private Node3D node3D;
 
 	private final List<Action> contextActions = new ArrayList<>();
@@ -73,6 +77,7 @@ public class ContentNode
 	/**
 	 * Supported {@link PlaneControl} of this node.
 	 */
+	@Setter
 	private @Nullable PlaneControl planeControl = null;
 
 	/**
@@ -83,11 +88,14 @@ public class ContentNode
 	/**
 	 * Defines control behavior for the node.
 	 */
+	@Setter
 	private ContentNodeControl control;
 
 	/**
 	 * Whether the content node can cast shadows.
 	 */
+	@Getter
+	@Setter
 	private boolean castingShadows = true;
 
 	/**
@@ -232,16 +240,6 @@ public class ContentNode
 	}
 
 	/**
-	 * Get the transform for this node.
-	 *
-	 * @return  Transform for this node.
-	 */
-	public Matrix3D getTransform()
-	{
-		return transform;
-	}
-
-	/**
 	 * Set the transform for this node.
 	 *
 	 * @param   transform   Transform to set.
@@ -258,16 +256,6 @@ public class ContentNode
 	/**
 	 * Get root in the 3D scene associated with this node.
 	 *
-	 * @return  Root in the 3D scene associated with this node.
-	 */
-	public Node3D getNode3D()
-	{
-		return node3D;
-	}
-
-	/**
-	 * Get root in the 3D scene associated with this node.
-	 *
 	 * @param   node3D  Root in the 3D scene associated with this node.
 	 */
 	public void setNode3D( Node3D node3D )
@@ -277,16 +265,6 @@ public class ContentNode
 			this.node3D = node3D;
 			fireContentUpdated();
 		}
-	}
-
-	/**
-	 * Returns true if an alternate color is to be used.
-	 *
-	 * @return true if an alternate color is to be used.
-	 */
-	public boolean isAlternate()
-	{
-		return alternate;
 	}
 
 	/**
@@ -488,17 +466,6 @@ public class ContentNode
 		return planeControl;
 	}
 
-	/**
-	 * Set plane control.
-	 *
-	 * @param   planeControl    Plane control to set or <code>null</code> to
-	 *                          disable plane control.
-	 */
-	public void setPlaneControl( @Nullable PlaneControl planeControl )
-	{
-		this.planeControl = planeControl;
-	}
-
 	@Override
 	public String toString()
 	{
@@ -527,33 +494,4 @@ public class ContentNode
 		return control;
 	}
 
-	/**
-	 * Sets the control for this content node.
-	 *
-	 * @param   control     Control to be set.
-	 */
-	public void setControl( @Nullable ContentNodeControl control )
-	{
-		this.control = control;
-	}
-
-	/**
-	 * Returns whether the content node can cast shadows.
-	 *
-	 * @return  <code>true</code> if the content node can cast shadows.
-	 */
-	public boolean isCastingShadows()
-	{
-		return castingShadows;
-	}
-
-	/**
-	 * Sets whether the content node can cast shadows.
-	 *
-	 * @param   castingShadows  <code>true</code> to allow shadow casting.
-	 */
-	public void setCastingShadows( boolean castingShadows )
-	{
-		this.castingShadows = castingShadows;
-	}
 }

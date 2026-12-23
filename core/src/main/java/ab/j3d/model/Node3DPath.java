@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 import org.jspecify.annotations.*;
 
@@ -37,11 +38,13 @@ public class Node3DPath
 	/**
 	 * Combined transformation matrix at the node.
 	 */
+	@Getter
 	private final Matrix3D transform;
 
 	/**
 	 * {@link Node3D} to which this path leads.
 	 */
+	@Getter
 	private final Node3D node;
 
 	public Node3DPath( @Nullable Node3DPath parent, Matrix3D transform, Node3D node )
@@ -59,26 +62,6 @@ public class Node3DPath
 	public @Nullable Node3DPath getParent()
 	{
 		return parent;
-	}
-
-	/**
-	 * Get combined transformation matrix at the node.
-	 *
-	 * @return Combined transformation matrix at the node.
-	 */
-	public Matrix3D getTransform()
-	{
-		return transform;
-	}
-
-	/**
-	 * Get {@link Node3D} to which this path leads.
-	 *
-	 * @return {@link Node3D} to which this path leads.
-	 */
-	public Node3D getNode()
-	{
-		return node;
 	}
 
 	@Override

@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import java.awt.*;
 import java.beans.*;
 import java.util.*;
@@ -60,6 +61,7 @@ public abstract class View3D
 	/**
 	 * Scene being viewed.
 	 */
+	@Getter
 	private @Nullable Scene scene = null;
 
 	/**
@@ -76,16 +78,20 @@ public abstract class View3D
 	 *
 	 * @see     #getPixelsToRadiansFactor()
 	 */
+	@Getter
+	@Setter
 	private double pixelsToRadiansFactor;
 
 	/**
 	 * Projection policy of this view.
 	 */
+	@Getter
 	private ProjectionPolicy projectionPolicy;
 
 	/**
 	 * Rendering policy of this view.
 	 */
+	@Getter
 	private RenderingPolicy renderingPolicy;
 
 	/**
@@ -96,6 +102,8 @@ public abstract class View3D
 	/**
 	 * Field of view (in radians). This only applies to perspective projections.
 	 */
+	@Getter
+	@Setter
 	private double fieldOfView;
 
 	/**
@@ -104,6 +112,8 @@ public abstract class View3D
 	 *
 	 * @see     #getPixelsToUnitsFactor()
 	 */
+	@Getter
+	@Setter
 	private double zoomFactor;
 
 	/**
@@ -120,6 +130,8 @@ public abstract class View3D
 	/**
 	 * Label of this view (<code>null</code> if none).
 	 */
+	@Getter
+	@Setter
 	private @Nullable String label;
 
 	private final List<RenderStyleFilter> renderStyleFilters = new ArrayList<>();
@@ -127,11 +139,13 @@ public abstract class View3D
 	/**
 	 * Grid to be shown (when enabled).
 	 */
+	@Getter
 	private final Grid grid;
 
 	/**
 	 * Background of the view.
 	 */
+	@Getter
 	private final Background background;
 
 	/**
@@ -144,12 +158,16 @@ public abstract class View3D
 	/**
 	 * Whether view frustum culling should be enabled, if supported by the view.
 	 */
+	@Getter
+	@Setter
 	private boolean viewFrustumCulling = true;
 
 	/**
 	 * Whether dynamic level of detail should be enabled, if supported by the
 	 * view.
 	 */
+	@Getter
+	@Setter
 	private boolean levelOfDetail = true;
 
 	/**
@@ -159,6 +177,8 @@ public abstract class View3D
 	 *
 	 * @see     #zoomToFitSceneBounds
 	 */
+	@Getter
+	@Setter
 	private Vector3D zoomToFitSceneSizeAdjustment = Vector3D.ZERO;
 
 	/**
@@ -167,6 +187,8 @@ public abstract class View3D
 	 *
 	 * @see     #zoomToFitViewBounds
 	 */
+	@Getter
+	@Setter
 	private double zoomToFitZoomAdjust = 0.95;
 
 	/**
@@ -229,36 +251,6 @@ public abstract class View3D
 		this.background.set( background );
 	}
 
-	/**
-	 * Returns the grid shown in the view (when enabled).
-	 *
-	 * @return  Grid.
-	 */
-	public Grid getGrid()
-	{
-		return grid;
-	}
-
-	/**
-	 * Returns the background of the view.
-	 *
-	 * @return  Background.
-	 */
-	public Background getBackground()
-	{
-		return background;
-	}
-
-	/**
-	 * Get scene being viewed.
-	 *
-	 * @return  View being viewed.
-	 */
-	public Scene getScene()
-	{
-		return scene;
-	}
-
 	public void setScene( Scene scene )
 	{
 		Scene oldScene = this.scene;
@@ -271,31 +263,6 @@ public abstract class View3D
 		grid.setCellSize( (int)Math.round( 1.0 / scene.getUnit() ) );
 
 		scene.addSceneUpdateListener( this );
-	}
-
-	/**
-	 * Get multiplicative scale factor from image coordinates (pixels) to
-	 * rotational units (radians).
-	 *
-	 * @return  Scale factor from pixels to radians.
-	 *
-	 * @see     #getResolution
-	 */
-	public double getPixelsToRadiansFactor()
-	{
-		return pixelsToRadiansFactor;
-	}
-
-	/**
-	 * Set factor from pixels to radians.
-	 *
-	 * @param   factor  Scale factor from pixels to radians (radians per pixel).
-	 *
-	 * @see     #getResolution
-	 */
-	public void setPixelsToRadiansFactor( double factor )
-	{
-		pixelsToRadiansFactor = factor;
 	}
 
 	/**
@@ -312,52 +279,6 @@ public abstract class View3D
 	{
 		Scene scene = getScene();
 		return getResolution() / ( getZoomFactor() * scene.getUnit() );
-	}
-
-	/**
-	 * Get field of view. This only applies to perspective projections.
-	 *
-	 * @return  Field of view in radians.
-	 */
-	public double getFieldOfView()
-	{
-		return fieldOfView;
-	}
-
-	/**
-	 * Set field of view. This only applies to perspective projections.
-	 *
-	 * @param   fieldOfView     Field of view in radians.
-	 */
-	public void setFieldOfView( double fieldOfView )
-	{
-		this.fieldOfView = fieldOfView;
-	}
-
-	/**
-	 * Get linear zoom factor. This factor use in combination with the image
-	 * resolution and scene units to translated view units to pixels.
-	 *
-	 * @return  Linear zoom factor.
-	 *
-	 * @see     #getPixelsToUnitsFactor()
-	 */
-	public double getZoomFactor()
-	{
-		return zoomFactor;
-	}
-
-	/**
-	 * Set linear zoom factor. This factor use in combination with the image
-	 * resolution and scene units to translated view units to pixels.
-	 *
-	 * @param   zoomFactor  Linear zoom factor.
-	 *
-	 * @see     #getPixelsToUnitsFactor()
-	 */
-	public void setZoomFactor( double zoomFactor )
-	{
-		this.zoomFactor = zoomFactor;
 	}
 
 	/**
@@ -417,26 +338,6 @@ public abstract class View3D
 	public abstract void setBackClipDistance( double back );
 
 	/**
-	 * Sets whether view frustum culling is enabled, if supported.
-	 *
-	 * @param   viewFrustumCulling  <code>true</code> to enable view frustum culling.
-	 */
-	public void setViewFrustumCulling( boolean viewFrustumCulling )
-	{
-		this.viewFrustumCulling = viewFrustumCulling;
-	}
-
-	/**
-	 * Sets whether view frustum culling is enabled, if supported.
-	 *
-	 * @return  <code>true</code> if view frustum culling is enabled.
-	 */
-	public boolean isViewFrustumCulling()
-	{
-		return viewFrustumCulling;
-	}
-
-	/**
 	 * Returns whether the given object is visible in this view.
 	 *
 	 * @param   transform   Object-to-world transformation.
@@ -454,26 +355,6 @@ public abstract class View3D
 			result = ( obb != null ) && projector.inViewVolume( transform.multiply( getScene2View() ), obb );
 		}
 		return result;
-	}
-
-	/**
-	 * Returns whether (dynamic) level of detail is enabled.
-	 *
-	 * @return  <code>true</code> if level of detail is enabled.
-	 */
-	public boolean isLevelOfDetail()
-	{
-		return levelOfDetail;
-	}
-
-	/**
-	 * Sets whether (dynamic) level of detail is enabled.
-	 *
-	 * @param   levelOfDetail   <code>true</code> to enable level of detail.
-	 */
-	public void setLevelOfDetail( boolean levelOfDetail )
-	{
-		this.levelOfDetail = levelOfDetail;
 	}
 
 	/**
@@ -647,16 +528,6 @@ public abstract class View3D
 	public abstract void update();
 
 	/**
-	 * Get projection policy of this view.
-	 *
-	 * @return  Projection policy.
-	 */
-	public ProjectionPolicy getProjectionPolicy()
-	{
-		return projectionPolicy;
-	}
-
-	/**
 	 * Set projection policy of this view.
 	 *
 	 * @param   policy  Projection policy.
@@ -670,16 +541,6 @@ public abstract class View3D
 			pcs.firePropertyChange( PROJECTION_POLICY_PROPERTY, oldValue, policy );
 			update();
 		}
-	}
-
-	/**
-	 * Get rendering policy of this view.
-	 *
-	 * @return  Projection policy.
-	 */
-	public RenderingPolicy getRenderingPolicy()
-	{
-		return renderingPolicy;
 	}
 
 	/**
@@ -809,85 +670,6 @@ public abstract class View3D
 		{
 			overlay.paintOverlay( this, g2d );
 		}
-	}
-
-	/**
-	 * Get label of view.
-	 *
-	 * @return  Label of view;
-	 *          <code>null</code> if label has no label.
-	 */
-	public String getLabel()
-	{
-		return label;
-	}
-
-	/**
-	 * Set label of view.
-	 *
-	 * @param   label   Label of view (<code>null</code> to remove label).
-	 */
-	public void setLabel( String label )
-	{
-		this.label = label;
-	}
-
-	/**
-	 * Get scene size adjustment for zoom-to-fit operation. The scene bounds are
-	 * increased by this amount before calculating how to fit the scene in the
-	 * view. This can be used when additional room around the viewed scene is
-	 * desired.
-	 *
-	 * @return  Scene size adjustment for zoom-to-fit operation.
-	 *
-	 * @see     #zoomToFitScene
-	 * @see     #zoomToFitSceneBounds
-	 */
-	public Vector3D getZoomToFitSceneSizeAdjustment()
-	{
-		return zoomToFitSceneSizeAdjustment;
-	}
-
-	/**
-	 * Set scene size adjustment for zoom-to-fit operation. The scene bounds are
-	 * increased by this amount before calculating how to fit the scene in the
-	 * view. This can be used when additional room around the viewed scene is
-	 * desired.
-	 *
-	 * @param   adjustment  Scene size adjustment for zoom-to-fit operation.
-	 *
-	 * @see     #zoomToFitScene
-	 * @see     #zoomToFitSceneBounds
-	 */
-	public void setZoomToFitSceneSizeAdjustment( Vector3D adjustment )
-	{
-		zoomToFitSceneSizeAdjustment = adjustment;
-	}
-
-	/**
-	 * Get adjustment to zoom factor when fitting bounds within a view. This can
-	 * be used when additional room around the viewed bounds is desired.
-	 *
-	 * @return  Zoom factor adjustment factor (e.g. 0.95 to zoom to 95%).
-	 *
-	 * @see     #zoomToFitViewBounds
-	 */
-	public double getZoomToFitZoomAdjust()
-	{
-		return zoomToFitZoomAdjust;
-	}
-
-	/**
-	 * Set adjustment to zoom factor when fitting bounds within a view. This can
-	 * be used when additional room around the viewed bounds is desired.
-	 *
-	 * @param   adjustment  Zoom factor adjustment factor (e.g. 0.95 to zoom to 95%).
-	 *
-	 * @see     #zoomToFitViewBounds
-	 */
-	public void setZoomToFitZoomAdjust( double adjustment )
-	{
-		zoomToFitZoomAdjust = adjustment;
 	}
 
 	/**

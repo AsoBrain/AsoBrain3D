@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -45,6 +46,7 @@ implements Plane3D
 	/**
 	 * Tessellation of this face ({@code null} = not tessellated yet).
 	 */
+	@Setter
 	private @Nullable Tessellation tessellation;
 
 	/**
@@ -367,16 +369,6 @@ implements Plane3D
 		}
 
 		return result;
-	}
-
-	/**
-	 * Set tessellation of this face.
-	 *
-	 * @param tessellation Tessellation to use for this face.
-	 */
-	public void setTessellation( Tessellation tessellation )
-	{
-		this.tessellation = tessellation;
 	}
 
 	/**

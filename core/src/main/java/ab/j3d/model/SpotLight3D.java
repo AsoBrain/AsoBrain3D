@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -58,6 +59,8 @@ public class SpotLight3D
 	/**
 	 * Direction that the spot light points in.
 	 */
+	@Getter
+	@Setter
 	private Vector3D direction = Vector3D.ZERO;
 
 	/**
@@ -65,12 +68,16 @@ public class SpotLight3D
 	 * being emitted, in the range from <code>0.0</code> to <code>90.0</code>
 	 * degrees.
 	 */
+	@Getter
+	@Setter
 	private float spreadAngle = 0.0f;
 
 	/**
 	 * An exponent specifying the concentration of the emitted light, in the
 	 * range from <code>0.0</code> (sharp) to <code>128.0</code> (smooth).
 	 */
+	@Getter
+	@Setter
 	private float concentration = 0.0f;
 
 	/**
@@ -89,80 +96,4 @@ public class SpotLight3D
 		setSpreadAngle( spreadAngle );
 	}
 
-	/**
-	 * Returns the direction that the spot light points in.
-	 *
-	 * @return  Direction of the spot light.
-	 */
-	public Vector3D getDirection()
-	{
-		return direction;
-	}
-
-	/**
-	 * Sets the direction that the spot light points in.
-	 *
-	 * @param   direction   Direction of the spot light.
-	 */
-	public void setDirection( Vector3D direction )
-	{
-		this.direction = direction;
-	}
-
-	/**
-	 * Returns the angle between the direction of the spot light and the outer
-	 * edge of the light cone.
-	 *
-	 * @return  Angle between the direction and outer edge of the light cone,
-	 *          in degrees.
-	 */
-	public float getSpreadAngle()
-	{
-		return spreadAngle;
-	}
-
-	/**
-	 * Sets the angle between the direction of the spot light and the outer
-	 * edge of the light cone.
-	 *
-	 * @param   spreadAngle     Angle between the direction and outer edge of
-	 *                          the light cone, in degrees. Must be between
-	 *                          <code>0.0</code> and <code>90.0</code>.
-	 */
-	public void setSpreadAngle( float spreadAngle )
-	{
-		this.spreadAngle = spreadAngle;
-	}
-
-	/**
-	 * Returns the concentration of the emitted light. Light is attenuated
-	 * towards the outer edge of the spot's cone. For lower values, the light
-	 * has a sharper edge, such that only light closer to the edge is noticeably
-	 * attenuated. For higher values, the edge is smoother, with noticeable
-	 * attenuation starting closer to the center of the cone.
-	 *
-	 * @return  Concentration of the light cone, in the range from
-	 *          <code>0.0</code> (sharp edge) to <code>128.0</code>
-	 *          (smooth edge).
-	 */
-	public float getConcentration()
-	{
-		return concentration;
-	}
-
-	/**
-	 * Sets the concentration of the emitted light. Light is attenuated
-	 * towards the outer edge of the spot's cone. For lower values, the light
-	 * has a sharper edge, such that only light closer to the edge is noticeably
-	 * attenuated. For higher values, the edge is smoother, with noticeable
-	 * attenuation starting closer to the center of the cone.
-	 *
-	 * @param   concentration   Concentration of the light cone, in the range
-	 *                          from <code>0.0</code> (sharp edge) to
-	 *                          <code>128.0</code> (smooth edge).
-	 */
-	public void setConcentration( float concentration )
-	{
-		this.concentration = concentration;
-	}
 }

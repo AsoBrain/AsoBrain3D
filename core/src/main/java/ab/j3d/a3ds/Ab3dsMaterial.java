@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -76,30 +77,51 @@ public class Ab3dsMaterial
 	/*
 	 * Material properties.
 	 */
+	@Getter
 	private String name;
+	@Getter
 	private Ab3dsRGB ambient;
+	@Getter
 	private Ab3dsRGB diffuse;
+	@Getter
 	private Ab3dsRGB specular;
+	@Getter
 	private int shininess; // Max: Glossiness
+	@Getter
 	private int shinstrength; // Max: Specular level
 	private int transparency = 0; // Max: 0 = opacity 100%
+	@Getter
 	private int transfalloff = 0;
+	@Getter
 	private int reflectblur = 0;
+	@Getter
 	private boolean twoSided = false;
+	@Getter
 	private int type;
+	@Getter
 	private int selfilum;
+	@Getter
 	private float wireThickness;
 
 	/*
 	 * Texture maps.
 	 */
+	@Getter
+	@Setter
 	private @Nullable TextureMap texture1Map;
+	@Getter
 	private @Nullable TextureMap texture2Map;
+	@Getter
 	private @Nullable TextureMap opacityMap;
+	@Getter
 	private @Nullable TextureMap bumpMap;
+	@Getter
 	private @Nullable TextureMap specularMap;
+	@Getter
 	private @Nullable TextureMap shininessMap;
+	@Getter
 	private @Nullable TextureMap illuminationMap;
+	@Getter
 	private @Nullable TextureMap reflectionMap;
 
 	public Ab3dsMaterial( int id )
@@ -113,109 +135,9 @@ public class Ab3dsMaterial
 		this.name = name;
 	}
 
-	public String getName()
-	{
-		return name;
-	}
-
-	public Ab3dsRGB getAmbient()
-	{
-		return ambient;
-	}
-
-	public Ab3dsRGB getDiffuse()
-	{
-		return diffuse;
-	}
-
-	public Ab3dsRGB getSpecular()
-	{
-		return specular;
-	}
-
-	public int getShininess()
-	{
-		return shininess;
-	}
-
-	public int getShinstrength()
-	{
-		return shinstrength;
-	}
-
 	public float getTransparency()
 	{
 		return (float)transparency / 255.0f;
-	}
-
-	public int getTransfalloff()
-	{
-		return transfalloff;
-	}
-
-	public int getReflectblur()
-	{
-		return reflectblur;
-	}
-
-	public boolean isTwoSided()
-	{
-		return twoSided;
-	}
-
-	public int getType()
-	{
-		return type;
-	}
-
-	public int getSelfilum()
-	{
-		return selfilum;
-	}
-
-	public float getWireThickness()
-	{
-		return wireThickness;
-	}
-
-	public TextureMap getTexture1Map()
-	{
-		return texture1Map;
-	}
-
-	public TextureMap getTexture2Map()
-	{
-		return texture2Map;
-	}
-
-	public TextureMap getOpacityMap()
-	{
-		return opacityMap;
-	}
-
-	public TextureMap getBumpMap()
-	{
-		return bumpMap;
-	}
-
-	public TextureMap getSpecularMap()
-	{
-		return specularMap;
-	}
-
-	public TextureMap getShininessMap()
-	{
-		return shininessMap;
-	}
-
-	public TextureMap getIlluminationMap()
-	{
-		return illuminationMap;
-	}
-
-	public TextureMap getReflectionMap()
-	{
-		return reflectionMap;
 	}
 
 	/**
@@ -435,16 +357,6 @@ public class Ab3dsMaterial
 	public void setSpecular( int r , int g , int b )
 	{
 		specular = new Ab3dsRGB( r , g , b );
-	}
-
-	/**
-	 * Set primary texture map.
-	 *
-	 * @param   map     New primary texture map.
-	 */
-	public void setTexture1Map( TextureMap map )
-	{
-		texture1Map = map;
 	}
 
 	/**

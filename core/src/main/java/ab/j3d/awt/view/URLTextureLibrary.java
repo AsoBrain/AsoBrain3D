@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import java.awt.image.*;
 import java.io.*;
 import java.net.*;
@@ -39,6 +40,7 @@ implements TextureLibrary
 	/**
 	 * Base URL for resolving texture names to images.
 	 */
+	@Getter
 	private URL imagesUrl;
 
 	public URLTextureLibrary( URL imagesUrl )
@@ -161,8 +163,4 @@ implements TextureLibrary
 		return getImageUrl( imagesUrl, textureMap.getName() );
 	}
 
-	public URL getImagesUrl()
-	{
-		return imagesUrl;
-	}
 }

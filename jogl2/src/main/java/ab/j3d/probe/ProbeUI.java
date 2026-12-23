@@ -18,6 +18,7 @@
  */
 package ab.j3d.probe;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
@@ -176,16 +177,12 @@ public class ProbeUI
 
 	private abstract class Probe
 	{
+		@Getter
 		private final String name;
 
 		protected Probe( String name )
 		{
 			this.name = name;
-		}
-
-		public String getName()
-		{
-			return name;
 		}
 
 		public abstract Image getExpectedImage()

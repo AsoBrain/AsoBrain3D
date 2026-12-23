@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 
@@ -87,6 +88,7 @@ public class RenderedPolygon
 	/**
 	 * Flag to indicate that the polygon is back facing.
 	 */
+	@Getter
 	public boolean backface;
 
 	/**
@@ -325,17 +327,6 @@ public class RenderedPolygon
 	public boolean inViewVolume( int imageWidth, int imageHeight )
 	{
 		return ( minImageX < imageWidth ) && ( maxImageX >= 0 ) && ( minImageY < imageHeight ) && ( maxImageY >= 0 );
-	}
-
-	/**
-	 * Test if this is a back face.
-	 *
-	 * @return  <code>true</code> if this is a backface;
-	 *          <code>false</code> if this is not a (back)face.
-	 */
-	public boolean isBackface()
-	{
-		return backface;
 	}
 
 	/**

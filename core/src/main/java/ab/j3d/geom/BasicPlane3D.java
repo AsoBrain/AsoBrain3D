@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import ab.j3d.*;
 
@@ -41,6 +42,8 @@ public class BasicPlane3D
 	 *   A * x + B * y + C * z = D
 	 * </pre>
 	 */
+	@Getter
+	@Setter
 	private Vector3D normal;
 
 	/**
@@ -50,6 +53,8 @@ public class BasicPlane3D
 	 *   A * x + B * y + C * z = D
 	 * </pre>
 	 */
+	@Getter
+	@Setter
 	private double distance;
 
 	/**
@@ -57,6 +62,8 @@ public class BasicPlane3D
 	 * both sides of the plane are 'visible'; if not set, the plane is only
 	 * visible from the side in which the plane normal points.
 	 */
+	@Getter
+	@Setter
 	private boolean twoSided;
 
 	/**
@@ -193,63 +200,6 @@ public class BasicPlane3D
 	public BasicPlane3D( Vector3D normal, Vector3D point, boolean twoSided )
 	{
 		this( normal, Vector3D.dot( normal, point ), twoSided );
-	}
-
-	public double getDistance()
-	{
-		return distance;
-	}
-
-	public Vector3D getNormal()
-	{
-		return normal;
-	}
-
-	public boolean isTwoSided()
-	{
-		return twoSided;
-	}
-
-	/**
-	 * Set distance component of plane relative to origin. This defines the
-	 * <code>D</code> variable in the plane equation:
-	 * <pre>
-	 *   A * x + B * y + C * z = D
-	 * </pre>
-	 *
-	 * @param   distance    Distance to origin of plane in 3D space.
-	 */
-	public void setDistance( double distance )
-	{
-		this.distance = distance;
-	}
-
-	/**
-	 * Set plane normal. This defines the <code>A</code>, <code>B</code>, and
-	 * <code>C</code> variables  in the plane equation:
-	 * <pre>
-	 *   A * x + B * y + C * z = D
-	 * </pre>
-	 *
-	 * @param   normal      Normal of plane in 3D space.
-	 *
-	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
-	 */
-	public void setNormal( Vector3D normal )
-	{
-		this.normal = normal;
-	}
-
-	/**
-	 * Mark plane as one- or two-sided. If two-sided, both sides of the plane
-	 * are 'visible'; if one-sided, the plane is only visible from the side in
-	 * which the plane normal points.
-	 *
-	 * @param   twoSided    Plane is two-sided.
-	 */
-	public void setTwoSided( boolean twoSided )
-	{
-		this.twoSided = twoSided;
 	}
 
 	public String toString()

@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -56,26 +57,31 @@ implements GLEventListener
 	/**
 	 * Specifies which OpenGL capabilities should be used, if available.
 	 */
+	@Getter
 	private final JOGLConfiguration configuration;
 
 	/**
 	 * Provides information about OpenGL capabilities.
 	 */
+	@Getter
 	private @Nullable JOGLCapabilities capabilities;
 
 	/**
 	 * Scene input translator for this View.
 	 */
+	@Getter
 	private final ViewControlInput controlInput;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
+	@Getter
 	private double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
+	@Getter
 	private double backClipDistance;
 
 	private @Nullable RenderThread renderThread;
@@ -171,43 +177,11 @@ implements GLEventListener
 		addOverlay( new RenderStatisticsOverlay() );
 	}
 
-	/**
-	 * Returns the view's rendering configuration.
-	 *
-	 * @return Rendering configuration.
-	 */
-	public JOGLConfiguration getConfiguration()
-	{
-		return configuration;
-	}
-
-	/**
-	 * Returns the view's rendering capabilities.
-	 *
-	 * @return Rendering capabilities.
-	 */
-	public JOGLCapabilities getCapabilities()
-	{
-		return capabilities;
-	}
-
-	@Override
-	public double getFrontClipDistance()
-	{
-		return frontClipDistance;
-	}
-
 	@Override
 	public void setFrontClipDistance( double frontClipDistance )
 	{
 		this.frontClipDistance = frontClipDistance;
 		update();
-	}
-
-	@Override
-	public double getBackClipDistance()
-	{
-		return backClipDistance;
 	}
 
 	@Override
@@ -304,12 +278,6 @@ implements GLEventListener
 		double backClipDistance = this.backClipDistance;
 
 		return Projector.createInstance( getProjectionPolicy(), imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
-	}
-
-	@Override
-	public ViewControlInput getControlInput()
-	{
-		return controlInput;
 	}
 
 	/**

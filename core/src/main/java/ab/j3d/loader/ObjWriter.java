@@ -18,6 +18,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
 import java.io.*;
 import java.nio.charset.*;
 import java.text.*;
@@ -84,6 +85,8 @@ public class ObjWriter
 	/**
 	 * Converter for image URLs used in MTL files.
 	 */
+	@Getter
+	@Setter
 	private TextureNameConverter textureNameConverter = new DefaultTextureNameConverter();
 
 	/**
@@ -93,17 +96,23 @@ public class ObjWriter
 	 * in common rendering software. E.g. Blender imports the OBJ using only the
 	 * final 'cube_top' texture as if it were a longitude/latitude map.
 	 */
+	@Getter
+	@Setter
 	private boolean reflectionMapsEnabled = false;
 
 	/**
 	 * Whether unsupported reflection properties are written as comments.
 	 */
+	@Getter
+	@Setter
 	private boolean reflectionCommentsEnabled = false;
 
 	/**
 	 * Whether {@link Object3D objects} should be written as named polygon
 	 * groups, instead of individual objects.
 	 */
+	@Getter
+	@Setter
 	private boolean writeObjectsAsGroups = false;
 
 	/**
@@ -111,96 +120,13 @@ public class ObjWriter
 	 * normal of a face. Always writing face normals may offer improved
 	 * compatibility, but also produces larger output.
 	 */
+	@Getter
+	@Setter
 	private boolean writeFaceNormals = false;
 
 	public ObjWriter( @Nullable TextureLibrary textureLibrary )
 	{
 		this.textureLibrary = textureLibrary;
-	}
-
-	/**
-	 * Returns the converter for image URLs used in MTL files.
-	 *
-	 * @return URL converter.
-	 */
-	public TextureNameConverter getTextureNameConverter()
-	{
-		return textureNameConverter;
-	}
-
-	/**
-	 * Sets the converter for image URLs used in MTL files.
-	 *
-	 * @param textureNameConverter URL converter to set.
-	 */
-	public void setTextureNameConverter( TextureNameConverter textureNameConverter )
-	{
-		this.textureNameConverter = textureNameConverter;
-	}
-
-	public boolean isReflectionMapsEnabled()
-	{
-		return reflectionMapsEnabled;
-	}
-
-	public void setReflectionMapsEnabled( boolean reflectionMapsEnabled )
-	{
-		this.reflectionMapsEnabled = reflectionMapsEnabled;
-	}
-
-	/**
-	 * Returns whether unsupported reflection properties are written as
-	 * comments.
-	 *
-	 * @return {@code true} to write comments with unsupported reflection
-	 * properties.
-	 */
-	public boolean isReflectionCommentsEnabled()
-	{
-		return reflectionCommentsEnabled;
-	}
-
-	/**
-	 * Sets whether unsupported reflection properties are written as comments.
-	 *
-	 * @param reflectionCommentsEnabled {@code true} to write comments with
-	 *                                  unsupported reflection properties.
-	 */
-	public void setReflectionCommentsEnabled( boolean reflectionCommentsEnabled )
-	{
-		this.reflectionCommentsEnabled = reflectionCommentsEnabled;
-	}
-
-	/**
-	 * Returns whether {@link Object3D objects} should be written as named
-	 * polygon groups, instead of individual objects.
-	 *
-	 * @return {@code true} when writing objects as groups.
-	 */
-	public boolean isWriteObjectsAsGroups()
-	{
-		return writeObjectsAsGroups;
-	}
-
-	/**
-	 * Sets whether {@link Object3D objects} should be written as named polygon
-	 * groups, instead of individual objects.
-	 *
-	 * @param writeObjectsAsGroups {@code true} to write objects as groups.
-	 */
-	public void setWriteObjectsAsGroups( boolean writeObjectsAsGroups )
-	{
-		this.writeObjectsAsGroups = writeObjectsAsGroups;
-	}
-
-	public boolean isWriteFaceNormals()
-	{
-		return writeFaceNormals;
-	}
-
-	public void setWriteFaceNormals( boolean writeFaceNormals )
-	{
-		this.writeFaceNormals = writeFaceNormals;
 	}
 
 	/**
@@ -902,16 +828,19 @@ public class ObjWriter
 		/**
 		 * Vertex index (1+).
 		 */
+		@Getter
 		private final int vertexIndex;
 
 		/**
 		 * Texture vertex index (1+ or 0=undefined).
 		 */
+		@Getter
 		private final int textureVertexIndex;
 
 		/**
 		 * Normal index (1+ or 0=undefined).
 		 */
+		@Getter
 		private final int normalIndex;
 
 		private ObjVertex( int vertexIndex, int textureVertexIndex, int normalIndex )
@@ -919,21 +848,6 @@ public class ObjWriter
 			this.vertexIndex = vertexIndex;
 			this.textureVertexIndex = textureVertexIndex;
 			this.normalIndex = normalIndex;
-		}
-
-		public int getVertexIndex()
-		{
-			return vertexIndex;
-		}
-
-		public int getTextureVertexIndex()
-		{
-			return textureVertexIndex;
-		}
-
-		public int getNormalIndex()
-		{
-			return normalIndex;
 		}
 
 		@Override

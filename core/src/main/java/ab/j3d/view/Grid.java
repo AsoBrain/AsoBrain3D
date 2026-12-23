@@ -21,6 +21,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -34,90 +35,66 @@ public class Grid
 	/**
 	 * Grid enabled/disabled flag.
 	 */
+	@Getter
+	@Setter
 	private boolean enabled = false;
 
 	/**
 	 * Transforms grid to world coordinates.
 	 */
+	@Getter
+	@Setter
 	private Matrix3D grid2wcs = Matrix3D.IDENTITY;
 
 
 	/**
 	 * Minimum X coordinate of grid in cell units.
 	 */
+	@Getter
+	@Setter
 	private int minimumX = -100;
 
 	/**
 	 * Minimum Y coordinate of grid in cell units.
 	 */
+	@Getter
+	@Setter
 	private int minimumY = -100;
 
 	/**
 	 * Maximum X coordinate of grid in cell units.
 	 */
+	@Getter
+	@Setter
 	private int maximumX = 100;
 
 	/**
 	 * Maximum Y coordinate of grid in cell units.
 	 */
+	@Getter
+	@Setter
 	private int maximumY = 100;
 
 	/**
 	 * Size of each grid cell in world units.
 	 */
+	@Getter
 	private int cellSize = 1;
 
 	/**
 	 * If set, highlight X/Y grid axes.
 	 */
+	@Getter
+	@Setter
 	private boolean highlightAxes = true;
 
 	/**
 	 * Interval for highlighted grid lines. Less or equal to zero if
 	 * highlighting is disabled.
 	 */
+	@Getter
+	@Setter
 	private int highlightInterval = 10;
-
-	/**
-	 * Get grid enabled option.
-	 *
-	 * @return  <code>true</code> if grid is enabled;
-	 *          <code>false</code> if grid is disabled.
-	 */
-	public boolean isEnabled()
-	{
-		return enabled;
-	}
-
-	/**
-	 * Get grid enabled option.
-	 *
-	 * @param   enabled     Grid enabled.
-	 */
-	public void setEnabled( boolean enabled )
-	{
-		this.enabled = enabled;
-	}
-
-	/**
-	 * Get transform from grid to world coordinates.
-	 *
-	 * @return  Transform from grid to world coordinates.
-	 */
-	public Matrix3D getGrid2wcs()
-	{
-		return grid2wcs;
-	}
-
-	/**
-	 * Set transform from grid to world coordinates.
-	 *
-	 * @param   grid2wcs    Transforms grid to world coordinates.
-	 */
-	public void setGrid2wcs( Matrix3D grid2wcs )
-	{
-		this.grid2wcs = grid2wcs;
-	}
 
 	/**
 	 * Set bounds of grid in cell units.
@@ -139,16 +116,6 @@ public class Grid
 	}
 
 	/**
-	 * Get size of each grid cell in world units.
-	 *
-	 * @return  Size of each grid cell in world units.
-	 */
-	public int getCellSize()
-	{
-		return cellSize;
-	}
-
-	/**
 	 * Size of each grid cell in world units.
 	 *
 	 * @param   cellSize    Size of each grid cell in world units.
@@ -166,126 +133,4 @@ public class Grid
 		this.cellSize = cellSize;
 	}
 
-	/**
-	 * Get X/Y grid axes highlight option.
-	 *
-	 * @return  <code>true</code> if X/Y grid axes are highlighted;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isHighlightAxes()
-	{
-		return highlightAxes;
-	}
-
-	/**
-	 * Set X/Y grid axes highlight option.
-	 *
-	 * @param   highlightAxes   If set, highlight X/Y grid axes.
-	 */
-	public void setHighlightAxes( boolean highlightAxes )
-	{
-		this.highlightAxes = highlightAxes;
-	}
-
-	/**
-	 * Get interval for highlighted grid lines.
-	 *
-	 * @return  Interval for highlighted grid lines;
-	 *          <= 0 if disabled.
-	 */
-	public int getHighlightInterval()
-	{
-		return highlightInterval;
-	}
-
-	/**
-	 * Set interval for highlighted grid lines.
-	 *
-	 * @param   highlightInterval   Interval for highlighted grid lines
-	 *                              (<= 0 to disable).
-	 */
-	public void setHighlightInterval( int highlightInterval )
-	{
-		this.highlightInterval = highlightInterval;
-	}
-
-	/**
-	 * Get minimum X coordinate of grid in cell units.
-	 *
-	 * @return  Minimum X coordinate of grid in cell units.
-	 */
-	public int getMinimumX()
-	{
-		return minimumX;
-	}
-
-	/**
-	 * Set minimum X coordinate of grid in cell units.
-	 *
-	 * @param   minimumX    Minimum X coordinate of grid in cell units.
-	 */
-	public void setMinimumX( int minimumX )
-	{
-		this.minimumX = minimumX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of grid in cell units.
-	 *
-	 * @return  Minimum Y coordinate of grid in cell units.
-	 */
-	public int getMinimumY()
-	{
-		return minimumY;
-	}
-
-	/**
-	 * Set minimum Y coordinate of grid in cell units.
-	 *
-	 * @param   minimumY    Minimum Y coordinate of grid in cell units.
-	 */
-	public void setMinimumY( int minimumY )
-	{
-		this.minimumY = minimumY;
-	}
-
-	/**
-	 * Get maximum X coordinate of grid in cell units.
-	 *
-	 * @return  Maximum X coordinate of grid in cell units.
-	 */
-	public int getMaximumX()
-	{
-		return maximumX;
-	}
-
-	/**
-	 * Set maximum X coordinate of grid in cell units.
-	 *
-	 * @param   maximumX    Maximum X coordinate of grid in cell units.
-	 */
-	public void setMaximumX( int maximumX )
-	{
-		this.maximumX = maximumX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of grid in cell units.
-	 *
-	 * @return  Maximum Y coordinate of grid in cell units.
-	 */
-	public int getMaximumY()
-	{
-		return maximumY;
-	}
-
-	/**
-	 * Set maximum Y coordinate of grid in cell units.
-	 *
-	 * @param   maximumY    Maximum Y coordinate of grid in cell units.
-	 */
-	public void setMaximumY( int maximumY )
-	{
-		this.maximumY = maximumY;
-	}
 }

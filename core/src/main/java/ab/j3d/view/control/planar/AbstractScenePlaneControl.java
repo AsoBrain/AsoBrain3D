@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import java.awt.geom.*;
 
 import ab.j3d.*;
@@ -39,26 +40,31 @@ public abstract class AbstractScenePlaneControl
 	/**
 	 * Start X coordinate of drag operation.
 	 */
+	@Getter
 	private double startX;
 
 	/**
 	 * Start Y coordinate of drag operation.
 	 */
+	@Getter
 	private double startY;
 
 	/**
 	 * End X coordinate of drag operation.
 	 */
+	@Getter
 	private double endX;
 
 	/**
 	 * End Y coordinate of drag operation.
 	 */
+	@Getter
 	private double endY;
 
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
+	@Getter
 	private boolean active;
 
 	protected AbstractScenePlaneControl()
@@ -109,46 +115,6 @@ public abstract class AbstractScenePlaneControl
 	}
 
 	/**
-	 * Get start X coordinate of drag operation.
-	 *
-	 * @return  Start X coordinate of drag operation.
-	 */
-	public double getStartX()
-	{
-		return startX;
-	}
-
-	/**
-	 * Get start Y coordinate of drag operation.
-	 *
-	 * @return  Start Y coordinate of drag operation.
-	 */
-	public double getStartY()
-	{
-		return startY;
-	}
-
-	/**
-	 * Get end X coordinate of drag operation.
-	 *
-	 * @return  End X coordinate of drag operation.
-	 */
-	public double getEndX()
-	{
-		return endX;
-	}
-
-	/**
-	 * Get end Y coordinate of drag operation.
-	 *
-	 * @return  End Y coordinate of drag operation.
-	 */
-	public double getEndY()
-	{
-		return endY;
-	}
-
-	/**
 	 * Get line that represents the drag movement on the drag plane from the
 	 * drag start point to the drag end point.
 	 *
@@ -185,14 +151,4 @@ public abstract class AbstractScenePlaneControl
 		return result;
 	}
 
-	/**
-	 * Test if this behavior is active. Meaning that is currently being used.
-	 *
-	 * @return  <code>true</code> if this behavior is active;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isActive()
-	{
-		return active;
-	}
 }

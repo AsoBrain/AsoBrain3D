@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
@@ -56,6 +57,8 @@ public class PovMesh
 	 * to perform boolean operations, like {@link PovBool#DIFFERENCE} to make
 	 * holes.
 	 */
+	@Getter
+	@Setter
 	private @Nullable PovVector insideVector;
 
 	/**
@@ -122,35 +125,6 @@ public class PovMesh
 		super( name, texture );
 
 		insideVector = null;
-	}
-
-	/**
-	 * Get optional inside vector of a mesh that makes it solid. Which, in turn,
-	 * makes it possible to use it as constructive solid geometry; for example,
-	 * to perform boolean operations, like {@link PovBool#DIFFERENCE} to make
-	 * holes.
-	 *
-	 * @return  Inside vector of a mesh that makes it solid;
-	 *          <code>null</code> if the mesh is not solid (just surfaces).
-	 */
-	public PovVector getInsideVector()
-	{
-		return insideVector;
-	}
-
-	/**
-	 * Set optional inside vector of a mesh to make it solid. Which, in turn,
-	 * makes it possible to use it as constructive solid geometry; for example,
-	 * to perform boolean operations, like {@link PovBool#DIFFERENCE} to make
-	 * holes.
-	 *
-	 * @param   insideVector    Inside vector of a mesh to make it solid
-	 *                          (typically <code>&lt;0,0,1&gt;</code>;
-	 *                          <code>null</code> to make the mesh not solid).
-	 */
-	public void setInsideVector( PovVector insideVector )
-	{
-		this.insideVector = insideVector;
 	}
 
 	/**

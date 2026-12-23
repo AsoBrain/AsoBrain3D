@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import org.jspecify.annotations.*;
@@ -64,11 +65,15 @@ public abstract class UVGenerator
 	/**
 	 * Last generated U-coordinate.
 	 */
+	@Getter
+	@Setter( AccessLevel.PROTECTED )
 	private float u = 0.0f;
 
 	/**
 	 * Last generated V-coordinate.
 	 */
+	@Getter
+	@Setter( AccessLevel.PROTECTED )
 	private float v = 0.0f;
 
 	/**
@@ -92,47 +97,4 @@ public abstract class UVGenerator
 	 */
 	public abstract void generate( double x, double y, double z );
 
-	/**
-	 * Set generated U-coordinate. This should be called by the implementation.
-	 *
-	 * @param u U-coordinate to set.
-	 */
-	protected void setU( float u )
-	{
-		this.u = u;
-	}
-
-	/**
-	 * Set generated V-coordinate. This should be called by the implementation.
-	 *
-	 * @param v V-coordinate to set.
-	 */
-	protected void setV( float v )
-	{
-		this.v = v;
-	}
-
-	/**
-	 * Get generated U-coordinate for last point that was passed to the {@link
-	 * #generate} method.
-	 *
-	 * @return Last generated U-coordinate.
-	 */
-
-	public float getU()
-	{
-		return u;
-	}
-
-	/**
-	 * Get generated V-coordinate for last point that was passed to the {@link
-	 * #generate} method.
-	 *
-	 * @return Last generated V-coordinate.
-	 */
-
-	public float getV()
-	{
-		return v;
-	}
 }

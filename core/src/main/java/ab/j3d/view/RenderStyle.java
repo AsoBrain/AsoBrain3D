@@ -20,6 +20,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -40,81 +41,110 @@ public class RenderStyle
 	/**
 	 * Flag to indicate that rendering with appearance is enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean materialEnabled;
 
 	/**
 	 * Flag to indicate that lighting should be applied to rendering with
 	 * appearance.
 	 */
+	@Getter
+	@Setter
 	private boolean materialLightingEnabled;
 
 	/**
 	 * Override original appearance with this one. This may be <code>null</code>
 	 * to disable override.
 	 */
+	@Getter
+	@Setter
 	private @Nullable Appearance appearanceOverride;
 
 	/**
 	 * Extra alpha value for appearance. This can be used to make the appearance
 	 * (partially) translucent.
 	 */
+	@Getter
+	@Setter
 	private float extraAlpha;
 
 	/**
 	 * Flag to indicate that filling is enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean fillEnabled;
 
 	/**
 	 * Color to use for filling.
 	 */
+	@Setter
 	private @Nullable Color4 fillColor = null;
 
 	/**
 	 * Flag to indicate that lighting should be applied to filling.
 	 */
+	@Getter
+	@Setter
 	private boolean fillLightingEnabled;
 
 	/**
 	 * Flag to indicate that stroke (outline) is enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean strokeEnabled;
 
 	/**
 	 * Color to use for stroking.
 	 */
+	@Setter
 	private @Nullable Color4 strokeColor;
 
+	@Getter
+	@Setter
 	private float strokeWidth;
 
 	/**
 	 * Flag to indicate that lighting should be applied to strokes.
 	 */
+	@Getter
+	@Setter
 	private boolean strokeLightingEnabled;
 
 	/**
 	 * Flag to indicate that vertex rendering is enabled.
 	 */
+	@Getter
+	@Setter
 	private boolean vertexEnabled;
 
 	/**
 	 * Color to use for vertices.
 	 */
+	@Setter
 	private @Nullable Color4 vertexColor = null;
 
 	/**
 	 * Size of vertices.
 	 */
+	@Getter
+	@Setter
 	private float vertexSize;
 
 	/**
 	 * Flag to indicate that lighting should be applied to vertices.
 	 */
+	@Getter
+	@Setter
 	private boolean vertexLightingEnabled;
 
 	/**
 	 * Flag to indicate that backfaces should be culled.
 	 */
+	@Getter
+	@Setter
 	private boolean backfaceCullingEnabled;
 
 	public RenderStyle()
@@ -217,118 +247,6 @@ public class RenderStyle
 	}
 
 	/**
-	 * Check whether rendering with appearances is enabled.
-	 *
-	 * @return  <code>true</code> if rendering with appearances is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isMaterialEnabled()
-	{
-		return materialEnabled;
-	}
-
-	/**
-	 * Enable/disable rendering with appearances.
-	 *
-	 * @param   enable  Enable vs. disable rendering with appearances.
-	 */
-	public void setMaterialEnabled( boolean enable )
-	{
-		materialEnabled = enable;
-	}
-
-	/**
-	 * Check whether lighting is applied to rendering with appearance.
-	 *
-	 * @return  <code>true</code> if lighting is applied to rendering with appearance;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isMaterialLightingEnabled()
-	{
-		return materialLightingEnabled;
-	}
-
-	/**
-	 * Enable/disable application of lighting to rendering with appearance.
-	 *
-	 * @param   enable  Enable vs. disable of lighting for appearance rendering.
-	 */
-	public void setMaterialLightingEnabled( boolean enable )
-	{
-		materialLightingEnabled = enable;
-	}
-
-	/**
-	 * Get appearance override. The original appearance will be replaced with
-	 * this one.
-	 *
-	 * @return  Appearance override;
-	 *          <code>null</code> if disabled.
-	 */
-	public Appearance getAppearanceOverride()
-	{
-		return appearanceOverride;
-	}
-
-	/**
-	 * Set appearance override. The original appearance will be replaced with
-	 * this one. This may be <code>null</code> to disable override.
-	 *
-	 * @param   appearance    Appearance override (<code>null</code> to disable).
-	 */
-	public void setAppearanceOverride( Appearance appearance )
-	{
-		appearanceOverride = appearance;
-	}
-
-	/**
-	 * Get extra alpha value for appearance.
-	 *
-	 * @return  Extra alpha value for appearance (0.0 = completely translucent;
-	 *          1.0 = use unaltered alpha values from appearance).
-	 * Extra alpha value for appearance. This can be used to make the appearance
-	 * (partially) translucent.
-	 */
-	public float getExtraAlpha()
-	{
-		return extraAlpha;
-	}
-
-	/**
-	 * Set extra alpha value for appearance. This can be used to make the appearance
-	 * (partially) translucent.
-	 *
-	 * @param   alpha   Extra alpha value for appearance (0.0 = completely
-	 *                  translucent; 1.0 = use unaltered alpha values from
-	 *                  appearance).
-	 */
-	public void setExtraAlpha( float alpha )
-	{
-		extraAlpha = alpha;
-	}
-
-	/**
-	 * Check whether filling is enabled.
-	 *
-	 * @return  <code>true</code> if filling is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isFillEnabled()
-	{
-		return fillEnabled;
-	}
-
-	/**
-	 * Enable/disable that filling is enabled.
-	 *
-	 * @param   enable  Enable vs. disable filling is enabled.
-	 */
-	public void setFillEnabled( boolean enable )
-	{
-		fillEnabled = enable;
-	}
-
-	/**
 	 * Get color used for filling.
 	 *
 	 * @return  Color used for filling;
@@ -337,58 +255,6 @@ public class RenderStyle
 	public @Nullable Color4 getFillColor()
 	{
 		return fillColor;
-	}
-
-	/**
-	 * Set color to use for filling.
-	 *
-	 * @param   color   Color to use for filling.
-	 */
-	public void setFillColor( Color4 color )
-	{
-		fillColor = color;
-	}
-
-	/**
-	 * Check whether lighting is applied to filling.
-	 *
-	 * @return  <code>true</code> if lighting is applied to filling;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isFillLightingEnabled()
-	{
-		return fillLightingEnabled;
-	}
-
-	/**
-	 * Enable/disable application of lighting to filling.
-	 *
-	 * @param   enable  Enable vs. disable lighting for filling.
-	 */
-	public void setFillLightingEnabled( boolean enable )
-	{
-		fillLightingEnabled =  enable;
-	}
-
-	/**
-	 * Check whether stroke (outline) rendering is enabled.
-	 *
-	 * @return  <code>true</code> if stroke (outline) rendering is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isStrokeEnabled()
-	{
-		return strokeEnabled;
-	}
-
-	/**
-	 * Enable/disable rendering of strokes (outlines).
-	 *
-	 * @param   enable  Enable vs. disable rendering of strokes (outline).
-	 */
-	public void setStrokeEnabled( boolean enable )
-	{
-		strokeEnabled = enable;
 	}
 
 	/**
@@ -403,68 +269,6 @@ public class RenderStyle
 	}
 
 	/**
-	 * Set color to use for strokes.
-	 *
-	 * @param   color   Color to use for strokes.
-	 */
-	public void setStrokeColor( Color4 color )
-	{
-		strokeColor = color;
-	}
-
-	public float getStrokeWidth()
-	{
-		return strokeWidth;
-	}
-
-	public void setStrokeWidth( float width )
-	{
-		strokeWidth = width;
-	}
-
-	/**
-	 * Check whether lighting are applied to strokes.
-	 *
-	 * @return  <code>true</code> if lighting is applied to strokes;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isStrokeLightingEnabled()
-	{
-		return strokeLightingEnabled;
-	}
-
-	/**
-	 * Enable/disable application of lighting to strokes.
-	 *
-	 * @param   enable  Enable vs. disable lighting for strokes.
-	 */
-	public void setStrokeLightingEnabled( boolean enable )
-	{
-		strokeLightingEnabled = enable;
-	}
-
-	/**
-	 * Check whether vertex rendering is enabled.
-	 *
-	 * @return  <code>true</code> if vertex rendering is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isVertexEnabled()
-	{
-		return vertexEnabled;
-	}
-
-	/**
-	 * Enable/disable vertex rendering.
-	 *
-	 * @param   enable  Enable vs. disable vertex rendering.
-	 */
-	public void setVertexEnabled( boolean enable )
-	{
-		vertexEnabled = enable;
-	}
-
-	/**
 	 * Get color used for vertices.
 	 *
 	 * @return  Color used for vertices;
@@ -473,77 +277,6 @@ public class RenderStyle
 	public @Nullable Color4 getVertexColor()
 	{
 		return vertexColor;
-	}
-
-	/**
-	 * Set color to use for vertices.
-	 *
-	 * @param   color   Color to use for vertices.
-	 */
-	public void setVertexColor( Color4 color )
-	{
-		vertexColor = color;
-	}
-
-	/**
-	 * Check whether lighting are applied to vertices.
-	 *
-	 * @return  <code>true</code> if lighting are applied to vertices.
-	 */
-	public boolean isVertexLightingEnabled()
-	{
-		return vertexLightingEnabled;
-	}
-
-	/**
-	 * Enable/disable application of lighting to vertices.
-	 *
-	 * @param   enable  Enable vs. disable lighting for vertices.
-	 */
-	public void setVertexLightingEnabled( boolean enable )
-	{
-		vertexLightingEnabled = enable;
-	}
-
-	/**
-	 * Get size of vertices.
-	 *
-	 * @return  Size of vertices.
-	 */
-	public float getVertexSize()
-	{
-		return vertexSize;
-	}
-
-	/**
-	 * Set size of vertices.
-	 *
-	 * @param   size    Size of vertices.
-	 */
-	public void setVertexSize( float size )
-	{
-		vertexSize = size;
-	}
-
-	/**
-	 * Check whether backfaces are culled.
-	 *
-	 * @return  <code>true</code> if backfaces are culled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isBackfaceCullingEnabled()
-	{
-		return backfaceCullingEnabled;
-	}
-
-	/**
-	 * Enable/disable backfaces culling.
-	 *
-	 * @param   enable  Enable vs. disable culling of backfaces.
-	 */
-	public void setBackfaceCullingEnabled( boolean enable )
-	{
-		backfaceCullingEnabled = enable;
 	}
 
 	@Override

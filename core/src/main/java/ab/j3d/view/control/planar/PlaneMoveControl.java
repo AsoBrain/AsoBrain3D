@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 
@@ -71,6 +72,7 @@ public class PlaneMoveControl
 	/**
 	 * Current manipulation mode.
 	 */
+	@Getter
 	private ManipulationMode manipulationMode;
 
 	/**
@@ -95,11 +97,6 @@ public class PlaneMoveControl
 	public boolean isPlaneTwoSided()
 	{
 		return twoSidedPlane;
-	}
-
-	public ManipulationMode getManipulationMode()
-	{
-		return manipulationMode;
 	}
 
 	@Override

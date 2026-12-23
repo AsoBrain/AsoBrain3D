@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.util.*;
@@ -39,8 +40,15 @@ public class View3DPanel
 	/**
 	 * 3D view.
 	 */
+	@Getter
 	private final View3D view;
 
+	/**
+	 * Get tool bar.
+	 *
+	 *          <code>null</code> if panel has no tool bar.
+	 */
+	@Getter
 	public @Nullable JToolBar toolBar = null;
 
 	/**
@@ -66,17 +74,6 @@ public class View3DPanel
 	}
 
 	/**
-	 * Get tool bar.
-	 *
-	 * @return  Tool bar;
-	 *          <code>null</code> if panel has no tool bar.
-	 */
-	public JToolBar getToolBar()
-	{
-		return toolBar;
-	}
-
-	/**
 	 * Set tool bar. Note that can only be done once.
 	 *
 	 * @param   toolBar     Tool bar to use.
@@ -90,16 +87,6 @@ public class View3DPanel
 
 		add( toolBar, BorderLayout.SOUTH );
 		this.toolBar = toolBar;
-	}
-
-	/**
-	 * Get 3D view.
-	 *
-	 * @return  3D view.
-	 */
-	public View3D getView()
-	{
-		return view;
 	}
 
 	/**

@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -39,11 +40,13 @@ extends Object3D
 	/**
 	 * Height of cylinder (z-axis).
 	 */
+	@Getter
 	private final double height;
 
 	/**
 	 * Radius at bottom (z=0).
 	 */
+	@Getter
 	private final double radius;
 
 	/**
@@ -303,26 +306,6 @@ extends Object3D
 
 			faceGroup.addFace( new Face3D( faceNormal, 0.0, faceVertices, tessellation ) );
 		}
-	}
-
-	/**
-	 * Get height of cylinder.
-	 *
-	 * @return Height of cylinder.
-	 */
-	public double getHeight()
-	{
-		return height;
-	}
-
-	/**
-	 * Get radius of cylinder.
-	 *
-	 * @return Radius of cylinder.
-	 */
-	public double getRadius()
-	{
-		return radius;
 	}
 
 	@Override

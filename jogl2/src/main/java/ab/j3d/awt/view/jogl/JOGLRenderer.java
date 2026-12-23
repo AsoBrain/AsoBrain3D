@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import java.io.*;
 import java.util.*;
 import java.util.logging.*;
@@ -108,6 +109,7 @@ public class JOGLRenderer
 	/**
 	 * Manages shader programs.
 	 */
+	@Getter
 	private @Nullable ShaderManager shaderManager;
 
 	/**
@@ -348,11 +350,6 @@ public class JOGLRenderer
 		{
 			shadowMap.init( gl );
 		}
-	}
-
-	public ShaderManager getShaderManager()
-	{
-		return shaderManager;
 	}
 
 	/**
@@ -1978,6 +1975,7 @@ public class JOGLRenderer
 		/**
 		 * Number of primitives rendered during the last frame.
 		 */
+		@Getter
 		private int primitiveCount;
 
 		/**
@@ -1988,6 +1986,7 @@ public class JOGLRenderer
 		/**
 		 * Number of objects rendered during the last frame.
 		 */
+		@Getter
 		private int objectCount;
 
 		/**
@@ -1998,6 +1997,7 @@ public class JOGLRenderer
 		/**
 		 * Number of unique objects rendered during the last frame.
 		 */
+		@Getter
 		private int uniqueObjectCount;
 
 		/**
@@ -2024,39 +2024,6 @@ public class JOGLRenderer
 //				}
 //			} );
 			this.frameCounter = frameCounter;
-		}
-
-		/**
-		 * Returns the number of primitives rendered during the last frame.
-		 *
-		 * @return Number of primitives.
-		 */
-		public int getPrimitiveCount()
-		{
-			return primitiveCount;
-		}
-
-		/**
-		 * Returns the number of unique objects rendered during the last frame. Unique
-		 * is defined here as not equal to any of the other objects, based on {@link
-		 * Object#equals(Object)}.
-		 *
-		 * @return Number of unique objects.
-		 */
-		public int getUniqueObjectCount()
-		{
-			return uniqueObjectCount;
-		}
-
-		/**
-		 * Returns the number of objects rendered during the last frame. This includes
-		 * objects that are equal and objects being rendered multiple times.
-		 *
-		 * @return Number of objects.
-		 */
-		public int getObjectCount()
-		{
-			return objectCount;
 		}
 
 		/**
@@ -2194,29 +2161,16 @@ public class JOGLRenderer
 		/**
 		 * 3D object.
 		 */
+		@Getter
 		private final @Nullable Object3D object;
 
+		@Getter
 		private final @Nullable RenderStyle renderStyle;
 
 		StyledObject3D( Object3D object, RenderStyle renderStyle )
 		{
 			this.object = object;
 			this.renderStyle = renderStyle;
-		}
-
-		/**
-		 * Get 3D object.
-		 *
-		 * @return 3D object.
-		 */
-		public Object3D getObject()
-		{
-			return object;
-		}
-
-		public RenderStyle getRenderStyle()
-		{
-			return renderStyle;
 		}
 
 		public boolean equals( @Nullable Object obj )

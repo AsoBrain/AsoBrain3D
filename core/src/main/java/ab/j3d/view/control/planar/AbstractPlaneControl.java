@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 
@@ -40,16 +41,19 @@ public abstract class AbstractPlaneControl
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
+	@Getter
 	private boolean active;
 
 	/**
 	 * Start point of drag operation in WCS.
 	 */
+	@Getter
 	private @Nullable Vector3D wcsStart;
 
 	/**
 	 * End point of drag operation in WCS.
 	 */
+	@Getter
 	private @Nullable Vector3D wcsEnd;
 
 	/**
@@ -62,17 +66,6 @@ public abstract class AbstractPlaneControl
 		active   = false;
 		wcsStart = null;
 		wcsEnd   = null;
-	}
-
-	/**
-	 * Test if this control is active. Meaning that is currently being used.
-	 *
-	 * @return  <code>true</code> if this control is active;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isActive()
-	{
-		return active;
 	}
 
 	public boolean isEnabled()
@@ -120,26 +113,6 @@ public abstract class AbstractPlaneControl
 	{
 		this.wcsEnd = wcsEnd;
 		active = false;
-	}
-
-	/**
-	 * Get start point of drag operation in the world coordinate system (WCS).
-	 *
-	 * @return  Start point of drag operation in WCS.
-	 */
-	public Vector3D getWcsStart()
-	{
-		return wcsStart;
-	}
-
-	/**
-	 * Get end point of drag operation in the world coordinate system (WCS).
-	 *
-	 * @return  End point of drag operation in WCS.
-	 */
-	public Vector3D getWcsEnd()
-	{
-		return wcsEnd;
 	}
 
 	/**

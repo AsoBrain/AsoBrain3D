@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest;
 
+import lombok.*;
 import ab.j3d.control.*;
 import ab.j3d.control.controltest.model.*;
 
@@ -46,6 +47,7 @@ public class ControlTest
 	/**
 	 * The Model for this application.
 	 */
+	@Getter( AccessLevel.PROTECTED )
 	private final Model model;
 
 	public ControlTest()
@@ -65,15 +67,6 @@ public class ControlTest
 
 		new GUI( model );
 		this.model = model;
-	}
-
-	/**
-	 * Returns the model for this application.
-	 * @return the model for this application.
-	 */
-	protected Model getModel()
-	{
-		return model;
 	}
 
 	/**

@@ -17,6 +17,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.event.*;
 import java.util.*;
 
@@ -55,6 +56,7 @@ public class FromToCameraControl
 	/**
 	 * Distance of target point, relative to view position.
 	 */
+	@Getter
 	private double distance = 1000.0;
 
 	/**
@@ -100,6 +102,8 @@ public class FromToCameraControl
 	 * tested for equality against the event's
 	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
 	 */
+	@Getter
+	@Setter
 	private int rotateAroundToEventModifiers = InputEvent.BUTTON1_DOWN_MASK;
 
 	/**
@@ -107,6 +111,8 @@ public class FromToCameraControl
 	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
 	 * supported modifiers}.
 	 */
+	@Getter
+	@Setter
 	private int panEventModifiers = InputEvent.BUTTON3_DOWN_MASK;
 
 	/**
@@ -239,16 +245,6 @@ public class FromToCameraControl
 	{
 		/* view direction = negative direction of view's Z-axis in scene */
 		return new Vector3D( -scene2view.zx, -scene2view.zy, -scene2view.zz );
-	}
-
-	/**
-	 * Get distance of target point, relative to view position.
-	 *
-	 * @return  Distance of target point, relative to view position.
-	 */
-	public double getDistance()
-	{
-		return distance;
 	}
 
 	/**
@@ -617,51 +613,4 @@ public class FromToCameraControl
 		setScene2View( dragStartScene2View.plus( dx, dy, 0 ) );
 	}
 
-	/**
-	 * Get event modifiers that allow panning. This valus is tested for equality
-	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
-	 * supported modifiers}.
-	 *
-	 * @return  Event modifiers for panning.
-	 */
-	public int getPanEventModifiers()
-	{
-		return panEventModifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow panning. This valus is tested for equality
-	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
-	 * supported modifiers}.
-	 *
-	 * @param   modifiers   Event modifiers for panning.
-	 */
-	public void setPanEventModifiers( int modifiers )
-	{
-		panEventModifiers = modifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow rotating around the to-point. This valus
-	 * is tested for equality against the event's
-	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
-	 *
-	 * @return  Event modifiers for dragging from-point around to-point.
-	 */
-	public int getRotateAroundToEventModifiers()
-	{
-		return rotateAroundToEventModifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow rotating around the to-point. This valus
-	 * is tested for equality against the event's
-	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
-	 *
-	 * @param   modifiers   Event modifiers for rotating around the to-point.
-	 */
-	public void setRotateAroundToEventModifiers( int modifiers )
-	{
-		rotateAroundToEventModifiers = modifiers;
-	}
 }

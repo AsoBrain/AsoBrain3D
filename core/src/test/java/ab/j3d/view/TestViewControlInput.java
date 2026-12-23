@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -281,6 +282,7 @@ class TestViewControlInput
 		/**
 		 * Last event that was handled.
 		 */
+		@Getter
 		private @Nullable EventObject lastEvent;
 
 		/**
@@ -326,14 +328,5 @@ class TestViewControlInput
 			                     0.0, 1.0, 0.0, 0.0 );
 		}
 
-		/**
-		 * Get last event that was handled.
-		 *
-		 * @return Last event that was handled.
-		 */
-		public EventObject getLastEvent()
-		{
-			return lastEvent;
-		}
 	}
 }

@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import ab.j3d.*;
 
@@ -40,6 +41,7 @@ public class BasicPolygon3D
 	/**
 	 * Plane is two-sided.
 	 */
+	@Getter
 	private final boolean twoSided;
 
 	/**
@@ -109,8 +111,4 @@ public class BasicPolygon3D
 		return result;
 	}
 
-	public boolean isTwoSided()
-	{
-		return twoSided;
-	}
 }

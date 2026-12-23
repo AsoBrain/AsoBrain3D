@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -38,6 +39,7 @@ extends Object3D
 	/**
 	 * Parameter value matching the current vertex coordinates.
 	 */
+	@Getter
 	private Vector3D parameter;
 
 	/**
@@ -135,16 +137,6 @@ extends Object3D
 		}
 
 		return new ParametricObject3D( objectA, parametricCoordinates, sizeA );
-	}
-
-	/**
-	 * Returns the parameter value for the current geometry.
-	 *
-	 * @return Parameter value.
-	 */
-	public Vector3D getParameter()
-	{
-		return parameter;
 	}
 
 	/**

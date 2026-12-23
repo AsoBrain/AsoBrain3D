@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 import org.jspecify.annotations.*;
 
@@ -36,6 +37,8 @@ public class Bounds3DBuilderVisitor
 	/**
 	 * Builder of 3D bounds.
 	 */
+	@Getter
+	@Setter
 	private Bounds3DBuilder builder;
 
 	/**
@@ -63,26 +66,6 @@ public class Bounds3DBuilderVisitor
 	{
 		Bounds3DBuilder builder = getBuilder();
 		return builder.getBounds();
-	}
-
-	/**
-	 * Get {@link Bounds3DBuilder} used by this visitor.
-	 *
-	 * @return  {@link Bounds3DBuilder}.
-	 */
-	public Bounds3DBuilder getBuilder()
-	{
-		return builder;
-	}
-
-	/**
-	 * Set {@link Bounds3DBuilder} to use by this visitor.
-	 *
-	 * @param   builder     Builder of 3D bounds.
-	 */
-	public void setBuilder( Bounds3DBuilder builder )
-	{
-		this.builder = builder;
 	}
 
 	@Override

@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -188,8 +189,10 @@ implements Runnable
 
 	private abstract static class Template
 	{
+		@Setter
 		private Vector3D cameraLocation;
 
+		@Setter
 		private Vector3D cameraTarget;
 
 		protected Template()
@@ -198,16 +201,6 @@ implements Runnable
 			cameraTarget = new Vector3D( 0.0, 150.0, 40.0 );
 //			_cameraLocation = new Vector3D( 4000.0, 1500.0, 4000.0 );
 //			_cameraTarget   = new Vector3D( 0.0, 1500.0, 40.0 );
-		}
-
-		public void setCameraLocation( Vector3D cameraLocation )
-		{
-			this.cameraLocation = cameraLocation;
-		}
-
-		public void setCameraTarget( Vector3D cameraTarget )
-		{
-			this.cameraTarget = cameraTarget;
 		}
 
 		public void configureView( View3D target )
