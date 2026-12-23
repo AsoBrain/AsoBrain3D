@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -44,12 +45,12 @@ public abstract class AbstractPlaneControl
 	/**
 	 * Start point of drag operation in WCS.
 	 */
-	private Vector3D wcsStart;
+	private @Nullable Vector3D wcsStart;
 
 	/**
 	 * End point of drag operation in WCS.
 	 */
-	private Vector3D wcsEnd;
+	private @Nullable Vector3D wcsEnd;
 
 	/**
 	 * List of registered views.

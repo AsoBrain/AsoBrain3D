@@ -21,7 +21,7 @@ package ab.j3d.geom;
 import java.util.*;
 
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represents a tessellation.
@@ -380,7 +380,6 @@ public class Tessellation
 	/**
 	 * Primitives that the tessellation consists of.
 	 */
-	@NotNull
 	protected final List<TessellationPrimitive> primitives;
 
 	/**
@@ -388,7 +387,6 @@ public class Tessellation
 	 * a list of indices in {@link Face3D#getVertices()} that forms a line
 	 * strip.
 	 */
-	@NotNull
 	private List<int[]> outlines;
 
 	/**
@@ -402,25 +400,23 @@ public class Tessellation
 	 * @param outlines   Outlines of tessellated shapes.
 	 * @param primitives Primitives that define the tessellation.
 	 */
-	public Tessellation( @NotNull List<int[]> outlines, @NotNull List<TessellationPrimitive> primitives )
+	public Tessellation( List<int[]> outlines, List<TessellationPrimitive> primitives )
 	{
 		this.outlines = outlines;
 		this.primitives = primitives;
 	}
 
-	@NotNull
 	public List<TessellationPrimitive> getPrimitives()
 	{
 		return primitives;
 	}
 
-	@NotNull
 	public List<int[]> getOutlines()
 	{
 		return outlines;
 	}
 
-	public void setOutlines( @NotNull List<int[]> outlines )
+	public void setOutlines( List<int[]> outlines )
 	{
 		this.outlines = outlines;
 	}
@@ -432,7 +428,7 @@ public class Tessellation
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result = false;
 		if ( obj == this )

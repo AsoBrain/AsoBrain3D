@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import org.jspecify.annotations.*;
 import java.io.IOException;
 
 /**
@@ -34,7 +35,7 @@ public class FaceList
 	/**
 	 * Array of faces in list.
 	 */
-	private Triangle[] faces = null;
+	private Triangle @Nullable [] faces = null;
 
 	public static class FaceMaterial
 		extends DataChunk

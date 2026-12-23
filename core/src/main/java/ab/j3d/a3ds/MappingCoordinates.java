@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 /**
@@ -34,12 +35,12 @@ public class MappingCoordinates
 	/**
 	 * Texture X-coordinate for each vertex (a.k.a. U-coordinates).
 	 */
-	private float[] mapX;
+	private float @Nullable [] mapX;
 
 	/**
 	 * Texture Y-coordinate for each vertex (a.k.a. V-coordinates).
 	 */
-	private float[] mapY;
+	private float @Nullable [] mapY;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used

@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
@@ -173,6 +174,6 @@ public abstract class ContentNodeContextAction
 	 * @param   contentNode         {@link ContentNode} on which was clicked, can be null.
 	 * @param   face3DIntersection  {@link Face3DIntersection} that was found, can be null.
 	 */
-	protected abstract void run( ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection );
+	protected abstract void run( @Nullable ControlInputEvent controlInputEvent, @Nullable ContentNode contentNode, @Nullable Face3DIntersection face3DIntersection );
 }
 

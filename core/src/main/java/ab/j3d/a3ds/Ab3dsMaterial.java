@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 /**
@@ -92,14 +93,14 @@ public class Ab3dsMaterial
 	/*
 	 * Texture maps.
 	 */
-	private TextureMap texture1Map;
-	private TextureMap texture2Map;
-	private TextureMap opacityMap;
-	private TextureMap bumpMap;
-	private TextureMap specularMap;
-	private TextureMap shininessMap;
-	private TextureMap illuminationMap;
-	private TextureMap reflectionMap;
+	private @Nullable TextureMap texture1Map;
+	private @Nullable TextureMap texture2Map;
+	private @Nullable TextureMap opacityMap;
+	private @Nullable TextureMap bumpMap;
+	private @Nullable TextureMap specularMap;
+	private @Nullable TextureMap shininessMap;
+	private @Nullable TextureMap illuminationMap;
+	private @Nullable TextureMap reflectionMap;
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used

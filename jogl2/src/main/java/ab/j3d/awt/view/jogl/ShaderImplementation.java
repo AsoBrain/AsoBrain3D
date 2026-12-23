@@ -21,7 +21,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represents a specific API for using OpenGL Shading Language (GLSL) shaders.
@@ -40,8 +40,7 @@ public interface ShaderImplementation
 	 *
 	 * @return  Shader object.
 	 */
-	@NotNull
-	Shader createShader( @NotNull Shader.Type type );
+	Shader createShader( Shader.Type type );
 
 	/**
 	 * Creates a shader program.
@@ -51,6 +50,5 @@ public interface ShaderImplementation
 	 *
 	 * @return  Shader program.
 	 */
-	@NotNull
 	ShaderProgram createProgram( @Nullable String name );
 }

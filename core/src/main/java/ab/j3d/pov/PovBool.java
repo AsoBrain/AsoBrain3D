@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
 
@@ -84,7 +85,7 @@ public class PovBool
 	 *                      {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
 	 * @param   texture     Texture for the shape.
 	 */
-	public PovBool( String name , int type , PovTexture texture )
+	public PovBool( String name , int type , @Nullable PovTexture texture )
 	{
 		super( name , texture );
 

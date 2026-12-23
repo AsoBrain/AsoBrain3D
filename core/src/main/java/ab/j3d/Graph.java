@@ -23,7 +23,7 @@ package ab.j3d;
 
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A simple directed graph with a data associated with each node.
@@ -103,7 +103,6 @@ public class Graph<T>
 	 *
 	 * @return  Node<T> near <code>data</code>.
 	 */
-	@NotNull
 	public Node<T> getOrAdd( T data )
 	{
 		Node<T> result = get( data );
@@ -166,7 +165,7 @@ public class Graph<T>
 		 *
 		 * @return  Data.
 		 */
-		public T getData()
+		public @Nullable T getData()
 		{
 			return data;
 		}

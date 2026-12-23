@@ -19,7 +19,7 @@
 package ab.j3d.junit;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Tool class to help with testing {@link Bounds3D} objects.
@@ -38,7 +38,7 @@ public class Bounds3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( @Nullable String messagePrefix, @NotNull Bounds3D expected, @NotNull Bounds3D actual, double delta )
+	public static void assertEquals( @Nullable String messagePrefix, Bounds3D expected, Bounds3D actual, double delta )
 	{
 		String actualPrefix = messagePrefix == null ? "" : messagePrefix + " - ";
 		Vector3DTester.assertEquals( actualPrefix + "Incorrect 'v1'", expected.v1, actual.v1, delta );

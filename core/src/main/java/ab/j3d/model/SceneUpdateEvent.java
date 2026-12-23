@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -88,7 +89,7 @@ public class SceneUpdateEvent
 	 * @param   id      Event ID.
 	 * @param   node    Related node.
 	 */
-	public SceneUpdateEvent( Scene scene, int id, ContentNode node )
+	public SceneUpdateEvent( Scene scene, int id, @Nullable ContentNode node )
 	{
 		super( scene );
 		this.id = id;

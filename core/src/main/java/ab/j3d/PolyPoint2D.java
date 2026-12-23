@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.awt.geom.*;
 
 import static java.lang.Double.*;
@@ -340,7 +341,7 @@ public class PolyPoint2D
 	 * @return  <code>true</code> if the specified point is 'almost' equal;
 	 *          <code>false</code> if the specified point is different.
 	 */
-	public boolean almostEquals( PolyPoint2D other, double tolerance )
+	public boolean almostEquals( @Nullable PolyPoint2D other, double tolerance )
 	{
 		return ( other != null ) &&
 		         ( ( other == this ) ||
@@ -359,7 +360,7 @@ public class PolyPoint2D
 	 * @return  <code>true</code> if the specified object is equal to this;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 
@@ -599,7 +600,7 @@ public class PolyPoint2D
 	 *
 	 * @return  Point that was created (may be <code>null</code>).
 	 */
-	public static PolyPoint2D createInstance( String str )
+	public static PolyPoint2D createInstance( @Nullable String str )
 	{
 		PolyPoint2D result;
 

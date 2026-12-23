@@ -27,7 +27,7 @@ import ab.j3d.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Java 2D view implementation.
@@ -40,13 +40,11 @@ extends OffscreenView3D
 	/**
 	 * Component through which a rendering of the view is shown.
 	 */
-	@NotNull
 	private final Java2dViewComponent viewComponent;
 
 	/**
 	 * The SceneInputTranslator for this View.
 	 */
-	@NotNull
 	private final ViewControlInput controlInput;
 
 	/**
@@ -65,7 +63,6 @@ extends OffscreenView3D
 	 * <p>The tree is only calculated when the scene changes (indicated by
 	 * the {@link #bspTreeDirty} field).
 	 */
-	@NotNull
 	private final BSPTree bspTree;
 
 	/**
@@ -83,7 +80,7 @@ extends OffscreenView3D
 	 *                   background color of the current look and feel is
 	 *                   used.
 	 */
-	public Java2dView( @NotNull Scene scene, @Nullable Color background )
+	public Java2dView( Scene scene, @Nullable Color background )
 	{
 		super( scene );
 
@@ -115,7 +112,7 @@ extends OffscreenView3D
 	}
 
 	@Override
-	public void setBackground( @NotNull Background background )
+	public void setBackground( Background background )
 	{
 		Color4 color = background.getColor();
 		viewComponent.setBackground( new Color( color.getRedFloat(), color.getGreenFloat(), color.getBlueFloat(), color.getAlphaFloat() ) );
@@ -154,28 +151,28 @@ extends OffscreenView3D
 	}
 
 	@Override
-	public void contentNodeAdded( @NotNull SceneUpdateEvent event )
+	public void contentNodeAdded( SceneUpdateEvent event )
 	{
 		bspTreeDirty = true;
 		super.contentNodeAdded( event );
 	}
 
 	@Override
-	public void contentNodeContentUpdated( @NotNull SceneUpdateEvent event )
+	public void contentNodeContentUpdated( SceneUpdateEvent event )
 	{
 		bspTreeDirty = true;
 		super.contentNodeContentUpdated( event );
 	}
 
 	@Override
-	public void contentNodePropertyChanged( @NotNull SceneUpdateEvent event )
+	public void contentNodePropertyChanged( SceneUpdateEvent event )
 	{
 		bspTreeDirty = true;
 		super.contentNodePropertyChanged( event );
 	}
 
 	@Override
-	public void contentNodeRemoved( @NotNull SceneUpdateEvent event )
+	public void contentNodeRemoved( SceneUpdateEvent event )
 	{
 		bspTreeDirty = true;
 		super.contentNodeRemoved( event );
@@ -187,7 +184,6 @@ extends OffscreenView3D
 		viewComponent.repaint();
 	}
 
-	@NotNull
 	public BSPTree getBspTree()
 	{
 		BSPTree result = bspTree;
@@ -223,7 +219,7 @@ extends OffscreenView3D
 	}
 
 	@Override
-	protected void paintOverlay( @NotNull Graphics2D g2d )
+	protected void paintOverlay( Graphics2D g2d )
 	{
 		super.paintOverlay( g2d );
 	}

@@ -21,6 +21,7 @@
  */
 package ab.j3d.awt;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 import java.util.concurrent.*;
 import javax.swing.*;
@@ -47,7 +48,7 @@ public class AsynchronousSceneUpdate
 	/**
 	 * Prepares updates asynchronously.
 	 */
-	private PreparationRunner preparationRunner;
+	private @Nullable PreparationRunner preparationRunner;
 
 	/**
 	 * If set, the updater should effectively be synchronous, with the exception

@@ -29,7 +29,7 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A control for manipulating a content node based on its bounding box.
@@ -79,13 +79,13 @@ public class BoxControl
 	/**
 	 * Side that is currently being dragged.
 	 */
-	private BoxSide activeSide = null;
+	private @Nullable BoxSide activeSide = null;
 
 	/**
 	 * Listener to be used as a fallback, when no part of the box has captured
 	 * an event.
 	 */
-	private ContentNodeControl listener = null;
+	private @Nullable ContentNodeControl listener = null;
 
 	/**
 	 * Precedence of the control relative to other content node controls.
@@ -96,7 +96,7 @@ public class BoxControl
 	 * An arbitrary object that will be included in the {@link #toString} of
 	 * the control for easily recognizing a particular control.
 	 */
-	private Object tag = null;
+	private @Nullable Object tag = null;
 
 	/**
 	 * Whether the mouse is currently positioned inside the box.
@@ -150,8 +150,7 @@ public class BoxControl
 	 *
 	 * @return  Tag object.
 	 */
-	@Nullable
-	public Object getTag()
+	public @Nullable Object getTag()
 	{
 		return tag;
 	}
@@ -251,7 +250,7 @@ public class BoxControl
 	 *
 	 * @return  Object representing the specified side.
 	 */
-	public BoxSide getSide( @NotNull BoxSide.Side side )
+	public BoxSide getSide( BoxSide.Side side )
 	{
 		return sides.get( side.ordinal() );
 	}

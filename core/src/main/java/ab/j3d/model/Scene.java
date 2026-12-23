@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.*;
 
 import ab.j3d.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a 3D scene.
@@ -116,7 +116,7 @@ public class Scene
 	/**
 	 * Cached scene bounds.
 	 */
-	private Bounds3D bounds;
+	private @Nullable Bounds3D bounds;
 
 	/**
 	 * Flag to indicate that this scene is animated as opposed to static. An
@@ -239,7 +239,7 @@ public class Scene
 	 *
 	 * @param scene Scene to add legacy lights to.
 	 */
-	public static void addLegacyLights( @NotNull Scene scene )
+	public static void addLegacyLights( Scene scene )
 	{
 		scene.setAmbient( 0.4f, 0.4f, 0.4f );
 
@@ -285,7 +285,7 @@ public class Scene
 	 * @return Content node with the specified ID; <code>null</code> if no node
 	 *         with the specified ID was found.
 	 */
-	public final ContentNode getContentNode( @NotNull Object id )
+	public final @Nullable ContentNode getContentNode( Object id )
 	{
 		return contentNodes.get( id );
 	}
@@ -297,7 +297,7 @@ public class Scene
 	 *
 	 * @return Node that was added.
 	 */
-	public final ContentNode addContentNode( @NotNull ContentNode node )
+	public final ContentNode addContentNode( ContentNode node )
 	{
 		if ( !contentNodes.containsValue( node ) )
 		{
@@ -324,7 +324,7 @@ public class Scene
 	 *
 	 * @return Content node that was added.
 	 */
-	public final ContentNode addContentNode( @NotNull Object id, Matrix3D transform, @NotNull Node3D node3D )
+	public final ContentNode addContentNode( Object id, @Nullable Matrix3D transform, Node3D node3D )
 	{
 		return addContentNode( new ContentNode( id, transform, node3D ) );
 	}
@@ -337,7 +337,7 @@ public class Scene
 	 * @return <code>true</code> if a content node with the specified ID was found;
 	 *         <code>false</code> if the scene contains no such content node.
 	 */
-	public final boolean hasContentNode( @NotNull Object id )
+	public final boolean hasContentNode( Object id )
 	{
 		return ( getContentNode( id ) != null );
 	}
@@ -347,7 +347,7 @@ public class Scene
 	 *
 	 * @param id ID of content node.
 	 */
-	public void removeContentNode( @NotNull Object id )
+	public void removeContentNode( Object id )
 	{
 		ContentNode node = getContentNode( id );
 		if ( node != null )
@@ -379,8 +379,7 @@ public class Scene
 	 *
 	 * @return Bounding box of scene; <code>null</code> if scene is empty.
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
 		Bounds3D result = bounds;
 
@@ -412,7 +411,7 @@ public class Scene
 	 * @return <code>true</code> if the tree walk was finished normally;
 	 *         <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walk( @NotNull Node3DVisitor visitor )
+	public boolean walk( Node3DVisitor visitor )
 	{
 		return walk( visitor, Matrix3D.IDENTITY );
 	}
@@ -427,7 +426,7 @@ public class Scene
 	 * @return <code>true</code> if the tree walk was finished normally;
 	 *         <code>false</code> if the tree walk was aborted.
 	 */
-	public boolean walk( @NotNull Node3DVisitor visitor, @NotNull Matrix3D transform )
+	public boolean walk( Node3DVisitor visitor, Matrix3D transform )
 	{
 		boolean result = true;
 
@@ -527,7 +526,7 @@ public class Scene
 	 *
 	 * @param listener Listener to add.
 	 */
-	public void addSceneUpdateListener( @NotNull SceneUpdateListener listener )
+	public void addSceneUpdateListener( SceneUpdateListener listener )
 	{
 		if ( sceneUpdateListeners.contains( listener ) )
 		{
@@ -650,7 +649,6 @@ public class Scene
 	 *
 	 * @return Plane controls.
 	 */
-	@NotNull
 	public List<ScenePlaneControl> getPlaneControls()
 	{
 		return Collections.unmodifiableList( planeControls );
@@ -661,7 +659,7 @@ public class Scene
 	 *
 	 * @param planeControl Plane control to be added.
 	 */
-	public void addPlaneControl( @NotNull ScenePlaneControl planeControl )
+	public void addPlaneControl( ScenePlaneControl planeControl )
 	{
 		planeControls.add( planeControl );
 	}
@@ -671,7 +669,7 @@ public class Scene
 	 *
 	 * @param planeControl Plane control to be removed.
 	 */
-	public void removePlaneControl( @NotNull ScenePlaneControl planeControl )
+	public void removePlaneControl( ScenePlaneControl planeControl )
 	{
 		planeControls.remove( planeControl );
 	}

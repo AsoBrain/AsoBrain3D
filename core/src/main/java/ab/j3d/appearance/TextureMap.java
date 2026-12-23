@@ -18,7 +18,6 @@
  */
 package ab.j3d.appearance;
 
-import org.jetbrains.annotations.*;
 
 /**
  * This interface defines a texture map.
@@ -32,7 +31,6 @@ public interface TextureMap
 	 *
 	 * @return Texture name.
 	 */
-	@NotNull
 	String getName();
 
 	/**

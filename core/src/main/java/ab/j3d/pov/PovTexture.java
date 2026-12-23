@@ -23,7 +23,7 @@ import java.io.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.awt.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Pov Texture / material definition.
@@ -82,12 +82,12 @@ extends PovObject
 	/**
 	 * Name of texture (for declaration).
 	 */
-	private String name;
+	private @Nullable String name;
 
 	/**
 	 * A free material.
 	 */
-	private String free;
+	private @Nullable String free;
 
 	/**
 	 * Indicates the texture has been declared, so when used we only have to
@@ -98,17 +98,17 @@ extends PovObject
 	/**
 	 * In case of RGB texture, the rgb value.
 	 */
-	private PovVector rgb;
+	private @Nullable PovVector rgb;
 
 	/**
 	 * In case of image map, name of the image file.
 	 */
-	private TextureMap image;
+	private @Nullable TextureMap image;
 
 	/**
 	 * Ambient reflectivity factor.
 	 */
-	private PovVector ambient;
+	private @Nullable PovVector ambient;
 
 	/**
 	 * Diffuse reflectivity factor.
@@ -123,12 +123,12 @@ extends PovObject
 	/**
 	 * Reflection factor parallel to surface normal.
 	 */
-	private PovVector reflectionMin;
+	private @Nullable PovVector reflectionMin;
 
 	/**
 	 * Reflection factor perpendicular to surface normal.
 	 */
-	private PovVector reflectionMax;
+	private @Nullable PovVector reflectionMax;
 
 	/**
 	 * Metallic texture flag.
@@ -159,7 +159,7 @@ extends PovObject
 	/**
 	 * Scaling factor for texture image maps.
 	 */
-	private PovVector scale;
+	private @Nullable PovVector scale;
 
 	/**
 	 * Modified reference to a Texture. Currently only support rotation.
@@ -175,7 +175,7 @@ extends PovObject
 		/**
 		 * The rotation of the texture.
 		 */
-		private final PovVector rotation;
+		private final @Nullable PovVector rotation;
 
 		/**
 		 * Construct reference to PovTexture instance.
@@ -369,7 +369,6 @@ extends PovObject
 	 *
 	 * @return Texture name based on the given appearance.
 	 */
-	@NotNull
 	public static String getName( Appearance appearance )
 	{
 		return "APPEARANCE_" + Integer.toHexString( System.identityHashCode( appearance ) );
@@ -384,7 +383,7 @@ extends PovObject
 	 *
 	 * @return Name of texture with specified rotation if it is referenced.
 	 */
-	public static String getReferenceCode( String parentCode, PovVector rotation )
+	public static String getReferenceCode( String parentCode, @Nullable PovVector rotation )
 	{
 		var sb = new StringBuilder();
 		sb.append( parentCode );
@@ -461,7 +460,7 @@ extends PovObject
 	 *
 	 * @param ambient Ambient reflectivity factor (<code>null</code> if absent).
 	 */
-	public final void setAmbient( PovVector ambient )
+	public final void setAmbient( @Nullable PovVector ambient )
 	{
 		this.ambient = ambient;
 	}
@@ -550,7 +549,7 @@ extends PovObject
 	 * @param reflectionMin Reflection factor parallel to surface normal.
 	 * @param reflectionMax Reflection factor perpendicular to surface normal.
 	 */
-	public final void setReflection( PovVector reflectionMin, PovVector reflectionMax )
+	public final void setReflection( @Nullable PovVector reflectionMin, @Nullable PovVector reflectionMax )
 	{
 		if ( ( reflectionMin == null ) != ( reflectionMax == null ) )
 		{
@@ -737,8 +736,7 @@ extends PovObject
 	 * @return File extension of image; <code>null</code> if image is undefined or
 	 *         has no extension.
 	 */
-	@Nullable
-	private String getImageType( @NotNull File file )
+	private @Nullable String getImageType( File file )
 	{
 		String result = null;
 
@@ -1339,7 +1337,7 @@ extends PovObject
 	}
 
 	@Override
-	public final boolean equals( Object other )
+	public final boolean equals( @Nullable Object other )
 	{
 		boolean equals;
 

@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 /**
@@ -113,21 +114,21 @@ public abstract class PovGeometry
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovMatrix transform;
+	private @Nullable PovMatrix transform;
 
 	/**
 	 * Rotation of the geometry (vector with decimal degrees for each axis).
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovVector rotation;
+	private @Nullable PovVector rotation;
 
 	/**
 	 * Translation of the geometry.
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovVector translation;
+	private @Nullable PovVector translation;
 
 	/**
 	 * Construct geometry object with the specified name and no texture.
@@ -145,7 +146,7 @@ public abstract class PovGeometry
 	 * @param   name        Name of object.
 	 * @param   texture     Optional texture to apply to object.
 	 */
-	protected PovGeometry( String name , PovTexture texture )
+	protected PovGeometry( String name , @Nullable PovTexture texture )
 	{
 		this.name        = name;
 		hollow      = false;
@@ -284,7 +285,7 @@ public abstract class PovGeometry
 	 * @return  Texture that is applied to this geometry object;
 	 *          <code>null</code> if no texture is applied.
 	 */
-	public final PovTexture getTexture()
+	public final @Nullable PovTexture getTexture()
 	{
 		return texture;
 	}
@@ -319,7 +320,7 @@ public abstract class PovGeometry
 	 * @return  Transformation matrix;
 	 *          <code>null</code> if no transformation matrix is used.
 	 */
-	public final PovMatrix getTransform()
+	public final @Nullable PovMatrix getTransform()
 	{
 		return transform;
 	}
@@ -345,7 +346,7 @@ public abstract class PovGeometry
 	 * @return  Rotation (vector with decimal degrees for each axis);
 	 *          <code>null</code> if geometry is not rotated.
 	 */
-	public final PovVector getRotation()
+	public final @Nullable PovVector getRotation()
 	{
 		return rotation;
 	}
@@ -371,7 +372,7 @@ public abstract class PovGeometry
 	 * @return  Translation (vector);
 	 *          <code>null</code> if geometry is not translated.
 	 */
-	public final PovVector getTranslation()
+	public final @Nullable PovVector getTranslation()
 	{
 		return translation;
 	}

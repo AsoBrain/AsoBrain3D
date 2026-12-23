@@ -18,7 +18,7 @@
  */
 package ab.j3d;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to calculate a bounding box around a collection of
@@ -262,7 +262,6 @@ public class Bounds3DBuilder
 	 *
 	 * @return Average point.
 	 */
-	@NotNull
 	public Vector3D getAveragePoint()
 	{
 		Vector3D result;
@@ -288,7 +287,6 @@ public class Bounds3DBuilder
 	 *
 	 * @return Center point.
 	 */
-	@NotNull
 	public Vector3D getCenterPoint()
 	{
 		return ( count > 0 ) ? new Vector3D( 0.5 * ( minX + maxX ), 0.5 * ( minY + maxY ), 0.5 * ( minZ + maxZ ) ) : Vector3D.ZERO;
@@ -303,8 +301,7 @@ public class Bounds3DBuilder
 	 * @return Bounding box as {@link Bounds3D} instance;
 	 * {@code null} if no bounding box could be determined.
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
 		Bounds3D result;
 

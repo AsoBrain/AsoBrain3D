@@ -20,7 +20,6 @@ package ab.j3d.loader;
 
 import java.net.*;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Converts URLs to strings with {@link URL#toExternalForm()}.
@@ -31,8 +30,7 @@ public class DefaultTextureNameConverter
 implements TextureNameConverter
 {
 	@Override
-	@NotNull
-	public String convert( @NotNull String name )
+	public String convert( String name )
 	{
 		return name;
 	}

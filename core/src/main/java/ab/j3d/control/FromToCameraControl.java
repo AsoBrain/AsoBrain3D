@@ -23,7 +23,6 @@ import java.util.*;
 import ab.j3d.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements a camera control based on a 'from' and 'to' point. The
@@ -369,7 +368,7 @@ public class FromToCameraControl
 	}
 
 	@Override
-	public void saveSettings( @NotNull Properties settings )
+	public void saveSettings( Properties settings )
 	{
 		settings.setProperty( "scene2view", String.valueOf( getScene2View() ) );
 		settings.setProperty( "distance", String.valueOf( distance ) );

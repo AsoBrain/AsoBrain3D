@@ -30,7 +30,7 @@ import ab.j3d.awt.view.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
 import com.jogamp.opengl.util.texture.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides loading and caching of textures for JOGL-based rendering.
@@ -236,7 +236,7 @@ public class TextureCache
 	 * @return Color map texture; {@code null} if face has no color map or
 	 * no texture coordinates.
 	 */
-	public @Nullable Texture getColorMapTexture( Appearance appearance )
+	public @Nullable Texture getColorMapTexture( @Nullable Appearance appearance )
 	{
 		Texture result = null;
 
@@ -260,7 +260,7 @@ public class TextureCache
 	 * @return Color map texture; {@code null} if face has no color map or
 	 * no texture coordinates.
 	 */
-	public @Nullable Texture getBumpMapTexture( Appearance appearance )
+	public @Nullable Texture getBumpMapTexture( @Nullable Appearance appearance )
 	{
 		Texture result = null;
 

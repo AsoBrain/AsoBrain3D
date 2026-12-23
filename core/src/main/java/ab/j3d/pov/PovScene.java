@@ -22,7 +22,7 @@ import java.io.*;
 import java.util.*;
 
 import ab.j3d.awt.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * World/Scene contains all geometry and predefined textures.
@@ -53,7 +53,7 @@ public class PovScene
 	/**
 	 * Background color of the scene.
 	 */
-	private PovVector background = new PovVector( 0.0f, 0.0f, 0.0f );
+	private @Nullable PovVector background = new PovVector( 0.0f, 0.0f, 0.0f );
 
 	/**
 	 * Ambient light in the scene.
@@ -123,7 +123,7 @@ public class PovScene
 	 *
 	 * @throws NullPointerException if <code>out</code> is <code>null</code>.
 	 */
-	static PovWriter getPovWriter( @NotNull Writer out, @Nullable TextureLibrary textureLibrary )
+	static PovWriter getPovWriter( Writer out, @Nullable TextureLibrary textureLibrary )
 	{
 		return ( out instanceof PovWriter ) ? (PovWriter)out : new PovWriter( out, textureLibrary, "\t" );
 	}
@@ -447,8 +447,7 @@ public class PovScene
 	 *
 	 * @throws IOException if the file could not be written.
 	 */
-	@Nullable
-	public File write( File file, @Nullable TextureLibrary textureLibrary )
+	public @Nullable File write( @Nullable File file, @Nullable TextureLibrary textureLibrary )
 		throws IOException
 	{
 		File result;
@@ -503,7 +502,7 @@ public class PovScene
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void write( @NotNull Writer out, @Nullable TextureLibrary textureLibrary )
+	public void write( Writer out, @Nullable TextureLibrary textureLibrary )
 	throws IOException
 	{
 		write( getPovWriter( out, textureLibrary ) );
@@ -517,7 +516,7 @@ public class PovScene
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void write( @NotNull PovWriter out )
+	public void write( PovWriter out )
 	throws IOException
 	{
 		/*
@@ -538,7 +537,7 @@ public class PovScene
 		writeGeometry( out, geometry );
 	}
 
-	protected static void writeFileHeader( @NotNull PovWriter out )
+	protected static void writeFileHeader( PovWriter out )
 		throws IOException
 	{
 		//out.writeln( "#version unofficial MegaPov 0.7;" );
@@ -549,7 +548,7 @@ public class PovScene
 		out.newLine();
 	}
 
-	protected void writeAtmosphericEffects( @NotNull PovWriter out )
+	protected void writeAtmosphericEffects( PovWriter out )
 		throws IOException
 	{
 		if ( background != null )
@@ -565,7 +564,7 @@ public class PovScene
 		}
 	}
 
-	protected void writeGlobalSettings( @NotNull PovWriter out )
+	protected void writeGlobalSettings( PovWriter out )
 		throws IOException
 	{
 		out.writeln( "global_settings" );
@@ -618,7 +617,7 @@ public class PovScene
 		out.newLine();
 	}
 
-	protected static void writeCameras( @NotNull PovWriter out, @NotNull PovGeometry[] geometry )
+	protected static void writeCameras( PovWriter out, PovGeometry[] geometry )
 		throws IOException
 	{
 		for ( PovGeometry geom : geometry )
@@ -631,7 +630,7 @@ public class PovScene
 		}
 	}
 
-	protected static void writeLights( @NotNull PovWriter out, @NotNull PovGeometry[] geometry )
+	protected static void writeLights( PovWriter out, PovGeometry[] geometry )
 		throws IOException
 	{
 		for ( PovGeometry geom : geometry )
@@ -651,7 +650,7 @@ public class PovScene
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected void writeTextureDefs( @NotNull PovWriter out )
+	protected void writeTextureDefs( PovWriter out )
 		throws IOException
 	{
 		if ( !textures.isEmpty() )
@@ -675,7 +674,7 @@ public class PovScene
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected void writeDeclaredShapes( @NotNull PovWriter out )
+	protected void writeDeclaredShapes( PovWriter out )
 		throws IOException
 	{
 		if ( !declaredShapes.isEmpty() )
@@ -706,7 +705,7 @@ public class PovScene
 		}
 	}
 
-	protected static void writeGeometry( @NotNull PovWriter out, @Nullable PovGeometry[] geometry )
+	protected static void writeGeometry( PovWriter out, PovGeometry @Nullable [] geometry )
 		throws IOException
 	{
 		if ( ( geometry != null ) && ( geometry.length > 0 ) )

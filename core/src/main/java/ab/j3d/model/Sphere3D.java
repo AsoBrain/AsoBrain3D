@@ -23,7 +23,6 @@ import java.util.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class defines a 3D sphere.
@@ -179,7 +178,7 @@ extends Object3D
 	}
 
 	@Override
-	public boolean collidesWith( @NotNull Matrix3D fromOtherToThis, @NotNull Object3D other )
+	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
 		boolean result;
 

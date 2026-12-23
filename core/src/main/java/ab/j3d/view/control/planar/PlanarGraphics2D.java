@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.font.*;
 import java.awt.geom.*;
@@ -367,7 +368,7 @@ public class PlanarGraphics2D
 	}
 
 	@Override
-	public AffineTransform getTransform()
+	public @Nullable AffineTransform getTransform()
 	{
 		return null;
 	}

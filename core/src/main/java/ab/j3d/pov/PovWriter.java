@@ -23,7 +23,7 @@ import java.text.*;
 import java.util.*;
 
 import ab.j3d.awt.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This writer is used for POV-Ray files. It provides simple indentation and
@@ -71,8 +71,7 @@ public class PovWriter
 	/**
 	 * Texture library used to resolve textures to files.
 	 */
-	@Nullable
-	private final TextureLibrary textureLibrary;
+	private final @Nullable TextureLibrary textureLibrary;
 
 	/**
 	 * Indenting string.
@@ -85,7 +84,7 @@ public class PovWriter
 	 * @param out            Writer object to provide the underlying stream.
 	 * @param textureLibrary Texture library used to resolve textures to files.
 	 */
-	public PovWriter( @NotNull Writer out, @NotNull TextureLibrary textureLibrary )
+	public PovWriter( Writer out, TextureLibrary textureLibrary )
 	{
 		this( out, textureLibrary, "    " );
 	}
@@ -98,15 +97,14 @@ public class PovWriter
 	 *                       if {@code null} texture names are used.
 	 * @param indentString   String used for indentation.
 	 */
-	public PovWriter( @NotNull Writer out, @Nullable TextureLibrary textureLibrary, @NotNull String indentString )
+	public PovWriter( Writer out, @Nullable TextureLibrary textureLibrary, String indentString )
 	{
 		super( out );
 		this.textureLibrary = textureLibrary;
 		this.indentString = indentString;
 	}
 
-	@Nullable
-	public TextureLibrary getTextureLibrary()
+	public @Nullable TextureLibrary getTextureLibrary()
 	{
 		return textureLibrary;
 	}

@@ -26,7 +26,7 @@ import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.loader.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This is a representation of a .3ds file it contains the main entrance to all
@@ -80,8 +80,7 @@ public class Ab3dsFile
 	 *
 	 * @return Edit chunk.
 	 */
-	@Nullable
-	public HierarchyChunk getEditChunk()
+	public @Nullable HierarchyChunk getEditChunk()
 	{
 		HierarchyChunk mainChunk = getMainChunk();
 		return ( mainChunk == null ) ? null : (HierarchyChunk)mainChunk.getFirstChunkByID( Chunk.EDIT3DS );
@@ -92,8 +91,7 @@ public class Ab3dsFile
 	 *
 	 * @return the main chunk.
 	 */
-	@Nullable
-	public HierarchyChunk getMainChunk()
+	public @Nullable HierarchyChunk getMainChunk()
 	{
 		return ( main.getID() != Chunk.MAIN3DS ) ? null : main;
 	}
@@ -105,7 +103,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void load( @NotNull File file )
+	public void load( File file )
 	throws IOException
 	{
 		var fis = new FileInputStream( file );
@@ -126,7 +124,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public void load( @NotNull InputStream in )
+	public void load( InputStream in )
 	throws IOException
 	{
 		var is = new Ab3dsInputStream( in );
@@ -184,7 +182,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	private void save( @NotNull OutputStream out )
+	private void save( OutputStream out )
 	throws IOException
 	{
 		var os = new Ab3dsOutputStream( out );
@@ -210,7 +208,6 @@ public class Ab3dsFile
 	 *
 	 * @throws IllegalStateException if no model is loaded.
 	 */
-	@NotNull
 	public Node3D createModel()
 	{
 		HierarchyChunk editChunk = getEditChunk();
@@ -246,8 +243,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IllegalStateException if no model is loaded.
 	 */
-	@NotNull
-	public Node3D createModel( @NotNull File context )
+	public Node3D createModel( File context )
 	{
 		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
@@ -291,8 +287,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IllegalStateException if no model is loaded.
 	 */
-	@NotNull
-	public Node3D createModel( @NotNull ResourceLoader resourceLoader )
+	public Node3D createModel( ResourceLoader resourceLoader )
 	{
 		HierarchyChunk editChunk = getEditChunk();
 		if ( editChunk == null )
@@ -372,7 +367,7 @@ public class Ab3dsFile
 	 *
 	 * @return Appearance.
 	 */
-	private static BasicAppearance createAppearance( @NotNull Ab3dsMaterial materialChunk )
+	private static BasicAppearance createAppearance( Ab3dsMaterial materialChunk )
 	{
 		var appearance = new BasicAppearance();
 
@@ -399,8 +394,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IllegalStateException if no model is loaded.
 	 */
-	@NotNull
-	private Node3D createModel( @NotNull Map<String, Appearance> materials, @NotNull Map<String, Ab3dsMaterial> materialChunks )
+	private Node3D createModel( Map<String, Appearance> materials, Map<String, Ab3dsMaterial> materialChunks )
 	{
 		appearancesByName = materials;
 		materialsByName = materialChunks;
@@ -595,7 +589,7 @@ public class Ab3dsFile
 	 *
 	 * @throws IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull ResourceLoader resourceLoader, @NotNull InputStream in )
+	public static Node3D load( ResourceLoader resourceLoader, InputStream in )
 	throws IOException
 	{
 		var file = new Ab3dsFile();

@@ -23,7 +23,6 @@ package ab.j3d.control;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Represents a side of a box control based on a content node.
@@ -37,7 +36,6 @@ public class ContentNodeBoxSide
 	/**
 	 * Content node to be controlled.
 	 */
-	@NotNull
 	private final ContentNode node;
 
 	/**
@@ -53,7 +51,7 @@ public class ContentNodeBoxSide
 	 * @param   insideOfBox     <code>true</code> for the inside of the box;
 	 *                          <code>false</code> for the outside of the box.
 	 */
-	public ContentNodeBoxSide( @NotNull ContentNode node, @NotNull Side side, boolean insideOfBox )
+	public ContentNodeBoxSide( ContentNode node, Side side, boolean insideOfBox )
 	{
 		super( side, insideOfBox );
 		this.node = node;

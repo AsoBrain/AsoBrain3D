@@ -21,7 +21,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides OpenGL Shading Language (GLSL) shaders using the core API, available
@@ -34,14 +34,12 @@ public class CoreShaderImplementation
 	implements ShaderImplementation
 {
 	@Override
-	@NotNull
-	public Shader createShader( @NotNull Shader.Type type )
+	public Shader createShader( Shader.Type type )
 	{
 		return new CoreShader( type );
 	}
 
 	@Override
-	@NotNull
 	public ShaderProgram createProgram( @Nullable String name )
 	{
 		return new CoreShaderProgram( name );

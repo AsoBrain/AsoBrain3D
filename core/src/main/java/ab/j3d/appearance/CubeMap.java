@@ -18,6 +18,7 @@
  */
 package ab.j3d.appearance;
 
+import org.jspecify.annotations.*;
 /**
  * A cube map consists of six images, each projected onto a side of a cup.
  *
@@ -34,32 +35,32 @@ public class CubeMap
 	/**
 	 * Image on the left side of the cube.
 	 */
-	private TextureMap left = null;
+	private @Nullable TextureMap left = null;
 
 	/**
 	 * Image on the front side of the cube.
 	 */
-	private TextureMap front = null;
+	private @Nullable TextureMap front = null;
 
 	/**
 	 * Image on the bottom side of the cube.
 	 */
-	private TextureMap bottom = null;
+	private @Nullable TextureMap bottom = null;
 
 	/**
 	 * Image on the right side of the cube.
 	 */
-	private TextureMap right = null;
+	private @Nullable TextureMap right = null;
 
 	/**
 	 * Image on the rear side of the cube.
 	 */
-	private TextureMap rear = null;
+	private @Nullable TextureMap rear = null;
 
 	/**
 	 * Image on the top side of the cube.
 	 */
-	private TextureMap top = null;
+	private @Nullable TextureMap top = null;
 
 	/**
 	 * Constructs a new instance.
@@ -165,7 +166,7 @@ public class CubeMap
 	}
 
 	@Override
-	public boolean equals( Object o )
+	public boolean equals( @Nullable Object o )
 	{
 		if ( !( o instanceof CubeMap ) )
 		{

@@ -26,7 +26,7 @@ import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Basic implementation of a control to drag stuff.
@@ -45,17 +45,17 @@ public abstract class DragControl
 	/**
 	 * Active dragger.
 	 */
-	protected Dragger activeDragger = null;
+	protected @Nullable Dragger activeDragger = null;
 
 	/**
 	 * Dragged node.
 	 */
-	protected ContentNode draggedNode = null;
+	protected @Nullable ContentNode draggedNode = null;
 
 	/**
 	 * Plane used for dragging operation.
 	 */
-	protected Matrix3D wcsDragPlane = null;
+	protected @Nullable Matrix3D wcsDragPlane = null;
 
 	/**
 	 * Calculate plane to use for dragging operation. Parameters and result
@@ -70,7 +70,7 @@ public abstract class DragControl
 	 * @return  Plane on which dragging should take place;
 	 *          <code>null</code> if no drag plane is available.
 	 */
-	public static Matrix3D getDragPlane( Matrix3D orientedPlane, Ray3D pointerRay, Vector3D point )
+	public static @Nullable Matrix3D getDragPlane( Matrix3D orientedPlane, Ray3D pointerRay, Vector3D point )
 	{
 		Vector3D pointerDirection = pointerRay.getDirection();
 		boolean pointerRayParallelToPlane = MathTools.almostEqual( 0.0, Vector3D.dot( orientedPlane.xz, orientedPlane.yz, orientedPlane.zz, pointerDirection.x, pointerDirection.y, pointerDirection.z ) );
@@ -129,7 +129,7 @@ public abstract class DragControl
 	 *
 	 * @param   dragger     Dragger to add.
 	 */
-	public void addDragger( @NotNull Dragger dragger )
+	public void addDragger( Dragger dragger )
 	{
 		draggers.add( dragger );
 	}

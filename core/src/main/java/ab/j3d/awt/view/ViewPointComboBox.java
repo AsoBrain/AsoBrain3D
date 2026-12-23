@@ -28,7 +28,7 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This action switches the projection policy of a {@link View3D}.
@@ -141,7 +141,7 @@ extends JComboBox
 	/**
 	 * Currently selected view point.
 	 */
-	private ViewPoint selectedViewPoint;
+	private @Nullable ViewPoint selectedViewPoint;
 
 	/**
 	 * Construct combo box.
@@ -286,13 +286,11 @@ extends JComboBox
 		/**
 		 * Name of view point.
 		 */
-		@NotNull
 		final String name;
 
 		/**
 		 * Transform for view point.
 		 */
-		@NotNull
 		final Matrix3D scene2view;
 
 		/**
@@ -307,7 +305,7 @@ extends JComboBox
 		 * @param scene2view  Transform for view point.
 		 * @param perspective View point is for perspective projection.
 		 */
-		public ViewPoint( @NotNull String name, @NotNull Matrix3D scene2view, boolean perspective )
+		public ViewPoint( String name, Matrix3D scene2view, boolean perspective )
 		{
 			if ( !scene2view.isRighthanded() || !Vector3D.ZERO.equals( scene2view.getTranslation() ) )
 			{
@@ -324,7 +322,6 @@ extends JComboBox
 		 *
 		 * @return Name of view point.
 		 */
-		@NotNull
 		public String getName()
 		{
 			return name;
@@ -335,7 +332,6 @@ extends JComboBox
 		 *
 		 * @return Transform for view point.
 		 */
-		@NotNull
 		public Matrix3D getScene2view()
 		{
 			return scene2view;
@@ -352,7 +348,6 @@ extends JComboBox
 			return perspective;
 		}
 
-		@NotNull
 		@Override
 		public String toString()
 		{

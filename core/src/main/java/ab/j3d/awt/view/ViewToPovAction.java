@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
@@ -307,7 +308,7 @@ extends AbstractAction
 		/**
 		 * Image displayed by this panel.
 		 */
-		private BufferedImage image;
+		private @Nullable BufferedImage image;
 
 		/**
 		 * Construct border-less image panel without an image.

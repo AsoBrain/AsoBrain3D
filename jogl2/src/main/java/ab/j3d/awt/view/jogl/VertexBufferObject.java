@@ -26,7 +26,7 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.fixedfunc.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Stores geometry using vertex buffer objects.
@@ -39,12 +39,12 @@ public abstract class VertexBufferObject
 	/**
 	 * List of draw operations needed to draw the geometry stored in the buffer.
 	 */
-	protected List<DrawOperation> drawOperations = null;
+	protected @Nullable List<DrawOperation> drawOperations = null;
 
 	/**
 	 * Specifies which attributes are specified for each vertex.
 	 */
-	protected VertexFormat vertexFormat = null;
+	protected @Nullable VertexFormat vertexFormat = null;
 
 	/**
 	 * Constructs a new vertex buffer object.
@@ -61,7 +61,7 @@ public abstract class VertexBufferObject
 	 *
 	 * @return  Vertex buffer data.
 	 */
-	protected ByteBuffer createBufferData( @NotNull List<FaceGroup> faceGroups, @NotNull GeometryType type )
+	protected ByteBuffer createBufferData( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		ByteBuffer vertexBuffer;
 		switch ( type )
@@ -533,14 +533,14 @@ public abstract class VertexBufferObject
 		 *
 		 * @param   gl  OpenGL interface.
 		 */
-		void enable( @NotNull GL gl );
+		void enable( GL gl );
 
 		/**
 		 * Disables drawing of geometry with this vertex format.
 		 *
 		 * @param   gl  OpenGL interface.
 		 */
-		void disable( @NotNull GL gl );
+		void disable( GL gl );
 
 		/**
 		 * Returns the number of bytes needed to store one vertex using this
@@ -559,7 +559,7 @@ public abstract class VertexBufferObject
 		 * @param   face            Face that contains the vertex.
 		 * @param   faceGroup       Face group containing the face.
 		 */
-		void encode( @NotNull ByteBuffer target, int vertexIndex, @NotNull Face3D face, @NotNull FaceGroup faceGroup );
+		void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup );
 	}
 
 	/**
@@ -574,7 +574,7 @@ public abstract class VertexBufferObject
 			return 12 + 12 + 8; // vertex + normal + texcoord
 		}
 
-		public void enable( @NotNull GL gl )
+		public void enable( GL gl )
 		{
 			GL2 gl2 = gl.getGL2();
 
@@ -588,7 +588,7 @@ public abstract class VertexBufferObject
 			gl2.glTexCoordPointer( 2, GL.GL_FLOAT, bytesPerVertex, 24L );
 		}
 
-		public void disable( @NotNull GL gl )
+		public void disable( GL gl )
 		{
 			GL2 gl2 = gl.getGL2();
 			gl2.glDisableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
@@ -596,7 +596,7 @@ public abstract class VertexBufferObject
 			gl2.glDisableClientState( GLPointerFunc.GL_TEXTURE_COORD_ARRAY );
 		}
 
-		public void encode( @NotNull ByteBuffer target, int vertexIndex, @NotNull Face3D face, @NotNull FaceGroup faceGroup )
+		public void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup )
 		{
 			Vertex3D vertex = face.getVertex( vertexIndex );
 
@@ -633,7 +633,7 @@ public abstract class VertexBufferObject
 			return 12;
 		}
 
-		public void enable( @NotNull GL gl )
+		public void enable( GL gl )
 		{
 			GL2 gl2 = gl.getGL2();
 			gl2.glEnableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
@@ -642,13 +642,13 @@ public abstract class VertexBufferObject
 			gl2.glVertexPointer( 3, GL.GL_FLOAT, bytesPerVertex, 0L );
 		}
 
-		public void disable( @NotNull GL gl )
+		public void disable( GL gl )
 		{
 			GL2 gl2 = gl.getGL2();
 			gl2.glDisableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
 		}
 
-		public void encode( @NotNull ByteBuffer target, int vertexIndex, @NotNull Face3D face, @NotNull FaceGroup faceGroup )
+		public void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup )
 		{
 			Vertex3D vertex = face.getVertex( vertexIndex );
 			target.putFloat( (float)vertex.point.x );

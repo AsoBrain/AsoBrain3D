@@ -22,7 +22,7 @@ import java.awt.*;
 
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Java 2D render engine implementation.
@@ -58,14 +58,12 @@ implements RenderEngine
 		this.background = background;
 	}
 
-	@NotNull
-	public Java2dView createView( @NotNull Scene scene )
+	public Java2dView createView( Scene scene )
 	{
 		return new Java2dView( scene, background );
 	}
 
-	@NotNull
-	public Java2dView createOffscreenView( @NotNull Scene scene )
+	public Java2dView createOffscreenView( Scene scene )
 	{
 		return new Java2dView( scene, background );
 	}

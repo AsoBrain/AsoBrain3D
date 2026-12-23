@@ -21,7 +21,7 @@ package ab.j3d.junit;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -48,7 +48,7 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( @Nullable String messagePrefix, @NotNull Vector3D expected, @NotNull Vector3D actual, double delta )
+	public static void assertEquals( @Nullable String messagePrefix, Vector3D expected, Vector3D actual, double delta )
 	{
 		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
 
@@ -131,7 +131,7 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( String messagePrefix, List<Vector3D> expected, List<Vector3D> actual, double delta )
+	public static void assertEquals( @Nullable String messagePrefix, @Nullable List<Vector3D> expected, List<Vector3D> actual, double delta )
 	{
 		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + " - " : "" );
 

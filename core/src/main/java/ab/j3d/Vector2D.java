@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -373,7 +374,7 @@ implements Serializable
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( Vector2D other )
+	public boolean almostEquals( @Nullable Vector2D other )
 	{
 		return ( other == this ) || ( ( other != null ) && almostEquals( other.getX(), other.getY() ) );
 	}
@@ -410,7 +411,7 @@ implements Serializable
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -452,7 +453,7 @@ implements Serializable
 	 * @throws NumberFormatException if any of the numeric components are badly formatted.
 	 * @see #toString()
 	 */
-	public static Vector2D fromString( String value )
+	public static Vector2D fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
@@ -626,7 +627,7 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of {@link Vector2D} object.
 	 */
-	public static String toFriendlyString( Vector2D vector )
+	public static String toFriendlyString( @Nullable Vector2D vector )
 	{
 		return ( vector == null ) ? "null" : toFriendlyString( vector.getX(), vector.getY() );
 	}
@@ -665,7 +666,7 @@ implements Serializable
 	 *
 	 * @return Human-readable representation of {@link Vector2D} object.
 	 */
-	public static String toShortFriendlyString( Vector2D vector )
+	public static String toShortFriendlyString( @Nullable Vector2D vector )
 	{
 		return ( vector == null ) ? "null" : toShortFriendlyString( vector.getX(), vector.getY() );
 	}

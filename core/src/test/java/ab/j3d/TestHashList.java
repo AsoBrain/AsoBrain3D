@@ -25,7 +25,7 @@ import java.util.*;
 
 import static java.util.Arrays.*;
 import static java.util.Collections.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Unit test or {@link HashList}.
@@ -35,7 +35,7 @@ import org.jetbrains.annotations.*;
 @SuppressWarnings( { "InstanceVariableMayNotBeInitialized", "JavaDoc" } )
 class TestHashList
 {
-	private @NotNull HashList<String> list;
+	private @Nullable HashList<String> list;
 
 	@BeforeEach
 	void setUp()

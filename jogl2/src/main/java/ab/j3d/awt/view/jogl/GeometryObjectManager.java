@@ -21,7 +21,7 @@ package ab.j3d.awt.view.jogl;
 import java.util.*;
 
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides geometry objects, which are automatically created when first
@@ -73,8 +73,7 @@ public class GeometryObjectManager
 	 *
 	 * @return Geometry object.
 	 */
-	@NotNull
-	public GeometryObject getGeometryObject( @NotNull FaceGroup faceGroup, @NotNull GeometryType type )
+	public GeometryObject getGeometryObject( FaceGroup faceGroup, GeometryType type )
 	{
 		// Ensure that all vertex normals are generated. Otherwise Key.hashCode/equals are likely to change!
 		for ( Face3D face : faceGroup.getFaces() )
@@ -152,12 +151,12 @@ public class GeometryObjectManager
 		/**
 		 * Faces to be included in the geometry.
 		 */
-		private final FaceGroup faceGroup;
+		private final @Nullable FaceGroup faceGroup;
 
 		/**
 		 * Type of geometry.
 		 */
-		private final GeometryType type;
+		private final @Nullable GeometryType type;
 
 		/**
 		 * Construct key.
@@ -171,7 +170,7 @@ public class GeometryObjectManager
 			this.type = type;
 		}
 
-		public boolean equals( Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
 			boolean result;
 

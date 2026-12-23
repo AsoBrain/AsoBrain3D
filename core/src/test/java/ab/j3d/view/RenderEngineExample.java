@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -219,7 +220,7 @@ public abstract class RenderEngineExample
 			/**
 			 * Saved rendering policy setting.
 			 */
-			private RenderingPolicy oldRenderingPolicy = null;
+			private @Nullable RenderingPolicy oldRenderingPolicy = null;
 
 			@Override
 			public void mousePressed( MouseEvent e )
@@ -355,7 +356,7 @@ public abstract class RenderEngineExample
 		/**
 		 * Text.
 		 */
-		private String text;
+		private @Nullable String text;
 
 		/**
 		 * Construct overlay painter.

@@ -29,7 +29,7 @@ import ab.j3d.appearance.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Writes a {@link Node3D} in OBJ format.
@@ -79,7 +79,7 @@ public class ObjWriter
 	/**
 	 * Texture library to use.
 	 */
-	private final TextureLibrary textureLibrary;
+	private final @Nullable TextureLibrary textureLibrary;
 
 	/**
 	 * Converter for image URLs used in MTL files.
@@ -217,7 +217,7 @@ public class ObjWriter
 	 *
 	 * @return Name of appearance.
 	 */
-	public String addAppearance( @NotNull Appearance appearance )
+	public String addAppearance( Appearance appearance )
 	{
 		String result = appearanceNames.get( appearance );
 		if ( result == null )
@@ -239,7 +239,7 @@ public class ObjWriter
 	 * @throws IllegalArgumentException if the appearance was already added with
 	 * another name.
 	 */
-	public void addAppearance( String name, @NotNull Appearance appearance )
+	public void addAppearance( String name, Appearance appearance )
 	{
 		String oldName = appearanceNames.put( appearance, name );
 		if ( ( oldName != null ) && !oldName.equals( name ) )
@@ -605,7 +605,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeVertexList( @NotNull Appendable out )
+	private void writeVertexList( Appendable out )
 	throws IOException
 	{
 		for ( Vector3D vertex : vertices )
@@ -628,7 +628,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeTextureVertexList( @NotNull Appendable out )
+	private void writeTextureVertexList( Appendable out )
 	throws IOException
 	{
 		for ( Vector2f textureVertex : textureVertices )
@@ -648,7 +648,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeNormalList( @NotNull Appendable out )
+	private void writeNormalList( Appendable out )
 	throws IOException
 	{
 		for ( Vector3D normal : normals )
@@ -724,7 +724,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if the object could not be written.
 	 */
-	private void writeFace( @NotNull Appendable out, @NotNull FaceGroup faceGroup, @NotNull Face3D face, @NotNull Map<Vertex3D, ObjVertex> vertexMap )
+	private void writeFace( Appendable out, FaceGroup faceGroup, Face3D face, Map<Vertex3D, ObjVertex> vertexMap )
 	throws IOException
 	{
 		boolean twoSided = faceGroup.isTwoSided();
@@ -794,7 +794,7 @@ public class ObjWriter
 	 *
 	 * @throws IOException if an error occurs while accessing resources.
 	 */
-	private void writeVertex( @NotNull Appendable out, @NotNull ObjVertex vertex )
+	private void writeVertex( Appendable out, ObjVertex vertex )
 	throws IOException
 	{
 		out.append( ' ' ).append( String.valueOf( vertex.getVertexIndex() ) );
@@ -824,8 +824,7 @@ public class ObjWriter
 	 *
 	 * @return Name for the object.
 	 */
-	@NotNull
-	private CharSequence getObjectName( @NotNull Object3D object )
+	private CharSequence getObjectName( Object3D object )
 	{
 		String basename = "object";  // ( object.getTag() == null ) ? "object" : String.valueOf( object.getTag() );
 		return generateUniqueName( basename );
@@ -957,7 +956,7 @@ public class ObjWriter
 		}
 
 		@Override
-		public boolean equals( Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
 			boolean result;
 

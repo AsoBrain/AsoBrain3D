@@ -19,7 +19,7 @@
 package ab.j3d.appearance;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Abstract implementation of the {@link TextureMap} interface.
@@ -32,7 +32,7 @@ public abstract class AbstractTextureMap
 	/**
 	 * Name of the texture.
 	 */
-	private String name = null;
+	private @Nullable String name = null;
 
 	/**
 	 * Physical width of map in meters (<code>0.0</code>0 if indeterminate).
@@ -69,7 +69,6 @@ public abstract class AbstractTextureMap
 	}
 
 	@Override
-	@NotNull
 	public String getName()
 	{
 		return name;
@@ -80,7 +79,7 @@ public abstract class AbstractTextureMap
 	 *
 	 * @param name Texture name.
 	 */
-	public void setName( @NotNull String name )
+	public void setName( String name )
 	{
 		this.name = name;
 	}
@@ -122,7 +121,7 @@ public abstract class AbstractTextureMap
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 		if ( other == this )

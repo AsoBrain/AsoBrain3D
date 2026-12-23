@@ -20,6 +20,7 @@
  */
 package ab.j3d.view;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -51,7 +52,7 @@ public class RenderStyle
 	 * Override original appearance with this one. This may be <code>null</code>
 	 * to disable override.
 	 */
-	private Appearance appearanceOverride;
+	private @Nullable Appearance appearanceOverride;
 
 	/**
 	 * Extra alpha value for appearance. This can be used to make the appearance
@@ -67,7 +68,7 @@ public class RenderStyle
 	/**
 	 * Color to use for filling.
 	 */
-	private Color4 fillColor = null;
+	private @Nullable Color4 fillColor = null;
 
 	/**
 	 * Flag to indicate that lighting should be applied to filling.
@@ -82,7 +83,7 @@ public class RenderStyle
 	/**
 	 * Color to use for stroking.
 	 */
-	private Color4 strokeColor;
+	private @Nullable Color4 strokeColor;
 
 	/**
 	 * Width of strokes.
@@ -102,7 +103,7 @@ public class RenderStyle
 	/**
 	 * Color to use for vertices.
 	 */
-	private Color4 vertexColor = null;
+	private @Nullable Color4 vertexColor = null;
 
 	/**
 	 * Size of vertices.
@@ -168,7 +169,7 @@ public class RenderStyle
 	 *
 	 * @return  Blended color.
 	 */
-	public static Color4 blendColors( Color4 src, Color4 dst )
+	public static Color4 blendColors( Color4 src, @Nullable Color4 dst )
 	{
 		return ( dst != null ) ? blendColors( src, dst.getRedFloat(), dst.getGreenFloat(), dst.getBlueFloat(), dst.getAlphaFloat() ) : src;
 	}
@@ -339,7 +340,7 @@ public class RenderStyle
 	 * @return  Color used for filling;
 	 *          <code>null</code> if undefined.
 	 */
-	public Color4 getFillColor()
+	public @Nullable Color4 getFillColor()
 	{
 		return fillColor;
 	}
@@ -402,7 +403,7 @@ public class RenderStyle
 	 * @return  Color used for strokes;
 	 *          <code>null</code> if undefined.
 	 */
-	public Color4 getStrokeColor()
+	public @Nullable Color4 getStrokeColor()
 	{
 		return strokeColor;
 	}
@@ -485,7 +486,7 @@ public class RenderStyle
 	 * @return  Color used for vertices;
 	 *          <code>null</code> if undefined.
 	 */
-	public Color4 getVertexColor()
+	public @Nullable Color4 getVertexColor()
 	{
 		return vertexColor;
 	}
@@ -562,7 +563,7 @@ public class RenderStyle
 	}
 
 	@Override
-	public boolean equals( Object o )
+	public boolean equals( @Nullable Object o )
 	{
 		if ( this == o ) return true;
 		if ( !( o instanceof RenderStyle ) ) return false;

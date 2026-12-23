@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -36,7 +37,7 @@ public class Object3DSlicer
 	/**
 	 * Cutting plane that slices the object.
 	 */
-	private Plane3D cuttingPlane = null;
+	private @Nullable Plane3D cuttingPlane = null;
 
 	/**
 	 * Transforms 2D plane coordinates to 3D object coordinates.
@@ -87,21 +88,21 @@ public class Object3DSlicer
 	 *
 	 * Initialized by {@link #slice} method.
 	 */
-	private Object3D sliceObject = null;
+	private @Nullable Object3D sliceObject = null;
 
 	/**
 	 * Appearance to use for face of {@link #sliceObject}.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance sliceAppearance = null;
+	private @Nullable Appearance sliceAppearance = null;
 
 	/**
 	 * UV-map for face of {@link #sliceObject}.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private UVMap sliceUVMap = null;
+	private @Nullable UVMap sliceUVMap = null;
 
 	/**
 	 * Slice intersection graph. The graph nodes are mapped by vertex index in
@@ -120,7 +121,7 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance topAppearance = null;
+	private @Nullable Appearance topAppearance = null;
 
 	/**
 	 * Appearance override for {@link #bottomObject}. If set to {@code null},
@@ -128,7 +129,7 @@ public class Object3DSlicer
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance bottomAppearance = null;
+	private @Nullable Appearance bottomAppearance = null;
 
 	/**
 	 * Is top object enabled.
@@ -155,86 +156,86 @@ public class Object3DSlicer
 	 *
 	 * Initialized by {@link #slice}.
 	 */
-	private Object3D topObject = null;
+	private @Nullable Object3D topObject = null;
 
 	/**
 	 * 3D object with bottom part of sliced object.
 	 *
 	 * Initialized by {@link #slice}.
 	 */
-	private Object3D bottomObject = null;
+	private @Nullable Object3D bottomObject = null;
 
 	/**
 	 * Maps source object vertex indices to top object vertex indices.
 	 *
 	 * Initialized by {@link #processObject}.
 	 */
-	private IntArray topObjectVertexMap = null;
+	private @Nullable IntArray topObjectVertexMap = null;
 
 	/**
 	 * Maps source object vertex indices to bottom object vertex indices.
 	 *
 	 * Initialized by {@link #processObject}.
 	 */
-	private IntArray bottomObjectVertexMap = null;
+	private @Nullable IntArray bottomObjectVertexMap = null;
 
 	/**
 	 * Builder for top part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private Face3DBuilder topFace = null;
+	private @Nullable Face3DBuilder topFace = null;
 
 	/**
 	 * Builder for bottom part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private Face3DBuilder bottomFace = null;
+	private @Nullable Face3DBuilder bottomFace = null;
 
 	/**
 	 * Builder for top part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private IntArray topFaceVertexMap = null;
+	private @Nullable IntArray topFaceVertexMap = null;
 
 	/**
 	 * Builder for bottom part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private IntArray bottomFaceVertexMap = null;
+	private @Nullable IntArray bottomFaceVertexMap = null;
 
 	/**
 	 * Link list for top outline, (re)used by {@link #processOutline}.
 	 */
-	private IntArray topOutlineNext = null;
+	private @Nullable IntArray topOutlineNext = null;
 
 	/**
 	 * Link list for bottom outline ,(re)used by {@link #processOutline}.
 	 */
-	private IntArray bottomOutlineNext = null;
+	private @Nullable IntArray bottomOutlineNext = null;
 
 	/**
 	 * List of intersection vertices, (re)used by {@link #processOutline}.
 	 */
-	private List<Vector3D> outlineIntersections = null;
+	private @Nullable List<Vector3D> outlineIntersections = null;
 
 	/**
 	 * List of intersection positions, (re)used by {@link #processOutline}.
 	 */
-	private DoubleArray outlineIntersectionPositions = null;
+	private @Nullable DoubleArray outlineIntersectionPositions = null;
 
 	/**
 	 * New top outline buffer, (re)used by {@link #processOutline}.
 	 */
-	private IntArray newTopOutline = null;
+	private @Nullable IntArray newTopOutline = null;
 
 	/**
 	 * New bottom outline buffer, (re)used by {@link #processOutline}.
 	 */
-	private IntArray newBottomOutline = null;
+	private @Nullable IntArray newBottomOutline = null;
 
 	/**
 	 * Slice object using the given cutting plane.
@@ -304,7 +305,7 @@ public class Object3DSlicer
 	 * @return Appearance override for top object; {@code null} if original
 	 * appearance is kept.
 	 */
-	public Appearance getTopAppearance()
+	public @Nullable Appearance getTopAppearance()
 	{
 		return topAppearance;
 	}
@@ -316,7 +317,7 @@ public class Object3DSlicer
 	 * @param appearance Appearance override for top object; {@code null} to
 	 *                   keep original appearance.
 	 */
-	public void setTopAppearance( Appearance appearance )
+	public void setTopAppearance( @Nullable Appearance appearance )
 	{
 		topAppearance = appearance;
 	}
@@ -605,7 +606,7 @@ public class Object3DSlicer
 	 * @return Appearance override for bottom object; {@code null} if original
 	 * appearance is kept.
 	 */
-	public Appearance getBottomAppearance()
+	public @Nullable Appearance getBottomAppearance()
 	{
 		return bottomAppearance;
 	}
@@ -617,7 +618,7 @@ public class Object3DSlicer
 	 * @param appearance Appearance override for bottom object; {@code null} to
 	 *                   keep original appearance.
 	 */
-	public void setBottomAppearance( Appearance appearance )
+	public void setBottomAppearance( @Nullable Appearance appearance )
 	{
 		bottomAppearance = appearance;
 	}
@@ -2135,7 +2136,7 @@ public class Object3DSlicer
 		}
 
 		@Override
-		public boolean equals( Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
 			return ( obj == this ) || ( ( obj instanceof IntersectionNode ) && ( sliceVertexIndex == ( (IntersectionNode)obj ).sliceVertexIndex ) );
 		}

@@ -22,7 +22,7 @@ import java.io.*;
 import java.net.*;
 import java.util.zip.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class loads a specified resource from a ZIP-archive.
@@ -35,19 +35,19 @@ public class ZipResourceLoader
 	/**
 	 * URL of ZIP file.
 	 */
-	private final URL zipUrl;
+	private final @Nullable URL zipUrl;
 
 	/**
 	 *  The zip file as binary data.
 	 */
-	private byte[] zipData;
+	private byte @Nullable [] zipData;
 
 	/**
 	 * Constructs resource loader for ZIP file.
 	 *
 	 * @param   zipUrl  URL to ZIP archive.
 	 */
-	public ZipResourceLoader( @NotNull URL zipUrl )
+	public ZipResourceLoader( URL zipUrl )
 	{
 		this.zipUrl = zipUrl;
 		zipData = null;
@@ -58,14 +58,13 @@ public class ZipResourceLoader
 	 *
 	 * @param   zipData     Contents of ZIP file.
 	 */
-	public ZipResourceLoader( @NotNull byte[] zipData )
+	public ZipResourceLoader( byte[] zipData )
 	{
 		zipUrl = null;
 		this.zipData = zipData;
 	}
 
-	@Nullable
-	public URL getResource( String path )
+	public @Nullable URL getResource( @Nullable String path )
 	{
 		URL result = null;
 

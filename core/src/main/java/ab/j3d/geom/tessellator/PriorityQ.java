@@ -40,6 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 abstract class PriorityQ
 {
 	public static final int INIT_SIZE = 32;
@@ -51,7 +52,7 @@ abstract class PriorityQ
 
 	public static class PQhandleElem
 	{
-		Object key;
+		@Nullable Object key;
 
 		int node;
 	}

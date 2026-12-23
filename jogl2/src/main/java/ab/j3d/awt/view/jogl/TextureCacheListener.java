@@ -21,7 +21,6 @@
  */
 package ab.j3d.awt.view.jogl;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Event listener that is notified by a texture cache when the state of
@@ -38,5 +37,5 @@ public interface TextureCacheListener
 	 * @param   textureCache    Texture cache that loaded the texture.
 	 * @param   textureProxy    Texture that was loaded.
 	 */
-	void textureChanged( @NotNull TextureCache textureCache , @NotNull TextureProxy textureProxy );
+	void textureChanged( TextureCache textureCache , TextureProxy textureProxy );
 }

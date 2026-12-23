@@ -22,7 +22,7 @@ import java.io.*;
 import java.util.*;
 
 import com.jogamp.opengl.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Handles the creation, modification and deletion of shader objects.
@@ -35,7 +35,7 @@ public class ShaderManager
 	/**
 	 * Shader implementation to be used.
 	 */
-	private ShaderImplementation shaderImplementation;
+	private @Nullable ShaderImplementation shaderImplementation;
 
 	/**
 	 * Shaders by name.
@@ -50,7 +50,7 @@ public class ShaderManager
 	/**
 	 * Currently active shader program.
 	 */
-	private ShaderProgram activeShaderProgram = null;
+	private @Nullable ShaderProgram activeShaderProgram = null;
 
 	/**
 	 * Whether texturing is enabled.
@@ -292,8 +292,7 @@ public class ShaderManager
 	 *
 	 * @return  Shader program.
 	 */
-	@Nullable
-	private ShaderProgram getShaderProgram()
+	private @Nullable ShaderProgram getShaderProgram()
 	{
 		ShaderProgram result;
 
@@ -327,8 +326,7 @@ public class ShaderManager
 	 *
 	 * @return  Shader program.
 	 */
-	@Nullable
-	public ShaderProgram getShaderProgram( String name )
+	public @Nullable ShaderProgram getShaderProgram( String name )
 	{
 		return shaderPrograms.get( name );
 	}
@@ -377,7 +375,6 @@ public class ShaderManager
 	 * @throws  GLException if compilation of the shader fails.
 	 * @throws  IOException if there was a problem reading the shader file.
 	 */
-	@NotNull
 	public Shader loadShader( Shader.Type shaderType, String name, String... prefixLines )
 		throws IOException
 	{
@@ -462,8 +459,7 @@ public class ShaderManager
 	 *
 	 * @return  Created vertex shader.
 	 */
-	@Nullable
-	private Shader createVertexShaderMain( @NotNull String colorFunction, @Nullable String lightingFunction )
+	private @Nullable Shader createVertexShaderMain( String colorFunction, @Nullable String lightingFunction )
 	{
 		Shader result = null;
 
@@ -523,8 +519,7 @@ public class ShaderManager
 	 *
 	 * @return  Created vertex shader.
 	 */
-	@Nullable
-	private Shader createFragmentShaderMain( @NotNull String colorFunction, @Nullable String lightingFunction )
+	private @Nullable Shader createFragmentShaderMain( String colorFunction, @Nullable String lightingFunction )
 	{
 		Shader result = null;
 

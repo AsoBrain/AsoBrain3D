@@ -23,7 +23,6 @@ package ab.j3d.geom;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
 
 /**
  * A convex polygon in 2D. The polygon is constructed from an arbitrary set of
@@ -212,7 +211,6 @@ public class ConvexHull2D
 	 *
 	 * @throws  IllegalStateException if empty, i.e. <code>size() == 0</code>.
 	 */
-	@NotNull
 	public Bounds2D bounds()
 	{
 		if ( size() == 0 )

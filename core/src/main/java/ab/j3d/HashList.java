@@ -20,7 +20,7 @@ package ab.j3d;
 
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Adds index hashing to a {@link ArrayList} to provide fast {@link #contains}
@@ -82,7 +82,7 @@ extends ArrayList<E>
 	 *
 	 * @return Index of object in list.
 	 */
-	public int indexOfOrAdd( @NotNull E element )
+	public int indexOfOrAdd( E element )
 	{
 		Entry<E> entry = getOrAddEntry( element );
 		int result = entry.index;
@@ -99,7 +99,7 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public void add( int index, E element )
+	public void add( int index, @Nullable E element )
 	{
 		if ( element == null )
 		{
@@ -202,7 +202,7 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public int lastIndexOf( Object object )
+	public int lastIndexOf( @Nullable Object object )
 	{
 		int result = -1;
 
@@ -226,7 +226,7 @@ extends ArrayList<E>
 	}
 
 	@Override
-	public @NotNull ListIterator<E> listIterator()
+	public ListIterator<E> listIterator()
 	{
 		return new HashListIterator();
 	}
@@ -450,7 +450,7 @@ extends ArrayList<E>
 	 *
 	 * @return Entry for the element; {@code null} if not found.
 	 */
-	private @Nullable Entry<E> findEntry( @NotNull E element, @NotNull List<Entry<E>> entries )
+	private @Nullable Entry<E> findEntry( E element, List<Entry<E>> entries )
 	{
 		Entry<E> result = null;
 		for ( Entry<E> index : entries )
@@ -472,7 +472,7 @@ extends ArrayList<E>
 	 *
 	 * @return Entry for the element.
 	 */
-	private @NotNull Entry<E> getOrAddEntry( @NotNull E element )
+	private Entry<E> getOrAddEntry( E element )
 	{
 		Integer hashCode = element.hashCode();
 		List<Entry<E>> entries = indexHashMap.computeIfAbsent( hashCode, k -> new ArrayList<>() );
@@ -492,7 +492,7 @@ extends ArrayList<E>
 	 * @param index   Index where the element was removed.
 	 * @param element Removed element.
 	 */
-	private void removeFromEntry( int index, @NotNull E element )
+	private void removeFromEntry( int index, E element )
 	{
 		/*
 		 * Remove index from map.
@@ -607,7 +607,7 @@ extends ArrayList<E>
 		/**
 		 * Element represented by this entry.
 		 */
-		private final @NotNull E element;
+		private final E element;
 
 		/**
 		 * First index in the list.
@@ -624,7 +624,7 @@ extends ArrayList<E>
 		 *
 		 * @param element Element to track first and last index for.
 		 */
-		private Entry( @NotNull E element )
+		private Entry( E element )
 		{
 			this.element = element;
 			index = -1;

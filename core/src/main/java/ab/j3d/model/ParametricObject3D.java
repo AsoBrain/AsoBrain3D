@@ -22,7 +22,6 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Object with parametric geometry. The entire object shares a single 3D vector
@@ -92,7 +91,7 @@ extends Object3D
 	 * @throws NullPointerException if {@link Object3D#getOrientedBoundingBox()}
 	 * returns {@code null} for either object.
 	 */
-	public static @NotNull ParametricObject3D fromObjectsBySize( @NotNull Object3D a, @NotNull Object3D b )
+	public static ParametricObject3D fromObjectsBySize( Object3D a, Object3D b )
 	{
 		Bounds3D boundsA = Objects.requireNonNull( a.getOrientedBoundingBox(), "first object is empty" );
 		Bounds3D boundsB = Objects.requireNonNull( b.getOrientedBoundingBox(), "second object is empty" );

@@ -28,7 +28,7 @@ import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import static java.io.StreamTokenizer.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Loader for ZJF/ZJV files. This is a propriety format used by Cadenas
@@ -47,7 +47,7 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull URL url )
+	public static Node3D load( URL url )
 		throws IOException
 	{
 		return convertAssemblyToNode3D( parse( url ) );
@@ -62,7 +62,7 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull Reader reader )
+	public static Node3D load( Reader reader )
 		throws IOException
 	{
 		return convertAssemblyToNode3D( parse( reader ) );
@@ -201,7 +201,7 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O or parse error occurs.
 	 */
-	public static Assembly parse( Reader reader )
+	public static @Nullable Assembly parse( Reader reader )
 		throws IOException
 	{
 		var assembly = new Assembly();
@@ -868,12 +868,12 @@ public class ZjfLoader
 	public static class Thread
 	{
 		int type = -1;
-		Vector3D startPoint = null;
-		Vector3D endPoint = null;
+		@Nullable Vector3D startPoint = null;
+		@Nullable Vector3D endPoint = null;
 		double diameter = -1D;
-		List<Vector3D> helixPoints = null;
-		List<Vector3D> helixvectors = null;
-		Matrix3D helixMatrix = null;
+		@Nullable List<Vector3D> helixPoints = null;
+		@Nullable List<Vector3D> helixvectors = null;
+		@Nullable Matrix3D helixMatrix = null;
 
 		private Thread()
 		{

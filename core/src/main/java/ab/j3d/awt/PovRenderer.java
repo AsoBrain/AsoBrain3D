@@ -26,7 +26,7 @@ import javax.swing.*;
 
 import ab.j3d.awt.view.*;
 import ab.j3d.pov.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class provides a frontend for the POV-Ray renderer. It can be used to
@@ -55,7 +55,7 @@ public class PovRenderer
 	 *
 	 * @throws IOException if there was a problem reading/writing data.
 	 */
-	public static BufferedImage render( PovScene povScene, File povFile, File imageFile, int width, int height, BoundedRangeModel progressModel, PrintWriter log, boolean background, TextureLibrary textureLibrary )
+	public static BufferedImage render( PovScene povScene, @Nullable File povFile, @Nullable File imageFile, int width, int height, @Nullable BoundedRangeModel progressModel, PrintWriter log, boolean background, TextureLibrary textureLibrary )
 	throws IOException
 	{
 		File actualPovFile = povScene.write( povFile, textureLibrary );
@@ -193,7 +193,7 @@ public class PovRenderer
 	 *
 	 * @throws SecurityException if a security manager prevents file access.
 	 */
-	public static List<String> getPovrayCommand( File povFile, File imageFile, int width, int height, boolean background, int startColumn, int endColumn )
+	public static List<String> getPovrayCommand( File povFile, @Nullable File imageFile, int width, int height, boolean background, int startColumn, int endColumn )
 	{
 		List<String> command = new ArrayList<String>( 16 );
 
@@ -246,7 +246,7 @@ public class PovRenderer
 	 * @param progressModel Progress model.
 	 * @param log           Log to write console output to.
 	 */
-	public static void monitorPovRayProcess( @NotNull Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
+	public static void monitorPovRayProcess( Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
 	{
 		if ( ( progressModel != null ) || ( log != null ) )
 		{
@@ -266,20 +266,17 @@ public class PovRenderer
 		/**
 		 * Progress model.
 		 */
-		@NotNull
 		private final Process povProcess;
 
 		/**
 		 * Progress model.
 		 */
-		@Nullable
-		private final BoundedRangeModel progressModel;
+		private final @Nullable BoundedRangeModel progressModel;
 
 		/**
 		 * Log to write console output to.
 		 */
-		@Nullable
-		private final PrintWriter log;
+		private final @Nullable PrintWriter log;
 
 		/**
 		 * Construct monitor.
@@ -289,7 +286,7 @@ public class PovRenderer
 		 * @param progressModel Progress model.
 		 * @param log           Log to write console output to.
 		 */
-		public PovRayProcessMonitor( @NotNull Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
+		public PovRayProcessMonitor( Process povProcess, int height, @Nullable BoundedRangeModel progressModel, @Nullable PrintWriter log )
 		{
 			if ( progressModel != null )
 			{

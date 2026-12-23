@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
@@ -122,7 +123,7 @@ implements Runnable
 				SwingWorker<Object, BufferedImage> povImageRenderer = new SwingWorker<Object, BufferedImage>()
 				{
 					@Override
-					protected Object doInBackground()
+					protected @Nullable Object doInBackground()
 					throws Exception
 					{
 						Thread thread = Thread.currentThread();

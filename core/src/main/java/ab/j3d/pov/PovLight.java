@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 /**
@@ -124,12 +125,12 @@ public class PovLight
 	/**
 	 * Horizontal range vector of area array.
 	 */
-	private PovVector areaHorSize;
+	private @Nullable PovVector areaHorSize;
 
 	/**
 	 * Vertical range vector of  area array.
 	 */
-	private PovVector areaVerSize;
+	private @Nullable PovVector areaVerSize;
 
 	/**
 	 * Number of horizontal lights.

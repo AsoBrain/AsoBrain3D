@@ -19,7 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represents an OpenGL Shading Language (GLSL) shader program.
@@ -64,8 +64,7 @@ public interface ShaderProgram
 	 *
 	 * @return  Program information log.
 	 */
-	@Nullable
-	String getInfoLog();
+	@Nullable String getInfoLog();
 
 	/**
 	 * Activates the shader program, replacing OpenGL's fixed functionality.

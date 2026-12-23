@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.util.logging.*;
 
 import ab.j3d.view.*;
@@ -146,27 +147,27 @@ public class JOGLCapabilities
 	/**
 	 * OpenGL version.
 	 */
-	private String version = null;
+	private @Nullable String version = null;
 
 	/**
 	 * OpenGL implementation vendor.
 	 */
-	private String vendor = null;
+	private @Nullable String vendor = null;
 
 	/**
 	 * Supported extensions.
 	 */
-	private String extensions = null;
+	private @Nullable String extensions = null;
 
 	/**
 	 * OpenGL implementation name/version.
 	 */
-	private String renderer = null;
+	private @Nullable String renderer = null;
 
 	/**
 	 * Shading language version.
 	 */
-	private String shadingLanguageVersion = null;
+	private @Nullable String shadingLanguageVersion = null;
 
 	/**
 	 * Maximum number of varying floats.
@@ -193,7 +194,7 @@ public class JOGLCapabilities
 	 *
 	 * @param context OpenGL context to be used.
 	 */
-	public JOGLCapabilities( GLContext context )
+	public JOGLCapabilities( @Nullable GLContext context )
 	{
 		if ( context == null )
 		{

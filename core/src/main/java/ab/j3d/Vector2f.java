@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -170,7 +171,7 @@ public class Vector2f
 	 * @return  <code>Vector2D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Vector2f getProperty( Properties properties, String name, Vector2f defaultValue )
+	public static Vector2f getProperty( @Nullable Properties properties, String name, @Nullable Vector2f defaultValue )
 	{
 		Vector2f result = defaultValue;
 
@@ -350,7 +351,7 @@ public class Vector2f
 	 *
 	 * @see   MathTools#almostEqual
 	 */
-	public boolean almostEquals( Vector2f other )
+	public boolean almostEquals( @Nullable Vector2f other )
 	{
 		return ( other != null )
 		       && ( ( other == this )
@@ -389,7 +390,7 @@ public class Vector2f
 		return ( otherX == getX() ) && ( otherY == getY() );
 	}
 
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -429,7 +430,7 @@ public class Vector2f
 	 *
 	 * @see     #toString()
 	 */
-	public static Vector2f fromString( String value )
+	public static Vector2f fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
@@ -667,7 +668,7 @@ public class Vector2f
 	 *
 	 * @return  Human-readable representation of <code>Vector2D</code> object.
 	 */
-	public static String toFriendlyString( Vector2f vector )
+	public static String toFriendlyString( @Nullable Vector2f vector )
 	{
 		var df = new DecimalFormat( "0.00" );
 		return ( vector == null ) ? "null"

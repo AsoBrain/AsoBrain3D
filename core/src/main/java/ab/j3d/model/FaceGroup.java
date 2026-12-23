@@ -21,7 +21,7 @@ package ab.j3d.model;
 import java.util.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A group of faces with a common appearance.
@@ -33,7 +33,6 @@ public class FaceGroup
 	/**
 	 * Faces in this group.
 	 */
-	@NotNull
 	private final List<Face3D> faces;
 
 	/**
@@ -47,8 +46,7 @@ public class FaceGroup
 	/**
 	 * Appearance of faces in this group.
 	 */
-	@Nullable
-	private Appearance appearance;
+	private @Nullable Appearance appearance;
 
 	/**
 	 * Flag to indicate that faces in this group are two-sided as opposed to
@@ -80,7 +78,7 @@ public class FaceGroup
 	 * @param twoSided   Face is two-sided.
 	 * @param faces      Initial faces in group.
 	 */
-	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided, @NotNull Collection<Face3D> faces )
+	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided, Collection<Face3D> faces )
 	{
 		this.faces = new ArrayList<Face3D>( faces );
 		this.appearance = appearance;
@@ -88,7 +86,6 @@ public class FaceGroup
 		this.twoSided = twoSided;
 	}
 
-	@NotNull
 	public List<Face3D> getFaces()
 	{
 		return Collections.unmodifiableList( faces );
@@ -99,7 +96,7 @@ public class FaceGroup
 	 *
 	 * @param face Face to add.
 	 */
-	public void addFace( @NotNull Face3D face )
+	public void addFace( Face3D face )
 	{
 		faces.add( face );
 	}
@@ -109,7 +106,7 @@ public class FaceGroup
 	 *
 	 * @param face Face to remove.
 	 */
-	public void removeFace( @NotNull Face3D face )
+	public void removeFace( Face3D face )
 	{
 		faces.remove( face );
 	}
@@ -124,8 +121,7 @@ public class FaceGroup
 		this.smooth = smooth;
 	}
 
-	@Nullable
-	public Appearance getAppearance()
+	public @Nullable Appearance getAppearance()
 	{
 		return appearance;
 	}
@@ -152,7 +148,7 @@ public class FaceGroup
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 		if ( obj == this )

@@ -20,7 +20,7 @@ package ab.j3d.geom;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This generator can be requested from {@link UVMap} to generate a series of
@@ -45,7 +45,7 @@ public abstract class UVGenerator
 	 *
 	 * @return Generator for U/V-coordinates.
 	 */
-	public static UVGenerator getColorMapInstance( @Nullable Appearance appearance, @Nullable UVMap uvMap, @NotNull Vector3D normal, boolean flipTexture )
+	public static UVGenerator getColorMapInstance( @Nullable Appearance appearance, @Nullable UVMap uvMap, Vector3D normal, boolean flipTexture )
 	{
 		UVGenerator result = ZERO_GENERATOR;
 
@@ -77,7 +77,7 @@ public abstract class UVGenerator
 	 *
 	 * @param point 3D point to generate U/V coordinates for.
 	 */
-	public void generate( @NotNull Vector3D point )
+	public void generate( Vector3D point )
 	{
 		generate( point.x, point.y, point.z );
 	}

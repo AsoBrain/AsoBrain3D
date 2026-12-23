@@ -21,7 +21,7 @@ package ab.j3d.appearance;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Basic implementation of {@link Appearance} interface. This simply provides a
@@ -41,19 +41,16 @@ public class BasicAppearance
 	/**
 	 * Name of the appearance.
 	 */
-	@Nullable
-	private String name;
+	private @Nullable String name;
 
 	/**
 	 * Red component of ambient reflection color.
 	 */
-	@NotNull
 	private Color4 ambientColor = Color4.BLACK;
 
 	/**
 	 * Red component of diffuse reflection color.
 	 */
-	@NotNull
 	private Color4 diffuseColor = Color4.BLACK;
 
 	/**
@@ -64,26 +61,22 @@ public class BasicAppearance
 	/**
 	 * Red component of specular highlight color.
 	 */
-	@NotNull
 	private Color4 specularColor = Color4.BLACK;
 
 	/**
 	 * Color map to use.
 	 */
-	@Nullable
-	private TextureMap colorMap = null;
+	private @Nullable TextureMap colorMap = null;
 
 	/**
 	 * Bump map to use.
 	 */
-	@Nullable
-	private TextureMap bumpMap = null;
+	private @Nullable TextureMap bumpMap = null;
 
 	/**
 	 * Map to use for reflections.
 	 */
-	@Nullable
-	private CubeMap reflectionMap = null;
+	private @Nullable CubeMap reflectionMap = null;
 
 	/**
 	 * Reflectivity of the material when viewed parallel to its normal.
@@ -98,13 +91,11 @@ public class BasicAppearance
 	/**
 	 * Red component of emissive color.
 	 */
-	@NotNull
 	private Color4 emissiveColor = Color4.BLACK;
 
 	/**
 	 * Reflection color/intensity of (specular) reflections.
 	 */
-	@NotNull
 	private Color4 reflectionColor = Color4.WHITE;
 
 	/**
@@ -114,7 +105,7 @@ public class BasicAppearance
 	 *
 	 * @return {@link BasicAppearance}.
 	 */
-	public static BasicAppearance createForColor( @NotNull Color4 color )
+	public static BasicAppearance createForColor( Color4 color )
 	{
 		return createForColor( null, color );
 	}
@@ -127,7 +118,7 @@ public class BasicAppearance
 	 *
 	 * @return {@link BasicAppearance}.
 	 */
-	public static BasicAppearance createForColor( @Nullable String name, @NotNull Color4 color )
+	public static BasicAppearance createForColor( @Nullable String name, Color4 color )
 	{
 		var result = new BasicAppearance( name );
 		result.setAmbientColor( color );
@@ -160,7 +151,7 @@ public class BasicAppearance
 	 *
 	 * @param original Appearance to copy.
 	 */
-	public BasicAppearance( @NotNull Appearance original )
+	public BasicAppearance( Appearance original )
 	{
 		name = original.getName();
 		ambientColor = original.getAmbientColor();
@@ -177,8 +168,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	@Nullable
-	public String getName()
+	public @Nullable String getName()
 	{
 		return name;
 	}
@@ -189,7 +179,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	public @NotNull Color4 getAmbientColor()
+	public Color4 getAmbientColor()
 	{
 		return ambientColor;
 	}
@@ -223,13 +213,13 @@ public class BasicAppearance
 	 *
 	 * @param   color   Ambient reflection color.
 	 */
-	public void setAmbientColor( @NotNull Color4 color )
+	public void setAmbientColor( Color4 color )
 	{
 		ambientColor = color;
 	}
 
 	@Override
-	public @NotNull Color4 getDiffuseColor()
+	public Color4 getDiffuseColor()
 	{
 		return diffuseColor;
 	}
@@ -264,13 +254,13 @@ public class BasicAppearance
 	 *
 	 * @param   color   Diffuse reflection color and opacity.
 	 */
-	public void setDiffuseColor( @NotNull Color4 color )
+	public void setDiffuseColor( Color4 color )
 	{
 		diffuseColor = color;
 	}
 
 	@Override
-	public @NotNull Color4 getSpecularColor()
+	public Color4 getSpecularColor()
 	{
 		return specularColor;
 	}
@@ -300,7 +290,7 @@ public class BasicAppearance
 	 *
 	 * @param   color   Specular reflection color.
 	 */
-	public void setSpecularColor( @NotNull Color4 color )
+	public void setSpecularColor( Color4 color )
 	{
 		specularColor = color;
 	}
@@ -322,7 +312,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	public @NotNull Color4 getEmissiveColor()
+	public Color4 getEmissiveColor()
 	{
 		return emissiveColor;
 	}
@@ -350,14 +340,13 @@ public class BasicAppearance
 	 *
 	 * @param   color   Emissive color.
 	 */
-	public void setEmissiveColor( @NotNull Color4 color )
+	public void setEmissiveColor( Color4 color )
 	{
 		emissiveColor = color;
 	}
 
 	@Override
-	@Nullable
-	public TextureMap getColorMap()
+	public @Nullable TextureMap getColorMap()
 	{
 		return colorMap;
 	}
@@ -373,8 +362,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	@Nullable
-	public TextureMap getBumpMap()
+	public @Nullable TextureMap getBumpMap()
 	{
 		return bumpMap;
 	}
@@ -390,8 +378,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	@Nullable
-	public CubeMap getReflectionMap()
+	public @Nullable CubeMap getReflectionMap()
 	{
 		return reflectionMap;
 	}
@@ -440,7 +427,7 @@ public class BasicAppearance
 	}
 
 	@Override
-	public @NotNull Color4 getReflectionColor()
+	public Color4 getReflectionColor()
 	{
 		return reflectionColor;
 	}
@@ -462,26 +449,25 @@ public class BasicAppearance
 	 *
 	 * @param   color     Reflection color/intensity.
 	 */
-	public void setReflectionColor( @NotNull Color4 color )
+	public void setReflectionColor( Color4 color )
 	{
 		reflectionColor = color;
 	}
 
 	@Override
-	@NotNull
 	public Map<String, Object> getProperties()
 	{
 		return Collections.unmodifiableMap( properties );
 	}
 
-	public void setProperties( @NotNull Map<String, Object> properties )
+	public void setProperties( Map<String, Object> properties )
 	{
 		this.properties.clear();
 		this.properties.putAll( properties );
 	}
 
 	@Override
-	public void setProperty( @NotNull String key, @Nullable Object value )
+	public void setProperty( String key, @Nullable Object value )
 	{
 		if ( value == null )
 		{

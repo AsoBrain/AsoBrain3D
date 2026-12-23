@@ -30,7 +30,7 @@ import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.geom.tessellator.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class provides tools using the AsoBrain 3D toolkit with Java 2D shapes.
@@ -54,8 +54,7 @@ public class ShapeTools
 	 *
 	 * @return Contour(s) that were created.
 	 */
-	@NotNull
-	public static List<Contour> createContours( @NotNull Shape shape, double flatness, boolean counterClockwise, boolean keepOpenPaths )
+	public static List<Contour> createContours( Shape shape, double flatness, boolean counterClockwise, boolean keepOpenPaths )
 	{
 		List<Contour> result = new ArrayList<Contour>();
 		addContours( result, shape.getPathIterator( null, flatness ), counterClockwise, keepOpenPaths );
@@ -72,7 +71,7 @@ public class ShapeTools
 	 * @param makeCounterClockwise Make all contours counter-clockwise.
 	 * @param keepOpenPaths        Keep open paths as contours.
 	 */
-	public static void addContours( @NotNull Collection<Contour> contours, @NotNull PathIterator pathIterator, boolean makeCounterClockwise, boolean keepOpenPaths )
+	public static void addContours( Collection<Contour> contours, PathIterator pathIterator, boolean makeCounterClockwise, boolean keepOpenPaths )
 	{
 		List<Contour.Point> points = new ArrayList<Contour.Point>();
 
@@ -236,7 +235,7 @@ public class ShapeTools
 	 *
 	 * @throws NullPointerException if a parameter is {@code null}.
 	 */
-	public static Shape flatten( Shape shape, double flatness )
+	public static Shape flatten( @Nullable Shape shape, double flatness )
 	{
 		if ( shape == null )
 		{
@@ -270,7 +269,7 @@ public class ShapeTools
 	 *
 	 * @throws NullPointerException if a parameter is {@code null}.
 	 */
-	public static boolean containsCurves( Shape shape )
+	public static boolean containsCurves( @Nullable Shape shape )
 	{
 		if ( shape == null )
 		{
@@ -337,7 +336,7 @@ public class ShapeTools
 	 *
 	 * @return {@link Mesh} for the shape.
 	 */
-	private static Mesh createTessellatorMesh( @NotNull Shape shape, double flatness )
+	private static Mesh createTessellatorMesh( Shape shape, double flatness )
 	{
 		PathIterator pathIterator = shape.getPathIterator( null, flatness );
 
@@ -370,7 +369,7 @@ public class ShapeTools
 	 * @param mesh         Mesh to add contours to.
 	 * @param pathIterator Path iterator to create contour from.
 	 */
-	public static void addPathToMesh( Mesh mesh, @NotNull PathIterator pathIterator )
+	public static void addPathToMesh( Mesh mesh, PathIterator pathIterator )
 	{
 		var points = new DoubleArray();
 		double[] coords = new double[ 2 ];
@@ -498,7 +497,7 @@ public class ShapeTools
 	 *
 	 * @throws IllegalArgumentException if parameter is {@code null}.
 	 */
-	public static Contour.ShapeClass getShapeClass( Shape shape )
+	public static Contour.ShapeClass getShapeClass( @Nullable Shape shape )
 	{
 		if ( shape == null )
 		{
@@ -574,7 +573,7 @@ public class ShapeTools
 	 *
 	 * @throws IllegalArgumentException if parameter is {@code null}.
 	 */
-	public static Contour.ShapeClass getShapeClass( PathIterator pathIterator )
+	public static Contour.ShapeClass getShapeClass( @Nullable PathIterator pathIterator )
 	{
 		Contour.ShapeClass result;
 
@@ -999,7 +998,7 @@ public class ShapeTools
 	 * @throws IllegalArgumentException if the shape is not extruded along the
 	 * z-axis.
 	 */
-	public static void addExtrudedShape( Object3DBuilder objectBuilder, @NotNull Shape shape, double flatness, @NotNull Vector3D extrusion, @NotNull Matrix3D transform, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
+	public static void addExtrudedShape( Object3DBuilder objectBuilder, Shape shape, double flatness, Vector3D extrusion, Matrix3D transform, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
 		List<Contour> contours = createContours( shape, flatness, true, true );
 		objectBuilder.addExtrudedShape( contours, extrusion, transform, appearance, uvMap, flipTexture, twoSided, flipNormals, smooth );
@@ -1025,7 +1024,7 @@ public class ShapeTools
 	 * @param sideAppearance   Appearance for side surfaces.
 	 * @param sideMap          UV map for side surfaces.
 	 */
-	public static void addText( Object3DBuilder objectBuilder, Matrix3D transform, String text, Font font, double scale, double alignX, double alignY, double alignZ, double extrusion, double flatness, Appearance topAppearance, BoxUVMap topMap, Appearance bottomAppearance, BoxUVMap bottomMap, Appearance sideAppearance, BoxUVMap sideMap )
+	public static void addText( Object3DBuilder objectBuilder, Matrix3D transform, String text, Font font, double scale, double alignX, double alignY, double alignZ, double extrusion, double flatness, Appearance topAppearance, @Nullable BoxUVMap topMap, Appearance bottomAppearance, @Nullable BoxUVMap bottomMap, Appearance sideAppearance, @Nullable BoxUVMap sideMap )
 	{
 		GlyphVector glyphVector = font.createGlyphVector( new FontRenderContext( null, false, true ), text );
 		Rectangle2D visualBounds = glyphVector.getVisualBounds();

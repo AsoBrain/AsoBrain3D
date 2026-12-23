@@ -25,7 +25,7 @@ import java.net.*;
 import javax.imageio.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that loads textures by resolving the texture name with a
@@ -39,7 +39,6 @@ implements TextureLibrary
 	/**
 	 * Base URL for resolving texture names to images.
 	 */
-	@NotNull
 	private URL imagesUrl;
 
 	/**
@@ -47,14 +46,13 @@ implements TextureLibrary
 	 *
 	 * @param imagesUrl Base URL for resolving texture names to images.
 	 */
-	public URLTextureLibrary( @NotNull URL imagesUrl )
+	public URLTextureLibrary( URL imagesUrl )
 	{
 		this.imagesUrl = imagesUrl;
 	}
 
 	@Override
-	@Nullable
-	public BufferedImage loadImage( @NotNull TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		BufferedImage result;
@@ -79,9 +77,8 @@ implements TextureLibrary
 		return result;
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		InputStream result;
@@ -115,8 +112,7 @@ implements TextureLibrary
 	 * @return  URL to image;
 	 *          <code>null</code> if the path was <code>null</code> or empty.
 	 */
-	@Nullable
-	private static URL getImageUrl( @NotNull URL baseUrl, @Nullable String path )
+	private static @Nullable URL getImageUrl( URL baseUrl, @Nullable String path )
 	{
 		URL result;
 
@@ -150,9 +146,8 @@ implements TextureLibrary
 		return result;
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		URL imageUrl = getImageUrl( imagesUrl, textureMap.getName() );
 		try
@@ -166,12 +161,11 @@ implements TextureLibrary
 	}
 
 	@Override
-	public URL getUrl( @NotNull TextureMap textureMap )
+	public URL getUrl( TextureMap textureMap )
 	{
 		return getImageUrl( imagesUrl, textureMap.getName() );
 	}
 
-	@NotNull
 	public URL getImagesUrl()
 	{
 		return imagesUrl;

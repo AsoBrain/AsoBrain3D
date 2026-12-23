@@ -21,7 +21,7 @@ package ab.j3d.loader;
 import java.io.*;
 import java.net.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class loads resources from a directory.
@@ -41,7 +41,7 @@ implements ResourceLoader
 	 *
 	 * @param directory ZIP file.
 	 */
-	public DirectoryResourceLoader( @NotNull File directory )
+	public DirectoryResourceLoader( File directory )
 	{
 		this.directory = directory;
 		if ( !directory.isDirectory() )
@@ -50,8 +50,7 @@ implements ResourceLoader
 		}
 	}
 
-	@Nullable
-	public URL getResource( String path )
+	public @Nullable URL getResource( String path )
 	{
 		try
 		{
@@ -64,8 +63,7 @@ implements ResourceLoader
 	}
 
 	@SuppressWarnings ( "IOResourceOpenedButNotSafelyClosed" )
-	@Nullable
-	public InputStream getResourceAsStream( String path )
+	public @Nullable InputStream getResourceAsStream( String path )
 	{
 
 		InputStream result = null;

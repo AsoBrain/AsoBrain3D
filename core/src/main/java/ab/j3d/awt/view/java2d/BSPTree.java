@@ -26,7 +26,7 @@ import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class manages a Binary Space Partitioning Tree that can be used by a 3D render engine.
@@ -44,10 +44,10 @@ public class BSPTree
 {
 	private class BSPTreeNode
 	{
-		private RenderedPolygon       partitionPlane;
+		private @Nullable RenderedPolygon       partitionPlane;
 		private List<RenderedPolygon> nodePolygons;
-		private BSPTreeNode           front;
-		private BSPTreeNode           back;
+		private @Nullable BSPTreeNode           front;
+		private @Nullable BSPTreeNode           back;
 
 		private BSPTreeNode()
 		{
@@ -122,12 +122,12 @@ public class BSPTree
 	/**
 	 * Root of the tree.
 	 */
-	private BSPTreeNode root;
+	private @Nullable BSPTreeNode root;
 
 	/**
 	 * List containing polygons to create tree from.
 	 */
-	private List<RenderedPolygon> polygons;
+	private @Nullable List<RenderedPolygon> polygons;
 
 	/**
 	 * Used to split polygons.
@@ -167,7 +167,7 @@ public class BSPTree
 		scene.walk( new Node3DVisitor()
 		{
 			@Override
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				Node3D node = path.getNode();
 				if ( node instanceof Object3D )
@@ -497,7 +497,7 @@ public class BSPTree
 	 * @param   result          Result list.
 	 * @param   backToFront     Should the polygons be ordered 'back-to-front' or 'front-to-back'.
 	 */
-	private static void getSortedPolygons( Vector3D viewPoint, BSPTreeNode root, List<RenderedPolygon> result, boolean backToFront )
+	private static void getSortedPolygons( Vector3D viewPoint, @Nullable BSPTreeNode root, List<RenderedPolygon> result, boolean backToFront )
 	{
 		if ( root != null )
 		{

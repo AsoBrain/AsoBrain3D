@@ -27,7 +27,6 @@ import java.util.zip.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Loader for Wavefront Object Files (.obj).
@@ -191,7 +190,7 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occurred while loading the OBJ file.
 	 */
-	public static String load( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull ResourceLoader loader, @NotNull String objFileName )
+	public static String load( Object3DBuilder builder, Matrix3D transform, ResourceLoader loader, String objFileName )
 		throws IOException
 	{
 		var objLoader = new ObjLoader( transform );
@@ -211,7 +210,7 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public static String load( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull ResourceLoader loader, @NotNull BufferedReader objReader )
+	public static String load( Object3DBuilder builder, Matrix3D transform, ResourceLoader loader, BufferedReader objReader )
 		throws IOException
 	{
 		var objLoader = new ObjLoader( transform );
@@ -249,7 +248,7 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public String load( @NotNull Object3DBuilder builder, @NotNull ResourceLoader loader, @NotNull String objFileName )
+	public String load( Object3DBuilder builder, ResourceLoader loader, String objFileName )
 		throws IOException
 	{
 		InputStream inputStream = loader.getResourceAsStream( objFileName );
@@ -284,7 +283,7 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public String load( @NotNull Object3DBuilder builder, @NotNull ResourceLoader loader, @NotNull BufferedReader objReader )
+	public String load( Object3DBuilder builder, ResourceLoader loader, BufferedReader objReader )
 		throws IOException
 	{
 		/*

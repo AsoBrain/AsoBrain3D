@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a box UV-mapping.
@@ -45,7 +45,6 @@ public class BoxUVMap
 	/**
 	 * Transforms box to world coordinates.
 	 */
-	@NotNull
 	private final Matrix3D box2wcs;
 
 	/**
@@ -87,7 +86,7 @@ public class BoxUVMap
 	 * @param   modelUnits  Size of a model unit in meters.
 	 * @param   box2wcs   Transforms spatial to box coordinates.
 	 */
-	public BoxUVMap( double modelUnits, @NotNull Matrix3D box2wcs )
+	public BoxUVMap( double modelUnits, Matrix3D box2wcs )
 	{
 		this( modelUnits, box2wcs, false, false, false, false, false, false );
 	}
@@ -105,7 +104,7 @@ public class BoxUVMap
 	 * @param   flipTop     Flip top texture direction.
 	 * @param   flipBottom  Flip bottom texture direction.
 	 */
-	public BoxUVMap( double modelUnits, @NotNull Matrix3D box2wcs, boolean flipLeft, boolean flipRight, boolean flipFront, boolean flipBack, boolean flipTop, boolean flipBottom )
+	public BoxUVMap( double modelUnits, Matrix3D box2wcs, boolean flipLeft, boolean flipRight, boolean flipFront, boolean flipBack, boolean flipTop, boolean flipBottom )
 	{
 		PlanarUVMap[] maps = new PlanarUVMap[ 6 ];
 		boolean[] flips = new boolean[ 6 ];
@@ -170,19 +169,19 @@ public class BoxUVMap
 		return maps[ side ];
 	}
 
-	public float[] generate( @Nullable TextureMap textureMap, @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices, boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture )
 	{
 		int map = getTargetMap( vertexCoordinates, vertexIndices );
 		return maps[ map ].generate( textureMap, vertexCoordinates, vertexIndices, flips[ map ] ^ flipTexture );
 	}
 
-	public void generate( @NotNull Vector2f result, @Nullable TextureMap textureMap, @NotNull Vector3D wcsPoint, @NotNull Vector3D normal, boolean flipTexture )
+	public void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D wcsPoint, Vector3D normal, boolean flipTexture )
 	{
 		int map = getTargetMap( normal );
 		maps[ map ].generate( result, textureMap, wcsPoint, normal, flips[ map ] ^ flipTexture );
 	}
 
-	public UVGenerator getGenerator( @Nullable TextureMap textureMap, @NotNull Vector3D normal, boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture )
 	{
 		int map = getTargetMap( normal );
 		return maps[ map ].getGenerator( textureMap, normal, flips[ map ] ^ flipTexture );
@@ -198,7 +197,7 @@ public class BoxUVMap
 	 *
 	 * @return  Target map.
 	 */
-	private int getTargetMap( @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices )
+	private int getTargetMap( List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices )
 	{
 		int result;
 
@@ -263,7 +262,7 @@ public class BoxUVMap
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 

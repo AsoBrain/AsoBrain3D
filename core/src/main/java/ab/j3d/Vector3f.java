@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -212,7 +213,7 @@ public class Vector3f
 	 * @return  <code>Vector3D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Vector3f getProperty( Properties properties, String name, Vector3f defaultValue )
+	public static Vector3f getProperty( @Nullable Properties properties, String name, @Nullable Vector3f defaultValue )
 	{
 		Vector3f result = defaultValue;
 
@@ -429,7 +430,7 @@ public class Vector3f
 	 *
 	 * @see   MathTools#almostEqual
 	 */
-	public boolean almostEquals( Vector3f other )
+	public boolean almostEquals( @Nullable Vector3f other )
 	{
 		return ( other != null )
 		       && ( ( other == this )
@@ -472,7 +473,7 @@ public class Vector3f
 		return ( otherX == getX() ) && ( otherY == getY() ) && ( otherZ == getZ() );
 	}
 
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -512,7 +513,7 @@ public class Vector3f
 	 *
 	 * @see     #toString()
 	 */
-	public static Vector3f fromString( String value )
+	public static Vector3f fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
@@ -892,7 +893,7 @@ public class Vector3f
 	 *
 	 * @return  Human-readable representation of <code>Vector3D</code> object.
 	 */
-	public static String toFriendlyString( Vector3f vector )
+	public static String toFriendlyString( @Nullable Vector3f vector )
 	{
 		var df = new DecimalFormat( "0.00" );
 		return ( vector == null ) ? "null"

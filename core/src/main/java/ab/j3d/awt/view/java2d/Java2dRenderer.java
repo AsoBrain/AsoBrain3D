@@ -27,7 +27,7 @@ import ab.j3d.awt.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can render a 3D scene directly to a {@link Graphics2D} context.
@@ -56,7 +56,7 @@ public class Java2dRenderer
 	 * @param renderStyle       Render style.
 	 * @param renderStyleFilter Render style filter.
 	 */
-	public static void paintNode( @NotNull Graphics2D g, @NotNull Matrix3D view2image, @NotNull Matrix3D node2view, @NotNull Node3D node, @NotNull RenderStyle renderStyle, @Nullable RenderStyleFilter renderStyleFilter )
+	public static void paintNode( Graphics2D g, Matrix3D view2image, Matrix3D node2view, Node3D node, RenderStyle renderStyle, @Nullable RenderStyleFilter renderStyleFilter )
 	{
 		Node3D renderedNode = node;
 		if ( ( node instanceof Object3D ) && ( (Object3D)renderedNode ).isLowDetailAvailable() )

@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import org.jspecify.annotations.*;
 import java.io.IOException;
 
 /**
@@ -45,7 +46,7 @@ public class ObjectChunk extends HierarchyChunk
 	/**
 	 * Name of object.
 	 */
-	private String name = null;
+	private @Nullable String name = null;
 	/**
 	 * Constructor of Chunk with ChunkID to be used
 	 * when the Chunk is read from inputstream.

@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -58,7 +59,7 @@ public class PovSphere
 	 * @param   radius      Radius of the sphere.
 	 * @param   texture     Texture of the shape.
 	 */
-	public PovSphere( String name , Vector3D location , double radius , PovTexture texture )
+	public PovSphere( @Nullable String name , Vector3D location , double radius , PovTexture texture )
 	{
 		this( name , new PovVector( location ) , radius , texture );
 	}

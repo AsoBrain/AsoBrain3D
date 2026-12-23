@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a planar UV-mapping.
@@ -50,7 +50,6 @@ public class PlanarUVMap
 	/**
 	 * Transforms plane coordinates to model coordinates in model units.
 	 */
-	@NotNull
 	private Matrix3D plane2wcs;
 
 	/**
@@ -122,7 +121,7 @@ public class PlanarUVMap
 	 * @param   scaleV      Scale of the UV-map in the V-direction.
 	 * @param   plane2wcs   Transform plane to world coordinates.
 	 */
-	public PlanarUVMap( float scaleU, float scaleV, @NotNull Matrix3D plane2wcs )
+	public PlanarUVMap( float scaleU, float scaleV, Matrix3D plane2wcs )
 	{
 		this.scaleU = scaleU;
 		this.scaleV = scaleV;
@@ -175,7 +174,6 @@ public class PlanarUVMap
 	 *
 	 * @return  Plane to world coordinate transformation matrix.
 	 */
-	@NotNull
 	public Matrix3D getPlane2wcs()
 	{
 		return plane2wcs;
@@ -187,12 +185,12 @@ public class PlanarUVMap
 	 *
 	 * @param   plane2wcs   Plane to world coordinate transformation matrix.
 	 */
-	public void setPlane2wcs( @NotNull Matrix3D plane2wcs )
+	public void setPlane2wcs( Matrix3D plane2wcs )
 	{
 		this.plane2wcs = plane2wcs;
 	}
 
-	public float[] generate( @Nullable TextureMap textureMap, @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices, boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture )
 	{
 		int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
 
@@ -229,7 +227,7 @@ public class PlanarUVMap
 		return result;
 	}
 
-	public void generate( @NotNull Vector2f result, @Nullable TextureMap textureMap, @NotNull Vector3D point, @NotNull Vector3D normal, boolean flipTexture )
+	public void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D point, Vector3D normal, boolean flipTexture )
 	{
 		Matrix3D plane2wcs = this.plane2wcs;
 
@@ -253,7 +251,7 @@ public class PlanarUVMap
 		result.set( ( flipTexture ? ty : tx ) * scaleU, ( flipTexture ? tx : ty ) * scaleV );
 	}
 
-	public UVGenerator getGenerator( @Nullable TextureMap textureMap, @NotNull Vector3D normal, boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture )
 	{
 		Matrix3D plane2wcs = this.plane2wcs;
 		double scaleU = this.scaleU;
@@ -288,7 +286,7 @@ public class PlanarUVMap
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 

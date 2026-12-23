@@ -18,7 +18,8 @@
  */
 package ab.j3d;
 
-import org.jetbrains.annotations.*;
+import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.*;
 
 /**
  * This class provides tools for various math problems.

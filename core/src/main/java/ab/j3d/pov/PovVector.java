@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -125,7 +126,7 @@ public class PovVector
 		out.write( (int)'>' );
 	}
 
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 

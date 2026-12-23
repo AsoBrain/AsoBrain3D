@@ -23,7 +23,8 @@ import java.util.*;
 import java.util.regex.*;
 
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.*;
 
 /**
  * This class is used to represent a 3D transformation matrix (although it may
@@ -256,8 +257,7 @@ public class Matrix3D
 	 * absent/invalid.
 	 */
 	@Contract( "null,_ -> null" )
-	@Nullable
-	public static Matrix3D getProperty( @Nullable Properties properties, @NotNull String name )
+	public static @Nullable Matrix3D getProperty( @Nullable Properties properties, String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -274,8 +274,7 @@ public class Matrix3D
 	 * is absent/invalid.
 	 */
 	@Contract( "null,_,_ -> null; _,_,!null -> !null" )
-	@Nullable
-	public static Matrix3D getProperty( @Nullable Properties properties, @NotNull String name, @Nullable Matrix3D defaultValue )
+	public static @Nullable Matrix3D getProperty( @Nullable Properties properties, String name, @Nullable Matrix3D defaultValue )
 	{
 		Matrix3D result = defaultValue;
 
@@ -326,7 +325,7 @@ public class Matrix3D
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -396,8 +395,7 @@ public class Matrix3D
 	 * formatted.
 	 * @see #toString()
 	 */
-	@NotNull
-	public static Matrix3D fromString( @SuppressWarnings( "TypeMayBeWeakened" ) @NotNull String value )
+	public static Matrix3D fromString( @SuppressWarnings( "TypeMayBeWeakened" ) String value )
 	{
 		String[] tokens = COMMA.split( value, 0 );
 		if ( tokens.length != 12 )

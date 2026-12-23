@@ -21,6 +21,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 /**
  * A {@link Graph} for {@link Vector3D} data, using
  * {@link Vector3D#almostEquals} to test for equality.
@@ -32,7 +33,7 @@ public class Vector3DGraph
 	extends Graph<Vector3D>
 {
 	@Override
-	public Node<Vector3D> get( Vector3D data )
+	public Node<Vector3D> get( @Nullable Vector3D data )
 	{
 		Node<Vector3D> result = null;
 

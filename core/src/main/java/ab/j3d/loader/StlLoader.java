@@ -27,7 +27,7 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * STL File Format
@@ -128,8 +128,7 @@ public class StlLoader
 	/**
 	 * UV-map applied to loaded objects.
 	 */
-	@Nullable
-	UVMap uvMap = null;
+	@Nullable UVMap uvMap = null;
 
 	/**
 	 * Whether face normals should be flipped.
@@ -161,8 +160,7 @@ public class StlLoader
 	 *
 	 * @return  UV-map.
 	 */
-	@Nullable
-	public UVMap getUvMap()
+	public @Nullable UVMap getUvMap()
 	{
 		return uvMap;
 	}
@@ -210,7 +208,7 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public Object3D load( Matrix3D transform, @NotNull InputStream in )
+	public Object3D load( Matrix3D transform, InputStream in )
 		throws IOException
 	{
 		var builder = new Object3DBuilder();
@@ -232,7 +230,7 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public String load( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull InputStream in )
+	public String load( Object3DBuilder builder, Matrix3D transform, InputStream in )
 		throws IOException
 	{
 		String result;
@@ -341,7 +339,7 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	protected String loadAscii( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull BufferedReader reader )
+	protected @Nullable String loadAscii( Object3DBuilder builder, Matrix3D transform, BufferedReader reader )
 		throws IOException
 	{
 		Appearance appearance = this.appearance;
@@ -428,7 +426,7 @@ public class StlLoader
 	 *
 	 * @throws  IOException if an error occured while loading the STL file.
 	 */
-	public String loadBinary( @NotNull Object3DBuilder builder, @NotNull Matrix3D transform, @NotNull InputStream in )
+	public String loadBinary( Object3DBuilder builder, Matrix3D transform, InputStream in )
 		throws IOException
 	{
 		Appearance appearance = this.appearance;

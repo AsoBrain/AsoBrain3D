@@ -20,7 +20,6 @@
  */
 package ab.j3d.model;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Visitor for {@link Node3D} objects. This visitor is typically envoked by a
@@ -40,5 +39,5 @@ public interface Node3DVisitor
 	 * @return  <code>true</code> if the 'tour' should continue;
 	 *          <code>false</code> if the 'tour' should be aborted.
 	 */
-	boolean visitNode( @NotNull Node3DPath path );
+	boolean visitNode( Node3DPath path );
 }

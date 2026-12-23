@@ -23,7 +23,7 @@ import java.io.*;
 import java.net.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that doesn't provide any textures, but does log all requests
@@ -34,35 +34,31 @@ import org.jetbrains.annotations.*;
 public class DebugTextureLibrary
 implements TextureLibrary
 {
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		System.out.println( "DebugTextureLibrary.loadImage( " + textureMap.getName() + " )" );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		System.out.println( "DebugTextureLibrary.openImageStream( " + textureMap.getName() + " )" );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		System.out.println( "DebugTextureLibrary.getFile( " + textureMap.getName() + " )" );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		System.out.println( "DebugTextureLibrary.getUrl( " + textureMap.getName() + " )" );
 		return null;

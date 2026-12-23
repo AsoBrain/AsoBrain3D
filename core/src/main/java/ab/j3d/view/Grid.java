@@ -22,7 +22,6 @@
 package ab.j3d.view;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Specifies the properties of a grid for use in a 3D view.
@@ -40,7 +39,6 @@ public class Grid
 	/**
 	 * Transforms grid to world coordinates.
 	 */
-	@NotNull
 	private Matrix3D grid2wcs = Matrix3D.IDENTITY;
 
 
@@ -106,7 +104,6 @@ public class Grid
 	 *
 	 * @return  Transform from grid to world coordinates.
 	 */
-	@NotNull
 	public Matrix3D getGrid2wcs()
 	{
 		return grid2wcs;
@@ -117,7 +114,7 @@ public class Grid
 	 *
 	 * @param   grid2wcs    Transforms grid to world coordinates.
 	 */
-	public void setGrid2wcs( @NotNull Matrix3D grid2wcs )
+	public void setGrid2wcs( Matrix3D grid2wcs )
 	{
 		this.grid2wcs = grid2wcs;
 	}

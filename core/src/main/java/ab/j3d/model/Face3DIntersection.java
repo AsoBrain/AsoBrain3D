@@ -24,7 +24,6 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class provides information about the intersection between a ray and a
@@ -46,43 +45,36 @@ public class Face3DIntersection
 	/**
 	 * ID of intersected object.
 	 */
-	@NotNull
 	private final Object objectID;
 
 	/**
 	 * Transforms {@link Object3D} to world coordinates.
 	 */
-	@NotNull
 	private final Matrix3D object2world;
 
 	/**
 	 * Object that was tested.
 	 */
-	@NotNull
 	private final Object3D object;
 
 	/**
 	 * Path in scene graph to <code>object</code>.
 	 */
-	@NotNull
 	private final Node3DPath path;
 
 	/**
 	 * Intersected face.
 	 */
-	@NotNull
 	private final Face3D face;
 
 	/**
 	 * Intersection point in world coordinates.
 	 */
-	@NotNull
 	private final Vector3D intersectionPoint;
 
 	/**
 	 * Ray that intersected the face.
 	 */
-	@NotNull
 	private final Ray3D ray;
 
 	/**
@@ -105,7 +97,7 @@ public class Face3DIntersection
 	 * @param   ray                 {@link Ray3D} that intersected the face.
 	 * @param   intersectionPoint   Intersection point.
 	 */
-	public Face3DIntersection( @NotNull Object objectID , @NotNull Matrix3D object2world , @NotNull Object3D object , @NotNull Node3DPath path, @NotNull Face3D face , @NotNull Ray3D ray , @NotNull Vector3D intersectionPoint )
+	public Face3DIntersection( Object objectID , Matrix3D object2world , Object3D object , Node3DPath path, Face3D face , Ray3D ray , Vector3D intersectionPoint )
 	{
 		this.objectID = objectID;
 		this.object2world = object2world;
@@ -184,7 +176,6 @@ public class Face3DIntersection
 	 *
 	 * @return  Path in scene graph to <code>object</code>.
 	 */
-	@NotNull
 	public Node3DPath getPath()
 	{
 		return path;
@@ -195,7 +186,6 @@ public class Face3DIntersection
 	 *
 	 * @return  Face that was intersected.
 	 */
-	@NotNull
 	public Face3D getFace()
 	{
 		return face;
@@ -206,7 +196,6 @@ public class Face3DIntersection
 	 *
 	 * @return  Intersection point in world coordinates.
 	 */
-	@NotNull
 	public Vector3D getIntersectionPoint()
 	{
 		return intersectionPoint;
@@ -217,7 +206,6 @@ public class Face3DIntersection
 	 *
 	 * @return  {@link Object3D} that was intersected.
 	 */
-	@NotNull
 	public Object3D getObject()
 	{
 		return object;
@@ -229,7 +217,6 @@ public class Face3DIntersection
 	 *
 	 * @return  Transformation matrix from {@link Object3D} to world coordinates.
 	 */
-	@NotNull
 	public Matrix3D getObject2world()
 	{
 		return object2world;
@@ -240,7 +227,6 @@ public class Face3DIntersection
 	 *
 	 * @return  ID of the intersected object.
 	 */
-	@NotNull
 	public Object getObjectID()
 	{
 		return objectID;
@@ -251,7 +237,6 @@ public class Face3DIntersection
 	 *
 	 * @return  {@link Ray3D} that intersected the face.
 	 */
-	@NotNull
 	public Ray3D getRay()
 	{
 		return ray;

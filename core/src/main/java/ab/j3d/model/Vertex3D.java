@@ -21,7 +21,7 @@ package ab.j3d.model;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a vertex of a 3D object.
@@ -36,7 +36,6 @@ public class Vertex3D
 	/**
 	 * Coordinates of vertex.
 	 */
-	@NotNull
 	public Vector3D point;
 
 	/**
@@ -57,8 +56,7 @@ public class Vertex3D
 	/**
 	 * Vertex normal ({@code null} if undetermined).
 	 */
-	@Nullable
-	Vector3D normal;
+	@Nullable Vector3D normal;
 
 	/**
 	 * Construct vertex.
@@ -68,7 +66,7 @@ public class Vertex3D
 	 * @param   colorMapU               Color map U coordinate.
 	 * @param   colorMapV               Color map V coordinate.
 	 */
-	public Vertex3D( @NotNull Vector3D point, int vertexCoordinateIndex, float colorMapU, float colorMapV )
+	public Vertex3D( Vector3D point, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
 		this.vertexCoordinateIndex = vertexCoordinateIndex;
@@ -86,7 +84,7 @@ public class Vertex3D
 	 * @param   colorMapU               Color map U coordinate.
 	 * @param   colorMapV               Color map V coordinate.
 	 */
-	public Vertex3D( @NotNull Vector3D point, @Nullable Vector3D normal, int vertexCoordinateIndex, float colorMapU, float colorMapV )
+	public Vertex3D( Vector3D point, @Nullable Vector3D normal, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
 		this.vertexCoordinateIndex = vertexCoordinateIndex;
@@ -129,8 +127,7 @@ public class Vertex3D
 	 *
 	 * @see     Face3D#getVertexNormal
 	 */
-	@Nullable
-	public Vector3D getNormal()
+	public @Nullable Vector3D getNormal()
 	{
 		return normal;
 	}
@@ -152,7 +149,7 @@ public class Vertex3D
 	}
 
 	@Override
-	public boolean equals( Object object )
+	public boolean equals( @Nullable Object object )
 	{
 		boolean result;
 

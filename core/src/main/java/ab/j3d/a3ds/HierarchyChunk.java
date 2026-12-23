@@ -23,7 +23,7 @@ package ab.j3d.a3ds;
 import java.io.*;
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This chunk is the base class for any chunk that has subchunks.
@@ -127,8 +127,7 @@ public class HierarchyChunk
 	 *
 	 * @return  Chunk with specified ID or null if not found.
 	 */
-	@Nullable
-	public final Chunk getFirstChunkByID( int id )
+	public final @Nullable Chunk getFirstChunkByID( int id )
 	{
 		Chunk result = null;
 

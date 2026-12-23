@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.tessellator.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Transforms 2-dimensional shapes into tessellated primitives. The result
@@ -42,51 +42,49 @@ public class Tessellator
 	/**
 	 * List of 2D vertices used in results.
 	 */
-	@NotNull
 	private final HashList<Vector2D> vertexList;
 
 	/**
 	 * Mesh that was created.
 	 */
-	@NotNull
 	private final Mesh mesh;
 
 	/**
 	 * Cached result of {@link #getCounterClockwiseTriangles()} .
 	 */
-	private int[] counterClockwiseTriangles = null;
+	private int @Nullable [] counterClockwiseTriangles = null;
 
 	/**
 	 * Cached result of {@link #getCounterClockwisePrimitives()}.
 	 */
-	private List<TessellationPrimitive> counterClockwisePrimitives = null;
+	private @Nullable List<TessellationPrimitive> counterClockwisePrimitives = null;
 
 	/**
 	 * Cached result of {@link #getCounterClockwiseOutlines()}.
 	 */
-	private List<int[]> counterClockwiseOutlines = null;
+	private @Nullable List<int[]> counterClockwiseOutlines = null;
 
 	/**
 	 * Cached result of {@link #getClockwiseTriangles()}.
 	 */
-	private int[] clockwiseTriangles = null;
+	private int @Nullable [] clockwiseTriangles = null;
 
 	/**
 	 * Cached result of {@link #getClockwisePrimitives()}.
 	 */
-	private List<TessellationPrimitive> clockwisePrimitives = null;
+	private @Nullable List<TessellationPrimitive> clockwisePrimitives = null;
 
 	/**
 	 * Cached result of {@link #getClockwiseOutlines()}.
 	 */
-	private List<int[]> clockwiseOutlines = null;
+	private @Nullable List<int[]> clockwiseOutlines = null;
 
 	/**
 	 * Create tessellator for the given mesh.
 	 *
 	 * @param   mesh    Mesh to tessellate.
 	 */
-	public Tessellator( @NotNull Mesh mesh )
+	public Tessellator( Mesh mesh )
 	{
 		this( new HashList<Vector2D>(), mesh );
 	}
@@ -97,7 +95,7 @@ public class Tessellator
 	 * @param   vertexList  List of 2D vertices to use in results.
 	 * @param   mesh        Mesh to tessellate.
 	 */
-	public Tessellator( @NotNull HashList<Vector2D> vertexList, @NotNull Mesh mesh )
+	public Tessellator( HashList<Vector2D> vertexList, Mesh mesh )
 	{
 		this.vertexList = vertexList;
 		this.mesh = mesh;
@@ -208,7 +206,6 @@ public class Tessellator
 	 *
 	 * @return  Vertices that are used in the results.
 	 */
-	@NotNull
 	public HashList<Vector2D> getVertexList()
 	{
 		return vertexList;

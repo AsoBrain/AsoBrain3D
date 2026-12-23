@@ -23,7 +23,7 @@ import java.util.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Creates appropriate {@link GeometryObject} instances based on available
@@ -52,8 +52,7 @@ public class GeometryObjectFactory
 	/**
 	 * Implementation to be used. <code>null</code> if not yet determined.
 	 */
-	@Nullable
-	private Implementation implementation;
+	private @Nullable Implementation implementation;
 
 	/**
 	 * Constructs a new factory.
@@ -71,7 +70,6 @@ public class GeometryObjectFactory
 	 *
 	 * @return Geometry object.
 	 */
-	@NotNull
 	public GeometryObject newGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		GeometryObject result = null;
@@ -102,7 +100,7 @@ public class GeometryObjectFactory
 	 *
 	 * @param implementation Implementation to be used.
 	 */
-	public void setImplementation( @NotNull Implementation implementation )
+	public void setImplementation( Implementation implementation )
 	{
 		System.err.println( "Using " + implementation + " implementation. (explicitly set)" );
 		this.implementation = implementation;
@@ -113,8 +111,7 @@ public class GeometryObjectFactory
 	 *
 	 * @return Implementation to be used.
 	 */
-	@Nullable
-	public Implementation getImplementation()
+	public @Nullable Implementation getImplementation()
 	{
 		Implementation result = implementation;
 		if ( result == null )

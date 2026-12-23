@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -128,7 +129,7 @@ public class PovCamera
 	 * @param   right       Right vector of camera (optional).
 	 * @param   angle       Camera opening angle in decimal degrees (aperture; typically 45).
 	 */
-	public PovCamera( String name , PovVector location , PovVector lookAt , PovVector right , double angle )
+	public PovCamera( String name , @Nullable PovVector location , @Nullable PovVector lookAt , @Nullable PovVector right , double angle )
 	{
 		super( name );
 

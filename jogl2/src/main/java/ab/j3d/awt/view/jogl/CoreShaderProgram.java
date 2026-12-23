@@ -23,7 +23,7 @@ import java.nio.charset.*;
 import ab.j3d.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represents an OpenGL Shading Language (GLSL) shader program. This
@@ -37,8 +37,7 @@ public class CoreShaderProgram
 	/**
 	 * Name of the program, intended for traceability; not used by OpenGL.
 	 */
-	@Nullable
-	private final String name;
+	private final @Nullable String name;
 
 	/**
 	 * Shader program object.
@@ -167,9 +166,8 @@ public class CoreShaderProgram
 		}
 	}
 
-	@Nullable
 	@Override
-	public String getInfoLog()
+	public @Nullable String getInfoLog()
 	{
 		GL gl = GLU.getCurrentGL();
 		GL2ES2 gl2 = gl.getGL2ES2();

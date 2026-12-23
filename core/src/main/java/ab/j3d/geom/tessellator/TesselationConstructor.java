@@ -57,6 +57,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -278,7 +279,7 @@ class TesselationConstructor
 	 * @return <code>TessellationPrimitive</code> that was built; <code>null</code>
 	 *         if face is a lonely triangle.
 	 */
-	private static TessellationPrimitive buildMaximumPrimitive( Face face, HashList<Vector2D> vertexList, boolean counterClockwise )
+	private static @Nullable TessellationPrimitive buildMaximumPrimitive( Face face, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
 		HalfEdge edge1 = face.anEdge;
 		HalfEdge edge2 = edge1.ccwAroundLeftFace;

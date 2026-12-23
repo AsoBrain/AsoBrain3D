@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 /**
  * Defines bounds in polar/spherical coordinates by specifying minimum and
  * maximum values for azimuth and zenith.
@@ -546,7 +547,7 @@ public class SphericalBounds
 		return (int)( bigHash >>> 32 ) ^ (int)bigHash;
 	}
 
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 

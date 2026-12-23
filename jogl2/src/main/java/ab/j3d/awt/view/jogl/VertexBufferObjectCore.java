@@ -27,7 +27,6 @@ import java.util.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Stores geometry using vertex buffer objects.
@@ -50,7 +49,7 @@ public class VertexBufferObjectCore
 	 * @param   faceGroups  Face groups.
 	 * @param   type        Type of geometry to be created.
 	 */
-	public VertexBufferObjectCore( @NotNull List<FaceGroup> faceGroups, @NotNull GeometryType type )
+	public VertexBufferObjectCore( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		GL gl = GLU.getCurrentGL();
 

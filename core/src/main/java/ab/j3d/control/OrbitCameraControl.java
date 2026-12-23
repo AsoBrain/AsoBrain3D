@@ -18,6 +18,7 @@
  */
 package ab.j3d.control;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -182,7 +183,7 @@ public class OrbitCameraControl
 		updateTransform();
 	}
 
-	public void saveSettings( Properties settings )
+	public void saveSettings( @Nullable Properties settings )
 	{
 		if ( settings == null )
 			throw new NullPointerException( "settings" );

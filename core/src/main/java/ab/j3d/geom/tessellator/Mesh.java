@@ -56,7 +56,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * The {@link Mesh} class defines a mesh during the tessellation process.
@@ -165,7 +165,7 @@ public class Mesh
 	 * <code>null</code> if no contour is started yet or the contour is
 	 * finished.
 	 */
-	private HalfEdge lastContourEdge;
+	private @Nullable HalfEdge lastContourEdge;
 
 	/**
 	 * Flag to indicate that {@link #finish} was called.
@@ -370,7 +370,6 @@ public class Mesh
 	 *
 	 * @return  List of primitives that form the tessellation.
 	 */
-	@NotNull
 	public List<TessellationPrimitive> constructPrimitives( HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
 		if ( !finished )
@@ -430,7 +429,6 @@ public class Mesh
 	 *
 	 * @return  Edge of loop.
 	 */
-	@NotNull
 	HalfEdge createSelfLoopEdge()
 	{
 		HalfEdge result = HalfEdge.makeEdge( edgeListHead );
@@ -519,7 +517,7 @@ public class Mesh
 	 * @param   vertex      Vertex to delete.
 	 * @param   newOrigin   New origin of affected edges.
 	 */
-	static void killVertex( Vertex vertex, Vertex newOrigin )
+	static void killVertex( Vertex vertex, @Nullable Vertex newOrigin )
 	{
 		/* change the origin of all affected edges */
 		HalfEdge startEdge = vertex.anEdge;
@@ -545,7 +543,7 @@ public class Mesh
 	 * @param   face            Face to remove.
 	 * @param   newLeftFace     New left face of affected edges.
 	 */
-	static void killFace( Face face, Face newLeftFace )
+	static void killFace( Face face, @Nullable Face newLeftFace )
 	{
 		/* change the left face of all affected edges */
 		HalfEdge startEdge = face.anEdge;

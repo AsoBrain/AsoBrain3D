@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.*;
@@ -280,7 +281,7 @@ class TestViewControlInput
 		/**
 		 * Last event that was handled.
 		 */
-		private EventObject lastEvent;
+		private @Nullable EventObject lastEvent;
 
 		/**
 		 * Create view control input used in tests.

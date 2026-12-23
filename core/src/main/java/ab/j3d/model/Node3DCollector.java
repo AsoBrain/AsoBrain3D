@@ -22,7 +22,7 @@ package ab.j3d.model;
 
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This visitor collects collects paths to visited nodes of a specific type.
@@ -36,14 +36,12 @@ public class Node3DCollector
 	/**
 	 * List with paths to collected nodes.
 	 */
-	@NotNull
 	private final List<Node3DPath> collectedNodes;
 
 	/**
 	 * Type of nodes that will be collected (<code>null</code> if any).
 	 */
-	@Nullable
-	private final Class<? extends Node3D> collectedNodeType;
+	private final @Nullable Class<? extends Node3D> collectedNodeType;
 
 	/**
 	 * Construct collector.
@@ -74,14 +72,13 @@ public class Node3DCollector
 	 *
 	 * @return  Paths to collected nodes.
 	 */
-	@NotNull
 	public List<Node3DPath> getCollectedNodes()
 	{
 		return collectedNodes;
 	}
 
 	@Override
-	public boolean visitNode( @NotNull Node3DPath path )
+	public boolean visitNode( Node3DPath path )
 	{
 		boolean typeMatched = ( collectedNodeType == null ) || collectedNodeType.isInstance( path.getNode() );
 		return !typeMatched || collectNode( path );

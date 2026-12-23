@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.nio.charset.*;
 
 import com.jogamp.opengl.*;
@@ -41,7 +42,7 @@ implements Shader
 	/**
 	 * Shader source.
 	 */
-	private String[] source = null;
+	private String @Nullable [] source = null;
 
 	/**
 	 * Shader object.
@@ -53,7 +54,7 @@ implements Shader
 	 *
 	 * @param shaderType Type of shader.
 	 */
-	public ARBShader( Type shaderType )
+	public ARBShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )
 		{

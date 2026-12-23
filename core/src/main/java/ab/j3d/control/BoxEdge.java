@@ -23,7 +23,7 @@ package ab.j3d.control;
 
 import java.awt.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represent an edge on one of the sides of a box control.
@@ -41,13 +41,12 @@ public class BoxEdge
 	/**
 	 * Delegate that handles actions performed on the edge.
 	 */
-	private BoxControlDelegate listener;
+	private @Nullable BoxControlDelegate listener;
 
 	/**
 	 * Color of the edge.
 	 */
-	@Nullable
-	private Color color;
+	private @Nullable Color color;
 
 	/**
 	 * Width of the edge, in scene units.
@@ -89,8 +88,7 @@ public class BoxEdge
 	 *
 	 * @return  Edge color; <code>null</code> for invisible.
 	 */
-	@Nullable
-	public Color getColor()
+	public @Nullable Color getColor()
 	{
 		return color;
 	}

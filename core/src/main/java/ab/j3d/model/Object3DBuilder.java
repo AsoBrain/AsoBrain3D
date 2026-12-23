@@ -23,7 +23,7 @@ import java.util.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to create an {@link Object3D} instance.
@@ -38,7 +38,6 @@ public class Object3DBuilder
 	/**
 	 * The {@link Object3D} being build.
 	 */
-	@NotNull
 	private final Object3D target;
 
 	/**
@@ -54,7 +53,7 @@ public class Object3DBuilder
 	 *
 	 * @param target Target object.
 	 */
-	public Object3DBuilder( @NotNull Object3D target )
+	public Object3DBuilder( Object3D target )
 	{
 		this( target, true );
 	}
@@ -66,7 +65,7 @@ public class Object3DBuilder
 	 * @param copy   {@code true} to create new object copy; {@code false} to
 	 *               modify existing object.
 	 */
-	Object3DBuilder( @NotNull Object3D object, boolean copy )
+	Object3DBuilder( Object3D object, boolean copy )
 	{
 		Object3D target;
 		if ( copy )
@@ -96,7 +95,7 @@ public class Object3DBuilder
 	 *
 	 * @param object Object to add to this object.
 	 */
-	public void addObject( @NotNull Object3D object )
+	public void addObject( Object3D object )
 	{
 		addObject( object, null );
 	}
@@ -107,7 +106,7 @@ public class Object3DBuilder
 	 * @param object    Object to add to this object.
 	 * @param transform Transformation to apply to each vertex.
 	 */
-	public void addObject( @NotNull Object3D object, @Nullable Matrix3D transform )
+	public void addObject( Object3D object, @Nullable Matrix3D transform )
 	{
 		for ( FaceGroup originalFaceGroup : object.getFaceGroups() )
 		{
@@ -164,7 +163,6 @@ public class Object3DBuilder
 	 *
 	 * @return The {@link Node3D} that was built.
 	 */
-	@NotNull
 	public Object3D getObject3D()
 	{
 		return target;
@@ -178,7 +176,7 @@ public class Object3DBuilder
 	 *
 	 * @return Vertex index.
 	 */
-	public int getVertexIndex( @NotNull Vector3D point )
+	public int getVertexIndex( Vector3D point )
 	{
 		return target.getVertexIndex( point );
 	}
@@ -200,7 +198,7 @@ public class Object3DBuilder
 	 *
 	 * @param vertexCoordinates Vertex coordinates.
 	 */
-	public void setVertexCoordinates( @NotNull Collection<Vector3D> vertexCoordinates )
+	public void setVertexCoordinates( Collection<Vector3D> vertexCoordinates )
 	{
 		target.setVertexCoordinates( vertexCoordinates );
 	}
@@ -219,7 +217,7 @@ public class Object3DBuilder
 	 * @param appearance  Appearance specification to use for shading.
 	 * @param fill        Create filled shape vs. create wireframe.
 	 */
-	public void addArc( @NotNull Vector3D centerPoint, double radius, double startAngle, double endAngle, double startWidth, double endWidth, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill )
+	public void addArc( Vector3D centerPoint, double radius, double startAngle, double endAngle, double startWidth, double endWidth, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill )
 	{
 		double twoPI = 2.0 * Math.PI;
 
@@ -348,7 +346,7 @@ public class Object3DBuilder
 	 * @param bottomMap           UV map for bottom cap.
 	 * @param flipNormals         If set, flip normals.
 	 */
-	public void addCylinder( @NotNull Vector3D origin, @NotNull Vector3D direction, double height, double radiusBottom, double radiusTop, int numEdges, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean smoothCircumference, @Nullable Appearance topAppearance, @Nullable UVMap topMap, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean flipNormals )
+	public void addCylinder( Vector3D origin, Vector3D direction, double height, double radiusBottom, double radiusTop, int numEdges, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean smoothCircumference, @Nullable Appearance topAppearance, @Nullable UVMap topMap, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean flipNormals )
 	{
 		Matrix3D base = Matrix3D.getPlaneTransform( origin, direction, true );
 
@@ -460,7 +458,7 @@ public class Object3DBuilder
 	 * @param point2     Second point.
 	 * @param appearance Appearance specification to use for shading.
 	 */
-	public void addLine( @NotNull Vector3D point1, @NotNull Vector3D point2, @Nullable Appearance appearance )
+	public void addLine( Vector3D point1, Vector3D point2, @Nullable Appearance appearance )
 	{
 		addFace( new Vector3D[] { point1, point2 }, appearance, false, true );
 	}
@@ -475,7 +473,7 @@ public class Object3DBuilder
 	 * @param appearance Appearance specification to use for shading.
 	 * @param fill       Create filled shape vs. create wireframe.
 	 */
-	public void addLine( @NotNull Vector3D point1, @NotNull Vector3D point2, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill )
+	public void addLine( Vector3D point1, Vector3D point2, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill )
 	{
 		if ( ( extrusion != null ) && !extrusion.almostEquals( Vector3D.ZERO ) )
 		{
@@ -498,7 +496,7 @@ public class Object3DBuilder
 	 * @param smooth     Face is smooth/curved vs. flat.
 	 * @param twoSided   Face is two-sided.
 	 */
-	public void addFace( @NotNull Vector3D[] points, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
+	public void addFace( Vector3D[] points, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
 		addFace( points, appearance, null, null, smooth, twoSided );
 	}
@@ -511,7 +509,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull int[] vertexIndices, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
+	public void addFace( int[] vertexIndices, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
 		addFace( vertexIndices, appearance, null, null, smooth, twoSided );
 	}
@@ -526,7 +524,7 @@ public class Object3DBuilder
 	 * @param smooth      Face is smooth/curved vs. flat.
 	 * @param twoSided    Face is two-sided.
 	 */
-	public void addFace( @NotNull Vector3D[] points, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean smooth, boolean twoSided )
+	public void addFace( Vector3D[] points, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean smooth, boolean twoSided )
 	{
 		addFace( points, appearance, uvMap, null, flipTexture, smooth, twoSided );
 	}
@@ -542,7 +540,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull Vector3D[] points, @Nullable Appearance appearance, @Nullable UVMap uvMap, @Nullable Vector3D[] vertexNormals, boolean flipTexture, boolean smooth, boolean twoSided )
+	public void addFace( Vector3D[] points, @Nullable Appearance appearance, @Nullable UVMap uvMap, Vector3D @Nullable [] vertexNormals, boolean flipTexture, boolean smooth, boolean twoSided )
 	{
 		int[] vertexIndices = new int[ points.length ];
 		for ( int i = 0; i < points.length; i++ )
@@ -563,7 +561,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull int[] vertexIndices, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean smooth, boolean twoSided )
+	public void addFace( int[] vertexIndices, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean smooth, boolean twoSided )
 	{
 		addFace( vertexIndices, appearance, uvMap, null, flipTexture, smooth, twoSided );
 	}
@@ -579,7 +577,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull int[] vertexIndices, @Nullable Appearance appearance, @Nullable UVMap uvMap, Vector3D[] vertexNormals, boolean flipTexture, boolean smooth, boolean twoSided )
+	public void addFace( int[] vertexIndices, @Nullable Appearance appearance, @Nullable UVMap uvMap, Vector3D @Nullable [] vertexNormals, boolean flipTexture, boolean smooth, boolean twoSided )
 	{
 		addFace( vertexIndices, appearance, ( uvMap != null ) ? uvMap.generate( ( appearance == null ) ? null : appearance.getColorMap(), target.getVertexCoordinates(), vertexIndices, flipTexture ) : null, vertexNormals, smooth, twoSided );
 	}
@@ -594,7 +592,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull Vector3D[] points, @Nullable Appearance appearance, @Nullable float[] texturePoints, @Nullable Vector3D[] vertexNormals, boolean smooth, boolean twoSided )
+	public void addFace( Vector3D[] points, @Nullable Appearance appearance, float @Nullable [] texturePoints, Vector3D @Nullable [] vertexNormals, boolean smooth, boolean twoSided )
 	{
 		int vertexCount = points.length;
 		int[] vertexIndices = new int[ vertexCount ];
@@ -617,7 +615,7 @@ public class Object3DBuilder
 	 * @param smooth        Face is smooth/curved vs. flat.
 	 * @param twoSided      Face is two-sided.
 	 */
-	public void addFace( @NotNull int[] vertexIndices, @Nullable Appearance appearance, @Nullable float[] texturePoints, @Nullable Vector3D[] vertexNormals, boolean smooth, boolean twoSided )
+	public void addFace( int[] vertexIndices, @Nullable Appearance appearance, float @Nullable [] texturePoints, Vector3D @Nullable [] vertexNormals, boolean smooth, boolean twoSided )
 	{
 		target.addFace( appearance, smooth, twoSided, new Face3D( target, vertexIndices, texturePoints, vertexNormals ) );
 	}
@@ -632,7 +630,7 @@ public class Object3DBuilder
 	 * @param appearance Appearance specification to use for shading.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addQuad( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @NotNull Vector3D point4, @Nullable Appearance appearance, boolean twoSided )
+	public void addQuad( Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4, @Nullable Appearance appearance, boolean twoSided )
 	{
 		addFace( new Vector3D[] {
 		point1, point2, point3, point4
@@ -650,7 +648,7 @@ public class Object3DBuilder
 	 * @param uvMap      UV-map used to generate texture coordinates.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addQuad( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @NotNull Vector3D point4, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean twoSided )
+	public void addQuad( Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3, point4 }, appearance, uvMap, false, false, twoSided );
 	}
@@ -667,7 +665,7 @@ public class Object3DBuilder
 	 * @param smooth     Face is smooth/curved vs. flat.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addQuad( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @NotNull Vector3D point4, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
+	public void addQuad( Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3, point4 }, appearance, uvMap, false, smooth, twoSided );
 	}
@@ -686,7 +684,7 @@ public class Object3DBuilder
 	 * @param appearance    Appearance specification to use for shading.
 	 * @param twoSided      Flag to indicate if face has a backface.
 	 */
-	public void addQuad( @NotNull Vector3D point1, @NotNull Vector2f texturePoint1, @NotNull Vector3D point2, @NotNull Vector2f texturePoint2, @NotNull Vector3D point3, @NotNull Vector2f texturePoint3, @NotNull Vector3D point4, @NotNull Vector2f texturePoint4, @Nullable Appearance appearance, boolean twoSided )
+	public void addQuad( Vector3D point1, Vector2f texturePoint1, Vector3D point2, Vector2f texturePoint2, Vector3D point3, Vector2f texturePoint3, Vector3D point4, Vector2f texturePoint4, @Nullable Appearance appearance, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3, point4 }, appearance, new float[] { texturePoint1.getX(), texturePoint1.getY(), texturePoint2.getX(), texturePoint2.getY(), texturePoint3.getX(), texturePoint3.getY(), texturePoint4.getX(), texturePoint4.getY() }, null, false, twoSided );
 	}
@@ -704,7 +702,7 @@ public class Object3DBuilder
 	 * @param fill       Create filled shape vs. create wireframe.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addQuad( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @NotNull Vector3D point4, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill, boolean twoSided )
+	public void addQuad( Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill, boolean twoSided )
 	{
 		if ( ( extrusion != null ) && !extrusion.almostEquals( Vector3D.ZERO ) )
 		{
@@ -787,7 +785,7 @@ public class Object3DBuilder
 	 * @param smooth     Face is smooth/curved vs. flat.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addSubdividedQuad( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @NotNull Vector3D point4, int segmentsX, int segmentsY, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
+	public void addSubdividedQuad( Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4, int segmentsX, int segmentsY, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
 	{
 		List<Vertex3D> vertices = new ArrayList<>( ( segmentsX + 1 ) * ( segmentsY + 1 ) );
 
@@ -858,7 +856,7 @@ public class Object3DBuilder
 	 * @param appearance Appearance specification to use for shading.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addTriangle( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @Nullable Appearance appearance, boolean twoSided )
+	public void addTriangle( Vector3D point1, Vector3D point2, Vector3D point3, @Nullable Appearance appearance, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3 }, appearance, false, twoSided );
 	}
@@ -873,7 +871,7 @@ public class Object3DBuilder
 	 * @param uvMap      UV-map used to generate texture coordinates.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addTriangle( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean twoSided )
+	public void addTriangle( Vector3D point1, Vector3D point2, Vector3D point3, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3 }, appearance, uvMap, false, false, twoSided );
 	}
@@ -889,7 +887,7 @@ public class Object3DBuilder
 	 * @param smooth     Face is smooth/curved vs. flat.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addTriangle( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
+	public void addTriangle( Vector3D point1, Vector3D point2, Vector3D point3, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean smooth, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3 }, appearance, uvMap, false, smooth, twoSided );
 	}
@@ -906,7 +904,7 @@ public class Object3DBuilder
 	 * @param appearance    Appearance specification to use for shading.
 	 * @param twoSided      Flag to indicate if face has a backface.
 	 */
-	public void addTriangle( @NotNull Vector3D point1, @NotNull Vector2f texturePoint1, @NotNull Vector3D point2, @NotNull Vector2f texturePoint2, @NotNull Vector3D point3, @NotNull Vector2f texturePoint3, @Nullable Appearance appearance, boolean twoSided )
+	public void addTriangle( Vector3D point1, Vector2f texturePoint1, Vector3D point2, Vector2f texturePoint2, Vector3D point3, Vector2f texturePoint3, @Nullable Appearance appearance, boolean twoSided )
 	{
 		addFace( new Vector3D[] { point1, point2, point3 }, appearance, new float[] { texturePoint1.getX(), texturePoint1.getY(), texturePoint2.getX(), texturePoint2.getY(), texturePoint3.getX(), texturePoint3.getY() }, null, false, twoSided );
 	}
@@ -923,7 +921,7 @@ public class Object3DBuilder
 	 * @param fill       Create filled shape vs. create wireframe.
 	 * @param twoSided   Flag to indicate if face has a backface.
 	 */
-	public void addTriangle( @NotNull Vector3D point1, @NotNull Vector3D point2, @NotNull Vector3D point3, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill, boolean twoSided )
+	public void addTriangle( Vector3D point1, Vector3D point2, Vector3D point3, @Nullable Vector3D extrusion, @Nullable Appearance appearance, boolean fill, boolean twoSided )
 	{
 		if ( ( extrusion != null ) && !extrusion.almostEquals( Vector3D.ZERO ) )
 		{
@@ -1103,7 +1101,7 @@ public class Object3DBuilder
 	 * @throws IllegalArgumentException if the shape is not extruded along the
 	 * z-axis.
 	 */
-	public void addExtrudedShape( @NotNull Tessellator tessellator, @NotNull Vector3D extrusion, boolean extrusionLines, @NotNull Matrix3D transform, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
+	public void addExtrudedShape( Tessellator tessellator, Vector3D extrusion, boolean extrusionLines, Matrix3D transform, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
 		boolean flipVertexOrder = flipNormals ^ ( extrusion.getZ() < 0.0 );
 		Matrix3D topTransform = transform.plus( transform.rotate( extrusion ) );
@@ -1137,7 +1135,7 @@ public class Object3DBuilder
 	 *                          the opposite direction.
 	 * @param smooth            Shape is smooth.
 	 */
-	public void addExtrudedShape( @NotNull Tessellator tessellator, boolean flipVertexOrder, @NotNull Matrix3D bottomTransform, @NotNull Matrix3D topTransform, boolean extrusionLines, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
+	public void addExtrudedShape( Tessellator tessellator, boolean flipVertexOrder, Matrix3D bottomTransform, Matrix3D topTransform, boolean extrusionLines, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
 		addExtrudedShape( tessellator, flipVertexOrder, bottomTransform, topTransform, true, extrusionLines, top, topAppearance, topMap, topFlipTexture, bottom, bottomAppearance, bottomMap, bottomFlipTexture, side, sideAppearance, sideMap, sideFlipTexture, twoSided, flipNormals, smooth );
 	}
@@ -1170,7 +1168,7 @@ public class Object3DBuilder
 	 *                          the opposite direction.
 	 * @param smooth            Shape is smooth.
 	 */
-	public void addExtrudedShape( @NotNull Tessellator tessellator, boolean flipVertexOrder, @NotNull Matrix3D bottomTransform, @NotNull Matrix3D topTransform, boolean outline, boolean extrusionLines, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
+	public void addExtrudedShape( Tessellator tessellator, boolean flipVertexOrder, Matrix3D bottomTransform, Matrix3D topTransform, boolean outline, boolean extrusionLines, boolean top, @Nullable Appearance topAppearance, @Nullable UVMap topMap, boolean topFlipTexture, boolean bottom, @Nullable Appearance bottomAppearance, @Nullable UVMap bottomMap, boolean bottomFlipTexture, boolean side, @Nullable Appearance sideAppearance, @Nullable UVMap sideMap, boolean sideFlipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
 		if ( !side && !top && !bottom )
 		{
@@ -1283,7 +1281,7 @@ public class Object3DBuilder
 	 * @throws IllegalArgumentException if the shape is not extruded along the
 	 * z-axis.
 	 */
-	public void addExtrudedShape( @NotNull Iterable<Contour> contours, @NotNull Vector3D extrusion, @NotNull Matrix3D transform, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
+	public void addExtrudedShape( Iterable<Contour> contours, Vector3D extrusion, Matrix3D transform, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean twoSided, boolean flipNormals, boolean smooth )
 	{
 		double extrusionZ = extrusion.getZ();
 		if ( extrusionZ == 0.0 )
@@ -1353,7 +1351,7 @@ public class Object3DBuilder
 	 * @param flipNormals Flip normals using CW instead of CCW triangles.
 	 * @param twoSided    Resulting face will be two-sided (has backface).
 	 */
-	public void addFilledShape2D( @NotNull Matrix3D transform, @NotNull Tessellator tessellator, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean flipNormals, boolean twoSided )
+	public void addFilledShape2D( Matrix3D transform, Tessellator tessellator, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean flipNormals, boolean twoSided )
 	{
 		addFilledShape2D( transform, tessellator, true, appearance, uvMap, flipTexture, flipNormals, twoSided );
 	}
@@ -1370,7 +1368,7 @@ public class Object3DBuilder
 	 * @param flipNormals Flip normals using CW instead of CCW triangles.
 	 * @param twoSided    Resulting face will be two-sided (has backface).
 	 */
-	public void addFilledShape2D( @NotNull Matrix3D transform, @NotNull Tessellator tessellator, boolean outline, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean flipNormals, boolean twoSided )
+	public void addFilledShape2D( Matrix3D transform, Tessellator tessellator, boolean outline, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture, boolean flipNormals, boolean twoSided )
 	{
 		List<TessellationPrimitive> primitives = flipNormals ? tessellator.getClockwisePrimitives() : tessellator.getCounterClockwisePrimitives();
 		List<int[]> outlines = outline ? flipNormals ? tessellator.getClockwiseOutlines() : tessellator.getCounterClockwiseOutlines() : Collections.emptyList();
@@ -1391,7 +1389,7 @@ public class Object3DBuilder
 	 *
 	 * @return Vertices for 3D face.
 	 */
-	public @NotNull List<Vertex3D> createVertices( @NotNull List<Vector3D> points, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture )
+	public List<Vertex3D> createVertices( List<Vector3D> points, @Nullable Appearance appearance, @Nullable UVMap uvMap, boolean flipTexture )
 	{
 		int vertexCount = points.size();
 		List<Vertex3D> vertices = new ArrayList<>( vertexCount );
@@ -1428,7 +1426,7 @@ public class Object3DBuilder
 	 *
 	 * @return 3D points.
 	 */
-	public static @NotNull List<Vector3D> transform( @NotNull Matrix3D transform, @NotNull Collection<? extends Vector2D> points )
+	public static List<Vector3D> transform( Matrix3D transform, Collection<? extends Vector2D> points )
 	{
 		List<Vector3D> result = new ArrayList<>( points.size() );
 
@@ -1449,7 +1447,7 @@ public class Object3DBuilder
 	 * @param smooth       Face is smooth/curved vs. flat.
 	 * @param twoSided     Resulting face will be two-sided (has backface).
 	 */
-	public void addFace( @NotNull List<Vertex3D> vertices, @Nullable Tessellation tessellation, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
+	public void addFace( List<Vertex3D> vertices, @Nullable Tessellation tessellation, @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
 		target.addFace( appearance, smooth, twoSided, new Face3D( vertices, tessellation ) );
 	}

@@ -25,7 +25,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class tests the {@link Node3DTreeWalker} class.
@@ -197,7 +196,7 @@ class TestNode3DTreeWalker
 			this.abortAt = abortAt;
 		}
 
-		public boolean visitNode( @NotNull Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
 			visitedNodePaths.add( path );
 			return ( abortAt < 0 ) || ( visitedNodePaths.size() <= abortAt );

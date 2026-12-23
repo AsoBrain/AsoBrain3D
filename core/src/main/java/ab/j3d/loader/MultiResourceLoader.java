@@ -25,7 +25,6 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Combines multiple resource loaders, providing access to their combined
@@ -52,7 +51,6 @@ public class MultiResourceLoader
 	/**
 	 * Resource loaders that were mounted.
 	 */
-	@NotNull
 	private final List<Mount> mounts;
 
 	/**
@@ -69,7 +67,7 @@ public class MultiResourceLoader
 	 *
 	 * @param   resourceLoader  Resource loader.
 	 */
-	public void mount( @NotNull ResourceLoader resourceLoader )
+	public void mount( ResourceLoader resourceLoader )
 	{
 		mount( resourceLoader, "", "" );
 	}
@@ -84,7 +82,7 @@ public class MultiResourceLoader
 	 * @param   subTree         Name of a sub-tree of the given resource loader
 	 *                          to be mounted.
 	 */
-	public void mount( @NotNull ResourceLoader resourceLoader, @NotNull String mountPoint, @NotNull String subTree )
+	public void mount( ResourceLoader resourceLoader, String mountPoint, String subTree )
 	{
 		mounts.add( new Mount( resourceLoader, mountPoint, subTree ) );
 	}
@@ -135,19 +133,16 @@ public class MultiResourceLoader
 		/**
 		 * Resource loader that is mounted.
 		 */
-		@NotNull
 		private final ResourceLoader resourceLoader;
 
 		/**
 		 * Mount point.
 		 */
-		@NotNull
 		private final String mountPoint;
 
 		/**
 		 * Sub-tree.
 		 */
-		@NotNull
 		private final String subTree;
 
 		/**
@@ -157,7 +152,7 @@ public class MultiResourceLoader
 		 * @param   mountPoint      Mount point.
 		 * @param   subTree         Sub-tree.
 		 */
-		private Mount( @NotNull ResourceLoader resourceLoader, @NotNull String mountPoint, @NotNull String subTree )
+		private Mount( ResourceLoader resourceLoader, String mountPoint, String subTree )
 		{
 			this.resourceLoader = resourceLoader;
 			this.mountPoint = mountPoint;

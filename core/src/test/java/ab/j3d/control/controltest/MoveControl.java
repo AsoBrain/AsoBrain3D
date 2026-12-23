@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -54,7 +55,7 @@ public class MoveControl
 	 * hedron's location. Used when dragging, so that the hedron stays in the
 	 * same place in relation to the mouse.
 	 */
-	private PlaneMovementDragger dragger;
+	private @Nullable PlaneMovementDragger dragger;
 
 	/**
 	 * Construct new {@link MoveControl}.

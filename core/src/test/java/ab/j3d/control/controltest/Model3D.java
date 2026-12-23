@@ -18,6 +18,7 @@
  */
 package ab.j3d.control.controltest;
 
+import org.jspecify.annotations.*;
 import java.beans.*;
 import java.util.*;
 
@@ -318,7 +319,7 @@ public class Model3D
 	 * @param   oldSelection   Previous selection (may be <code>null</code>).
 	 * @param   newSelection   New selection (may be <code>null</code>).
 	 */
-	private void updateSelection( SceneElement oldSelection, SceneElement newSelection )
+	private void updateSelection( @Nullable SceneElement oldSelection, @Nullable SceneElement newSelection )
 	{
 		if ( oldSelection != null )
 		{
@@ -366,7 +367,7 @@ public class Model3D
 	 * @param   oldFace   Previous selection (may be <code>null</code>).
 	 * @param   newFace   New selection (may be <code>null</code>).
 	 */
-	private void updateFaceSelection( PaintableTriangle oldFace, PaintableTriangle newFace )
+	private void updateFaceSelection( @Nullable PaintableTriangle oldFace, @Nullable PaintableTriangle newFace )
 	{
 		TetraHedron oldHedron = null;
 		if ( oldFace != null )

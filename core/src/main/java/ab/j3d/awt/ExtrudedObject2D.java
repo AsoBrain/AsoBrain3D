@@ -25,7 +25,7 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class extends {@link Object3D}. The vertices and faces are generated out
@@ -40,13 +40,13 @@ extends Object3D
 	/**
 	 * 2D shape to extrude.
 	 */
-	private final @NotNull Shape shape;
+	private final Shape shape;
 
 	/**
 	 * Extrusion vector (control-point displacement). This is a displacement
 	 * relative to the shape being extruded.
 	 */
-	private final @NotNull Vector3D extrusion;
+	private final Vector3D extrusion;
 
 	/**
 	 * The maximum allowable distance between the control points and a
@@ -91,7 +91,7 @@ extends Object3D
 	 * @see FlatteningPathIterator
 	 * @see Shape#getPathIterator(AffineTransform, double)
 	 */
-	public ExtrudedObject2D( @NotNull Shape shape, @NotNull Vector3D extrusion, @Nullable UVMap uvMap, @Nullable Appearance topAppearance, @Nullable Appearance bottomAppearance, @Nullable Appearance sideAppearance, double flatness, boolean twoSided, boolean flipNormals, boolean caps )
+	public ExtrudedObject2D( Shape shape, Vector3D extrusion, @Nullable UVMap uvMap, @Nullable Appearance topAppearance, @Nullable Appearance bottomAppearance, @Nullable Appearance sideAppearance, double flatness, boolean twoSided, boolean flipNormals, boolean caps )
 	{
 		this.shape = shape;
 		this.extrusion = extrusion;
@@ -111,12 +111,12 @@ extends Object3D
 		}
 	}
 
-	public @NotNull Shape getShape()
+	public Shape getShape()
 	{
 		return shape;
 	}
 
-	public @NotNull Vector3D getExtrusion()
+	public Vector3D getExtrusion()
 	{
 		return extrusion;
 	}
@@ -142,7 +142,7 @@ extends Object3D
 	}
 
 	@Override
-	protected @NotNull Bounds3D calculateOrientedBoundingBox()
+	protected Bounds3D calculateOrientedBoundingBox()
 	{
 		Rectangle2D bounds2d = shape.getBounds2D();
 

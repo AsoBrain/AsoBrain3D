@@ -27,7 +27,7 @@ import java.awt.*;
 import ab.j3d.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class tests the {@link FromToCameraControl} class.
@@ -57,9 +57,8 @@ class TestFromToCameraControl
 
 		var fromToCameraControl = new FromToCameraControl( new View3D( new Scene( Scene.MM ) )
 			{
-				@Nullable
 				@Override
-				public Component getComponent()
+				public @Nullable Component getComponent()
 				{
 					return null;
 				}
@@ -69,16 +68,14 @@ class TestFromToCameraControl
 				{
 				}
 
-				@Nullable
 				@Override
-				public Projector getProjector()
+				public @Nullable Projector getProjector()
 				{
 					return null;
 				}
 
-				@Nullable
 				@Override
-				public ViewControlInput getControlInput()
+				public @Nullable ViewControlInput getControlInput()
 				{
 					return null;
 				}

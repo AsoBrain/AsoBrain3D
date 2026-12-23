@@ -23,7 +23,7 @@ import java.io.*;
 import java.net.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that doesn't provide any textures.
@@ -33,32 +33,28 @@ import org.jetbrains.annotations.*;
 public class NullTextureLibrary
 implements TextureLibrary
 {
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		return null;
 	}

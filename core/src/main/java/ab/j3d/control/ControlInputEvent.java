@@ -20,6 +20,7 @@
  */
 package ab.j3d.control;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -101,14 +102,14 @@ public class ControlInputEvent
 	 * A list of {@link Face3DIntersection}s of all objects beneath the mouse pointer
 	 * in the 3D world.
 	 */
-	private List<Face3DIntersection> intersections;
+	private @Nullable List<Face3DIntersection> intersections;
 
 	/**
 	 * Ray from pointer into view volume (WCS). Calculated on-demand.
 	 *
 	 * @see     #getPointerRay
 	 */
-	private Ray3D pointerRay;
+	private @Nullable Ray3D pointerRay;
 
 	/**
 	 * Serialized data version.
@@ -261,7 +262,7 @@ public class ControlInputEvent
 	 * @return  {@link MouseEvent};
 	 *          <code>null</code> if no {@link MouseEvent} is available.
 	 */
-	public MouseEvent getMouseEvent()
+	public @Nullable MouseEvent getMouseEvent()
 	{
 		return ( inputEvent instanceof MouseEvent ) ? (MouseEvent)inputEvent : null;
 	}

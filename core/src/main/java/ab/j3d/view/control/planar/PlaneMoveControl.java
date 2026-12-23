@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 
 import ab.j3d.*;
@@ -50,7 +51,7 @@ public class PlaneMoveControl
 	/**
 	 * Node transform when drag operation started.
 	 */
-	private Matrix3D startTransform;
+	private @Nullable Matrix3D startTransform;
 
 	/**
 	 * Manipulation mode.

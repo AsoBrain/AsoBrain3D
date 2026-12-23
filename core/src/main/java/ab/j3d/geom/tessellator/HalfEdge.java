@@ -40,7 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 class HalfEdge
 {
@@ -57,29 +57,29 @@ class HalfEdge
 	/**
 	 * next edge CCW around origin
 	 */
-	public HalfEdge ccwAroundOrigin;
+	public @Nullable HalfEdge ccwAroundOrigin;
 
 	/**
 	 * next edge CCW around left face
 	 */
-	public HalfEdge ccwAroundLeftFace;
+	public @Nullable HalfEdge ccwAroundLeftFace;
 
 	/**
 	 * Origin vertex (Overtex too long)
 	 */
-	public Vertex origin;
+	public @Nullable Vertex origin;
 
 	/**
 	 * left face
 	 */
-	public Face leftFace;
+	public @Nullable Face leftFace;
 
 	/* Internal data (keep hidden) */
 
 	/**
 	 * a region with this upper edge (sweep.c)
 	 */
-	public Region activeRegion;
+	public @Nullable Region activeRegion;
 
 	/**
 	 * change in winding number when crossing
@@ -108,7 +108,6 @@ class HalfEdge
 	 * {@link HalfEdge} == this.{@link #eOrg.Lnext.  The new vertex is eOrg.Sym.Org == eNew.Org.
 	 * eOrg and eNew will have the same left face.
 	 */
-	@NotNull
 	HalfEdge split()
 	{
 		HalfEdge tempHalfEdge = makeEdge( this );
@@ -144,7 +143,6 @@ class HalfEdge
 	 * No vertex or face structures are allocated, but these must be assigned
 	 * before the current edge operation is completed.
 	 */
-	@NotNull
 	static HalfEdge makeEdge( HalfEdge eNext )
 	{
 		HalfEdge e;
@@ -328,7 +326,6 @@ class HalfEdge
 	 * If (eOrg.Lnext == eDst), the old face is reduced to a single edge.
 	 * If (eOrg.Lnext.Lnext == eDst), the old face is reduced to two edges.
 	 */
-	@NotNull
 	static HalfEdge connectEdges( HalfEdge eOrg, HalfEdge eDst )
 	{
 		HalfEdge eNewSym;

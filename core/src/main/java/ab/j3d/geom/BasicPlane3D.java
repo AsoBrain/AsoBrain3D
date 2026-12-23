@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 /**
@@ -110,7 +111,7 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( Matrix3D transform, Vector3D normal, double distance, boolean twoSided )
+	public BasicPlane3D( @Nullable Matrix3D transform, @Nullable Vector3D normal, double distance, boolean twoSided )
 	{
 		if ( normal == null )
 		{
@@ -170,7 +171,7 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( Vector3D normal, double distance, boolean twoSided )
+	public BasicPlane3D( @Nullable Vector3D normal, double distance, boolean twoSided )
 	{
 		if ( normal == null )
 		{

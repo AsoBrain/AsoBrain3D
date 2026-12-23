@@ -22,7 +22,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class contains utility methods to solve common geometric problems.
@@ -66,8 +66,7 @@ public class GeometryTools
 	 *
 	 * @return Axis-aligned bounding box.
 	 */
-	@NotNull
-	public static Bounds3D convertObbToAabb( @NotNull Matrix3D box2world, @NotNull Bounds3D box )
+	public static Bounds3D convertObbToAabb( Matrix3D box2world, Bounds3D box )
 	{
 		return convertObbToAabb( box2world, box.v1.x, box.v1.y, box.v1.z, box.v2.x, box.v2.y, box.v2.z );
 	}
@@ -86,8 +85,7 @@ public class GeometryTools
 	 *
 	 * @return Axis-aligned bounding box.
 	 */
-	@NotNull
-	public static Bounds3D convertObbToAabb( @NotNull Matrix3D box2world, double x1, double y1, double z1, double x2, double y2, double z2 )
+	public static Bounds3D convertObbToAabb( Matrix3D box2world, double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		double tx = box2world.transformX( x1, y1, z1 );
 		double ty = box2world.transformY( x1, y1, z1 );
@@ -223,7 +221,7 @@ public class GeometryTools
 	 * @return {@code true} if the bounding boxes intersect; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testOrientedBoundingBoxIntersection( @NotNull Bounds3D box1, @NotNull Matrix3D from2to1, @NotNull Bounds3D box2 )
+	public static boolean testOrientedBoundingBoxIntersection( Bounds3D box1, Matrix3D from2to1, Bounds3D box2 )
 	{
 		return testOrientedBoundingBoxIntersection( box1.v1.x, box1.v1.y, box1.v1.z, box1.v2.x - box1.v1.x, box1.v2.y - box1.v1.y, box1.v2.z - box1.v1.z, from2to1, box2.v1.x, box2.v1.y, box2.v1.z, box2.v2.x - box2.v1.x, box2.v2.y - box2.v1.y, box2.v2.z - box2.v1.z );
 	}
@@ -253,7 +251,7 @@ public class GeometryTools
 	 * @return {@code true} if the bounding boxes intersect; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testOrientedBoundingBoxIntersection( double ox1, double oy1, double oz1, double dx1, double dy1, double dz1, @NotNull Matrix3D from2to1, double ox2, double oy2, double oz2, double dx2, double dy2, double dz2 )
+	public static boolean testOrientedBoundingBoxIntersection( double ox1, double oy1, double oz1, double dx1, double dy1, double dz1, Matrix3D from2to1, double ox2, double oy2, double oz2, double dx2, double dy2, double dz2 )
 	{
 		double extents1X = 0.5 * dx1;
 		double extents1Y = 0.5 * dy1;
@@ -624,8 +622,7 @@ public class GeometryTools
 	 * @return Points describing the intersection (1 or 2 points); {@code null}
 	 * if no intersection was found.
 	 */
-	@Nullable
-	public static Vector2D[] getIntersectionBetweenLineSegments( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
+	public static Vector2D @Nullable [] getIntersectionBetweenLineSegments( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
 		Vector2D[] result = null;
 
@@ -779,8 +776,7 @@ public class GeometryTools
 	 * @return Point of intersection; {@code null} if no intersection exists
 	 * (parallel lines).
 	 */
-	@Nullable
-	public static Vector2D getIntersectionBetweenLines( Vector2D p1, Vector2D p2, Vector2D p3, Vector2D p4 )
+	public static @Nullable Vector2D getIntersectionBetweenLines( Vector2D p1, Vector2D p2, Vector2D p3, Vector2D p4 )
 	{
 		return getIntersectionBetweenLines( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
 	}
@@ -800,8 +796,7 @@ public class GeometryTools
 	 * @return Point of intersection; {@code null} if no intersection exists
 	 * (parallel lines).
 	 */
-	@Nullable
-	public static Vector2D getIntersectionBetweenLines( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
+	public static @Nullable Vector2D getIntersectionBetweenLines( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
 		Vector2D result = null;
 
@@ -839,8 +834,7 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPolygon( Polygon3D polygon, Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPolygon( Polygon3D polygon, Ray3D ray )
 	{
 		Vector3D result = null;
 
@@ -877,8 +871,7 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( Matrix3D planeTransform, boolean twoSidedPlane, Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( Matrix3D planeTransform, boolean twoSidedPlane, Ray3D ray )
 	{
 		return getIntersectionBetweenRayAndPlane( planeTransform.xz, planeTransform.yz, planeTransform.zz, Vector3D.dot( planeTransform.xz, planeTransform.yz, planeTransform.zz, planeTransform.xo, planeTransform.yo, planeTransform.zo ), twoSidedPlane, ray.getOrigin(), ray.getDirection(), ray.isHalfRay() );
 	}
@@ -902,8 +895,7 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( Plane3D plane, Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( Plane3D plane, Ray3D ray )
 	{
 		Vector3D planeNormal = plane.getNormal();
 		return getIntersectionBetweenRayAndPlane( planeNormal.x, planeNormal.y, planeNormal.z, plane.getDistance(), plane.isTwoSided(), ray.getOrigin(), ray.getDirection(), ray.isHalfRay() );
@@ -934,8 +926,7 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean twoSidedPlane, Vector3D rayOrigin, Vector3D rayDirection, boolean halfRay )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean twoSidedPlane, Vector3D rayOrigin, Vector3D rayDirection, boolean halfRay )
 	{
 		Vector3D result = null;
 
@@ -982,7 +973,7 @@ public class GeometryTools
 	 * @return Intersection-point between ray and box; {@code null} if no
 	 * intersection exists.
 	 */
-	public static @Nullable Vector3D getIntersectionBetweenRayAndBox( @NotNull Bounds3D box, @NotNull Vector3D rayOrigin, @NotNull Vector3D rayDirection )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndBox( Bounds3D box, Vector3D rayOrigin, Vector3D rayDirection )
 	{
 		double tMin = Double.NEGATIVE_INFINITY;
 		double tMax = Double.POSITIVE_INFINITY;
@@ -1057,8 +1048,7 @@ public class GeometryTools
 	 * @return Plane normal vector; {@code null} if no plane normal could be
 	 * determined.
 	 */
-	@Nullable
-	public static Vector3D getPlaneNormal( Vector3D... points )
+	public static @Nullable Vector3D getPlaneNormal( Vector3D... points )
 	{
 		return ( points.length > 3 ) ? getPlaneNormal( points[ 0 ], points[ 1 ], points[ 2 ] ) : null;
 	}
@@ -1078,8 +1068,7 @@ public class GeometryTools
 	 * @see Plane3D#getNormal
 	 * @see Plane3D#isTwoSided
 	 */
-	@Nullable
-	public static Vector3D getPlaneNormal( Vector3D p1, Vector3D p2, Vector3D p3 )
+	public static @Nullable Vector3D getPlaneNormal( Vector3D p1, Vector3D p2, Vector3D p3 )
 	{
 		double ux = p1.x - p2.x;
 		double uy = p1.y - p2.y;
@@ -1286,8 +1275,7 @@ public class GeometryTools
 	 * @return Point on line closest to the given point; {@code null} if point
 	 * lies outside the line segment.
 	 */
-	@Nullable
-	public static Vector3D getClosestPointOnLine( Vector3D p, Vector3D p1, Vector3D p2, boolean segmentOnly )
+	public static @Nullable Vector3D getClosestPointOnLine( Vector3D p, Vector3D p1, Vector3D p2, boolean segmentOnly )
 	{
 		double dx = p2.x - p1.x;
 		double dy = p2.y - p1.y;
@@ -1580,8 +1568,7 @@ public class GeometryTools
 	 * @see <a href="http://local.wasp.uwa.edu.au/~pbourke/geometry/lineline2d/">Intersection
 	 * point of two lines (2 dimensions)</a>
 	 */
-	@Nullable
-	private static Vector3D intersectLinesPointDirection( Vector3D p1, Vector3D d1, Vector3D p2, Vector3D d2 )
+	private static @Nullable Vector3D intersectLinesPointDirection( Vector3D p1, Vector3D d1, Vector3D p2, Vector3D d2 )
 	{
 		Vector3D result;
 
@@ -1732,7 +1719,7 @@ public class GeometryTools
 	 *
 	 * @return Graph representing the cross-section.
 	 */
-	static @NotNull Vector3DGraph createCrossSectionGraph( @NotNull Object3D object, @NotNull Plane3D plane )
+	static Vector3DGraph createCrossSectionGraph( Object3D object, Plane3D plane )
 	{
 		double planeDistance = plane.getDistance();
 		Vector3D planeNormal = plane.getNormal();

@@ -23,7 +23,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to check the integrity of a 3D scene.
@@ -73,7 +73,7 @@ public class SceneIntegrityChecker
 	 * @param node    Node whose integrity to check.
 	 * @param message Optional message to prepend to exception message.
 	 */
-	public static void ensureIntegrity( Node3D node, String message )
+	public static void ensureIntegrity( Node3D node, @Nullable String message )
 	{
 		var checker = new SceneIntegrityChecker();
 		checker.checkRecursively( node );
@@ -88,11 +88,11 @@ public class SceneIntegrityChecker
 	 *
 	 * @param node Root node whose integrity to check.
 	 */
-	public void checkRecursively( @NotNull Node3D node )
+	public void checkRecursively( Node3D node )
 	{
 		Node3DTreeWalker.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				Matrix3D transform = path.getTransform();
 				Node3D node = path.getNode();
@@ -110,7 +110,7 @@ public class SceneIntegrityChecker
 	 *
 	 * @param node Node whose integrity to check.
 	 */
-	public void checkNode( @NotNull Node3D node )
+	public void checkNode( Node3D node )
 	{
 		if ( node instanceof Object3D )
 		{
@@ -123,7 +123,7 @@ public class SceneIntegrityChecker
 	 *
 	 * @param transform Transformation matrix whose integrity to check.
 	 */
-	public void checkTransform( @NotNull Matrix3D transform )
+	public void checkTransform( Matrix3D transform )
 	{
 		if ( Double.isNaN( transform.xx ) || Double.isNaN( transform.xy ) || Double.isNaN( transform.xz ) || Double.isNaN( transform.xo ) ||
 		     Double.isNaN( transform.yx ) || Double.isNaN( transform.yy ) || Double.isNaN( transform.yz ) || Double.isNaN( transform.yo ) ||
@@ -138,7 +138,7 @@ public class SceneIntegrityChecker
 	 *
 	 * @param object 3D object whose integrity to check.
 	 */
-	public void checkObject3D( @NotNull Object3D object )
+	public void checkObject3D( Object3D object )
 	{
 		List<FaceGroup> faceGroups = new ArrayList<FaceGroup>( object.getFaceGroups() );
 		List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
@@ -194,8 +194,7 @@ public class SceneIntegrityChecker
 	 * @return Message describing a problem with the face; {@code null} if no
 	 * error was found.
 	 */
-	@Nullable
-	protected String checkFace( @NotNull Collection<Vector3D> vertexCoordinates, @NotNull Face3D face )
+	protected @Nullable String checkFace( Collection<Vector3D> vertexCoordinates, Face3D face )
 	{
 		List<Vertex3D> faceVertices = face.getVertices();
 		Tessellation tessellation = face.getTessellation();

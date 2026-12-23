@@ -25,7 +25,7 @@ import java.awt.geom.*;
 import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Implements common functionality defined by {@link ScenePlaneControl}.
@@ -167,8 +167,7 @@ public abstract class AbstractScenePlaneControl
 	 *
 	 * @return  Direction from start to end point of drag movement.
 	 */
-	@Nullable
-	public Point2D getDirection()
+	public @Nullable Point2D getDirection()
 	{
 		Point2D result;
 

@@ -18,6 +18,7 @@
  */
 package ab.j3d.junit;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import org.junit.jupiter.api.*;
 
@@ -82,7 +83,7 @@ public class Matrix3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertDistance( String messagePrefix, Matrix3D matrix1, Matrix3D matrix2, double expectedDistance, double delta )
+	public static void assertDistance( @Nullable String messagePrefix, Matrix3D matrix1, Matrix3D matrix2, double expectedDistance, double delta )
 	{
 		double dx = matrix2.xo - matrix1.xo;
 		double dy = matrix2.yo - matrix1.yo;
@@ -118,7 +119,7 @@ public class Matrix3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertRelativePosition( String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, double expectedX, double expectedY, double expectedZ, double delta )
+	public static void assertRelativePosition( @Nullable String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, double expectedX, double expectedY, double expectedZ, double delta )
 	{
 		Matrix3D relativeMatrix = matrix.multiply( relativeTo.inverse() );
 		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
@@ -161,7 +162,7 @@ public class Matrix3DTester
 	 * @see     #EQUAL
 	 * @see     #GREATER
 	 */
-	public static void assertRelativeDirectionX( String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
+	public static void assertRelativeDirectionX( @Nullable String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
 	{
 		Matrix3D relativeMatrix = matrix.multiply( relativeTo.inverse() );
 		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
@@ -213,7 +214,7 @@ public class Matrix3DTester
 	 * @see     #EQUAL
 	 * @see     #GREATER
 	 */
-	public static void assertRelativeDirectionY( String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
+	public static void assertRelativeDirectionY( @Nullable String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
 	{
 		Matrix3D relativeMatrix = matrix.multiply( relativeTo.inverse() );
 		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
@@ -265,7 +266,7 @@ public class Matrix3DTester
 	 * @see     #EQUAL
 	 * @see     #GREATER
 	 */
-	public static void assertRelativeDirectionZ( String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
+	public static void assertRelativeDirectionZ( @Nullable String messagePrefix, Matrix3D relativeTo, Matrix3D matrix, int direction, double delta )
 	{
 		Matrix3D relativeMatrix = matrix.multiply( relativeTo.inverse() );
 		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
@@ -307,7 +308,7 @@ public class Matrix3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEqualOrientation( String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
+	public static void assertEqualOrientation( @Nullable String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
 	{
 		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 
@@ -344,7 +345,7 @@ public class Matrix3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEqualTranslation( String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
+	public static void assertEqualTranslation( @Nullable String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
 	{
 		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 
@@ -363,7 +364,7 @@ public class Matrix3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
+	public static void assertEquals( @Nullable String messagePrefix, Matrix3D expected, Matrix3D actual, double delta )
 	{
 		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 

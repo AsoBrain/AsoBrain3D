@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
@@ -145,7 +146,7 @@ class TestGeometryTools
 
 			final Vector3D expected;
 
-			private Test( Polygon3D polygon, double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ, Vector3D expected )
+			private Test( Polygon3D polygon, double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ, @Nullable Vector3D expected )
 			{
 				this.polygon = polygon;
 				ray = new BasicRay3D( rayOriginX, rayOriginY, rayOriginZ, rayDirectionX, rayDirectionY, rayDirectionZ, true );
@@ -254,7 +255,7 @@ class TestGeometryTools
 
 			final Object expected;
 
-			private Test( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean planeTwoSided, Vector3D rayOrigin, Vector3D rayDirection, Vector3D expected )
+			private Test( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean planeTwoSided, Vector3D rayOrigin, Vector3D rayDirection, @Nullable Vector3D expected )
 			{
 				this.planeNormalX = planeNormalX;
 				this.planeNormalY = planeNormalY;

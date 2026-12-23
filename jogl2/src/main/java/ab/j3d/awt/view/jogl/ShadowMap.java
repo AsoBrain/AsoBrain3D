@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -85,7 +86,7 @@ public class ShadowMap
 	/**
 	 * Framebuffer used to render the shadow map.
 	 */
-	private Framebuffer framebuffer;
+	private @Nullable Framebuffer framebuffer;
 
 	/**
 	 * Texture used as the framebuffer's color attachment.
@@ -100,7 +101,7 @@ public class ShadowMap
 	/**
 	 * Light that casts the shadows to be mapped.
 	 */
-	private Light3D light;
+	private @Nullable Light3D light;
 
 	/**
 	 * Light-to-scene transformation.
@@ -110,14 +111,14 @@ public class ShadowMap
 	/**
 	 * Light projection matrix.
 	 */
-	private double[] projectionMatrix;
+	private double @Nullable [] projectionMatrix;
 
 	/**
 	 * Transformation matrix to view the scene from the light source.
 	 */
-	private double[] modelviewMatrix;
+	private double @Nullable [] modelviewMatrix;
 
-	private int[] textures;
+	private int @Nullable [] textures;
 
 	/**
 	 * Constructs a new shadow map of the given size.

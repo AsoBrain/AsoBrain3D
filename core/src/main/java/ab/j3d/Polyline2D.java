@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
@@ -121,14 +122,14 @@ public class Polyline2D
 	 * Cache for line's bounds. This value will reset when points
 	 * are added/removed.
 	 */
-	private Rectangle2D boundsCache;
+	private @Nullable Rectangle2D boundsCache;
 
 	/**
 	 * Cache for enclosed rectangel of a convex shape.
 	 *
 	 * @see     #getEnclosedRectangle
 	 */
-	private Rectangle2D encloseCache;
+	private @Nullable Rectangle2D encloseCache;
 
 	/**
 	 * Constructor for polyline.
@@ -784,7 +785,7 @@ public class Polyline2D
 	 * @return  Shape describing the intersecting shape;
 	 *          <code>null</code> if no intersection was found.
 	 */
-	public Polyline2D getIntersection( Polyline2D other )
+	public Polyline2D getIntersection( @Nullable Polyline2D other )
 	{
 		Polyline2D result;
 
@@ -1023,7 +1024,7 @@ public class Polyline2D
 	 *
 	 * @return  the intersecting area of the two convex polylines.
 	 */
-	private static Polyline2D getIntersectionConvex_Convex( Polyline2D convex1 , Polyline2D convex2 )
+	private static @Nullable Polyline2D getIntersectionConvex_Convex( Polyline2D convex1 , Polyline2D convex2 )
 	{
 		int INSIDE  = -1;
 		int UNKNOWN = 0;
@@ -1620,7 +1621,7 @@ public class Polyline2D
 	 *
 	 * @see     #getIntersectionConvex_Convex
 	 */
-	private static Polyline2D getIntersectionConvex_Path( Polyline2D convex , Polyline2D path )
+	private static @Nullable Polyline2D getIntersectionConvex_Path( Polyline2D convex , Polyline2D path )
 	{
 		int INSIDE  = -1;
 		int UNKNOWN =  0;
@@ -1879,7 +1880,7 @@ public class Polyline2D
 	 * @return  Array of points describing the intersection between the two
 	 *          (can be 0..2 points).
 	 */
-	public static PolyPoint2D[] getIntersectionLine_Line( PolyPoint2D p1 , PolyPoint2D p2 , PolyPoint2D p3 , PolyPoint2D p4 , PolyPoint2D[] cache )
+	public static PolyPoint2D[] getIntersectionLine_Line( PolyPoint2D p1 , PolyPoint2D p2 , PolyPoint2D p3 , PolyPoint2D p4 , PolyPoint2D @Nullable [] cache )
 	{
 		PolyPoint2D[] result;
 
@@ -1909,7 +1910,7 @@ public class Polyline2D
 	 *
 	 * @return  Polyline describing the intersection.
 	 */
-	private static Polyline2D getIntersectionPath_Line( Polyline2D path , PolyPoint2D p1 , PolyPoint2D p2 )
+	private static @Nullable Polyline2D getIntersectionPath_Line( Polyline2D path , PolyPoint2D p1 , PolyPoint2D p2 )
 	{
 		/*
 		 * First gather all intersecting points and lines.
@@ -2228,7 +2229,7 @@ public class Polyline2D
 	 * @return  <code>true</code> if the transformation has effect on 2D polylines;
 	 *          <code>false</code> otherwise.
 	 */
-	private static boolean hasEffect( Matrix3D xform )
+	private static boolean hasEffect( @Nullable Matrix3D xform )
 	{
 		return ( xform != null )
 		    && ( ( xform.xx != 1.0 ) || ( xform.xy != 0.0 ) || ( xform.xo != 0.0 )
@@ -2270,7 +2271,7 @@ public class Polyline2D
 	 * @return  <code>true</code> if shapes are intersecting;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean isIntersecting( Polyline2D other )
+	public boolean isIntersecting( @Nullable Polyline2D other )
 	{
 		boolean result = false;
 
@@ -2703,7 +2704,7 @@ public class Polyline2D
 	 *
 	 * @return  The segments put together.
 	 */
-	private static Polyline2D placeHeadToTail( List<Polyline2D> segments )
+	private static @Nullable Polyline2D placeHeadToTail( List<Polyline2D> segments )
 	{
 		if ( segments.size() == 0 )
 			return null;
@@ -2819,7 +2820,7 @@ public class Polyline2D
 	 *
 	 * @return  Polyline that was created (never <code>null</code>).
 	 */
-	public static Polyline2D createInstance( String str )
+	public static Polyline2D createInstance( @Nullable String str )
 	{
 		if ( ( str == null ) || ( str.length() == 0 ) )
 			throw new IllegalArgumentException( str );
@@ -2995,7 +2996,7 @@ public class Polyline2D
 		return result;
 	}
 
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result = false;
 

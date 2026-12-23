@@ -22,7 +22,7 @@ import java.io.*;
 import java.net.*;
 import java.util.zip.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class loads resources from a ZIP-archive file.
@@ -44,7 +44,7 @@ implements ResourceLoader
 	 *
 	 * @throws IOException if an error occurs while accessing the ZIP file.
 	 */
-	public ZipFileResourceLoader( @NotNull File zipFile )
+	public ZipFileResourceLoader( File zipFile )
 	throws IOException
 	{
 		this( new ZipFile( zipFile ) );
@@ -55,13 +55,12 @@ implements ResourceLoader
 	 *
 	 * @param zipFile ZIP file.
 	 */
-	public ZipFileResourceLoader( @NotNull ZipFile zipFile )
+	public ZipFileResourceLoader( ZipFile zipFile )
 	{
 		this.zipFile = zipFile;
 	}
 
-	@Nullable
-	public URL getResource( String path )
+	public @Nullable URL getResource( String path )
 	{
 		try
 		{
@@ -74,8 +73,7 @@ implements ResourceLoader
 		}
 	}
 
-	@Nullable
-	public InputStream getResourceAsStream( String path )
+	public @Nullable InputStream getResourceAsStream( String path )
 	{
 		InputStream result = null;
 

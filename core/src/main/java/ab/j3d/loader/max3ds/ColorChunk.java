@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader.max3ds;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -36,7 +37,7 @@ import ab.j3d.*;
 class ColorChunk
 	extends Chunk
 {
-	Color4 color;
+	@Nullable Color4 color;
 
 	Color4 gamaColor;
 

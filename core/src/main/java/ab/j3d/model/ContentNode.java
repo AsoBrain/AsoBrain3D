@@ -23,7 +23,7 @@ import javax.swing.*;
 
 import ab.j3d.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Content node in {@link Scene}.
@@ -36,13 +36,11 @@ public class ContentNode
 	/**
 	 * Application-assigned ID of this node.
 	 */
-	@NotNull
 	private final Object id;
 
 	/**
 	 * Transform for this node.
 	 */
-	@NotNull
 	private Matrix3D transform;
 
 	/**
@@ -53,7 +51,6 @@ public class ContentNode
 	/**
 	 * Root in the 3D scene associated with this node.
 	 */
-	@NotNull
 	private Node3D node3D;
 
 	/**
@@ -64,12 +61,12 @@ public class ContentNode
 	/**
 	 * Cached collection of nodes the content of this node.
 	 */
-	private List<Node3DPath> cachedContent = null;
+	private @Nullable List<Node3DPath> cachedContent = null;
 
 	/**
 	 * Cached node oriented {@link Bounds3D} for all contents of this node.
 	 */
-	private Bounds3D cachedBounds3d = null;
+	private @Nullable Bounds3D cachedBounds3d = null;
 
 	/**
 	 * List of {@link SubPlaneControl}'s attached to this Node.
@@ -79,7 +76,7 @@ public class ContentNode
 	/**
 	 * Supported {@link PlaneControl} of this node.
 	 */
-	private PlaneControl planeControl = null;
+	private @Nullable PlaneControl planeControl = null;
 
 	/**
 	 * List of listeners to notify about node events.
@@ -105,7 +102,7 @@ public class ContentNode
 	 * @param   transform   Initial transform (<code>null</code> => identity).
 	 * @param   node3D      Root in the 3D scene.
 	 */
-	public ContentNode( @NotNull Object id, @Nullable Matrix3D transform, @NotNull Node3D node3D )
+	public ContentNode( Object id, @Nullable Matrix3D transform, Node3D node3D )
 	{
 		this.id = id;
 		this.node3D = node3D;
@@ -117,7 +114,6 @@ public class ContentNode
 	 *
 	 * @return  Application-assigned ID of this node.
 	 */
-	@NotNull
 	public Object getID()
 	{
 		return id;
@@ -146,7 +142,7 @@ public class ContentNode
 	 * @return  <code>true</code> if the nodes collide;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean collidesWith( @NotNull Matrix3D thisNode2World, @Nullable ContentNode thatContentNode )
+	public boolean collidesWith( Matrix3D thisNode2World, @Nullable ContentNode thatContentNode )
 	{
 		boolean result = false;
 
@@ -208,8 +204,7 @@ public class ContentNode
 	 * @return combined bounds of all the {@link ab.j3d.model.Object3D}'s this
 	 * {@link ContentNode} contains.
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
 		Bounds3D result = cachedBounds3d;
 		if ( result == null )
@@ -227,7 +222,6 @@ public class ContentNode
 	 *
 	 * @return  Content of this node.
 	 */
-	@NotNull
 	public List<Node3DPath> getContent()
 	{
 		List<Node3DPath> result = cachedContent;
@@ -247,7 +241,6 @@ public class ContentNode
 	 *
 	 * @return  Transform for this node.
 	 */
-	@NotNull
 	public Matrix3D getTransform()
 	{
 		return transform;
@@ -258,7 +251,7 @@ public class ContentNode
 	 *
 	 * @param   transform   Transform to set.
 	 */
-	public void setTransform( @NotNull Matrix3D transform )
+	public void setTransform( Matrix3D transform )
 	{
 		if ( !transform.equals( this.transform ) )
 		{
@@ -272,7 +265,6 @@ public class ContentNode
 	 *
 	 * @return  Root in the 3D scene associated with this node.
 	 */
-	@NotNull
 	public Node3D getNode3D()
 	{
 		return node3D;
@@ -283,7 +275,7 @@ public class ContentNode
 	 *
 	 * @param   node3D  Root in the 3D scene associated with this node.
 	 */
-	public void setNode3D( @NotNull Node3D node3D )
+	public void setNode3D( Node3D node3D )
 	{
 		if ( this.node3D != node3D )
 		{
@@ -330,7 +322,7 @@ public class ContentNode
 	 *
 	 * @param   action  Context action to add.
 	 */
-	public void addContextAction( @NotNull Action action )
+	public void addContextAction( Action action )
 	{
 		if ( !contextActions.contains( action ) )
 		{
@@ -372,7 +364,7 @@ public class ContentNode
 	 *
 	 * @param   action  Context action to remove.
 	 */
-	public void removeContextAction( @NotNull Action action )
+	public void removeContextAction( Action action )
 	{
 		contextActions.remove( action );
 	}
@@ -382,7 +374,7 @@ public class ContentNode
 	 *
 	 * @param   subPlaneControl     Sub-plane control to add.
 	 */
-	public void addSubPlaneControl( @NotNull SubPlaneControl subPlaneControl )
+	public void addSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
 		subPlaneControls.add( subPlaneControl );
 	}
@@ -421,7 +413,7 @@ public class ContentNode
 	 *
 	 * @param   subPlaneControl     Sub-plane control to remove.
 	 */
-	public void removeSubPlaneControl( @NotNull SubPlaneControl subPlaneControl )
+	public void removeSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
 		subPlaneControls.remove( subPlaneControl );
 	}
@@ -431,7 +423,7 @@ public class ContentNode
 	 *
 	 * @param   listener    Listener to add.
 	 */
-	public void addContentNodeUpdateListener( @NotNull ContentNodeUpdateListener listener )
+	public void addContentNodeUpdateListener( ContentNodeUpdateListener listener )
 	{
 		if ( contentNodeUpdateListeners.contains( listener ) )
 		{
@@ -516,8 +508,7 @@ public class ContentNode
 	 * @return  Plane control;
 	 *          <code>null</code> if no plane control is set.
 	 */
-	@Nullable
-	public PlaneControl getPlaneControl()
+	public @Nullable PlaneControl getPlaneControl()
 	{
 		return planeControl;
 	}
@@ -556,8 +547,7 @@ public class ContentNode
 	 *
 	 * @return  Control.
 	 */
-	@Nullable
-	public ContentNodeControl getControl()
+	public @Nullable ContentNodeControl getControl()
 	{
 		return control;
 	}

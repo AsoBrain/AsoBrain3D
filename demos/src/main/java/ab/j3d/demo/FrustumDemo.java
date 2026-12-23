@@ -33,7 +33,6 @@ import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * TODO
@@ -338,7 +337,6 @@ public class FrustumDemo
 			rotationSpeedY = 1.0 / ( 5.0 + random.nextDouble() * 15.0 );
 		}
 
-		@NotNull
 		@Override
 		public Matrix3D getTransform()
 		{

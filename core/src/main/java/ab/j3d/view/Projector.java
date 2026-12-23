@@ -21,7 +21,7 @@ package ab.j3d.view;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A projector defines abstract methods to project 3D points on to a 2D
@@ -130,7 +130,7 @@ public abstract class Projector
 	/**
 	 * Viewing frustum.
 	 */
-	private ViewingFrustum viewingFrustum;
+	private @Nullable ViewingFrustum viewingFrustum;
 
 	/**
 	 * Create projector with the specified properties.
@@ -234,8 +234,7 @@ public abstract class Projector
 	 *
 	 * @return  Viewing frustum.
 	 */
-	@Nullable
-	public ViewingFrustum getViewingFrustum()
+	public @Nullable ViewingFrustum getViewingFrustum()
 	{
 		ViewingFrustum result = viewingFrustum;
 		if ( result == null )

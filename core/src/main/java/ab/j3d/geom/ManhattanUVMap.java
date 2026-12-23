@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a UV-mapping that derives the u-coordinate from the Manhattan
@@ -43,7 +43,6 @@ public class ManhattanUVMap
 	/**
 	 * Transforms model units to UV coordinates.
 	 */
-	@NotNull
 	private final Matrix3D transform;
 
 	/**
@@ -61,7 +60,7 @@ public class ManhattanUVMap
 			0.0       , 0.0       , 1.0       , 0.0 );
 	}
 
-	public float[] generate( @Nullable TextureMap textureMap, @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices, boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture )
 	{
 		int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
 
@@ -96,7 +95,7 @@ public class ManhattanUVMap
 		return result;
 	}
 
-	public void generate( @NotNull Vector2f result, @Nullable TextureMap textureMap, @NotNull Vector3D point, @NotNull Vector3D normal, boolean flipTexture )
+	public void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D point, Vector3D normal, boolean flipTexture )
 	{
 		float scaleU;
 		float scaleV;
@@ -118,7 +117,7 @@ public class ManhattanUVMap
 		result.set( scaleU * ( flipTexture ? ty : tx ), scaleV * ( flipTexture ? tx : ty ) );
 	}
 
-	public UVGenerator getGenerator( @Nullable TextureMap textureMap, @NotNull Vector3D normal, boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture )
 	{
 		Matrix3D uvTransform;
 
@@ -152,7 +151,7 @@ public class ManhattanUVMap
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 

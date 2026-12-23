@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 
 import ab.j3d.*;
@@ -40,14 +41,14 @@ public class RenderedPolygon
 	/**
 	 * Object for which the polygon was defined.
 	 */
-	public Object3D object;
+	public @Nullable Object3D object;
 
 	/**
 	 * Material applied to this face.
 	 *
 	 * @see     FaceGroup#getAppearance()
 	 */
-	public Appearance appearance;
+	public @Nullable Appearance appearance;
 
 	/**
 	 * The total number of vertices in polygon.
@@ -225,7 +226,7 @@ public class RenderedPolygon
 	 * @param   face            Face to initialize polygon with.
 	 * @param   vertexIndices   Convex face vertices.
 	 */
-	public void initialize( Matrix3D object2view, Projector projector, Object3D object, FaceGroup faceGroup, Face3D face, int[] vertexIndices )
+	public void initialize( Matrix3D object2view, @Nullable Projector projector, Object3D object, FaceGroup faceGroup, Face3D face, int[] vertexIndices )
 	{
 		int      pointCount = vertexCount;
 

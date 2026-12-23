@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.junit.*;
@@ -118,7 +119,7 @@ class TestMatrix3D
 
 			final Object out;
 
-			private Test( Vector3D from, Vector3D to, Object out )
+			private Test( @Nullable Vector3D from, @Nullable Vector3D to, Object out )
 			{
 				this.from = from;
 				this.to = to;

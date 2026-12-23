@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -66,7 +67,7 @@ public class IntArray
 	 * @param   data    Array used for storage.
 	 * @param   size    Number of elements in the array.
 	 */
-	public IntArray( int[] data, int size )
+	public IntArray( int @Nullable [] data, int size )
 	{
 		if ( data == null )
 		{
@@ -524,7 +525,7 @@ public class IntArray
 	 * @param   data    Array used for storage.
 	 * @param   size    Number of elements in the array.
 	 */
-	public void setData( int[] data, int size )
+	public void setData( int @Nullable [] data, int size )
 	{
 		if ( data == null )
 		{

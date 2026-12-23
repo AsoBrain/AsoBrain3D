@@ -22,7 +22,6 @@ import java.awt.image.*;
 
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Offscreen 3D view.
@@ -37,7 +36,7 @@ extends View3D
 	 *
 	 * @param scene Scene to view.
 	 */
-	protected OffscreenView3D( @NotNull Scene scene )
+	protected OffscreenView3D( Scene scene )
 	{
 		super( scene );
 	}

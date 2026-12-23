@@ -28,7 +28,6 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * UI component that renders the view.
@@ -85,7 +84,7 @@ class Java2dViewComponent
 		Map<Node3D,RenderStyle> nodeStyles = new HashMap<Node3D, RenderStyle>( );
 		scene.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				Node3D node = path.getNode();
 

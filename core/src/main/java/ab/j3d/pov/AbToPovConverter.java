@@ -24,7 +24,7 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to convert a 3D scene from {@code ab.j3d.model} into a
@@ -37,7 +37,7 @@ public class AbToPovConverter
 	/**
 	 * Variable that will hold the converted scene.
 	 */
-	private final @NotNull PovScene scene = new PovScene();
+	private final PovScene scene = new PovScene();
 
 	/**
 	 * Method to check if an {@link Object3D} contains multiple materials and/or
@@ -48,7 +48,7 @@ public class AbToPovConverter
 	 * @return {@code true} if the {@link Object3D} contains multiple materials
 	 * and/or maps; {@code false} otherwise.
 	 */
-	private static boolean containsMultipleMaterialsOrMaps( @NotNull Object3D object )
+	private static boolean containsMultipleMaterialsOrMaps( Object3D object )
 	{
 		boolean result = false;
 
@@ -80,7 +80,7 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovScene} object.
 	 */
-	public @NotNull PovScene convert( @NotNull Scene scene )
+	public PovScene convert( Scene scene )
 	{
 		PovScene povScene = this.scene;
 		povScene.setAmbientLight( new PovVector( scene.getAmbientRed(), scene.getAmbientGreen(), scene.getAmbientBlue() ) );
@@ -96,7 +96,7 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertBox3D( @NotNull Box3D box )
+	public @Nullable PovGeometry convertBox3D( Box3D box )
 	{
 		PovGeometry result;
 
@@ -135,7 +135,7 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertCone3D( @NotNull Cone3D cone )
+	public @Nullable PovGeometry convertCone3D( Cone3D cone )
 	{
 		PovGeometry result;
 
@@ -173,7 +173,7 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertCylinder3D( @NotNull Cylinder3D cylinder )
+	public @Nullable PovGeometry convertCylinder3D( Cylinder3D cylinder )
 	{
 		PovGeometry result;
 
@@ -210,7 +210,7 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovLight} object.
 	 */
-	public static @NotNull PovLight convertLight3D( @NotNull Matrix3D transform, @NotNull Light3D light )
+	public static PovLight convertLight3D( Matrix3D transform, Light3D light )
 	{
 		String name = ( light.getTag() != null ) ? String.valueOf( light.getTag() ) : null;
 
@@ -292,7 +292,7 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovMesh2} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovMesh2 convertObject3D( @NotNull Object3D object )
+	public @Nullable PovMesh2 convertObject3D( Object3D object )
 	{
 		PovMesh2 result = null;
 
@@ -403,7 +403,7 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertSphere3D( @NotNull Sphere3D sphere )
+	public @Nullable PovGeometry convertSphere3D( Sphere3D sphere )
 	{
 		PovGeometry result;
 
@@ -437,7 +437,7 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovTexture}.
 	 */
-	private @NotNull PovTexture convertMaterialToPovTexture( @NotNull Appearance appearance )
+	private PovTexture convertMaterialToPovTexture( Appearance appearance )
 	{
 		String textureName = PovTexture.getName( appearance );
 
@@ -466,7 +466,7 @@ public class AbToPovConverter
 		 */
 		private final Map<Node3D, String> declaredNodes = new HashMap<>();
 
-		public boolean visitNode( @NotNull Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
 			Node3D node = path.getNode();
 

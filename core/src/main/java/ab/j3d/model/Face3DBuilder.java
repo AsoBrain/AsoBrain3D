@@ -18,6 +18,7 @@
  */
 package ab.j3d.model;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -36,7 +37,7 @@ public class Face3DBuilder
 	 *
 	 * @see Object3D#getVertexIndex
 	 */
-	private Object3D object = null;
+	private @Nullable Object3D object = null;
 
 	/**
 	 * Face vertices.
@@ -67,7 +68,7 @@ public class Face3DBuilder
 	/**
 	 * Face normal ({@code null} => derive from vertices).
 	 */
-	private Vector3D normal = null;
+	private @Nullable Vector3D normal = null;
 
 	/**
 	 * Create uninitialized 3D face builder. The caller must still call the {@link

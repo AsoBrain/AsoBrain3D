@@ -24,7 +24,7 @@ import ab.j3d.appearance.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
 import com.jogamp.opengl.util.texture.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides a cube map texture, with support for loading texture data
@@ -40,12 +40,12 @@ public class CubeTextureProxy
 	 */
 	private CubeMap cubeMap;
 
-	/** Texture data for the OpenGL -X side of the cube. */ private volatile TextureData x1Data = null;
-	/** Texture data for the OpenGL -Y side of the cube. */ private volatile TextureData y1Data = null;
-	/** Texture data for the OpenGL -Z side of the cube. */ private volatile TextureData z1Data = null;
-	/** Texture data for the OpenGL +X side of the cube. */ private volatile TextureData x2Data = null;
-	/** Texture data for the OpenGL +Y side of the cube. */ private volatile TextureData y2Data = null;
-	/** Texture data for the OpenGL +Z side of the cube. */ private volatile TextureData z2Data = null;
+	/** Texture data for the OpenGL -X side of the cube. */ private volatile @Nullable TextureData x1Data = null;
+	/** Texture data for the OpenGL -Y side of the cube. */ private volatile @Nullable TextureData y1Data = null;
+	/** Texture data for the OpenGL -Z side of the cube. */ private volatile @Nullable TextureData z1Data = null;
+	/** Texture data for the OpenGL +X side of the cube. */ private volatile @Nullable TextureData x2Data = null;
+	/** Texture data for the OpenGL +Y side of the cube. */ private volatile @Nullable TextureData y2Data = null;
+	/** Texture data for the OpenGL +Z side of the cube. */ private volatile @Nullable TextureData z2Data = null;
 
 	/**
 	 * Constructs a new cube map texture from a single image.
@@ -53,14 +53,14 @@ public class CubeTextureProxy
 	 * @param   cubeMap         Cube map.
 	 * @param   textureCache    Texture cache.
 	 */
-	public CubeTextureProxy( @NotNull CubeMap cubeMap, TextureCache textureCache )
+	public CubeTextureProxy( CubeMap cubeMap, TextureCache textureCache )
 	{
 		super( textureCache );
 		this.cubeMap = cubeMap;
 	}
 
 	@Override
-	public TextureData call()
+	public @Nullable TextureData call()
 	throws IOException
 	{
 		CubeMap cubeMap = this.cubeMap;

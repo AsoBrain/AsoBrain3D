@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.font.*;
 import java.awt.geom.*;
@@ -47,17 +48,17 @@ public class JOGLGraphics2D
 	/**
 	 * Used for getting the size of the canvas.
 	 */
-	private GLAutoDrawable gla;
+	private @Nullable GLAutoDrawable gla;
 
 	/**
 	 * Used for displaying text using java2d and opengl, not accelerated.
 	 */
-	private TextRenderer renderer = null;
+	private @Nullable TextRenderer renderer = null;
 
 	/**
 	 * Current clip shape.
 	 */
-	private Shape clip = null;
+	private @Nullable Shape clip = null;
 
 	/**
 	 * Current transform.
@@ -67,27 +68,27 @@ public class JOGLGraphics2D
 	/**
 	 * Current background.
 	 */
-	private Color background = null;
+	private @Nullable Color background = null;
 
 	/**
 	 * Current paint.
 	 */
-	private Paint paint = null;
+	private @Nullable Paint paint = null;
 
 	/**
 	 * Current stroke.
 	 */
-	private Stroke stroke = null;
+	private @Nullable Stroke stroke = null;
 
 	/**
 	 * Current composite.
 	 */
-	private Composite composite = null;
+	private @Nullable Composite composite = null;
 
 	/**
 	 * Current font.
 	 */
-	private Font font = null;
+	private @Nullable Font font = null;
 
 	/**
 	 * Rendering hints.
@@ -313,7 +314,7 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Color getColor()
+	public @Nullable Color getColor()
 	{
 		Paint p = getPaint();
 		return ( p instanceof Color ) ? (Color)p : null;
@@ -374,7 +375,7 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void clip( Shape clip )
+	public void clip( @Nullable Shape clip )
 	{
 		if ( clip != null )
 		{
@@ -393,7 +394,7 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Rectangle getClipBounds()
+	public @Nullable Rectangle getClipBounds()
 	{
 		Shape clip = getClip();
 		return ( clip == null ) ? null : clip.getBounds();
@@ -717,7 +718,7 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public boolean drawImage( Image image , int x , int y , ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , @Nullable ImageObserver observer )
 	{
 		return drawImage( image , x , y , null , observer );
 	}
@@ -729,13 +730,13 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public boolean drawImage( Image image , int x , int y , Color bgcolor , ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , @Nullable Color bgcolor , ImageObserver observer )
 	{
 		return drawImage( image , x , y , image.getWidth( observer ) , image.getHeight( observer ) , bgcolor , observer );
 	}
 
 	@Override
-	public boolean drawImage( Image image , int x , int y , int width , int height , Color bgcolor , ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , int width , int height , @Nullable Color bgcolor , ImageObserver observer )
 	{
 		boolean result;
 		if ( ( width > 0 ) && ( height > 0 ) )
@@ -764,7 +765,7 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public boolean drawImage( Image image , int dx1 , int dy1 , int dx2 , int dy2 , int sx1 , int sy1 , int sx2 , int sy2 , Color bgcolor , ImageObserver observer )
+	public boolean drawImage( Image image , int dx1 , int dy1 , int dx2 , int dy2 , int sx1 , int sy1 , int sx2 , int sy2 , @Nullable Color bgcolor , ImageObserver observer )
 	{
 		boolean result;
 

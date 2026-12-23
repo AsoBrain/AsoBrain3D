@@ -19,7 +19,6 @@
 package ab.j3d;
 
 import static java.lang.Math.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Describes a time-dependent value, which may be used for animation.
@@ -434,7 +433,6 @@ public class Alpha
 	 * adding {@link #getConstant()}. By default, the alpha is set to {@link
 	 * #LINEAR} interpolation.
 	 */
-	@NotNull
 	private InterpolationFunction interpolationFunction = LINEAR;
 
 	/**
@@ -612,7 +610,6 @@ public class Alpha
 	 *
 	 * @return Interpolation function.
 	 */
-	@NotNull
 	public InterpolationFunction getInterpolationFunction()
 	{
 		return interpolationFunction;
@@ -627,7 +624,7 @@ public class Alpha
 	 *
 	 * @param interpolationFunction Interpolation function.
 	 */
-	public void setInterpolationFunction( @NotNull InterpolationFunction interpolationFunction )
+	public void setInterpolationFunction( InterpolationFunction interpolationFunction )
 	{
 		this.interpolationFunction = interpolationFunction;
 	}

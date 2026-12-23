@@ -27,7 +27,7 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a 3D view of a {@link Scene}.
@@ -60,7 +60,7 @@ public abstract class View3D
 	/**
 	 * Scene being viewed.
 	 */
-	private Scene scene = null;
+	private @Nullable Scene scene = null;
 
 	/**
 	 * Resolution of image in meters per pixel. If is set to <code>0.0</code>,
@@ -109,7 +109,7 @@ public abstract class View3D
 	/**
 	 * Control for this view.
 	 */
-	private CameraControl cameraControl;
+	private @Nullable CameraControl cameraControl;
 
 	/**
 	 * A {@link List} of {@link ViewOverlay}s that are to paint over this
@@ -120,7 +120,7 @@ public abstract class View3D
 	/**
 	 * Label of this view (<code>null</code> if none).
 	 */
-	private String label;
+	private @Nullable String label;
 
 	/**
 	 * Render style filters.
@@ -180,7 +180,7 @@ public abstract class View3D
 	 *
 	 * @param   scene   Scene to view.
 	 */
-	protected View3D( @NotNull Scene scene )
+	protected View3D( Scene scene )
 	{
 		resolution = 0.0;
 
@@ -230,7 +230,7 @@ public abstract class View3D
 	 *
 	 * @param   background  Background to be set.
 	 */
-	public void setBackground( @NotNull Background background )
+	public void setBackground( Background background )
 	{
 		this.background.set( background );
 	}
@@ -487,7 +487,7 @@ public abstract class View3D
 	 *
 	 * @return  Control for this view.
 	 */
-	public CameraControl getCameraControl()
+	public @Nullable CameraControl getCameraControl()
 	{
 		return cameraControl;
 	}
@@ -497,7 +497,7 @@ public abstract class View3D
 	 *
 	 * @param   cameraControl     Control for this view.
 	 */
-	public void setCameraControl( CameraControl cameraControl )
+	public void setCameraControl( @Nullable CameraControl cameraControl )
 	{
 		CameraControl oldCameraControl = getCameraControl();
 		this.cameraControl = cameraControl;
@@ -535,7 +535,7 @@ public abstract class View3D
 	 *
 	 * @param   scene2view  Scene to view transform.
 	 */
-	public void setScene2View( @NotNull Matrix3D scene2view )
+	public void setScene2View( Matrix3D scene2view )
 	{
 		if ( !scene2view.equals( getScene2View() ) )
 		{
@@ -559,7 +559,7 @@ public abstract class View3D
 	 *
 	 * @return  Component that represents this view.
 	 */
-	public abstract Component getComponent();
+	public abstract @Nullable Component getComponent();
 
 	/**
 	 * Returns the width of the view, in pixels.
@@ -709,7 +709,6 @@ public abstract class View3D
 	 *
 	 * @return  Render style filters.
 	 */
-	@NotNull
 	public Collection<RenderStyleFilter> getRenderStyleFilters()
 	{
 		return Collections.unmodifiableList( renderStyleFilters );
@@ -720,7 +719,7 @@ public abstract class View3D
 	 *
 	 * @param   styleFilter     Render style filter to add.
 	 */
-	public void appendRenderStyleFilter( @NotNull RenderStyleFilter styleFilter )
+	public void appendRenderStyleFilter( RenderStyleFilter styleFilter )
 	{
 		renderStyleFilters.add( styleFilter );
 	}
@@ -730,7 +729,7 @@ public abstract class View3D
 	 *
 	 * @param   styleFilter     Render style filter to remove.
 	 */
-	public void removeRenderStyleFilter( @NotNull RenderStyleFilter styleFilter )
+	public void removeRenderStyleFilter( RenderStyleFilter styleFilter )
 	{
 		if ( !renderStyleFilters.remove( styleFilter ) )
 		{
@@ -751,7 +750,7 @@ public abstract class View3D
 	 *
 	 * @return  the {@link Projector} for this view
 	 */
-	public abstract Projector getProjector();
+	public abstract @Nullable Projector getProjector();
 
 	/**
 	 * Returns the {@link ViewControlInput}, if this class has one. If it
@@ -768,7 +767,7 @@ public abstract class View3D
 	 *
 	 * @param   overlay     {@link ViewOverlay} to add.
 	 */
-	public void addOverlay( @NotNull ViewOverlay overlay )
+	public void addOverlay( ViewOverlay overlay )
 	{
 		if ( overlays.contains( overlay ) )
 		{
@@ -785,7 +784,7 @@ public abstract class View3D
 	 *
 	 * @param   overlay     {@link ViewOverlay} to remove.
 	 */
-	public void removeOverlay( @NotNull ViewOverlay overlay )
+	public void removeOverlay( ViewOverlay overlay )
 	{
 		if ( !overlays.remove( overlay ) )
 		{
@@ -810,7 +809,7 @@ public abstract class View3D
 	 *
 	 * @param   g2d     Graphics to paint to.
 	 */
-	protected void paintOverlay( @NotNull Graphics2D g2d )
+	protected void paintOverlay( Graphics2D g2d )
 	{
 		for ( ViewOverlay overlay : overlays )
 		{
@@ -922,7 +921,7 @@ public abstract class View3D
 	 *
 	 * @param   sceneBounds     Bounds in scene to fit in view.
 	 */
-	public void zoomToFitSceneBounds( @NotNull Bounds3D sceneBounds )
+	public void zoomToFitSceneBounds( Bounds3D sceneBounds )
 	{
 		Bounds3D adjustedBounds;
 
@@ -947,7 +946,7 @@ public abstract class View3D
 	 *
 	 * @param   viewBounds  Bounds in view to fit in view.
 	 */
-	public void zoomToFitViewBounds( @NotNull Bounds3D viewBounds )
+	public void zoomToFitViewBounds( Bounds3D viewBounds )
 	{
 		double viewSizeX = viewBounds.v2.x - viewBounds.v1.x;
 		double viewSizeY = viewBounds.v2.y - viewBounds.v1.y;

@@ -24,7 +24,7 @@ import java.net.*;
 import javax.imageio.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that loads textures using a {@link ClassLoader}.
@@ -42,12 +42,12 @@ implements TextureLibrary
 	/**
 	 * Prefix added to texture names before resolving with the class loader.
 	 */
-	private final String namePrefix;
+	private final @Nullable String namePrefix;
 
 	/**
 	 * Suffix that is added to texture names if no texture is found.
 	 */
-	private String optionalNameSuffix = ".jpg";
+	private @Nullable String optionalNameSuffix = ".jpg";
 
 	/**
 	 * Constructs a new instance using the system class loader.
@@ -62,7 +62,7 @@ implements TextureLibrary
 	 *
 	 * @param classLoader Class loader used to resolve textures.
 	 */
-	public ClassLoaderTextureLibrary( @NotNull ClassLoader classLoader )
+	public ClassLoaderTextureLibrary( ClassLoader classLoader )
 	{
 		this.classLoader = classLoader;
 		namePrefix = null;
@@ -75,33 +75,30 @@ implements TextureLibrary
 	 * @param namePrefix  Prefix added to texture names before resolving with
 	 *                    the class loader.
 	 */
-	public ClassLoaderTextureLibrary( @NotNull ClassLoader classLoader, String namePrefix )
+	public ClassLoaderTextureLibrary( ClassLoader classLoader, String namePrefix )
 	{
 		this.classLoader = classLoader;
 		this.namePrefix = namePrefix;
 	}
 
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		URL url = getUrl( textureMap );
 		return url == null ? null : ImageIO.read( url );
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		URL url = getUrl( textureMap );
 		return url == null ? null : url.openStream();
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		URL url = getUrl( textureMap );
 		try
@@ -114,9 +111,8 @@ implements TextureLibrary
 		}
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		String name = textureMap.getName();
 

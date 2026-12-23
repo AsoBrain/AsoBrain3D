@@ -27,7 +27,6 @@ import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.xml.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Writes a {@link Scene} in COLLADA format.
@@ -175,7 +174,7 @@ public class ColladaWriter
 	 *
 	 * @return  Created ID.
 	 */
-	protected String allocateID( @NotNull String prefix )
+	protected String allocateID( String prefix )
 	{
 		Integer previous = idMap.get( prefix );
 		int id = ( ( previous == null ) ? 0 : previous ) + 1;

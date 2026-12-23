@@ -32,7 +32,7 @@ import com.jogamp.opengl.*;
 import com.jogamp.opengl.awt.*;
 import com.jogamp.opengl.fixedfunc.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * JOGL view implementation.
@@ -61,7 +61,7 @@ implements GLEventListener
 	/**
 	 * Provides information about OpenGL capabilities.
 	 */
-	private JOGLCapabilities capabilities;
+	private @Nullable JOGLCapabilities capabilities;
 
 	/**
 	 * Scene input translator for this View.
@@ -81,12 +81,12 @@ implements GLEventListener
 	/**
 	 * Render thread.
 	 */
-	private RenderThread renderThread;
+	private @Nullable RenderThread renderThread;
 
 	/**
 	 * JOGL renderer.
 	 */
-	private JOGLRenderer renderer;
+	private @Nullable JOGLRenderer renderer;
 
 	/**
 	 * Texture cache listener.
@@ -96,7 +96,7 @@ implements GLEventListener
 	/**
 	 * Graphics context for painting 2D graphics to the GL.
 	 */
-	private JOGLGraphics2D graphics2D;
+	private @Nullable JOGLGraphics2D graphics2D;
 
 	/**
 	 * Prevents the view from being disposed multiple times.
@@ -159,7 +159,7 @@ implements GLEventListener
 		TextureCacheListener textureCacheListener = new TextureCacheListener()
 		{
 			@Override
-			public void textureChanged( @NotNull TextureCache textureCache, @NotNull TextureProxy textureProxy )
+			public void textureChanged( TextureCache textureCache, TextureProxy textureProxy )
 			{
 				startRenderer();
 			}
@@ -691,7 +691,7 @@ implements GLEventListener
 		/**
 		 * Root component.
 		 */
-		private Component root = null;
+		private @Nullable Component root = null;
 
 		@Override
 		public void hierarchyChanged( HierarchyEvent e )

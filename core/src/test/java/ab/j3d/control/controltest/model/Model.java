@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import org.jspecify.annotations.*;
 import java.beans.*;
 import java.util.*;
 
@@ -77,12 +78,12 @@ public class Model
 	/**
 	 * The selected TetraHedron (may be null if nothing is selected).
 	 */
-	private SceneElement selection;
+	private @Nullable SceneElement selection;
 
 	/**
 	 * The selected TetraHedron face.
 	 */
-	private PaintableTriangle selectedFace;
+	private @Nullable PaintableTriangle selectedFace;
 
 	/**
 	 * The {@link PropertyChangeSupport} to assist in registering the
@@ -137,7 +138,7 @@ public class Model
 	 *
 	 * @see #SELECTION_CHANGED
 	 */
-	public void setSelection( SceneElement element )
+	public void setSelection( @Nullable SceneElement element )
 	{
 		setSelectedFace( null );
 
@@ -170,7 +171,7 @@ public class Model
 	 *
 	 * @see #FACE_SELECTION_CHANGED
 	 */
-	public void setSelectedFace( PaintableTriangle face )
+	public void setSelectedFace( @Nullable PaintableTriangle face )
 	{
 		SceneElement selection = this.selection;
 

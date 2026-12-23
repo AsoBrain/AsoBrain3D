@@ -23,7 +23,7 @@ import java.util.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defined a 3D object node in a 3D tree. The 3D object consists of
@@ -49,19 +49,19 @@ extends Node3D
 	/**
 	 * Helper for collision tests.
 	 */
-	private CollisionNode collisionNode = null;
+	private @Nullable CollisionNode collisionNode = null;
 
 	/**
 	 * Bounding box of object in the local coordinate system.
 	 *
 	 * @see #getOrientedBoundingBox()
 	 */
-	private Bounds3D orientedBoundingBox;
+	private @Nullable Bounds3D orientedBoundingBox;
 
 	/**
 	 * Low-detail representation of the object.
 	 */
-	private Node3D lowDetail = null;
+	private @Nullable Node3D lowDetail = null;
 
 	/**
 	 * Threshold value for using the low-detail representation of the object,
@@ -88,7 +88,7 @@ extends Node3D
 	 *
 	 * @param vertices Object vertices.
 	 */
-	public Object3D( @NotNull Collection<Vector3D> vertices )
+	public Object3D( Collection<Vector3D> vertices )
 	{
 		this();
 		setVertexCoordinates( vertices );
@@ -99,7 +99,6 @@ extends Node3D
 	 *
 	 * @return 3D object builder.
 	 */
-	@NotNull
 	public Object3DBuilder getBuilder()
 	{
 		return new Object3DBuilder( this, false );
@@ -140,7 +139,7 @@ extends Node3D
 	 * @param vertexCount        Number of vertex coordinates stored in the object
 	 *                           containing the faces.
 	 */
-	private static void smooth( @NotNull Iterable<FaceGroup> faceGroups, double maximumSmoothAngle, double maximumEdgeAngle, int vertexCount )
+	private static void smooth( Iterable<FaceGroup> faceGroups, double maximumSmoothAngle, double maximumEdgeAngle, int vertexCount )
 	{
 		boolean smoothFaces = maximumSmoothAngle > 0.0;
 		boolean smoothEdges = maximumEdgeAngle > 0.0;
@@ -188,7 +187,7 @@ extends Node3D
 	 * @param facesByVertexCoordinate Faces per object vertex coordinate.
 	 * @param maximumEdgeAngle        Maximum angle for which edges are removed.
 	 */
-	private static void smoothEdges( @NotNull Iterable<FaceGroup> faceGroups, List<List<Face3D>> facesByVertexCoordinate, double maximumEdgeAngle )
+	private static void smoothEdges( Iterable<FaceGroup> faceGroups, List<List<Face3D>> facesByVertexCoordinate, double maximumEdgeAngle )
 	{
 		double minCosEdges = Math.cos( Math.toRadians( maximumEdgeAngle ) );
 		List<int[]> outlines = new LinkedList<int[]>();
@@ -364,7 +363,6 @@ extends Node3D
 	 *
 	 * @return Face groups in this object.
 	 */
-	@NotNull
 	public List<FaceGroup> getFaceGroups()
 	{
 		return Collections.unmodifiableList( faceGroups );
@@ -375,7 +373,7 @@ extends Node3D
 	 *
 	 * @param faceGroup Face group to add.
 	 */
-	public void addFaceGroup( @NotNull FaceGroup faceGroup )
+	public void addFaceGroup( FaceGroup faceGroup )
 	{
 		faceGroups.add( faceGroup );
 	}
@@ -385,7 +383,7 @@ extends Node3D
 	 *
 	 * @param faceGroup Face group to remove.
 	 */
-	public void removeFaceGroup( @NotNull FaceGroup faceGroup )
+	public void removeFaceGroup( FaceGroup faceGroup )
 	{
 		faceGroups.remove( faceGroup );
 	}
@@ -395,7 +393,7 @@ extends Node3D
 	 *
 	 * @param faceGroups Face groups to be set.
 	 */
-	public void setFaceGroups( @NotNull Collection<FaceGroup> faceGroups )
+	public void setFaceGroups( Collection<FaceGroup> faceGroups )
 	{
 		this.faceGroups.clear();
 		this.faceGroups.addAll( faceGroups );
@@ -466,7 +464,7 @@ extends Node3D
 	 *
 	 * @return {@code true} if the objects collide; {@code false} otherwise.
 	 */
-	public boolean collidesWith( @NotNull Matrix3D fromOtherToThis, @NotNull Object3D other )
+	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
 		boolean result;
 
@@ -494,8 +492,7 @@ extends Node3D
 	 *
 	 * @return Helper for collision tests.
 	 */
-	@Nullable
-	private CollisionNode getCollisionNode()
+	private @Nullable CollisionNode getCollisionNode()
 	{
 		CollisionNode result = collisionNode;
 		if ( result == null )
@@ -560,8 +557,7 @@ extends Node3D
 	 * @return Bounding box in the object coordinate system (OCS); {@code null} if
 	 *         object is empty.
 	 */
-	@Nullable
-	public Bounds3D getOrientedBoundingBox()
+	public @Nullable Bounds3D getOrientedBoundingBox()
 	{
 		Bounds3D result = orientedBoundingBox;
 		if ( result == null )
@@ -579,8 +575,7 @@ extends Node3D
 	 * @return Bounding box in the object coordinate system (OCS); {@code null} if
 	 *         object is empty.
 	 */
-	@Nullable
-	protected Bounds3D calculateOrientedBoundingBox()
+	protected @Nullable Bounds3D calculateOrientedBoundingBox()
 	{
 		Bounds3D result = null;
 
@@ -606,7 +601,7 @@ extends Node3D
 	 * @param bounds3DBuilder Builder to add bounds to.
 	 * @param transform       Transform to apply to vertex coordinates.
 	 */
-	public void addBounds( Bounds3DBuilder bounds3DBuilder, Matrix3D transform )
+	public void addBounds( Bounds3DBuilder bounds3DBuilder, @Nullable Matrix3D transform )
 	{
 		if ( ( transform != null ) && !Matrix3D.IDENTITY.equals( transform ) )
 		{
@@ -650,7 +645,7 @@ extends Node3D
 	 *
 	 * @throws NullPointerException if a required input argument is {@code null}.
 	 */
-	public List<Face3DIntersection> getIntersectionsWithRay( List<Face3DIntersection> dest, boolean sortResult, Object objectID, Node3DPath path, Matrix3D object2world, Ray3D ray )
+	public List<Face3DIntersection> getIntersectionsWithRay( @Nullable List<Face3DIntersection> dest, boolean sortResult, Object objectID, Node3DPath path, Matrix3D object2world, Ray3D ray )
 	{
 		Matrix3D world2object = object2world.inverse();
 		Ray3D ocsRay = new BasicRay3D( world2object, ray );
@@ -761,7 +756,7 @@ extends Node3D
 	 *
 	 * @throws IllegalStateException if faces have been added to the object.
 	 */
-	public void setVertexCoordinates( @NotNull Collection<Vector3D> vertexCoordinates )
+	public void setVertexCoordinates( Collection<Vector3D> vertexCoordinates )
 	{
 		vertices.clear();
 		vertices.addAll( vertexCoordinates );
@@ -948,7 +943,7 @@ extends Node3D
 		}
 
 		@Override
-		public boolean equals( Object object )
+		public boolean equals( @Nullable Object object )
 		{
 			boolean result = false;
 			if ( object == this )
@@ -982,7 +977,7 @@ extends Node3D
 	 *
 	 * @return {@code true} if the objects have the same geometry.
 	 */
-	public boolean sameGeometryAs( @NotNull Object3D other )
+	public boolean sameGeometryAs( Object3D other )
 	{
 		return vertices.equals( other.vertices ) &&
 		       faceGroups.equals( other.faceGroups );

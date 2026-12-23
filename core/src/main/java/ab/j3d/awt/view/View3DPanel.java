@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.util.*;
 import javax.swing.*;
@@ -43,7 +44,7 @@ public class View3DPanel
 	/**
 	 * Tool bar.
 	 */
-	public JToolBar toolBar = null;
+	public @Nullable JToolBar toolBar = null;
 
 	/**
 	 * Create panel that displays a 3D view.

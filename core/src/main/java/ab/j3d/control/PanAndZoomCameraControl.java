@@ -22,7 +22,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class implements a camera control that allows only camera panning and
@@ -53,7 +53,7 @@ public class PanAndZoomCameraControl
 	/**
 	 * Projector used when dragging started.
 	 */
-	protected Projector dragStartProjector = null;
+	protected @Nullable Projector dragStartProjector = null;
 
 	/**
 	 * Create pan and zoom camera control.
@@ -94,7 +94,7 @@ public class PanAndZoomCameraControl
 	}
 
 	@Override
-	public void saveSettings( @NotNull Properties settings )
+	public void saveSettings( Properties settings )
 	{
 		settings.setProperty( "scene2view", String.valueOf( view.getScene2View() ) );
 		settings.setProperty( "zoomFactor", String.valueOf( view.getZoomFactor() ) );

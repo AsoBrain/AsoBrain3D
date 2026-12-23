@@ -20,7 +20,6 @@ package ab.j3d.loader;
 
 import java.net.*;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Converts URLs to strings with {@link URL#toExternalForm()} and removes a
@@ -39,13 +38,12 @@ implements TextureNameConverter
 	 *
 	 * @param removePrefix Prefix to remove.
 	 */
-	public RemovePrefixConverter( @NotNull String removePrefix )
+	public RemovePrefixConverter( String removePrefix )
 	{
 		this.removePrefix = removePrefix;
 	}
 
-	@NotNull
-	public String convert( @NotNull String name )
+	public String convert( String name )
 	{
 		String result = name;
 		String removeUrlPrefix = removePrefix;

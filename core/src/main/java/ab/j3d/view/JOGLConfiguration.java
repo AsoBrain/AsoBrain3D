@@ -18,7 +18,6 @@
  */
 package ab.j3d.view;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Specifies which rendering features should be enabled, provided that the
@@ -76,7 +75,6 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createDefaultInstance()
 	{
 		var result = new JOGLConfiguration();
@@ -104,7 +102,6 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createSafeInstance()
 	{
 		var result = new JOGLConfiguration();
@@ -132,7 +129,6 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createLusciousInstance()
 	{
 		var result = new JOGLConfiguration();

@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.nio.charset.*;
 
 import com.jogamp.opengl.*;
@@ -43,7 +44,7 @@ public class CoreShader
 	 *
 	 * @param   shaderType  Type of shader.
 	 */
-	protected CoreShader( Type shaderType )
+	protected CoreShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )
 		{

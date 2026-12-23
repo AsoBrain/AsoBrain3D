@@ -40,7 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 class RegionDict
 {
@@ -142,7 +142,6 @@ class RegionDict
 		return head.next;
 	}
 
-	@NotNull
 	DictNode insertBefore( DictNode node, Region key )
 	{
 		do
@@ -161,7 +160,6 @@ class RegionDict
 		return result;
 	}
 
-	@NotNull
 	DictNode insert( Region key )
 	{
 		return insertBefore( head, key );
@@ -177,7 +175,7 @@ class RegionDict
 
 	static class DictNode
 	{
-		Region key;
+		@Nullable Region key;
 		DictNode next;
 		DictNode prev;
 	 }

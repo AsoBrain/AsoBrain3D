@@ -22,7 +22,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a 3D face of a 3D object.
@@ -45,13 +45,12 @@ implements Plane3D
 	/**
 	 * Tessellation of this face ({@code null} = not tessellated yet).
 	 */
-	@Nullable
-	private Tessellation tessellation;
+	private @Nullable Tessellation tessellation;
 
 	/**
 	 * Cross product of first and second edge of this face.
 	 */
-	private Vector3D cross = null;
+	private @Nullable Vector3D cross = null;
 
 	/**
 	 * Plane normal. This defines the {@code A}, {@code B}, and
@@ -65,7 +64,7 @@ implements Plane3D
 	 *   since this does not require a {@link Vector3D} instance.</dd>
 	 * </dl>
 	 */
-	private Vector3D normal;
+	private @Nullable Vector3D normal;
 
 	/**
 	 * Distance component of plane relative to origin. This defines the
@@ -76,7 +75,7 @@ implements Plane3D
 	 *
 	 * @see #getNormal()
 	 */
-	private Double planeDistance;
+	private @Nullable Double planeDistance;
 
 	/**
 	 * Construct new face.
@@ -86,7 +85,7 @@ implements Plane3D
 	 * @param texturePoints Texture coordinates for each vertex (optional).
 	 * @param vertexNormals Normal for each vertex (optional).
 	 */
-	public Face3D( @NotNull Object3D object, int @NotNull [] vertexIndices, float @Nullable [] texturePoints, @Nullable Vector3D @Nullable [] vertexNormals )
+	public Face3D( Object3D object, int [] vertexIndices, float @Nullable [] texturePoints, @Nullable Vector3D @Nullable [] vertexNormals )
 	{
 		this( createVertices( object, vertexIndices, texturePoints, vertexNormals ), null );
 	}
@@ -97,7 +96,7 @@ implements Plane3D
 	 * @param vertices     Vertices used by this face.
 	 * @param tessellation Tessellation of this face (optional).
 	 */
-	public Face3D( @NotNull List<Vertex3D> vertices, @Nullable Tessellation tessellation )
+	public Face3D( List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;
 		this.tessellation = tessellation;
@@ -112,7 +111,7 @@ implements Plane3D
 	 * @param vertices     Vertices used by this face.
 	 * @param tessellation Tessellation of this face (optional).
 	 */
-	public Face3D( Vector3D normal, @NotNull List<Vertex3D> vertices, @Nullable Tessellation tessellation )
+	public Face3D( Vector3D normal, List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;
 		this.tessellation = tessellation;
@@ -128,7 +127,7 @@ implements Plane3D
 	 * @param vertices      Vertices used by this face.
 	 * @param tessellation  Tessellation of this face (optional).
 	 */
-	public Face3D( @NotNull Vector3D normal, double planeDistance, @NotNull List<Vertex3D> vertices, @Nullable Tessellation tessellation )
+	public Face3D( Vector3D normal, double planeDistance, List<Vertex3D> vertices, @Nullable Tessellation tessellation )
 	{
 		this.vertices = vertices;
 		this.tessellation = tessellation;
@@ -146,7 +145,7 @@ implements Plane3D
 	 *
 	 * @return Vertices for face.
 	 */
-	public static List<Vertex3D> createVertices( @NotNull Object3D object, int @NotNull [] vertexIndices, float @Nullable [] texturePoints, @Nullable Vector3D @Nullable [] vertexNormals )
+	public static List<Vertex3D> createVertices( Object3D object, int [] vertexIndices, @Nullable float @Nullable [] texturePoints, @Nullable Vector3D @Nullable [] vertexNormals )
 	{
 		List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
 		int vertexCount = vertexIndices.length;
@@ -326,7 +325,6 @@ implements Plane3D
 	 *
 	 * @throws IndexOutOfBoundsException if {@code index} is out of bounds.
 	 */
-	@NotNull
 	public Vector3D getVertexNormal( int index )
 	{
 		Vertex3D vertex = vertices.get( index );
@@ -344,7 +342,6 @@ implements Plane3D
 	 *
 	 * @return Outlines of tessellated shapes.
 	 */
-	@NotNull
 	public List<int[]> getOutlines()
 	{
 		Tessellation tessellation = getTessellation();
@@ -356,7 +353,6 @@ implements Plane3D
 	 *
 	 * @return {@link Tessellation} of this face.
 	 */
-	@NotNull
 	public Tessellation getTessellation()
 	{
 		Tessellation result = tessellation;
@@ -399,7 +395,7 @@ implements Plane3D
 	 *
 	 * @param tessellation Tessellation to use for this face.
 	 */
-	public void setTessellation( @NotNull Tessellation tessellation )
+	public void setTessellation( Tessellation tessellation )
 	{
 		this.tessellation = tessellation;
 	}
@@ -418,8 +414,7 @@ implements Plane3D
 	 *
 	 * @return Intersection point with the ray, if any.
 	 */
-	@Nullable
-	public Vector3D getIntersection( @NotNull Ray3D ray )
+	public @Nullable Vector3D getIntersection( Ray3D ray )
 	{
 		Vector3D result = null;
 
@@ -474,7 +469,7 @@ implements Plane3D
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 		if ( obj == this )

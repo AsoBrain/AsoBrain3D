@@ -18,7 +18,6 @@
  */
 package ab.j3d.loader;
 
-import org.jetbrains.annotations.*;
 
 /**
  * Performs an implementation-specific conversion of a texture name. This is
@@ -36,6 +35,5 @@ public interface TextureNameConverter
 	 *
 	 * @return String representation of the URL.
 	 */
-	@NotNull
-	String convert( @NotNull String url );
+	String convert( String url );
 }

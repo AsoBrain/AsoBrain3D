@@ -20,6 +20,7 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
 
@@ -55,7 +56,7 @@ public class PovMesh
 	 * to perform boolean operations, like {@link PovBool#DIFFERENCE} to make
 	 * holes.
 	 */
-	private PovVector insideVector;
+	private @Nullable PovVector insideVector;
 
 	/**
 	 * Represents one triangle of the mesh.
@@ -67,14 +68,14 @@ public class PovMesh
 		public final PovVector p2;
 		public final PovVector p3;
 		public final boolean   smooth;
-		public PovTexture      texture;
+		public @Nullable PovTexture      texture;
 
 		Triangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth )
 		{
 			this( p1, p2, p3, smooth, null );
 		}
 
-		Triangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth, PovTexture texture )
+		Triangle( PovVector p1, PovVector p2, PovVector p3, boolean smooth, @Nullable PovTexture texture )
 		{
 			this.p1      = p1;
 			this.p2      = p2;

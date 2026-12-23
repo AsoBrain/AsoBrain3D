@@ -21,7 +21,7 @@
 package ab.j3d.model;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This {@link Node3DVisitor} calculates the combined bounds of 3D objects it
@@ -64,8 +64,7 @@ public class Bounds3DBuilderVisitor
 	 *
 	 * @see     Bounds3DBuilder#getBounds
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
 		Bounds3DBuilder builder = getBuilder();
 		return builder.getBounds();
@@ -92,7 +91,7 @@ public class Bounds3DBuilderVisitor
 	}
 
 	@Override
-	public boolean visitNode( @NotNull Node3DPath path )
+	public boolean visitNode( Node3DPath path )
 	{
 		Node3D node = path.getNode();
 		if ( node instanceof Object3D )

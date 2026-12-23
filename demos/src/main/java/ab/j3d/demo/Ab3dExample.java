@@ -24,7 +24,6 @@ import javax.swing.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.awt.view.java2d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Utility class for AsoBrain 3D demo applications.
@@ -92,8 +91,7 @@ public class Ab3dExample
 	 * @return {@link JFrame} (visible).
 	 */
 	@SuppressWarnings( "UnusedReturnValue" )
-	@NotNull
-	public static JFrame createFrame( @NotNull String title, int width, int height, @NotNull Component content )
+	public static JFrame createFrame( String title, int width, int height, Component content )
 	{
 		var frame = new JFrame( title );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );

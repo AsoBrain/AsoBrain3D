@@ -23,7 +23,6 @@ package ab.j3d.loader;
 import java.io.*;
 import java.net.*;
 
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements the {@link ResourceLoader} interface for resources
@@ -38,7 +37,6 @@ public class URLResourceLoader
 	/**
 	 * Base URL to load resources from.
 	 */
-	@NotNull
 	private final URL baseUrl;
 
 	/**
@@ -46,7 +44,7 @@ public class URLResourceLoader
 	 *
 	 * @param   baseUrl     Base URL to load resources from.
 	 */
-	public URLResourceLoader( @NotNull URL baseUrl )
+	public URLResourceLoader( URL baseUrl )
 	{
 		this.baseUrl = baseUrl;
 	}
@@ -56,7 +54,7 @@ public class URLResourceLoader
 	 *
 	 * @param   baseFile   Image file.
 	 */
-	public URLResourceLoader( @NotNull File baseFile )
+	public URLResourceLoader( File baseFile )
 	{
 		URI uri = baseFile.toURI();
 		try

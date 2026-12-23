@@ -23,7 +23,7 @@ package ab.j3d.view;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines what the background of a view should look like.
@@ -67,7 +67,7 @@ public class Background
 	 *
 	 * @return  Background.
 	 */
-	public static Background createGradient( @NotNull Color4... colors )
+	public static Background createGradient( Color4... colors )
 	{
 		if ( colors.length == 0 )
 		{
@@ -82,14 +82,12 @@ public class Background
 	/**
 	 * Solid background color.
 	 */
-	@NotNull
 	private Color4 color;
 
 	/**
 	 * Up to four gradient background colors, from bottom left,
 	 * counter-clockwise. Empty for no gradient.
 	 */
-	@NotNull
 	private List<Color4> gradient;
 
 	/**
@@ -117,7 +115,6 @@ public class Background
 	 *
 	 * @return  Background color.
 	 */
-	@NotNull
 	public Color4 getColor()
 	{
 		return color;
@@ -128,7 +125,7 @@ public class Background
 	 *
 	 * @param   color   Background color.
 	 */
-	public void setColor( @NotNull Color4 color )
+	public void setColor( Color4 color )
 	{
 		this.color = color;
 	}
@@ -141,7 +138,6 @@ public class Background
 	 *
 	 * @return  Gradient colors; empty for no gradient.
 	 */
-	@NotNull
 	public List<Color4> getGradient()
 	{
 		return Collections.unmodifiableList( gradient );
@@ -155,13 +151,13 @@ public class Background
 	 *
 	 * @param   gradient    Gradient to be set; empty to disable the gradient.
 	 */
-	public void setGradient( @NotNull List<Color4> gradient )
+	public void setGradient( List<Color4> gradient )
 	{
 		this.gradient = new ArrayList<Color4>( gradient );
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result = false;
 		if ( obj instanceof Background )

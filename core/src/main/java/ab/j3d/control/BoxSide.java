@@ -29,7 +29,7 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Control for a side of a box.
@@ -87,7 +87,6 @@ public abstract class BoxSide
 	/**
 	 * Behavior of the side, excluding the edges.
 	 */
-	@NotNull
 	private Behavior behavior = Behavior.PLANE;
 
 	/**
@@ -111,37 +110,31 @@ public abstract class BoxSide
 	/**
 	 * Behavior of the edges (and corners) of the side.
 	 */
-	@NotNull
 	private Behavior edgeBehavior = Behavior.PLANE;
 
 	/**
 	 * Listener for this side of the box.
 	 */
-	@Nullable
-	private BoxControlDelegate listener = null;
+	private @Nullable BoxControlDelegate listener = null;
 
 	/**
 	 * Edge on the X- side (in local plane coordinates).
 	 */
-	@NotNull
 	private BoxEdge edgeX1 = new BoxEdge();
 
 	/**
 	 * Edge on the X+ side (in local plane coordinates).
 	 */
-	@NotNull
 	private BoxEdge edgeX2 = new BoxEdge();
 
 	/**
 	 * Edge on the Y- side (in local plane coordinates).
 	 */
-	@NotNull
 	private BoxEdge edgeY1 = new BoxEdge();
 
 	/**
 	 * Edge on the Y+ side (in local plane coordinates).
 	 */
-	@NotNull
 	private BoxEdge edgeY2 = new BoxEdge();
 
 	/**
@@ -152,48 +145,42 @@ public abstract class BoxSide
 	/**
 	 * Edge on the X- or X+ side where the mouse is currently located, if any.
 	 */
-	private BoxEdge hoverEdgeX;
+	private @Nullable BoxEdge hoverEdgeX;
 
 	/**
 	 * Edge on the Y- or Y+ side where the mouse is currently located, if any.
 	 */
-	private BoxEdge hoverEdgeY;
+	private @Nullable BoxEdge hoverEdgeY;
 
 	/**
 	 * Point in scene coordinates where the current drag operation started.
 	 */
-	@Nullable
-	private Vector3D dragStart = null;
+	private @Nullable Vector3D dragStart = null;
 
 	/**
 	 * Active transformation matrix from plane to scene coordinates.
 	 */
-	@Nullable
-	private Matrix3D activePlane = null;
+	private @Nullable Matrix3D activePlane = null;
 
 	/**
 	 * Active edge on the X- or X+ side.
 	 */
-	@Nullable
-	private BoxEdge activeEdgeX = null;
+	private @Nullable BoxEdge activeEdgeX = null;
 
 	/**
 	 * Active edge on the Y- or Y+ side.
 	 */
-	@Nullable
-	private BoxEdge activeEdgeY = null;
+	private @Nullable BoxEdge activeEdgeY = null;
 
 	/**
 	 * Color for this side of the box.
 	 */
-	@Nullable
-	private Color color = null;
+	private @Nullable Color color = null;
 
 	/**
 	 * Color for corners of the box, used where edges overlap.
 	 */
-	@Nullable
-	private Color cornerColor = null;
+	private @Nullable Color cornerColor = null;
 
 	/**
 	 * <code>true</code> for a box controlled from the inside.
@@ -205,7 +192,7 @@ public abstract class BoxSide
 	 *
 	 * @param   side    Normal on this side of the box.
 	 */
-	protected BoxSide( @NotNull Side side )
+	protected BoxSide( Side side )
 	{
 		this( side, false );
 	}
@@ -216,7 +203,7 @@ public abstract class BoxSide
 	 * @param   side            Normal on this side of the box.
 	 * @param   insideOfBox     <code>true</code> for the inside of the box.
 	 */
-	protected BoxSide( @NotNull Side side, boolean insideOfBox )
+	protected BoxSide( Side side, boolean insideOfBox )
 	{
 		this.side = side;
 		this.insideOfBox = insideOfBox;
@@ -227,8 +214,7 @@ public abstract class BoxSide
 	 *
 	 * @return  Listener.
 	 */
-	@Nullable
-	public BoxControlDelegate getListener()
+	public @Nullable BoxControlDelegate getListener()
 	{
 		return listener;
 	}
@@ -248,7 +234,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Dragging behavior.
 	 */
-	@NotNull
 	public Behavior getBehavior()
 	{
 		return behavior;
@@ -259,7 +244,7 @@ public abstract class BoxSide
 	 *
 	 * @param   behavior    Dragging behavior to be set.
 	 */
-	public void setBehavior( @NotNull Behavior behavior )
+	public void setBehavior( Behavior behavior )
 	{
 		this.behavior = behavior;
 	}
@@ -329,7 +314,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Dragging behavior.
 	 */
-	@NotNull
 	public Behavior getEdgeBehavior()
 	{
 		return edgeBehavior;
@@ -340,7 +324,7 @@ public abstract class BoxSide
 	 *
 	 * @param   edgeBehavior    Dragging behavior to be set.
 	 */
-	public void setEdgeBehavior( @NotNull Behavior edgeBehavior )
+	public void setEdgeBehavior( Behavior edgeBehavior )
 	{
 		this.edgeBehavior = edgeBehavior;
 	}
@@ -363,7 +347,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge on the X- side.
 	 */
-	@NotNull
 	public BoxEdge getEdgeX1()
 	{
 		return edgeX1;
@@ -374,7 +357,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge on the X+ side.
 	 */
-	@NotNull
 	public BoxEdge getEdgeX2()
 	{
 		return edgeX2;
@@ -385,7 +367,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge on the Y- side.
 	 */
-	@NotNull
 	public BoxEdge getEdgeY1()
 	{
 		return edgeY1;
@@ -396,7 +377,6 @@ public abstract class BoxSide
 	 *
 	 * @return  Edge on the Y+ side.
 	 */
-	@NotNull
 	public BoxEdge getEdgeY2()
 	{
 		return edgeY2;
@@ -408,8 +388,7 @@ public abstract class BoxSide
 	 * @return  Color of this side;
 	 *          if <code>null</code>, the side is not painted.
 	 */
-	@Nullable
-	public Color getColor()
+	public @Nullable Color getColor()
 	{
 		return color;
 	}
@@ -445,8 +424,7 @@ public abstract class BoxSide
 	 * @return  Corner color;
 	 *          <code>null</code> if corners are not painted.
 	 */
-	@Nullable
-	public Color getCornerColor()
+	public @Nullable Color getCornerColor()
 	{
 		return cornerColor;
 	}

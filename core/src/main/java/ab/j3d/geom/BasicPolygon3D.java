@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 /**
@@ -44,7 +45,7 @@ public class BasicPolygon3D
 	/**
 	 * Normal vector of polygon. Calculated on-demand by {@link #getNormal}.
 	 */
-	private Vector3D   normal;
+	private @Nullable Vector3D   normal;
 
 	/**
 	 * Construct polygon.
@@ -55,7 +56,7 @@ public class BasicPolygon3D
 	 * @throws  NullPointerException if <code>vertices</code> is <code>null</code>.
 	 * @throws  IllegalArgumentException if <code>vertices</code> has less than 3 elements.
 	 */
-	public BasicPolygon3D( Vector3D[] vertices, boolean twoSided )
+	public BasicPolygon3D( Vector3D @Nullable [] vertices, boolean twoSided )
 	{
 		if ( vertices == null )
 		{

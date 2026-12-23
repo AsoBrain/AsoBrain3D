@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 /**
@@ -34,7 +35,7 @@ public abstract class AbstractTriangle3D
 	/**
 	 * Normal vector of triangle. Calculated on-demand by {@link #getNormal}.
 	 */
-	protected Vector3D normal;
+	protected @Nullable Vector3D normal;
 
 	/**
 	 * Perimeter of triangle. Calculated on-demand by {@link #getPerimeter}.
@@ -49,7 +50,7 @@ public abstract class AbstractTriangle3D
 	/**
 	 * Average point of triangle. Calculated on-demand by {@link #getAveragePoint}.
 	 */
-	protected Vector3D averagePoint;
+	protected @Nullable Vector3D averagePoint;
 
 	/**
 	 * Construct new AbstractTriangle3D.

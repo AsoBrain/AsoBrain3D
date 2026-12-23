@@ -19,7 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import com.jogamp.opengl.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Helper class for managing a framebuffer with color and depth attachments.
@@ -42,27 +42,23 @@ public class ColorDepthFramebuffer
 	/**
 	 * Framebuffer.
 	 */
-	@Nullable
-	private Framebuffer framebuffer = null;
+	private @Nullable Framebuffer framebuffer = null;
 
 	/**
 	 * Color attachment for the framebuffer.
 	 */
-	@Nullable
-	private TextureObject colorTexture = null;
+	private @Nullable TextureObject colorTexture = null;
 
 	/**
 	 * Depth attachment for the framebuffer.
 	 */
-	@Nullable
-	private Renderbuffer depthBuffer = null;
+	private @Nullable Renderbuffer depthBuffer = null;
 
 	/**
 	 * Returns the framebuffer.
 	 *
 	 * @return Framebuffer.
 	 */
-	@NotNull
 	private Framebuffer getFramebuffer()
 	{
 		Framebuffer result = framebuffer;
@@ -79,8 +75,7 @@ public class ColorDepthFramebuffer
 	 *
 	 * @return Color texture.
 	 */
-	@Nullable
-	public TextureObject getColorTexture()
+	public @Nullable TextureObject getColorTexture()
 	{
 		return colorTexture;
 	}
@@ -121,7 +116,6 @@ public class ColorDepthFramebuffer
 	 *
 	 * @return Depth buffer.
 	 */
-	@NotNull
 	private Renderbuffer getDepthBuffer()
 	{
 		Renderbuffer result = depthBuffer;

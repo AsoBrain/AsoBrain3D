@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
@@ -56,47 +57,47 @@ public class DefaultViewControl
 	/**
 	 * Currently node being controlled.
 	 */
-	private ContentNode node = null;
+	private @Nullable ContentNode node = null;
 
 	/**
 	 * Drag plane in WCS for active control.
 	 */
-	private Matrix3D plane2wcs = null;
+	private @Nullable Matrix3D plane2wcs = null;
 
 	/**
 	 * Currently active node control.
 	 */
-	private ContentNodeControl control = null;
+	private @Nullable ContentNodeControl control = null;
 
 	/**
 	 * Currently active plane control.
 	 */
-	private PlaneControl planeControl = null;
+	private @Nullable PlaneControl planeControl = null;
 
 	/**
 	 * Currently active sub-plane control.
 	 */
-	private SubPlaneControl subPlaneControl = null;
+	private @Nullable SubPlaneControl subPlaneControl = null;
 
 	/**
 	 * Currently active scene plane control.
 	 */
-	private ScenePlaneControl scenePlaneControl = null;
+	private @Nullable ScenePlaneControl scenePlaneControl = null;
 
 	/**
 	 * Point where the mouse was last clicked.
 	 */
-	private Ray3D previousRay = null;
+	private @Nullable Ray3D previousRay = null;
 
 	/**
 	 * Content nodes associated with the last click.
 	 */
-	private List<ContentNode> previousContentNodes = null;
+	private @Nullable List<ContentNode> previousContentNodes = null;
 
 	/**
 	 * Content nodes that the mouse has entered.
 	 */
-	private ContentNode hoverNode = null;
+	private @Nullable ContentNode hoverNode = null;
 
 	/**
 	 * Returns content nodes with a {@link ContentNodeControl} in the appropriate order

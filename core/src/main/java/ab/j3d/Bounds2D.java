@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 /**
  * This class represents rectangular 2D bounds.
  *
@@ -199,7 +200,7 @@ public abstract class Bounds2D
 	 * @return  Intersection of bounds;
 	 *          {@code null} if the bounds are disjunct.
 	 */
-	public static VarBounds2D intersect( Bounds2D bounds1, Bounds2D bounds2 )
+	public static @Nullable VarBounds2D intersect( Bounds2D bounds1, Bounds2D bounds2 )
 	{
 		double x1 = Math.max( bounds1.getMinX(), bounds2.getMinX() );
 		double y1 = Math.max( bounds1.getMinY(), bounds2.getMinY() );
@@ -355,7 +356,7 @@ public abstract class Bounds2D
 	}
 
 	@Override
-	public boolean equals( Object object )
+	public boolean equals( @Nullable Object object )
 	{
 		boolean result;
 
@@ -403,7 +404,7 @@ public abstract class Bounds2D
 	 *
 	 * @return Human-readable representation of {@link Bounds3D} object.
 	 */
-	public static String toFriendlyString( Bounds2D bounds )
+	public static String toFriendlyString( @Nullable Bounds2D bounds )
 	{
 		return ( bounds == null ) ? "null" : "[ " + Vector2D.toFriendlyString( bounds.getMinX(), bounds.getMinY() ) + ", " + Vector2D.toFriendlyString( bounds.getMaxX(), bounds.getMaxY() ) + " ]";
 	}

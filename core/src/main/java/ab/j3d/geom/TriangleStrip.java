@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -44,7 +45,7 @@ public class TriangleStrip
 	/**
 	 * Cached triangles.
 	 */
-	private int[] triangles;
+	private int @Nullable [] triangles;
 
 	/**
 	 * Construct triangle strip.
@@ -125,7 +126,7 @@ public class TriangleStrip
 	}
 
 	@Override
-	public boolean equals( Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result;
 		if ( obj == this )

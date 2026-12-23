@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.text.*;
 import java.util.*;
 
@@ -125,7 +126,7 @@ extends Vector2D
 	 * @return {@link Vector3D} object; {@code defaultValue} if property value is
 	 *         absent/invalid.
 	 */
-	public static Vector3D getProperty( Properties properties, String name, Vector3D defaultValue )
+	public static Vector3D getProperty( @Nullable Properties properties, String name, @Nullable Vector3D defaultValue )
 	{
 		Vector3D result = defaultValue;
 
@@ -438,7 +439,7 @@ extends Vector2D
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( Vector3D other )
+	public boolean almostEquals( @Nullable Vector3D other )
 	{
 		return ( other == this ) || ( ( other != null ) && almostEquals( other.getX(), other.getY(), other.getZ() ) );
 	}
@@ -478,7 +479,7 @@ extends Vector2D
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -522,7 +523,7 @@ extends Vector2D
 	 * formatted.
 	 * @see #toString()
 	 */
-	public static Vector3D fromString( String value )
+	public static Vector3D fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
@@ -871,7 +872,7 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of {@link Vector3D} object.
 	 */
-	public static String toFriendlyString( Vector3D vector )
+	public static String toFriendlyString( @Nullable Vector3D vector )
 	{
 		return ( vector == null ) ? "null" : toFriendlyString( vector.getX(), vector.getY(), vector.getZ() );
 	}
@@ -912,7 +913,7 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of {@link Vector3D} object.
 	 */
-	public static String toShortFriendlyString( Vector3D vector )
+	public static String toShortFriendlyString( @Nullable Vector3D vector )
 	{
 		return ( vector == null ) ? "null" : toShortFriendlyString( vector.getX(), vector.getY(), vector.getZ() );
 	}

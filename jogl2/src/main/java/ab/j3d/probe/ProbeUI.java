@@ -35,7 +35,7 @@ import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A user interface for testing 3D capabilities.
@@ -304,9 +304,8 @@ public class ProbeUI
 			view.setCameraControl( new MyFromToCameraControl( view, new Vector3D( 0.0, -1.5, 0.0 ), Vector3D.ZERO ) );
 		}
 
-		@Nullable
 		@Override
-		public Image getExpectedImage()
+		public @Nullable Image getExpectedImage()
 		throws IOException
 		{
 			return textureLibrary.loadImage( new BasicTextureMap( "expected-texture.png" ) );
@@ -405,9 +404,8 @@ public class ProbeUI
 			configuration.setPerPixelLightingEnabled( false );
 		}
 
-		@Nullable
 		@Override
-		public Image getExpectedImage()
+		public @Nullable Image getExpectedImage()
 		throws IOException
 		{
 			return textureLibrary.loadImage( new BasicTextureMap( "expected-lighting.png" ) );
@@ -471,9 +469,8 @@ public class ProbeUI
 			configuration.setPerPixelLightingEnabled( true );
 		}
 
-		@Nullable
 		@Override
-		public Image getExpectedImage()
+		public @Nullable Image getExpectedImage()
 		throws IOException
 		{
 			return textureLibrary.loadImage( new BasicTextureMap( "expected-perPixelLighting.png" ) );
@@ -554,9 +551,8 @@ public class ProbeUI
 			configuration.setSafeOptions();
 		}
 
-		@Nullable
 		@Override
-		public Image getExpectedImage()
+		public @Nullable Image getExpectedImage()
 		throws IOException
 		{
 			return textureLibrary.loadImage( new BasicTextureMap( "expected-blending.png" ) );

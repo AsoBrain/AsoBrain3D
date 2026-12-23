@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -52,7 +53,7 @@ public class Bounds3D
 	 * @param   v1  First vector of box.
 	 * @param   v2  Second vector of box.
 	 */
-	public Bounds3D( Vector3D v1, Vector3D v2 )
+	public Bounds3D( @Nullable Vector3D v1, @Nullable Vector3D v2 )
 	{
 		this.v1 = ( v1 == null ) ? Vector3D.ZERO : v1;
 		this.v2 = ( v2 == null ) ? Vector3D.ZERO : v2;
@@ -100,7 +101,7 @@ public class Bounds3D
 	 * @return  <code>Bounds3D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Bounds3D getProperty( Properties properties, String name, Bounds3D defaultValue )
+	public static Bounds3D getProperty( @Nullable Properties properties, String name, @Nullable Bounds3D defaultValue )
 	{
 		Bounds3D result = defaultValue;
 
@@ -268,14 +269,14 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds are equal,
 	 *          <code>false</code> if not.
 	 */
-	public boolean equals( Vector3D otherV1, Vector3D otherV2 )
+	public boolean equals( @Nullable Vector3D otherV1, @Nullable Vector3D otherV2 )
 	{
 		return( ( ( otherV1 == null ) || v1.equals( otherV1 ) ) &&
 				( ( otherV2 == null ) || v2.equals( otherV2 ) ) );
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 
@@ -315,7 +316,7 @@ public class Bounds3D
 	 *
 	 * @see     #toString()
 	 */
-	public static Bounds3D fromString( String value )
+	public static Bounds3D fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
@@ -364,7 +365,7 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds intersect;
 	 *          <code>false</code> if the bounds are disjunct.
 	 */
-	public static boolean intersects( Bounds3D bounds1, Bounds3D bounds2 )
+	public static boolean intersects( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2 )
 	{
 		return ( bounds1 != null )
 		    && ( bounds2 != null )
@@ -388,7 +389,7 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds intersect;
 	 *          <code>false</code> if the bounds are disjunct.
 	 */
-	public static boolean intersects( Bounds3D bounds1, Bounds3D bounds2, double epsilon )
+	public static boolean intersects( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2, double epsilon )
 	{
 		boolean result;
 
@@ -491,7 +492,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public static Bounds3D join( Bounds3D bounds1, Bounds3D bounds2 )
+	public static Bounds3D join( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2 )
 	{
 		return ( bounds1 == null ) ? bounds2 : ( bounds2 == null ) ? bounds1 : rebuild( bounds1, bounds2,
 			Math.min( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.min( bounds2.v1.x, bounds2.v2.x ) ),
@@ -839,7 +840,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D set( Vector3D newV1, Vector3D newV2 )
+	public Bounds3D set( @Nullable Vector3D newV1, @Nullable Vector3D newV2 )
 	{
 		return ( ( ( newV1 == null ) || newV1.equals( v1 ) )
 		      && ( ( newV2 == null ) || newV2.equals( v2 ) ) ) ? this
@@ -940,7 +941,7 @@ public class Bounds3D
 	 *
 	 * @return  Human-readable representation of {@link Bounds3D} object.
 	 */
-	public static String toFriendlyString( Bounds3D bounds )
+	public static String toFriendlyString( @Nullable Bounds3D bounds )
 	{
 		return ( bounds == null ) ? "null" : "[ " + bounds.v1.toFriendlyString() + ", " + bounds.v2.toFriendlyString() + " ]";
 	}

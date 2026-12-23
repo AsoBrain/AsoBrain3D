@@ -31,7 +31,7 @@ import com.jogamp.opengl.*;
 import com.jogamp.opengl.fixedfunc.*;
 import com.jogamp.opengl.util.gl2.*;
 import com.jogamp.opengl.util.texture.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Renderer implemented using JOGL.
@@ -79,7 +79,7 @@ public class JOGLRenderer
 	/**
 	 * Encapsulates complex and/or cacheable OpenGL state changes.
 	 */
-	private GLStateHelper state;
+	private @Nullable GLStateHelper state;
 
 	/**
 	 * Texture cache.
@@ -111,7 +111,7 @@ public class JOGLRenderer
 	/**
 	 * Manages shader programs.
 	 */
-	private ShaderManager shaderManager;
+	private @Nullable ShaderManager shaderManager;
 
 	/**
 	 * Specifies which objects should be rendered during the current rendering pass
@@ -127,7 +127,7 @@ public class JOGLRenderer
 	/**
 	 * Available rendering capabilities.
 	 */
-	private JOGLCapabilities capabilities = null;
+	private @Nullable JOGLCapabilities capabilities = null;
 
 	/**
 	 * Size of the shadow map texture (both width and height), in pixels.
@@ -158,7 +158,7 @@ public class JOGLRenderer
 	/**
 	 * Shadow map instance, reused to render all shadow maps.
 	 */
-	private ShadowMap shadowMap;
+	private @Nullable ShadowMap shadowMap;
 
 	/**
 	 * Indicates whether the first lighting pass is currently being rendered.
@@ -169,7 +169,7 @@ public class JOGLRenderer
 	/**
 	 * Manages geometry for objects in the scene.
 	 */
-	private GeometryObjectManager geometryObjectManager;
+	private @Nullable GeometryObjectManager geometryObjectManager;
 
 	/**
 	 * Projector to be used for view frustum culling.
@@ -207,13 +207,12 @@ public class JOGLRenderer
 	/**
 	 * Keeps track of various statistics about the rendering process.
 	 */
-	@Nullable
-	private RenderStatistics statistics;
+	private @Nullable RenderStatistics statistics;
 
 	/**
 	 * Environment map for {@link #renderEnvironment()}.
 	 */
-	private CubeMap environmentMap = null;
+	private @Nullable CubeMap environmentMap = null;
 
 	/**
 	 * Construct new JOGL renderer.
@@ -224,7 +223,7 @@ public class JOGLRenderer
 	 * @param textureCache  Map containing {@link Texture}s used in the scene.
 	 * @param view          View to be rendered.
 	 */
-	public JOGLRenderer( GL gl, JOGLConfiguration configuration, TextureCache textureCache, View3D view )
+	public JOGLRenderer( GL gl, JOGLConfiguration configuration, TextureCache textureCache, @Nullable View3D view )
 	{
 		this.gl = gl;
 		state = null;
@@ -370,8 +369,7 @@ public class JOGLRenderer
 	 *
 	 * @return Rendering statistics.
 	 */
-	@Nullable
-	public RenderStatistics getStatistics()
+	public @Nullable RenderStatistics getStatistics()
 	{
 		RenderStatistics result = statistics;
 		if ( result == null )
@@ -429,7 +427,7 @@ public class JOGLRenderer
 	private static final Node3DVisitor SHADOW_CASTING_LIGHT_VISITOR = new Node3DVisitor()
 	{
 		@Override
-		public boolean visitNode( @NotNull Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
 			Node3D node = path.getNode();
 			return !( ( node instanceof Light3D ) && ( (Light3D)node ).isCastingShadows() );
@@ -499,7 +497,7 @@ public class JOGLRenderer
 		boolean hasLights = !scene.walk( new Node3DVisitor()
 		{
 			@Override
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				return !( path.getNode() instanceof Light3D );
 			}
@@ -818,7 +816,7 @@ public class JOGLRenderer
 			final int maxlights = getMaxLights();
 
 			@Override
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				boolean result;
 
@@ -1097,7 +1095,7 @@ public class JOGLRenderer
 			treeWalker.walkNode( new Node3DVisitor()
 			{
 				@Override
-				public boolean visitNode( @NotNull Node3DPath path )
+				public boolean visitNode( Node3DPath path )
 				{
 					Node3D node = path.getNode();
 					if ( node instanceof Object3D )
@@ -1413,7 +1411,7 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectMaterial( @NotNull Object3D object, @NotNull List<Node3DPath> paths, @NotNull RenderStyle objectStyle )
+	private void renderObjectMaterial( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
 		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
@@ -1627,7 +1625,7 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectFilled( @NotNull Object3D object, @NotNull List<Node3DPath> paths, @NotNull RenderStyle objectStyle )
+	private void renderObjectFilled( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
 		MultiPassRenderMode renderMode = this.renderMode;
 
@@ -1710,7 +1708,7 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectStroked( Object3D object, @NotNull List<Node3DPath> paths, @NotNull RenderStyle objectStyle )
+	private void renderObjectStroked( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
 		Color4 color = objectStyle.getStrokeColor();
 		float width = objectStyle.getStrokeWidth();
@@ -1764,7 +1762,7 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectVertices( @NotNull Object3D object, @NotNull List<Node3DPath> paths, @NotNull RenderStyle objectStyle )
+	private void renderObjectVertices( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
 		boolean hasLighting = objectStyle.isVertexLightingEnabled();
 
@@ -1812,7 +1810,7 @@ public class JOGLRenderer
 	 *
 	 * @param faces Faces to be rendered.
 	 */
-	private void renderFaceNormals( @NotNull Collection<Face3D> faces )
+	private void renderFaceNormals( Collection<Face3D> faces )
 	{
 		GL2 gl2 = gl.getGL2();
 		gl2.glBegin( GL.GL_LINES );
@@ -1859,7 +1857,7 @@ public class JOGLRenderer
 	 *
 	 * @param grid Grid to be rendered.
 	 */
-	private void renderGrid( @NotNull Grid grid )
+	private void renderGrid( Grid grid )
 	{
 		GL2 gl2 = gl.getGL2();
 		GLStateHelper state = this.state;
@@ -2140,7 +2138,7 @@ public class JOGLRenderer
 		private final ConvexHull2D projectedBounds = new ConvexHull2D( 8 );
 
 		@Override
-		public boolean walkNode( @NotNull Node3DVisitor visitor, @NotNull Node3DPath path )
+		public boolean walkNode( Node3DVisitor visitor, Node3DPath path )
 		{
 			boolean result = visitor.visitNode( path );
 			if ( result )
@@ -2212,12 +2210,12 @@ public class JOGLRenderer
 		/**
 		 * 3D object.
 		 */
-		private final Object3D object;
+		private final @Nullable Object3D object;
 
 		/**
 		 * Render style.
 		 */
-		private final RenderStyle renderStyle;
+		private final @Nullable RenderStyle renderStyle;
 
 		/**
 		 * Construct.
@@ -2251,7 +2249,7 @@ public class JOGLRenderer
 			return renderStyle;
 		}
 
-		public boolean equals( Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
 			boolean result;
 

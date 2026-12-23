@@ -40,6 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.tessellator.PriorityQ.*;
 
@@ -123,12 +124,12 @@ class Sweep
 	 *  <li>no edge e has zero length</li>
 	 * </ul>
 	 */
-	private RegionDict dict;
+	private @Nullable RegionDict dict;
 
 	/**
 	 * Priority queue of vertex events
 	 */
-	private PriorityQ pq;
+	private @Nullable PriorityQ pq;
 
 	/**
 	 * Current sweep event being processed
@@ -283,7 +284,7 @@ class Sweep
 	 * mesh if necessary, so that the ordering of edges around vOrg is the
 	 * same as in the dictionary.
 	 */
-	HalfEdge finishLeftRegions( Region regFirst, Region regLast )
+	HalfEdge finishLeftRegions( Region regFirst, @Nullable Region regLast )
 	{
 		Region reg;
 		Region regPrev;
@@ -341,7 +342,7 @@ class Sweep
 	 * should be null.
 	 */
 
-	void addRightEdges( Region regUp, HalfEdge eFirst, HalfEdge eLast, HalfEdge eTopLeft, boolean cleanUp )
+	void addRightEdges( Region regUp, HalfEdge eFirst, HalfEdge eLast, @Nullable HalfEdge eTopLeft, boolean cleanUp )
 	{
 		Region reg;
 		Region regPrev;
@@ -558,7 +559,7 @@ class Sweep
 	 * call to AddRightEdges(); in this case all "dirty" regions have been
 	 * checked for intersections, and possibly regUp has been deleted.
 	 */
-	private boolean checkForIntersect( Region regUp )
+	private boolean checkForIntersect( @Nullable Region regUp )
 	{
 		Region regLo = regionBelow( regUp );
 		HalfEdge eUp = regUp.upperEdge;
@@ -733,7 +734,7 @@ class Sweep
 	 * new dirty regions can be created as we make changes to restore
 	 * the invariants.
 	 */
-	void walkDirtyRegions( Region regUp )
+	void walkDirtyRegions( @Nullable Region regUp )
 	{
 		Region regLo = regionBelow( regUp );
 		HalfEdge eUp;
@@ -859,7 +860,7 @@ class Sweep
 	 * Quite possibly the vertex we connected to will turn out to be the
 	 * closest one, in which case we won''t need to make any changes.
 	 */
-	void connectRightVertex( Region regUp, HalfEdge eBottomLeft )
+	void connectRightVertex( @Nullable Region regUp, HalfEdge eBottomLeft )
 	{
 		HalfEdge eNew;
 		HalfEdge eTopLeft = eBottomLeft.ccwAroundOrigin;

@@ -29,7 +29,7 @@ import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
 import com.jogamp.opengl.util.texture.*;
 import com.jogamp.opengl.util.texture.awt.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides access to a {@link Texture} in such a way that it can be loaded
@@ -45,29 +45,29 @@ implements Callable<TextureData>
 	/**
 	 * Name of the texture image.
 	 */
-	protected final TextureMap textureMap;
+	protected final @Nullable TextureMap textureMap;
 
 	/**
 	 * Texture cache.
 	 */
-	protected final TextureCache textureCache;
+	protected final @Nullable TextureCache textureCache;
 
 	/**
 	 * Future that will provide texture data, when it becomes available.
 	 */
-	private Future<TextureData> textureData;
+	private @Nullable Future<TextureData> textureData;
 
 	/**
 	 * Texture, when available.
 	 */
-	protected Texture texture;
+	protected @Nullable Texture texture;
 
 	/**
 	 * Construct new texture proxy for a texture that is already loaded.
 	 *
 	 * @param texture Texture to be wrapped.
 	 */
-	public TextureProxy( @NotNull Texture texture )
+	public TextureProxy( Texture texture )
 	{
 		textureMap = null;
 		textureCache = null;
@@ -81,7 +81,7 @@ implements Callable<TextureData>
 	 * @param textureMap   Texture map.
 	 * @param textureCache Texture cache.
 	 */
-	public TextureProxy( @NotNull TextureMap textureMap, TextureCache textureCache )
+	public TextureProxy( TextureMap textureMap, TextureCache textureCache )
 	{
 		this.textureMap = textureMap;
 		this.textureCache = textureCache;
@@ -120,8 +120,7 @@ implements Callable<TextureData>
 	 *
 	 * @throws GLException if there is no current OpenGL context.
 	 */
-	@Nullable
-	public Texture getTexture()
+	public @Nullable Texture getTexture()
 	{
 		Texture texture = this.texture;
 
@@ -166,8 +165,7 @@ implements Callable<TextureData>
 	 *
 	 * @return Texture data.
 	 */
-	@Nullable
-	public TextureData getTextureData()
+	public @Nullable TextureData getTextureData()
 	{
 		TextureData result = null;
 
@@ -197,7 +195,7 @@ implements Callable<TextureData>
 	 *
 	 * @param textureData Future providing texture data.
 	 */
-	public void setTextureData( @NotNull Future<TextureData> textureData )
+	public void setTextureData( Future<TextureData> textureData )
 	{
 		this.textureData = textureData;
 	}
@@ -208,8 +206,7 @@ implements Callable<TextureData>
 	 * @return Texture data.
 	 */
 	@Override
-	@Nullable
-	public TextureData call()
+	public @Nullable TextureData call()
 	throws IOException
 	{
 		return createTextureData( textureCache.loadImage( textureMap ) );
@@ -224,8 +221,7 @@ implements Callable<TextureData>
 	 *
 	 * @return Compatible texture data.
 	 */
-	@Nullable
-	protected TextureData createTextureData( @Nullable BufferedImage image )
+	protected @Nullable TextureData createTextureData( @Nullable BufferedImage image )
 	{
 		TextureData result = null;
 		if ( image != null )
@@ -359,7 +355,7 @@ implements Callable<TextureData>
 	 * @param gl      OpenGL pipeline.
 	 * @param texture Texture to set parameters for.
 	 */
-	private static void setTextureParameters( @NotNull GL gl, @NotNull Texture texture )
+	private static void setTextureParameters( GL gl, Texture texture )
 	{
 		boolean rectangle = ( texture.getTarget() == GL2.GL_TEXTURE_RECTANGLE );
 		texture.setTexParameteri( gl, GL.GL_TEXTURE_WRAP_S, rectangle ? GL.GL_CLAMP_TO_EDGE : GL.GL_REPEAT );

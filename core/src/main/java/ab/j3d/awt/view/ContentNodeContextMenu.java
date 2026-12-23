@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import org.jspecify.annotations.*;
 import javax.swing.*;
 
 import ab.j3d.control.*;
@@ -58,7 +59,7 @@ public class ContentNodeContextMenu
 	 * @param   contentNode         {@link ContentNode} for which this popup is created.
 	 * @param   face3DIntersection  {@link Face3DIntersection} between node and pointer.
 	 */
-	public ContentNodeContextMenu( String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
+	public ContentNodeContextMenu( @Nullable String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
 	{
 		super( label );
 		this.contentNode = contentNode;

@@ -40,6 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 class Face
 {
 	/**
@@ -55,14 +56,14 @@ class Face
 	/**
 	 * a half edge with this left face
 	 */
-	public HalfEdge anEdge;
+	public @Nullable HalfEdge anEdge;
 
 	// Internal data (keep hidden)
 
 	/**
 	 * "stack" used for rendering to primitives.
 	 */
-	public Face renderStack;
+	public @Nullable Face renderStack;
 
 	/**
 	 * flag to mark this face a rendered.

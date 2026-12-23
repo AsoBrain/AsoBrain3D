@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.image.*;
 import java.util.*;
@@ -57,7 +58,7 @@ public class JOGLOffscreenView
 	/**
 	 * Provides information about OpenGL capabilities.
 	 */
-	private JOGLCapabilities capabilities = null;
+	private @Nullable JOGLCapabilities capabilities = null;
 
 	/**
 	 * Scene input translator for this View.
@@ -77,12 +78,12 @@ public class JOGLOffscreenView
 	/**
 	 * JOGL renderer.
 	 */
-	private JOGLRenderer renderer;
+	private @Nullable JOGLRenderer renderer;
 
 	/**
 	 * Graphics context for painting 2D graphics to the GL.
 	 */
-	private JOGLGraphics2D graphics2D;
+	private @Nullable JOGLGraphics2D graphics2D;
 
 	/**
 	 * Prevents the view from being disposed multiple times.
@@ -92,7 +93,7 @@ public class JOGLOffscreenView
 	/**
 	 * Copies the framebuffer to an AWT buffered image.
 	 */
-	private AWTGLReadBufferUtil framebufferReader = null;
+	private @Nullable AWTGLReadBufferUtil framebufferReader = null;
 
 	/**
 	 * Construct new view with an alpha channel.
@@ -343,7 +344,7 @@ public class JOGLOffscreenView
 	}
 
 	@Override
-	public Component getComponent()
+	public @Nullable Component getComponent()
 	{
 		return null;
 	}

@@ -28,7 +28,6 @@ import ab.j3d.awt.view.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.xml.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Writes a YafaRay scene.
@@ -148,7 +147,7 @@ public class YafaRayWriter
 
 		scene.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				Node3D node = path.getNode();
 

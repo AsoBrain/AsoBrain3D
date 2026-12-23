@@ -26,7 +26,7 @@ import javax.imageio.*;
 
 import ab.j3d.appearance.*;
 import ab.j3d.loader.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library based on a {@link ResourceLoader}.
@@ -51,26 +51,23 @@ implements TextureLibrary
 		this.resourceLoader = resourceLoader;
 	}
 
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		URL url = getUrl( textureMap );
 		return url == null ? null : ImageIO.read( url );
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		return resourceLoader.getResourceAsStream( textureMap.getName() );
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		URL url = getUrl( textureMap );
 		try
@@ -83,9 +80,8 @@ implements TextureLibrary
 		}
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		return resourceLoader.getResource( textureMap.getName() );
 	}

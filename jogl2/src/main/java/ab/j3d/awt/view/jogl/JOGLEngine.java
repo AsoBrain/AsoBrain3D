@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
@@ -44,7 +45,7 @@ public class JOGLEngine
 	/**
 	 * Provides a shared off-screen GL context.
 	 */
-	private GLAutoDrawable sharedDrawable;
+	private @Nullable GLAutoDrawable sharedDrawable;
 
 	/**
 	 * Construct new JOGL render engine.

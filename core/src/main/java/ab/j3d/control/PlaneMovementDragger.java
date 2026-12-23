@@ -20,6 +20,7 @@
  */
 package ab.j3d.control;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -80,7 +81,7 @@ public class PlaneMovementDragger
 	 *
 	 * @see     #getWcsMovement
 	 */
-	private Vector3D wcsMovement;
+	private @Nullable Vector3D wcsMovement;
 
 	/**
 	 * Start location of dragged object in the world coordinates (WCS).
@@ -94,21 +95,21 @@ public class PlaneMovementDragger
 	 *
 	 * @see     #getModelEnd
 	 */
-	private Vector3D modelEnd;
+	private @Nullable Vector3D modelEnd;
 
 	/**
 	 * Object drag movement relative the its original location in the model.
 	 *
 	 * @see     #getModelMovement
 	 */
-	private Vector3D modelMovement;
+	private @Nullable Vector3D modelMovement;
 
 	/**
 	 * Start location of dragged object in model.
 	 *
 	 * @see     #getModelStart
 	 */
-	private Vector3D modelStart;
+	private @Nullable Vector3D modelStart;
 
 	/**
 	 * Start drag operation based on the specified parameters.

@@ -27,7 +27,6 @@ import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This shows the 'www.ASOBRAiN.com' animation.
@@ -202,7 +201,6 @@ public class AsoBrainAnimation
 			this.pivot = pivot;
 		}
 
-		@NotNull
 		@Override
 		public Matrix3D getTransform()
 		{

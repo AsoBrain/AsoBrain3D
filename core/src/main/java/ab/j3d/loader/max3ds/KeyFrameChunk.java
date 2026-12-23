@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader.max3ds;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.io.*;
 import java.util.*;
@@ -257,22 +258,22 @@ class KeyFrameChunk
 	{
 		public int number = 0;
 
-		public Vector3f position = null;
+		public @Nullable Vector3f position = null;
 
-		public Matrix3D rotation = null;
+		public @Nullable Matrix3D rotation = null;
 
-		public Vector3f scale = null;
+		public @Nullable Vector3f scale = null;
 
 		public float fieldOfView = 0.0f;
 
 		public float roll = 0.0f;
 
-		public String morphName = null;
+		public @Nullable String morphName = null;
 
 		public float hotSpot = 0.0f;
 
 		public float fallOff = 0.0f;
 
-		public Color color = null;
+		public @Nullable Color color = null;
 	}
 }

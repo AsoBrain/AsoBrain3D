@@ -25,7 +25,6 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements a camera control based on a first person view. The
@@ -199,7 +198,7 @@ public class FirstPersonCameraControl
 	 * @throws  NullPointerException if any of the arguments is <code>null</code>.
 	 * @throws  IllegalArgumentException if the from and two points are too close.
 	 */
-	public void setFrom( @NotNull Vector3D from )
+	public void setFrom( Vector3D from )
 	{
 		if ( !from.equals( this.from ) )
 		{
@@ -213,7 +212,7 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   to      New point to look at.
 	 */
-	public void setTo( @NotNull Vector3D to )
+	public void setTo( Vector3D to )
 	{
 		if ( !to.equals( this.to ) )
 		{
@@ -229,7 +228,7 @@ public class FirstPersonCameraControl
 	 *
 	 * @see     #setUpSecondary(Vector3D)
 	 */
-	public void setUpPrimary( @NotNull Vector3D upPrimary )
+	public void setUpPrimary( Vector3D upPrimary )
 	{
 		this.upPrimary = upPrimary;
 	}
@@ -242,7 +241,7 @@ public class FirstPersonCameraControl
 	 *
 	 * @see     #setUpPrimary(Vector3D)
 	 */
-	public void setUpSecondary( @NotNull Vector3D upSecondary )
+	public void setUpSecondary( Vector3D upSecondary )
 	{
 		this.upSecondary = upSecondary;
 	}
@@ -261,7 +260,7 @@ public class FirstPersonCameraControl
 	}
 
 	@Override
-	public void saveSettings( @NotNull Properties settings )
+	public void saveSettings( Properties settings )
 	{
 		settings.setProperty( "from"       , from       .toString() );
 		settings.setProperty( "to"         , to         .toString() );
@@ -272,7 +271,7 @@ public class FirstPersonCameraControl
 	}
 
 	@Override
-	public void loadSettings( @NotNull Properties settings )
+	public void loadSettings( Properties settings )
 	{
 		try
 		{

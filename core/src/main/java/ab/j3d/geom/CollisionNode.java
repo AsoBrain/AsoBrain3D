@@ -23,7 +23,7 @@ package ab.j3d.geom;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This object can be used to test for collisions between polygon soups.
@@ -65,17 +65,17 @@ public class CollisionNode
 	 * {@link #split()} method to split this node. After the fist call to
 	 * {@link #split()} method, this is set to <code>null</code>.
 	 */
-	private Vector3D splitPoint;
+	private @Nullable Vector3D splitPoint;
 
 	/**
 	 * If this node was split, this contains the first sub-tree node.
 	 */
-	private CollisionNode child1;
+	private @Nullable CollisionNode child1;
 
 	/**
 	 * If this node was split, this contains the second sub-tree node.
 	 */
-	private CollisionNode child2;
+	private @Nullable CollisionNode child2;
 
 	/**
 	 * Construct a new node.
@@ -147,7 +147,7 @@ public class CollisionNode
 	 * @return  <code>true</code> if a collision was found;
 	 *          <code>false</code> if no collision was found.
 	 */
-	public boolean collidesWith( @NotNull CollisionNode other, @NotNull Matrix3D other2this, @NotNull Matrix3D this2other )
+	public boolean collidesWith( CollisionNode other, Matrix3D other2this, Matrix3D this2other )
 	{
 		boolean result;
 

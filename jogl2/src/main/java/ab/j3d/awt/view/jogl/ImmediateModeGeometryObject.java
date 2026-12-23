@@ -26,7 +26,6 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
 
 /**
  * A geometry object that uses OpenGL immediate mode rendering. This
@@ -41,13 +40,11 @@ public class ImmediateModeGeometryObject
 	/**
 	 * Face groups to be drawn.
 	 */
-	@NotNull
 	private final List<FaceGroup> faceGroups;
 
 	/**
 	 * Type of geometry to be drawn.
 	 */
-	@NotNull
 	private final GeometryType type;
 
 	/**
@@ -56,7 +53,7 @@ public class ImmediateModeGeometryObject
 	 * @param   faceGroups  Face groups.
 	 * @param   type        Type of geometry to be created.
 	 */
-	public ImmediateModeGeometryObject( @NotNull List<FaceGroup> faceGroups, @NotNull GeometryType type )
+	public ImmediateModeGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		this.faceGroups = faceGroups;
 		this.type = type;

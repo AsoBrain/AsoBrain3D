@@ -23,7 +23,7 @@ import java.util.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a bound 3D cylinder.
@@ -54,12 +54,12 @@ extends Object3D
 	/**
 	 * Appearance of cylinder circumference.
 	 */
-	private final Appearance sideAppearance;
+	private final @Nullable Appearance sideAppearance;
 
 	/**
 	 * UV map to use for circumference.
 	 */
-	private final UVMap sideMap;
+	private final @Nullable UVMap sideMap;
 
 	/**
 	 * Apply smoothing to circumference of cylinder.
@@ -69,22 +69,22 @@ extends Object3D
 	/**
 	 * Appearance for top cap ({@code null} => no cap).
 	 */
-	private final Appearance topAppearance;
+	private final @Nullable Appearance topAppearance;
 
 	/**
 	 * UV map for top cap.
 	 */
-	private final UVMap topMap;
+	private final @Nullable UVMap topMap;
 
 	/**
 	 * Appearance for bottom cap ({@code null} => no cap).
 	 */
-	private final Appearance bottomAppearance;
+	private final @Nullable Appearance bottomAppearance;
 
 	/**
 	 * UV map for bottom cap.
 	 */
-	private final UVMap bottomMap;
+	private final @Nullable UVMap bottomMap;
 
 	/**
 	 * If set, flip normals.
@@ -336,7 +336,7 @@ extends Object3D
 	}
 
 	@Override
-	public boolean collidesWith( @NotNull Matrix3D fromOtherToThis, @NotNull Object3D other )
+	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
 		boolean result;
 
@@ -418,7 +418,7 @@ extends Object3D
 	}
 
 	@Override
-	public boolean equals( Object other )
+	public boolean equals( @Nullable Object other )
 	{
 		boolean result;
 		if ( other == this )

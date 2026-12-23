@@ -23,7 +23,7 @@ package ab.j3d.control;
 import java.awt.event.*;
 
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class provides low-level support for mouse-controlled operations.
@@ -37,8 +37,7 @@ public class MouseControl
 	/**
 	 * Event dispatcher that is used for capture.
 	 */
-	@Nullable
-	private ViewControlInput capturedSource = null;
+	private @Nullable ViewControlInput capturedSource = null;
 
 	/**
 	 * Number of event sequence being captured. Set to <code>-1</code> if no
@@ -49,7 +48,7 @@ public class MouseControl
 	/**
 	 * Event sequence to be captured on the next mouse dragged event.
 	 */
-	private ControlInputEvent captureOnDrag = null;
+	private @Nullable ControlInputEvent captureOnDrag = null;
 
 	/**
 	 * Test if this control is currently enabled.

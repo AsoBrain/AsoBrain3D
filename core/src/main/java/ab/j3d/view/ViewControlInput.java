@@ -29,7 +29,7 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * The <code>ViewControlInput</code> receives input events for a {@link View3D},
@@ -69,7 +69,7 @@ public class ViewControlInput
 	 * listener ordering is retained. When the focus is released, the original
 	 * listener ordering is restored.
 	 */
-	private ControlInputListener focusListener = null;
+	private @Nullable ControlInputListener focusListener = null;
 
 	/**
 	 * The number of the current series of events. This number is increased
@@ -89,7 +89,7 @@ public class ViewControlInput
 	 *
 	 * @param   view    {@link View3D} whose input events to monitor.
 	 */
-	public ViewControlInput( @NotNull View3D view )
+	public ViewControlInput( View3D view )
 	{
 		this.view = view;
 
@@ -187,7 +187,7 @@ public class ViewControlInput
 	 * @return  <code>true</code> if the specified listener has focus;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean hasFocus( @NotNull ControlInputListener listener )
+	public boolean hasFocus( ControlInputListener listener )
 	{
 		return ( listener == focusListener );
 	}
@@ -200,7 +200,7 @@ public class ViewControlInput
 	 *
 	 * @param   listener    Listener to be given focus.
 	 */
-	public void requestFocus( @NotNull ControlInputListener listener )
+	public void requestFocus( ControlInputListener listener )
 	{
 		focusListener = listener;
 	}
@@ -275,7 +275,7 @@ public class ViewControlInput
 	 *
 	 * @return  A list of {@link Face3DIntersection}s, ordered from near to far.
 	 */
-	public List<Face3DIntersection> getIntersections( @NotNull Ray3D ray )
+	public List<Face3DIntersection> getIntersections( Ray3D ray )
 	{
 		var intersectionVisitor = new RayIntersectionVisitor( ray );
 
@@ -442,7 +442,7 @@ public class ViewControlInput
 		/**
 		 * ID of currently visited object (content node).
 		 */
-		private Object objectId = null;
+		private @Nullable Object objectId = null;
 
 		/**
 		 * Ray to find intersections with.
@@ -470,7 +470,7 @@ public class ViewControlInput
 			Node3DTreeWalker.walk( this, contentNode.getTransform(), contentNode.getNode3D() );
 		}
 
-		public boolean visitNode( @NotNull Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
 			Node3D node = path.getNode();
 			if ( node instanceof Object3D )

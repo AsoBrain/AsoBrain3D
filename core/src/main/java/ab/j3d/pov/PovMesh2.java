@@ -22,7 +22,7 @@ import java.io.*;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class represents a POV-Ray mesh2 object. All lists are zero-based
@@ -239,7 +239,7 @@ public class PovMesh2
 		}
 
 		@Override
-		public boolean equals( Object other )
+		public boolean equals( @Nullable Object other )
 		{
 			boolean result;
 			if ( other == this )
@@ -282,7 +282,7 @@ public class PovMesh2
 	 *
 	 * @param meshName The name for this mesh.
 	 */
-	public PovMesh2( String meshName )
+	public PovMesh2( @Nullable String meshName )
 	{
 		super( meshName );
 	}
@@ -357,7 +357,7 @@ public class PovMesh2
 	 *
 	 * @throws  NullPointerException if {@code list} is {@code null}.
 	 */
-	private static <T> int getOrAddElementIndex( @NotNull HashList<T> list, @Nullable T element )
+	private static <T> int getOrAddElementIndex( HashList<T> list, @Nullable T element )
 	{
 		return element == null ? -1 : list.indexOfOrAdd( element );
 	}
@@ -436,7 +436,7 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setVertexVectors( List<PovVector> vectors )
+	public void setVertexVectors( @Nullable List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
@@ -459,7 +459,7 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setUvVectors( List<PovVector> vectors )
+	public void setUvVectors( @Nullable List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
@@ -482,7 +482,7 @@ public class PovMesh2
 	 *
 	 * @param   vectors     List of vectors
 	 */
-	public void setNormalVectors( List<PovVector> vectors )
+	public void setNormalVectors( @Nullable List<PovVector> vectors )
 	{
 		if ( vectors != null )
 		{
