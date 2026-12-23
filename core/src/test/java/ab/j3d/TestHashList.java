@@ -153,8 +153,8 @@ class TestHashList
 		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
 		assertEquals( 2, list.indexOf( "c" ), "Unexpected index." );
 
-		list.remove( 0 );
-		list.remove( 0 );
+		list.removeFirst();
+		list.removeFirst();
 		assertEquals( asList( "c", "b", "a", "c" ), list, "Unexpected elements." );
 		assertEquals( 2, list.indexOf( "a" ), "Unexpected index." );
 		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
@@ -507,5 +507,16 @@ class TestHashList
 		assertEquals( 2, list.indexOfOrAdd( "c" ), "Unexpected index." );
 		assertEquals( 5, list.indexOfOrAdd( "d" ), "Unexpected index." );
 		assertEquals( asList( "a", "b", "c", "a", "b", "d" ), list, "Unexpected elements." );
+	}
+
+	@Test
+	void removeLast()
+	{
+		list.addAll( asList( "a", "b", "c" ) );
+
+		assertEquals( "c", list.removeLast() );
+
+		assertEquals( -1, list.indexOf( "c" ) );
+		assertEquals( 1, list.indexOf( "b" ) );
 	}
 }

@@ -231,6 +231,27 @@ extends ArrayList<E>
 		return new HashListIterator();
 	}
 
+	// ArrayList implements these without calling remove(int), which keeps the index.
+	@Override
+	public E removeFirst()
+	{
+		if ( isEmpty() )
+		{
+			throw new NoSuchElementException();
+		}
+		return remove( 0 );
+	}
+
+	@Override
+	public E removeLast()
+	{
+		if ( isEmpty() )
+		{
+			throw new NoSuchElementException();
+		}
+		return remove( size() - 1 );
+	}
+
 	@Override
 	public E remove( int index )
 	{
