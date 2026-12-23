@@ -2745,7 +2745,7 @@ public class Polyline2D
 				/*
 				 * Reversed segment.
 				 */
-				else if( lastTail.almostEquals( tail , 0.01 ) && segment.getPointCount() > 1 )
+				if( lastTail.almostEquals( tail , 0.01 ) && segment.getPointCount() > 1 )
 				{
 					temp = head;
 					head = tail;

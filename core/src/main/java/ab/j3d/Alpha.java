@@ -778,11 +778,8 @@ public class Alpha
 			double t = time * 2.0;
 			return 0.5 * t * t;
 		}
-		else
-		{
-			double t = ( time - 0.5 ) * 2.0;
-			return -0.5 * ( t * ( t - 2.0 ) - 1.0 );
-		}
+		double t = ( time - 0.5 ) * 2.0;
+		return -0.5 * ( t * ( t - 2.0 ) - 1.0 );
 	}
 
 	/**
@@ -824,11 +821,8 @@ public class Alpha
 			double t = time * 2.0;
 			return 0.5 * t * t * t;
 		}
-		else
-		{
-			double t = time * 2.0 - 1.0;
-			return 0.5 * ( t * t * t + 2 );
-		}
+		double t = time * 2.0 - 1.0;
+		return 0.5 * ( t * t * t + 2 );
 	}
 
 	/**
@@ -870,11 +864,8 @@ public class Alpha
 			double x = 2.0 * time;
 			return 0.5 * x * x * x * x;
 		}
-		else
-		{
-			double x = 2.0 * ( time - 0.5 );
-			return 1.0 - 0.5 * x * x * x * x;
-		}
+		double x = 2.0 * ( time - 0.5 );
+		return 1.0 - 0.5 * x * x * x * x;
 	}
 
 	/**
@@ -916,11 +907,8 @@ public class Alpha
 			double x = 2.0 * time;
 			return 0.5 * x * x * x * x * x;
 		}
-		else
-		{
-			double x = 2.0 * ( time - 0.5 ) - 1.0;
-			return 1.0 + 0.5 * x * x * x * x * x;
-		}
+		double x = 2.0 * ( time - 0.5 ) - 1.0;
+		return 1.0 + 0.5 * x * x * x * x * x;
 	}
 
 	/**
@@ -960,20 +948,17 @@ public class Alpha
 		{
 			return 0.0;
 		}
-		else if ( time >= 1.0 )
+		if ( time >= 1.0 )
 		{
 			return 1.0;
 		}
-		else if ( time < 0.5 )
+		if ( time < 0.5 )
 		{
 			double t = time * 2.0 - 1.0;
 			return 0.5 * pow( 2.0, 10.0 * t );
 		}
-		else
-		{
-			double t = time * 2.0 - 1.0;
-			return 0.5 * ( -pow( 2.0, -10.0 * t ) + 2.0 );
-		}
+		double t = time * 2.0 - 1.0;
+		return 0.5 * ( -pow( 2.0, -10.0 * t ) + 2.0 );
 	}
 
 	/**
@@ -1015,11 +1000,8 @@ public class Alpha
 			double t = time * 2.0;
 			return -0.5 * ( sqrt( 1 - t * t ) - 1 );
 		}
-		else
-		{
-			double t = ( time - 1.0 ) * 2.0;
-			return 0.5 * ( sqrt( 1 - t * t ) + 1 );
-		}
+		double t = ( time - 1.0 ) * 2.0;
+		return 0.5 * ( sqrt( 1 - t * t ) + 1 );
 	}
 
 	/**
@@ -1101,11 +1083,8 @@ public class Alpha
 			double t = time * 2.0;
 			return 0.5 * ( t * t * ( ( ( overshoot *= ( 1.525 ) ) + 1 ) * t - overshoot ) );
 		}
-		else
-		{
-			double t = ( time - 0.5 ) * 2.0;
-			return 0.5 * ( t * t * ( ( ( overshoot *= ( 1.525 ) ) + 1 ) * t + overshoot ) + 2 );
-		}
+		double t = ( time - 0.5 ) * 2.0;
+		return 0.5 * ( t * t * ( ( ( overshoot *= ( 1.525 ) ) + 1 ) * t + overshoot ) + 2 );
 	}
 
 	/**
@@ -1133,21 +1112,18 @@ public class Alpha
 		{
 			return ( 7.5625 * time * time );
 		}
-		else if ( time < ( 2 / 2.75 ) )
+		if ( time < ( 2 / 2.75 ) )
 		{
 			double x = time - ( 1.5 / 2.75 );
 			return ( 7.5625 * x * x + 0.75 );
 		}
-		else if ( time < ( 2.5 / 2.75 ) )
+		if ( time < ( 2.5 / 2.75 ) )
 		{
 			double x = time - ( 2.25 / 2.75 );
 			return ( 7.5625 * x * x + 0.9375 );
 		}
-		else
-		{
-			double x = time - ( 2.625 / 2.75 );
-			return ( 7.5625 * x * x + 0.984375 );
-		}
+		double x = time - ( 2.625 / 2.75 );
+		return ( 7.5625 * x * x + 0.984375 );
 	}
 
 	/**
@@ -1163,10 +1139,7 @@ public class Alpha
 		{
 			return 0.5 * bounceInFunction( time * 2 );
 		}
-		else
-		{
-			return 0.5 + 0.5 * bounceOutFunction( ( time - 0.5 ) * 2 );
-		}
+		return 0.5 + 0.5 * bounceOutFunction( ( time - 0.5 ) * 2 );
 	}
 
 	/**
@@ -1182,27 +1155,24 @@ public class Alpha
 		{
 			return 0.0;
 		}
-		else if ( time == 1.0 )
+		if ( time == 1.0 )
 		{
 			return 1.0;
 		}
+		double amplitude = 0;
+		double period = 0.3;
+		double scale;
+		if ( ( amplitude == 0.0 ) || ( amplitude < 1.0 ) )
+		{
+			amplitude = 1.0;
+			scale = period / 4;
+		}
 		else
 		{
-			double amplitude = 0;
-			double period = 0.3;
-			double scale;
-			if ( ( amplitude == 0.0 ) || ( amplitude < 1.0 ) )
-			{
-				amplitude = 1.0;
-				scale = period / 4;
-			}
-			else
-			{
-				scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
-			}
-
-			return -( amplitude * pow( 2, 10 * ( time - 1.0 ) ) * sin( ( time - 1.0 - scale ) * Math.PI / 2 / period ) );
+			scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
 		}
+
+		return -( amplitude * pow( 2, 10 * ( time - 1.0 ) ) * sin( ( time - 1.0 - scale ) * Math.PI / 2 / period ) );
 	}
 
 	/**
@@ -1219,27 +1189,24 @@ public class Alpha
 		{
 			return 0.0;
 		}
-		else if ( time == 1 )
+		if ( time == 1 )
 		{
 			return 1.0;
 		}
+		double amplitude = 0.0;
+		double scale;
+		double period = 0.3;
+		if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
+		{
+			amplitude = 1.0;
+			scale = period / 4;
+		}
 		else
 		{
-			double amplitude = 0.0;
-			double scale;
-			double period = 0.3;
-			if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
-			{
-				amplitude = 1.0;
-				scale = period / 4;
-			}
-			else
-			{
-				scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
-			}
-
-			return 1.0 + amplitude * pow( 2, -10 * time ) * sin( ( time - scale ) * Math.PI / 2 / period );
+			scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
 		}
+
+		return 1.0 + amplitude * pow( 2, -10 * time ) * sin( ( time - scale ) * Math.PI / 2 / period );
 	}
 
 	/**
@@ -1255,34 +1222,28 @@ public class Alpha
 		{
 			return 0.0;
 		}
-		else if ( time >= 1.0 )
+		if ( time >= 1.0 )
 		{
 			return 1.0;
 		}
+		double amplitude = 0;
+		double period = ( 0.3 * 1.5 );
+		double scale;
+		if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
+		{
+			amplitude = 1.0;
+			scale = period / 4;
+		}
 		else
 		{
-			double amplitude = 0;
-			double period = ( 0.3 * 1.5 );
-			double scale;
-			if ( ( amplitude == 0.0 ) || amplitude < 1.0 )
-			{
-				amplitude = 1.0;
-				scale = period / 4;
-			}
-			else
-			{
-				scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
-			}
-
-			double t = time * 2.0 - 1.0;
-			if ( time < 0.5 )
-			{
-				return -0.5 * ( amplitude * pow( 2.0, 10.0 * t ) * sin( ( t - scale ) * Math.PI / 2 / period ) );
-			}
-			else
-			{
-				return 1.0 + amplitude * pow( 2.0, -10.0 * t ) * sin( ( t - scale ) * Math.PI / 2 / period ) * 0.5;
-			}
+			scale = period / ( Math.PI / 2 ) * asin( 1.0 / amplitude );
 		}
+
+		double t = time * 2.0 - 1.0;
+		if ( time < 0.5 )
+		{
+			return -0.5 * ( amplitude * pow( 2.0, 10.0 * t ) * sin( ( t - scale ) * Math.PI / 2 / period ) );
+		}
+		return 1.0 + amplitude * pow( 2.0, -10.0 * t ) * sin( ( t - scale ) * Math.PI / 2 / period ) * 0.5;
 	}
 }

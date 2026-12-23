@@ -80,16 +80,10 @@ class Geom
 			{
 				return ( vy - uy ) + ( uy - wy ) * ( gapL / ( gapL + gapR ) );
 			}
-			else
-			{
-				return ( vy - wy ) + ( wy - uy ) * ( gapR / ( gapL + gapR ) );
-			}
+			return ( vy - wy ) + ( wy - uy ) * ( gapR / ( gapL + gapR ) );
 		}
-		else
-		{
-			/* vertical line */
-			return 0;
-		}
+		/* vertical line */
+		return 0;
 	}
 
 	static double edgeSign( Vertex u, Vertex v, Vertex w )
@@ -134,10 +128,7 @@ class Geom
 			{
 				return ( v.location.getX() - u.location.getX() ) + ( u.location.getX() - w.location.getX() ) * ( gapL / ( gapL + gapR ) );
 			}
-			else
-			{
-				return ( v.location.getX() - w.location.getX() ) + ( w.location.getX() - u.location.getX() ) * ( gapR / ( gapL + gapR ) );
-			}
+			return ( v.location.getX() - w.location.getX() ) + ( w.location.getX() - u.location.getX() ) * ( gapR / ( gapL + gapR ) );
 		}
 
 		/* vertical line */
@@ -183,12 +174,10 @@ class Geom
 		if (a <= b) {
 			if (b == 0) {
 				return (x + y) / 2.0;
-			} else {
-				return (x + (y - x) * (a / (a + b)));
-			}
-		} else {
-			return (y + (x - y) * (b / (a + b)));
-		}
+			} 
+			return (x + (y - x) * (a / (a + b)));
+		} 
+		return (y + (x - y) * (b / (a + b)));
 	}
 
 	/**

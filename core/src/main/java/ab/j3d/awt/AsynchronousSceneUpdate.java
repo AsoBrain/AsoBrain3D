@@ -181,16 +181,13 @@ public class AsynchronousSceneUpdate
 						{
 							break;
 						}
-						else
+						try
 						{
-							try
-							{
-								Thread.sleep( 10L );
-							}
-							catch ( InterruptedException e )
-							{
-								// Ignore.
-							}
+							Thread.sleep( 10L );
+						}
+						catch ( InterruptedException e )
+						{
+							// Ignore.
 						}
 					}
 					else
