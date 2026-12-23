@@ -236,6 +236,6 @@
 		</profile>
 	</profiles>
 	<properties>
-		<jogamp.version>2.4.0</jogamp.version>
+		<jogamp.version>2.6.0</jogamp.version>
 	</properties>
 </project>
