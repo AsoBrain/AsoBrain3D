@@ -70,13 +70,16 @@ class CameraChunk
 	{
 		switch ( chunkType )
 		{
-			case CAMERA_RANGES:
+			case CAMERA_RANGES ->
+			{
 				near = readFloat( in );
 				far = readFloat( in );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

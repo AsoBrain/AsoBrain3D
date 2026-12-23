@@ -65,12 +65,12 @@ class DistanceQueueChunk
 	{
 		switch ( chunkType )
 		{
-			case DQUEUE_BACKGRND :
-				activeDistanceQueue = true;
-				break;
-
-			default : // Ignore unknown chunks
+			case DQUEUE_BACKGRND -> activeDistanceQueue = true;
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

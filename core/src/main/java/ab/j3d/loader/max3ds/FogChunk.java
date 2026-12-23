@@ -69,16 +69,9 @@ class FogChunk
 	{
 		switch ( chunkType )
 		{
-			case COLOR_FLOAT :
-				background = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case FOG_BACKGROUND :
-				useBackGround = true;
-				break;
-
-			default:
-				skipFully( in, remainingChunkBytes );
+			case COLOR_FLOAT -> background = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			case FOG_BACKGROUND -> useBackGround = true;
+			default -> skipFully( in, remainingChunkBytes );
 		}
 	}
 }

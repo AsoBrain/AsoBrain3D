@@ -132,9 +132,18 @@ public class FaceList
 		{
 			switch( index )
 			{
-				case 1 : return v1;
-				case 2 : return v2;
-				case 3 : return v3;
+				case 1 ->
+				{
+					return v1;
+				}
+				case 2 ->
+				{
+					return v2;
+				}
+				case 3 ->
+				{
+					return v3;
+				}
 			}
 			throw new RuntimeException( "Face always has 3 vertices (index 1..3)" );
 		}

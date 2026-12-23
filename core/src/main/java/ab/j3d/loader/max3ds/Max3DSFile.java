@@ -266,20 +266,17 @@ public class Max3DSFile
 	{
 		switch ( chunkType )
 		{
-			case TDS_VERSION :
+			case TDS_VERSION ->
+			{
 				/*int version =*/readInt( in );
-				break;
-
-			case EDIT_3DS :
-				editableObject = new EditableObjectChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case KEYFRAMES :
-				keyframes = new KeyFramesChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			case EDIT_3DS -> editableObject = new EditableObjectChunk( in, chunkType, remainingChunkBytes );
+			case KEYFRAMES -> keyframes = new KeyFramesChunk( in, chunkType, remainingChunkBytes );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

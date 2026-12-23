@@ -56,36 +56,18 @@ class TriangleMeshChunk
 	{
 		switch ( chunkType )
 		{
-			case VERTEX_LIST:
-				readVertexCoordinates( in );
-				break;
-
-			case TEXT_COORDS:
-				readTextureCoordinates( in );
-				break;
-
-			case COORD_SYS:
-				readCoordinateSystem( in );
-				break;
-
-			case FACES_ARRAY:
-				faces = new FacesChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case VERTEX_OPTIONS:
-				readOptions( in );
-				break;
-
-			case MESH_COLOR:
-				color = readByte( in );
-				break;
-
-			case MESH_TEXTURE_INFO:
-				readMeshTextureInfo( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case VERTEX_LIST -> readVertexCoordinates( in );
+			case TEXT_COORDS -> readTextureCoordinates( in );
+			case COORD_SYS -> readCoordinateSystem( in );
+			case FACES_ARRAY -> faces = new FacesChunk( in, chunkType, remainingChunkBytes );
+			case VERTEX_OPTIONS -> readOptions( in );
+			case MESH_COLOR -> color = readByte( in );
+			case MESH_TEXTURE_INFO -> readMeshTextureInfo( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 

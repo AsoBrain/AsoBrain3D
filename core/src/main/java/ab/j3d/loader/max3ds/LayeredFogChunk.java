@@ -66,12 +66,12 @@ class LayeredFogChunk
 	{
 		switch ( chunkType )
 		{
-			case COLOR_FLOAT:
-				fogColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
-				break;
-
-			default : // Ignore unknown chunks
+			case COLOR_FLOAT -> fogColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

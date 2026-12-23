@@ -348,35 +348,36 @@ public class FirstPersonCameraControl
 
 			switch ( keyCode )
 			{
-				case KeyEvent.VK_LEFT :
+				case KeyEvent.VK_LEFT ->
+				{
 					moveSteps( from, to, getScene2View(), -1.0,  0.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_RIGHT :
+				}
+				case KeyEvent.VK_RIGHT ->
+				{
 					moveSteps( from, to, getScene2View(),  1.0,  0.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_UP :
+				}
+				case KeyEvent.VK_UP ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  1.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_DOWN :
+				}
+				case KeyEvent.VK_DOWN ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0, -1.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_PAGE_DOWN :
+				}
+				case KeyEvent.VK_PAGE_DOWN ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  0.0, -0.5 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_PAGE_UP :
+				}
+				case KeyEvent.VK_PAGE_UP ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  0.0,  0.5 );
 					result = null;
-					break;
+				}
 			}
 		}
 

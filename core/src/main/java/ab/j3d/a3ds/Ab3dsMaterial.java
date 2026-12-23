@@ -279,30 +279,34 @@ public class Ab3dsMaterial
 		{
 			switch ( id )
 			{
-				case MAT_NAME			: name = is.readString(); 				break;
-				case MAT_AMBIENT		: ambient = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_DIFFUSE		: diffuse = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_SPECULAR		: specular = readColor( is, size - HEADER_SIZE ); break;
-				case MAT_SHININESS  	: shininess = readDoubleByte( is );	break;
-				case MAT_SHINSTRENGTH  	: shinstrength = readDoubleByte( is );	break;
-				case MAT_TRANSPARENCY  	: transparency = readDoubleByte( is );	break;
-				case MAT_TRANSFALLOFF  	: transfalloff = readDoubleByte( is );	break;
-				case MAT_REFLECTBLUR   	: reflectblur = readDoubleByte( is );	break;
-				case MAT_TWO_SIDED      : twoSided = true; is.skip( size - HEADER_SIZE ); break;
-				case MAT_TYPE			: type = is.readInt();					break;
-				case MAT_ILLUMINATION	: selfilum = readDoubleByte( is );		break;
-				case MAT_WIRETHICKNESS	: wireThickness = is.readFloat();		break;
-
-				case MAT_TEXT1_MAP		: texture1Map = readMap( is , id ); 	break;
-				case MAT_TEXT2_MAP		: texture2Map = readMap( is , id ); 	break;
-				case MAT_OPACITY_MAP	: opacityMap = readMap( is , id ); 	break;
-				case MAT_BUMP_MAP		: bumpMap = readMap( is , id ); 		break;
-				case MAT_SPECULAR_MAP	: specularMap = readMap( is , id ); 	break;
-				case MAT_SHINI_MAP		: shininessMap = readMap( is , id ); 	break;
-				case MAT_ILLUM_MAP		: illuminationMap = readMap( is , id );break;
-				case MAT_REFLECT_MAP	: reflectionMap = readMap( is , id );	break;
-
-				default 				: is.skip( size - HEADER_SIZE );		// skip unknown chunks.
+				case MAT_NAME -> name = is.readString();
+				case MAT_AMBIENT -> ambient = readColor( is, size - HEADER_SIZE );
+				case MAT_DIFFUSE -> diffuse = readColor( is, size - HEADER_SIZE );
+				case MAT_SPECULAR -> specular = readColor( is, size - HEADER_SIZE );
+				case MAT_SHININESS -> shininess = readDoubleByte( is );
+				case MAT_SHINSTRENGTH -> shinstrength = readDoubleByte( is );
+				case MAT_TRANSPARENCY -> transparency = readDoubleByte( is );
+				case MAT_TRANSFALLOFF -> transfalloff = readDoubleByte( is );
+				case MAT_REFLECTBLUR -> reflectblur = readDoubleByte( is );
+				case MAT_TWO_SIDED ->
+				{
+					twoSided = true; is.skip( size - HEADER_SIZE );
+				}
+				case MAT_TYPE -> type = is.readInt();
+				case MAT_ILLUMINATION -> selfilum = readDoubleByte( is );
+				case MAT_WIRETHICKNESS -> wireThickness = is.readFloat();
+				case MAT_TEXT1_MAP -> texture1Map = readMap( is , id );
+				case MAT_TEXT2_MAP -> texture2Map = readMap( is , id );
+				case MAT_OPACITY_MAP -> opacityMap = readMap( is , id );
+				case MAT_BUMP_MAP -> bumpMap = readMap( is , id );
+				case MAT_SPECULAR_MAP -> specularMap = readMap( is , id );
+				case MAT_SHINI_MAP -> shininessMap = readMap( is , id );
+				case MAT_ILLUM_MAP -> illuminationMap = readMap( is , id );
+				case MAT_REFLECT_MAP -> reflectionMap = readMap( is , id );
+				default ->
+				{
+					is.skip( size - HEADER_SIZE );		// skip unknown chunks.
+				}
 			}
 
 			if ( is.getPointer() < chunkEnd )

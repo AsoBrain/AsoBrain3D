@@ -124,18 +124,15 @@ public abstract class SubPlaneBorderControl
 
 		switch ( getManipulationMode() )
 		{
-			case TOP_LEFT     : result = ( endX < maxX ) && ( endY > 0.0  ) ? new Rectangle2D.Double( endX, 0.0,  maxX - endX, endY        ) : null; break;
-			case TOP          : result =                    ( endY > 0.0  ) ? new Rectangle2D.Double( 0.0,  0.0,  maxX,        endY        ) : null; break;
-			case TOP_RIGHT    : result = ( endX > 0.0  ) && ( endY > 0.0  ) ? new Rectangle2D.Double( 0.0,  0.0,  endX,        endY        ) : null; break;
-			case LEFT         : result = ( endX < maxX )                    ? new Rectangle2D.Double( endX, 0.0,  maxX - endX, maxY        ) : null; break;
-			case RIGHT        : result = ( endX > 0.0  )                    ? new Rectangle2D.Double( 0.0,  0.0,  endX,        maxY        ) : null; break;
-			case BOTTOM_LEFT  : result = ( endX < maxX ) && ( endY < maxY ) ? new Rectangle2D.Double( endX, endY, maxX - endX, maxY - endY ) : null; break;
-			case BOTTOM       : result =                    ( endY < maxY ) ? new Rectangle2D.Double( 0.0,  endY, maxX,        maxY - endY ) : null; break;
-			case BOTTOM_RIGHT : result = ( endX > 0.0  ) && ( endY < maxY ) ? new Rectangle2D.Double( 0.0,  endY, endX,        maxY - endY ) : null; break;
-
-			default :
-			case NONE :
-				result = null;
+			case TOP_LEFT -> result = ( endX < maxX ) && ( endY > 0.0  ) ? new Rectangle2D.Double( endX, 0.0,  maxX - endX, endY        ) : null;
+			case TOP -> result =                    ( endY > 0.0  ) ? new Rectangle2D.Double( 0.0,  0.0,  maxX,        endY        ) : null;
+			case TOP_RIGHT -> result = ( endX > 0.0  ) && ( endY > 0.0  ) ? new Rectangle2D.Double( 0.0,  0.0,  endX,        endY        ) : null;
+			case LEFT -> result = ( endX < maxX )                    ? new Rectangle2D.Double( endX, 0.0,  maxX - endX, maxY        ) : null;
+			case RIGHT -> result = ( endX > 0.0  )                    ? new Rectangle2D.Double( 0.0,  0.0,  endX,        maxY        ) : null;
+			case BOTTOM_LEFT -> result = ( endX < maxX ) && ( endY < maxY ) ? new Rectangle2D.Double( endX, endY, maxX - endX, maxY - endY ) : null;
+			case BOTTOM -> result =                    ( endY < maxY ) ? new Rectangle2D.Double( 0.0,  endY, maxX,        maxY - endY ) : null;
+			case BOTTOM_RIGHT -> result = ( endX > 0.0  ) && ( endY < maxY ) ? new Rectangle2D.Double( 0.0,  endY, endX,        maxY - endY ) : null;
+			default -> result = null;
 		}
 
 		return result;

@@ -121,24 +121,17 @@ public class Framebuffer
 		int status = gl.glCheckFramebufferStatus( GL.GL_FRAMEBUFFER );
 		switch ( status )
 		{
-			case GL.GL_FRAMEBUFFER_COMPLETE:
-				break;
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT:
-				throw new GLException( "Framebuffer incomplete: attachment" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT:
-				throw new GLException( "Framebuffer incomplete: missing attachment" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS:
-				throw new GLException( "Framebuffer incomplete: dimensions" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_FORMATS:
-				throw new GLException( "Framebuffer incomplete: formats" );
-			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER:
-				throw new GLException( "Framebuffer incomplete: draw buffer" );
-			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER:
-				throw new GLException( "Framebuffer incomplete: read buffer" );
-			case GL.GL_FRAMEBUFFER_UNSUPPORTED:
-				throw new GLException( "Framebuffer unsupported" );
-			default:
-				throw new GLException( "Unknown framebuffer status: " + status );
+			case GL.GL_FRAMEBUFFER_COMPLETE ->
+			{
+			}
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT -> throw new GLException( "Framebuffer incomplete: attachment" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT -> throw new GLException( "Framebuffer incomplete: missing attachment" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS -> throw new GLException( "Framebuffer incomplete: dimensions" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_FORMATS -> throw new GLException( "Framebuffer incomplete: formats" );
+			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER -> throw new GLException( "Framebuffer incomplete: draw buffer" );
+			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER -> throw new GLException( "Framebuffer incomplete: read buffer" );
+			case GL.GL_FRAMEBUFFER_UNSUPPORTED -> throw new GLException( "Framebuffer unsupported" );
+			default -> throw new GLException( "Unknown framebuffer status: " + status );
 		}
 	}
 

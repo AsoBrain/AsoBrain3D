@@ -87,7 +87,8 @@ public class ShapeTools
 
 			switch ( segmentType )
 			{
-				case PathIterator.SEG_MOVETO:
+				case PathIterator.SEG_MOVETO ->
+				{
 				{
 					if ( keepOpenPaths )
 					{
@@ -108,10 +109,11 @@ public class ShapeTools
 
 					points.clear();
 					points.add( new Contour.Point( moveX, moveY ) );
-					break;
-				}
 
-				case PathIterator.SEG_LINETO:
+				}
+				}
+				case PathIterator.SEG_LINETO ->
+				{
 				{
 					int pointIndex = points.size();
 					if ( pointIndex == 0 )
@@ -140,10 +142,11 @@ public class ShapeTools
 							totalAngle += angle;
 						}
 					}
-					break;
-				}
 
-				case PathIterator.SEG_CLOSE:
+				}
+				}
+				case PathIterator.SEG_CLOSE ->
+				{
 					int pointCount = points.size();
 					if ( pointCount > 2 )
 					{
@@ -204,10 +207,8 @@ public class ShapeTools
 
 						points.clear();
 					}
-					break;
-
-				default:
-					throw new AssertionError( segmentType + "?" );
+				}
+				default -> throw new AssertionError( segmentType + "?" );
 			}
 		}
 
@@ -301,9 +302,7 @@ public class ShapeTools
 			{
 				switch ( i.currentSegment( coords ) )
 				{
-					case PathIterator.SEG_CUBICTO:
-					case PathIterator.SEG_QUADTO:
-						result = true;
+					case PathIterator.SEG_CUBICTO, PathIterator.SEG_QUADTO -> result = true;
 				}
 			}
 		}
@@ -344,16 +343,9 @@ public class ShapeTools
 
 		switch ( pathIterator.getWindingRule() )
 		{
-			case PathIterator.WIND_EVEN_ODD:
-				windingRule = Mesh.WindingRule.ODD;
-				break;
-
-			case PathIterator.WIND_NON_ZERO:
-				windingRule = Mesh.WindingRule.NONZERO;
-				break;
-
-			default:
-				throw new AssertionError( "Illegal winding rule: " + pathIterator.getWindingRule() );
+			case PathIterator.WIND_EVEN_ODD -> windingRule = Mesh.WindingRule.ODD;
+			case PathIterator.WIND_NON_ZERO -> windingRule = Mesh.WindingRule.NONZERO;
+			default -> throw new AssertionError( "Illegal winding rule: " + pathIterator.getWindingRule() );
 		}
 
 		var result = new Mesh( windingRule );
@@ -380,7 +372,8 @@ public class ShapeTools
 		{
 			switch ( pathIterator.currentSegment( coords ) )
 			{
-				case PathIterator.SEG_MOVETO:
+				case PathIterator.SEG_MOVETO ->
+				{
 				{
 					curX = coords[ 0 ];
 					curY = coords[ 1 ];
@@ -388,10 +381,11 @@ public class ShapeTools
 					points.clear();
 					points.add( curX );
 					points.add( curY );
-					break;
-				}
 
-				case PathIterator.SEG_LINETO:
+				}
+				}
+				case PathIterator.SEG_LINETO ->
+				{
 				{
 					double x = coords[ 0 ];
 					double y = coords[ 1 ];
@@ -402,10 +396,11 @@ public class ShapeTools
 						curX = x;
 						curY = y;
 					}
-					break;
-				}
 
-				case PathIterator.SEG_CLOSE:
+				}
+				}
+				case PathIterator.SEG_CLOSE ->
+				{
 				{
 //					System.out.println( "SEG_CLOSE" );
 					if ( points.size() > 4 )
@@ -461,9 +456,9 @@ public class ShapeTools
 					points.clear();
 					curX = 0.0;
 					curY = 0.0;
-					break;
-				}
 
+				}
+				}
 			}
 		}
 	}
@@ -906,27 +901,25 @@ public class ShapeTools
 
 				switch ( pathIterator.currentSegment( coords ) )
 				{
-					case PathIterator.SEG_LINETO:
+					case PathIterator.SEG_LINETO ->
+					{
 						sb.append( "LINE[" );
 						sb.append( df.format( coords[ 0 ] ) );
 						sb.append( ',' );
 						sb.append( df.format( coords[ 1 ] ) );
 						sb.append( ']' );
-						break;
-
-					case PathIterator.SEG_MOVETO:
+					}
+					case PathIterator.SEG_MOVETO ->
+					{
 						sb.append( "START[" );
 						sb.append( df.format( coords[ 0 ] ) );
 						sb.append( ',' );
 						sb.append( df.format( coords[ 1 ] ) );
 						sb.append( ']' );
-						break;
-
-					case PathIterator.SEG_CLOSE:
-						sb.append( "CLOSE" );
-						break;
-
-					case PathIterator.SEG_QUADTO:
+					}
+					case PathIterator.SEG_CLOSE -> sb.append( "CLOSE" );
+					case PathIterator.SEG_QUADTO ->
+					{
 						sb.append( "QUAD[" );
 						sb.append( df.format( coords[ 2 ] ) );
 						sb.append( ',' );
@@ -936,9 +929,9 @@ public class ShapeTools
 						sb.append( ',' );
 						sb.append( df.format( coords[ 1 ] ) );
 						sb.append( "])" );
-						break;
-
-					case PathIterator.SEG_CUBICTO:
+					}
+					case PathIterator.SEG_CUBICTO ->
+					{
 						sb.append( "CUBIC[" );
 						sb.append( df.format( coords[ 4 ] ) );
 						sb.append( ',' );
@@ -952,10 +945,8 @@ public class ShapeTools
 						sb.append( ',' );
 						sb.append( df.format( coords[ 3 ] ) );
 						sb.append( "])" );
-						break;
-
-					default:
-						sb.append( "unknown segment" );
+					}
+					default -> sb.append( "unknown segment" );
 				}
 			}
 

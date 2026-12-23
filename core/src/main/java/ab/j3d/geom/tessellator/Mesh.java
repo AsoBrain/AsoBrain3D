@@ -106,28 +106,12 @@ public class Mesh
 
 			switch ( this )
 			{
-				case ODD:
-					result = ( ( windingNumber & 1 ) != 0 );
-					break;
-
-				case NONZERO:
-					result = ( windingNumber != 0 );
-					break;
-
-				case POSITIVE:
-					result = ( windingNumber > 0 );
-					break;
-
-				case NEGATIVE:
-					result = ( windingNumber < 0 );
-					break;
-
-				case ABS_GEQ_TWO:
-					result = ( windingNumber >= 2 ) || ( windingNumber <= -2 );
-					break;
-
-				default:
-					throw new AssertionError( this );
+				case ODD -> result = ( ( windingNumber & 1 ) != 0 );
+				case NONZERO -> result = ( windingNumber != 0 );
+				case POSITIVE -> result = ( windingNumber > 0 );
+				case NEGATIVE -> result = ( windingNumber < 0 );
+				case ABS_GEQ_TWO -> result = ( windingNumber >= 2 ) || ( windingNumber <= -2 );
+				default -> throw new AssertionError( this );
 			}
 
 			return result;

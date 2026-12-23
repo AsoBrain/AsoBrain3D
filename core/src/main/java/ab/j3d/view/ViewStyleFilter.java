@@ -49,7 +49,8 @@ public class ViewStyleFilter
 
 		switch ( renderingPolicy )
 		{
-			case SCHEMATIC:
+			case SCHEMATIC ->
+			{
 				result = new RenderStyle();
 				result.setMaterialEnabled( false );
 				result.setMaterialLightingEnabled( false );
@@ -58,30 +59,25 @@ public class ViewStyleFilter
 				result.setFillLightingEnabled( false );
 				result.setStrokeEnabled( true );
 				result.setStrokeColor( new Color4f( 0.0f, 0.0f, 0.0f ) );
-				break;
-
-			case SKETCH:
+			}
+			case SKETCH ->
+			{
 				result = new RenderStyle();
 				result.setMaterialEnabled( true );
 				result.setStrokeEnabled( true );
 				result.setStrokeColor( new Color4f( 0.0f, 0.0f, 0.0f ) );
 				result.setStrokeWidth( 2.0f );
-				break;
-
-			case SOLID:
-				result = new RenderStyle();
-				break;
-
-			case WIREFRAME:
+			}
+			case SOLID -> result = new RenderStyle();
+			case WIREFRAME ->
+			{
 				result = new RenderStyle();
 				result.setMaterialEnabled( false );
 				result.setStrokeEnabled( true );
 				result.setStrokeColor( new Color4f( 0.0f, 0.0f, 0.0f ) );
 				result.setBackfaceCullingEnabled( false );
-				break;
-
-			default :
-				throw new AssertionError();
+			}
+			default -> throw new AssertionError();
 		}
 
 		return result;

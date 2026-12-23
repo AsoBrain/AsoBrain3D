@@ -284,19 +284,22 @@ public class YafaRayWriter
 		writer.attribute( null, "name", integratorName );
 		switch ( 2 )
 		{
-			case 0:
+			case 0 ->
+			{
 			{
 				writeValue( "type", "directlighting" );
-				break;
-			}
 
-			case 1:
+			}
+			}
+			case 1 ->
+			{
 			{
 				writeValue( "type", "pathtracing" );
-				break;
-			}
 
-			case 2:
+			}
+			}
+			case 2 ->
+			{
 			{
 				writeValue( "type", "photonmapping" );
 //				writeInteger( "search", 160 );
@@ -305,7 +308,8 @@ public class YafaRayWriter
 				writeInteger( "fg_samples", 64 );
 				writeBoolean( "use_background", false );
 //				writeBoolean( "show_map", true );
-				break;
+
+			}
 			}
 		}
 		writer.endTag( null, "integrator" );

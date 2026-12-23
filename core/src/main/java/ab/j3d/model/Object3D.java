@@ -266,16 +266,9 @@ extends Node3D
 					Tessellation tessellation = face.getTessellation();
 					switch ( outlines.size() )
 					{
-						case 0:
-							face.setTessellation( new Tessellation( Collections.<int[]>emptyList(), tessellation.getPrimitives() ) );
-							break;
-
-						case 1:
-							face.setTessellation( new Tessellation( Collections.singletonList( outlines.getFirst() ), tessellation.getPrimitives() ) );
-							break;
-
-						default:
-							face.setTessellation( new Tessellation( new ArrayList<int[]>( outlines ), tessellation.getPrimitives() ) );
+						case 0 -> face.setTessellation( new Tessellation( Collections.<int[]>emptyList(), tessellation.getPrimitives() ) );
+						case 1 -> face.setTessellation( new Tessellation( Collections.singletonList( outlines.getFirst() ), tessellation.getPrimitives() ) );
+						default -> face.setTessellation( new Tessellation( new ArrayList<int[]>( outlines ), tessellation.getPrimitives() ) );
 					}
 				}
 			}

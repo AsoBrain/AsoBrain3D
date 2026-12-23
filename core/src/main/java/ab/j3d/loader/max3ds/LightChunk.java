@@ -69,32 +69,17 @@ class LightChunk
 	{
 		switch ( chunkType )
 		{
-			case COLOR_FLOAT:
-				lightColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
-				break;
-
-			case LIGHT_OUT_RANGE:
-				outerRange = readFloat( in );
-				break;
-
-			case LIGHT_IN_RANGE:
-				innerRange = readFloat( in );
-				break;
-
-			case LIGHT_MULTIPLIER:
-				multiplier = readFloat( in );
-				break;
-
-			case LIGHT_SPOTLIGHT:
-				spotLightChunk = new SpotLightChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case LIGHT_ATTENU_ON:
-				attenuateOn = true;
-				break;
-
-			default : // Ignore unknown chunks
+			case COLOR_FLOAT -> lightColor = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
+			case LIGHT_OUT_RANGE -> outerRange = readFloat( in );
+			case LIGHT_IN_RANGE -> innerRange = readFloat( in );
+			case LIGHT_MULTIPLIER -> multiplier = readFloat( in );
+			case LIGHT_SPOTLIGHT -> spotLightChunk = new SpotLightChunk( in, chunkType, remainingChunkBytes );
+			case LIGHT_ATTENU_ON -> attenuateOn = true;
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

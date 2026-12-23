@@ -67,41 +67,33 @@ class KeyFramesChunk
 	{
 		switch ( chunkType )
 		{
-			case KEY_HEADER :
+			case KEY_HEADER ->
+			{
 				readShort( in ); /* revision */
 				readCString( in ); /* filename */
 				animationLen = readInt( in );
-				break;
-
-			case KEY_SEGMENT :
+			}
+			case KEY_SEGMENT ->
+			{
 				begin = readInt( in );
 				end = readInt( in );
-				break;
-
-			case KEY_CURTIME :
+			}
+			case KEY_CURTIME ->
+			{
 				readInt( in ); /* current frame */
-				break;
-
-			case KEY_OBJECT :
+			}
+			case KEY_OBJECT ->
+			{
 				var keyFrame = new KeyFrameChunk( in, chunkType, remainingChunkBytes );
 				objectKeyframes.put( keyFrame.name, keyFrame );
-				break;
-
-			case KEY_CAM_TARGET :
-			case KEY_CAMERA_OBJECT :
-				cameraKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
-				break;
-
-			case KEY_OMNI_LI_INFO :
-			case KEY_AMB_LI_INFO :
-			case KEY_SPOT_TARGET :
-			case KEY_SPOT_OBJECT :
-				lightKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
-				break;
-
-			case KEY_VIEWPORT :
-			default : // Ignore unknown chunks
+			}
+			case KEY_CAM_TARGET, KEY_CAMERA_OBJECT -> cameraKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
+			case KEY_OMNI_LI_INFO, KEY_AMB_LI_INFO, KEY_SPOT_TARGET, KEY_SPOT_OBJECT -> lightKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

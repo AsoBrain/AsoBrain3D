@@ -397,30 +397,35 @@ public class BSPTree
 			{
 				switch ( RenderQueue.compare( poly, partitionPlane ) )
 				{
-					case RenderQueue.COPLANAR:
+					case RenderQueue.COPLANAR ->
+					{
 					{
 						root.addPolygon( poly );
-						break;
-					}
 
-					case RenderQueue.BEHIND:
+					}
+					}
+					case RenderQueue.BEHIND ->
+					{
 					{
 						backList.add( poly );
-						break;
-					}
 
-					case RenderQueue.IN_FRONT:
+					}
+					}
+					case RenderQueue.IN_FRONT ->
+					{
 					{
 						frontList.add( poly );
-						break;
-					}
 
-					case RenderQueue.INTERSECTING:
+					}
+					}
+					case RenderQueue.INTERSECTING ->
+					{
 					{
 						RenderedPolygon[] splitted = renderQueue.clip( poly, partitionPlane );
 						backList.add( splitted[ 0 ] );
 						frontList.add( splitted[ 1 ] );
-						break;
+
+					}
 					}
 				}
 			}
@@ -514,27 +519,31 @@ public class BSPTree
 			{
 				switch ( RenderQueue.compare( partitionPlane, viewPoint ) )
 				{
-					case RenderQueue.IN_FRONT :
+					case RenderQueue.IN_FRONT ->
+					{
 					{
 						getSortedPolygons( viewPoint, back, result, backToFront );
 						result.addAll( polygons );
 						getSortedPolygons( viewPoint, front, result, backToFront );
-						break;
-					}
 
-					case RenderQueue.BEHIND :
+					}
+					}
+					case RenderQueue.BEHIND ->
+					{
 					{
 						getSortedPolygons( viewPoint, front, result, backToFront );
 						result.addAll( polygons );
 						getSortedPolygons( viewPoint, back, result, backToFront );
-						break;
-					}
 
-					case RenderQueue.COPLANAR :
+					}
+					}
+					case RenderQueue.COPLANAR ->
+					{
 					{
 						getSortedPolygons( viewPoint, back, result, backToFront );
 						getSortedPolygons( viewPoint, front, result, backToFront );
-						break;
+
+					}
 					}
 				}
 			}

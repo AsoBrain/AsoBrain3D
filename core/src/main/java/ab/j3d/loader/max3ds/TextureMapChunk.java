@@ -58,32 +58,17 @@ class TextureMapChunk
 	{
 		switch ( chunkType )
 		{
-			case MAT_TEXNAME:
-				name = readCString( in, remainingChunkBytes );
-				break;
-
-			case MAT_TEX_FLAGS:
-				flags = readUnsignedShort( in );
-				break;
-
-			case MAT_TEX_BLUR:
-				blur = readFloat( in );
-				break;
-
-			case MAT_TEX_BUMP_PER:
-				bumpPercentage = (float)readShort( in ) / 100.0f;
-				break;
-
-			case TEXTURE_V_SCALE:
-				vScale = readFloat( in );
-				break;
-
-			case TEXTURE_U_SCALE:
-				uScale = readFloat( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case MAT_TEXNAME -> name = readCString( in, remainingChunkBytes );
+			case MAT_TEX_FLAGS -> flags = readUnsignedShort( in );
+			case MAT_TEX_BLUR -> blur = readFloat( in );
+			case MAT_TEX_BUMP_PER -> bumpPercentage = (float)readShort( in ) / 100.0f;
+			case TEXTURE_V_SCALE -> vScale = readFloat( in );
+			case TEXTURE_U_SCALE -> uScale = readFloat( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

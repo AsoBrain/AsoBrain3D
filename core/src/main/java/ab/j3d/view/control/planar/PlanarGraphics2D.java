@@ -127,42 +127,33 @@ public class PlanarGraphics2D
 			{
 				switch ( pathIterator.currentSegment( coordinates ) )
 				{
-					case PathIterator.SEG_MOVETO :
-						{
+					case PathIterator.SEG_MOVETO ->
+					{
 							double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
 							imageShape.moveTo( p[ 0 ], p[ 1 ] );
 						}
-						break;
-
-					case PathIterator.SEG_LINETO :
-						{
+					case PathIterator.SEG_LINETO ->
+					{
 							double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
 							imageShape.lineTo( p[ 0 ], p[ 1 ] );
 						}
-						break;
-
-					case PathIterator.SEG_QUADTO :
-						{
+					case PathIterator.SEG_QUADTO ->
+					{
 							double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
 							double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
 							imageShape.quadTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
 						}
-						break;
-
-					case PathIterator.SEG_CUBICTO :
-						{
+					case PathIterator.SEG_CUBICTO ->
+					{
 							double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
 							double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
 							double[] p3 = plane2image( coordinates[ 4 ], coordinates[ 5 ] );
 							imageShape.curveTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ], p3[ 0 ], p3[ 1 ] );
 						}
-						break;
-
-					case PathIterator.SEG_CLOSE :
-						{
+					case PathIterator.SEG_CLOSE ->
+					{
 							imageShape.closePath();
 						}
-						break;
 				}
 
 				pathIterator.next();

@@ -77,16 +77,13 @@ class FacesChunk
 	{
 		switch ( chunkType )
 		{
-			case SMOOTH_GROUP:
-				readSmoothing( in );
-				break;
-
-			case MESH_MAT_GROUP:
-				readMeshMaterialGroup( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case SMOOTH_GROUP -> readSmoothing( in );
+			case MESH_MAT_GROUP -> readMeshMaterialGroup( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 

@@ -487,7 +487,8 @@ public class JOGLGraphics2D
 		{
 			switch ( pathIterator.currentSegment( coordinates ) )
 			{
-				case PathIterator.SEG_MOVETO :
+				case PathIterator.SEG_MOVETO ->
+				{
 					if ( started )
 					{
 						gl2.glEnd();
@@ -498,23 +499,23 @@ public class JOGLGraphics2D
 					startY = coordinates[ 1 ];
 					gl2.glVertex2d( normalize( startX ), normalize( startY ) );
 					started = true;
-					break;
-
-				case PathIterator.SEG_CLOSE :
+				}
+				case PathIterator.SEG_CLOSE ->
+				{
 					if ( started )
 					{
 						gl2.glVertex2d( normalize( startX ), normalize( startY ) );
 						gl2.glEnd();
 						started = false;
 					}
-					break;
-
-				case PathIterator.SEG_LINETO :
+				}
+				case PathIterator.SEG_LINETO ->
+				{
 					if ( started )
 					{
 						gl2.glVertex2d( normalize( coordinates[ 0 ] ), normalize( coordinates[ 1 ] ) );
 					}
-					break;
+				}
 			}
 
 			pathIterator.next();
@@ -569,7 +570,8 @@ public class JOGLGraphics2D
 			{
 				switch ( pathIterator.currentSegment( coordinates ) )
 				{
-					case PathIterator.SEG_MOVETO :
+					case PathIterator.SEG_MOVETO ->
+					{
 						if ( started )
 						{
 							gl2.glEnd();
@@ -580,23 +582,23 @@ public class JOGLGraphics2D
 						startY = coordinates[ 1 ];
 						gl2.glVertex2d( startX , startY );
 						started = true;
-						break;
-
-					case PathIterator.SEG_CLOSE :
+					}
+					case PathIterator.SEG_CLOSE ->
+					{
 						if ( started )
 						{
 							gl2.glVertex2d( startX , startY );
 							gl2.glEnd();
 							started = false;
 						}
-						break;
-
-					case PathIterator.SEG_LINETO :
+					}
+					case PathIterator.SEG_LINETO ->
+					{
 						if ( started )
 						{
 							gl2.glVertex2d( coordinates[ 0 ] , coordinates[ 1 ] );
 						}
-						break;
+					}
 				}
 
 				pathIterator.next();

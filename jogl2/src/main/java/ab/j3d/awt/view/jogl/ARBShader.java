@@ -69,16 +69,9 @@ implements Shader
 
 		switch ( shaderType )
 		{
-			case VERTEX:
-				shader = gl2.glCreateShaderObjectARB( GL2.GL_VERTEX_SHADER );
-				break;
-
-			case FRAGMENT:
-				shader = gl2.glCreateShaderObjectARB( GL2.GL_FRAGMENT_SHADER );
-				break;
-
-			default:
-				throw new IllegalArgumentException( "Unknown shader type: " + shaderType );
+			case VERTEX -> shader = gl2.glCreateShaderObjectARB( GL2.GL_VERTEX_SHADER );
+			case FRAGMENT -> shader = gl2.glCreateShaderObjectARB( GL2.GL_FRAGMENT_SHADER );
+			default -> throw new IllegalArgumentException( "Unknown shader type: " + shaderType );
 		}
 
 		this.shader = shader;

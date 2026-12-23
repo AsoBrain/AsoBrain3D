@@ -55,25 +55,16 @@ class ColorChunk
 //		System.out.println( "ColorChunk.processChildChunk( " + chunkType + " )" );
 		switch ( chunkType )
 		{
-			case COLOR_BYTE :
-				color = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
-				break;
-
-			case COLOR_FLOAT :
-				color = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case CLR_BYTE_GAMA :
-				gamaColor = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
-				break;
-
-			case CLR_FLOAT_GAMA :
-				gamaColor = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			default : // Ignore unknown chunks
+			case COLOR_BYTE -> color = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
+			case COLOR_FLOAT -> color = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			case CLR_BYTE_GAMA -> gamaColor = new Color4f( readUnsignedByte( in ), readUnsignedByte( in ), readUnsignedByte( in ) );
+			case CLR_FLOAT_GAMA -> gamaColor = new Color4f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			default ->
+			{
+				// Ignore unknown chunks
 				System.out.println( "Skipped unknown color chunk 0x" + Integer.toHexString( chunkType ) );
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 

@@ -95,12 +95,14 @@ public class TextureMap extends DataChunk
 		{
 			switch ( id )
 			{
-				case DOUBLE_BYTE		: amount = is.readInt();		break;
-				case MAP_PATH			: path = is.readString();		break;
-				case MAP_OPTIONS		: options = is.readInt();		break;
-				case MAP_BLUR			: blur = is.readFloat();		break;
-
-				default 				: is.skip( size - HEADER_SIZE );		// skip unknown chunks.
+				case DOUBLE_BYTE -> amount = is.readInt();
+				case MAP_PATH -> path = is.readString();
+				case MAP_OPTIONS -> options = is.readInt();
+				case MAP_BLUR -> blur = is.readFloat();
+				default ->
+				{
+					is.skip( size - HEADER_SIZE );		// skip unknown chunks.
+				}
 			}
 
 			if ( is.getPointer() < chunkEnd )

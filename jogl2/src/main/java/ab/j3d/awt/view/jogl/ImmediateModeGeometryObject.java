@@ -63,15 +63,9 @@ public class ImmediateModeGeometryObject
 	{
 		switch ( type )
 		{
-			case FACES:
-				drawFaces();
-				break;
-			case OUTLINES:
-				drawOutlines();
-				break;
-			case VERTICES:
-				drawVertices();
-				break;
+			case FACES -> drawFaces();
+			case OUTLINES -> drawOutlines();
+			case VERTICES -> drawVertices();
 		}
 	}
 

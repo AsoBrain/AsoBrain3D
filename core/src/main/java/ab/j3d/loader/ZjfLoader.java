@@ -234,23 +234,24 @@ public class ZjfLoader
 
 			switch ( state )
 			{
-				case READ_OPEN:
+				case READ_OPEN ->
+				{
 					if ( stream.ttype != (int)'{' )
 					{
 						return null;
 					}
 					state = nextState;
-					break;
-
-				case READ_CLOSE:
+				}
+				case READ_CLOSE ->
+				{
 					if ( stream.ttype != (int)'}' )
 					{
 						return null;
 					}
 					state = nextState;
-					break;
-
-				case START:
+				}
+				case START ->
+				{
 					if ( stream.ttype == TT_EOF )
 					{
 						continue;
@@ -272,9 +273,9 @@ public class ZjfLoader
 					currentPart = new Part();
 					state = READ_OPEN;
 					nextState = IN_STRUCT;
-					break;
-
-				case IN_STRUCT:
+				}
+				case IN_STRUCT ->
+				{
 					if ( ( stream.ttype == TT_WORD ) && "N".equals( stream.sval ) )
 					{
 						state = READ_OPEN;
@@ -294,9 +295,9 @@ public class ZjfLoader
 					{
 						state = START;
 					}
-					break;
-
-				case READ_MEMBER_MATRIX:
+				}
+				case READ_MEMBER_MATRIX ->
+				{
 				{
 					if ( stream.ttype != TT_WORD )
 					{
@@ -321,10 +322,11 @@ public class ZjfLoader
 					assembly.partList.add( Integer.valueOf( partNr ) );
 
 					state = READ_MEMBER;
-					break;
-				}
 
-				case READ_EXPLOSION_MATRIX:
+				}
+				}
+				case READ_EXPLOSION_MATRIX ->
+				{
 				{
 					if ( stream.ttype != TT_WORD )
 					{
@@ -348,14 +350,12 @@ public class ZjfLoader
 					assembly.explosionMatrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
 
 					state = READ_MEMBER;
-					break;
+
 				}
-
-				case READ_MEMBER:
-					state = IN_STRUCT;
-					break;
-
-				case IN_PART:
+				}
+				case READ_MEMBER -> state = IN_STRUCT;
+				case IN_PART ->
+				{
 					if ( ( stream.ttype == TT_WORD ) && ( "N".equals( stream.sval ) ) )
 					{
 						state = READ_OPEN;
@@ -420,14 +420,14 @@ public class ZjfLoader
 					{
 						state = READY_PART;
 					}
-					break;
-
-				case READY_PART:
+				}
+				case READY_PART ->
+				{
 					stream.pushBack();
 					state = 0;
-					break;
-
-				case READ_PART_POINT_LIST:
+				}
+				case READ_PART_POINT_LIST ->
+				{
 					stream.pushBack();
 					do
 					{
@@ -447,9 +447,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_LIST3:
+				}
+				case READ_PART_FACE_LIST3 ->
+				{
 					stream.pushBack();
 
 					do
@@ -488,9 +488,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_NORMAL_LIST:
+				}
+				case READ_PART_NORMAL_LIST ->
+				{
 					stream.pushBack();
 
 					do
@@ -511,9 +511,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_NORMAL_LIST3:
+				}
+				case READ_PART_FACE_NORMAL_LIST3 ->
+				{
 					stream.pushBack();
 
 					int i = 0;
@@ -548,9 +548,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_COLOR_LIST3:
+				}
+				case READ_PART_FACE_COLOR_LIST3 ->
+				{
 					stream.pushBack();
 
 					do
@@ -560,9 +560,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_COLS:
+				}
+				case READ_PART_COLS ->
+				{
 					stream.pushBack();
 
 					do
@@ -572,9 +572,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_HARD_POINTS:
+				}
+				case READ_HARD_POINTS ->
+				{
 					currentPart.hardPoints = new ArrayList<>();
 					stream.pushBack();
 
@@ -590,9 +590,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_SOFT_POINTS:
+				}
+				case READ_SOFT_POINTS ->
+				{
 					currentPart.softPoints = new ArrayList<>();
 					stream.pushBack();
 
@@ -608,9 +608,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_THREAD_DATA:
+				}
+				case READ_THREAD_DATA ->
+				{
 				{
 					List<Double> data = new ArrayList<>( 8 );
 					stream.pushBack();
@@ -640,10 +640,11 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-				}
 
-				case READ_PART_COL:
+				}
+				}
+				case READ_PART_COL ->
+				{
 					int a = 0;
 
 					if ( stream.ttype != TT_WORD )
@@ -685,9 +686,9 @@ public class ZjfLoader
 
 					currentPart.alpha = a;
 					nextState = IN_PART;
-					break;
-
-				case READ_PART_MID:
+				}
+				case READ_PART_MID ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -696,9 +697,9 @@ public class ZjfLoader
 					currentPart.mid = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_PART;
-					break;
-
-				case READ_PART_NAME:
+				}
+				case READ_PART_NAME ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -707,9 +708,9 @@ public class ZjfLoader
 					currentPart.name = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_PART;
-					break;
-
-				case READ_STRUCT_NAME:
+				}
+				case READ_STRUCT_NAME ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -718,9 +719,10 @@ public class ZjfLoader
 					currentPart.name = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_STRUCT;
-					break;
-
-				case END:
+				}
+				case END ->
+				{
+				}
 			}
 		}
 		while ( stream.ttype != TT_EOF );

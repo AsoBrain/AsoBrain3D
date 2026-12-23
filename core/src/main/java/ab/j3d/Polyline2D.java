@@ -801,15 +801,10 @@ public class Polyline2D
 		{
 			switch ( getType() )
 			{
-				case VOID:
-					result = null;
-					break;
-
-				case POINT:
-					result = other.contains( getPoint( 0 ) ) ? this : null;
-					break;
-
-				case LINE:
+				case VOID -> result = null;
+				case POINT -> result = other.contains( getPoint( 0 ) ) ? this : null;
+				case LINE ->
+				{
 					switch ( other.getType() )
 					{
 						case VOID:
@@ -843,9 +838,9 @@ public class Polyline2D
 						default :
 							throw new RuntimeException( "Can't get intersection between type #" + getType() + " and type #" + other.getType() );
 					}
-					break;
-
-				case PATH:
+				}
+				case PATH ->
+				{
 					switch ( other.getType() )
 					{
 						case VOID:
@@ -883,9 +878,9 @@ public class Polyline2D
 						default :
 							throw new RuntimeException( "Can't get intersection between type #" + getType() + " and type #" + other.getType() );
 					}
-					break;
-
-				case CONVEX:
+				}
+				case CONVEX ->
+				{
 					switch ( other.getType() )
 					{
 						case VOID:
@@ -923,10 +918,8 @@ public class Polyline2D
 						default :
 							throw new RuntimeException( "Can't get intersection between type #" + getType() + " and type #" + other.getType() );
 					}
-					break;
-
-				default :
-					throw new RuntimeException( "Can't get intersection between type #" + getType() + " and type #" + other.getType() );
+				}
+				default -> throw new RuntimeException( "Can't get intersection between type #" + getType() + " and type #" + other.getType() );
 			}
 		}
 
@@ -945,29 +938,16 @@ public class Polyline2D
 		int type = getType();
 		switch ( type )
 		{
-			case VOID :
-				result = false;
-				break;
-
-			case POINT  :
+			case VOID -> result = false;
+			case POINT ->
+			{
 				PolyPoint2D other = getPoint( 0 );
 				result = ( x == other.x ) && ( y == other.y );
-				break;
-
-			case LINE   :
-				result = isIntersectingLine_Point( this , new PolyPoint2D( x , y , 0.0 ) );
-				break;
-
-			case PATH   :
-				result = isIntersectingPath_Point( this , new PolyPoint2D( x , y , 0.0 ) );
-				break;
-
-			case CONVEX :
-				result = isIntersectingConvex_Point( this , new PolyPoint2D( x , y , 0.0 ) );
-				break;
-
-			default :
-				throw new IllegalArgumentException( "unknown type: " + type );
+			}
+			case LINE -> result = isIntersectingLine_Point( this , new PolyPoint2D( x , y , 0.0 ) );
+			case PATH -> result = isIntersectingPath_Point( this , new PolyPoint2D( x , y , 0.0 ) );
+			case CONVEX -> result = isIntersectingConvex_Point( this , new PolyPoint2D( x , y , 0.0 ) );
+			default -> throw new IllegalArgumentException( "unknown type: " + type );
 		}
 
 		return result;
@@ -2291,23 +2271,23 @@ public class Polyline2D
 					{
 						switch ( myType <<5| otherType )
 						{
-							case POINT  <<5| POINT  : result = getPoint( 0 ).equals( other.getPoint( 0 ) ); break;
-							case POINT  <<5| LINE   : result = isIntersectingLine_Point( other , getPoint( 0 ) ); break;
-							case POINT  <<5| PATH   : result = isIntersectingPath_Point( other , getPoint( 0 ) ); break;
-							case POINT  <<5| CONVEX : result = isIntersectingConvex_Point( other , getPoint( 0 ) ); break;
-							case LINE   <<5| POINT  : result = isIntersectingLine_Point( this , other.getPoint( 0 ) ); break;
-							case LINE   <<5| LINE   : result = isIntersectingLine_Line( this , other ); break;
-							case LINE   <<5| PATH   : result = isIntersectingPath_Line( other , this ); break;
-							case LINE   <<5| CONVEX : result = isIntersectingConvex_Line( other , this ); break;
-							case PATH   <<5| POINT  : result = isIntersectingPath_Point( this , other.getPoint( 0 ) ); break;
-							case PATH   <<5| LINE   : result = isIntersectingPath_Line( this , other ); break;
-							case PATH   <<5| PATH   : result = isIntersectingPath_Path( this , other ); break;
-							case PATH   <<5| CONVEX : result = isIntersectingConvex_Path( other , this ); break;
-							case CONVEX <<5| POINT  : result = isIntersectingConvex_Point( this , other.getPoint( 0 ) ); break;
-							case CONVEX <<5| LINE   : result = isIntersectingConvex_Line( this , other ); break;
-							case CONVEX <<5| PATH   : result = isIntersectingConvex_Path( this , other ); break;
-							case CONVEX <<5| CONVEX : result = isIntersectingConvex_Convex( this , other ); break;
-							default : throw new RuntimeException( "Can't test intersection between type #" + myType + " and type #" + otherType );
+							case POINT  <<5| POINT -> result = getPoint( 0 ).equals( other.getPoint( 0 ) );
+							case POINT  <<5| LINE -> result = isIntersectingLine_Point( other , getPoint( 0 ) );
+							case POINT  <<5| PATH -> result = isIntersectingPath_Point( other , getPoint( 0 ) );
+							case POINT  <<5| CONVEX -> result = isIntersectingConvex_Point( other , getPoint( 0 ) );
+							case LINE   <<5| POINT -> result = isIntersectingLine_Point( this , other.getPoint( 0 ) );
+							case LINE   <<5| LINE -> result = isIntersectingLine_Line( this , other );
+							case LINE   <<5| PATH -> result = isIntersectingPath_Line( other , this );
+							case LINE   <<5| CONVEX -> result = isIntersectingConvex_Line( other , this );
+							case PATH   <<5| POINT -> result = isIntersectingPath_Point( this , other.getPoint( 0 ) );
+							case PATH   <<5| LINE -> result = isIntersectingPath_Line( this , other );
+							case PATH   <<5| PATH -> result = isIntersectingPath_Path( this , other );
+							case PATH   <<5| CONVEX -> result = isIntersectingConvex_Path( other , this );
+							case CONVEX <<5| POINT -> result = isIntersectingConvex_Point( this , other.getPoint( 0 ) );
+							case CONVEX <<5| LINE -> result = isIntersectingConvex_Line( this , other );
+							case CONVEX <<5| PATH -> result = isIntersectingConvex_Path( this , other );
+							case CONVEX <<5| CONVEX -> result = isIntersectingConvex_Convex( this , other );
+							default -> throw new RuntimeException( "Can't test intersection between type #" + myType + " and type #" + otherType );
 						}
 					}
 				}

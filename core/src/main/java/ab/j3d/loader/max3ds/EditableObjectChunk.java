@@ -94,61 +94,29 @@ class EditableObjectChunk
 
 		switch ( chunkType )
 		{
-			case MASTER_SCALE :
-				masterScale = readFloat( in );
-				break;
-
-			case SHADOW_MAP_RANGE :
-				shadowMapRange = readFloat( in );
-				break;
-
-			case RAYTRACE_BIAS :
-				rayTraceBias = readFloat( in );
-				break;
-
-			case O_CONSTS :
-				oConstPlanes = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case GEN_AMB_COLOR :
+			case MASTER_SCALE -> masterScale = readFloat( in );
+			case SHADOW_MAP_RANGE -> shadowMapRange = readFloat( in );
+			case RAYTRACE_BIAS -> rayTraceBias = readFloat( in );
+			case O_CONSTS -> oConstPlanes = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			case GEN_AMB_COLOR ->
+			{
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
 				ambientColor = colorChunk.getColor();
-				break;
-
-			case BACKGRD_COLOR :
+			}
+			case BACKGRD_COLOR ->
+			{
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
 				backgroundColor = colorChunk.getColor();
-				break;
-
-			case BACKGRD_BITMAP :
-				backgroundBigMap = readCString( in );
-				break;
-
-			case USE_BCK_COLOR :
-				useBackgroundColor = true;
-				break;
-
-			case FOG_FLAG :
-				fog = new FogChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case SHADOW_BIAS :
-				shadowBias = readFloat( in );
-				break;
-
-			case SHADOW_MAP_SIZE :
-				shadowMapSize = readShort( in );
-				break;
-
-			case LAYERED_FOG_OPT :
-				fogOptions = new LayeredFogChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case DISTANCE_QUEUE :
-				distanceQueue = new DistanceQueueChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case NAMED_OBJECT :
+			}
+			case BACKGRD_BITMAP -> backgroundBigMap = readCString( in );
+			case USE_BCK_COLOR -> useBackgroundColor = true;
+			case FOG_FLAG -> fog = new FogChunk( in, chunkType, remainingChunkBytes );
+			case SHADOW_BIAS -> shadowBias = readFloat( in );
+			case SHADOW_MAP_SIZE -> shadowMapSize = readShort( in );
+			case LAYERED_FOG_OPT -> fogOptions = new LayeredFogChunk( in, chunkType, remainingChunkBytes );
+			case DISTANCE_QUEUE -> distanceQueue = new DistanceQueueChunk( in, chunkType, remainingChunkBytes );
+			case NAMED_OBJECT ->
+			{
 				var namedObjectChunk = new NamedObjectChunk( in, chunkType, remainingChunkBytes );
 
 				Chunk content = namedObjectChunk.content;
@@ -168,15 +136,17 @@ class EditableObjectChunk
 				{
 					throw new IOException( "Unrecognized named object '" + namedObjectChunk.name + " ' content: " + content );
 				}
-				break;
-
-			case MAT_BLOCK :
+			}
+			case MAT_BLOCK ->
+			{
 				var material = new MaterialChunk( in, chunkType, remainingChunkBytes );
 				materials.put( material.name, material );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

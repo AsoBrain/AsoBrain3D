@@ -240,45 +240,90 @@ public abstract class Chunk
 	{
 		switch ( id )
 		{
-			case EDIT_OBJECT	: return new ObjectChunk( id );
-			case TRI_VERTEXLIST : return new VertexList( id );
-			case TRI_FACEL1 	: return new FaceList( id );
-			case TRI_MATERIAL 	: return new FaceList.FaceMaterial( id );
-			case TRI_MAP_STAND 	: return new StandardMapping( id );
-			case TRI_MAP_COORDS : return new MappingCoordinates( id );
-			case TRI_SMOOTH     : return new SmoothingGroups( parent );
-			case OBJ_LIGHT		: return new Ab3dsLight( id );
-			case LIT_SPOT		: return new Ab3dsLight.SpotLight( id );
-			case LIT_OFF		: return new Ab3dsLight.Off( id );
-			case LIT_RAY		: return new EmptyChunk( id );
-			case LIT_CAST		: return new EmptyChunk( id );
-			case LIT_IN_RANGE 	:
-			case LIT_OUT_RANGE 	:
-			case LIT_MULTIPLIER :
-			case LIT_RAY_BIAS 	:
-			case LIT_ROLL 		: return new FloatChunk( id );
-			case OBJ_CAMERA		: return new Ab3dsCamera();
-			case RGB_FLOAT		: return new Ab3dsRGB( id , true, false );
-			case RGB_BYTE		: return new Ab3dsRGB( id , false, false );
-			case RGB_BYTE_GAMMA : return new Ab3dsRGB( id , false, true );
-			case RGB_FLOAT_GAMMA: return new Ab3dsRGB( id , false, true );
-
-			case EDIT_MATERIAL	: return new Ab3dsMaterial( id );
-			case MAT_TEXT1_MAP	:
-			case MAT_TEXT2_MAP 	:
-			case MAT_OPACITY_MAP :
-			case MAT_BUMP_MAP 	:
-			case MAT_SPECULAR_MAP :
-			case MAT_SHINI_MAP 	:
-			case MAT_ILLUM_MAP 	:
-			case MAT_REFLECT_MAP : return new TextureMap( id );
-
-			case OBJ_TRIMESH  	:
-			case MAIN3DS		:
-//			case KEYF3DS		:
-			//case EDIT_CONFIG1 :
-			//case EDIT_CONFIG2 :
-			case EDIT3DS		: return new HierarchyChunk( id );
+			case EDIT_OBJECT ->
+			{
+				return new ObjectChunk( id );
+			}
+			case TRI_VERTEXLIST ->
+			{
+				return new VertexList( id );
+			}
+			case TRI_FACEL1 ->
+			{
+				return new FaceList( id );
+			}
+			case TRI_MATERIAL ->
+			{
+				return new FaceList.FaceMaterial( id );
+			}
+			case TRI_MAP_STAND ->
+			{
+				return new StandardMapping( id );
+			}
+			case TRI_MAP_COORDS ->
+			{
+				return new MappingCoordinates( id );
+			}
+			case TRI_SMOOTH ->
+			{
+				return new SmoothingGroups( parent );
+			}
+			case OBJ_LIGHT ->
+			{
+				return new Ab3dsLight( id );
+			}
+			case LIT_SPOT ->
+			{
+				return new Ab3dsLight.SpotLight( id );
+			}
+			case LIT_OFF ->
+			{
+				return new Ab3dsLight.Off( id );
+			}
+			case LIT_RAY ->
+			{
+				return new EmptyChunk( id );
+			}
+			case LIT_CAST ->
+			{
+				return new EmptyChunk( id );
+			}
+			case LIT_IN_RANGE, LIT_OUT_RANGE, LIT_MULTIPLIER, LIT_RAY_BIAS, LIT_ROLL ->
+			{
+				return new FloatChunk( id );
+			}
+			case OBJ_CAMERA ->
+			{
+				return new Ab3dsCamera();
+			}
+			case RGB_FLOAT ->
+			{
+				return new Ab3dsRGB( id , true, false );
+			}
+			case RGB_BYTE ->
+			{
+				return new Ab3dsRGB( id , false, false );
+			}
+			case RGB_BYTE_GAMMA ->
+			{
+				return new Ab3dsRGB( id , false, true );
+			}
+			case RGB_FLOAT_GAMMA ->
+			{
+				return new Ab3dsRGB( id , false, true );
+			}
+			case EDIT_MATERIAL ->
+			{
+				return new Ab3dsMaterial( id );
+			}
+			case MAT_TEXT1_MAP, MAT_TEXT2_MAP, MAT_OPACITY_MAP, MAT_BUMP_MAP, MAT_SPECULAR_MAP, MAT_SHINI_MAP, MAT_ILLUM_MAP, MAT_REFLECT_MAP ->
+			{
+				return new TextureMap( id );
+			}
+			case OBJ_TRIMESH, MAIN3DS, EDIT3DS ->
+			{
+				return new HierarchyChunk( id );
+			}
 		}
 
 		return new UnknownChunk( id );

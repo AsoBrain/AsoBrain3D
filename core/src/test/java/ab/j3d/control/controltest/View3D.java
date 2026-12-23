@@ -156,24 +156,11 @@ public class View3D
 
 		switch( viewType ){
 
-			case TOP_VIEW :
-				from = new Vector3D( 0.0 , 0.0 , 200.0 );
-				break;
-
-			case FRONT_VIEW :
-				from = new Vector3D( 0.0 , -200.0 , 0.0 );
-				break;
-
-			case LEFT_VIEW :
-				from = new Vector3D( -200.0 , 0.0 , 0.0 );
-				break;
-
-			case PERSPECTIVE_VIEW :
-				from = new Vector3D( -100.0 , -100.0 , 100.0 );
-				break;
-
-			default :
-				throw new IllegalArgumentException( "The viewType should be one of TOP_VIEW, FRONT_VIEW, SIDE_VIEW or PERSPECTIVE_VIEW" );
+			case TOP_VIEW -> from = new Vector3D( 0.0 , 0.0 , 200.0 );
+			case FRONT_VIEW -> from = new Vector3D( 0.0 , -200.0 , 0.0 );
+			case LEFT_VIEW -> from = new Vector3D( -200.0 , 0.0 , 0.0 );
+			case PERSPECTIVE_VIEW -> from = new Vector3D( -100.0 , -100.0 , 100.0 );
+			default -> throw new IllegalArgumentException( "The viewType should be one of TOP_VIEW, FRONT_VIEW, SIDE_VIEW or PERSPECTIVE_VIEW" );
 		}
 
 		cameraControl.look( from, Vector3D.ZERO );

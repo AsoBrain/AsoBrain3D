@@ -91,15 +91,10 @@ public class MouseControl
 	{
 		switch ( event.getID() )
 		{
-			case MouseEvent.MOUSE_MOVED :
-				mouseMoved( event );
-				break;
-
-			case MouseEvent.MOUSE_PRESSED :
-				mousePressed( event );
-				break;
-
-			case MouseEvent.MOUSE_DRAGGED :
+			case MouseEvent.MOUSE_MOVED -> mouseMoved( event );
+			case MouseEvent.MOUSE_PRESSED -> mousePressed( event );
+			case MouseEvent.MOUSE_DRAGGED ->
+			{
 				ControlInputEvent captureOnDrag = this.captureOnDrag;
 				if ( captureOnDrag != null )
 				{
@@ -107,28 +102,16 @@ public class MouseControl
 					this.captureOnDrag = null;
 				}
 				mouseDragged( event );
-				break;
-
-			case MouseEvent.MOUSE_RELEASED :
+			}
+			case MouseEvent.MOUSE_RELEASED ->
+			{
 				this.captureOnDrag = null;
 				mouseReleased( event );
-				break;
-
-			case MouseEvent.MOUSE_CLICKED :
-				mouseClicked( event );
-				break;
-
-			case MouseEvent.MOUSE_WHEEL :
-				mouseWheelMoved( event );
-				break;
-
-			case MouseEvent.MOUSE_ENTERED :
-				mouseEntered( event );
-				break;
-
-			case MouseEvent.MOUSE_EXITED :
-				mouseExited( event );
-				break;
+			}
+			case MouseEvent.MOUSE_CLICKED -> mouseClicked( event );
+			case MouseEvent.MOUSE_WHEEL -> mouseWheelMoved( event );
+			case MouseEvent.MOUSE_ENTERED -> mouseEntered( event );
+			case MouseEvent.MOUSE_EXITED -> mouseExited( event );
 		}
 	}
 

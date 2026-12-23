@@ -296,10 +296,19 @@ class TriTriMoeler
 	{
 		switch ( i )
 		{
-			case 0 : return vector.x;
-			case 1 : return vector.y;
-			case 2 : return vector.z;
-			default : throw new AssertionError();
+			case 0 ->
+			{
+				return vector.x;
+			}
+			case 1 ->
+			{
+				return vector.y;
+			}
+			case 2 ->
+			{
+				return vector.z;
+			}
+			default -> throw new AssertionError();
 		}
 	}
 }

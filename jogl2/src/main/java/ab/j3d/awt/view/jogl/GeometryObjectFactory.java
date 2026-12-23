@@ -79,11 +79,10 @@ public class GeometryObjectFactory
 		{
 			switch ( implementation )
 			{
-				case VERTEX_BUFFER_OBJECT_CORE:
-					result = new VertexBufferObjectCore( faceGroups, type );
-					break;
-
-				default:
+				case VERTEX_BUFFER_OBJECT_CORE -> result = new VertexBufferObjectCore( faceGroups, type );
+				default ->
+				{
+				}
 			}
 		}
 

@@ -109,13 +109,16 @@ public abstract class CameraControl
 		{
 			switch ( mouseEvent.getButton() )
 			{
-				case MouseEvent.BUTTON1 : /* button #1 - restore saved state */
+				case MouseEvent.BUTTON1 ->
+				{
+					/* button #1 - restore saved state */
 					restore();
-					break;
-
-				default : /* button #2 and beyond - save state */
+				}
+				default ->
+				{
+					/* button #2 and beyond - save state */
 					save();
-					break;
+				}
 			}
 		}
 	}

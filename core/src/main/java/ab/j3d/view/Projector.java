@@ -156,16 +156,9 @@ public abstract class Projector
 
 		switch ( projectionPolicy )
 		{
-			case PERSPECTIVE :
-				result = new PerspectiveProjector( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
-				break;
-
-			case PARALLEL :
-				result = new ParallelProjector( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, zoomFactor );
-				break;
-
-			default :
-				throw new IllegalArgumentException( "unknown projection policy: " + projectionPolicy );
+			case PERSPECTIVE -> result = new PerspectiveProjector( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
+			case PARALLEL -> result = new ParallelProjector( imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, zoomFactor );
+			default -> throw new IllegalArgumentException( "unknown projection policy: " + projectionPolicy );
 		}
 
 		return result;

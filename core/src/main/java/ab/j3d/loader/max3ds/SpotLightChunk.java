@@ -78,34 +78,22 @@ class SpotLightChunk
 	{
 		switch ( chunkType )
 		{
-			case LIGHT_SPOT_ROLL :
-				roll = readFloat( in );
-				break;
-
-			case LIGHT_SPOT_SHADOWED :
-				shadowed = true;
-				break;
-
-			case LIGHT_SPOT_BIAS :
-				bias = readFloat( in );
-				break;
-
-			case LIGHT_LOC_SHADOW :
+			case LIGHT_SPOT_ROLL -> roll = readFloat( in );
+			case LIGHT_SPOT_SHADOWED -> shadowed = true;
+			case LIGHT_SPOT_BIAS -> bias = readFloat( in );
+			case LIGHT_LOC_SHADOW ->
+			{
 				shadowBias   = readFloat( in );
 				shadowFilter = readFloat( in );
 				shadowSize   = readShort( in );
-				break;
-
-			case LIGHT_SEE_CONE :
-				seeCone = true;
-				break;
-
-			case LIGHT_SPOT_OVERSHOOT :
-				spotOvershoot = true;
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			case LIGHT_SEE_CONE -> seeCone = true;
+			case LIGHT_SPOT_OVERSHOOT -> spotOvershoot = true;
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

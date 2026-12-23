@@ -154,9 +154,10 @@ public class Matrix3D
 		//noinspection Duplicates
 		switch ( ( i == deg )  ? ( i % 360 ) : -1 )
 		{
-			case 0:
+			case 0 ->
+			{
 				result = 1;
-				break;
+
 
 //			case 45:
 //			case 315:
@@ -164,13 +165,11 @@ public class Matrix3D
 //			case -315:
 //				result = SQRT05;
 //				break;
-
-			case 90:
-			case 270:
-			case -90:
-			case -270:
+			}
+			case 90, 270, -90, -270 ->
+			{
 				result = 0;
-				break;
+
 
 //			case 135:
 //			case 225:
@@ -178,14 +177,9 @@ public class Matrix3D
 //			case -225:
 //				result = -SQRT05;
 //				break;
-
-			case 180:
-			case -180:
-				result = -1;
-				break;
-
-			default:
-				result = Math.cos( Math.toRadians( deg ) );
+			}
+			case 180, -180 -> result = -1;
+			default -> result = Math.cos( Math.toRadians( deg ) );
 		}
 
 		return result;
@@ -209,11 +203,10 @@ public class Matrix3D
 		//noinspection Duplicates
 		switch ( ( i == deg ) ? ( i % 360 ) : -1 )
 		{
-			case 0:
-			case 180:
-			case -180:
+			case 0, 180, -180 ->
+			{
 				result = 0;
-				break;
+
 
 //			case 45:
 //			case 135:
@@ -221,11 +214,11 @@ public class Matrix3D
 //			case -225:
 //				result = SQRT05;
 //				break;
-
-			case 90:
-			case -270:
+			}
+			case 90, -270 ->
+			{
 				result = 1;
-				break;
+
 
 //			case 225:
 //			case 315:
@@ -233,14 +226,9 @@ public class Matrix3D
 //			case -135:
 //				result = -SQRT05;
 //				break;
-
-			case 270:
-			case -90:
-				result = -1;
-				break;
-
-			default:
-				result = Math.sin( Math.toRadians( deg ) );
+			}
+			case 270, -90 -> result = -1;
+			default -> result = Math.sin( Math.toRadians( deg ) );
 		}
 
 		return result;

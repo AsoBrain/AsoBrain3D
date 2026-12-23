@@ -57,35 +57,38 @@ class NamedObjectChunk
 
 		switch ( chunkType )
 		{
-			case OBJ_TRIMESH:
+			case OBJ_TRIMESH ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new TriangleMeshChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case CAMERA_FLAG:
+			}
+			case CAMERA_FLAG ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new CameraChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case LIGHT_OBJ:
+			}
+			case LIGHT_OBJ ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new LightChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 
 		this.content = content;

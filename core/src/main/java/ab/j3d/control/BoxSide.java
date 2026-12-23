@@ -494,74 +494,84 @@ public abstract class BoxSide
 			{
 				switch ( side )
 				{
-					default:
-					case LEFT:
+					default ->
+					{
 						result = new Matrix3D( 0.0, 0.0, 1.0, min.x,
 						                       1.0, 0.0, 0.0, min.y,
 						                       0.0, 1.0, 0.0, min.z );
-						break;
-					case FRONT:
+					}
+					case FRONT ->
+					{
 						result = new Matrix3D( -1.0, 0.0, 0.0, max.x,
 						                        0.0, 0.0, 1.0, min.y,
 						                        0.0, 1.0, 0.0, min.z );
-						break;
-					case BOTTOM:
+					}
+					case BOTTOM ->
+					{
 						result = new Matrix3D( 1.0, 0.0, 0.0, min.x,
 						                       0.0, 1.0, 0.0, min.y,
 						                       0.0, 0.0, 1.0, min.z );
-						break;
-					case RIGHT:
+					}
+					case RIGHT ->
+					{
 						result = new Matrix3D(  0.0, 0.0, -1.0, max.x,
 						                       -1.0, 0.0,  0.0, max.y,
 						                        0.0, 1.0,  0.0, min.z );
-						break;
-					case REAR:
+					}
+					case REAR ->
+					{
 						result = new Matrix3D( 1.0, 0.0,  0.0, min.x,
 						                       0.0, 0.0, -1.0, max.y,
 						                       0.0, 1.0,  0.0, min.z );
-						break;
-					case TOP:
+					}
+					case TOP ->
+					{
 						result = new Matrix3D( 1.0,  0.0,  0.0, min.x,
 						                       0.0, -1.0,  0.0, max.y,
 						                       0.0,  0.0, -1.0, max.z );
-						break;
+					}
 				}
 			}
 			else
 			{
 				switch ( side )
 				{
-					default:
-					case LEFT:
+					default ->
+					{
 						result = new Matrix3D(  0.0, 0.0, -1.0, min.x,
 						                       -1.0, 0.0,  0.0, max.y,
 						                        0.0, 1.0,  0.0, min.z );
-						break;
-					case FRONT:
+					}
+					case FRONT ->
+					{
 						result = new Matrix3D( 1.0, 0.0,  0.0, min.x,
 						                       0.0, 0.0, -1.0, min.y,
 						                       0.0, 1.0,  0.0, min.z );
-						break;
-					case BOTTOM:
+					}
+					case BOTTOM ->
+					{
 						result = new Matrix3D( 1.0,  0.0,  0.0, min.x,
 						                       0.0, -1.0,  0.0, max.y,
 						                       0.0,  0.0, -1.0, min.z );
-						break;
-					case RIGHT:
+					}
+					case RIGHT ->
+					{
 						result = new Matrix3D( 0.0, 0.0, 1.0, max.x,
 						                       1.0, 0.0, 0.0, min.y,
 						                       0.0, 1.0, 0.0, min.z );
-						break;
-					case REAR:
+					}
+					case REAR ->
+					{
 						result = new Matrix3D( -1.0, 0.0, 0.0, max.x,
 						                        0.0, 0.0, 1.0, max.y,
 						                        0.0, 1.0, 0.0, min.z );
-						break;
-					case TOP:
+					}
+					case TOP ->
+					{
 						result = new Matrix3D( 1.0, 0.0, 0.0, min.x,
 						                       0.0, 1.0, 0.0, min.y,
 						                       0.0, 0.0, 1.0, max.z );
-						break;
+					}
 				}
 			}
 		}
@@ -830,15 +840,12 @@ public abstract class BoxSide
 		Matrix3D dragPlane;
 		switch ( behavior )
 		{
-			default:
-			case PLANE:
-				dragPlane = plane2wcs;
-				break;
-
-			case NORMAL:
+			default -> dragPlane = plane2wcs;
+			case NORMAL ->
+			{
 				var planeNormal = new Vector3D( plane2wcs.xz, plane2wcs.yz, plane2wcs.zz );
 				dragPlane = calculateDragPlaneAlongLine( scene2view, wcsPoint, planeNormal );
-				break;
+			}
 		}
 
 		if ( this.listener != null )
@@ -891,18 +898,19 @@ public abstract class BoxSide
 					{
 						switch ( behavior )
 						{
-							default:
-							case PLANE:
+							default ->
+							{
 							{
 								Vector3D offset = wcsPoint.minus( dragStart );
 								Matrix3D transform = getTransform();
 								Vector3D localOffset = transform.inverseRotate( offset );
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
-								break;
-							}
 
-							case NORMAL:
+							}
+							}
+							case NORMAL ->
+							{
 							{
 								double startX = plane2wcs.inverseTransformX( dragStart );
 								double endX = plane2wcs.inverseTransformX( wcsPoint );
@@ -920,7 +928,8 @@ public abstract class BoxSide
 
 								listener.mouseDragged( event, contentNode, normal.multiply( endX - startX ) );
 								result = true;
-								break;
+
+							}
 							}
 						}
 					}
@@ -933,8 +942,8 @@ public abstract class BoxSide
 
 					switch ( edgeBehavior )
 					{
-						default:
-						case PLANE:
+						default ->
+						{
 						{
 							if ( edgeX != null )
 							{
@@ -949,10 +958,11 @@ public abstract class BoxSide
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
-							break;
+
 						}
-
-						case NORMAL:
+						}
+						case NORMAL ->
+						{
 						{
 							if ( edgeX != null )
 							{
@@ -967,7 +977,8 @@ public abstract class BoxSide
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
-							break;
+
+						}
 						}
 					}
 				}

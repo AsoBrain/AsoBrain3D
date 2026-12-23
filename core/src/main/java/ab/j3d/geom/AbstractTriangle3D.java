@@ -74,11 +74,10 @@ public abstract class AbstractTriangle3D
 
 		switch ( index )
 		{
-			case 0 : result = getP1().x; break;
-			case 1 : result = getP2().x; break;
-			case 2 : result = getP3().x; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().x;
+			case 1 -> result = getP2().x;
+			case 2 -> result = getP3().x;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;
@@ -90,11 +89,10 @@ public abstract class AbstractTriangle3D
 
 		switch ( index )
 		{
-			case 0 : result = getP1().y; break;
-			case 1 : result = getP2().y; break;
-			case 2 : result = getP3().y; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().y;
+			case 1 -> result = getP2().y;
+			case 2 -> result = getP3().y;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;
@@ -106,11 +104,10 @@ public abstract class AbstractTriangle3D
 
 		switch ( index )
 		{
-			case 0 : result = getP1().z; break;
-			case 1 : result = getP2().z; break;
-			case 2 : result = getP3().z; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().z;
+			case 1 -> result = getP2().z;
+			case 2 -> result = getP3().z;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;

@@ -46,16 +46,13 @@ class PercentageChunk
 	{
 		switch ( chunkType )
 		{
-			case PRCT_INT_FRMT:
-				percentage = (float)readShort( in ) / 100.0f;
-				break;
-
-			case PRCT_FLT_FRMT:
-				percentage = readFloat( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case PRCT_INT_FRMT -> percentage = (float)readShort( in ) / 100.0f;
+			case PRCT_FLT_FRMT -> percentage = readFloat( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

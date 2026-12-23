@@ -79,22 +79,17 @@ class KeyFrameChunk
 	{
 		switch ( chunkType )
 		{
-			case NODE_ID :
-				id = readShort( in );
-				break;
-
-			case TRACK_HEADER :
+			case NODE_ID -> id = readShort( in );
+			case TRACK_HEADER ->
+			{
 				name = readCString( in );
 				 readShort( in ); /* flag1 */
 				readShort( in ); /* flag2 */
 				parent = readShort( in );
-				break;
-
-			case TRACK_PIVOT :
-				pivot = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case TRACK_POS_TAG :
+			}
+			case TRACK_PIVOT -> pivot = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			case TRACK_POS_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -105,9 +100,9 @@ class KeyFrameChunk
 
 					frame.position = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				}
-				break;
-
-			case TRACK_ROT_TAG :
+			}
+			case TRACK_ROT_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -123,9 +118,9 @@ class KeyFrameChunk
 
 					frame.rotation = Matrix3D.getRotationTransform( 0.0, 0.0, 0.0, (double)axisX, (double)axisY, (double)axisZ, (double)angle );
 				}
-				break;
-
-			case TRACK_SCL_TAG :
+			}
+			case TRACK_SCL_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -136,13 +131,10 @@ class KeyFrameChunk
 
 					frame.scale = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				}
-				break;
-
-			case MORPH_SMOOTH :
-				morphSmoothAngle = readFloat( in );
-				break;
-
-			case KEY_FOV_TRACK :
+			}
+			case MORPH_SMOOTH -> morphSmoothAngle = readFloat( in );
+			case KEY_FOV_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -153,9 +145,9 @@ class KeyFrameChunk
 
 					frame.fieldOfView = readFloat( in );
 				}
-				break;
-
-			case KEY_ROLL_TRACK :
+			}
+			case KEY_ROLL_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -166,9 +158,9 @@ class KeyFrameChunk
 
 					frame.roll = readFloat( in );
 				}
-				break;
-
-			case KEY_COLOR_TRACK :
+			}
+			case KEY_COLOR_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -179,9 +171,9 @@ class KeyFrameChunk
 
 					frame.color = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
 				}
-				break;
-
-			case KEY_HOTSPOT_TRACK :
+			}
+			case KEY_HOTSPOT_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -192,9 +184,9 @@ class KeyFrameChunk
 
 					frame.hotSpot = readFloat( in );
 				}
-				break;
-
-			case KEY_FALLOFF_TRACK :
+			}
+			case KEY_FALLOFF_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
@@ -205,19 +197,18 @@ class KeyFrameChunk
 
 					frame.fallOff = readFloat( in );
 				}
-				break;
-
-			case BOUNDING_BOX :
+			}
+			case BOUNDING_BOX ->
+			{
 				boundingBoxMin = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				boundingBoxMax = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case INSTANCE_NAME :
-				name = readCString( in );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			case INSTANCE_NAME -> name = readCString( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 

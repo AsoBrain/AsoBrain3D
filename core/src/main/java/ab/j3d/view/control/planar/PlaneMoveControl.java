@@ -162,18 +162,16 @@ public class PlaneMoveControl
 	{
 		switch ( getManipulationMode() )
 		{
-			case MOVE :
-				contentNode.setTransform( startTransform.setTranslation( getNodeEnd() ) );
-				break;
-
-			case ROTATE :
+			case MOVE -> contentNode.setTransform( startTransform.setTranslation( getNodeEnd() ) );
+			case ROTATE ->
+			{
 				double toDegrees         = Math.toDegrees( View3D.DEFAULT_PIXELS_TO_RADIANS_FACTOR );
 				double verticalDegrees   = -toDegrees * (double)event.getDragDeltaY();
 				double horizontalDegrees =  toDegrees * (double)event.getDragDeltaX();
 
 				Matrix3D rotation = Matrix3D.getTransform( 0.0, 0.0, verticalDegrees - horizontalDegrees, 0.0, 0.0, 0.0 );
 				contentNode.setTransform( rotation.multiply( startTransform ) );
-				break;
+			}
 		}
 	}
 
