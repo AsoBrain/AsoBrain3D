@@ -195,7 +195,7 @@ public class PovRenderer
 	 */
 	public static List<String> getPovrayCommand( File povFile, @Nullable File imageFile, int width, int height, boolean background, int startColumn, int endColumn )
 	{
-		List<String> command = new ArrayList<String>( 16 );
+		List<String> command = new ArrayList<>( 16 );
 
 		boolean isWindows = ( File.separatorChar == '\\' );
 		if ( isWindows )

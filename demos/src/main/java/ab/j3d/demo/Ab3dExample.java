@@ -95,9 +95,9 @@ public class Ab3dExample
 	{
 		var frame = new JFrame( title );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
-		if ( content instanceof Container )
+		if ( content instanceof Container container )
 		{
-			frame.setContentPane( (Container)content );
+			frame.setContentPane( container );
 		}
 		else
 		{

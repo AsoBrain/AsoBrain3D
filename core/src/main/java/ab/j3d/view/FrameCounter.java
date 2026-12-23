@@ -61,7 +61,7 @@ public class FrameCounter
 	public FrameCounter()
 	{
 		start = System.nanoTime();
-		listeners = new ArrayList<ChangeListener>();
+		listeners = new ArrayList<>();
 	}
 
 	/**

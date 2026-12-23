@@ -48,7 +48,7 @@ public class PovMesh
 	/**
 	 * Collection of all triangles of the mesh.
 	 */
-	private List<Triangle> triangles = new ArrayList<Triangle>();
+	private List<Triangle> triangles = new ArrayList<>();
 
 	/**
 	 * The inside vector of a mesh can be used to make it solid. Which, in turn,
@@ -217,7 +217,7 @@ public class PovMesh
 			boolean allTrianglesSame = true;
 			boolean allTrianglesNull = true;
 
-			PovTexture first = triangles.get( 0 ).texture;
+			PovTexture first = triangles.getFirst().texture;
 
 			for ( int i = 1 ; i < triangles.size() ; i++ )
 			{

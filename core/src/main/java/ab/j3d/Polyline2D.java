@@ -138,7 +138,7 @@ public class Polyline2D
 	 */
 	public Polyline2D( int capacity )
 	{
-		points       = new ArrayList<PolyPoint2D>( capacity );
+		points       = new ArrayList<>( capacity );
 		typeCache    = UNKNOWN;
 		boundsCache  = null;
 		encloseCache = null;
@@ -1293,7 +1293,7 @@ public class Polyline2D
 
 		if ( true )
 		{
-			List<Polyline2D> segments = new ArrayList<Polyline2D>( collect1Count + collect2Count );
+			List<Polyline2D> segments = new ArrayList<>( collect1Count + collect2Count );
 			for ( i = 0 ; i < collect1Count ; i++ )
 			{
 				var add = new Polyline2D();
@@ -2710,7 +2710,7 @@ public class Polyline2D
 			return null;
 
 		if ( segments.size() == 1 )
-			return segments.get( 0 );
+			return segments.getFirst();
 
 		//for ( int i = 0 ; i < segments.size() ; i++ )
 		//{
@@ -2724,14 +2724,14 @@ public class Polyline2D
 
 		var result = new Polyline2D();
 
-		Polyline2D segment = segments.get( 0 );
+		Polyline2D segment = segments.getFirst();
 		PolyPoint2D firstHead = segment.getPointCount() > 1 ? segment.getPoint( 0 ) : null;
 		PolyPoint2D lastHead = segment.getPoint( 0 );
 		PolyPoint2D lastTail = segment.getPoint( segment.getPointCount() - 1 );
 		PolyPoint2D head = null;
 		PolyPoint2D tail = null;
 		PolyPoint2D temp;
-		segments.remove( 0 );
+		segments.removeFirst();
 
 		if ( firstHead != null )
 			result.addImpl( firstHead );
@@ -2974,9 +2974,8 @@ public class Polyline2D
 		{
 			result = true;
 		}
-		else if ( obj instanceof Polyline2D )
+		else if ( obj instanceof Polyline2D other )
 		{
-			Polyline2D other = (Polyline2D)obj;
 
 			if ( getPointCount() == other.getPointCount() )
 			{
@@ -3004,9 +3003,8 @@ public class Polyline2D
 		{
 			result = true;
 		}
-		else if ( obj instanceof Polyline2D )
+		else if ( obj instanceof Polyline2D other )
 		{
-			Polyline2D other = (Polyline2D)obj;
 
 			if ( getPointCount() == other.getPointCount() )
 			{

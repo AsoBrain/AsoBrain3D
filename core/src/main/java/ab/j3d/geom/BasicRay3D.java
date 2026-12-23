@@ -220,9 +220,8 @@ public class BasicRay3D
 		{
 			result = true;
 		}
-		else if ( other instanceof Ray3D )
+		else if ( other instanceof Ray3D ray )
 		{
-			Ray3D ray = (Ray3D)other;
 			result = ( isHalfRay() == ray.isHalfRay() ) &&
 		             origin.equals( ray.getOrigin() ) &&
 		             direction.equals( ray.getDirection() );

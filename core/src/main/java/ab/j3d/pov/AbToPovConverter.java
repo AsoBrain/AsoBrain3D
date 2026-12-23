@@ -107,7 +107,7 @@ public class AbToPovConverter
 		else
 		{
 			List<FaceGroup> faceGroups = box.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.get( 0 );
+			FaceGroup faceGroup = faceGroups.getFirst();
 			Appearance appearance = faceGroup.getAppearance();
 			if ( appearance != null )
 			{
@@ -146,7 +146,7 @@ public class AbToPovConverter
 		else
 		{
 			List<FaceGroup> faceGroups = cone.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.get( 0 );
+			FaceGroup faceGroup = faceGroups.getFirst();
 			Appearance appearance = faceGroup.getAppearance();
 			if ( appearance != null )
 			{
@@ -184,7 +184,7 @@ public class AbToPovConverter
 		else
 		{
 			List<FaceGroup> faceGroups = cylinder.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.get( 0 );
+			FaceGroup faceGroup = faceGroups.getFirst();
 			Appearance appearance = faceGroup.getAppearance();
 			if ( appearance != null )
 			{
@@ -217,12 +217,8 @@ public class AbToPovConverter
 		var color = new PovVector( light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue() );
 		var result = new PovLight( name, transform.xo, transform.yo, transform.zo, color, true );
 
-		if ( light instanceof DirectionalLight3D )
+		if ( light instanceof DirectionalLight3D directionalLight )
 		{
-			/*
-			 * NOTE: Directional lights are not attenuated.
-			 */
-			DirectionalLight3D directionalLight = (DirectionalLight3D)light;
 			Vector3D pointAt = transform.transform( directionalLight.getDirection() );
 
 			result.setPointAt( new PovVector( pointAt ) );
@@ -230,9 +226,8 @@ public class AbToPovConverter
 		}
 		else
 		{
-			if ( light instanceof SpotLight3D )
+			if ( light instanceof SpotLight3D spotLight )
 			{
-				SpotLight3D spotLight = (SpotLight3D)light;
 				Vector3D pointAt = transform.transform( spotLight.getDirection() );
 
 				result.setSpotlight( true );
@@ -414,7 +409,7 @@ public class AbToPovConverter
 		else
 		{
 			List<FaceGroup> faceGroups = sphere.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.get( 0 );
+			FaceGroup faceGroup = faceGroups.getFirst();
 			Appearance appearance = faceGroup.getAppearance();
 			if ( appearance != null )
 			{
@@ -470,9 +465,9 @@ public class AbToPovConverter
 		{
 			Node3D node = path.getNode();
 
-			if ( node instanceof Light3D )
+			if ( node instanceof Light3D light3D )
 			{
-				scene.add( convertLight3D( path.getTransform(), (Light3D)node ) );
+				scene.add( convertLight3D( path.getTransform(), light3D ) );
 			}
 			else
 			{
@@ -480,25 +475,25 @@ public class AbToPovConverter
 					String result = null;
 
 					PovGeometry geometry = null;
-					if ( node instanceof Box3D )
+					if ( node instanceof Box3D box3D )
 					{
-						geometry = convertBox3D( (Box3D)node );
+						geometry = convertBox3D( box3D );
 					}
-					else if ( node instanceof Cone3D )
+					else if ( node instanceof Cone3D cone3D )
 					{
-						geometry = convertCone3D( (Cone3D)node );
+						geometry = convertCone3D( cone3D );
 					}
-					else if ( node instanceof Cylinder3D )
+					else if ( node instanceof Cylinder3D cylinder3D )
 					{
-						geometry = convertCylinder3D( (Cylinder3D)node );
+						geometry = convertCylinder3D( cylinder3D );
 					}
-					else if ( node instanceof Sphere3D )
+					else if ( node instanceof Sphere3D sphere3D )
 					{
-						geometry = convertSphere3D( (Sphere3D)node );
+						geometry = convertSphere3D( sphere3D );
 					}
-					else if ( node instanceof Object3D )
+					else if ( node instanceof Object3D object3D )
 					{
-						geometry = convertObject3D( (Object3D)node );
+						geometry = convertObject3D( object3D );
 					}
 
 					if ( geometry != null )

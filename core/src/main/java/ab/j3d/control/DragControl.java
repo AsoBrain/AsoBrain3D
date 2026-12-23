@@ -40,7 +40,7 @@ public abstract class DragControl
 	/**
 	 * Registered draggers.
 	 */
-	private final List<Dragger> draggers = new ArrayList<Dragger>();
+	private final List<Dragger> draggers = new ArrayList<>();
 
 	/**
 	 * Active dragger.

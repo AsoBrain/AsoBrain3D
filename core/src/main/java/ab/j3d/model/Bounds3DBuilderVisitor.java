@@ -94,9 +94,8 @@ public class Bounds3DBuilderVisitor
 	public boolean visitNode( Node3DPath path )
 	{
 		Node3D node = path.getNode();
-		if ( node instanceof Object3D )
+		if ( node instanceof Object3D object3d )
 		{
-			Object3D object3d = (Object3D) node;
 			object3d.addBounds( getBuilder(), path.getTransform() );
 		}
 		return true;

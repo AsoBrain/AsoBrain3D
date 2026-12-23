@@ -430,7 +430,7 @@ public class JOGLRenderer
 		public boolean visitNode( Node3DPath path )
 		{
 			Node3D node = path.getNode();
-			return !( ( node instanceof Light3D ) && ( (Light3D)node ).isCastingShadows() );
+			return !( ( node instanceof Light3D ld ) && ld.isCastingShadows() );
 		}
 	};
 
@@ -821,10 +821,10 @@ public class JOGLRenderer
 				boolean result;
 
 				Node3D node = path.getNode();
-				if ( node instanceof Light3D )
+				if ( node instanceof Light3D light3D )
 				{
 					int lightNumber = this.lightNumber;
-					renderLight( GLLightingFunc.GL_LIGHT0 + lightNumber, (Light3D)node, path.getTransform() );
+					renderLight( GLLightingFunc.GL_LIGHT0 + lightNumber, light3D, path.getTransform() );
 					this.lightNumber = ++lightNumber;
 					result = ( lightNumber < maxlights );
 				}
@@ -1079,8 +1079,8 @@ public class JOGLRenderer
 	{
 		boolean shadowPass = this.shadowPass;
 
-		Map<StyledObject3D, List<Node3DPath>> objectPathsByGroup = new LinkedHashMap<StyledObject3D, List<Node3DPath>>();
-		Map<JOGLNode3D, List<Node3DPath>> renderNodes = new LinkedHashMap<JOGLNode3D, List<Node3DPath>>();
+		Map<StyledObject3D, List<Node3DPath>> objectPathsByGroup = new LinkedHashMap<>();
+		Map<JOGLNode3D, List<Node3DPath>> renderNodes = new LinkedHashMap<>();
 
 		for ( ContentNode node : nodes )
 		{
@@ -1098,9 +1098,8 @@ public class JOGLRenderer
 				public boolean visitNode( Node3DPath path )
 				{
 					Node3D node = path.getNode();
-					if ( node instanceof Object3D )
+					if ( node instanceof Object3D object )
 					{
-						Object3D object = (Object3D)node;
 
 						View3D view = JOGLRenderer.this.view;
 						boolean visibleByCamera = view.isVisible( path.getTransform(), object );
@@ -1113,21 +1112,20 @@ public class JOGLRenderer
 							List<Node3DPath> paths = objectPathsByGroup.get( key );
 							if ( paths == null )
 							{
-								paths = new ArrayList<Node3DPath>();
+								paths = new ArrayList<>();
 								objectPathsByGroup.put( key, paths );
 							}
 
 							paths.add( path );
 						}
 					}
-					else if ( node instanceof JOGLNode3D )
+					else if ( node instanceof JOGLNode3D renderNode )
 					{
-						JOGLNode3D renderNode = (JOGLNode3D)node;
 
 						List<Node3DPath> paths = renderNodes.get( renderNode );
 						if ( paths == null )
 						{
-							paths = new ArrayList<Node3DPath>();
+							paths = new ArrayList<>();
 							renderNodes.put( renderNode, paths );
 						}
 
@@ -1324,9 +1322,8 @@ public class JOGLRenderer
 		gl2.glLightfv( lightNumber, GLLightingFunc.GL_DIFFUSE, new float[] { light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue(), 1.0f }, 0 );
 		gl2.glLightfv( lightNumber, GLLightingFunc.GL_SPECULAR, new float[] { light.getSpecularRed(), light.getSpecularGreen(), light.getSpecularBlue(), 1.0f }, 0 );
 
-		if ( light instanceof DirectionalLight3D )
+		if ( light instanceof DirectionalLight3D directional )
 		{
-			DirectionalLight3D directional = (DirectionalLight3D)light;
 			Vector3D direction = light2world.rotate( directional.getDirection() );
 			gl2.glLightfv( lightNumber, GLLightingFunc.GL_POSITION, new float[] { -(float)direction.x, -(float)direction.y, -(float)direction.z, 0.0f }, 0 );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_CONSTANT_ATTENUATION, 1.0f );
@@ -1341,9 +1338,8 @@ public class JOGLRenderer
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_QUADRATIC_ATTENUATION, light.getQuadraticAttenuation() );
 		}
 
-		if ( light instanceof SpotLight3D )
+		if ( light instanceof SpotLight3D spot )
 		{
-			SpotLight3D spot = (SpotLight3D)light;
 			Vector3D direction = light2world.rotate( spot.getDirection() );
 			gl2.glLightfv( lightNumber, GLLightingFunc.GL_SPOT_DIRECTION, new float[] { (float)direction.x, (float)direction.y, (float)direction.z }, 0 );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_SPOT_CUTOFF, spot.getSpreadAngle() );
@@ -2026,7 +2022,7 @@ public class JOGLRenderer
 			primitiveCount = 0;
 			objectCounter = 0;
 			objectCount = 0;
-			uniqueObjects = new HashSet<Object>();
+			uniqueObjects = new HashSet<>();
 			uniqueObjectCount = 0;
 
 			var frameCounter = new FrameCounter();
@@ -2149,9 +2145,8 @@ public class JOGLRenderer
 				for ( Node3D child : node.getChildren() )
 				{
 					Node3D renderedChild = child;
-					if ( view.isLevelOfDetail() && ( renderedChild instanceof Object3D ) )
+					if ( view.isLevelOfDetail() && ( renderedChild instanceof Object3D object ) )
 					{
-						Object3D object = (Object3D)renderedChild;
 						if ( object.isLowDetailAvailable() )
 						{
 							Bounds3D boundingBox = object.getOrientedBoundingBox();
@@ -2253,9 +2248,8 @@ public class JOGLRenderer
 		{
 			boolean result;
 
-			if ( obj instanceof StyledObject3D )
+			if ( obj instanceof StyledObject3D other )
 			{
-				StyledObject3D other = (StyledObject3D)obj;
 				result = object.equals( other.object ) && renderStyle.equals( other.getRenderStyle() );
 			}
 			else

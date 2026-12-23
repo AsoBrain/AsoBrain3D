@@ -362,9 +362,9 @@ class TestGeometryTools
 			String description = "Test #" + ( i + 1 );
 
 			Class<?> expectedException = null;
-			if ( ( test.expected instanceof Class ) && Exception.class.isAssignableFrom( (Class<?>)test.expected ) )
+			if ( ( test.expected instanceof Class<?> class1 ) && Exception.class.isAssignableFrom( class1 ) )
 			{
-				expectedException = (Class<?>)test.expected;
+				expectedException = class1;
 			}
 
 			try

@@ -133,9 +133,8 @@ public class TriangleStrip
 		{
 			result = true;
 		}
-		else if ( obj instanceof TriangleStrip )
+		else if ( obj instanceof TriangleStrip other )
 		{
-			TriangleStrip other = (TriangleStrip)obj;
 			result = Arrays.equals( vertices, other.vertices );
 		}
 		else

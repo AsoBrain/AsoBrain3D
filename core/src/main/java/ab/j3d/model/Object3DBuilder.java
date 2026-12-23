@@ -1295,7 +1295,7 @@ public class Object3DBuilder
 		{
 			List<Contour.Point> points = contour.getPoints();
 
-			Contour.Point firstPoint = points.get( 0 );
+			Contour.Point firstPoint = points.getFirst();
 			int first1 = getVertexIndex( transform.transform( firstPoint.getX(), firstPoint.getY(), 0.0 ) );
 			int first2 = getVertexIndex( transform.transform( firstPoint.getX() + extrusion.getX(), firstPoint.getY() + extrusion.getY(), extrusionZ ) );
 

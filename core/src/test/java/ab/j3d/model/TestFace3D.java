@@ -70,9 +70,9 @@ class TestFace3D
 				Object3D object = builder.getObject3D();
 
 				List<FaceGroup> faceGroups = object.getFaceGroups();
-				FaceGroup faceGroup = faceGroups.get( 0 );
+				FaceGroup faceGroup = faceGroups.getFirst();
 				List<Face3D> faces = faceGroup.getFaces();
-				this.face     = faces.get( 0 );
+				this.face     = faces.getFirst();
 				this.expected = distance;
 			}
 		}
@@ -169,9 +169,9 @@ class TestFace3D
 				Object3D object = builder.getObject3D();
 
 				List<FaceGroup> faceGroups = object.getFaceGroups();
-				FaceGroup faceGroup = faceGroups.get( 0 );
+				FaceGroup faceGroup = faceGroups.getFirst();
 				List<Face3D> faces = faceGroup.getFaces();
-				this.face     = faces.get( 0 );
+				this.face     = faces.getFirst();
 				this.expected = new Vector3D( normalX, normalY, normalZ );
 			}
 		}
@@ -258,10 +258,10 @@ class TestFace3D
 		Object3D cube = builder.getObject3D();
 
 		List<FaceGroup> faceGroups = cube.getFaceGroups();
-		FaceGroup faceGroup = faceGroups.get( 0 );
+		FaceGroup faceGroup = faceGroups.getFirst();
 		List<Face3D> faces = faceGroup.getFaces();
 
-		Face3D face0 = faces.get( 0 );
+		Face3D face0 = faces.getFirst();
 		Face3D face1 = faces.get( 1 );
 		Face3D face2 = faces.get( 2 );
 		Face3D face3 = faces.get( 3 );

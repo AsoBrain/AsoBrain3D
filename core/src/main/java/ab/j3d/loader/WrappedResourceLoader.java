@@ -45,7 +45,7 @@ public class WrappedResourceLoader
 	/**
 	 * Set of requested files.
 	 */
-	private Set<String> requestedFiles = new HashSet<String>();
+	private Set<String> requestedFiles = new HashSet<>();
 
 	/**
 	 * Constructs a new {@link WrappedResourceLoader}.

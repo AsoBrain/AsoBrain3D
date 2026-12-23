@@ -110,7 +110,7 @@ public class ObjLoader
 	/**
 	 * Materials read from MTL file and/or referenced by OBJ file.
 	 */
-	private final Map<String,Appearance> materials = new HashMap<String,Appearance>();
+	private final Map<String,Appearance> materials = new HashMap<>();
 
 	/**
 	 * Default materials to use for OBJ files.
@@ -119,7 +119,7 @@ public class ObjLoader
 
 	static
 	{
-		Map<String,Appearance> materials = new HashMap<String,Appearance>();
+		Map<String,Appearance> materials = new HashMap<>();
 
 		/* default material (also used for unknown materials) */
 		materials.put( "default"      , BasicAppearance.createForColor( "default"      , new Color4f( 0xFFC0C0C0 ) ) );
@@ -289,10 +289,10 @@ public class ObjLoader
 		/*
 		 * Read OBJ data
 		 */
-		List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
-		List<Vector3f> textureVertices = new ArrayList<Vector3f>();
-		List<Vector3D> vertexNormals = new ArrayList<Vector3D>();
-		List<ObjFace> faces = new ArrayList<ObjFace>();
+		List<Vector3D> vertexCoordinates = new ArrayList<>();
+		List<Vector3f> textureVertices = new ArrayList<>();
+		List<Vector3D> vertexNormals = new ArrayList<>();
+		List<ObjFace> faces = new ArrayList<>();
 
 		Appearance material = DEFAULT_MATERIALS.get( "default" );
 		boolean skipMtl = isSkipMtl();
@@ -501,7 +501,7 @@ public class ObjLoader
 							throw new IOException( "vertex used before vertex declaration" );
 						}
 
-						List<ObjFaceVertex> faceVertices = new ArrayList<ObjFaceVertex>( argCount - 1 );
+						List<ObjFaceVertex> faceVertices = new ArrayList<>( argCount - 1 );
 
 						for ( int argIndex = 1 ; argIndex <= argCount ; argIndex++ )
 						{
@@ -652,7 +652,7 @@ public class ObjLoader
 		{
 			List<ObjFaceVertex> faceVertices = objFace.vertices;
 			int faceVertexCount = faceVertices.size();
-			List<Vertex3D> vertices = new ArrayList<Vertex3D>( faceVertexCount );
+			List<Vertex3D> vertices = new ArrayList<>( faceVertexCount );
 
 			boolean smooth = false;
 			Vector3D fixedVertexNormal = null;
@@ -695,7 +695,7 @@ public class ObjLoader
 
 					if ( assignedVertexNormals == null )
 					{
-						assignedVertexNormals = new ArrayList<Vector3D>( vertexCoordinates.size() );
+						assignedVertexNormals = new ArrayList<>( vertexCoordinates.size() );
 						for ( int i = vertexCoordinates.size() ; --i >= 0 ; )
 						{
 							assignedVertexNormals.add( Vector3D.ZERO );

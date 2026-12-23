@@ -101,12 +101,12 @@ public class Scene
 	/**
 	 * Content nodes.
 	 */
-	private final Map<Object, ContentNode> contentNodes = new LinkedHashMap<Object, ContentNode>();
+	private final Map<Object, ContentNode> contentNodes = new LinkedHashMap<>();
 
 	/**
 	 * List of listeners to notify about scene update events.
 	 */
-	private final List<SceneUpdateListener> sceneUpdateListeners = new ArrayList<SceneUpdateListener>();
+	private final List<SceneUpdateListener> sceneUpdateListeners = new ArrayList<>();
 
 	/**
 	 * Plane controls for the entire scene.
@@ -167,7 +167,7 @@ public class Scene
 	public Scene( double unit )
 	{
 		this.unit = unit;
-		planeControls = new ArrayList<ScenePlaneControl>();
+		planeControls = new ArrayList<>();
 		bounds = null;
 	}
 
@@ -264,7 +264,7 @@ public class Scene
 	 */
 	public final Set<Object> getContentNodeIDs()
 	{
-		return new HashSet<Object>( contentNodes.keySet() );
+		return new HashSet<>( contentNodes.keySet() );
 	}
 
 	/**
@@ -274,7 +274,7 @@ public class Scene
 	 */
 	public final List<ContentNode> getContentNodes()
 	{
-		return new ArrayList<ContentNode>( contentNodes.values() );
+		return new ArrayList<>( contentNodes.values() );
 	}
 
 	/**

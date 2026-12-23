@@ -38,7 +38,7 @@ public class HierarchyChunk
 	/**
 	 * Collection of subchunks.
 	 */
-	private final List<Chunk> chunks = new ArrayList<Chunk>();
+	private final List<Chunk> chunks = new ArrayList<>();
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -106,7 +106,7 @@ public class HierarchyChunk
 	 */
 	public final List<Chunk> getChunksByID( int id )
 	{
-		List<Chunk> collect = new ArrayList<Chunk>();
+		List<Chunk> collect = new ArrayList<>();
 
 		for ( int i = 0 ; i < getChunkCount() ; i++ )
 		{

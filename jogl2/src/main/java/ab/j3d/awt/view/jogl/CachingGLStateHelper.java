@@ -79,7 +79,7 @@ public class CachingGLStateHelper
 		blendFuncSource = GL.GL_ONE;
 		blendFuncDestination = GL.GL_ZERO;
 
-		enableStates = new HashMap<Integer, Boolean>();
+		enableStates = new HashMap<>();
 
 		cached = 0;
 		total = 0;

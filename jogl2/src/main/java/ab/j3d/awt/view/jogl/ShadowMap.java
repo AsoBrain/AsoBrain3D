@@ -265,14 +265,12 @@ public class ShadowMap
 			Light3D light = this.light;
 			Matrix3D lightNodeTransform = transform;
 
-			if ( light instanceof DirectionalLight3D )
+			if ( light instanceof DirectionalLight3D directional )
 			{
-				DirectionalLight3D directional = (DirectionalLight3D)light;
 				lightViewTransform = Matrix3D.getFromToTransform( Vector3D.ZERO, lightNodeTransform.rotate( directional.getDirection() ), Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 			}
-			else if ( light instanceof SpotLight3D )
+			else if ( light instanceof SpotLight3D spot )
 			{
-				SpotLight3D spot = (SpotLight3D)light;
 				lightViewTransform = Matrix3D.getFromToTransform( lightNodeTransform.getTranslation(), lightNodeTransform.transform( spot.getDirection() ), Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 			}
 			else
@@ -295,9 +293,8 @@ public class ShadowMap
 			{
 				double zNear = Math.max( zFar / 10000.0, -max.z );
 
-				if ( light instanceof SpotLight3D )
+				if ( light instanceof SpotLight3D spot )
 				{
-					SpotLight3D spot = (SpotLight3D)light;
 					glu.gluPerspective( 2.0 * (double)spot.getSpreadAngle(), 1.0, zNear, zFar );
 				}
 				else // point light

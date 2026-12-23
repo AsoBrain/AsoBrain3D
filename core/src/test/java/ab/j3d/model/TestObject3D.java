@@ -76,7 +76,7 @@ class TestObject3D
 		List<Face3DIntersection> selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, Matrix3D.IDENTITY, twoSidedPlaneOnZ0 ), Matrix3D.IDENTITY, new BasicRay3D( 0.0, 0.0, -500.0, 0.0, 0.0, 1.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
 
-		Face3DIntersection intersection = selection.get( 0 );
+		Face3DIntersection intersection = selection.getFirst();
 		Object tag1 = intersection.getObjectID();
 		Vector3D intersectionPoint = intersection.getIntersectionPoint();
 		Matrix3D object2world = intersection.getObject2world();
@@ -89,7 +89,7 @@ class TestObject3D
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform1, new BasicRay3D( -25.0, -500.0, -25.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
 
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		intersectionPoint = intersection.getIntersectionPoint();
 		object2world = intersection.getObject2world();
@@ -102,13 +102,13 @@ class TestObject3D
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform1, new BasicRay3D( -25.0, -50.0, 25.0, Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform1, new BasicRay3D( 50.0, -500.0, 50.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 
@@ -120,7 +120,7 @@ class TestObject3D
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform2, new BasicRay3D( 150.0, -50.0, 0.0, 1.0, 0.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 
@@ -132,13 +132,13 @@ class TestObject3D
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform2, twoSidedPlaneOnZ0 ), transform2, new BasicRay3D( 100.0, 0.0, 25.0, 1.0, 0.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform2, twoSidedPlaneOnZ0 ), transform2, new BasicRay3D( -500.0, 0.0, 0.0, 1.0, 0.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
-		intersection = selection.get( 0 );
+		intersection = selection.getFirst();
 		tag1 = intersection.getObjectID();
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 	}

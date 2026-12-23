@@ -349,7 +349,7 @@ extends Object3D
 		double planeDistance = Vector3D.dot( vertexCoordinates.get( vertexIndices[ 0 ] ), normal );
 
 		UVGenerator uvGenerator = UVGenerator.getColorMapInstance( appearance, uvMap, normal, false );
-		List<Vertex3D> vertices = new ArrayList<Vertex3D>( vertexIndices.length );
+		List<Vertex3D> vertices = new ArrayList<>( vertexIndices.length );
 		for ( int vertexIndex : vertexIndices )
 		{
 			var vertex = new Vertex3D( vertexCoordinates, vertexIndex );
@@ -412,9 +412,8 @@ extends Object3D
 
 			result = ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) );
 		}
-		else if ( other instanceof Sphere3D ) /* box vs. sphere */
+		else if ( other instanceof Sphere3D sphere ) /* box vs. sphere */
 		{
-			Sphere3D sphere = (Sphere3D)other;
 			double centerX = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
 			double centerY = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
 			double centerZ = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );

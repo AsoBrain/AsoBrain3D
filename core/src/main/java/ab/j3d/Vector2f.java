@@ -398,9 +398,8 @@ public class Vector2f
 		{
 			result = true;
 		}
-		else if ( other instanceof Vector2f )
+		else if ( other instanceof Vector2f v )
 		{
-			Vector2f v = (Vector2f)other;
 			result = equals( v.getX(), v.getY() );
 		}
 		else

@@ -135,9 +135,8 @@ public class QuadStrip
 		{
 			result = true;
 		}
-		else if ( obj instanceof QuadStrip )
+		else if ( obj instanceof QuadStrip other )
 		{
-			QuadStrip other = (QuadStrip)obj;
 			result = Arrays.equals( vertices, other.vertices );
 		}
 		else

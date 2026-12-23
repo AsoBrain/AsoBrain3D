@@ -51,7 +51,7 @@ public class Node3DCollector
 	 */
 	public Node3DCollector( @Nullable Class<? extends Node3D> collectedNodeType )
 	{
-		this( new ArrayList<Node3DPath>(), collectedNodeType );
+		this( new ArrayList<>(), collectedNodeType );
 	}
 
 	/**

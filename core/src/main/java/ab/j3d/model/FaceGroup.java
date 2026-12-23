@@ -64,7 +64,7 @@ public class FaceGroup
 	 */
 	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
-		faces = new ArrayList<Face3D>();
+		faces = new ArrayList<>();
 		this.appearance = appearance;
 		this.smooth = smooth;
 		this.twoSided = twoSided;
@@ -80,7 +80,7 @@ public class FaceGroup
 	 */
 	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided, Collection<Face3D> faces )
 	{
-		this.faces = new ArrayList<Face3D>( faces );
+		this.faces = new ArrayList<>( faces );
 		this.appearance = appearance;
 		this.smooth = smooth;
 		this.twoSided = twoSided;
@@ -155,9 +155,8 @@ public class FaceGroup
 		{
 			result = true;
 		}
-		else if ( obj instanceof FaceGroup )
+		else if ( obj instanceof FaceGroup other )
 		{
-			FaceGroup other = (FaceGroup)obj;
 			result = smooth == other.smooth &&
 			         twoSided == other.twoSided &&
 			         ( ( appearance != null ) ? appearance.equals( other.appearance ) : ( other.appearance == null ) ) &&

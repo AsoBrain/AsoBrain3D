@@ -39,7 +39,7 @@ public class Graph<T>
 	/**
 	 * Nodes in the graph.
 	 */
-	private final Map<T,Node<T>> nodeMap = new HashMap<T,Node<T>>();
+	private final Map<T,Node<T>> nodeMap = new HashMap<>();
 
 	public Iterator<Node<T>> iterator()
 	{
@@ -108,7 +108,7 @@ public class Graph<T>
 		Node<T> result = get( data );
 		if ( result == null )
 		{
-			result = new Node<T>( data );
+			result = new Node<>( data );
 			add( result );
 		}
 		return result;
@@ -180,7 +180,7 @@ public class Graph<T>
 			Set<Node<T>> connected = this.connected;
 			if ( ! ( connected instanceof HashSet ) )
 			{
-				connected = new HashSet<Node<T>>();
+				connected = new HashSet<>();
 				this.connected = connected;
 			}
 

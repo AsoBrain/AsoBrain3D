@@ -123,9 +123,8 @@ public class FrustumDemo
 			public RenderStyle applyFilter( RenderStyle style, Object context )
 			{
 				RenderStyle result = style;
-				if ( context instanceof Node3DPath )
+				if ( context instanceof Node3DPath path )
 				{
-					Node3DPath path = (Node3DPath)context;
 					if ( path.getNode() instanceof Object3D )
 					{
 						Object3D object = (Object3D)path.getNode();

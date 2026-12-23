@@ -143,9 +143,9 @@ extends Object3D
 			/*
 			 * Generate vertices and normals.
 			 */
-			List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( numEdges + numEdges );
-			List<Vector3D> vertexNormals = new ArrayList<Vector3D>( numEdges );
-			List<Vector3D> faceNormals = new ArrayList<Vector3D>( numEdges );
+			List<Vector3D> vertexCoordinates = new ArrayList<>( numEdges + numEdges );
+			List<Vector3D> vertexNormals = new ArrayList<>( numEdges );
+			List<Vector3D> faceNormals = new ArrayList<>( numEdges );
 
 			double radStep = ( flipNormals ? -2.0 : 2.0 ) * Math.PI / (double)numEdges;
 
@@ -179,7 +179,7 @@ extends Object3D
 			{
 				FaceGroup faceGroup = getFaceGroup( bottomAppearance, false, false );
 				Vector3D faceNormal = flipNormals ? Vector3D.POSITIVE_Z_AXIS : Vector3D.NEGATIVE_Z_AXIS;
-				List<Vertex3D> faceVertices = new ArrayList<Vertex3D>( numEdges );
+				List<Vertex3D> faceVertices = new ArrayList<>( numEdges );
 				UVGenerator uvGenerator = UVGenerator.getColorMapInstance( bottomAppearance, bottomMap, faceNormal, false );
 
 				int[] outline = new int[ numEdges + 1 ];
@@ -215,7 +215,7 @@ extends Object3D
 				int vertexIndex2 = numEdges + vertexIndex1;
 				int vertexIndex3 = numEdges + vertexIndex0;
 
-				List<Vertex3D> faceVertices = new ArrayList<Vertex3D>( 4 );
+				List<Vertex3D> faceVertices = new ArrayList<>( 4 );
 				UVGenerator uvGenerator = UVGenerator.getColorMapInstance( sideAppearance, sideMap, faceNormal, false );
 
 				Vector3D point = vertexCoordinates.get( vertexIndex0 );
@@ -244,7 +244,7 @@ extends Object3D
 			{
 				FaceGroup faceGroup = getFaceGroup( topAppearance, false, false );
 				Vector3D faceNormal = flipNormals ? Vector3D.NEGATIVE_Z_AXIS : Vector3D.POSITIVE_Z_AXIS;
-				List<Vertex3D> faceVertices = new ArrayList<Vertex3D>( numEdges );
+				List<Vertex3D> faceVertices = new ArrayList<>( numEdges );
 				UVGenerator uvGenerator = UVGenerator.getColorMapInstance( topAppearance, topMap, faceNormal, false );
 
 				int[] outline = new int[ numEdges + 1 ];
@@ -271,7 +271,7 @@ extends Object3D
 		}
 		else // create disc
 		{
-			List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( numEdges );
+			List<Vector3D> vertexCoordinates = new ArrayList<>( numEdges );
 			double radStep = ( flipNormals ? -2.0 : 2.0 ) * Math.PI / (double)numEdges;
 
 			for ( int i = 0; i < numEdges; i++ )
@@ -287,7 +287,7 @@ extends Object3D
 
 			FaceGroup faceGroup = getFaceGroup( bottomAppearance, false, true );
 			Vector3D faceNormal = flipNormals ? Vector3D.NEGATIVE_Z_AXIS : Vector3D.POSITIVE_Z_AXIS;
-			List<Vertex3D> faceVertices = new ArrayList<Vertex3D>( numEdges );
+			List<Vertex3D> faceVertices = new ArrayList<>( numEdges );
 			UVGenerator uvGenerator = UVGenerator.getColorMapInstance( bottomAppearance, bottomMap, faceNormal, false );
 			int[] outline = new int[ numEdges + 1 ];
 			int[] fanVertices = new int[ numEdges ];
@@ -340,9 +340,8 @@ extends Object3D
 	{
 		boolean result;
 
-		if ( other instanceof Sphere3D )
+		if ( other instanceof Sphere3D sphere )
 		{
-			Sphere3D sphere = (Sphere3D)other;
 			double x = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
 			double y = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
 			double z = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
@@ -386,9 +385,8 @@ extends Object3D
 				 * If the other object is also a cylinder, test if it contains
 				 * this cylinder.
 				 */
-				if ( !containsPoint && other instanceof Cylinder3D )
+				if ( !containsPoint && other instanceof Cylinder3D otherCylinder )
 				{
-					Cylinder3D otherCylinder = (Cylinder3D)other;
 
 					/*
 					 * Only solid cylinders can contain anything.
@@ -425,9 +423,8 @@ extends Object3D
 		{
 			result = true;
 		}
-		else if ( other instanceof Cylinder3D )
+		else if ( other instanceof Cylinder3D cylinder )
 		{
-			Cylinder3D cylinder = (Cylinder3D)other;
 			result = ( height == cylinder.height ) &&
 			         ( radius == cylinder.radius ) &&
 			         ( numEdges == cylinder.numEdges ) &&

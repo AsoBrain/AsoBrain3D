@@ -86,7 +86,7 @@ public class Tessellator
 	 */
 	public Tessellator( Mesh mesh )
 	{
-		this( new HashList<Vector2D>(), mesh );
+		this( new HashList<>(), mesh );
 	}
 
 	/**

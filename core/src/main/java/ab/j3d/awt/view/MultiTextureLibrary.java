@@ -37,7 +37,7 @@ implements TextureLibrary
 	/**
 	 * Texture libraries.
 	 */
-	private final List<TextureLibrary> textureLibraries = new ArrayList<TextureLibrary>();
+	private final List<TextureLibrary> textureLibraries = new ArrayList<>();
 
 	public void addTextureLibrary( TextureLibrary textureLibrary )
 	{

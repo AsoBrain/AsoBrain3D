@@ -150,7 +150,7 @@ class TriangleMeshChunk
 	{
 		int numberOfVertices = readUnsignedShort( in );
 
-		List<Vector3D> vertices = new ArrayList<Vector3D>( numberOfVertices );
+		List<Vector3D> vertices = new ArrayList<>( numberOfVertices );
 		for ( int i = 0; i < numberOfVertices; i++ )
 		{
 			vertices.add( new Vector3D( (double)readFloat( in ), (double)readFloat( in ), (double)readFloat( in ) ) );

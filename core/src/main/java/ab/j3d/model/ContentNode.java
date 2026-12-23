@@ -56,7 +56,7 @@ public class ContentNode
 	/**
 	 * Context actions.
 	 */
-	private final List<Action> contextActions = new ArrayList<Action>();
+	private final List<Action> contextActions = new ArrayList<>();
 
 	/**
 	 * Cached collection of nodes the content of this node.
@@ -71,7 +71,7 @@ public class ContentNode
 	/**
 	 * List of {@link SubPlaneControl}'s attached to this Node.
 	 */
-	private final List<SubPlaneControl> subPlaneControls = new ArrayList<SubPlaneControl>();
+	private final List<SubPlaneControl> subPlaneControls = new ArrayList<>();
 
 	/**
 	 * Supported {@link PlaneControl} of this node.
@@ -81,7 +81,7 @@ public class ContentNode
 	/**
 	 * List of listeners to notify about node events.
 	 */
-	private final List<ContentNodeUpdateListener> contentNodeUpdateListeners = new ArrayList<ContentNodeUpdateListener>();
+	private final List<ContentNodeUpdateListener> contentNodeUpdateListeners = new ArrayList<>();
 
 	/**
 	 * Defines control behavior for the node.
@@ -159,18 +159,16 @@ public class ContentNode
 				for ( Node3DPath thisPath : thisContent )
 				{
 					Node3D thisNode = thisPath.getNode();
-					if ( thisNode instanceof Object3D )
+					if ( thisNode instanceof Object3D thisObject )
 					{
-						Object3D thisObject = (Object3D) thisNode;
 						Matrix3D thisObject2ThisNode = thisPath.getTransform();
 						Matrix3D thatNode2ThisObject = thatNode2ThisNode.multiplyInverse( thisObject2ThisNode );
 
 						for ( Node3DPath thatPath : thatContent )
 						{
 							Node3D thatNode = thatPath.getNode();
-							if ( thatNode instanceof Object3D )
+							if ( thatNode instanceof Object3D thatObject )
 							{
-								Object3D thatObject = (Object3D) thatNode;
 								Matrix3D thatObject2ThatNode = thatPath.getTransform();
 								Matrix3D thatObject2ThisObject = thatObject2ThatNode.multiply( thatNode2ThisObject );
 

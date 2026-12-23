@@ -128,9 +128,8 @@ public abstract class AbstractTextureMap
 		{
 			result = true;
 		}
-		else if ( other instanceof TextureMap )
+		else if ( other instanceof TextureMap map )
 		{
-			TextureMap map = (TextureMap)other;
 			result = MathTools.equals( name, map.getName() ) &&
 			         ( physicalWidth == map.getPhysicalWidth() ) &&
 			         ( physicalHeight == map.getPhysicalHeight() );

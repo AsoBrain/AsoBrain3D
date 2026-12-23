@@ -83,7 +83,7 @@ public class ZjfLoader
 		List<Integer> partlist = assembly.partList;
 		List<Matrix3D> matrixlist = assembly.matrixList;
 
-		List<Object3D> convertedParts = new ArrayList<Object3D>( parts.size() );
+		List<Object3D> convertedParts = new ArrayList<>( parts.size() );
 		for ( Part part : parts )
 		{
 			convertedParts.add( convertPartToObject3D( part ) );
@@ -575,7 +575,7 @@ public class ZjfLoader
 					break;
 
 				case READ_HARD_POINTS:
-					currentPart.hardPoints = new ArrayList<Integer>();
+					currentPart.hardPoints = new ArrayList<>();
 					stream.pushBack();
 
 					do
@@ -593,7 +593,7 @@ public class ZjfLoader
 					break;
 
 				case READ_SOFT_POINTS:
-					currentPart.softPoints = new ArrayList<Integer>();
+					currentPart.softPoints = new ArrayList<>();
 					stream.pushBack();
 
 					do
@@ -612,7 +612,7 @@ public class ZjfLoader
 
 				case READ_THREAD_DATA:
 				{
-					List<Double> data = new ArrayList<Double>( 8 );
+					List<Double> data = new ArrayList<>( 8 );
 					stream.pushBack();
 
 					do
@@ -625,7 +625,7 @@ public class ZjfLoader
 
 						if ( data.size() == 8 )
 						{
-							Double threadType = data.get( 0 );
+							Double threadType = data.getFirst();
 
 							var thread = new Thread();
 							thread.type = threadType.intValue();
@@ -789,10 +789,10 @@ public class ZjfLoader
 	 */
 	public static class Assembly
 	{
-		private List<Part> partDefinitions = new ArrayList<Part>();
-		private List<Integer> partList = new ArrayList<Integer>();
-		private List<Matrix3D> matrixList = new ArrayList<Matrix3D>();
-		private List<Matrix3D> explosionMatrixList = new ArrayList<Matrix3D>();
+		private List<Part> partDefinitions = new ArrayList<>();
+		private List<Integer> partList = new ArrayList<>();
+		private List<Matrix3D> matrixList = new ArrayList<>();
+		private List<Matrix3D> explosionMatrixList = new ArrayList<>();
 
 		/**
 		 * Get part definitions in this assembly.
@@ -832,13 +832,13 @@ public class ZjfLoader
 		private int alpha;
 		private Color4f color;
 		private String name;
-		private List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
+		private List<Vector3D> vertexCoordinates = new ArrayList<>();
 		private String mid;
-		private List<Triangle> triangles = new ArrayList<Triangle>();
-		private List<Vector3D> normals = new ArrayList<Vector3D>();
+		private List<Triangle> triangles = new ArrayList<>();
+		private List<Vector3D> normals = new ArrayList<>();
 		private List<Integer> hardPoints;
 		private List<Integer> softPoints;
-		private List<Thread> threads = new ArrayList<Thread>();
+		private List<Thread> threads = new ArrayList<>();
 
 		public String getName()
 		{
@@ -888,8 +888,8 @@ public class ZjfLoader
 			int degrees = rotations * 360;
 			double stepX = (float) ( l / (double) degrees );
 
-			helixPoints = new ArrayList<Vector3D>( 1 + degrees / 30 );
-			helixvectors = new ArrayList<Vector3D>( 1 + degrees / 30 );
+			helixPoints = new ArrayList<>( 1 + degrees / 30 );
+			helixvectors = new ArrayList<>( 1 + degrees / 30 );
 
 			double xpos = 0.0;
 

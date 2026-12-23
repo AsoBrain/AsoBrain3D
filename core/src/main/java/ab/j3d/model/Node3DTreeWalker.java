@@ -197,9 +197,9 @@ public class Node3DTreeWalker
 	{
 		Matrix3D result = currentTransform;
 
-		if ( node instanceof Transform3D )
+		if ( node instanceof Transform3D transform3D )
 		{
-			Matrix3D nodeTransform = ( (Transform3D) node ).getTransform();
+			Matrix3D nodeTransform = transform3D.getTransform();
 			if ( nodeTransform != Matrix3D.IDENTITY )
 			{
 				result = nodeTransform.multiply( result );

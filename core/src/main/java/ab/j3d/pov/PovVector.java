@@ -134,9 +134,8 @@ public class PovVector
 		{
 			result = true;
 		}
-		else if ( other instanceof PovVector )
+		else if ( other instanceof PovVector otherVector )
 		{
-			PovVector otherVector = (PovVector)other;
 			result = vector.equals( otherVector.vector );
 		}
 		else

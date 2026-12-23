@@ -144,7 +144,7 @@ class TestNode3DTreeWalker
 			Node3DTreeWalker.walk( testVisitor, root );
 			List<Node3DPath> visitedPaths = testVisitor.visitedNodePaths;
 
-			Map<Node3DPath,Node3DPath> exptectedToCollectedPath = new HashMap<Node3DPath, Node3DPath>();
+			Map<Node3DPath,Node3DPath> exptectedToCollectedPath = new HashMap<>();
 			int expectedNumberOfVisitedPaths = ( ( abortAt >= 0 ) && ( abortAt < expectedPaths.size() ) ) ? ( abortAt + 1 ) : expectedPaths.size();
 
 			for ( int i = 0; i < Math.min( visitedPaths.size(), expectedNumberOfVisitedPaths ); i++ )
@@ -179,7 +179,7 @@ class TestNode3DTreeWalker
 		/**
 		 * Paths to nodes that were visited in order of visit.
 		 */
-		final List<Node3DPath> visitedNodePaths = new ArrayList<Node3DPath>();
+		final List<Node3DPath> visitedNodePaths = new ArrayList<>();
 
 		/**
 		 * Index of visited node to abort tree walk at (-1 if never).

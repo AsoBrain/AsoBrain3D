@@ -96,7 +96,7 @@ public class Model
 	 */
 	public Model()
 	{
-		scene = new HashSet<SceneElement>();
+		scene = new HashSet<>();
 
 		selection = null;
 		selectedFace = null;

@@ -220,7 +220,7 @@ public class BoxUVMap
 		{
 			if ( vertexCoordinates.size() >= 3 )
 			{
-				Vector3D p0 = vertexCoordinates.get( 0 );
+				Vector3D p0 = vertexCoordinates.getFirst();
 				Vector3D p1 = vertexCoordinates.get( 1 );
 				Vector3D p2 = vertexCoordinates.get( 2 );
 
@@ -270,9 +270,8 @@ public class BoxUVMap
 		{
 			result = true;
 		}
-		else if ( obj instanceof BoxUVMap )
+		else if ( obj instanceof BoxUVMap other )
 		{
-			BoxUVMap other = (BoxUVMap)obj;
 			result = Arrays.equals( flips, other.flips ) &&
 			         box2wcs.equals( other.box2wcs ) &&
 			         Arrays.equals( maps, other.maps );

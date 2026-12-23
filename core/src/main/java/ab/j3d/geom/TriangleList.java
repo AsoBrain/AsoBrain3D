@@ -78,9 +78,8 @@ public class TriangleList
 		{
 			result = true;
 		}
-		else if ( obj instanceof TriangleList )
+		else if ( obj instanceof TriangleList other )
 		{
-			TriangleList other = (TriangleList)obj;
 			result = Arrays.equals( vertices, other.vertices );
 		}
 		else

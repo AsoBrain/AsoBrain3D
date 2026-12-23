@@ -36,19 +36,19 @@ public class PovScene
 	/**
 	 * All main branches of geometry in the scene.
 	 */
-	private final List<PovGeometry> geometry = new ArrayList<PovGeometry>();
+	private final List<PovGeometry> geometry = new ArrayList<>();
 
 	/**
 	 * All globally defined textures in the scene.
 	 * These textures will be declared on top of the pov source
 	 * like : #declare TEX_name = texture { definition }
 	 */
-	private final Map<String,PovTexture> textures = new LinkedHashMap<String,PovTexture>();
+	private final Map<String,PovTexture> textures = new LinkedHashMap<>();
 
 	/**
 	 * Declared or predefined shapes in the scene.
 	 */
-	private final Map<String,PovGeometry> declaredShapes = new HashMap<String,PovGeometry>();
+	private final Map<String,PovGeometry> declaredShapes = new HashMap<>();
 
 	/**
 	 * Background color of the scene.
@@ -125,7 +125,7 @@ public class PovScene
 	 */
 	static PovWriter getPovWriter( Writer out, @Nullable TextureLibrary textureLibrary )
 	{
-		return ( out instanceof PovWriter ) ? (PovWriter)out : new PovWriter( out, textureLibrary, "\t" );
+		return ( out instanceof PovWriter pw ) ? pw : new PovWriter( out, textureLibrary, "\t" );
 	}
 
 	/**
@@ -185,7 +185,7 @@ public class PovScene
 	 */
 	public <T extends PovGeometry> List<T> getGeometry( Class<T> type )
 	{
-		List<T> result = new ArrayList<T>();
+		List<T> result = new ArrayList<>();
 		for ( PovGeometry geometry : this.geometry )
 		{
 			if ( type.isInstance( geometry ) )

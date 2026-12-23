@@ -52,7 +52,7 @@ public class DefaultViewControl
 	/**
 	 * List of registered views.
 	 */
-	private final List<View3D> views = new ArrayList<View3D>();
+	private final List<View3D> views = new ArrayList<>();
 
 	/**
 	 * Currently node being controlled.
@@ -119,7 +119,7 @@ public class DefaultViewControl
 		Ray3D pointerRay = event.getPointerRay();
 
 		List<ContentNode> contentNodes = scene.getContentNodes();
-		Map<ContentNodeControl,Double> controlDepths = new HashMap<ContentNodeControl, Double>();
+		Map<ContentNodeControl,Double> controlDepths = new HashMap<>();
 
 		for ( Iterator<ContentNode> it = contentNodes.iterator(); it.hasNext(); )
 		{
@@ -219,7 +219,7 @@ public class DefaultViewControl
 			controlledContentNodes = previousContentNodes;
 			if ( controlledContentNodes.size() > 1 )
 			{
-				controlledContentNodes.add( controlledContentNodes.remove( 0 ) );
+				controlledContentNodes.add( controlledContentNodes.removeFirst() );
 			}
 		}
 		else
@@ -240,7 +240,7 @@ public class DefaultViewControl
 				// Fix order of '_previousContentNodes' (this node's control must come first).
 				for ( int i = 0; i < controlledContentNodes.indexOf( contentNode ); i++ )
 				{
-					controlledContentNodes.add( controlledContentNodes.remove( 0 ) );
+					controlledContentNodes.add( controlledContentNodes.removeFirst() );
 				}
 
 				updateViews();
@@ -583,9 +583,8 @@ public class DefaultViewControl
 		for ( ContentNode node : scene.getContentNodes() )
 		{
 			ContentNodeControl control = node.getControl();
-			if ( ( control instanceof ViewOverlay ) )
+			if ( ( control instanceof ViewOverlay overlay ) )
 			{
-				ViewOverlay overlay = (ViewOverlay)control;
 				overlay.paintOverlay( view, g2d );
 			}
 		}

@@ -60,7 +60,7 @@ public class RenderingPolicyComboBox
 
 		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		Map<RenderingPolicy,String> labels = new EnumMap<RenderingPolicy, String>( RenderingPolicy.class );
+		Map<RenderingPolicy,String> labels = new EnumMap<>( RenderingPolicy.class );
 		for ( RenderingPolicy value : values )
 		{
 			labels.put( value, bundle.getString( value.name() ) );

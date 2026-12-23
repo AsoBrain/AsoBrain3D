@@ -102,7 +102,7 @@ class TestCylinder3D
 		List<FaceGroup> faceGroups = actual.getFaceGroups();
 		// Only 1 face group for a cylinder without caps.
 		assertEquals( 1, faceGroups.size(), message + ": unexpected number of face groups" );
-		FaceGroup faceGroup = faceGroups.get( 0 );
+		FaceGroup faceGroup = faceGroups.getFirst();
 
 		List<Face3D> faces = faceGroup.getFaces();
 		assertEquals( faces.size(), expectedNormals.length, message + ": unexpected number of faces" );

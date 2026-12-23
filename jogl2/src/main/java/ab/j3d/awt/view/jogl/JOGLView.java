@@ -702,14 +702,14 @@ implements GLEventListener
 				Component oldRoot = this.root;
 				if ( oldRoot != root )
 				{
-					if ( oldRoot instanceof Window )
+					if ( oldRoot instanceof Window window )
 					{
-						( (Window)oldRoot ).removeWindowListener( this );
+						window.removeWindowListener( this );
 					}
 
-					if ( root instanceof Window )
+					if ( root instanceof Window window1 )
 					{
-						( (Window)root ).addWindowListener( this );
+						window1.addWindowListener( this );
 					}
 
 					this.root = root;

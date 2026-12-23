@@ -58,7 +58,7 @@ public class Node3D
 	 */
 	public Node3D()
 	{
-		children = new ArrayList<Node3D>();
+		children = new ArrayList<>();
 		tag = null;
 	}
 
@@ -135,8 +135,8 @@ public class Node3D
 	public @Nullable Boolean getProperty( String name, @Nullable Boolean defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Boolean ) ? (Boolean)value :
-		       ( value instanceof Number ) ? ( ( ( (Number)value ).intValue() > 0 ) ? Boolean.TRUE : Boolean.FALSE ) :
+		return ( value instanceof Boolean b ) ? b :
+		       ( value instanceof Number n ) ? ( ( n.intValue() > 0 ) ? Boolean.TRUE : Boolean.FALSE ) :
 		       defaultValue;
 	}
 
@@ -152,8 +152,8 @@ public class Node3D
 	public @Nullable Integer getProperty( String name, @Nullable Integer defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Number ) ? ( value instanceof Integer ) ? (Integer)value : Integer.valueOf( ( (Number)value ).intValue() ) :
-		       ( value instanceof String ) ? Integer.valueOf( ( (String)value ).trim() ) :
+		return ( value instanceof Number ) ? ( value instanceof Integer i ) ? i : Integer.valueOf( ( (Number)value ).intValue() ) :
+		       ( value instanceof String s ) ? Integer.valueOf( s.trim() ) :
 		       defaultValue;
 	}
 
@@ -169,8 +169,8 @@ public class Node3D
 	public @Nullable Double getProperty( String name, @Nullable Double defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Number ) ? ( value instanceof Double ) ? (Double)value : Double.valueOf( ( (Number)value ).intValue() ) :
-		       ( value instanceof String ) ? Double.valueOf( ( (String)value ).trim() ) :
+		return ( value instanceof Number ) ? ( value instanceof Double d ) ? d : Double.valueOf( ( (Number)value ).intValue() ) :
+		       ( value instanceof String s ) ? Double.valueOf( s.trim() ) :
 		       defaultValue;
 	}
 
@@ -201,7 +201,7 @@ public class Node3D
 	public @Nullable Vector3D getProperty( String name, @Nullable Vector3D defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Vector3D ) ? (Vector3D)value : defaultValue;
+		return ( value instanceof Vector3D vd ) ? vd : defaultValue;
 	}
 
 	/**
@@ -216,7 +216,7 @@ public class Node3D
 	public @Nullable Matrix3D getProperty( String name, @Nullable Matrix3D defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Matrix3D ) ? (Matrix3D)value : defaultValue;
+		return ( value instanceof Matrix3D md ) ? md : defaultValue;
 	}
 
 	/**
@@ -231,7 +231,7 @@ public class Node3D
 	public @Nullable Bounds3D getProperty( String name, @Nullable Bounds3D defaultValue )
 	{
 		Object value = getProperty( name );
-		return ( value instanceof Bounds3D ) ? (Bounds3D)value : defaultValue;
+		return ( value instanceof Bounds3D bd ) ? bd : defaultValue;
 	}
 
 	/**
@@ -397,7 +397,7 @@ public class Node3D
 		}
 		else
 		{
-			result = new HashMap<String, Object>();
+			result = new HashMap<>();
 			if ( tag != null )
 			{
 				result.put( "tag", tag );
@@ -442,7 +442,7 @@ public class Node3D
 	 */
 	public List<Node3D> getChildren()
 	{
-		return new ArrayList<Node3D>( children );
+		return new ArrayList<>( children );
 	}
 
 	/**

@@ -157,9 +157,8 @@ public class Vertex3D
 		{
 			result = true;
 		}
-		else if ( object instanceof Vertex3D )
+		else if ( object instanceof Vertex3D other )
 		{
-			Vertex3D other = (Vertex3D)object;
 			result = ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
 			           ( colorMapU == colorMapU ? ( colorMapU == other.colorMapU ) : other.colorMapU != other.colorMapU ) &&
 			           ( colorMapV == colorMapV ? ( colorMapV == other.colorMapV ) : other.colorMapV != other.colorMapV ) &&

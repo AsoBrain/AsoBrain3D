@@ -62,8 +62,8 @@ class FacesChunk
 			/*short flag =*/ readShort( in );
 		}
 
-		materialNames = new ArrayList<String>();
-		materialIndices = new ArrayList<int[]>();
+		materialNames = new ArrayList<>();
+		materialIndices = new ArrayList<>();
 		this.numberOfFaces = numberOfFaces;
 		this.faces = faces;
 

@@ -56,7 +56,7 @@ public class ShapeTools
 	 */
 	public static List<Contour> createContours( Shape shape, double flatness, boolean counterClockwise, boolean keepOpenPaths )
 	{
-		List<Contour> result = new ArrayList<Contour>();
+		List<Contour> result = new ArrayList<>();
 		addContours( result, shape.getPathIterator( null, flatness ), counterClockwise, keepOpenPaths );
 		return result;
 	}
@@ -73,7 +73,7 @@ public class ShapeTools
 	 */
 	public static void addContours( Collection<Contour> contours, PathIterator pathIterator, boolean makeCounterClockwise, boolean keepOpenPaths )
 	{
-		List<Contour.Point> points = new ArrayList<Contour.Point>();
+		List<Contour.Point> points = new ArrayList<>();
 
 		boolean positiveAngles = false; /* encountered positive angles */
 		boolean negativeAngles = false; /* encountered negative angles */
@@ -94,7 +94,7 @@ public class ShapeTools
 						int pointCount = points.size();
 						if ( pointCount >= 2 )
 						{
-							List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
+							List<Contour.Point> vertices = new ArrayList<>( points );
 							Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
 							contours.add( new Contour( shapeClass, vertices ) );
 						}
@@ -147,7 +147,7 @@ public class ShapeTools
 					int pointCount = points.size();
 					if ( pointCount > 2 )
 					{
-						Contour.Point start = points.get( 0 );
+						Contour.Point start = points.getFirst();
 
 						Contour.Point last = points.get( pointCount - 1 );
 						if ( MathTools.almostEqual( start.x, last.x ) && MathTools.almostEqual( start.y, last.y ) )
@@ -182,7 +182,7 @@ public class ShapeTools
 
 							if ( reverseContour )
 							{
-								vertices = new ArrayList<Contour.Point>();
+								vertices = new ArrayList<>();
 								for ( int i = pointCount; --i >= 0; )
 								{
 									vertices.add( points.get( i ) );
@@ -191,7 +191,7 @@ public class ShapeTools
 							}
 							else
 							{
-								vertices = new ArrayList<Contour.Point>( points );
+								vertices = new ArrayList<>( points );
 							}
 
 							Contour.ShapeClass shapeClass = ( positiveAngles && negativeAngles ) ? counterClockwise ? Contour.ShapeClass.CCW_CONCAVE : Contour.ShapeClass.CW_CONCAVE :
@@ -216,7 +216,7 @@ public class ShapeTools
 			int pointCount = points.size();
 			if ( pointCount >= 2 )
 			{
-				List<Contour.Point> vertices = new ArrayList<Contour.Point>( points );
+				List<Contour.Point> vertices = new ArrayList<>( points );
 				Contour.ShapeClass shapeClass = ( pointCount == 2 ) ? Contour.ShapeClass.LINE_SEGMENT : Contour.ShapeClass.OPEN_PATH;
 				contours.add( new Contour( shapeClass, vertices ) );
 				points.clear();
@@ -506,9 +506,8 @@ public class ShapeTools
 
 		Contour.ShapeClass result;
 
-		if ( shape instanceof Rectangle2D )
+		if ( shape instanceof Rectangle2D rectangle )
 		{
-			Rectangle2D rectangle = (Rectangle2D)shape;
 
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
@@ -519,15 +518,13 @@ public class ShapeTools
 				result = Contour.ShapeClass.CCW_QUAD;
 			}
 		}
-		else if ( shape instanceof Line2D )
+		else if ( shape instanceof Line2D line )
 		{
-			Line2D line = (Line2D)shape;
 
 			result = ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
 		}
-		else if ( shape instanceof Arc2D )
+		else if ( shape instanceof Arc2D arc )
 		{
-			Arc2D arc = (Arc2D)shape;
 
 			if ( ( arc.getWidth() <= 0.0 ) || ( arc.getHeight() <= 0.0 ) )
 			{
@@ -872,17 +869,15 @@ public class ShapeTools
 		df.setMinimumFractionDigits( 0 );
 		df.setMaximumFractionDigits( 2 );
 
-		if ( shape instanceof Line2D )
+		if ( shape instanceof Line2D line )
 		{
-			Line2D line = (Line2D)shape;
 			result = "Line2D( p1:[" + df.format( line.getX1() ) +
 			         ',' + df.format( line.getY1() ) +
 			         "], p2:[" + df.format( line.getX2() ) +
 			         ',' + df.format( line.getY2() ) + "] )";
 		}
-		else if ( shape instanceof Rectangle2D )
+		else if ( shape instanceof Rectangle2D rectangle )
 		{
-			Rectangle2D rectangle = (Rectangle2D)shape;
 			result = "Rectangle2D( x:" + df.format( rectangle.getX() ) +
 			         ", y:" + df.format( rectangle.getY() ) +
 			         ", w:" + df.format( rectangle.getWidth() ) +

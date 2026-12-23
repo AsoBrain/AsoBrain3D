@@ -128,28 +128,28 @@ class TestViewControlInput
 
 		selection = input.getIntersections( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 3", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 3", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 2", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 2", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 3, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 3", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 3", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 2", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 		assertEquals( "Plane 1", selection.get( 2 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 4", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 4", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 4", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 4", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
@@ -157,12 +157,12 @@ class TestViewControlInput
 
 		selection = input.getIntersections( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
 		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 6", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 6", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 		assertEquals( "Plane 7", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "The number of intersected faces is not 2, but " + selection.size() );
-		assertEquals( "Plane 7", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 7", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
 
 		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ) );
 		assertEquals( 0, selection.size(), "Incorrect number of intersected faces;" );

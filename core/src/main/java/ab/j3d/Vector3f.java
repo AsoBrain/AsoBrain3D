@@ -481,9 +481,8 @@ public class Vector3f
 		{
 			result = true;
 		}
-		else if ( other instanceof Vector3f )
+		else if ( other instanceof Vector3f v )
 		{
-			Vector3f v = (Vector3f)other;
 			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 		}
 		else

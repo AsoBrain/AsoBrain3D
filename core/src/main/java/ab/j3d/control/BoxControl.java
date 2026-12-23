@@ -122,7 +122,7 @@ public class BoxControl
 	 */
 	public BoxControl( ContentNode node, boolean insideOfBox )
 	{
-		List<BoxSide> sides = new ArrayList<BoxSide>( BoxSide.Side.values().length );
+		List<BoxSide> sides = new ArrayList<>( BoxSide.Side.values().length );
 		for ( BoxSide.Side side : BoxSide.Side.values() )
 		{
 			sides.add( new ContentNodeBoxSide( node, side, insideOfBox ) );

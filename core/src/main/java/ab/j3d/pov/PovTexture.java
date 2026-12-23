@@ -1341,9 +1341,8 @@ extends PovObject
 	{
 		boolean equals;
 
-		if ( other instanceof PovTexture )
+		if ( other instanceof PovTexture texture )
 		{
-			PovTexture texture = (PovTexture)other;
 			equals = name.equalsIgnoreCase( texture.name );
 		}
 		else

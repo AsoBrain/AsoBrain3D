@@ -115,7 +115,7 @@ public abstract class View3D
 	 * A {@link List} of {@link ViewOverlay}s that are to paint over this
 	 * view after rendering is completed.
 	 */
-	private final List<ViewOverlay> overlays = new ArrayList<ViewOverlay>();
+	private final List<ViewOverlay> overlays = new ArrayList<>();
 
 	/**
 	 * Label of this view (<code>null</code> if none).
@@ -125,7 +125,7 @@ public abstract class View3D
 	/**
 	 * Render style filters.
 	 */
-	private final List<RenderStyleFilter> renderStyleFilters = new ArrayList<RenderStyleFilter>();
+	private final List<RenderStyleFilter> renderStyleFilters = new ArrayList<>();
 
 	/**
 	 * Grid to be shown (when enabled).
@@ -145,7 +145,7 @@ public abstract class View3D
 	/**
 	 * View listeners.
 	 */
-	private final List<ViewListener> viewListeners = new ArrayList<ViewListener>();
+	private final List<ViewListener> viewListeners = new ArrayList<>();
 
 	/**
 	 * Whether view frustum culling should be enabled, if supported by the view.

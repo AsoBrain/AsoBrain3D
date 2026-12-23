@@ -53,7 +53,7 @@ public class YafaRayWriter
 	/**
 	 * Maps appearances to YafaRay material identifiers.
 	 */
-	private final Map<Appearance, String> appearanceMap = new HashMap<Appearance, String>();
+	private final Map<Appearance, String> appearanceMap = new HashMap<>();
 
 	/**
 	 * Texture library.
@@ -153,9 +153,8 @@ public class YafaRayWriter
 
 				try
 				{
-					if ( node instanceof Object3D )
+					if ( node instanceof Object3D object )
 					{
-						Object3D object = (Object3D)node;
 						for ( FaceGroup faceGroup : object.getFaceGroups() )
 						{
 							Appearance appearance = faceGroup.getAppearance();
@@ -169,9 +168,8 @@ public class YafaRayWriter
 
 						writeMesh( object, path.getTransform() );
 					}
-					else if ( node instanceof Light3D )
+					else if ( node instanceof Light3D light )
 					{
-						Light3D light = (Light3D)node;
 						Matrix3D transform = path.getTransform();
 
 						writer.startTag( null, "light" );

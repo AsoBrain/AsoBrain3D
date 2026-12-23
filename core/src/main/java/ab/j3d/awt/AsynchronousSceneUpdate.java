@@ -102,7 +102,7 @@ public class AsynchronousSceneUpdate
 		/**
 		 * Updates to be prepared.
 		 */
-		private final Queue<NodeUpdate> updates = new ConcurrentLinkedQueue<NodeUpdate>();
+		private final Queue<NodeUpdate> updates = new ConcurrentLinkedQueue<>();
 
 		/**
 		 * Set when no more updates will be added.

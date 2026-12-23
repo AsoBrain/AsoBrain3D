@@ -62,7 +62,7 @@ public class ViewControlInput
 	/**
 	 * List of registered listeners.
 	 */
-	private final List<ControlInputListener> controlInputListeners = new ArrayList<ControlInputListener>();
+	private final List<ControlInputListener> controlInputListeners = new ArrayList<>();
 
 	/**
 	 * Listener that is given first pick when filtering events. The rest of the
@@ -166,7 +166,7 @@ public class ViewControlInput
 	 */
 	public void insertControlInputListener( ControlInputListener listener )
 	{
-		controlInputListeners.add( 0, listener );
+		controlInputListeners.addFirst(listener );
 	}
 
 	/**
@@ -437,7 +437,7 @@ public class ViewControlInput
 		/**
 		 * Intersections with ray.
 		 */
-		public final List<Face3DIntersection> intersections = new ArrayList<Face3DIntersection>();
+		public final List<Face3DIntersection> intersections = new ArrayList<>();
 
 		/**
 		 * ID of currently visited object (content node).
@@ -473,9 +473,8 @@ public class ViewControlInput
 		public boolean visitNode( Node3DPath path )
 		{
 			Node3D node = path.getNode();
-			if ( node instanceof Object3D )
+			if ( node instanceof Object3D object )
 			{
-				Object3D object = (Object3D) node;
 				object.getIntersectionsWithRay( intersections, true, objectId, path, path.getTransform(), ray );
 			}
 

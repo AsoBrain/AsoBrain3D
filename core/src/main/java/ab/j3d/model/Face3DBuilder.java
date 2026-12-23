@@ -42,12 +42,12 @@ public class Face3DBuilder
 	/**
 	 * Face vertices.
 	 */
-	private final HashList<Vertex3D> vertices = new HashList<Vertex3D>();
+	private final HashList<Vertex3D> vertices = new HashList<>();
 
 	/**
 	 * Face outlines.
 	 */
-	private final List<int[]> outlines = new ArrayList<int[]>();
+	private final List<int[]> outlines = new ArrayList<>();
 
 	/**
 	 * Independent triangles.
@@ -63,7 +63,7 @@ public class Face3DBuilder
 	 * Tessellation primitives. The independent triangles and quads will be added
 	 * to this list when the actual face is build.
 	 */
-	private final Collection<TessellationPrimitive> primitives = new ArrayList<TessellationPrimitive>();
+	private final Collection<TessellationPrimitive> primitives = new ArrayList<>();
 
 	/**
 	 * Face normal ({@code null} => derive from vertices).
@@ -264,7 +264,7 @@ public class Face3DBuilder
 		Vector3D normal = getNormal();
 		if ( normal != null )
 		{
-			Vector3D anyPoint = vertices.get( 0 ).point;
+			Vector3D anyPoint = vertices.getFirst().point;
 			double planeDistance = Vector3D.dot( normal, anyPoint );
 			result = new Face3D( normal, planeDistance, vertices, tessellation );
 		}
@@ -284,7 +284,7 @@ public class Face3DBuilder
 	 */
 	protected List<int[]> createOutlines()
 	{
-		return new ArrayList<int[]>( outlines );
+		return new ArrayList<>( outlines );
 	}
 
 	/**
@@ -303,7 +303,7 @@ public class Face3DBuilder
 		if ( hasTriangles || hasQuads )
 		{
 			int primitiveCount = primitives.size() + ( hasTriangles ? 1 : 0 ) + ( hasQuads ? 1 : 0 );
-			result = new ArrayList<TessellationPrimitive>( primitiveCount );
+			result = new ArrayList<>( primitiveCount );
 			result.addAll( primitives );
 
 			if ( hasTriangles )
@@ -318,7 +318,7 @@ public class Face3DBuilder
 		}
 		else if ( !primitives.isEmpty() )
 		{
-			result = new ArrayList<TessellationPrimitive>( primitives );
+			result = new ArrayList<>( primitives );
 		}
 		else
 		{
@@ -336,7 +336,7 @@ public class Face3DBuilder
 	 */
 	protected List<Vertex3D> createVertices()
 	{
-		return new ArrayList<Vertex3D>( vertices );
+		return new ArrayList<>( vertices );
 	}
 
 	/**

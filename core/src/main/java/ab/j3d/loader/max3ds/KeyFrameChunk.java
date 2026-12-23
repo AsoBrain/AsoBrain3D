@@ -69,7 +69,7 @@ class KeyFrameChunk
 	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		track = new ArrayList<Frame>();
+		track = new ArrayList<>();
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 

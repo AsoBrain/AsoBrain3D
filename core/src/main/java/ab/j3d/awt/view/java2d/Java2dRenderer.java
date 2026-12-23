@@ -86,9 +86,9 @@ public class Java2dRenderer
 		{
 			Matrix3D object2view;
 
-			if ( renderedNode instanceof Transform3D )
+			if ( renderedNode instanceof Transform3D transform3D )
 			{
-				Matrix3D transformTransform = ( (Transform3D)renderedNode ).getTransform();
+				Matrix3D transformTransform = transform3D.getTransform();
 				object2view = transformTransform.multiply( node2view );
 			}
 			else
@@ -102,9 +102,8 @@ public class Java2dRenderer
 				nodeStyle = renderStyleFilter.applyFilter( nodeStyle, renderedNode );
 			}
 
-			if ( renderedNode instanceof Object3D )
+			if ( renderedNode instanceof Object3D object )
 			{
-				Object3D object = (Object3D)renderedNode;
 				paintObject( g, view2image, object2view, object, nodeStyle );
 			}
 
@@ -127,30 +126,30 @@ public class Java2dRenderer
 
 		if ( ( outlineColor != null ) || ( fillColor != null ) )
 		{
-			if ( object instanceof Cone3D )
+			if ( object instanceof Cone3D cone3D )
 			{
-				if ( !paintConeOrCylinder( g, view2image, object2view, ( (Cone3D)object ).height, ( (Cone3D)object ).radiusBottom, ( (Cone3D)object ).radiusTop, renderStyle ) )
+				if ( !paintConeOrCylinder( g, view2image, object2view, cone3D.height, cone3D.radiusBottom, cone3D.radiusTop, renderStyle ) )
 				{
 					paintMesh( g, view2image, object2view, object, renderStyle );
 				}
 			}
-			else if ( object instanceof Cylinder3D )
+			else if ( object instanceof Cylinder3D cylinder3D )
 			{
-				if ( !paintConeOrCylinder( g, view2image, object2view, ( (Cylinder3D)object ).getHeight(), ( (Cylinder3D)object ).getRadius(), ( (Cylinder3D)object ).getRadius(), renderStyle ) )
+				if ( !paintConeOrCylinder( g, view2image, object2view, cylinder3D.getHeight(), cylinder3D.getRadius(), cylinder3D.getRadius(), renderStyle ) )
 				{
 					paintMesh( g, view2image, object2view, object, renderStyle );
 				}
 			}
-			else if ( object instanceof Sphere3D )
+			else if ( object instanceof Sphere3D sphere3D )
 			{
-				if ( !paintSphere( g, view2image, object2view, (Sphere3D)object, renderStyle ) )
+				if ( !paintSphere( g, view2image, object2view, sphere3D, renderStyle ) )
 				{
 					paintMesh( g, view2image, object2view, object, renderStyle );
 				}
 			}
-			else if ( object instanceof ExtrudedObject2D )
+			else if ( object instanceof ExtrudedObject2D object2D )
 			{
-				if ( !paintExtrudedShape( g, view2image, object2view, (ExtrudedObject2D)object, renderStyle ) )
+				if ( !paintExtrudedShape( g, view2image, object2view, object2D, renderStyle ) )
 				{
 					paintMesh( g, view2image, object2view, object, renderStyle );
 				}

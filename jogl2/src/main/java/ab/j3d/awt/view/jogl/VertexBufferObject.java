@@ -63,21 +63,13 @@ public abstract class VertexBufferObject
 	 */
 	protected ByteBuffer createBufferData( List<FaceGroup> faceGroups, GeometryType type )
 	{
-		ByteBuffer vertexBuffer;
-		switch ( type )
+		return switch ( type )
 		{
 			default:
-			case FACES:
-				vertexBuffer = createBufferDataForFaces( faceGroups );
-				break;
-			case OUTLINES:
-				vertexBuffer = createBufferDataForOutlines( faceGroups );
-				break;
-			case VERTICES:
-				vertexBuffer = createBufferDataForVertices( faceGroups );
-				break;
-		}
-		return vertexBuffer;
+			case FACES: yield createBufferDataForFaces( faceGroups );
+			case OUTLINES: yield createBufferDataForOutlines( faceGroups );
+			case VERTICES: yield createBufferDataForVertices( faceGroups );
+		};
 	}
 
 	/**

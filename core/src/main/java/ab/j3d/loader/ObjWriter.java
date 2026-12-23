@@ -389,9 +389,9 @@ public class ObjWriter
 	{
 		Node3DTreeWalker.walk( path -> {
 			Node3D visitedNode = path.getNode();
-			if ( visitedNode instanceof Object3D )
+			if ( visitedNode instanceof Object3D object3D )
 			{
-				( (Object3D)visitedNode ).getFaceGroups().stream().map( FaceGroup::getAppearance ).filter( Objects::nonNull ).forEach( this::addAppearance );
+				object3D.getFaceGroups().stream().map( FaceGroup::getAppearance ).filter( Objects::nonNull ).forEach( this::addAppearance );
 			}
 			return true;
 		}, node );
@@ -964,9 +964,8 @@ public class ObjWriter
 			{
 				result = true;
 			}
-			else if ( obj instanceof ObjVertex )
+			else if ( obj instanceof ObjVertex other )
 			{
-				ObjVertex other = (ObjVertex)obj;
 				result = ( ( other.vertexIndex == vertexIndex ) && ( other.textureVertexIndex == textureVertexIndex ) && ( other.normalIndex == normalIndex ) );
 			}
 			else

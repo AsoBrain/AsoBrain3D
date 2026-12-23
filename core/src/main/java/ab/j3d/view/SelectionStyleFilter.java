@@ -42,9 +42,8 @@ public abstract class SelectionStyleFilter
 	{
 		RenderStyle result = style;
 
-		if ( context instanceof ContentNode )
+		if ( context instanceof ContentNode contentNode )
 		{
-			ContentNode contentNode = (ContentNode)context;
 			if ( isNodeSelected( contentNode ) )
 			{
 				result = applySelectionStyle( style, contentNode );

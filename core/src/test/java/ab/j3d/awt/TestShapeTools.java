@@ -280,7 +280,7 @@ class TestShapeTools
 	 */
 	private static void assertAddPathToMesh( Shape shape, List<Vector2D> expected )
 	{
-		Collection<Vector2D> actual = new ArrayList<Vector2D>();
+		Collection<Vector2D> actual = new ArrayList<>();
 
 		Mesh mesh = new Mesh( Mesh.WindingRule.ODD )
 		{

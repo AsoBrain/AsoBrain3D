@@ -153,16 +153,15 @@ public class Background
 	 */
 	public void setGradient( List<Color4> gradient )
 	{
-		this.gradient = new ArrayList<Color4>( gradient );
+		this.gradient = new ArrayList<>( gradient );
 	}
 
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
 		boolean result = false;
-		if ( obj instanceof Background )
+		if ( obj instanceof Background other )
 		{
-			Background other = (Background)obj;
 			result = color.equals( other.color ) && gradient.equals( other.gradient );
 		}
 		return result;

@@ -95,11 +95,11 @@ public class ColladaWriter
 	public ColladaWriter( Scene scene )
 	{
 		this.scene = scene;
-		idMap = new HashMap<String, Integer>();
-		libraryGeometry = new LinkedHashMap<Node3D, String>();
-		libraryMaterials = new LinkedHashMap<Appearance, String>();
-		libraryImages = new LinkedHashMap<TextureMap, String>();
-		libraryLights = new LinkedHashMap<Light3D, String>();
+		idMap = new HashMap<>();
+		libraryGeometry = new LinkedHashMap<>();
+		libraryMaterials = new LinkedHashMap<>();
+		libraryImages = new LinkedHashMap<>();
+		libraryLights = new LinkedHashMap<>();
 	}
 
 	/**
@@ -295,7 +295,7 @@ public class ColladaWriter
 			writer.attribute( null, "name", convertToNCName( String.valueOf( tag ) ) );
 		}
 
-		if ( node instanceof Object3D )
+		if ( node instanceof Object3D mesh )
 		{
 			String geometryID = libraryGeometry.get( node );
 			if ( geometryID == null )
@@ -310,9 +310,7 @@ public class ColladaWriter
 			writer.startTag( NS_COLLADA_1_4, "bind_material" );
 			writer.startTag( NS_COLLADA_1_4, "technique_common" );
 
-			Set<String> boundMaterials = new HashSet<String>();
-
-			Object3D mesh = (Object3D)node;
+			Set<String> boundMaterials = new HashSet<>();
 			for ( FaceGroup faceGroup : mesh.getFaceGroups() )
 			{
 				Appearance appearance = faceGroup.getAppearance();
@@ -338,16 +336,16 @@ public class ColladaWriter
 
 			writer.endTag( NS_COLLADA_1_4, "instance_geometry" );
 		}
-		else if ( node instanceof Light3D )
+		else if ( node instanceof Light3D light3D2 )
 		{
 			Vector3D direction = Vector3D.NEGATIVE_Z_AXIS;
-			if ( node instanceof DirectionalLight3D )
+			if ( node instanceof DirectionalLight3D light3D1 )
 			{
-				direction = ( (DirectionalLight3D)node ).getDirection();
+				direction = light3D1.getDirection();
 			}
-			else if ( node instanceof SpotLight3D )
+			else if ( node instanceof SpotLight3D light3D )
 			{
-				direction = ( (SpotLight3D)node ).getDirection();
+				direction = light3D.getDirection();
 			}
 
 			if ( !direction.equals( Vector3D.NEGATIVE_Z_AXIS ) )
@@ -356,12 +354,11 @@ public class ColladaWriter
 			}
 
 			writer.emptyTag( NS_COLLADA_1_4, "instance_light" );
-			writer.attribute( null, "url", "#" + getLightID( (Light3D)node ) );
+			writer.attribute( null, "url", "#" + getLightID( light3D2 ) );
 			writer.endTag( NS_COLLADA_1_4, "instance_light" );
 		}
-		else if ( node instanceof Transform3D )
+		else if ( node instanceof Transform3D transform )
 		{
-			Transform3D transform = (Transform3D)node;
 			writeMatrix( writer, transform.getTransform() );
 		}
 
@@ -439,9 +436,9 @@ public class ColladaWriter
 			Node3D node = entry.getKey();
 			String geometryID = entry.getValue();
 
-			if ( node instanceof Object3D )
+			if ( node instanceof Object3D object3D )
 			{
-				writeGeometry( writer, (Object3D)node, geometryID );
+				writeGeometry( writer, object3D, geometryID );
 			}
 			else
 			{

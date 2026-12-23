@@ -120,7 +120,7 @@ implements Runnable
 				var povComponent = new JLabel();
 				layoutPanel.add( povComponent );
 
-				SwingWorker<Object, BufferedImage> povImageRenderer = new SwingWorker<Object, BufferedImage>()
+				SwingWorker<Object, BufferedImage> povImageRenderer = new SwingWorker<>()
 				{
 					@Override
 					protected @Nullable Object doInBackground()
@@ -156,7 +156,7 @@ implements Runnable
 					{
 						try
 						{
-							BufferedImage image = chunks.get( chunks.size() - 1 );
+							BufferedImage image = chunks.getLast();
 							povComponent.setIcon( new ImageIcon( image ) );
 						}
 						catch ( Exception e )
@@ -186,7 +186,7 @@ implements Runnable
 
 	private Collection<RenderEngine> createRenderEngines( Scene scene )
 	{
-		Collection<RenderEngine> models = new ArrayList<RenderEngine>();
+		Collection<RenderEngine> models = new ArrayList<>();
 		models.add( RenderEngineFactory.createJOGLEngine( textureLibrary, new JOGLConfiguration() ) );
 //		models.add( new Java3dEngine( scene, Color.GRAY ) );
 		return models;

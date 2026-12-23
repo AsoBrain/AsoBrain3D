@@ -194,7 +194,7 @@ public class CollisionTestApp
 		Matrix3D tumble1 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 0.7 ) );
 		Matrix3D tumble2 = Matrix3D.getRotationTransform( Vector3D.ZERO, randomUnitVector(), Math.toRadians( 1.1 ) );
 
-		List<ContentNode> collisions = new ArrayList<ContentNode>();
+		List<ContentNode> collisions = new ArrayList<>();
 
 		var timer = new Timer( 30, new ActionListener()
 		{

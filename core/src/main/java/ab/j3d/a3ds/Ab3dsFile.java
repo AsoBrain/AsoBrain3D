@@ -220,8 +220,8 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<>();
 
 		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
@@ -255,8 +255,8 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<>();
 
 		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
@@ -299,8 +299,8 @@ public class Ab3dsFile
 		 * Create materials and keep track of additional material
 		 * specifications, e.g. two-sidedness.
 		 */
-		Map<String, Appearance> materials = new HashMap<String, Appearance>();
-		Map<String, Ab3dsMaterial> materialChunks = new HashMap<String, Ab3dsMaterial>();
+		Map<String, Appearance> materials = new HashMap<>();
+		Map<String, Ab3dsMaterial> materialChunks = new HashMap<>();
 
 		for ( Chunk chunk : editChunk.getChunksByID( Chunk.EDIT_MATERIAL ) )
 		{
@@ -423,8 +423,8 @@ public class Ab3dsFile
 					 * Map materials by face.
 					 */
 					List<Chunk> faceMaterialChunks = faceList.getChunksByID( Chunk.TRI_MATERIAL );
-					List<Appearance> appearanceByFace = new ArrayList<Appearance>( Collections.nCopies( faceList.getFaceCount(), (Appearance)null ) );
-					List<Ab3dsMaterial> materialChunkByFace = new ArrayList<Ab3dsMaterial>( Collections.nCopies( faceList.getFaceCount(), (Ab3dsMaterial)null ) );
+					List<Appearance> appearanceByFace = new ArrayList<>( Collections.nCopies( faceList.getFaceCount(), (Appearance)null ) );
+					List<Ab3dsMaterial> materialChunkByFace = new ArrayList<>( Collections.nCopies( faceList.getFaceCount(), (Ab3dsMaterial)null ) );
 					for ( Chunk faceMaterialChunk : faceMaterialChunks )
 					{
 						FaceList.FaceMaterial faceMaterial = (FaceList.FaceMaterial)faceMaterialChunk;
@@ -441,8 +441,8 @@ public class Ab3dsFile
 					 * Prepare information needed to calculate vertex normals
 					 * based on smoothing groups.
 					 */
-					List<List<Integer>> facesByVertex = new ArrayList<List<Integer>>( Collections.nCopies( vertexList.getVertexCount(), (List<Integer>)null ) );
-					List<Vector3D> faceNormals = new ArrayList<Vector3D>( faceList.getFaceCount() );
+					List<List<Integer>> facesByVertex = new ArrayList<>( Collections.nCopies( vertexList.getVertexCount(), (List<Integer>)null ) );
+					List<Vector3D> faceNormals = new ArrayList<>( faceList.getFaceCount() );
 					for ( int faceIndex = 0; faceIndex < faceList.getFaceCount(); faceIndex++ )
 					{
 						FaceList.Triangle face = faceList.getFace( faceIndex );
@@ -452,7 +452,7 @@ public class Ab3dsFile
 							List<Integer> faces = facesByVertex.get( objectVertexIndex );
 							if ( faces == null )
 							{
-								faces = new ArrayList<Integer>();
+								faces = new ArrayList<>();
 								facesByVertex.set( objectVertexIndex, faces );
 							}
 							faces.add( Integer.valueOf( faceIndex ) );
@@ -480,7 +480,7 @@ public class Ab3dsFile
 					{
 						FaceList.Triangle face = faceList.getFace( faceIndex );
 
-						List<Vertex3D> vertices = new ArrayList<Vertex3D>( 3 );
+						List<Vertex3D> vertices = new ArrayList<>( 3 );
 						for ( int faceVertexIndex = 1; faceVertexIndex <= 3; faceVertexIndex++ )
 						{
 							int objectVertexIndex = face.getVertex( faceVertexIndex );
@@ -562,7 +562,7 @@ public class Ab3dsFile
 						builder.addFace( vertices, CCW_TRIANGLE_TESSELLATION, appearance, false, twoSided );
 					}
 
-					Collection<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( vertexList.getVertexCount() );
+					Collection<Vector3D> vertexCoordinates = new ArrayList<>( vertexList.getVertexCount() );
 					for ( int i = 0; i < vertexList.getVertexCount(); i++ )
 					{
 						vertexCoordinates.add( vertexList.getVertex( i ) );

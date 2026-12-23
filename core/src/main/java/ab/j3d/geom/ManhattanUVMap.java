@@ -159,9 +159,8 @@ public class ManhattanUVMap
 		{
 			result = true;
 		}
-		else if ( obj instanceof ManhattanUVMap )
+		else if ( obj instanceof ManhattanUVMap other )
 		{
-			ManhattanUVMap other = (ManhattanUVMap)obj;
 			result = transform.equals( other.transform );
 		}
 		else

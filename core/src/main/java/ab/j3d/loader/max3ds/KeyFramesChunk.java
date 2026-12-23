@@ -54,9 +54,9 @@ class KeyFramesChunk
 	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		objectKeyframes = new HashMap<String,KeyFrameChunk>();
-		cameraKeyframes = new ArrayList<KeyFrameChunk>();
-		lightKeyframes = new ArrayList<KeyFrameChunk>();
+		objectKeyframes = new HashMap<>();
+		cameraKeyframes = new ArrayList<>();
+		lightKeyframes = new ArrayList<>();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}

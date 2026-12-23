@@ -264,7 +264,7 @@ public class ControlInputEvent
 	 */
 	public @Nullable MouseEvent getMouseEvent()
 	{
-		return ( inputEvent instanceof MouseEvent ) ? (MouseEvent)inputEvent : null;
+		return ( inputEvent instanceof MouseEvent me ) ? me : null;
 	}
 
 	/**
@@ -295,9 +295,8 @@ public class ControlInputEvent
 		Ray3D result = pointerRay;
 		if ( result == null )
 		{
-			if ( inputEvent instanceof MouseEvent )
+			if ( inputEvent instanceof MouseEvent mouseEvent )
 			{
-				MouseEvent mouseEvent = (MouseEvent)inputEvent;
 
 				Projector    projector    = getProjector();
 				Matrix3D     world2view   = getScene2View();

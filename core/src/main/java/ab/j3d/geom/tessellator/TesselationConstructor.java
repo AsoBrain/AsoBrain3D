@@ -150,7 +150,7 @@ class TesselationConstructor
 	 */
 	static List<TessellationPrimitive> constructPrimitives( Mesh mesh, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		List<TessellationPrimitive> result = new LinkedList<TessellationPrimitive>();
+		List<TessellationPrimitive> result = new LinkedList<>();
 
 		/* Make a list of separate triangles so we can render them all at once */
 		Face triangleList = null;
@@ -227,7 +227,7 @@ class TesselationConstructor
 	 */
 	static List<int[]> constructOutlines( Mesh mesh, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		List<int[]> result = new LinkedList<int[]>();
+		List<int[]> result = new LinkedList<>();
 
 		for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 		{

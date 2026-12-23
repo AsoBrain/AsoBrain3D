@@ -127,18 +127,18 @@ class TestObject3DSlicer
 
 			List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
 			assertEquals( 1, topFaceGroups.size(), "Unexpected number of top face groups" );
-			FaceGroup topFaceGroup = topFaceGroups.get( 0 );
+			FaceGroup topFaceGroup = topFaceGroups.getFirst();
 			List<Face3D> topFaces = topFaceGroup.getFaces();
 			assertEquals( 1, topFaces.size(), "Unexpected number of top faces" );
-			Face3D topFace = topFaces.get( 0 );
+			Face3D topFace = topFaces.getFirst();
 			Tessellation topTessellation = topFace.getTessellation();
 
 			List<int[]> topOutlines = topTessellation.getOutlines();
-			List<List<Integer>> outlineVertexIndices = new ArrayList<List<Integer>>();
+			List<List<Integer>> outlineVertexIndices = new ArrayList<>();
 
 			for ( int[] topOutline : topOutlines )
 			{
-				List<Integer> faceVertexIndices = new ArrayList<Integer>();
+				List<Integer> faceVertexIndices = new ArrayList<>();
 				for ( int vi : topOutline )
 				{
 					faceVertexIndices.add( faceBuilder.getVertexIndex( topFace.getVertex( vi ).point, 0.0f, 0.0f ) );
@@ -150,13 +150,13 @@ class TestObject3DSlicer
 			if ( closed )
 			{
 				assertEquals( 2, topOutlines.size(), "Unexpected number of outlines" );
-				assertEquals( Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.get( 0 ), "Unexpected outline[ 0 ]" );
+				assertEquals( Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
 				assertEquals( Arrays.asList( 6, 7, 23, 24, 9, 25, 26, 6 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
 			}
 			else
 			{
 				assertEquals( 5, topOutlines.size(), "Unexpected number of outlines" );
-				assertEquals( Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.get( 0 ), "Unexpected outline[ 0 ]" );
+				assertEquals( Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
 				assertEquals( Arrays.asList( 20, 6, 7, 21 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
 				assertEquals( Arrays.asList( 22, 9, 23 ), outlineVertexIndices.get( 2 ), "Unexpected outline[ 2 ]" );
 				assertEquals( Arrays.asList( 24, 13, 25 ), outlineVertexIndices.get( 3 ), "Unexpected outline[ 3 ]" );

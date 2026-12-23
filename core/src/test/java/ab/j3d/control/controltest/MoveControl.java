@@ -72,14 +72,13 @@ public class MoveControl
 	public void mousePressed( ControlInputEvent event )
 	{
 		SceneElement selection = model.getSelection();
-		if ( selection instanceof TetraHedron )
+		if ( selection instanceof TetraHedron selectedHedron )
 		{
-			TetraHedron selectedHedron = (TetraHedron)selection;
 
 			List<Face3DIntersection> intersections = event.getIntersections();
 			if ( !intersections.isEmpty() )
 			{
-				Face3DIntersection intersection = intersections.get( 0 );
+				Face3DIntersection intersection = intersections.getFirst();
 				if ( selectedHedron == intersection.getObjectID() )
 				{
 					dragger = new PlaneMovementDragger( Matrix3D.IDENTITY, FLOOR_PLANE, event.getScene2View(), event.getProjector(), intersection );
@@ -95,9 +94,8 @@ public class MoveControl
 		if ( isCaptured() )
 		{
 			SceneElement selection = model.getSelection();
-			if ( selection instanceof TetraHedron )
+			if ( selection instanceof TetraHedron selectedHedron )
 			{
-				TetraHedron selectedHedron = (TetraHedron)selection;
 
 				PlaneMovementDragger dragger = this.dragger;
 				dragger.dragTo( event.getX(), event.getY() );

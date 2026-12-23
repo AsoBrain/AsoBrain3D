@@ -58,7 +58,7 @@ public class MultiResourceLoader
 	 */
 	public MultiResourceLoader()
 	{
-		mounts = new ArrayList<Mount>();
+		mounts = new ArrayList<>();
 	}
 
 	/**

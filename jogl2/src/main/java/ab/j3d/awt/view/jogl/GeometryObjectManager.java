@@ -40,12 +40,12 @@ public class GeometryObjectManager
 	/**
 	 * Geometry objects being managed.
 	 */
-	private final Map<Key, GeometryObject> geometryObjects = new HashMap<Key, GeometryObject>();
+	private final Map<Key, GeometryObject> geometryObjects = new HashMap<>();
 
 	/**
 	 * Geometry objects that were not used during the last frame.
 	 */
-	private final Set<Key> usedGeometryObjects = new HashSet<Key>();
+	private final Set<Key> usedGeometryObjects = new HashSet<>();
 
 	/**
 	 * Constructs a new manager for geometry objects.
@@ -174,9 +174,8 @@ public class GeometryObjectManager
 		{
 			boolean result;
 
-			if ( obj instanceof Key )
+			if ( obj instanceof Key other )
 			{
-				Key other = (Key)obj;
 				result = ( type == other.type ) && faceGroup.equals( other.faceGroup );
 			}
 			else

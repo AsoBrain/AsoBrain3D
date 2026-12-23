@@ -43,7 +43,7 @@ public class PanAndZoomCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	protected final Map<String,Object> savedSettings = new HashMap<String, Object>();
+	protected final Map<String,Object> savedSettings = new HashMap<>();
 
 	/**
 	 * View transform at start of drag operation.

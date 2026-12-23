@@ -178,7 +178,7 @@ extends JComboBox
 
 		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		Map<ViewPoint, String> labels = new HashMap<ViewPoint, String>();
+		Map<ViewPoint, String> labels = new HashMap<>();
 		for ( ViewPoint viewPoint : viewPoints )
 		{
 			String label = viewPoint.getName();

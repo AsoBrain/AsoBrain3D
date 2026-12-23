@@ -33,7 +33,7 @@ public class ViewStyleFilter
 	@Override
 	public RenderStyle applyFilter( RenderStyle style , Object context )
 	{
-		return ( context instanceof View3D ) ? createStyle( ( (View3D)context ).getRenderingPolicy() ) : style;
+		return ( context instanceof View3D vd ) ? createStyle( vd.getRenderingPolicy() ) : style;
 	}
 
 	/**

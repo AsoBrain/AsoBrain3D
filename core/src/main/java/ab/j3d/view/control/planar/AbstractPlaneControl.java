@@ -55,7 +55,7 @@ public abstract class AbstractPlaneControl
 	/**
 	 * List of registered views.
 	 */
-	private final List<View3D> views = new ArrayList<View3D>();
+	private final List<View3D> views = new ArrayList<>();
 
 	/**
 	 * Construct new control.

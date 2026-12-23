@@ -52,7 +52,7 @@ public class BSPTree
 		private BSPTreeNode()
 		{
 			partitionPlane = null;
-			nodePolygons   = new ArrayList<RenderedPolygon>();
+			nodePolygons   = new ArrayList<>();
 			front          = null;
 			back           = null;
 		}
@@ -154,7 +154,7 @@ public class BSPTree
 	public void reset()
 	{
 		root = new BSPTreeNode();
-		polygons = new ArrayList<RenderedPolygon>();
+		polygons = new ArrayList<>();
 	}
 
 	/**
@@ -170,9 +170,9 @@ public class BSPTree
 			public boolean visitNode( Node3DPath path )
 			{
 				Node3D node = path.getNode();
-				if ( node instanceof Object3D )
+				if ( node instanceof Object3D object3D )
 				{
-					addObject3D( (Object3D)node, path.getTransform() );
+					addObject3D( object3D, path.getTransform() );
 				}
 
 				return true;
@@ -220,10 +220,10 @@ public class BSPTree
 	 */
 	public RenderedPolygon[] getRenderQueue( Vector3D viewPoint, Projector projector, Matrix3D model2view, boolean backfaceCulling, boolean backToFront )
 	{
-		List<RenderedPolygon> queue = new ArrayList<RenderedPolygon>();
+		List<RenderedPolygon> queue = new ArrayList<>();
 		getSortedPolygons( viewPoint, root, queue, backToFront );
 
-		List<RenderedPolygon> result = new ArrayList<RenderedPolygon>();
+		List<RenderedPolygon> result = new ArrayList<>();
 		for ( RenderedPolygon polygon : queue )
 		{
 			RenderedPolygon renderedPolygon = getRenderedPolygon( polygon, model2view, projector, backfaceCulling );
@@ -385,8 +385,8 @@ public class BSPTree
 	{
 		RenderedPolygon       partitionPolygon = getPartitionPlane( polygons );
 		RenderedPolygon       partitionPlane   = partitionPolygon;
-		List<RenderedPolygon> frontList        = new ArrayList<RenderedPolygon>();
-		List<RenderedPolygon> backList         = new ArrayList<RenderedPolygon>();
+		List<RenderedPolygon> frontList        = new ArrayList<>();
+		List<RenderedPolygon> backList         = new ArrayList<>();
 
 		root.setPartitionPlane( partitionPlane );
 		root.addPolygon( partitionPolygon );
@@ -464,11 +464,11 @@ public class BSPTree
 		}
 		else if ( polygons.size() == 1 )
 		{
-			result = polygons.get( 0 );
+			result = polygons.getFirst();
 		}
 		else
 		{
-			RenderedPolygon potential     = polygons.get( 0 );
+			RenderedPolygon potential     = polygons.getFirst();
 			double          potentialSize = potential.getEstimatedSurfaceAreaFactor();
 
 			for ( int i = 1 ; i < polygons.size() ; i++ )

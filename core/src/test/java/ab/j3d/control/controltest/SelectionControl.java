@@ -67,17 +67,15 @@ public class SelectionControl
 		List<Face3DIntersection> intersections = event.getIntersections();
 		if ( !intersections.isEmpty() )
 		{
-			Face3DIntersection intersection = intersections.get( 0 );
+			Face3DIntersection intersection = intersections.getFirst();
 			Object id = intersection.getObjectID();
 
-			if ( id instanceof SceneElement && ! ( id instanceof Floor ) )
+			if ( id instanceof SceneElement element && ! ( id instanceof Floor ) )
 			{
-				SceneElement element = (SceneElement)id;
 				if ( element == model.getSelection() )
 				{
-					if ( id instanceof TetraHedron )
+					if ( id instanceof TetraHedron hedron )
 					{
-						TetraHedron hedron = (TetraHedron)id;
 
 						// FIXME: broken
 /*

@@ -555,9 +555,8 @@ public class SphericalBounds
 		{
 			result = true;
 		}
-		else if ( other instanceof SphericalBounds )
+		else if ( other instanceof SphericalBounds bounds )
 		{
-			SphericalBounds bounds = (SphericalBounds)other;
 			result = ( ( minimumAzimuth == bounds.minimumAzimuth ) &&
 			           ( maximumAzimuth == bounds.maximumAzimuth ) &&
 			           ( minimumZenith  == bounds.minimumZenith  ) &&

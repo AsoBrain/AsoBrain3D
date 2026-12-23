@@ -66,7 +66,7 @@ class TestIntArray
 		var array = new IntArray();
 		array.add( Arrays.asList( Integer.valueOf( 1 ), Integer.valueOf( 2 ), Integer.valueOf( 3 ) ) );
 		assertData( array, 1, 2, 3 );
-		array.add( new TreeSet<Integer>( Arrays.asList( Integer.valueOf( 6 ), Integer.valueOf( 5 ), Integer.valueOf( 4 ) ) ) );
+		array.add( new TreeSet<>( Arrays.asList( Integer.valueOf( 6 ), Integer.valueOf( 5 ), Integer.valueOf( 4 ) ) ) );
 		assertData( array, 1, 2, 3, 4, 5, 6 );
 	}
 }

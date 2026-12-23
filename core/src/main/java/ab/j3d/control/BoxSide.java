@@ -907,17 +907,16 @@ public abstract class BoxSide
 								double startX = plane2wcs.inverseTransformX( dragStart );
 								double endX = plane2wcs.inverseTransformX( wcsPoint );
 
-								Vector3D normal;
-								switch ( side )
+								Vector3D normal = switch ( side )
 								{
 									default:
-									case LEFT: normal = Vector3D.NEGATIVE_X_AXIS; break;
-									case FRONT: normal = Vector3D.NEGATIVE_Y_AXIS; break;
-									case BOTTOM: normal = Vector3D.NEGATIVE_Z_AXIS; break;
-									case RIGHT: normal = Vector3D.POSITIVE_X_AXIS; break;
-									case REAR: normal = Vector3D.POSITIVE_Y_AXIS; break;
-									case TOP: normal = Vector3D.POSITIVE_Z_AXIS; break;
-								}
+									case LEFT: yield Vector3D.NEGATIVE_X_AXIS;
+									case FRONT: yield Vector3D.NEGATIVE_Y_AXIS;
+									case BOTTOM: yield Vector3D.NEGATIVE_Z_AXIS;
+									case RIGHT: yield Vector3D.POSITIVE_X_AXIS;
+									case REAR: yield Vector3D.POSITIVE_Y_AXIS;
+									case TOP: yield Vector3D.POSITIVE_Z_AXIS;
+								};
 
 								listener.mouseDragged( event, contentNode, normal.multiply( endX - startX ) );
 								result = true;

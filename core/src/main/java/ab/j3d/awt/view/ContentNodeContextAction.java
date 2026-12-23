@@ -145,9 +145,8 @@ public abstract class ContentNodeContextAction
 				topLevelComponent = topLevelComponent.getParent();
 			}
 
-			if( topLevelComponent instanceof ContentNodeContextMenu )
+			if( topLevelComponent instanceof ContentNodeContextMenu contentNodeContextMenu )
 			{
-				ContentNodeContextMenu contentNodeContextMenu = (ContentNodeContextMenu)topLevelComponent;
 				run( contentNodeContextMenu.getControlInputEvent(), contentNodeContextMenu.getContentNode(), contentNodeContextMenu.getFace3DIntersection() );
 			}
 			else

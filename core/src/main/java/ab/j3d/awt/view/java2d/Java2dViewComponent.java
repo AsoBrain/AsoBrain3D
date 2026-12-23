@@ -81,7 +81,7 @@ class Java2dViewComponent
 		Collection<RenderStyleFilter> styleFilters = view.getRenderStyleFilters();
 		RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters , view );
 
-		Map<Node3D,RenderStyle> nodeStyles = new HashMap<Node3D, RenderStyle>( );
+		Map<Node3D,RenderStyle> nodeStyles = new HashMap<>( );
 		scene.walk( new Node3DVisitor()
 		{
 			public boolean visitNode( Node3DPath path )

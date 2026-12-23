@@ -128,7 +128,7 @@ public class Model3D
 
 		renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
 
-		elements = new HashSet<SceneElement>();
+		elements = new HashSet<>();
 
 		updateScene();
 	}
@@ -185,7 +185,7 @@ public class Model3D
 	{
 		/*** ALLEEN 'EIGEN' NODES REMOVEN (LAZY REMOVE) ****/
 
-		Set<SceneElement> removedElements = new HashSet<SceneElement>( elements );
+		Set<SceneElement> removedElements = new HashSet<>( elements );
 
 		for ( SceneElement element : model.getScene() )
 		{
@@ -215,17 +215,17 @@ public class Model3D
 		Object3D element3D = null;
 		Matrix3D transform = element.getTransform();
 
-		if ( element instanceof Floor )
+		if ( element instanceof Floor floor )
 		{
-			element3D = createFloor3D( (Floor)element );
+			element3D = createFloor3D( floor );
 		}
-		else if ( element instanceof Wall )
+		else if ( element instanceof Wall wall )
 		{
-			element3D = createWall3D( (Wall)element );
+			element3D = createWall3D( wall );
 		}
-		else if ( element instanceof TetraHedron )
+		else if ( element instanceof TetraHedron hedron )
 		{
-			element3D = createTetraHedron3D( (TetraHedron)element );
+			element3D = createTetraHedron3D( hedron );
 		}
 
 		if ( element == model.getSelection() )

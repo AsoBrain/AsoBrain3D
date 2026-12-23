@@ -131,9 +131,8 @@ public class QuadList
 		{
 			result = true;
 		}
-		else if ( obj instanceof QuadList )
+		else if ( obj instanceof QuadList other )
 		{
-			QuadList other = (QuadList)obj;
 			result = Arrays.equals( vertices, other.vertices );
 		}
 		else

@@ -593,7 +593,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"box\n" +
@@ -635,7 +635,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"box\n" +
@@ -672,7 +672,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"box\n" +
@@ -711,7 +711,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 2, expectedTextures.size(), "Unexpected number of textures" );
-		String texture1 = expectedTextures.get( 0 );
+		String texture1 = expectedTextures.getFirst();
 		String texture2 = expectedTextures.get( 1 );
 
 		String expected =
@@ -783,7 +783,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"sphere\n" +
@@ -821,7 +821,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"cone\n" +
@@ -860,7 +860,7 @@ class TestAbToPovConverter
 
 		List<String> expectedTextures = getTextureNames( abObject );
 		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
-		String textureName = expectedTextures.get( 0 );
+		String textureName = expectedTextures.getFirst();
 
 		String expected =
 		"cone\n" +
@@ -918,7 +918,7 @@ class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"
@@ -992,7 +992,7 @@ class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"
@@ -1066,7 +1066,7 @@ class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"

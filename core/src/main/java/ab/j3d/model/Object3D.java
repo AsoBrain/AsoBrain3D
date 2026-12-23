@@ -77,8 +77,8 @@ extends Node3D
 	 */
 	public Object3D()
 	{
-		faceGroups = new ArrayList<FaceGroup>();
-		vertices = new HashList<Vector3D>();
+		faceGroups = new ArrayList<>();
+		vertices = new HashList<>();
 		orientedBoundingBox = null;
 	}
 
@@ -149,7 +149,7 @@ extends Node3D
 			/*
 			 * Map faces by vertex coordinate.
 			 */
-			List<List<Face3D>> facesByVertexCoordinate = new ArrayList<List<Face3D>>( Collections.nCopies( vertexCount, Collections.<Face3D>emptyList() ) );
+			List<List<Face3D>> facesByVertexCoordinate = new ArrayList<>( Collections.nCopies( vertexCount, Collections.<Face3D>emptyList() ) );
 			for ( FaceGroup faceGroup : faceGroups )
 			{
 				faceGroup.setSmooth( smoothFaces );
@@ -160,7 +160,7 @@ extends Node3D
 						List<Face3D> faceList = facesByVertexCoordinate.get( vertex.vertexCoordinateIndex );
 						if ( faceList.isEmpty() )
 						{
-							faceList = new ArrayList<Face3D>();
+							faceList = new ArrayList<>();
 							facesByVertexCoordinate.set( vertex.vertexCoordinateIndex, faceList );
 						}
 						faceList.add( face );
@@ -190,7 +190,7 @@ extends Node3D
 	private static void smoothEdges( Iterable<FaceGroup> faceGroups, List<List<Face3D>> facesByVertexCoordinate, double maximumEdgeAngle )
 	{
 		double minCosEdges = Math.cos( Math.toRadians( maximumEdgeAngle ) );
-		List<int[]> outlines = new LinkedList<int[]>();
+		List<int[]> outlines = new LinkedList<>();
 
 		for ( FaceGroup faceGroup : faceGroups )
 		{
@@ -271,7 +271,7 @@ extends Node3D
 							break;
 
 						case 1:
-							face.setTessellation( new Tessellation( Collections.singletonList( outlines.get( 0 ) ), tessellation.getPrimitives() ) );
+							face.setTessellation( new Tessellation( Collections.singletonList( outlines.getFirst() ), tessellation.getPrimitives() ) );
 							break;
 
 						default:
@@ -291,7 +291,7 @@ extends Node3D
 	 */
 	private static void smoothFaces( List<List<Face3D>> facesByVertexCoordinate, double maximumSmoothAngle )
 	{
-		List<Face3D> visited = new ArrayList<Face3D>();
+		List<Face3D> visited = new ArrayList<>();
 		double minCosSmooth = Math.cos( Math.toRadians( maximumSmoothAngle ) );
 		for ( int i = 0; i < facesByVertexCoordinate.size(); i++ )
 		{
@@ -514,7 +514,7 @@ extends Node3D
 				}
 			}
 
-			List<Triangle3D> triangles = new ArrayList<Triangle3D>( nrTriangles );
+			List<Triangle3D> triangles = new ArrayList<>( nrTriangles );
 			var boundsBuilder = new Bounds3DBuilder();
 
 			for ( FaceGroup faceGroup : getFaceGroups() )
@@ -824,7 +824,7 @@ extends Node3D
 	{
 		Node3D lowDetail = this.lowDetail;
 		//noinspection ObjectEquality
-		return ( area >= getLowDetailThreshold() ) ? this : ( ( lowDetail instanceof Object3D ) && ( lowDetail != this ) ) ? ( (Object3D)lowDetail ).getLevelOfDetail( area ) : lowDetail;
+		return ( area >= getLowDetailThreshold() ) ? this : ( ( lowDetail instanceof Object3D od ) && ( lowDetail != this ) ) ? od.getLevelOfDetail( area ) : lowDetail;
 	}
 
 	/**
@@ -950,9 +950,8 @@ extends Node3D
 			{
 				result = true;
 			}
-			else if ( object instanceof LowDetailObject3D )
+			else if ( object instanceof LowDetailObject3D other )
 			{
-				LowDetailObject3D other = (LowDetailObject3D)object;
 				result = bounds.equals( other.bounds ) &&
 				         appearance.equals( other.appearance );
 			}

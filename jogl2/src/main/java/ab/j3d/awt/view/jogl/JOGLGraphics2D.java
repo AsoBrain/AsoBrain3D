@@ -162,9 +162,9 @@ public class JOGLGraphics2D
 		gl2.glColor4f( argb[ 0 ] , argb[ 1 ] , argb[ 2 ] , argb[ 3 ] );
 
 		Stroke stroke = getStroke();
-		if( stroke instanceof BasicStroke )
+		if( stroke instanceof BasicStroke basicStroke )
 		{
-			gl.glLineWidth( ((BasicStroke)stroke).getLineWidth() );
+			gl.glLineWidth( basicStroke.getLineWidth() );
 		}
 	}
 
@@ -317,7 +317,7 @@ public class JOGLGraphics2D
 	public @Nullable Color getColor()
 	{
 		Paint p = getPaint();
-		return ( p instanceof Color ) ? (Color)p : null;
+		return ( p instanceof Color c ) ? c : null;
 	}
 
 	@Override
@@ -536,17 +536,15 @@ public class JOGLGraphics2D
 
 		glBegin2D();
 
-		if ( shape instanceof Line2D )
+		if ( shape instanceof Line2D line )
 		{
-			Line2D line = (Line2D)shape;
 			gl2.glBegin( GL.GL_LINES );
 			gl2.glVertex2d( line.getX1(), line.getY1() );
 			gl2.glVertex2d( line.getX2(), line.getY2() );
 			gl2.glEnd();
 		}
-		else if ( shape instanceof Rectangle2D )
+		else if ( shape instanceof Rectangle2D rectangle )
 		{
-			Rectangle2D rectangle = (Rectangle2D)shape;
 			glBegin2D();
 			gl2.glBegin( GL2.GL_QUADS );
 			gl2.glVertex2d( rectangle.getMinX(), rectangle.getMinY() );

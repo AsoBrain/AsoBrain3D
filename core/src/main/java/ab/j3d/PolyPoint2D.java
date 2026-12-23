@@ -372,9 +372,8 @@ public class PolyPoint2D
 		{
 			result = true;
 		}
-		else if ( obj instanceof PolyPoint2D )
+		else if ( obj instanceof PolyPoint2D other )
 		{
-			PolyPoint2D other = (PolyPoint2D)obj;
 			result = ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
 		}
 		else

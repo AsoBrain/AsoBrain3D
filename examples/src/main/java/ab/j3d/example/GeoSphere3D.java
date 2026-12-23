@@ -109,8 +109,8 @@ extends Object3D
 		double factor1 = 1.0 / Math.sqrt( phi * Math.sqrt( 5.0 ) );
 		double factor2 = phi * factor1;
 
-		List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
-		List<Vector3D> vertexNormals = new ArrayList<Vector3D>();
+		List<Vector3D> vertexCoordinates = new ArrayList<>();
+		List<Vector3D> vertexNormals = new ArrayList<>();
 
 		Object3DBuilder builder = getBuilder();
 
@@ -127,7 +127,7 @@ extends Object3D
 		vertexCoordinates.add( new Vector3D( factor2 * radius, 0.0, factor1 * radius ) );
 		vertexCoordinates.add( new Vector3D( factor2 * radius, 0.0, -factor1 * radius ) );
 
-		List<Vertex3D> vertices = new ArrayList<Vertex3D>( 12 );
+		List<Vertex3D> vertices = new ArrayList<>( 12 );
 		for ( int i = 0; i < vertexCoordinates.size(); i++ )
 		{
 			Vector3D point = vertexCoordinates.get( i );

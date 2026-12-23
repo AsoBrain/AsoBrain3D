@@ -66,8 +66,8 @@ extends Object3D
 		this.radius = radius;
 
 		int vertexCount = p * ( q - 1 ) + 2;
-		Collection<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( vertexCount );
-		List<Vector3D> vertexNormals = new ArrayList<Vector3D>( vertexCount );
+		Collection<Vector3D> vertexCoordinates = new ArrayList<>( vertexCount );
+		List<Vector3D> vertexNormals = new ArrayList<>( vertexCount );
 
 		/*
 		 * Generate vertices.
@@ -182,22 +182,19 @@ extends Object3D
 	{
 		boolean result;
 
-		if ( other instanceof Sphere3D ) /* sphere vs. sphere */
+		if ( other instanceof Sphere3D sphere ) /* sphere vs. sphere */
 		{
-			Sphere3D sphere = (Sphere3D)other;
 			result = GeometryTools.testSphereIntersection( getRadius(), fromOtherToThis.xo, fromOtherToThis.yo, fromOtherToThis.zo, sphere.getRadius() );
 		}
-		else if ( other instanceof Box3D ) /* sphere vs. box */
+		else if ( other instanceof Box3D box ) /* sphere vs. box */
 		{
-			Box3D box = (Box3D)other;
 			double centerX = fromOtherToThis.inverseTransformX( 0.0, 0.0, 0.0 );
 			double centerY = fromOtherToThis.inverseTransformY( 0.0, 0.0, 0.0 );
 			double centerZ = fromOtherToThis.inverseTransformZ( 0.0, 0.0, 0.0 );
 			result = GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, getRadius(), 0.0, 0.0, 0.0, box.getDX(), box.getDY(), box.getDZ() );
 		}
-		else if ( other instanceof Cylinder3D ) /* sphere vs. cylinder */
+		else if ( other instanceof Cylinder3D cylinder ) /* sphere vs. cylinder */
 		{
-			Cylinder3D cylinder = (Cylinder3D)other;
 			result = GeometryTools.testSphereCylinderIntersection( 0.0, 0.0, 0.0, getRadius(), fromOtherToThis, cylinder.getHeight(), cylinder.getRadius() );
 		}
 		else

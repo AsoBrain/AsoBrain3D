@@ -125,9 +125,8 @@ public class TriangleFan
 		{
 			result = true;
 		}
-		else if ( obj instanceof TriangleFan )
+		else if ( obj instanceof TriangleFan other )
 		{
-			TriangleFan other = (TriangleFan)obj;
 			result = Arrays.equals( vertices, other.vertices );
 		}
 		else

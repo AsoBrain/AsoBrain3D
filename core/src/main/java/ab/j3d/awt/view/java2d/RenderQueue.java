@@ -101,8 +101,8 @@ public class RenderQueue
 	 */
 	public RenderQueue()
 	{
-		queue = new ArrayList<RenderedPolygon>( 64 );
-		freeLists = new ArrayList<List<RenderedPolygon>>( 4 );
+		queue = new ArrayList<>( 64 );
+		freeLists = new ArrayList<>( 4 );
 	}
 
 	/**
@@ -205,7 +205,7 @@ public class RenderQueue
 	 */
 	public static List<RenderedPolygon> sortPolygonList( List<RenderedPolygon> tempQueue )
 	{
-		List<RenderedPolygon> result = new ArrayList<RenderedPolygon>( tempQueue.size() );
+		List<RenderedPolygon> result = new ArrayList<>( tempQueue.size() );
 
 		for ( RenderedPolygon polygon : tempQueue )
 		{
@@ -296,7 +296,7 @@ public class RenderQueue
 	 */
 	public List<RenderedPolygon> sortQueue( List<RenderedPolygon> queue )
 	{
-		List<RenderedPolygon> result = new ArrayList<RenderedPolygon>( queue.size() + ( queue.size() / 3 ) );
+		List<RenderedPolygon> result = new ArrayList<>( queue.size() + ( queue.size() / 3 ) );
 		var tempQueue = new ArrayList<RenderedPolygon>( queue );
 
 		int i = 0;
@@ -310,7 +310,7 @@ public class RenderQueue
 //					out.writeln( "Ordering polygon " + p._name );
 //					out.writeln( "{" );
 //					out.indentIn();
-					order( p, tempQueue, result, new ArrayList<RenderedPolygon>( 5 ) );
+					order( p, tempQueue, result, new ArrayList<>( 5 ) );
 //					out.indentOut();
 //					out.writeln( "}" );
 					break;
@@ -858,7 +858,7 @@ public class RenderQueue
 			}
 			else
 			{
-				result = list.remove( list.size() - 1 );
+				result = list.removeLast();
 			}
 		}
 
@@ -894,7 +894,7 @@ public class RenderQueue
 		List<RenderedPolygon> list = lists.get( listIndex );
 		if ( list == null )
 		{
-			list = new ArrayList<RenderedPolygon>( 16 );
+			list = new ArrayList<>( 16 );
 			lists.set( listIndex, list );
 		}
 

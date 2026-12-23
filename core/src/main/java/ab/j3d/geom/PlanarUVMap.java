@@ -294,9 +294,8 @@ public class PlanarUVMap
 		{
 			result = true;
 		}
-		else if ( obj instanceof PlanarUVMap )
+		else if ( obj instanceof PlanarUVMap other )
 		{
-			PlanarUVMap other = (PlanarUVMap)obj;
 			result = ( scaleU == other.scaleU ) &&
 			         ( scaleV == other.scaleV ) &&
 			         plane2wcs.equals( other.plane2wcs );

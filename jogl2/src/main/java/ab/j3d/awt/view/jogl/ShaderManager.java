@@ -80,8 +80,8 @@ public class ShaderManager
 	public ShaderManager( ShaderImplementation shaderImplementation )
 	{
 		this.shaderImplementation = shaderImplementation;
-		shaders = new HashMap<String, Shader>();
-		shaderPrograms = new HashMap<String, ShaderProgram>();
+		shaders = new HashMap<>();
+		shaderPrograms = new HashMap<>();
 	}
 
 	/**
@@ -411,11 +411,11 @@ public class ShaderManager
 			sourceIn.close();
 		}
 
-		List<String> prefixedSource = new ArrayList<String>();
-		prefixedSource.add( "#define TEXTURE_UNIT_COLOR " + ( JOGLRenderer.TEXTURE_UNIT_COLOR - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_BUMP " + ( JOGLRenderer.TEXTURE_UNIT_BUMP - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_ENVIRONMENT " + ( JOGLRenderer.TEXTURE_UNIT_ENVIRONMENT - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_SHADOW " + ( JOGLRenderer.TEXTURE_UNIT_SHADOW - GL.GL_TEXTURE0 ) + "\n" );
+		List<String> prefixedSource = new ArrayList<>( List.of(
+		"#define TEXTURE_UNIT_COLOR " + (JOGLRenderer.TEXTURE_UNIT_COLOR - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_BUMP " + (JOGLRenderer.TEXTURE_UNIT_BUMP - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_ENVIRONMENT " + (JOGLRenderer.TEXTURE_UNIT_ENVIRONMENT - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_SHADOW " + (JOGLRenderer.TEXTURE_UNIT_SHADOW - GL.GL_TEXTURE0) + "\n" ) );
 		for ( String prefixLine : prefixLines )
 		{
 			prefixedSource.add( prefixLine + '\n' );

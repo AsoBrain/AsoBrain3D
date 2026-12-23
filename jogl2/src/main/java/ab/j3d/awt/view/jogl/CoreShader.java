@@ -54,13 +54,12 @@ public class CoreShader
 		GL gl = GLU.getCurrentGL();
 		GL2ES2 gl2 = gl.getGL2ES2();
 
-		int shader;
-		switch ( shaderType )
+		int shader = switch ( shaderType )
 		{
 			default:
-			case VERTEX:   shader = gl2.glCreateShader( GL2ES2.GL_VERTEX_SHADER );   break;
-			case FRAGMENT: shader = gl2.glCreateShader( GL2ES2.GL_FRAGMENT_SHADER ); break;
-		}
+			case VERTEX: yield gl2.glCreateShader( GL2ES2.GL_VERTEX_SHADER );
+			case FRAGMENT: yield gl2.glCreateShader( GL2ES2.GL_FRAGMENT_SHADER );
+		};
 		this.shader = shader;
 	}
 

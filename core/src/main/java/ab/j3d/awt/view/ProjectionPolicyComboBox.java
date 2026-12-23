@@ -59,7 +59,7 @@ public class ProjectionPolicyComboBox
 
 		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		Map<ProjectionPolicy,String> labels = new EnumMap<ProjectionPolicy, String>( ProjectionPolicy.class );
+		Map<ProjectionPolicy,String> labels = new EnumMap<>( ProjectionPolicy.class );
 		for ( ProjectionPolicy value : values )
 		{
 			labels.put( value, bundle.getString( value.name() ) );

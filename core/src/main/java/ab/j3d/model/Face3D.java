@@ -242,7 +242,7 @@ implements Plane3D
 			if ( !vertices.isEmpty() )
 			{
 				Vector3D normal = getNormal();
-				Vertex3D vertex = vertices.get( 0 );
+				Vertex3D vertex = vertices.getFirst();
 				result = Vector3D.dot( normal, vertex.point );
 			}
 			else
@@ -476,9 +476,8 @@ implements Plane3D
 		{
 			result = true;
 		}
-		else if ( obj instanceof Face3D )
+		else if ( obj instanceof Face3D other )
 		{
-			Face3D other = (Face3D)obj;
 			result = vertices.equals( other.vertices ) &&
 			         ( ( tessellation == null ) ? ( other.tessellation == null ) : ( ( other.tessellation != null ) && tessellation.equals( other.tessellation ) ) );
 		}

@@ -2138,7 +2138,7 @@ public class Object3DSlicer
 		@Override
 		public boolean equals( @Nullable Object obj )
 		{
-			return ( obj == this ) || ( ( obj instanceof IntersectionNode ) && ( sliceVertexIndex == ( (IntersectionNode)obj ).sliceVertexIndex ) );
+			return ( obj == this ) || ( ( obj instanceof IntersectionNode in ) && ( sliceVertexIndex == in.sliceVertexIndex ) );
 		}
 
 		@Override

@@ -364,9 +364,8 @@ public abstract class Bounds2D
 		{
 			result = true;
 		}
-		else if ( object instanceof Bounds2D )
+		else if ( object instanceof Bounds2D other )
 		{
-			Bounds2D other = (Bounds2D)object;
 
 			result =  ( ( getMinX() == other.getMinX() ) &&
 			            ( getMinY() == other.getMinY() ) &&

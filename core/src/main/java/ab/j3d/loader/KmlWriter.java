@@ -64,7 +64,7 @@ public class KmlWriter
 	 */
 	public KmlWriter()
 	{
-		modelHrefs = new ArrayList<String>();
+		modelHrefs = new ArrayList<>();
 	}
 
 	/**

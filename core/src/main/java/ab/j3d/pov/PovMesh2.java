@@ -246,9 +246,8 @@ public class PovMesh2
 			{
 				result = true;
 			}
-			else if ( other instanceof Triangle )
+			else if ( other instanceof Triangle triangle )
 			{
-				Triangle triangle = (Triangle)other;
 				result = ( vertexIndex1 == triangle.vertexIndex1 ) &&
 				         ( uvIndex1     == triangle.uvIndex1     ) &&
 				         ( normalIndex1 == triangle.normalIndex1 ) &&
@@ -599,7 +598,7 @@ public class PovMesh2
 
 		if ( textureList.size() == 1 )
 		{
-			PovTexture texture = textureList.get( 0 );
+			PovTexture texture = textureList.getFirst();
 			texture.write( out );
 		}
 

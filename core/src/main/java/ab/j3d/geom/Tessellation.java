@@ -435,9 +435,8 @@ public class Tessellation
 		{
 			result = true;
 		}
-		else if ( obj instanceof Tessellation )
+		else if ( obj instanceof Tessellation other )
 		{
-			Tessellation other = (Tessellation)obj;
 			result = primitives.equals( other.primitives ) &&
 			         outlines.size() == other.outlines.size();
 			if ( result )

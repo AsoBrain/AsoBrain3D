@@ -78,10 +78,10 @@ class EditableObjectChunk
 	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		materials = new HashMap<String,MaterialChunk>();
-		meshes = new HashMap<String,TriangleMeshChunk>();
-		lights = new HashMap<String,LightChunk>();
-		cameras = new HashMap<String,CameraChunk>();
+		materials = new HashMap<>();
+		meshes = new HashMap<>();
+		lights = new HashMap<>();
+		cameras = new HashMap<>();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
@@ -152,17 +152,17 @@ class EditableObjectChunk
 				var namedObjectChunk = new NamedObjectChunk( in, chunkType, remainingChunkBytes );
 
 				Chunk content = namedObjectChunk.content;
-				if ( content instanceof TriangleMeshChunk )
+				if ( content instanceof TriangleMeshChunk chunk2 )
 				{
-					meshes.put( namedObjectChunk.name, (TriangleMeshChunk)content );
+					meshes.put( namedObjectChunk.name, chunk2 );
 				}
-				else if ( content instanceof LightChunk )
+				else if ( content instanceof LightChunk chunk1 )
 				{
-					lights.put( namedObjectChunk.name, (LightChunk)content );
+					lights.put( namedObjectChunk.name, chunk1 );
 				}
-				else if ( content instanceof CameraChunk )
+				else if ( content instanceof CameraChunk chunk )
 				{
-					cameras.put( namedObjectChunk.name, (CameraChunk)content );
+					cameras.put( namedObjectChunk.name, chunk );
 				}
 				else
 				{

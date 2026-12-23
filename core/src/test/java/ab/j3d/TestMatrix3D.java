@@ -228,7 +228,7 @@ class TestMatrix3D
 			{
 				String description = "Test #" + testNr++;
 
-				Class<?> expectedException = ( test.out instanceof Class ) ? (Class<?>)test.out : null;
+				Class<?> expectedException = ( test.out instanceof Class<?> c ) ? c : null;
 				try
 				{
 					Vector3D upPrimary = Vector3D.POSITIVE_Z_AXIS;
@@ -315,7 +315,7 @@ class TestMatrix3D
 			Test test = tests[ i ];
 			String description = "Test #" + ( i + 1 );
 
-			Class<?> expectedException = ( test.result instanceof Class ) ? (Class<?>)test.result : null;
+			Class<?> expectedException = ( test.result instanceof Class<?> c ) ? c : null;
 
 			try
 			{

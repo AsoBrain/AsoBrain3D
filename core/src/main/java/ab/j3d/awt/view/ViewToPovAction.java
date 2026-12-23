@@ -163,9 +163,9 @@ extends AbstractAction
 		Window viewWindow = null;
 		for ( Component c = viewComponent; c != null; c = c.getParent() )
 		{
-			if ( c instanceof Window )
+			if ( c instanceof Window window )
 			{
-				viewWindow = (Window)c;
+				viewWindow = window;
 				break;
 			}
 		}
@@ -178,9 +178,9 @@ extends AbstractAction
 		int viewWidth = viewComponent.getWidth();
 		int viewHeight = viewComponent.getHeight();
 
-		if ( viewComponent instanceof Container )
+		if ( viewComponent instanceof Container container )
 		{
-			Insets insets = ( (Container)viewComponent ).getInsets();
+			Insets insets = container.getInsets();
 			viewWidth -= insets.left + insets.right;
 			viewHeight -= insets.top + insets.bottom;
 		}

@@ -56,7 +56,7 @@ public class SceneUpdate
 	{
 		this.scene = scene;
 		sequenceNumber = scene.incrementAndGetUpdateSequenceNumber();
-		updates = new ArrayList<NodeUpdate>();
+		updates = new ArrayList<>();
 	}
 
 	/**

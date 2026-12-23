@@ -53,7 +53,7 @@ public class SceneIntegrityChecker
 	/**
 	 * Errors that were found.
 	 */
-	private final List<String> errors = new ArrayList<String>();
+	private final List<String> errors = new ArrayList<>();
 
 	/**
 	 * Convenience method that throws a {@link RuntimeException} when the given
@@ -112,9 +112,9 @@ public class SceneIntegrityChecker
 	 */
 	public void checkNode( Node3D node )
 	{
-		if ( node instanceof Object3D )
+		if ( node instanceof Object3D object3D )
 		{
-			checkObject3D( (Object3D)node );
+			checkObject3D( object3D );
 		}
 	}
 
@@ -140,10 +140,10 @@ public class SceneIntegrityChecker
 	 */
 	public void checkObject3D( Object3D object )
 	{
-		List<FaceGroup> faceGroups = new ArrayList<FaceGroup>( object.getFaceGroups() );
+		List<FaceGroup> faceGroups = new ArrayList<>( object.getFaceGroups() );
 		List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
 
-		Collection<Face3D> facesToRemove = new ArrayList<Face3D>();
+		Collection<Face3D> facesToRemove = new ArrayList<>();
 
 		for ( int faceGroupIndex = 0; faceGroupIndex < faceGroups.size(); faceGroupIndex++ )
 		{
@@ -481,7 +481,7 @@ public class SceneIntegrityChecker
 		}
 		else if ( errors.size() == 1 )
 		{
-			result = errors.get( 0 );
+			result = errors.getFirst();
 		}
 		else
 		{
