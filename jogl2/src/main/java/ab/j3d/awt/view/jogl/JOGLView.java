@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -40,6 +41,7 @@ import org.jspecify.annotations.*;
  *
  * @author G.B.M. Rupert
  */
+@Slf4j
 public class JOGLView
 extends View3D
 implements GLEventListener
@@ -210,7 +212,7 @@ implements GLEventListener
 			}
 			catch ( Exception e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to dispose view", e );
 			}
 		}
 	}
@@ -335,7 +337,7 @@ implements GLEventListener
 						{
 							if ( current.makeCurrent() == GLContext.CONTEXT_NOT_CURRENT )
 							{
-								System.out.println( "Failed to make original GL context current after 'disposeRenderer'." );
+								log.debug( "Failed to make original GL context current after 'disposeRenderer'." );
 							}
 						}
 					}
@@ -392,8 +394,7 @@ implements GLEventListener
 				}
 				catch ( Throwable t )
 				{
-					System.err.println( "Render exception: " + t );
-					t.printStackTrace( System.err );
+					log.error( "Render exception", t );
 
 					GLContext context = GLContext.getCurrent();
 					if ( context != null )
@@ -404,7 +405,7 @@ implements GLEventListener
 						}
 						catch ( GLException e )
 						{
-							e.printStackTrace();
+							log.error( "Failed to release GL context", e );
 						}
 					}
 
@@ -464,7 +465,7 @@ implements GLEventListener
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to initialize renderer", t );
 		}
 	}
 
@@ -486,7 +487,7 @@ implements GLEventListener
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to request render update", t );
 		}
 	}
 
@@ -501,7 +502,7 @@ implements GLEventListener
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Rendering failed", t );
 		}
 
 		fireAfterFrameEvent();

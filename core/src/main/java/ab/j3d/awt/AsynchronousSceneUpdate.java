@@ -21,6 +21,7 @@
  */
 package ab.j3d.awt;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -37,6 +38,7 @@ import ab.j3d.model.*;
  * @author  G. Meinders
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class AsynchronousSceneUpdate
 	extends SceneUpdate
 {
@@ -59,7 +61,7 @@ public class AsynchronousSceneUpdate
 
 	private void trace( String message )
 	{
-		System.err.println( new Date() + " - " + this + " - " + message );
+		log.debug( "{} - {}", this, message );
 	}
 
 	AsynchronousSceneUpdate( Scene scene, ExecutorService executorService )
@@ -230,7 +232,7 @@ public class AsynchronousSceneUpdate
 				}
 				catch ( InterruptedException e )
 				{
-					e.printStackTrace();
+					log.error( "Interrupted while waiting for preparations", e );
 				}
 				trace( "Done." );
 			}
@@ -261,7 +263,7 @@ public class AsynchronousSceneUpdate
 							}
 							catch ( Exception e )
 							{
-								e.printStackTrace();
+								log.error( "Scene update failed", e );
 							}
 						}
 						else

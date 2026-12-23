@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -29,6 +30,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class UnknownChunk extends Chunk
 {
 	/**
@@ -41,7 +43,7 @@ public class UnknownChunk extends Chunk
 	{
 		super(id);
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "New UNKNOWN Chunk ID = " + getHex( id ) );
+			log.debug( "New UNKNOWN Chunk ID = {}", getHex( id ) );
 	}
 
 	/**
@@ -82,6 +84,6 @@ public class UnknownChunk extends Chunk
 		 * Don't write anything
 		 */
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "Skipping unknown chunk : " + getHex( getID() ) );
+			log.debug( "Skipping unknown chunk : {}", getHex( getID() ) );
 	}
 }

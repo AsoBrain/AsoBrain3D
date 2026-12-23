@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -40,6 +41,7 @@ import ab.j3d.model.*;
  * @author  Jark Reijerink
  * @version $Revision$ $Date$
  */
+@Slf4j
 public abstract class ContentNodeContextAction
 	extends AbstractAction
 {
@@ -81,7 +83,7 @@ public abstract class ContentNodeContextAction
 			URL iconUrl = classLoader.getResource( icon );
 			if ( iconUrl == null )
 			{
-				System.err.println( "[Icon resource not found: " + icon + ']' );
+				log.warn( "[Icon resource not found: {}]", icon );
 			}
 			else
 			{

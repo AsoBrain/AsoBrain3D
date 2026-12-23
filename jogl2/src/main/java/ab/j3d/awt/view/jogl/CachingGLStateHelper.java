@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -30,6 +31,7 @@ import com.jogamp.opengl.fixedfunc.*;
  *
  * @author  G. Meinders
  */
+@Slf4j
 public class CachingGLStateHelper
 	extends GLStateHelper
 {
@@ -276,7 +278,7 @@ public class CachingGLStateHelper
 
 		if ( total % 100 == 0 )
 		{
-			System.out.println( "State cache efficiency: " + Math.floor( (double)this.cached * 1000.0 / (double)total ) / 1000.0 + " of " + total );
+			log.debug( "State cache efficiency: {} of {}", Math.floor( (double)this.cached * 1000.0 / (double)total ) / 1000.0, total );
 		}
 	}
 }

@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.util.logging.*;
 
@@ -31,6 +32,7 @@ import com.jogamp.opengl.*;
  *
  * @author G. Meinders
  */
+@Slf4j
 public class JOGLCapabilities
 {
 	/**
@@ -488,7 +490,7 @@ public class JOGLCapabilities
 
 			if ( context != current )
 			{
-				System.out.println( "Making context current..." );
+				log.debug( "Making context current..." );
 				if ( context.makeCurrent() == GLContext.CONTEXT_NOT_CURRENT )
 				{
 					throw new GLException( "GLContext.makeCurrent failed" );
@@ -503,12 +505,12 @@ public class JOGLCapabilities
 			{
 				if ( context != current )
 				{
-					System.out.println( "Releasing context..." );
+					log.debug( "Releasing context..." );
 					context.release();
 
 					if ( current != null )
 					{
-						System.out.println( "Making previous context current..." );
+						log.debug( "Making previous context current..." );
 						if ( current.makeCurrent() == GLContext.CONTEXT_NOT_CURRENT )
 						{
 							throw new GLException( "GLContext.makeCurrent failed (to restore old context)" );

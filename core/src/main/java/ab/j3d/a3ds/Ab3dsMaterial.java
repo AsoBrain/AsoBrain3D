@@ -21,6 +21,7 @@
 package ab.j3d.a3ds;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -51,6 +52,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class Ab3dsMaterial
 	extends DataChunk
 {
@@ -229,7 +231,7 @@ public class Ab3dsMaterial
 
 		if ( Ab3dsFile.DEBUG )
 		{
-			System.out.println( "Material : " + name );
+			log.debug( "Material : {}", name );
 			//System.out.println( "Ambient  : " + _ambient );
 			//System.out.println( "Diffuse  : " + _diffuse );
 			//System.out.println( "Specular : " + _specular );

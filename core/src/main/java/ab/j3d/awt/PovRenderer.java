@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt;
 
+import lombok.extern.slf4j.*;
 import java.awt.image.*;
 import java.io.*;
 import java.util.*;
@@ -34,6 +35,7 @@ import org.jspecify.annotations.*;
  *
  * @author Peter S. Heijnen
  */
+@Slf4j
 public class PovRenderer
 {
 	/**
@@ -171,7 +173,7 @@ public class PovRenderer
 		}
 		catch ( Exception e )
 		{
-			System.err.println( "failed to close 'stdin' of render process:" + e );
+			log.warn( "failed to close 'stdin' of render process:{}", e );
 		}
 
 		return result;

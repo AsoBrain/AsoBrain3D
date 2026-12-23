@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -27,6 +28,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class StandardMapping extends DataChunk
 {
 	public static final int PLANNAR = 0;
@@ -72,7 +74,7 @@ public class StandardMapping extends DataChunk
 		readHeader( is );
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "Default mapping, size = " + chunkSize );
+			log.debug( "Default mapping, size = {}", chunkSize );
 		type = is.readInt();
 		tilingX = is.readFloat();
 		tilingY = is.readFloat();

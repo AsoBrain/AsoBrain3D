@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.io.IOException;
 
@@ -29,6 +30,7 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class FaceList
 	extends HierarchyChunk
 {
@@ -52,7 +54,7 @@ public class FaceList
 		public FaceMaterial( int id )
 		{
 			super( id );
-			if ( Ab3dsFile.DEBUG ) System.out.println( "  - Reading face materials" );
+			if ( Ab3dsFile.DEBUG ) log.debug( "  - Reading face materials" );
 		}
 
 		public FaceMaterial( String name )
@@ -73,7 +75,7 @@ public class FaceList
 
 			name = is.readString();
 			if ( Ab3dsFile.DEBUG )
-				System.out.println( "  Material = " + name );
+				log.debug( "  Material = {}", name );
 
 			faces = new int[ is.readInt() ];
 			for ( int i = 0; i < faces.length; i++ )
@@ -168,7 +170,7 @@ public class FaceList
 		super( id );
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Reading face list" );
+			log.debug( "  - Reading face list" );
 	}
 
 	/**
@@ -234,7 +236,7 @@ public class FaceList
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Writing face list" );
+			log.debug( "  - Writing face list" );
 
 		writeHeader( os );
 

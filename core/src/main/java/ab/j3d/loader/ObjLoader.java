@@ -19,6 +19,7 @@
 package ab.j3d.loader;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -96,6 +97,7 @@ import ab.j3d.model.*;
  *
  * @author  Peter S. Heijnen
  */
+@Slf4j
 public class ObjLoader
 {
 	/**
@@ -627,7 +629,7 @@ public class ObjLoader
 
 							if ( !skipMtl )
 							{
-								System.err.println( "'usemtl' references unknown material '" + materialName + '\'' );
+								log.warn( "'usemtl' references unknown material '{}'", materialName );
 							}
 						}
 					}

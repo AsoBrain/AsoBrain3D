@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.*;
 import java.awt.image.*;
 import java.io.*;
@@ -40,6 +41,7 @@ import org.jspecify.annotations.*;
  *
  * @author G. Meinders
  */
+@Slf4j
 public class TextureProxy
 implements Callable<TextureData>
 {
@@ -161,11 +163,11 @@ implements Callable<TextureData>
 			}
 			catch ( InterruptedException e )
 			{
-				System.err.println( "getTextureData( " + textureMap.getName() + " ) => " + e );
+				log.warn( "getTextureData( {} ) => {}", textureMap.getName(), e );
 			}
 			catch ( ExecutionException e )
 			{
-				System.err.println( "getTextureData( " + textureMap.getName() + " ) => " + e.getCause() );
+				log.warn( "getTextureData( {} ) => {}", textureMap.getName(), e.getCause() );
 				this.textureData = null;
 			}
 		}
@@ -356,7 +358,7 @@ implements Callable<TextureData>
 				 * severe problem. Catch any exception so the view
 				 * doesn't crash.
 				 */
-				e.printStackTrace();
+				log.error( "Failed to set texture parameters", e );
 			}
 		}
 	}

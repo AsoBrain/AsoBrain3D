@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.image.*;
 import java.io.*;
 import java.util.*;
@@ -38,6 +39,7 @@ import org.jspecify.annotations.*;
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class TextureCache
 {
 	/**
@@ -326,7 +328,7 @@ public class TextureCache
 				Throwable cause = e.getCause();
 				if ( cause != null )
 				{
-					e.printStackTrace();
+					log.error( "Interrupted while loading texture", e );
 				}
 				Thread.currentThread().interrupt();
 			}
@@ -335,7 +337,7 @@ public class TextureCache
 				Throwable cause = e.getCause();
 				if ( cause != null )
 				{
-					e.printStackTrace();
+					log.error( "Failed to load texture", e );
 				}
 			}
 		}

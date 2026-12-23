@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -30,6 +31,7 @@ import ab.j3d.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class VertexList
 	extends DataChunk
 {
@@ -52,7 +54,7 @@ public class VertexList
 	public VertexList( int id )
 	{
 		super(id);
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  - Reading vertext list" );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  - Reading vertext list" );
 	}
 
 	/**
@@ -133,7 +135,7 @@ public class VertexList
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Writing vertex list" );
+			log.debug( "  - Writing vertex list" );
 
 		writeHeader( os );
 

@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -46,6 +47,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class Ab3dsLight
 	extends HierarchyChunk
 {
@@ -130,7 +132,7 @@ public class Ab3dsLight
 			falloff = 0;
 
 			if ( Ab3dsFile.DEBUG )
-				System.out.println( "  - Spotlight" );
+				log.debug( "  - Spotlight" );
 		}
 
 		/**

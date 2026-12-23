@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -29,6 +30,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class MappingCoordinates
 	extends DataChunk
 {
@@ -56,7 +58,7 @@ public class MappingCoordinates
 		mapY = null;
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "Mapping coordinates" );
+			log.debug( "Mapping coordinates" );
 	}
 
 	/**
@@ -106,10 +108,10 @@ public class MappingCoordinates
 
 		if ( Ab3dsFile.DEBUG )
 		{
-			System.out.println( "Mapping" );
+			log.debug( "Mapping" );
 			for ( int i = 0 ; i < count ; i++ )
 			{
-				System.out.println( "Vertex : " + i + " x:" + mapX[ i ] + " y:" + mapY[ i ] );
+				log.debug( "Vertex : {} x:{} y:{}", i, mapX[ i ], mapY[ i ] );
 			}
 		}
 	}

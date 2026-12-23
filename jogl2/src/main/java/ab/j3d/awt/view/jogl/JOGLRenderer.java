@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 import java.util.logging.*;
@@ -40,6 +41,7 @@ import org.jspecify.annotations.*;
  * @author Peter S. Heijnen
  * @author G. Meinders
  */
+@Slf4j
 public class JOGLRenderer
 {
 	/**
@@ -319,12 +321,12 @@ public class JOGLRenderer
 			}
 			catch ( IOException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to initialize shaders", e );
 				shaderManager.disableShaders();
 			}
 			catch ( GLException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to initialize shaders", e );
 				shaderManager.disableShaders();
 			}
 		}

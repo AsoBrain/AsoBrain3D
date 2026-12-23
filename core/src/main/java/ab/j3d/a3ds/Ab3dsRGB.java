@@ -21,6 +21,7 @@
 package ab.j3d.a3ds;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -29,6 +30,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class Ab3dsRGB extends DataChunk
 {
 	/**
@@ -109,7 +111,7 @@ public class Ab3dsRGB extends DataChunk
 		b      = (byte)0;
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - RGB " + (floats?"floats":"bytes") );
+			log.debug( "  - RGB {}", (floats?"floats":"bytes") );
 	}
 
 	/**

@@ -19,6 +19,7 @@
 package ab.j3d.a3ds;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 
@@ -35,6 +36,7 @@ import org.jspecify.annotations.*;
  *
  * @author Sjoerd Bouwman
  */
+@Slf4j
 public class Ab3dsFile
 {
 	/**
@@ -133,7 +135,7 @@ public class Ab3dsFile
 
 		if ( DEBUG )
 		{
-			System.out.println( "Reading 3DS file." );
+			log.debug( "Reading 3DS file." );
 		}
 
 		var main = new HierarchyChunk( is.readInt() );
@@ -148,7 +150,7 @@ public class Ab3dsFile
 
 		if ( DEBUG )
 		{
-			System.out.println( "Finished 3DS file." );
+			log.debug( "Finished 3DS file." );
 		}
 	}
 
@@ -173,7 +175,7 @@ public class Ab3dsFile
 		}
 		catch ( IOException e )
 		{
-			e.printStackTrace();
+			log.error( "Failed to close 3DS output", e );
 		}
 	}
 
@@ -191,14 +193,14 @@ public class Ab3dsFile
 
 		if ( DEBUG )
 		{
-			System.out.println( "Writing 3DS file." );
+			log.debug( "Writing 3DS file." );
 		}
 
 		main.write( os );
 
 		if ( DEBUG )
 		{
-			System.out.println( "Writing 3DS file." );
+			log.debug( "Writing 3DS file." );
 		}
 	}
 

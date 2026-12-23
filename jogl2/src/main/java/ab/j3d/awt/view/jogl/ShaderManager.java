@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 
@@ -30,6 +31,7 @@ import org.jspecify.annotations.*;
  * @author G. Meinders
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class ShaderManager
 {
 	private @Nullable ShaderImplementation shaderImplementation;
@@ -576,7 +578,7 @@ public class ShaderManager
 			}
 			catch ( GLException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to enable shader program", e );
 				disableShaders();
 			}
 		}
@@ -588,7 +590,7 @@ public class ShaderManager
 	 */
 	public void disableShaders()
 	{
-		System.out.println( "ShaderManager: Disabling shaders. (" + shaderImplementation + ')' );
+		log.debug( "ShaderManager: Disabling shaders. ({})", shaderImplementation );
 		dispose();
 		shaderImplementation = null;
 	}
@@ -632,7 +634,7 @@ public class ShaderManager
 		}
 		catch ( GLException e )
 		{
-			e.printStackTrace();
+			log.error( "Failed to enable shader program", e );
 			disableShaders();
 		}
 	}

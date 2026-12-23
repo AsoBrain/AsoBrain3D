@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
 import java.awt.image.*;
 import java.io.*;
 import java.net.*;
@@ -31,6 +32,7 @@ import org.jspecify.annotations.*;
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class ClassLoaderTextureLibrary
 implements TextureLibrary
 {
@@ -120,7 +122,7 @@ implements TextureLibrary
 
 			if ( result == null )
 			{
-				System.out.println( "Texture not found (using class loader): " + name );
+				log.debug( "Texture not found (using class loader): {}", name );
 			}
 		}
 

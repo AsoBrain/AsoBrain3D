@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -28,6 +29,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public abstract class Chunk
 {
 	private final int id;
@@ -430,7 +432,7 @@ public abstract class Chunk
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "Write chunk : " + getHex( getID() ) + "   size = " + getSize() );
+			log.debug( "Write chunk : {}   size = {}", getHex( getID() ), getSize() );
 		os.writeInt( getID() );
 		os.writeLong( getSize() );
 	}

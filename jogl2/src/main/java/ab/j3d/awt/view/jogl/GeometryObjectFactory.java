@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.util.*;
 
 import ab.j3d.model.*;
@@ -31,6 +32,7 @@ import org.jspecify.annotations.*;
  *
  * @author G. Meinders
  */
+@Slf4j
 public class GeometryObjectFactory
 {
 	/**
@@ -90,7 +92,7 @@ public class GeometryObjectFactory
 	 */
 	public void setImplementation( Implementation implementation )
 	{
-		System.err.println( "Using " + implementation + " implementation. (explicitly set)" );
+		log.warn( "Using {} implementation. (explicitly set)", implementation );
 		this.implementation = implementation;
 	}
 
@@ -120,13 +122,13 @@ public class GeometryObjectFactory
 
 				if ( isCrappyCard )
 				{
-					System.err.println( "Was going to use " + result + ", but we detected a '" + renderer + "' so we degrate to " + Implementation.IMMEDIATE_MODE );
+					log.warn( "Was going to use {}, but we detected a '{}' so we degrate to {}", result, renderer, Implementation.IMMEDIATE_MODE );
 					result = Implementation.IMMEDIATE_MODE;
 				}
 			}
 
 			implementation = result;
-			System.err.println( "Using " + result + " implementation." );
+			log.warn( "Using {} implementation.", result );
 		}
 		return result;
 	}

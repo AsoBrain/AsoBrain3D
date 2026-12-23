@@ -18,6 +18,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.net.*;
 import java.util.zip.*;
@@ -29,6 +30,7 @@ import org.jspecify.annotations.*;
  *
  * @author Wijnand Wieskamp
  */
+@Slf4j
 public class ZipResourceLoader
 	implements ResourceLoader
 {
@@ -105,7 +107,7 @@ public class ZipResourceLoader
 			}
 			catch ( IOException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to read zip resource", e );
 			}
 		}
 

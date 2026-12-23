@@ -21,6 +21,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.nio.*;
 import java.util.*;
 
@@ -34,6 +35,7 @@ import com.jogamp.opengl.glu.*;
  * @author G. Meinders
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class VertexBufferObjectCore
 	extends VertexBufferObject
 {
@@ -112,7 +114,7 @@ public class VertexBufferObjectCore
 			}
 			catch ( GLException e )
 			{
-				System.err.println( VertexBufferObjectCore.class.getName() + ".testSupport() failed: " + e.toString() );
+				log.warn( "{}.testSupport() failed: {}", VertexBufferObjectCore.class.getName(), e.toString() );
 			}
 		}
 

@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.net.*;
 
@@ -31,6 +32,7 @@ import java.net.*;
  * @author  Peter S. Heijnen.
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class URLResourceLoader
 	implements ResourceLoader
 {
@@ -89,7 +91,7 @@ public class URLResourceLoader
 			}
 			catch ( IOException e )
 			{
-				System.err.println( "error: getResource( '" + url + "' ) => " + e );
+				log.warn( "error: getResource( '{}' ) => {}", url, e );
 			}
 		}
 

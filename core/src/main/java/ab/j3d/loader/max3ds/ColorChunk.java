@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader.max3ds;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.io.*;
 
@@ -34,6 +35,7 @@ import ab.j3d.*;
  *
  * @noinspection JavaDoc,PublicField,InstanceVariableMayNotBeInitialized
  */
+@Slf4j
 class ColorChunk
 	extends Chunk
 {
@@ -62,7 +64,7 @@ class ColorChunk
 			default ->
 			{
 				// Ignore unknown chunks
-				System.out.println( "Skipped unknown color chunk 0x" + Integer.toHexString( chunkType ) );
+				log.debug( "Skipped unknown color chunk 0x{}", Integer.toHexString( chunkType ) );
 				skipFully( in, remainingChunkBytes );
 			}
 		}

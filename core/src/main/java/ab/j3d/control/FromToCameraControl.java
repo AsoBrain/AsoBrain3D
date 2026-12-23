@@ -18,6 +18,7 @@
 package ab.j3d.control;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.event.*;
 import java.util.*;
 
@@ -50,6 +51,7 @@ import ab.j3d.view.*;
  * @author G. Meinders
  * @author Peter S. Heijnen
  */
+@Slf4j
 public class FromToCameraControl
 	extends CameraControl
 {
@@ -415,12 +417,12 @@ public class FromToCameraControl
 		}
 		catch ( NullPointerException e )
 		{
-			e.printStackTrace();
+			log.error( "Camera settings are missing properties", e );
 			/* ignored, caused by missing properties */
 		}
 		catch ( IllegalArgumentException e )
 		{
-			e.printStackTrace();
+			log.error( "Invalid camera settings", e );
 			/* ignored, caused by malformed properties or invalid control properties */
 		}
 	}

@@ -19,6 +19,7 @@
 package ab.j3d.awt.view.jogl;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.image.*;
@@ -38,6 +39,7 @@ import com.jogamp.opengl.util.awt.*;
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class JOGLOffscreenView
 	extends OffscreenView3D
 {
@@ -279,7 +281,7 @@ public class JOGLOffscreenView
 			}
 			catch ( Exception e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to dispose offscreen view", e );
 			}
 
 			framebufferReader = null;
@@ -392,7 +394,7 @@ public class JOGLOffscreenView
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to initialize renderer", t );
 		}
 	}
 
@@ -411,7 +413,7 @@ public class JOGLOffscreenView
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Rendering failed", t );
 		}
 
 		fireAfterFrameEvent();

@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.io.IOException;
 
@@ -41,6 +42,7 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class ObjectChunk extends HierarchyChunk
 {
 	private @Nullable String name = null;
@@ -53,7 +55,7 @@ public class ObjectChunk extends HierarchyChunk
 	public ObjectChunk( int id )
 	{
 		super( id );
-		if ( Ab3dsFile.DEBUG ) System.out.println( "Found object: " + getHex( id ) );
+		if ( Ab3dsFile.DEBUG ) log.debug( "Found object: {}", getHex( id ) );
 	}
 
 	public ObjectChunk( String name )
@@ -85,7 +87,7 @@ public class ObjectChunk extends HierarchyChunk
 		readHeader( is );
 
 		name = is.readString();
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Name = " + name );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  Name = {}", name );
 
 //		is.skip( _chunkEnd - is.getPointer() );
 
@@ -112,8 +114,8 @@ public class ObjectChunk extends HierarchyChunk
 	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
-		if ( Ab3dsFile.DEBUG ) System.out.println( "Writing object : 4000" );
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Name = " + name );
+		if ( Ab3dsFile.DEBUG ) log.debug( "Writing object : 4000" );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  Name = {}", name );
 		writeHeader( os );
 
 		os.writeString( name );

@@ -21,6 +21,7 @@
 package ab.j3d.a3ds;
 
 import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -30,6 +31,7 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class TextureMap extends DataChunk
 {
 	private int amount;
@@ -102,7 +104,7 @@ public class TextureMap extends DataChunk
 			}
 		}
 
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Map = " + path );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  Map = {}", path );
 	}
 
 	/**

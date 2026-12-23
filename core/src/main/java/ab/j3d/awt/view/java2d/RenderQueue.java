@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.extern.slf4j.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -53,6 +54,7 @@ import ab.j3d.view.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class RenderQueue
 {
 	/**
@@ -677,9 +679,9 @@ public class RenderQueue
 
 				if ( u < -0.001 || u > 1.001 )
 				{
-					System.err.println( "cuttingNormal: " + Vector3D.toFriendlyString( new Vector3D( cuttingNX, cuttingNY, cuttingNZ ) ) + " - cuttingD: " + cuttingD );
-					System.err.println( "Last: coordinates: (" + (int)lastX + ',' + (int)lastY + ',' + (int)lastZ + ") - dot: " + lastDot );
-					System.err.println( "Current: coordinates: (" + (int)x + ',' + (int)y + ',' + (int)z + ")  - dot: " + dot );
+					log.warn( "cuttingNormal: {} - cuttingD: {}", Vector3D.toFriendlyString( new Vector3D( cuttingNX, cuttingNY, cuttingNZ ) ), cuttingD );
+					log.warn( "Last: coordinates: ({},{},{}) - dot: {}", (int)lastX, (int)lastY, (int)lastZ, lastDot );
+					log.warn( "Current: coordinates: ({},{},{})  - dot: {}", (int)x, (int)y, (int)z, dot );
 
 					throw new IllegalStateException( "Error! Trying to cut a line that does not intersect the cutting plane (u=" + u ); //+ ", u1=" + u1 + ')' );
 				}

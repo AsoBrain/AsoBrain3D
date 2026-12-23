@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 
@@ -32,6 +33,7 @@ import org.jspecify.annotations.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class HierarchyChunk
 	extends Chunk
 {
@@ -50,7 +52,7 @@ public class HierarchyChunk
 	{
 		super( id );
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "New Hierarchy Chunk ID = " + getHex( id ) );
+			log.debug( "New Hierarchy Chunk ID = {}", getHex( id ) );
 	}
 
 	public final void add( Chunk chunk )
@@ -159,7 +161,7 @@ public class HierarchyChunk
 	{
 		readHeader( is );
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "size = " + chunkSize );
+			log.debug( "size = {}", chunkSize );
 		readSubChunks( is );
 	}
 
@@ -178,7 +180,7 @@ public class HierarchyChunk
 		{
 			if ( Ab3dsFile.DEBUG )
 			{
-				System.out.println( this + " found id : " + getHex(id) + " at " + is.getPointer() );
+				log.debug( "{} found id : {} at {}", this, getHex(id), is.getPointer() );
 			}
 
 			Chunk sub = createChunk( id, this );

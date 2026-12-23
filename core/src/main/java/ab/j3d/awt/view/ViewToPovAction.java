@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
 import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -40,6 +41,7 @@ import ab.j3d.view.*;
  *
  * @author Rob Veneberg
  */
+@Slf4j
 public class ViewToPovAction
 extends AbstractAction
 {
@@ -245,7 +247,7 @@ extends AbstractAction
 			}
 			catch ( IOException e )
 			{
-				System.err.println( e );
+				log.warn( "Failed to render POV-Ray image", e );
 			}
 		}
 		finally
