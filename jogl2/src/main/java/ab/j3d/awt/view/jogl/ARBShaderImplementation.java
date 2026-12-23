@@ -21,7 +21,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides OpenGL Shading Language (GLSL) shaders using the ARB extension.
@@ -33,14 +33,12 @@ import org.jetbrains.annotations.*;
 public class ARBShaderImplementation
 	implements ShaderImplementation
 {
-	@NotNull
-	public Shader createShader( @NotNull final Shader.Type type )
+	public Shader createShader( Shader.Type type )
 	{
 		return new ARBShader( type );
 	}
 
-	@NotNull
-	public ShaderProgram createProgram( @Nullable final String name )
+	public ShaderProgram createProgram( @Nullable String name )
 	{
 		return new ARBShaderProgram( name );
 	}

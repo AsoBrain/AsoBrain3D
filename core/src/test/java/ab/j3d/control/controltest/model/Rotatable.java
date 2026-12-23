@@ -29,7 +29,6 @@ package ab.j3d.control.controltest.model;
  */
 public interface Rotatable
 {
-
 	/**
 	 * Returns this element's rotation around the X-axis.
 	 *
@@ -56,21 +55,21 @@ public interface Rotatable
 	 *
 	 * @param   x   new rotation around the X-axis.
 	 */
-	void setXRotation( final double x );
+	void setXRotation( double x );
 
 	/**
 	 * Sets the new rotation around the Y-axis.
 	 *
 	 * @param   y   new rotation around the Y-axis.
 	 */
-	void setYRotation( final double y );
+	void setYRotation( double y );
 
 	/**
 	 * Sets the new rotation around the Z-axis.
 	 *
 	 * @param   z   new rotation around the Z-axis.
 	 */
-	void setZRotation( final double z );
+	void setZRotation( double z );
 
 	/**
 	 * Sets the new rotation.
@@ -79,5 +78,5 @@ public interface Rotatable
 	 * @param   y   new rotation around the Y-axis.
 	 * @param   z   new rotation around the Z-axis.
 	 */
-	void setRotation( final double x, final double y, final double z );
+	void setRotation( double x, double y, double z );
 }

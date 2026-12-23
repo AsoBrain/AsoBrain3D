@@ -20,6 +20,8 @@
  */
 package ab.j3d;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.geom.*;
 
 import static java.lang.Double.*;
@@ -49,11 +51,13 @@ public class PolyPoint2D
 	/**
 	 * X coordinate of control point.
 	 */
+	@Getter
 	public final double x;
 
 	/**
 	 * Y coordinate of control point.
 	 */
+	@Getter
 	public final double y;
 
 	/**
@@ -77,7 +81,7 @@ public class PolyPoint2D
 	 *
 	 * @return  Angle for arc segment (in radians).
 	 */
-	public static double calculateAngleFromBulge( final double bulge )
+	public static double calculateAngleFromBulge( double bulge )
 	{
 		return Math.atan( bulge ) * 4.0;
 	}
@@ -90,7 +94,7 @@ public class PolyPoint2D
 	 *
 	 * @return  Bulge factor for arc segment.
 	 */
-	public static double calculateBulgeFromAngle( final double angle )
+	public static double calculateBulgeFromAngle( double angle )
 	{
 		return Math.tan( angle / 4.0 );
 	}
@@ -112,17 +116,15 @@ public class PolyPoint2D
 	 *
 	 * @see     #bulge
 	 */
-	public static double calculateArcSegmentRadius( final double p1X, final double p1Y, final double p2X, final double p2Y, final double bulge )
+	public static double calculateArcSegmentRadius( double p1X, double p1Y, double p2X, double p2Y, double bulge )
 	{
-		final double deltaX          = p2X - p1X;
-		final double deltaY          = p2Y - p1Y;
+		double deltaX          = p2X - p1X;
+		double deltaY          = p2Y - p1Y;
 
-		final double chordLength     = Math.sqrt( deltaX * deltaX + deltaY * deltaY );
-		final double halfChordLength = chordLength / 2.0;
-		final double arcHeight       = halfChordLength * bulge;
-		final double radius          = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
-
-		return radius;
+		double chordLength     = Math.sqrt( deltaX * deltaX + deltaY * deltaY );
+		double halfChordLength = chordLength / 2.0;
+		double arcHeight       = halfChordLength * bulge;
+		return ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
 	}
 
 	/**
@@ -139,22 +141,22 @@ public class PolyPoint2D
 	 *
 	 * @see     #bulge
 	 */
-	public static PolyPoint2D calculateArcSegmentCenter( final double p1X, final double p1Y, final double p2X, final double p2Y, final double bulge )
+	public static PolyPoint2D calculateArcSegmentCenter( double p1X, double p1Y, double p2X, double p2Y, double bulge )
 	{
-		final double chordDeltaX = p2X - p1X;
-		final double chordDeltaY = p2Y - p1Y;
-		final double chordMidX   = ( p1X + p2X ) / 2.0;
-		final double chordMidY   = ( p1Y + p2Y ) / 2.0;
-		final double chordLength = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
+		double chordDeltaX = p2X - p1X;
+		double chordDeltaY = p2Y - p1Y;
+		double chordMidX   = ( p1X + p2X ) / 2.0;
+		double chordMidY   = ( p1Y + p2Y ) / 2.0;
+		double chordLength = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
 
-		final double halfChordLength = chordLength / 2.0;
-		final double arcHeight       = halfChordLength * bulge;
-		final double radius          = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
-		final double apothemLength   = ( radius - arcHeight );
+		double halfChordLength = chordLength / 2.0;
+		double arcHeight       = halfChordLength * bulge;
+		double radius          = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
+		double apothemLength   = ( radius - arcHeight );
 
-		final double tanApothem      = apothemLength / chordLength;
-		final double centerX         = chordMidX - tanApothem * chordDeltaY;
-		final double centerY         = chordMidY + tanApothem * chordDeltaX;
+		double tanApothem      = apothemLength / chordLength;
+		double centerX         = chordMidX - tanApothem * chordDeltaY;
+		double centerY         = chordMidY + tanApothem * chordDeltaX;
 
 		return new PolyPoint2D( centerX, centerY, 0.0 );
 	}
@@ -174,10 +176,10 @@ public class PolyPoint2D
 	 * @see     #bulge
 	 * @see     #getArcSegmentAngle
 	 */
-	public static double calculateArcSegmentStartAngle( final double p1X, final double p1Y, final double p2X, final double p2Y, final double bulge )
+	public static double calculateArcSegmentStartAngle( double p1X, double p1Y, double p2X, double p2Y, double bulge )
 	{
-		final PolyPoint2D center = calculateArcSegmentCenter( p1X, p1Y, p2X, p2Y, bulge );
-		final double      angle  = Math.toDegrees( Math.atan2( p1Y - center.y, p1X - center.x ) );
+		PolyPoint2D center = calculateArcSegmentCenter( p1X, p1Y, p2X, p2Y, bulge );
+		double      angle  = Math.toDegrees( Math.atan2( p1Y - center.y, p1X - center.x ) );
 
 		return ( angle < 0.0 ) ? angle + 360.0 : angle;
 	}
@@ -204,14 +206,14 @@ public class PolyPoint2D
 	 *
 	 * @see     #bulge
 	 */
-	public static double[] calculateArcCurves( final double p1X, final double p1Y, final double p2X, final double p2Y, final double bulge )
+	public static double[] calculateArcCurves( double p1X, double p1Y, double p2X, double p2Y, double bulge )
 	{
-		final double[] result;
+		double[] result;
 
-		final double includedAngle = Math.atan( bulge ) * 4.0;
-		final int    segmentCount;
-		final double angleIncrement;
-		final double bezierSegmentLength;
+		double includedAngle = Math.atan( bulge ) * 4.0;
+		int    segmentCount;
+		double angleIncrement;
+		double bezierSegmentLength;
 
 		if ( bulge >= 1.0 )
 		{
@@ -238,22 +240,22 @@ public class PolyPoint2D
 		}
 		else
 		{
-			final double centerX;
-			final double centerY;
-			final double radius;
+			double centerX;
+			double centerY;
+			double radius;
 			{
-				final double chordDeltaX     = p2X - p1X;
-				final double chordDeltaY     = p2Y - p1Y;
-				final double chordMidX       = ( p1X + p2X ) / 2.0;
-				final double chordMidY       = ( p1Y + p2Y ) / 2.0;
-				final double chordLength     = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
-				final double halfChordLength = chordLength / 2.0;
-				final double arcHeight       = halfChordLength * bulge;
+				double chordDeltaX     = p2X - p1X;
+				double chordDeltaY     = p2Y - p1Y;
+				double chordMidX       = ( p1X + p2X ) / 2.0;
+				double chordMidY       = ( p1Y + p2Y ) / 2.0;
+				double chordLength     = Math.sqrt( chordDeltaX * chordDeltaX + chordDeltaY * chordDeltaY );
+				double halfChordLength = chordLength / 2.0;
+				double arcHeight       = halfChordLength * bulge;
 
-				final double signedRadius = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
+				double signedRadius = ( halfChordLength * halfChordLength + arcHeight * arcHeight ) / ( 2.0 * arcHeight );
 
-				final double apothemLength = ( signedRadius - arcHeight );
-				final double tanApothem    = apothemLength / chordLength;
+				double apothemLength = ( signedRadius - arcHeight );
+				double tanApothem    = apothemLength / chordLength;
 
 				radius  = Math.abs( signedRadius );
 				centerX = chordMidX - tanApothem * chordDeltaY;
@@ -270,8 +272,8 @@ public class PolyPoint2D
 			for ( int i = 0 ; i < segmentCount ; i++ )
 			{
 				angle += angleIncrement;
-				final double cosAngle2  = Math.cos( angle );
-				final double sinAngle2  = Math.sin( angle );
+				double cosAngle2  = Math.cos( angle );
+				double sinAngle2  = Math.sin( angle );
 
 				result[ resultIndex++ ] = centerX + ( cosAngle1 - bezierSegmentLength * sinAngle1 ) * radius;
 				result[ resultIndex++ ] = centerY + ( sinAngle1 + bezierSegmentLength * cosAngle1 ) * radius;
@@ -288,14 +290,7 @@ public class PolyPoint2D
 		return result;
 	}
 
-	/**
-	 * Construct new control point.
-	 *
-	 * @param   newX        X coordinate of control point.
-	 * @param   newY        Y coordinate of control point.
-	 * @param   newBulge    Bulge at control point.
-	 */
-	public PolyPoint2D( final double newX, final double newY, final double newBulge )
+	public PolyPoint2D( double newX, double newY, double newBulge )
 	{
 		x     = newX;
 		y     = newY;
@@ -307,7 +302,7 @@ public class PolyPoint2D
 	 *
 	 * @param   original    Original to clone.
 	 */
-	public PolyPoint2D( final PolyPoint2D original )
+	public PolyPoint2D( PolyPoint2D original )
 	{
 		x     = original.x;
 		y     = original.y;
@@ -324,7 +319,7 @@ public class PolyPoint2D
 	 * @return  <code>true</code> if the specified point is 'almost' equal;
 	 *          <code>false</code> if the specified point is different.
 	 */
-	public boolean almostEquals( final PolyPoint2D other )
+	public boolean almostEquals( PolyPoint2D other )
 	{
 		return almostEquals( other, ALMOST );
 	}
@@ -340,7 +335,7 @@ public class PolyPoint2D
 	 * @return  <code>true</code> if the specified point is 'almost' equal;
 	 *          <code>false</code> if the specified point is different.
 	 */
-	public boolean almostEquals( final PolyPoint2D other, final double tolerance )
+	public boolean almostEquals( @Nullable PolyPoint2D other, double tolerance )
 	{
 		return ( other != null ) &&
 		         ( ( other == this ) ||
@@ -359,29 +354,21 @@ public class PolyPoint2D
 	 * @return  <code>true</code> if the specified object is equal to this;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
-		final boolean result;
-
 		if ( obj == null )
 		{
-			result = false;
+			return false;
 		}
-		else if ( obj == this )
+		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( obj instanceof PolyPoint2D )
+		if ( obj instanceof PolyPoint2D other )
 		{
-			final PolyPoint2D other = (PolyPoint2D)obj;
-			result = ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
+			return ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -429,7 +416,7 @@ public class PolyPoint2D
 	 * @return  Center point.
 	 *
 	 */
-	public PolyPoint2D getArcSegmentCenter( final PolyPoint2D start )
+	public PolyPoint2D getArcSegmentCenter( PolyPoint2D start )
 	{
 		return calculateArcSegmentCenter( start.x, start.y, x, y, bulge );
 	}
@@ -442,7 +429,7 @@ public class PolyPoint2D
 	 *
 	 * @return  Radius of arc.
 	 */
-	public double getArcSegmentRadius( final PolyPoint2D start )
+	public double getArcSegmentRadius( PolyPoint2D start )
 	{
 		return calculateArcSegmentRadius( start.x, start.y, x, y, bulge );
 	}
@@ -469,25 +456,18 @@ public class PolyPoint2D
 	 * @return  Direction of segment;
 	 *          <code>null</code> if start and end are too close.
 	 */
-	public static PolyPoint2D getDirection( final PolyPoint2D start, final PolyPoint2D end )
+	public static PolyPoint2D getDirection( PolyPoint2D start, PolyPoint2D end )
 	{
-		final PolyPoint2D result;
-
 		if ( start.almostEquals( end ) )
 		{
-			result = null;
+			return null;
 		}
-		else
-		{
-			final double dx = end.x - start.x;
-			final double dy = end.y - start.y;
+		double dx = end.x - start.x;
+		double dy = end.y - start.y;
 
-			final double length = Math.sqrt( dx * dx + dy * dy );
+		double length = Math.sqrt( dx * dx + dy * dy );
 
-			result = new PolyPoint2D( dx / length, dy / length, 0.0 );
-		}
-
-		return result;
+		return new PolyPoint2D( dx / length, dy / length, 0.0 );
 	}
 
 	/**
@@ -498,23 +478,16 @@ public class PolyPoint2D
 	 *
 	 * @return  Length of segment.
 	 */
-	public static double getLength( final PolyPoint2D start, final PolyPoint2D end )
+	public static double getLength( PolyPoint2D start, PolyPoint2D end )
 	{
-		final double result;
-
 		if ( start.almostEquals( end ) )
 		{
-			result = 0.0;
+			return 0.0;
 		}
-		else
-		{
-			final double dx = end.x - start.x;
-			final double dy = end.y - start.y;
+		double dx = end.x - start.x;
+		double dy = end.y - start.y;
 
-			result = Math.sqrt( dx * dx + dy * dy );
-		}
-
-		return result;
+		return Math.sqrt( dx * dx + dy * dy );
 	}
 
 	/**
@@ -543,47 +516,25 @@ public class PolyPoint2D
 	 *          <code>start</code>-<code>end</code> segment or extruded segment
 	 *          has a zero length).
 	 */
-	public static PolyPoint2D getExtrudedPoint( final PolyPoint2D start, final PolyPoint2D end, final double extrusion )
+	public static PolyPoint2D getExtrudedPoint( PolyPoint2D start, PolyPoint2D end, double extrusion )
 	{
-		final PolyPoint2D result;
-
 		if ( extrusion != 0.0 )
 		{
-			final double length = getLength(  start, end );
+			double length = getLength(  start, end );
 			if ( length > 0.0 )
 			{
-				final double factor = ( ( ( extrusion > 0.0 ) ? length : 0.0 ) + extrusion ) / length;
+				double factor = ( ( ( extrusion > 0.0 ) ? length : 0.0 ) + extrusion ) / length;
 
-				result = new PolyPoint2D( start.x + factor * ( end.x - start.x ),
+				return new PolyPoint2D( start.x + factor * ( end.x - start.x ),
 				                          start.y + factor * ( end.y - start.y ), 0.0 );
 			}
-			else
-			{
-				result = null;
-			}
+			return null;
 		}
-		else
-		{
-			result = null;
-		}
-
-		return result;
+		return null;
 	}
 
 	@Override
-	public double getX()
-	{
-		return x;
-	}
-
-	@Override
-	public double getY()
-	{
-		return y;
-	}
-
-	@Override
-	public void setLocation( final double x, final double y )
+	public void setLocation( double x, double y )
 	{
 		if ( ( x != this.x ) || ( y != this.y ) )
 		{
@@ -599,62 +550,55 @@ public class PolyPoint2D
 	 *
 	 * @return  Point that was created (may be <code>null</code>).
 	 */
-	public static PolyPoint2D createInstance( final String str )
+	public static PolyPoint2D createInstance( @Nullable String str )
 	{
-		final PolyPoint2D result;
-
 		if ( str == null || str.length() == 0 )
 		{
 			throw new IllegalArgumentException( "invalid point specification: " + str );
 		}
 
-		final int firstComma = str.indexOf( (int)',' );
+		int firstComma = str.indexOf( (int)',' );
 		if ( firstComma < 0 )
 		{
 			throw new IllegalArgumentException( "insufficient tokens in specification: " + str );
 		}
 
-		final String type = str.substring( 0, firstComma );
+		String type = str.substring( 0, firstComma );
 
 		if ( "L".equals( type ) )
 		{
-			final int secondComma = str.indexOf( (int)',', firstComma + 1 );
+			int secondComma = str.indexOf( (int)',', firstComma + 1 );
 			if ( ( secondComma < 0 ) || ( str.indexOf( (int)',', secondComma + 1 ) >= 0 ) )
 			{
 				throw new IllegalArgumentException( "invalid token count in line specification: " + str );
 			}
 
-			final double lineEndX = parseDouble( str.substring( firstComma + 1, secondComma ) );
-			final double lineEndY = parseDouble( str.substring( secondComma + 1 ) );
+			double lineEndX = parseDouble( str.substring( firstComma + 1, secondComma ) );
+			double lineEndY = parseDouble( str.substring( secondComma + 1 ) );
 
-			result = new PolyPoint2D( lineEndX, lineEndY, 0.0 );
+			return new PolyPoint2D( lineEndX, lineEndY, 0.0 );
 		}
-		else if ( "A".equals( type ) )
+		if ( "A".equals( type ) )
 		{
-			final int secondComma = str.indexOf( (int)',', firstComma + 1 );
+			int secondComma = str.indexOf( (int)',', firstComma + 1 );
 			if ( secondComma < 0 )
 			{
 				throw new IllegalArgumentException( "invalid token count in line specification: " + str );
 			}
 
-			final int thirdComma = str.indexOf( (int)',', secondComma + 1 );
+			int thirdComma = str.indexOf( (int)',', secondComma + 1 );
 			if ( ( thirdComma < 0 ) || ( str.indexOf( (int)',', thirdComma + 1 ) >= 0 ) )
 			{
 				throw new IllegalArgumentException( "invalid token count in line specification: " + str );
 			}
 
-			final double arcEndX  = parseDouble( str.substring( firstComma  + 1, secondComma ) );
-			final double arcEndY  = parseDouble( str.substring( secondComma + 1, thirdComma ) );
-			final double arcBulge = parseDouble( str.substring( thirdComma  + 1 ) );
+			double arcEndX  = parseDouble( str.substring( firstComma  + 1, secondComma ) );
+			double arcEndY  = parseDouble( str.substring( secondComma + 1, thirdComma ) );
+			double arcBulge = parseDouble( str.substring( thirdComma  + 1 ) );
 
-			result = new PolyPoint2D( arcEndX, arcEndY, arcBulge );
+			return new PolyPoint2D( arcEndX, arcEndY, arcBulge );
 		}
-		else
-		{
-			throw new IllegalArgumentException( "unrecognized point type: " + type );
-		}
-
-		return result;
+		throw new IllegalArgumentException( "unrecognized point type: " + type );
 	}
 
 	/**
@@ -664,10 +608,6 @@ public class PolyPoint2D
 	 */
 	public String toString()
 	{
-		final double x     = this.x;
-		final double y     = this.y;
-		final double bulge = this.bulge;
-
 		return ( bulge == 0.0 ) ? ( "L," + x + ',' + y ) : ( "A," + x + ',' + y + ',' + bulge );
 	}
 }

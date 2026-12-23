@@ -59,45 +59,39 @@ class Geom
 	 * let r be the negated result (this evaluates (uw)(v->s)), then
 	 * r is guaranteed to satisfy MIN(u->t,w->t) <= r <= MAX(u->t,w->t).
 	 */
-	static double edgeEval( final Vertex u, final Vertex v, final Vertex w)
+	static double edgeEval( Vertex u, Vertex v, Vertex w)
 	{
 		assert ( vertLeq(u, v) && vertLeq(v, w));
 
-		final double ux = u.location.getX();
-		final double vx = v.location.getX();
-		final double wz = w.location.getX();
+		double ux = u.location.getX();
+		double vx = v.location.getX();
+		double wz = w.location.getX();
 
-		final double gapL = vx - ux;
-		final double gapR = wz - vx;
+		double gapL = vx - ux;
+		double gapR = wz - vx;
 
 		if ( gapL + gapR > 0.0 )
 		{
-			final double uy = u.location.getY();
-			final double vy = v.location.getY();
-			final double wy = w.location.getY();
+			double uy = u.location.getY();
+			double vy = v.location.getY();
+			double wy = w.location.getY();
 
 			if ( gapL < gapR )
 			{
 				return ( vy - uy ) + ( uy - wy ) * ( gapL / ( gapL + gapR ) );
 			}
-			else
-			{
-				return ( vy - wy ) + ( wy - uy ) * ( gapR / ( gapL + gapR ) );
-			}
+			return ( vy - wy ) + ( wy - uy ) * ( gapR / ( gapL + gapR ) );
 		}
-		else
-		{
-			/* vertical line */
-			return 0;
-		}
+		/* vertical line */
+		return 0;
 	}
 
-	static double edgeSign( final Vertex u, final Vertex v, final Vertex w )
+	static double edgeSign( Vertex u, Vertex v, Vertex w )
 	{
 		assert ( vertLeq(u, v) && vertLeq(v, w));
 
-		final double gapL = v.location.getX() - u.location.getX();
-		final double gapR = w.location.getX() - v.location.getX();
+		double gapL = v.location.getX() - u.location.getX();
+		double gapR = w.location.getX() - v.location.getX();
 
 		return ( ( gapL + gapR > 0.0 ) ) ? ( v.location.getY() - w.location.getY() ) * gapL + ( v.location.getY() - u.location.getY() ) * gapR : 0.0 /* vertical line */;
 	}
@@ -118,10 +112,10 @@ class Geom
 	 * let r be the negated result (this evaluates (uw)(v->t)), then
 	 * r is guaranteed to satisfy MIN(u->s,w->s) <= r <= MAX(u->s,w->s).
 	 */
-	static double transEval( final Vertex u, final Vertex v, final Vertex w)
+	static double transEval( Vertex u, Vertex v, Vertex w)
 	{
-		final double gapL;
-		final double gapR;
+		double gapL;
+		double gapR;
 
 		assert ( transLeq( u, v ) && transLeq( v, w ) );
 
@@ -134,10 +128,7 @@ class Geom
 			{
 				return ( v.location.getX() - u.location.getX() ) + ( u.location.getX() - w.location.getX() ) * ( gapL / ( gapL + gapR ) );
 			}
-			else
-			{
-				return ( v.location.getX() - w.location.getX() ) + ( w.location.getX() - u.location.getX() ) * ( gapR / ( gapL + gapR ) );
-			}
+			return ( v.location.getX() - w.location.getX() ) + ( w.location.getX() - u.location.getX() ) * ( gapR / ( gapL + gapR ) );
 		}
 
 		/* vertical line */
@@ -149,10 +140,10 @@ class Geom
 	 * is cheaper to evaluate.  Returns > 0, == 0 , or < 0
 	 * as v is above, on, or below the edge uw.
 	 */
-	static double transSign( final Vertex u, final Vertex v, final Vertex w)
+	static double transSign( Vertex u, Vertex v, Vertex w)
 	{
-		final double gapL;
-		final double gapR;
+		double gapL;
+		double gapR;
 
 		assert ( transLeq(u, v) && transLeq(v, w));
 
@@ -166,7 +157,6 @@ class Geom
 		return 0;
 	}
 
-
 	/**
 	 * Given parameters a,x,b,y returns the value (b*x+a*y)/(a+b),
 	 * or (x+y)/2 if a==b==0.  It requires that a,b >= 0, and enforces
@@ -176,19 +166,17 @@ class Geom
 	 * MIN(x,y) <= r <= MAX(x,y), and the results are very accurate
 	 * even when a and b differ greatly in magnitude.
 	 */
-	static double interpolate( double a, final double x, double b, final double y )
+	static double interpolate( double a, double x, double b, double y )
 	{
 		a = (a < 0) ? 0 : a;
 		b = (b < 0) ? 0 : b;
 		if (a <= b) {
 			if (b == 0) {
 				return (x + y) / 2.0;
-			} else {
-				return (x + (y - x) * (a / (a + b)));
-			}
-		} else {
-			return (y + (x - y) * (b / (a + b)));
-		}
+			} 
+			return (x + (y - x) * (a / (a + b)));
+		} 
+		return (y + (x - y) * (b / (a + b)));
 	}
 
 	/**
@@ -211,13 +199,13 @@ class Geom
 
 		if ( !vertLeq( o1, d1 ) )
 		{
-			final Vertex temp = o1;
+			Vertex temp = o1;
 			o1 = d1;
 			d1 = temp;
 		}
 		if ( !vertLeq( o2, d2 ) )
 		{
-			final Vertex temp = o2;
+			Vertex temp = o2;
 			o2 = d2;
 			d2 = temp;
 		}
@@ -231,7 +219,7 @@ class Geom
 			d2 = temp;
 		}
 
-		final double x;
+		double x;
 
 		if ( !vertLeq( o2, d1 ) )
 		{
@@ -267,13 +255,13 @@ class Geom
 
 		if ( !transLeq( o1, d1 ) )
 		{
-			final Vertex temp = o1;
+			Vertex temp = o1;
 			o1 = d1;
 			d1 = temp;
 		}
 		if ( !transLeq( o2, d2 ) )
 		{
-			final Vertex temp = o2;
+			Vertex temp = o2;
 			o2 = d2;
 			d2 = temp;
 		}
@@ -287,7 +275,7 @@ class Geom
 			d1 = temp;
 		}
 
-		final double y;
+		double y;
 
 		if ( !transLeq( o2, d1 ) )
 		{
@@ -322,23 +310,22 @@ class Geom
 		return new Vector2D( x, y );
 	}
 
-	static boolean vertEq( final Vertex v1, final Vertex v2 )
+	static boolean vertEq( Vertex v1, Vertex v2 )
 	{
 		return v1.location.getX() == v2.location.getX() && v1.location.getY() == v2.location.getY();
 	}
 
-	static boolean vertLeq( final Vertex v1, final Vertex v2 )
+	static boolean vertLeq( Vertex v1, Vertex v2 )
 	{
 		return v1.location.getX() < v2.location.getX() || ( v1.location.getX() == v2.location.getX() && v1.location.getY() <= v2.location.getY() );
 	}
 
 	/* Versions of {@link #vertLeq}, {@link #edgeSign}, {@link #edgeEval} with s and t transposed. */
 
-	private static boolean transLeq( final Vertex u, final Vertex v )
+	private static boolean transLeq( Vertex u, Vertex v )
 	{
 		return ( u.location.getY() < v.location.getY() ) || ( u.location.getY() == v.location.getY() && u.location.getX() <= v.location.getX() );
 	}
-
 
 	static final double EPSILON = 1.0e-5;
 

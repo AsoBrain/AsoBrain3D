@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 import ab.j3d.*;
@@ -30,10 +31,11 @@ import ab.j3d.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class VertexList
 	extends DataChunk
 {
-	private Vector3D[] _vertices;
+	private Vector3D[] vertices;
 
 	/**
 	 * Default constructor for generation purposes.
@@ -49,10 +51,10 @@ public class VertexList
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public VertexList( final int id )
+	public VertexList( int id )
 	{
 		super(id);
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  - Reading vertext list" );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  - Reading vertext list" );
 	}
 
 	/**
@@ -62,7 +64,7 @@ public class VertexList
 	 */
 	public long getSize()
 	{
-		return HEADER_SIZE + 2 + _vertices.length * 3 * FLOAT_SIZE;
+		return HEADER_SIZE + 2 + vertices.length * 3 * FLOAT_SIZE;
 	}
 
 	/**
@@ -72,9 +74,9 @@ public class VertexList
 	 *
 	 * @return  Vertex at index.
 	 */
-	public Vector3D getVertex( final int i )
+	public Vector3D getVertex( int i )
 	{
-		return _vertices[i];
+		return vertices[i];
 	}
 
 	/**
@@ -84,7 +86,7 @@ public class VertexList
 	 */
 	public int getVertexCount()
 	{
-		return _vertices.length;
+		return vertices.length;
 	}
 
 	/**
@@ -94,21 +96,21 @@ public class VertexList
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		final int vertexCount = is.readInt();
+		int vertexCount = is.readInt();
 
-		_vertices = new Vector3D[ vertexCount ];
+		vertices = new Vector3D[ vertexCount ];
 
 		for ( int i = 0 ; i < vertexCount ; i++ )
 		{
-			final float x = is.readFloat();
-			final float y = is.readFloat();
-			final float z = is.readFloat();
-			_vertices[i] = new Vector3D( x , y , z );
+			float x = is.readFloat();
+			float y = is.readFloat();
+			float z = is.readFloat();
+			vertices[i] = new Vector3D( x , y , z );
 		}
 	}
 
@@ -117,9 +119,9 @@ public class VertexList
 	 *
 	 * @param   vertices    Array of new vertices.
 	 */
-	public void set( final Vector3D[] vertices )
+	public void set( Vector3D[] vertices )
 	{
-		_vertices = vertices;
+		this.vertices = vertices;
 	}
 
 	/**
@@ -129,21 +131,21 @@ public class VertexList
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Writing vertex list" );
+			log.debug( "  - Writing vertex list" );
 
 		writeHeader( os );
 
-		os.writeInt( _vertices.length );
+		os.writeInt( vertices.length );
 
-		for ( int i = 0 ; i < _vertices.length ; i++ )
+		for ( int i = 0 ; i < vertices.length ; i++ )
 		{
-			os.writeFloat( (float)_vertices[ i ].x );
-			os.writeFloat( (float)_vertices[ i ].y );
-			os.writeFloat( (float)_vertices[ i ].z );
+			os.writeFloat( (float)vertices[ i ].x );
+			os.writeFloat( (float)vertices[ i ].y );
+			os.writeFloat( (float)vertices[ i ].z );
 		}
 	}
 }

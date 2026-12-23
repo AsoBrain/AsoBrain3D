@@ -26,7 +26,7 @@ import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Basic implementation of a control to drag stuff.
@@ -40,22 +40,16 @@ public abstract class DragControl
 	/**
 	 * Registered draggers.
 	 */
-	private final List<Dragger> _draggers = new ArrayList<Dragger>();
+	private final List<Dragger> draggers = new ArrayList<>();
 
-	/**
-	 * Active dragger.
-	 */
-	protected Dragger _activeDragger = null;
+	protected @Nullable Dragger activeDragger = null;
 
-	/**
-	 * Dragged node.
-	 */
-	protected ContentNode _draggedNode = null;
+	protected @Nullable ContentNode draggedNode = null;
 
 	/**
 	 * Plane used for dragging operation.
 	 */
-	protected Matrix3D _wcsDragPlane = null;
+	protected @Nullable Matrix3D wcsDragPlane = null;
 
 	/**
 	 * Calculate plane to use for dragging operation. Parameters and result
@@ -70,30 +64,30 @@ public abstract class DragControl
 	 * @return  Plane on which dragging should take place;
 	 *          <code>null</code> if no drag plane is available.
 	 */
-	public static Matrix3D getDragPlane( final Matrix3D orientedPlane, final Ray3D pointerRay, final Vector3D point )
+	public static @Nullable Matrix3D getDragPlane( Matrix3D orientedPlane, Ray3D pointerRay, Vector3D point )
 	{
-		final Vector3D pointerDirection = pointerRay.getDirection();
-		final boolean pointerRayParallelToPlane = MathTools.almostEqual( 0.0, Vector3D.dot( orientedPlane.xz, orientedPlane.yz, orientedPlane.zz, pointerDirection.x, pointerDirection.y, pointerDirection.z ) );
+		Vector3D pointerDirection = pointerRay.getDirection();
+		boolean pointerRayParallelToPlane = MathTools.almostEqual( 0.0, Vector3D.dot( orientedPlane.xz, orientedPlane.yz, orientedPlane.zz, pointerDirection.x, pointerDirection.y, pointerDirection.z ) );
 		return !pointerRayParallelToPlane ? orientedPlane .setTranslation( point ) : null;
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
 		if ( isEnabled() && event.isMouseButton1Down() )
 		{
-			final ViewControlInput viewControlInput = event.getSource();
-			final View3D           view             = viewControlInput.getView();
-			final Scene            scene            = view.getScene();
+			ViewControlInput viewControlInput = event.getSource();
+			View3D           view             = viewControlInput.getView();
+			Scene            scene            = view.getScene();
 
-			for( final Face3DIntersection intersection : event.getIntersections() )
+			for( Face3DIntersection intersection : event.getIntersections() )
 			{
-				final ContentNode node = scene.getContentNode( intersection.getObjectID() );
+				ContentNode node = scene.getContentNode( intersection.getObjectID() );
 				if ( node != null )
 				{
 					if ( dragStart( event, node, intersection ) )
 					{
-						if ( _activeDragger != null )
+						if ( activeDragger != null )
 						{
 							startCapture( event );
 						}
@@ -105,18 +99,18 @@ public abstract class DragControl
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
-		if ( _activeDragger != null )
+		if ( activeDragger != null )
 		{
 			dragTo( event );
 		}
 	}
 
 	@Override
-	public void mouseReleased( final ControlInputEvent event )
+	public void mouseReleased( ControlInputEvent event )
 	{
-		if ( _activeDragger != null )
+		if ( activeDragger != null )
 		{
 			dragTo( event );
 			dragEnd( event );
@@ -129,9 +123,9 @@ public abstract class DragControl
 	 *
 	 * @param   dragger     Dragger to add.
 	 */
-	public void addDragger( @NotNull final Dragger dragger )
+	public void addDragger( Dragger dragger )
 	{
-		_draggers.add( dragger );
+		draggers.add( dragger );
 	}
 
 	/**
@@ -144,24 +138,21 @@ public abstract class DragControl
 	 * @return  <code>true</code> to stop trying to drag;
 	 *          <code>false</code> if we should continue.
 	 */
-	protected boolean dragStart( final ControlInputEvent event, final ContentNode node, final Face3DIntersection intersection )
+	protected boolean dragStart( ControlInputEvent event, ContentNode node, Face3DIntersection intersection )
 	{
-		boolean result = false;
-
-		for ( final Dragger dragger : _draggers )
+		for ( Dragger dragger : draggers )
 		{
-			final Matrix3D wcsDragPlane = dragger.dragStart( event, node, event.getPointerRay(), intersection );
+			Matrix3D wcsDragPlane = dragger.dragStart( event, node, event.getPointerRay(), intersection );
 			if ( wcsDragPlane != null )
 			{
-				_activeDragger = dragger;
-				_draggedNode = node;
-				_wcsDragPlane = wcsDragPlane;
-				result = true;
-				break;
+				activeDragger = dragger;
+				draggedNode = node;
+				this.wcsDragPlane = wcsDragPlane;
+				return true;
 			}
 		}
 
-		return result;
+		return false;
 	}
 
 	/**
@@ -169,17 +160,17 @@ public abstract class DragControl
 	 *
 	 * @param   event   Event from control.
 	 */
-	protected void dragTo( final ControlInputEvent event )
+	protected void dragTo( ControlInputEvent event )
 	{
-		final Dragger activeDragger = _activeDragger;
+		Dragger activeDragger = this.activeDragger;
 		if ( activeDragger != null )
 		{
-			final Matrix3D wcsDragPlane = _wcsDragPlane;
+			Matrix3D wcsDragPlane = this.wcsDragPlane;
 
-			final Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( wcsDragPlane, true, event.getPointerRay() );
+			Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( wcsDragPlane, true, event.getPointerRay() );
 			if ( wcsPoint != null )
 			{
-				activeDragger.dragTo( event, _draggedNode, wcsDragPlane.inverseRotate( wcsPoint.minus( wcsDragPlane.xo, wcsDragPlane.yo, wcsDragPlane.zo ) ) );
+				activeDragger.dragTo( event, draggedNode, wcsDragPlane.inverseRotate( wcsPoint.minus( wcsDragPlane.xo, wcsDragPlane.yo, wcsDragPlane.zo ) ) );
 			}
 		}
 	}
@@ -189,9 +180,9 @@ public abstract class DragControl
 	 *
 	 * @param   event   Event from control.
 	 */
-	protected void dragEnd( final ControlInputEvent event )
+	protected void dragEnd( ControlInputEvent event )
 	{
-		_activeDragger.dragEnd( event, _draggedNode );
+		activeDragger.dragEnd( event, draggedNode );
 	}
 
 	/**
@@ -199,9 +190,9 @@ public abstract class DragControl
 	 */
 	protected void dragStop()
 	{
-		_activeDragger = null;
-		_draggedNode = null;
-		_wcsDragPlane = null;
+		activeDragger = null;
+		draggedNode = null;
+		wcsDragPlane = null;
 		stopCapture();
 	}
 

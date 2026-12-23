@@ -122,5 +122,5 @@ public interface SubPlaneControl
 	 * @param   view    {@link View3D} which has rendered the scene.
 	 * @param   g2d     {@link Graphics2D} object which can do the 2D painting.
 	 */
-	void paint( final View3D view, final Graphics2D g2d );
+	void paint( View3D view, Graphics2D g2d );
 }

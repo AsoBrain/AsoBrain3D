@@ -160,7 +160,7 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected Chunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected Chunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 //		System.out.println( this + "( final InputStream in ) - type=0x" + Integer.toHexString( chunkType ) + ", remainingChunkBytes=" + remainingChunkBytes );
@@ -176,15 +176,15 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 //		System.out.println( "  Chunk.processChunk( ..., chunkType=0x" + Integer.toHexString( chunkType ) + ", remainingChunkBytes=" + remainingChunkBytes + " )" );
 		int todo = remainingChunkBytes;
 		while ( todo > 0 )
 		{
-			final int childType = readUnsignedShort( in );
-			final int childSize = readInt( in );
+			int childType = readUnsignedShort( in );
+			int childSize = readInt( in );
 
 			if ( childSize > todo )
 			{
@@ -207,7 +207,7 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected abstract void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected abstract void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException;
 
 	/**
@@ -218,13 +218,13 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected static void skipFully( final InputStream in, final int numberOfBytes )
+	protected static void skipFully( InputStream in, int numberOfBytes )
 		throws IOException
 	{
 		int remainder = numberOfBytes;
 		while ( remainder > 0 )
 		{
-			final long skipped = in.skip( remainder );
+			long skipped = in.skip( remainder );
 			if ( skipped <= 0L )
 			{
 				throw new EOFException();
@@ -244,10 +244,10 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected static String readCString( final InputStream in )
+	protected static String readCString( InputStream in )
 		throws IOException
 	{
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 
 		for ( byte b = readByte( in ); b != (byte)0; b = readByte( in ) )
 		{
@@ -268,19 +268,19 @@ abstract class Chunk
 	 *
 	 * @throws  IOException if a read error occurred.
 	 */
-	protected static String readCString( final InputStream in, final int numberOfBytes )
+	protected static String readCString( InputStream in, int numberOfBytes )
 		throws IOException
 	{
-		final byte[] bytes = new byte[ numberOfBytes ];
+		byte[] bytes = new byte[ numberOfBytes ];
 		readBytes( in, bytes );
 
 		return new String( bytes, 0, numberOfBytes - 1 );
 	}
 
-	protected static byte readByte( final InputStream in )
+	protected static byte readByte( InputStream in )
 		throws IOException
 	{
-		final int b = in.read();
+		int b = in.read();
 		if ( b < 0 )
 		{
 			throw new EOFException();
@@ -289,13 +289,13 @@ abstract class Chunk
 		return (byte)b;
 	}
 
-	protected static void readBytes( final InputStream in, final byte[] dest )
+	protected static void readBytes( InputStream in, byte[] dest )
 		throws IOException
 	{
 		readBytes( in, dest, 0, dest.length );
 	}
 
-	protected static void readBytes( final InputStream in, final byte[] dest, final int offset, final int length )
+	protected static void readBytes( InputStream in, byte[] dest, int offset, int length )
 		throws IOException
 	{
 		int currentOffset = offset;
@@ -303,7 +303,7 @@ abstract class Chunk
 
 		while ( todo > 0 )
 		{
-			final int read = in.read( dest, currentOffset, todo );
+			int read = in.read( dest, currentOffset, todo );
 			if ( read <= 0 )
 			{
 				throw new EOFException();
@@ -314,46 +314,46 @@ abstract class Chunk
 		}
 	}
 
-	protected static int skipBytes( final InputStream in, final int length )
+	protected static int skipBytes( InputStream in, int length )
 		throws IOException
 	{
 		return (int)in.skip( (long) length );
 	}
 
-	protected static short readShort( final InputStream in )
+	protected static short readShort( InputStream in )
 		throws IOException
 	{
 		return (short)readUnsignedShort( in );
 	}
 
-	protected static int readInt( final InputStream in )
+	protected static int readInt( InputStream in )
 		throws IOException
 	{
-		final int s0 = readUnsignedShort( in );
-		final int s1 = readUnsignedShort( in );
+		int s0 = readUnsignedShort( in );
+		int s1 = readUnsignedShort( in );
 		return s0 | ( s1 << 16 );
 	}
 
-	protected static long readLong( final InputStream in )
+	protected static long readLong( InputStream in )
 		throws IOException
 	{
-		final int s0 = readUnsignedShort( in );
-		final int s1 = readUnsignedShort( in );
-		final int s2 = readUnsignedShort( in );
-		final int s3 = readUnsignedShort( in );
+		int s0 = readUnsignedShort( in );
+		int s1 = readUnsignedShort( in );
+		int s2 = readUnsignedShort( in );
+		int s3 = readUnsignedShort( in );
 		return (long)s0 | ( (long)s1 << 16 ) | ( (long)s2 << 24 ) | ( (long)s3 << 32 );
 	}
 
-	protected static float readFloat( final InputStream in )
+	protected static float readFloat( InputStream in )
 		throws IOException
 	{
 		return Float.intBitsToFloat( readInt( in ) );
 	}
 
-	protected static int readUnsignedByte( final InputStream in )
+	protected static int readUnsignedByte( InputStream in )
 		throws IOException
 	{
-		final int b = in.read();
+		int b = in.read();
 		if ( b < 0 )
 		{
 			throw new EOFException();
@@ -362,11 +362,11 @@ abstract class Chunk
 		return b;
 	}
 
-	protected static int readUnsignedShort( final InputStream in )
+	protected static int readUnsignedShort( InputStream in )
 		throws IOException
 	{
-		final int b0 = readUnsignedByte( in );
-		final int b1 = readUnsignedByte( in );
+		int b0 = readUnsignedByte( in );
+		int b1 = readUnsignedByte( in );
 		return b0 | ( b1 << 8 );
 	}
 }

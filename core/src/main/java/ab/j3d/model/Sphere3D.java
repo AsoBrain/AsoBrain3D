@@ -18,12 +18,12 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class defines a 3D sphere.
@@ -36,7 +36,8 @@ extends Object3D
 	/**
 	 * Radius of sphere.
 	 */
-	private final double _radius;
+	@Getter
+	private final double radius;
 
 	/**
 	 * Constructor for sphere.
@@ -47,7 +48,7 @@ extends Object3D
 	 *                   sphere.
 	 * @param appearance Appearance of sphere.
 	 */
-	public Sphere3D( final double radius, final int p, final int q, final Appearance appearance )
+	public Sphere3D( double radius, int p, int q, Appearance appearance )
 	{
 		this( radius, p, q, appearance, false );
 	}
@@ -62,13 +63,13 @@ extends Object3D
 	 * @param appearance  Appearance of sphere.
 	 * @param flipNormals {@code true} to flip normals, turning sphere inside-out.
 	 */
-	public Sphere3D( final double radius, final int p, final int q, final Appearance appearance, final boolean flipNormals )
+	public Sphere3D( double radius, int p, int q, Appearance appearance, boolean flipNormals )
 	{
-		_radius = radius;
+		this.radius = radius;
 
-		final int vertexCount = p * ( q - 1 ) + 2;
-		final Collection<Vector3D> vertexCoordinates = new ArrayList<Vector3D>( vertexCount );
-		final List<Vector3D> vertexNormals = new ArrayList<Vector3D>( vertexCount );
+		int vertexCount = p * ( q - 1 ) + 2;
+		Collection<Vector3D> vertexCoordinates = new ArrayList<>( vertexCount );
+		List<Vector3D> vertexNormals = new ArrayList<>( vertexCount );
 
 		/*
 		 * Generate vertices.
@@ -78,16 +79,16 @@ extends Object3D
 
 		for ( int qc = 1; qc < q; qc++ )
 		{
-			final double qrad = (double)qc * Math.PI / (double)q;
-			final double sinq = Math.sin( qrad );
-			final double cosq = Math.cos( qrad );
+			double qrad = (double)qc * Math.PI / (double)q;
+			double sinq = Math.sin( qrad );
+			double cosq = Math.cos( qrad );
 
 			for ( int pc = 0; pc < p; pc++ )
 			{
-				final double prad = (double)pc * 2.0 * Math.PI / (double)p;
-				final double normalX = sinq * Math.sin( prad );
-				final double normalY = -sinq * Math.cos( prad );
-				final double normalZ = -cosq;
+				double prad = (double)pc * 2.0 * Math.PI / (double)p;
+				double normalX = sinq * Math.sin( prad );
+				double normalY = -sinq * Math.cos( prad );
+				double normalZ = -cosq;
 
 				vertexCoordinates.add( new Vector3D( radius * normalX, radius * normalY, radius * normalZ ) );
 				vertexNormals.add( flipNormals ? new Vector3D( -normalX, -normalY, -normalZ ) : new Vector3D( normalX, normalY, normalZ ) );
@@ -102,32 +103,32 @@ extends Object3D
 		/*
 		 * Define faces
 		 */
-		final int lastQ = q - 1;
-		final int lastV = vertexCount - 1;
+		int lastQ = q - 1;
+		int lastV = vertexCount - 1;
 
-		final float scaleU = 1.0f / (float)p;
-		final float scaleV = 1.0f / (float)q;
+		float scaleU = 1.0f / (float)p;
+		float scaleV = 1.0f / (float)q;
 
-		final FaceGroup faceGroup = getFaceGroup( appearance, true, false );
+		FaceGroup faceGroup = getFaceGroup( appearance, true, false );
 		for ( int qc = 0; qc < q; qc++ )
 		{
 			for ( int pc = 0; pc < p; pc++ )
 			{
-				final int p1 = ( qc - 1 ) * p + pc + 1;
-				final int p2 = ( qc - 1 ) * p + ( ( pc + 1 ) % p ) + 1;
-				final int p3 = qc * p + pc + 1;
-				final int p4 = qc * p + ( ( pc + 1 ) % p ) + 1;
+				int p1 = ( qc - 1 ) * p + pc + 1;
+				int p2 = ( qc - 1 ) * p + ( ( pc + 1 ) % p ) + 1;
+				int p3 = qc * p + pc + 1;
+				int p4 = qc * p + ( ( pc + 1 ) % p ) + 1;
 
-				final float uLeft = (float)pc * scaleU;
-				final float uRight = (float)( pc + 1 ) * scaleU;
-				final float uCenter = ( uLeft + uRight ) * 0.5f;
+				float uLeft = (float)pc * scaleU;
+				float uRight = (float)( pc + 1 ) * scaleU;
+				float uCenter = ( uLeft + uRight ) * 0.5f;
 
-				final float vBottom = (float)( q - qc ) * scaleV;
-				final float vTop = (float)( q - ( qc + 1 ) ) * scaleV;
+				float vBottom = (float)( q - qc ) * scaleV;
+				float vTop = (float)( q - ( qc + 1 ) ) * scaleV;
 
-				final int[] vertexIndices;
+				int[] vertexIndices;
 
-				final float[] texturePoints;
+				float[] texturePoints;
 
 				if ( qc == 0 )
 				{
@@ -151,8 +152,8 @@ extends Object3D
 					                new float[] { uRight, vBottom, uLeft, vBottom, uCenter, vTop };
 				}
 
-				final Face3D face = new Face3D( this, vertexIndices, texturePoints, null );
-				for ( final Vertex3D vertex : face.getVertices() )
+				var face = new Face3D( this, vertexIndices, texturePoints, null );
+				for ( Vertex3D vertex : face.getVertices() )
 				{
 					vertex.setNormal( vertexNormals.get( vertex.vertexCoordinateIndex ) );
 				}
@@ -161,51 +162,31 @@ extends Object3D
 		}
 	}
 
-	/**
-	 * Get radius of sphere.
-	 *
-	 * @return Radius of sphere.
-	 */
-	public double getRadius()
-	{
-		return _radius;
-	}
-
 	@Override
 	protected Bounds3D calculateOrientedBoundingBox()
 	{
-		final double radius = getRadius();
+		double radius = getRadius();
 		return new Bounds3D( -radius, -radius, -radius, radius, radius, radius );
 	}
 
 	@Override
-	public boolean collidesWith( @NotNull final Matrix3D fromOtherToThis, @NotNull final Object3D other )
+	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
-		final boolean result;
-
-		if ( other instanceof Sphere3D ) /* sphere vs. sphere */
+		if ( other instanceof Sphere3D sphere ) /* sphere vs. sphere */
 		{
-			final Sphere3D sphere = (Sphere3D)other;
-			result = GeometryTools.testSphereIntersection( getRadius(), fromOtherToThis.xo, fromOtherToThis.yo, fromOtherToThis.zo, sphere.getRadius() );
+			return GeometryTools.testSphereIntersection( getRadius(), fromOtherToThis.xo, fromOtherToThis.yo, fromOtherToThis.zo, sphere.getRadius() );
 		}
-		else if ( other instanceof Box3D ) /* sphere vs. box */
+		if ( other instanceof Box3D box ) /* sphere vs. box */
 		{
-			final Box3D box = (Box3D)other;
-			final double centerX = fromOtherToThis.inverseTransformX( 0.0, 0.0, 0.0 );
-			final double centerY = fromOtherToThis.inverseTransformY( 0.0, 0.0, 0.0 );
-			final double centerZ = fromOtherToThis.inverseTransformZ( 0.0, 0.0, 0.0 );
-			result = GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, getRadius(), 0.0, 0.0, 0.0, box.getDX(), box.getDY(), box.getDZ() );
+			double centerX = fromOtherToThis.inverseTransformX( 0.0, 0.0, 0.0 );
+			double centerY = fromOtherToThis.inverseTransformY( 0.0, 0.0, 0.0 );
+			double centerZ = fromOtherToThis.inverseTransformZ( 0.0, 0.0, 0.0 );
+			return GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, getRadius(), 0.0, 0.0, 0.0, box.getDX(), box.getDY(), box.getDZ() );
 		}
-		else if ( other instanceof Cylinder3D ) /* sphere vs. cylinder */
+		if ( other instanceof Cylinder3D cylinder ) /* sphere vs. cylinder */
 		{
-			final Cylinder3D cylinder = (Cylinder3D)other;
-			result = GeometryTools.testSphereCylinderIntersection( 0.0, 0.0, 0.0, getRadius(), fromOtherToThis, cylinder.getHeight(), cylinder.getRadius() );
+			return GeometryTools.testSphereCylinderIntersection( 0.0, 0.0, 0.0, getRadius(), fromOtherToThis, cylinder.getHeight(), cylinder.getRadius() );
 		}
-		else
-		{
-			result = super.collidesWith( fromOtherToThis, other );
-		}
-
-		return result;
+		return super.collidesWith( fromOtherToThis, other );
 	}
 }

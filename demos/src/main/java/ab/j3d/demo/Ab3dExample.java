@@ -24,7 +24,6 @@ import javax.swing.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.awt.view.java2d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Utility class for AsoBrain 3D demo applications.
@@ -53,32 +52,22 @@ public class Ab3dExample
 	 *
 	 * @return Render engine.
 	 */
-	public static RenderEngine createRenderEngine( final String engineName )
+	public static RenderEngine createRenderEngine( String engineName )
 	{
-		final RenderEngine engine;
-
 		if ( "2d".equals( engineName ) )
 		{
-			engine = new Java2dEngine( Color.BLACK );
+			return new Java2dEngine( Color.BLACK );
 		}
-		else
+		TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( Ab3dExample.class.getClassLoader() );
+		if ( "safe".equals( engineName ) )
 		{
-			final TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( Ab3dExample.class.getClassLoader() );
-			if ( "safe".equals( engineName ) )
-			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createSafeInstance() );
-			}
-			else if ( "luscious".equals( engineName ) )
-			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createLusciousInstance() );
-			}
-			else /* default */
-			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createDefaultInstance() );
-			}
+			return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createSafeInstance() );
 		}
-
-		return engine;
+		if ( "luscious".equals( engineName ) )
+		{
+			return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createLusciousInstance() );
+		}
+		return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createDefaultInstance() );
 	}
 
 	/**
@@ -92,27 +81,26 @@ public class Ab3dExample
 	 * @return {@link JFrame} (visible).
 	 */
 	@SuppressWarnings( "UnusedReturnValue" )
-	@NotNull
-	public static JFrame createFrame( @NotNull final String title, int width, int height, @NotNull final Component content )
+	public static JFrame createFrame( String title, int width, int height, Component content )
 	{
-		final JFrame frame = new JFrame( title );
+		var frame = new JFrame( title );
 		frame.setDefaultCloseOperation( WindowConstants.EXIT_ON_CLOSE );
-		if ( content instanceof Container )
+		if ( content instanceof Container container )
 		{
-			frame.setContentPane( (Container)content );
+			frame.setContentPane( container );
 		}
 		else
 		{
-			final JPanel contentPane = new JPanel( new BorderLayout() );
+			var contentPane = new JPanel( new BorderLayout() );
 			contentPane.add( content, BorderLayout.CENTER );
 			frame.setContentPane( contentPane );
 		}
 		frame.setSize( width, height );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 

@@ -18,10 +18,11 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a vertex of a 3D object.
@@ -36,7 +37,6 @@ public class Vertex3D
 	/**
 	 * Coordinates of vertex.
 	 */
-	@NotNull
 	public Vector3D point;
 
 	/**
@@ -57,18 +57,10 @@ public class Vertex3D
 	/**
 	 * Vertex normal ({@code null} if undetermined).
 	 */
-	@Nullable
-	Vector3D normal;
+	@Setter
+	@Nullable Vector3D normal;
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 * @param   colorMapU               Color map U coordinate.
-	 * @param   colorMapV               Color map V coordinate.
-	 */
-	public Vertex3D( @NotNull final Vector3D point, final int vertexCoordinateIndex, final float colorMapU, final float colorMapV )
+	public Vertex3D( Vector3D point, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
 		this.vertexCoordinateIndex = vertexCoordinateIndex;
@@ -77,16 +69,7 @@ public class Vertex3D
 		normal = null;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   normal                  Vertex normal.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 * @param   colorMapU               Color map U coordinate.
-	 * @param   colorMapV               Color map V coordinate.
-	 */
-	public Vertex3D( @NotNull final Vector3D point, @Nullable final Vector3D normal, final int vertexCoordinateIndex, final float colorMapU, final float colorMapV )
+	public Vertex3D( Vector3D point, @Nullable Vector3D normal, int vertexCoordinateIndex, float colorMapU, float colorMapV )
 	{
 		this.point = point;
 		this.vertexCoordinateIndex = vertexCoordinateIndex;
@@ -95,13 +78,7 @@ public class Vertex3D
 		this.normal = normal;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   point                   Coordinates of vertex.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 */
-	public Vertex3D( final Vector3D point, final int vertexCoordinateIndex )
+	public Vertex3D( Vector3D point, int vertexCoordinateIndex )
 	{
 		this.point = point;
 		this.vertexCoordinateIndex = vertexCoordinateIndex;
@@ -110,13 +87,7 @@ public class Vertex3D
 		colorMapV = Float.NaN;
 	}
 
-	/**
-	 * Construct vertex.
-	 *
-	 * @param   vertexCoordinates       Vertex coordinates.
-	 * @param   vertexCoordinateIndex   Index of vertex coordinates.
-	 */
-	public Vertex3D( final List<Vector3D> vertexCoordinates, final int vertexCoordinateIndex )
+	public Vertex3D( List<Vector3D> vertexCoordinates, int vertexCoordinateIndex )
 	{
 		this( vertexCoordinates.get( vertexCoordinateIndex ), vertexCoordinateIndex );
 	}
@@ -129,20 +100,9 @@ public class Vertex3D
 	 *
 	 * @see     Face3D#getVertexNormal
 	 */
-	@Nullable
-	public Vector3D getNormal()
+	public @Nullable Vector3D getNormal()
 	{
 		return normal;
-	}
-
-	/**
-	 * Set vertex normal.
-	 *
-	 * @param   normal  Vertex normal.
-	*/
-	public void setNormal( @Nullable final Vector3D normal )
-	{
-		this.normal = normal;
 	}
 
 	@Override
@@ -152,28 +112,20 @@ public class Vertex3D
 	}
 
 	@Override
-	public boolean equals( final Object object )
+	public boolean equals( @Nullable Object object )
 	{
-		final boolean result;
-
 		if ( object == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( object instanceof Vertex3D )
+		if ( object instanceof Vertex3D other )
 		{
-			final Vertex3D other = (Vertex3D)object;
-			result = ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
+			return ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
 			           ( colorMapU == colorMapU ? ( colorMapU == other.colorMapU ) : other.colorMapU != other.colorMapU ) &&
 			           ( colorMapV == colorMapV ? ( colorMapV == other.colorMapV ) : other.colorMapV != other.colorMapV ) &&
 			           point.equals( other.point ) &&
 			           ( normal == null ? other.normal == null : other.normal != null && normal.equals( other.normal ) ) );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 }

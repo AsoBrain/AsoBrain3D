@@ -21,6 +21,7 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -29,7 +30,7 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A control for manipulating a content node based on its bounding box.
@@ -74,41 +75,47 @@ public class BoxControl
 	/**
 	 * The (six) sides of the box.
 	 */
-	private final List<BoxSide> _sides;
+	private final List<BoxSide> sides;
 
 	/**
 	 * Side that is currently being dragged.
 	 */
-	private BoxSide _activeSide = null;
+	private @Nullable BoxSide activeSide = null;
 
 	/**
 	 * Listener to be used as a fallback, when no part of the box has captured
 	 * an event.
 	 */
-	private ContentNodeControl _listener = null;
+	@Getter
+	@Setter
+	private @Nullable ContentNodeControl listener = null;
 
 	/**
 	 * Precedence of the control relative to other content node controls.
 	 */
-	private int _precedence = 0;
+	@Getter
+	@Setter
+	private int precedence = 0;
 
 	/**
 	 * An arbitrary object that will be included in the {@link #toString} of
 	 * the control for easily recognizing a particular control.
 	 */
-	private Object _tag = null;
+	@Setter
+	private @Nullable Object tag = null;
 
 	/**
 	 * Whether the mouse is currently positioned inside the box.
 	 */
-	private boolean _hover;
+	@Getter
+	private boolean hover;
 
 	/**
 	 * Construct new control.
 	 *
 	 * @param   node    Content node to manipulate.
 	 */
-	public BoxControl( final ContentNode node )
+	public BoxControl( ContentNode node )
 	{
 		this( node, false );
 	}
@@ -120,29 +127,14 @@ public class BoxControl
 	 * @param   insideOfBox     <code>true</code> for an inverted box,
 	 *                          controlled from the inside.
 	 */
-	public BoxControl( final ContentNode node, final boolean insideOfBox )
+	public BoxControl( ContentNode node, boolean insideOfBox )
 	{
-		final List<BoxSide> sides = new ArrayList<BoxSide>( BoxSide.Side.values().length );
-		for ( final BoxSide.Side side : BoxSide.Side.values() )
+		List<BoxSide> sides = new ArrayList<>( BoxSide.Side.values().length );
+		for ( BoxSide.Side side : BoxSide.Side.values() )
 		{
 			sides.add( new ContentNodeBoxSide( node, side, insideOfBox ) );
 		}
-		_sides = sides;
-	}
-
-	public int getPrecedence()
-	{
-		return _precedence;
-	}
-
-	/**
-	 * Sets the precedence of the control.
-	 *
-	 * @param   precedence  Precedence to be set.
-	 */
-	public void setPrecedence( final int precedence )
-	{
-		_precedence = precedence;
+		this.sides = sides;
 	}
 
 	/**
@@ -150,51 +142,12 @@ public class BoxControl
 	 *
 	 * @return  Tag object.
 	 */
-	@Nullable
-	public Object getTag()
+	public @Nullable Object getTag()
 	{
-		return _tag;
+		return tag;
 	}
 
-	/**
-	 * Sets an arbitrary object used to tag this control (e.g. for debugging).
-	 *
-	 * @param   tag     Tag object.
-	 */
-	public void setTag( @Nullable final Object tag )
-	{
-		_tag = tag;
-	}
-
-	/**
-	 * Returns the control that handles events for the entire box, if no sides
-	 * or edges handle a given event.
-	 *
-	 * @return  Control for the entire box.
-	 */
-	public ContentNodeControl getListener()
-	{
-		return _listener;
-	}
-
-	/**
-	 * Sets a control to handle events for the entire box, if no sides or edges
-	 * handle a given event.
-	 *
-	 * @param   listener    Control to be set.
-	 */
-	public void setListener( final ContentNodeControl listener )
-	{
-		_listener = listener;
-	}
-
-	/**
-	 * Sets the delegate to be used for the specified side of the box.
-	 *
-	 * @param   side        Side of the box.
-	 * @param   listener    Delegate to be set.
-	 */
-	public void setListener( final BoxSide.Side side, final BoxControlDelegate listener )
+	public void setListener( BoxSide.Side side, BoxControlDelegate listener )
 	{
 		setListener( side, listener, BoxSide.BehaviorHint.NONE );
 	}
@@ -207,9 +160,9 @@ public class BoxControl
 	 * @param   listener        Delegate to be set.
 	 * @param   behaviorHint    Behavior hint to be set.
 	 */
-	public void setListener( final BoxSide.Side side, final BoxControlDelegate listener, final BoxSide.BehaviorHint behaviorHint )
+	public void setListener( BoxSide.Side side, BoxControlDelegate listener, BoxSide.BehaviorHint behaviorHint )
 	{
-		final BoxSide sideObject = getSide( side );
+		BoxSide sideObject = getSide( side );
 		sideObject.setListener( listener );
 		sideObject.setBehaviorHint( behaviorHint );
 	}
@@ -222,7 +175,7 @@ public class BoxControl
 	 * @param   listener    Delegate to be set.
 	 * @param   behavior    Behavior to be set.
 	 */
-	public void setListener( final BoxSide.Side side, final BoxControlDelegate listener, final BoxSide.Behavior behavior )
+	public void setListener( BoxSide.Side side, BoxControlDelegate listener, BoxSide.Behavior behavior )
 	{
 		setListener( side, listener, behavior, BoxSide.BehaviorHint.NONE );
 	}
@@ -236,9 +189,9 @@ public class BoxControl
 	 * @param   behavior        Behavior to be set.
 	 * @param   behaviorHint    Behavior hint to be set.
 	 */
-	public void setListener( final BoxSide.Side side, final BoxControlDelegate listener, final BoxSide.Behavior behavior, final BoxSide.BehaviorHint behaviorHint )
+	public void setListener( BoxSide.Side side, BoxControlDelegate listener, BoxSide.Behavior behavior, BoxSide.BehaviorHint behaviorHint )
 	{
-		final BoxSide sideObject = getSide( side );
+		BoxSide sideObject = getSide( side );
 		sideObject.setListener( listener );
 		sideObject.setBehavior( behavior );
 		sideObject.setBehaviorHint( behaviorHint );
@@ -251,22 +204,22 @@ public class BoxControl
 	 *
 	 * @return  Object representing the specified side.
 	 */
-	public BoxSide getSide( @NotNull final BoxSide.Side side )
+	public BoxSide getSide( BoxSide.Side side )
 	{
-		return _sides.get( side.ordinal() );
+		return sides.get( side.ordinal() );
 	}
 
-	public Double getDepth( final Ray3D pointerRay )
+	public Double getDepth( Ray3D pointerRay )
 	{
 		Double result = null;
 
-		final boolean entireBoxHasListener = ( _listener != null );
+		boolean entireBoxHasListener = ( listener != null );
 
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			if ( side.isEnabled() || entireBoxHasListener )
 			{
-				final Double reference = side.getDepth( pointerRay );
+				Double reference = side.getDepth( pointerRay );
 				if ( reference != null )
 				{
 					if ( ( result == null ) || ( reference < result ) )
@@ -280,43 +233,33 @@ public class BoxControl
 		return result;
 	}
 
-	public void mouseMoved( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseMoved( ControlInputEvent event, ContentNode contentNode )
 	{
 		boolean hover = false;
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.mouseMoved( event, contentNode );
 			hover |= side.isHover();
 		}
-		_hover = hover;
+		this.hover = hover;
 
-		if ( _listener != null )
+		if ( listener != null )
 		{
-			_listener.mouseMoved( event, contentNode );
+			listener.mouseMoved( event, contentNode );
 		}
 	}
 
-	/**
-	 * Returns whether the mouse is hovering above the box.
-	 *
-	 * @return  {@code true} if the mouse is hovering above the box.
-	 */
-	public boolean isHover()
-	{
-		return _hover;
-	}
-
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode )
 	{
 		boolean result = false;
 
 		if ( event.isMouseButton1Down() )
 		{
-			for ( final BoxSide side : _sides )
+			for ( BoxSide side : sides )
 			{
 				if ( side.isEnabled() && side.mousePressed( event, contentNode ) )
 				{
-					_activeSide = side;
+					activeSide = side;
 					result = true;
 					break;
 				}
@@ -324,7 +267,7 @@ public class BoxControl
 
 			if ( !result )
 			{
-				final ContentNodeControl listener = _listener;
+				ContentNodeControl listener = this.listener;
 				if ( listener != null )
 				{
 					result = listener.mousePressed( event, contentNode );
@@ -335,38 +278,33 @@ public class BoxControl
 		return result;
 	}
 
-	public boolean mouseDragged( final ControlInputEvent event, final ContentNode contentNode )
+	public boolean mouseDragged( ControlInputEvent event, ContentNode contentNode )
 	{
-		boolean result = false;
-
-		final BoxSide side = _activeSide;
+		BoxSide side = activeSide;
 		if ( side != null )
 		{
-			result = side.mouseDragged( event, contentNode );
+			return side.mouseDragged( event, contentNode );
 		}
-		else
+		ContentNodeControl listener = this.listener;
+		if ( listener != null )
 		{
-			final ContentNodeControl listener = _listener;
-			if ( listener != null )
-			{
-				result = listener.mouseDragged( event, contentNode );
-			}
+			return listener.mouseDragged( event, contentNode );
 		}
 
-		return result;
+		return false;
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseReleased( ControlInputEvent event, ContentNode contentNode )
 	{
-		final BoxSide activeSide = _activeSide;
+		BoxSide activeSide = this.activeSide;
 		if ( activeSide != null )
 		{
 			activeSide.mouseReleased( event, contentNode );
-			_activeSide = null;
+			this.activeSide = null;
 		}
 		else
 		{
-			final ContentNodeControl listener = _listener;
+			ContentNodeControl listener = this.listener;
 			if ( listener != null )
 			{
 				listener.mouseReleased( event, contentNode );
@@ -374,49 +312,49 @@ public class BoxControl
 		}
 	}
 
-	public void mouseEntered( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseEntered( ControlInputEvent event, ContentNode contentNode )
 	{
 		boolean hover = false;
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.mouseEntered( event, contentNode );
 			hover |= side.isHover();
 		}
-		_hover = hover;
+		this.hover = hover;
 
-		if ( _listener != null )
+		if ( listener != null )
 		{
-			_listener.mouseEntered( event, contentNode );
+			listener.mouseEntered( event, contentNode );
 		}
 	}
 
-	public void mouseExited( final ControlInputEvent event, final ContentNode contentNode )
+	public void mouseExited( ControlInputEvent event, ContentNode contentNode )
 	{
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.mouseExited( event, contentNode );
 		}
-		_hover = false;
+		hover = false;
 
-		if ( _listener != null )
+		if ( listener != null )
 		{
-			_listener.mouseExited( event, contentNode );
+			listener.mouseExited( event, contentNode );
 		}
 	}
 
-	public void paintOverlay( final View3D view, final Graphics2D g )
+	public void paintOverlay( View3D view, Graphics2D g )
 	{
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.paintOverlay( view, g );
 		}
 	}
 
-	public void addView( final View3D view )
+	public void addView( View3D view )
 	{
 	}
 
-	public void removeView( final View3D view )
+	public void removeView( View3D view )
 	{
 	}
 
@@ -432,44 +370,44 @@ public class BoxControl
 	 * @param   z1  Listener for edges on the bottom side of the box.
 	 * @param   z2  Listener for edges on the top side of the box.
 	 */
-	public void setupEdges( @Nullable final BoxControlDelegate x1, @Nullable final BoxControlDelegate x2, @Nullable final BoxControlDelegate y1, @Nullable final BoxControlDelegate y2, @Nullable final BoxControlDelegate z1, @Nullable final BoxControlDelegate z2 )
+	public void setupEdges( @Nullable BoxControlDelegate x1, @Nullable BoxControlDelegate x2, @Nullable BoxControlDelegate y1, @Nullable BoxControlDelegate y2, @Nullable BoxControlDelegate z1, @Nullable BoxControlDelegate z2 )
 	{
-		final BoxSide top = getSide( BoxSide.Side.TOP );
+		BoxSide top = getSide( BoxSide.Side.TOP );
 		top.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		top.setEdgeListenerX1( x1 );
 		top.setEdgeListenerX2( x2 );
 		top.setEdgeListenerY1( y1 );
 		top.setEdgeListenerY2( y2 );
 
-		final BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
+		BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
 		bottom.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		bottom.setEdgeListenerX1( x2 );
 		bottom.setEdgeListenerX2( x1 );
 		bottom.setEdgeListenerY1( y1 );
 		bottom.setEdgeListenerY2( y2 );
 
-		final BoxSide left = getSide( BoxSide.Side.LEFT );
+		BoxSide left = getSide( BoxSide.Side.LEFT );
 		left.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		left.setEdgeListenerX1( y2 );
 		left.setEdgeListenerX2( y1 );
 		left.setEdgeListenerY1( z1 );
 		left.setEdgeListenerY2( z2 );
 
-		final BoxSide right = getSide( BoxSide.Side.RIGHT );
+		BoxSide right = getSide( BoxSide.Side.RIGHT );
 		right.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		right.setEdgeListenerX1( y1 );
 		right.setEdgeListenerX2( y2 );
 		right.setEdgeListenerY1( z1 );
 		right.setEdgeListenerY2( z2 );
 
-		final BoxSide front = getSide( BoxSide.Side.FRONT );
+		BoxSide front = getSide( BoxSide.Side.FRONT );
 		front.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		front.setEdgeListenerX1( x1 );
 		front.setEdgeListenerX2( x2 );
 		front.setEdgeListenerY1( z1 );
 		front.setEdgeListenerY2( z2 );
 
-		final BoxSide rear = getSide( BoxSide.Side.REAR );
+		BoxSide rear = getSide( BoxSide.Side.REAR );
 		rear.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		rear.setEdgeListenerX1( x2 );
 		rear.setEdgeListenerX2( x1 );
@@ -484,32 +422,32 @@ public class BoxControl
 	 * @param   x1  Listener for edges on the left side of the box.
 	 * @param   x2  Listener for edges on the right side of the box.
 	 */
-	public void setupLeftRight( @Nullable final BoxControlDelegate x1, @Nullable final BoxControlDelegate x2 )
+	public void setupLeftRight( @Nullable BoxControlDelegate x1, @Nullable BoxControlDelegate x2 )
 	{
-		final BoxSide left = getSide( BoxSide.Side.LEFT );
+		BoxSide left = getSide( BoxSide.Side.LEFT );
 		left.setListener( x1 );
 		left.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide right = getSide( BoxSide.Side.RIGHT );
+		BoxSide right = getSide( BoxSide.Side.RIGHT );
 		right.setListener( x2 );
 		right.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide top = getSide( BoxSide.Side.TOP );
+		BoxSide top = getSide( BoxSide.Side.TOP );
 		top.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		top.setEdgeListenerX1( x1 );
 		top.setEdgeListenerX2( x2 );
 
-		final BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
+		BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
 		bottom.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		bottom.setEdgeListenerX1( x1 );
 		bottom.setEdgeListenerX2( x2 );
 
-		final BoxSide front = getSide( BoxSide.Side.FRONT );
+		BoxSide front = getSide( BoxSide.Side.FRONT );
 		front.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		front.setEdgeListenerX1( x1 );
 		front.setEdgeListenerX2( x2 );
 
-		final BoxSide rear = getSide( BoxSide.Side.REAR );
+		BoxSide rear = getSide( BoxSide.Side.REAR );
 		rear.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		rear.setEdgeListenerX1( x2 );
 		rear.setEdgeListenerX2( x1 );
@@ -522,32 +460,32 @@ public class BoxControl
 	 * @param   y1  Listener for edges on the front side of the box.
 	 * @param   y2  Listener for edges on the rear side of the box.
 	 */
-	public void setupFrontRear( @Nullable final BoxControlDelegate y1, @Nullable final BoxControlDelegate y2 )
+	public void setupFrontRear( @Nullable BoxControlDelegate y1, @Nullable BoxControlDelegate y2 )
 	{
-		final BoxSide front = getSide( BoxSide.Side.FRONT );
+		BoxSide front = getSide( BoxSide.Side.FRONT );
 		front.setListener( y1 );
 		front.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide rear = getSide( BoxSide.Side.REAR );
+		BoxSide rear = getSide( BoxSide.Side.REAR );
 		rear.setListener( y2 );
 		rear.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide top = getSide( BoxSide.Side.TOP );
+		BoxSide top = getSide( BoxSide.Side.TOP );
 		top.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		top.setEdgeListenerY1( y1 );
 		top.setEdgeListenerY2( y2 );
 
-		final BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
+		BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
 		bottom.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		bottom.setEdgeListenerY1( y1 );
 		bottom.setEdgeListenerY2( y2 );
 
-		final BoxSide left = getSide( BoxSide.Side.LEFT );
+		BoxSide left = getSide( BoxSide.Side.LEFT );
 		left.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		left.setEdgeListenerX1( y2 );
 		left.setEdgeListenerX2( y1 );
 
-		final BoxSide right = getSide( BoxSide.Side.RIGHT );
+		BoxSide right = getSide( BoxSide.Side.RIGHT );
 		right.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		right.setEdgeListenerX1( y1 );
 		right.setEdgeListenerX2( y2 );
@@ -560,32 +498,32 @@ public class BoxControl
 	 * @param   z1  Listener for edges on the bottom side of the box.
 	 * @param   z2  Listener for edges on the top side of the box.
 	 */
-	public void setupBottomTop( @Nullable final BoxControlDelegate z1, @Nullable final BoxControlDelegate z2 )
+	public void setupBottomTop( @Nullable BoxControlDelegate z1, @Nullable BoxControlDelegate z2 )
 	{
-		final BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
+		BoxSide bottom = getSide( BoxSide.Side.BOTTOM );
 		bottom.setListener( z1 );
 		bottom.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide top = getSide( BoxSide.Side.TOP );
+		BoxSide top = getSide( BoxSide.Side.TOP );
 		top.setListener( z2 );
 		top.setBehavior( BoxSide.Behavior.NORMAL );
 
-		final BoxSide front = getSide( BoxSide.Side.FRONT );
+		BoxSide front = getSide( BoxSide.Side.FRONT );
 		front.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		front.setEdgeListenerY1( z1 );
 		front.setEdgeListenerY2( z2 );
 
-		final BoxSide rear = getSide( BoxSide.Side.REAR );
+		BoxSide rear = getSide( BoxSide.Side.REAR );
 		rear.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		rear.setEdgeListenerY1( z1 );
 		rear.setEdgeListenerY2( z2 );
 
-		final BoxSide left = getSide( BoxSide.Side.LEFT );
+		BoxSide left = getSide( BoxSide.Side.LEFT );
 		left.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		left.setEdgeListenerY1( z1 );
 		left.setEdgeListenerY2( z2 );
 
-		final BoxSide right = getSide( BoxSide.Side.RIGHT );
+		BoxSide right = getSide( BoxSide.Side.RIGHT );
 		right.setEdgeBehavior( BoxSide.Behavior.PLANE );
 		right.setEdgeListenerY1( z1 );
 		right.setEdgeListenerY2( z2 );
@@ -596,9 +534,9 @@ public class BoxControl
 	 *
 	 * @param   width   Width to be set.
 	 */
-	public void setEdgeWidth( final double width )
+	public void setEdgeWidth( double width )
 	{
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.setEdgeWidth( width );
 		}
@@ -609,9 +547,9 @@ public class BoxControl
 	 *
 	 * @param   color   Color to be set.
 	 */
-	public void setEdgeColor( final Color color )
+	public void setEdgeColor( Color color )
 	{
-		for ( final BoxSide side : _sides )
+		for ( BoxSide side : sides )
 		{
 			side.setEdgeColor( color );
 		}
@@ -620,6 +558,6 @@ public class BoxControl
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[tag=" + _tag + ']';
+		return super.toString() + "[tag=" + tag + ']';
 	}
 }

@@ -48,7 +48,7 @@ public class RenderingPolicyComboBox
 	 * @param   locale  Preferred locale for internationalization.
 	 * @param   view    The view this action belongs to.
 	 */
-	public RenderingPolicyComboBox( final Locale locale, final View3D view )
+	public RenderingPolicyComboBox( Locale locale, View3D view )
 	{
 		super( RenderingPolicy.values() );
 		setSelectedItem( view.getRenderingPolicy() );
@@ -56,20 +56,20 @@ public class RenderingPolicyComboBox
 		setRequestFocusEnabled( false );
 		setEditable( false );
 
-		final RenderingPolicy[] values = RenderingPolicy.values();
+		RenderingPolicy[] values = RenderingPolicy.values();
 
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		final Map<RenderingPolicy,String> labels = new EnumMap<RenderingPolicy, String>( RenderingPolicy.class );
-		for ( final RenderingPolicy value : values )
+		Map<RenderingPolicy,String> labels = new EnumMap<>( RenderingPolicy.class );
+		for ( RenderingPolicy value : values )
 		{
 			labels.put( value, bundle.getString( value.name() ) );
 		}
 
-		final ListCellRenderer originalRenderer = getRenderer();
+		ListCellRenderer originalRenderer = getRenderer();
 		setRenderer( new ListCellRenderer()
 		{
-			public Component getListCellRendererComponent( final JList list, final Object value, final int index, final boolean isSelected, final boolean cellHasFocus )
+			public Component getListCellRendererComponent( JList list, Object value, int index, boolean isSelected, boolean cellHasFocus )
 			{
 				return originalRenderer.getListCellRendererComponent( list, labels.get( value ), index, isSelected, cellHasFocus );
 			}
@@ -77,7 +77,7 @@ public class RenderingPolicyComboBox
 
 		addItemListener( new ItemListener()
 		{
-			public void itemStateChanged( final ItemEvent e )
+			public void itemStateChanged( ItemEvent e )
 			{
 				if ( e.getStateChange() == ItemEvent.SELECTED )
 				{
@@ -88,7 +88,7 @@ public class RenderingPolicyComboBox
 
 		view.addPropertyChangeListener( new PropertyChangeListener()
 		{
-			public void propertyChange( final PropertyChangeEvent e )
+			public void propertyChange( PropertyChangeEvent e )
 			{
 				if ( View3D.RENDERING_POLICY_PROPERTY.equals( e.getPropertyName() ) )
 				{

@@ -18,6 +18,8 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -36,36 +38,41 @@ public class Object3DSlicer
 	/**
 	 * Cutting plane that slices the object.
 	 */
-	private Plane3D _cuttingPlane = null;
+	@Getter
+	private @Nullable Plane3D cuttingPlane = null;
 
 	/**
 	 * Transforms 2D plane coordinates to 3D object coordinates.
 	 */
-	private Matrix3D _plane2object = Matrix3D.IDENTITY;
+	private Matrix3D plane2object = Matrix3D.IDENTITY;
 
 	/**
 	 * Transforms 3D object coordinates to 2D plane coordinates.
 	 */
-	private Matrix3D _object2plane = Matrix3D.IDENTITY;
+	private Matrix3D object2plane = Matrix3D.IDENTITY;
 
 	/**
 	 * Distance from cutting plane to each vertex of the object.
 	 *
 	 * Set by {@link #slice} method.
 	 */
-	private final DoubleArray _objectVertexDistances = new DoubleArray();
+	private final DoubleArray objectVertexDistances = new DoubleArray();
 
 	/**
 	 * This flag indicates whether faces are intersected. If this is disabled,
 	 * intersecting faces are simply omitted from the result.
 	 */
-	private boolean _intersectFaces = true;
+	@Getter
+	@Setter
+	private boolean intersectFaces = true;
 
 	/**
 	 * This flag indicates whether triangles are intersected. If this is
 	 * disabled, intersecting triangles are simply omitted from the result.
 	 */
-	private boolean _intersectTriangles = true;
+	@Getter
+	@Setter
+	private boolean intersectTriangles = true;
 
 	/**
 	 * This flag indicate whether duplicate vertices will be removed from
@@ -75,166 +82,192 @@ public class Object3DSlicer
 	 * required look-ups may not be worth the cost (duplicate vertices are only
 	 * created for intersection points).
 	 */
-	private boolean _removeDuplicateVertices = true;
+	@Getter
+	@Setter
+	private boolean removeDuplicateVertices = true;
 
 	/**
 	 * Is intersection slice enabled.
 	 */
-	private boolean _sliceEnabled = false;
+	@Getter
+	@Setter
+	private boolean sliceEnabled = false;
 
 	/**
 	 * 3D object for intersection slice.
 	 *
 	 * Initialized by {@link #slice} method.
 	 */
-	private Object3D _sliceObject = null;
+	private @Nullable Object3D sliceObject = null;
 
 	/**
-	 * Appearance to use for face of {@link #_sliceObject}.
+	 * Appearance to use for face of {@link #sliceObject}.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance _sliceAppearance = null;
+	@Getter
+	@Setter
+	private @Nullable Appearance sliceAppearance = null;
 
 	/**
-	 * UV-map for face of {@link #_sliceObject}.
+	 * UV-map for face of {@link #sliceObject}.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private UVMap _sliceUVMap = null;
+	@Getter
+	@Setter
+	private @Nullable UVMap sliceUVMap = null;
 
 	/**
 	 * Slice intersection graph. The graph nodes are mapped by vertex index in
-	 * {@link #_sliceObject}.
+	 * {@link #sliceObject}.
 	 */
-	private final Map<Integer, IntersectionNode> _sliceIntersectionGraph = new HashMap<>();
+	private final Map<Integer, IntersectionNode> sliceIntersectionGraph = new HashMap<>();
 
 	/**
 	 * Plane vertices for intersection.
 	 */
-	private final HashList<Vector2D> _sliceVertices = new HashList<>();
+	private final HashList<Vector2D> sliceVertices = new HashList<>();
 
 	/**
-	 * Appearance override for {@link #_topObject}. If set to {@code null}, the
+	 * Appearance override for {@link #topObject}. If set to {@code null}, the
 	 * original appearance will be maintained.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance _topAppearance = null;
+	@Setter
+	private @Nullable Appearance topAppearance = null;
 
 	/**
-	 * Appearance override for {@link #_bottomObject}. If set to {@code null},
+	 * Appearance override for {@link #bottomObject}. If set to {@code null},
 	 * the original appearance will be maintained.
 	 *
 	 * This should be set before a slice operation is started.
 	 */
-	private Appearance _bottomAppearance = null;
+	@Setter
+	private @Nullable Appearance bottomAppearance = null;
 
 	/**
-	 * Is top object enabled.
+	 * Test whether creation of the top object is enabled.
+	 *
+	 * top object is never created.
 	 */
-	private boolean _topEnabled = false;
+	@Getter
+	@Setter
+	private boolean topEnabled = false;
 
 	/**
-	 * Is bottom object enabled.
+	 * Test whether creation of the bottom object is enabled.
+	 *
+	 * a bottom object is never created.
 	 */
-	private boolean _bottomEnabled = false;
+	@Getter
+	@Setter
+	private boolean bottomEnabled = false;
 
 	/**
-	 * Is top object capped.
+	 * Test whether the top object should be capped.
+	 *
+	 * top object is not capped.
 	 */
-	private boolean _topCapped = true;
+	@Getter
+	@Setter
+	private boolean topCapped = true;
 
 	/**
-	 * Is bottom object capped.
+	 * Test whether the bottom object should be capped.
+	 *
+	 * bottom object is not capped.
 	 */
-	private boolean _bottomCapped = true;
+	@Getter
+	@Setter
+	private boolean bottomCapped = true;
 
 	/**
 	 * 3D object with top part of sliced object.
 	 *
 	 * Initialized by {@link #slice}.
 	 */
-	private Object3D _topObject = null;
+	private @Nullable Object3D topObject = null;
 
 	/**
 	 * 3D object with bottom part of sliced object.
 	 *
 	 * Initialized by {@link #slice}.
 	 */
-	private Object3D _bottomObject = null;
+	private @Nullable Object3D bottomObject = null;
 
 	/**
 	 * Maps source object vertex indices to top object vertex indices.
 	 *
 	 * Initialized by {@link #processObject}.
 	 */
-	private IntArray _topObjectVertexMap = null;
+	private @Nullable IntArray topObjectVertexMap = null;
 
 	/**
 	 * Maps source object vertex indices to bottom object vertex indices.
 	 *
 	 * Initialized by {@link #processObject}.
 	 */
-	private IntArray _bottomObjectVertexMap = null;
+	private @Nullable IntArray bottomObjectVertexMap = null;
 
 	/**
 	 * Builder for top part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private Face3DBuilder _topFace = null;
+	private @Nullable Face3DBuilder topFace = null;
 
 	/**
 	 * Builder for bottom part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private Face3DBuilder _bottomFace = null;
+	private @Nullable Face3DBuilder bottomFace = null;
 
 	/**
 	 * Builder for top part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private IntArray _topFaceVertexMap = null;
+	private @Nullable IntArray topFaceVertexMap = null;
 
 	/**
 	 * Builder for bottom part of a face that intersects the cutting plane.
 	 *
 	 * Initialized by {@link #processFace}.
 	 */
-	private IntArray _bottomFaceVertexMap = null;
+	private @Nullable IntArray bottomFaceVertexMap = null;
 
 	/**
 	 * Link list for top outline, (re)used by {@link #processOutline}.
 	 */
-	private IntArray _topOutlineNext = null;
+	private @Nullable IntArray topOutlineNext = null;
 
 	/**
 	 * Link list for bottom outline ,(re)used by {@link #processOutline}.
 	 */
-	private IntArray _bottomOutlineNext = null;
+	private @Nullable IntArray bottomOutlineNext = null;
 
 	/**
 	 * List of intersection vertices, (re)used by {@link #processOutline}.
 	 */
-	private List<Vector3D> _outlineIntersections = null;
+	private @Nullable List<Vector3D> outlineIntersections = null;
 
 	/**
 	 * List of intersection positions, (re)used by {@link #processOutline}.
 	 */
-	private DoubleArray _outlineIntersectionPositions = null;
+	private @Nullable DoubleArray outlineIntersectionPositions = null;
 
 	/**
 	 * New top outline buffer, (re)used by {@link #processOutline}.
 	 */
-	private IntArray _newTopOutline = null;
+	private @Nullable IntArray newTopOutline = null;
 
 	/**
 	 * New bottom outline buffer, (re)used by {@link #processOutline}.
 	 */
-	private IntArray _newBottomOutline = null;
+	private @Nullable IntArray newBottomOutline = null;
 
 	/**
 	 * Slice object using the given cutting plane.
@@ -242,30 +275,15 @@ public class Object3DSlicer
 	 * @param object       Object to slice.
 	 * @param cuttingPlane Cutting plane that slices the object.
 	 */
-	public void slice( final Object3D object, final Plane3D cuttingPlane )
+	public void slice( Object3D object, Plane3D cuttingPlane )
 	{
 		setCuttingPlane( cuttingPlane );
 		slice( object );
 	}
 
-	/**
-	 * Slice object.
-	 *
-	 * @param object Object to slice.
-	 */
-	public void slice( final Object3D object )
+	public void slice( Object3D object )
 	{
 		processObject( object );
-	}
-
-	/**
-	 * Get cutting plane.
-	 *
-	 * @return Cutting plane.
-	 */
-	public Plane3D getCuttingPlane()
-	{
-		return _cuttingPlane;
 	}
 
 	/**
@@ -273,16 +291,16 @@ public class Object3DSlicer
 	 *
 	 * @param cuttingPlane Cutting plane to use.
 	 */
-	public void setCuttingPlane( final Plane3D cuttingPlane )
+	public void setCuttingPlane( Plane3D cuttingPlane )
 	{
-		_cuttingPlane = cuttingPlane;
+		this.cuttingPlane = cuttingPlane;
 
-		final Vector3D planeNormal = cuttingPlane.getNormal();
-		final double planeDistance = cuttingPlane.getDistance();
+		Vector3D planeNormal = cuttingPlane.getNormal();
+		double planeDistance = cuttingPlane.getDistance();
 
-		final Matrix3D plane2object = Matrix3D.getPlaneTransform( planeNormal.multiply( planeDistance ), planeNormal, true );
-		_plane2object = plane2object;
-		_object2plane = plane2object.inverse();
+		Matrix3D plane2object = Matrix3D.getPlaneTransform( planeNormal.multiply( planeDistance ), planeNormal, true );
+		this.plane2object = plane2object;
+		object2plane = plane2object.inverse();
 	}
 
 	/**
@@ -290,11 +308,11 @@ public class Object3DSlicer
 	 *
 	 * @param plane2object Transformation from plane to object coordinates.
 	 */
-	public void setCuttingPlane( final Matrix3D plane2object )
+	public void setCuttingPlane( Matrix3D plane2object )
 	{
-		_cuttingPlane = new BasicPlane3D( plane2object, true );
-		_plane2object = plane2object;
-		_object2plane = plane2object.inverse();
+		cuttingPlane = new BasicPlane3D( plane2object, true );
+		this.plane2object = plane2object;
+		object2plane = plane2object.inverse();
 	}
 
 	/**
@@ -304,65 +322,9 @@ public class Object3DSlicer
 	 * @return Appearance override for top object; {@code null} if original
 	 * appearance is kept.
 	 */
-	public Appearance getTopAppearance()
+	public @Nullable Appearance getTopAppearance()
 	{
-		return _topAppearance;
-	}
-
-	/**
-	 * Set appearance for top object. This overrides the appearance of the
-	 * original object.
-	 *
-	 * @param appearance Appearance override for top object; {@code null} to
-	 *                   keep original appearance.
-	 */
-	public void setTopAppearance( final Appearance appearance )
-	{
-		_topAppearance = appearance;
-	}
-
-	/**
-	 * Test whether the top object should be capped.
-	 *
-	 * @return {@code true} if the top object is capped; {@code false} if the
-	 * top object is not capped.
-	 */
-	public boolean isTopCapped()
-	{
-		return _topCapped;
-	}
-
-	/**
-	 * Set whether the top object should be capped.
-	 *
-	 * @param enabled {@code true} if the top object should be capped; {@code
-	 *                false} if the top object should not be capped.
-	 */
-	public void setTopCapped( final boolean enabled )
-	{
-		_topCapped = enabled;
-	}
-
-	/**
-	 * Test whether creation of the top object is enabled.
-	 *
-	 * @return {@code true} if a top object may be created; {@code false} if a
-	 * top object is never created.
-	 */
-	public boolean isTopEnabled()
-	{
-		return _topEnabled;
-	}
-
-	/**
-	 * Set whether creation of the top object is enabled.
-	 *
-	 * @param enabled {@code true} if a top object may be created; {@code false}
-	 *                if a top object should not be created.
-	 */
-	public void setTopEnabled( final boolean enabled )
-	{
-		_topEnabled = enabled;
+		return topAppearance;
 	}
 
 	/**
@@ -373,160 +335,16 @@ public class Object3DSlicer
 	 */
 	public Object3D getTopObject()
 	{
-		Object3D result = _topObject;
+		Object3D result = topObject;
 		if ( result != null )
 		{
-			final List<FaceGroup> topFaceGroups = result.getFaceGroups();
+			List<FaceGroup> topFaceGroups = result.getFaceGroups();
 			if ( topFaceGroups.isEmpty() )
 			{
 				result = null;
 			}
 		}
 		return result;
-	}
-
-	/**
-	 * Get whether faces are intersected. If this is disabled, intersecting
-	 * faces are simply omitted from the result.
-	 *
-	 * @return {@code true} if faces are intersected; {@code false} if
-	 * intersecting faces are removed.
-	 */
-	public boolean isIntersectFaces()
-	{
-		return _intersectFaces;
-	}
-
-	/**
-	 * Set whether faces are intersected. If this is disabled, intersecting
-	 * faces are simply omitted from the result.
-	 *
-	 * @param enabled {@code true} if faces are intersected; {@code false} if
-	 *                intersecting faces are removed.
-	 */
-	public void setIntersectFaces( final boolean enabled )
-	{
-		_intersectFaces = enabled;
-	}
-
-	/**
-	 * Get whether triangles are intersected. If this is disabled, intersecting
-	 * triangles are simply omitted from the result.
-	 *
-	 * @return {@code true} if triangles are intersected; {@code false} if
-	 * intersecting triangles are removed.
-	 */
-	public boolean isIntersectTriangles()
-	{
-		return _intersectTriangles;
-	}
-
-	/**
-	 * Set whether triangles are intersected. If this is disabled, intersecting
-	 * triangles are simply omitted from the result.
-	 *
-	 * @param enabled {@code true} if triangles are intersected; {@code false}
-	 *                if intersecting triangles are removed.
-	 */
-	public void setIntersectTriangles( final boolean enabled )
-	{
-		_intersectTriangles = enabled;
-	}
-
-	/**
-	 * Get flag that indicates whether duplicate vertices will be removed from
-	 * resulting objects.
-	 *
-	 * It may be wise to set this to {@code false} for large meshes, because the
-	 * required look-ups may not be worth the cost (duplicate vertices are only
-	 * created for intersection points).
-	 *
-	 * @return {@code true} if duplicate object vertices are removed; {@code
-	 * false} if duplicate vertices are accepted.
-	 */
-	public boolean isRemoveDuplicateVertices()
-	{
-		return _removeDuplicateVertices;
-	}
-
-	/**
-	 * Get flag that indicates whether duplicate vertices will be removed from
-	 * resulting objects.
-	 *
-	 * It may be wise to set this to {@code false} for large meshes, because the
-	 * required look-ups may not be worth the cost (duplicate vertices are only
-	 * created for intersection points).
-	 *
-	 * @param enabled {@code true} if duplicate object vertices are removed;
-	 *                {@code false} if duplicate vertices are accepted.
-	 */
-	public void setRemoveDuplicateVertices( final boolean enabled )
-	{
-		_removeDuplicateVertices = enabled;
-	}
-
-	/**
-	 * Get appearance for faces on the cutting plane.
-	 *
-	 * @return Appearance for faces on the cutting plane.
-	 */
-	public Appearance getSliceAppearance()
-	{
-		return _sliceAppearance;
-	}
-
-	/**
-	 * Set appearance for faces on the cutting plane.
-	 *
-	 * @param appearance Appearance for faces on the cutting plane.
-	 */
-	public void setSliceAppearance( final Appearance appearance )
-	{
-		_sliceAppearance = appearance;
-	}
-
-	/**
-	 * Test whether creation of the slice object is enabled.
-	 *
-	 * @return {@code true} if a slice object may be created; {@code false} if a
-	 * slice object is never created.
-	 */
-	public boolean isSliceEnabled()
-	{
-		return _sliceEnabled;
-	}
-
-	/**
-	 * Set whether creation of the slice object is enabled.
-	 *
-	 * @param enabled {@code true} if a slice object may be created; {@code
-	 *                false} if a slice object should not be created.
-	 */
-	public void setSliceEnabled( final boolean enabled )
-	{
-		_sliceEnabled = enabled;
-	}
-
-	/**
-	 * Get UV-map used for face of slice.
-	 *
-	 * @return UV-map used for face of slice; {@code null} if no UV-map is used.
-	 */
-	public UVMap getSliceUVMap()
-	{
-		return _sliceUVMap;
-	}
-
-	/**
-	 * Set UV-map for face of slice.
-	 *
-	 * This should be set before a slice operation is started.
-	 *
-	 * @param uvMap UV-map for face of slice; {@code null} to use no UV-map.
-	 */
-	public void setSliceUVMap( final UVMap uvMap )
-	{
-		_sliceUVMap = uvMap;
 	}
 
 	/**
@@ -538,64 +356,13 @@ public class Object3DSlicer
 	 */
 	public Object3D getSliceObject()
 	{
-		final Object3D result;
-
-		final Object3D sliceObject = _sliceObject;
+		Object3D sliceObject = this.sliceObject;
 		if ( sliceObject != null )
 		{
-			final List<FaceGroup> faceGroups = sliceObject.getFaceGroups();
-			result = faceGroups.isEmpty() ? null : sliceObject;
+			List<FaceGroup> faceGroups = sliceObject.getFaceGroups();
+			return faceGroups.isEmpty() ? null : sliceObject;
 		}
-		else
-		{
-			result = null;
-		}
-
-		return result;
-	}
-
-	/**
-	 * Test whether the bottom object should be capped.
-	 *
-	 * @return {@code true} if the bottom object is capped; {@code false} if the
-	 * bottom object is not capped.
-	 */
-	public boolean isBottomCapped()
-	{
-		return _bottomCapped;
-	}
-
-	/**
-	 * Set whether the bottom object should be capped.
-	 *
-	 * @param enabled {@code true} if the bottom object should be capped; {@code
-	 *                false} if the bottom object should not be capped.
-	 */
-	public void setBottomCapped( final boolean enabled )
-	{
-		_bottomCapped = enabled;
-	}
-
-	/**
-	 * Test whether creation of the bottom object is enabled.
-	 *
-	 * @return {@code true} if a bottom object may be created; {@code false} if
-	 * a bottom object is never created.
-	 */
-	public boolean isBottomEnabled()
-	{
-		return _bottomEnabled;
-	}
-
-	/**
-	 * Set whether creation of the bottom object is enabled.
-	 *
-	 * @param enabled {@code true} if a bottom object may be created; {@code
-	 *                false} if a bottom object should not be created.
-	 */
-	public void setBottomEnabled( final boolean enabled )
-	{
-		_bottomEnabled = enabled;
+		return null;
 	}
 
 	/**
@@ -605,21 +372,9 @@ public class Object3DSlicer
 	 * @return Appearance override for bottom object; {@code null} if original
 	 * appearance is kept.
 	 */
-	public Appearance getBottomAppearance()
+	public @Nullable Appearance getBottomAppearance()
 	{
-		return _bottomAppearance;
-	}
-
-	/**
-	 * Set appearance for bottom object. This overrides the appearance of the
-	 * original object.
-	 *
-	 * @param appearance Appearance override for bottom object; {@code null} to
-	 *                   keep original appearance.
-	 */
-	public void setBottomAppearance( final Appearance appearance )
-	{
-		_bottomAppearance = appearance;
+		return bottomAppearance;
 	}
 
 	/**
@@ -630,10 +385,10 @@ public class Object3DSlicer
 	 */
 	public Object3D getBottomObject()
 	{
-		Object3D result = _bottomObject;
+		Object3D result = bottomObject;
 		if ( result != null )
 		{
-			final List<FaceGroup> topFaceGroups = result.getFaceGroups();
+			List<FaceGroup> topFaceGroups = result.getFaceGroups();
 			if ( topFaceGroups.isEmpty() )
 			{
 				result = null;
@@ -647,24 +402,24 @@ public class Object3DSlicer
 	 *
 	 * @param object Object to slice.
 	 */
-	private void processObject( final Object3D object )
+	private void processObject( Object3D object )
 	{
-		final Plane3D cuttingPlane = getCuttingPlane();
-		final Vector3D planeNormal = cuttingPlane.getNormal();
-		final double planeDistance = cuttingPlane.getDistance();
+		Plane3D cuttingPlane = getCuttingPlane();
+		Vector3D planeNormal = cuttingPlane.getNormal();
+		double planeDistance = cuttingPlane.getDistance();
 
-		final List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
-		final int vertexCount = vertexCoordinates.size();
+		List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
+		int vertexCount = vertexCoordinates.size();
 
-		final DoubleArray vertexDistances = _objectVertexDistances;
+		DoubleArray vertexDistances = objectVertexDistances;
 		vertexDistances.clear();
 		vertexDistances.ensureCapacity( vertexCount );
 
 		boolean bottom = false;
 		boolean top = false;
-		for ( final Vector3D point : vertexCoordinates )
+		for ( Vector3D point : vertexCoordinates )
 		{
-			final double d = Vector3D.dot( planeNormal, point ) - planeDistance;
+			double d = Vector3D.dot( planeNormal, point ) - planeDistance;
 			vertexDistances.add( d );
 
 			if ( d < 0.0 )
@@ -677,24 +432,24 @@ public class Object3DSlicer
 			}
 		}
 
-		final Object3D topObject = ( top && _topEnabled ) ? bottom ? createObject3D() : object : null;
-		final Object3D bottomObject = ( bottom && _bottomEnabled ) ? top ? createObject3D() : object : null;
+		Object3D topObject = ( top && topEnabled ) ? bottom ? createObject3D() : object : null;
+		Object3D bottomObject = ( bottom && bottomEnabled ) ? top ? createObject3D() : object : null;
 
-		_topObject = topObject;
-		_sliceObject = top && bottom && _sliceEnabled ? new Object3D() : null;
-		_sliceVertices.clear();
-		_sliceIntersectionGraph.clear();
-		_bottomObject = bottomObject;
+		this.topObject = topObject;
+		sliceObject = top && bottom && sliceEnabled ? new Object3D() : null;
+		sliceVertices.clear();
+		sliceIntersectionGraph.clear();
+		this.bottomObject = bottomObject;
 
 		if ( top && bottom )
 		{
 			if ( topObject != null )
 			{
-				IntArray topVertexMap = _topObjectVertexMap;
+				IntArray topVertexMap = topObjectVertexMap;
 				if ( topVertexMap == null )
 				{
 					topVertexMap = new IntArray( vertexCount );
-					_topObjectVertexMap = topVertexMap;
+					topObjectVertexMap = topVertexMap;
 				}
 				else
 				{
@@ -704,11 +459,11 @@ public class Object3DSlicer
 
 			if ( bottomObject != null )
 			{
-				IntArray bottomVertexMap = _bottomObjectVertexMap;
+				IntArray bottomVertexMap = bottomObjectVertexMap;
 				if ( bottomVertexMap == null )
 				{
 					bottomVertexMap = new IntArray( vertexCount );
-					_bottomObjectVertexMap = bottomVertexMap;
+					bottomObjectVertexMap = bottomVertexMap;
 				}
 				else
 				{
@@ -716,15 +471,15 @@ public class Object3DSlicer
 				}
 			}
 
-			for ( final FaceGroup faceGroup : object.getFaceGroups() )
+			for ( FaceGroup faceGroup : object.getFaceGroups() )
 			{
-				for ( final Face3D face3D : faceGroup.getFaces() )
+				for ( Face3D face3D : faceGroup.getFaces() )
 				{
 					processFace( object, faceGroup, face3D );
 				}
 			}
 
-			if ( !_sliceIntersectionGraph.isEmpty() )
+			if ( !sliceIntersectionGraph.isEmpty() )
 			{
 				buildCaps();
 			}
@@ -738,28 +493,27 @@ public class Object3DSlicer
 	 * @param faceGroup Face group to which the sliced face belongs.
 	 * @param face      Face to slice.
 	 */
-	private void processFace( final Object3D object, final FaceGroup faceGroup, final Face3D face )
+	private void processFace( Object3D object, FaceGroup faceGroup, Face3D face )
 	{
-		final DoubleArray objectVertexDistances = _objectVertexDistances;
-		final Object3D topObject = _topObject;
-		final Object3D bottomObject = _bottomObject;
-		final IntArray topObjectVertexMap = ( topObject != null ) ? _topObjectVertexMap : null;
-		final IntArray bottomObjectVertexMap = ( bottomObject != null ) ? _bottomObjectVertexMap : null;
-		final Appearance topAppearance = ( _topAppearance != null ) ? _topAppearance : faceGroup.getAppearance();
-		final Appearance bottomAppearance = ( _bottomAppearance != null ) ? _bottomAppearance : faceGroup.getAppearance();
+		Object3D topObject = this.topObject;
+		Object3D bottomObject = this.bottomObject;
+		IntArray topObjectVertexMap = ( topObject != null ) ? this.topObjectVertexMap : null;
+		IntArray bottomObjectVertexMap = ( bottomObject != null ) ? this.bottomObjectVertexMap : null;
+		Appearance topAppearance = ( this.topAppearance != null ) ? this.topAppearance : faceGroup.getAppearance();
+		Appearance bottomAppearance = ( this.bottomAppearance != null ) ? this.bottomAppearance : faceGroup.getAppearance();
 
-		final Vector3D faceNormal = face.getNormal();
-		final Tessellation tessellation = face.getTessellation();
-		final int faceVertexCount = face.getVertexCount();
+		Vector3D faceNormal = face.getNormal();
+		Tessellation tessellation = face.getTessellation();
+		int faceVertexCount = face.getVertexCount();
 
 		boolean bottom = false;
 		boolean top = false;
 
 		for ( int i = 0; i < faceVertexCount; i++ )
 		{
-			final Vertex3D faceVertex = face.getVertex( i );
+			Vertex3D faceVertex = face.getVertex( i );
 
-			final double d = objectVertexDistances.get( faceVertex.vertexCoordinateIndex );
+			double d = objectVertexDistances.get( faceVertex.vertexCoordinateIndex );
 			if ( d < 0.0 )
 			{
 				bottom = true;
@@ -772,27 +526,27 @@ public class Object3DSlicer
 
 		if ( top && bottom )
 		{
-			if ( _intersectFaces )
+			if ( intersectFaces )
 			{
 				Face3DBuilder topFace = null;
 				if ( topObject != null )
 				{
-					topFace = _topFace;
+					topFace = this.topFace;
 					if ( topFace == null )
 					{
 						topFace = new Face3DBuilder( topObject, faceNormal );
-						_topFace = topFace;
+						this.topFace = topFace;
 					}
 					else
 					{
 						topFace.initialize( topObject, faceNormal );
 					}
 
-					IntArray topVertexMap = _topFaceVertexMap;
+					IntArray topVertexMap = topFaceVertexMap;
 					if ( topVertexMap == null )
 					{
 						topVertexMap = new IntArray( faceVertexCount );
-						_topFaceVertexMap = topVertexMap;
+						topFaceVertexMap = topVertexMap;
 					}
 					else
 					{
@@ -804,22 +558,22 @@ public class Object3DSlicer
 				Face3DBuilder bottomFace = null;
 				if ( bottomObject != null )
 				{
-					bottomFace = _bottomFace;
+					bottomFace = this.bottomFace;
 					if ( bottomFace == null )
 					{
 						bottomFace = new Face3DBuilder( bottomObject, faceNormal );
-						_bottomFace = bottomFace;
+						this.bottomFace = bottomFace;
 					}
 					else
 					{
 						bottomFace.initialize( bottomObject, faceNormal );
 					}
 
-					IntArray bottomVertexMap = _bottomFaceVertexMap;
+					IntArray bottomVertexMap = bottomFaceVertexMap;
 					if ( bottomVertexMap == null )
 					{
 						bottomVertexMap = new IntArray( faceVertexCount );
-						_bottomFaceVertexMap = bottomVertexMap;
+						bottomFaceVertexMap = bottomVertexMap;
 					}
 					else
 					{
@@ -828,14 +582,14 @@ public class Object3DSlicer
 					bottomVertexMap.setSize( faceVertexCount, -1 );
 				}
 
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
 					processPrimitive( object, face, primitive );
 				}
 
 				if ( ( topFace != null ) || ( bottomFace != null ) )
 				{
-					for ( final int[] outline : tessellation.getOutlines() )
+					for ( int[] outline : tessellation.getOutlines() )
 					{
 						processOutline( object, face, outline );
 					}
@@ -883,16 +637,14 @@ public class Object3DSlicer
 	 * @param face      Face being sliced.
 	 * @param primitive Tessellation primitive to slice.
 	 */
-	private void processPrimitive( final Object3D object, final Face3D face, final TessellationPrimitive primitive )
+	private void processPrimitive( Object3D object, Face3D face, TessellationPrimitive primitive )
 	{
-		final DoubleArray objectVertexDistances = _objectVertexDistances;
-
 		boolean bottom = false;
 		boolean top = false;
 
-		for ( final int vertex : primitive.getVertices() )
+		for ( int vertex : primitive.getVertices() )
 		{
-			final double d = objectVertexDistances.get( face.getVertex( vertex ).vertexCoordinateIndex );
+			double d = objectVertexDistances.get( face.getVertex( vertex ).vertexCoordinateIndex );
 			if ( d < 0.0 )
 			{
 				bottom = true;
@@ -905,12 +657,12 @@ public class Object3DSlicer
 
 		if ( top && bottom ) /* primitive intersects cutting plane */
 		{
-			final int[] triangles = primitive.getTriangles();
+			int[] triangles = primitive.getTriangles();
 			for ( int i = 0; i < triangles.length; i += 3 )
 			{
-				final Vertex3D v1 = face.getVertex( triangles[ i ] );
-				final Vertex3D v2 = face.getVertex( triangles[ i + 1 ] );
-				final Vertex3D v3 = face.getVertex( triangles[ i + 2 ] );
+				Vertex3D v1 = face.getVertex( triangles[ i ] );
+				Vertex3D v2 = face.getVertex( triangles[ i + 1 ] );
+				Vertex3D v3 = face.getVertex( triangles[ i + 2 ] );
 
 				processTriangle( object, v1, v2, v3 );
 			}
@@ -919,14 +671,14 @@ public class Object3DSlicer
 		{
 			if ( isTopEnabled() )
 			{
-				copyPrimitive( object, face, primitive, _topObjectVertexMap, _topObject, _topFace, _topFaceVertexMap );
+				copyPrimitive( object, face, primitive, topObjectVertexMap, topObject, topFace, topFaceVertexMap );
 			}
 		}
 		else if ( bottom ) /* primitive completely below */
 		{
 			if ( isBottomEnabled() )
 			{
-				copyPrimitive( object, face, primitive, _bottomObjectVertexMap, _bottomObject, _bottomFace, _bottomFaceVertexMap );
+				copyPrimitive( object, face, primitive, bottomObjectVertexMap, bottomObject, bottomFace, bottomFaceVertexMap );
 			}
 		}
 		else
@@ -943,20 +695,19 @@ public class Object3DSlicer
 	 * @param v2     Second vertex of triangle.
 	 * @param v3     Third vertex of triangle.
 	 */
-	private void processTriangle( final Object3D object, final Vertex3D v1, final Vertex3D v2, final Vertex3D v3 )
+	private void processTriangle( Object3D object, Vertex3D v1, Vertex3D v2, Vertex3D v3 )
 	{
-		final DoubleArray objectVertexDistances = _objectVertexDistances;
-		final Object3D topObject = _topObject;
-		final Object3D bottomObject = _bottomObject;
-		final IntArray topObjectVertexMap = ( topObject != null ) ? _topObjectVertexMap : null;
-		final IntArray bottomObjectVertexMap = ( bottomObject != null ) ? _bottomObjectVertexMap : null;
-		final Face3DBuilder topFace = ( topObject != null ) ? _topFace : null;
-		final Face3DBuilder bottomFace = ( bottomObject != null ) ? _bottomFace : null;
-		final boolean intersect = _intersectTriangles;
+		Object3D topObject = this.topObject;
+		Object3D bottomObject = this.bottomObject;
+		IntArray topObjectVertexMap = ( topObject != null ) ? this.topObjectVertexMap : null;
+		IntArray bottomObjectVertexMap = ( bottomObject != null ) ? this.bottomObjectVertexMap : null;
+		Face3DBuilder topFace = ( topObject != null ) ? this.topFace : null;
+		Face3DBuilder bottomFace = ( bottomObject != null ) ? this.bottomFace : null;
+		boolean intersect = intersectTriangles;
 
-		final double d1 = objectVertexDistances.get( v1.vertexCoordinateIndex );
-		final double d2 = objectVertexDistances.get( v2.vertexCoordinateIndex );
-		final double d3 = objectVertexDistances.get( v3.vertexCoordinateIndex );
+		double d1 = objectVertexDistances.get( v1.vertexCoordinateIndex );
+		double d2 = objectVertexDistances.get( v2.vertexCoordinateIndex );
+		double d3 = objectVertexDistances.get( v3.vertexCoordinateIndex );
 
 		// In the diagrams below, notice that the winding (clockwise or
 		// counter-clockwise) of triangle (v1,v2,v3) must always match the
@@ -984,8 +735,8 @@ public class Object3DSlicer
 					// ----i1--i2---> intersection
 					//   v1      v2   below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v1, d1, v3, d3 );
-					final Vertex3D i2 = calculateIntersectionVertex( v2, d2, v3, d3 );
+					Vertex3D i1 = calculateIntersectionVertex( v1, d1, v3, d3 );
+					Vertex3D i2 = calculateIntersectionVertex( v2, d2, v3, d3 );
 
 					if ( topFace != null )
 					{
@@ -1008,8 +759,8 @@ public class Object3DSlicer
 					// ----i1--i2---> intersection
 					//   v3      v1   below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v3, d3, v2, d2 );
-					final Vertex3D i2 = calculateIntersectionVertex( v1, d1, v2, d2 );
+					Vertex3D i1 = calculateIntersectionVertex( v3, d3, v2, d2 );
+					Vertex3D i2 = calculateIntersectionVertex( v1, d1, v2, d2 );
 
 					if ( topFace != null )
 					{
@@ -1029,8 +780,8 @@ public class Object3DSlicer
 					// ----i2--i1---> intersection
 					//       v1       below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v1, d1, v2, d2 );
-					final Vertex3D i2 = calculateIntersectionVertex( v1, d1, v3, d3 );
+					Vertex3D i1 = calculateIntersectionVertex( v1, d1, v2, d2 );
+					Vertex3D i2 = calculateIntersectionVertex( v1, d1, v3, d3 );
 
 					if ( topFace != null )
 					{
@@ -1067,8 +818,8 @@ public class Object3DSlicer
 					// ----i2--i1---> intersection
 					//       v3       below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v1, d1, v3, d3 );
-					final Vertex3D i2 = calculateIntersectionVertex( v2, d2, v3, d3 );
+					Vertex3D i1 = calculateIntersectionVertex( v1, d1, v3, d3 );
+					Vertex3D i2 = calculateIntersectionVertex( v2, d2, v3, d3 );
 
 					if ( topFace != null )
 					{
@@ -1091,8 +842,8 @@ public class Object3DSlicer
 					// ----i2--i1---> intersection
 					//       v2       below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v2, d2, v3, d3 );
-					final Vertex3D i2 = calculateIntersectionVertex( v2, d2, v1, d1 );
+					Vertex3D i1 = calculateIntersectionVertex( v2, d2, v3, d3 );
+					Vertex3D i2 = calculateIntersectionVertex( v2, d2, v1, d1 );
 
 					if ( topFace != null )
 					{
@@ -1112,8 +863,8 @@ public class Object3DSlicer
 					// ----i1--i2---> intersection
 					//   v2      v3   below
 					//
-					final Vertex3D i1 = calculateIntersectionVertex( v1, d1, v2, d2 );
-					final Vertex3D i2 = calculateIntersectionVertex( v1, d1, v3, d3 );
+					Vertex3D i1 = calculateIntersectionVertex( v1, d1, v2, d2 );
+					Vertex3D i2 = calculateIntersectionVertex( v1, d1, v3, d3 );
 
 					if ( topFace != null )
 					{
@@ -1143,17 +894,17 @@ public class Object3DSlicer
 	 * @param targetFace      Target face.
 	 * @param objectVertexMap Maps source object vertex coordinate indices
 	 */
-	private void addQuad( final Object3D object, final Vertex3D v1, final Vertex3D v2, final Vertex3D v3, final Vertex3D v4, final Object3D targetObject, final Face3DBuilder targetFace, final IntArray objectVertexMap )
+	private void addQuad( Object3D object, Vertex3D v1, Vertex3D v2, Vertex3D v3, Vertex3D v4, Object3D targetObject, Face3DBuilder targetFace, IntArray objectVertexMap )
 	{
-		final int objectVertexIndex1 = ( v1.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v1.point ) : copyObjectVertex( object, v1.vertexCoordinateIndex, targetObject, objectVertexMap );
-		final int objectVertexIndex2 = ( v2.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v2.point ) : copyObjectVertex( object, v2.vertexCoordinateIndex, targetObject, objectVertexMap );
-		final int objectVertexIndex3 = ( v3.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v3.point ) : copyObjectVertex( object, v3.vertexCoordinateIndex, targetObject, objectVertexMap );
-		final int objectVertexIndex4 = ( v4.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v4.point ) : copyObjectVertex( object, v4.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex1 = ( v1.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v1.point ) : copyObjectVertex( object, v1.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex2 = ( v2.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v2.point ) : copyObjectVertex( object, v2.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex3 = ( v3.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v3.point ) : copyObjectVertex( object, v3.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex4 = ( v4.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v4.point ) : copyObjectVertex( object, v4.vertexCoordinateIndex, targetObject, objectVertexMap );
 
-		final int vi1 = targetFace.getVertexIndex( v1.point, objectVertexIndex1, v1.colorMapU, v1.colorMapV );
-		final int vi2 = targetFace.getVertexIndex( v2.point, objectVertexIndex2, v2.colorMapU, v2.colorMapV );
-		final int vi3 = targetFace.getVertexIndex( v3.point, objectVertexIndex3, v3.colorMapU, v3.colorMapV );
-		final int vi4 = targetFace.getVertexIndex( v4.point, objectVertexIndex4, v4.colorMapU, v4.colorMapV );
+		int vi1 = targetFace.getVertexIndex( v1.point, objectVertexIndex1, v1.colorMapU, v1.colorMapV );
+		int vi2 = targetFace.getVertexIndex( v2.point, objectVertexIndex2, v2.colorMapU, v2.colorMapV );
+		int vi3 = targetFace.getVertexIndex( v3.point, objectVertexIndex3, v3.colorMapU, v3.colorMapV );
+		int vi4 = targetFace.getVertexIndex( v4.point, objectVertexIndex4, v4.colorMapU, v4.colorMapV );
 
 		targetFace.addQuad( vi1, vi2, vi3, vi4 );
 	}
@@ -1169,15 +920,15 @@ public class Object3DSlicer
 	 * @param targetFace      Target face.
 	 * @param objectVertexMap Maps source object vertex coordinate indices
 	 */
-	private void addTriangle( final Object3D object, final Vertex3D v1, final Vertex3D v2, final Vertex3D v3, final Object3D targetObject, final Face3DBuilder targetFace, final IntArray objectVertexMap )
+	private void addTriangle( Object3D object, Vertex3D v1, Vertex3D v2, Vertex3D v3, Object3D targetObject, Face3DBuilder targetFace, IntArray objectVertexMap )
 	{
-		final int objectVertexIndex1 = ( v1.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v1.point ) : copyObjectVertex( object, v1.vertexCoordinateIndex, targetObject, objectVertexMap );
-		final int objectVertexIndex2 = ( v2.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v2.point ) : copyObjectVertex( object, v2.vertexCoordinateIndex, targetObject, objectVertexMap );
-		final int objectVertexIndex3 = ( v3.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v3.point ) : copyObjectVertex( object, v3.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex1 = ( v1.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v1.point ) : copyObjectVertex( object, v1.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex2 = ( v2.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v2.point ) : copyObjectVertex( object, v2.vertexCoordinateIndex, targetObject, objectVertexMap );
+		int objectVertexIndex3 = ( v3.vertexCoordinateIndex < 0 ) ? getVertexIndex( targetObject, v3.point ) : copyObjectVertex( object, v3.vertexCoordinateIndex, targetObject, objectVertexMap );
 
-		final int vi1 = targetFace.getVertexIndex( v1.point, objectVertexIndex1, v1.colorMapU, v1.colorMapV );
-		final int vi2 = targetFace.getVertexIndex( v2.point, objectVertexIndex2, v2.colorMapU, v2.colorMapV );
-		final int vi3 = targetFace.getVertexIndex( v3.point, objectVertexIndex3, v3.colorMapU, v3.colorMapV );
+		int vi1 = targetFace.getVertexIndex( v1.point, objectVertexIndex1, v1.colorMapU, v1.colorMapV );
+		int vi2 = targetFace.getVertexIndex( v2.point, objectVertexIndex2, v2.colorMapU, v2.colorMapV );
+		int vi3 = targetFace.getVertexIndex( v3.point, objectVertexIndex3, v3.colorMapU, v3.colorMapV );
 
 		targetFace.addTriangle( vi1, vi2, vi3 );
 	}
@@ -1189,24 +940,23 @@ public class Object3DSlicer
 	 * @param face    Face being sliced.
 	 * @param outline Outline to slice.
 	 */
-	private void processOutline( final Object3D object, final Face3D face, final int[] outline )
+	private void processOutline( Object3D object, Face3D face, int[] outline )
 	{
-		final DoubleArray objectVertexDistances = _objectVertexDistances;
-		final Object3D topObject = _topObject;
-		final Object3D bottomObject = _bottomObject;
-		final IntArray topObjectVertexMap = ( topObject != null ) ? _topObjectVertexMap : null;
-		final IntArray bottomObjectVertexMap = ( bottomObject != null ) ? _bottomObjectVertexMap : null;
-		final Face3DBuilder topFace = ( topObject != null ) ? _topFace : null;
-		final Face3DBuilder bottomFace = ( bottomObject != null ) ? _bottomFace : null;
-		final IntArray topFaceVertexMap = ( topFace != null ) ? _topFaceVertexMap : null;
-		final IntArray bottomFaceVertexMap = ( bottomFace != null ) ? _bottomFaceVertexMap : null;
+		Object3D topObject = this.topObject;
+		Object3D bottomObject = this.bottomObject;
+		IntArray topObjectVertexMap = ( topObject != null ) ? this.topObjectVertexMap : null;
+		IntArray bottomObjectVertexMap = ( bottomObject != null ) ? this.bottomObjectVertexMap : null;
+		Face3DBuilder topFace = ( topObject != null ) ? this.topFace : null;
+		Face3DBuilder bottomFace = ( bottomObject != null ) ? this.bottomFace : null;
+		IntArray topFaceVertexMap = ( topFace != null ) ? this.topFaceVertexMap : null;
+		IntArray bottomFaceVertexMap = ( bottomFace != null ) ? this.bottomFaceVertexMap : null;
 
 		boolean bottom = false;
 		boolean top = false;
 
-		for ( final int vertex : outline )
+		for ( int vertex : outline )
 		{
-			final double d = objectVertexDistances.get( face.getVertex( vertex ).vertexCoordinateIndex );
+			double d = objectVertexDistances.get( face.getVertex( vertex ).vertexCoordinateIndex );
 			if ( d < 0.0 )
 			{
 				bottom = true;
@@ -1219,31 +969,31 @@ public class Object3DSlicer
 
 		if ( top && bottom )
 		{
-			final int outlineLength = outline.length;
+			int outlineLength = outline.length;
 
-			IntArray newTopOutline = _newTopOutline;
+			IntArray newTopOutline = this.newTopOutline;
 			if ( newTopOutline == null )
 			{
 				newTopOutline = new IntArray( outlineLength );
-				_newTopOutline = newTopOutline;
+				this.newTopOutline = newTopOutline;
 			}
 			else
 			{
 				newTopOutline.clear();
 			}
 
-			IntArray newBottomOutline = _newBottomOutline;
+			IntArray newBottomOutline = this.newBottomOutline;
 			if ( newBottomOutline == null )
 			{
 				newBottomOutline = new IntArray( outlineLength );
-				_newBottomOutline = newBottomOutline;
+				this.newBottomOutline = newBottomOutline;
 			}
 			else
 			{
 				newBottomOutline.clear();
 			}
 
-			final boolean closed = outline[ outlineLength - 1 ] == outline[ 0 ];
+			boolean closed = outline[ outlineLength - 1 ] == outline[ 0 ];
 			if ( closed )
 			{
 				/*
@@ -1258,11 +1008,11 @@ public class Object3DSlicer
 				/*
 				 * Initialize linked lists and intersection containers.
 				 */
-				IntArray topNext = _topOutlineNext;
+				IntArray topNext = topOutlineNext;
 				if ( topNext == null )
 				{
 					topNext = new IntArray( outlineLength * 2 );
-					_topOutlineNext = topNext;
+					topOutlineNext = topNext;
 				}
 				else
 				{
@@ -1270,11 +1020,11 @@ public class Object3DSlicer
 				}
 				topNext.setSize( outlineLength, -1 );
 
-				IntArray bottomNext = _bottomOutlineNext;
+				IntArray bottomNext = bottomOutlineNext;
 				if ( bottomNext == null )
 				{
 					bottomNext = new IntArray( outlineLength * 2 );
-					_bottomOutlineNext = bottomNext;
+					bottomOutlineNext = bottomNext;
 				}
 				else
 				{
@@ -1282,24 +1032,24 @@ public class Object3DSlicer
 				}
 				bottomNext.setSize( outlineLength, -1 );
 
-				final Vector3D intersectionDirection = Vector3D.cross( face.getNormal(), _cuttingPlane.getNormal() );
+				Vector3D intersectionDirection = Vector3D.cross( face.getNormal(), cuttingPlane.getNormal() );
 
-				List<Vector3D> intersectionPoints = _outlineIntersections;
+				List<Vector3D> intersectionPoints = outlineIntersections;
 				if ( intersectionPoints == null )
 				{
 					intersectionPoints = new ArrayList<>( outlineLength );
-					_outlineIntersections = intersectionPoints;
+					outlineIntersections = intersectionPoints;
 				}
 				else
 				{
 					intersectionPoints.clear();
 				}
 
-				DoubleArray intersectionPositions = _outlineIntersectionPositions;
+				DoubleArray intersectionPositions = outlineIntersectionPositions;
 				if ( intersectionPositions == null )
 				{
 					intersectionPositions = new DoubleArray( outlineLength );
-					_outlineIntersectionPositions = intersectionPositions;
+					outlineIntersectionPositions = intersectionPositions;
 				}
 				else
 				{
@@ -1326,13 +1076,13 @@ public class Object3DSlicer
 
 				for ( int nextIndex = 1; nextIndex < outlineLength; nextIndex++ )
 				{
-					final Vertex3D nextVertex = face.getVertex( outline[ nextIndex ] );
-					final double nextDistance = objectVertexDistances.get( nextVertex.vertexCoordinateIndex );
-					final boolean nextSide = ( nextDistance < 0.0 );
+					Vertex3D nextVertex = face.getVertex( outline[ nextIndex ] );
+					double nextDistance = objectVertexDistances.get( nextVertex.vertexCoordinateIndex );
+					boolean nextSide = ( nextDistance < 0.0 );
 
 					if ( curBottom != nextSide ) // intersection found
 					{
-						final Vector3D intersectionPoint = calculateIntersectionPoint( curVertex.point, curDistance, nextVertex.point, nextDistance );
+						Vector3D intersectionPoint = calculateIntersectionPoint( curVertex.point, curDistance, nextVertex.point, nextDistance );
 						intersectionPoints.add( intersectionPoint );
 						intersectionPositions.add( Vector3D.dot( intersectionDirection, intersectionPoint ) );
 
@@ -1344,7 +1094,6 @@ public class Object3DSlicer
 						}
 						else // going from bottom to top
 						{
-
 							bottomNext.set( curIndex, topNext.size() );
 							topNext.add( nextIndex );
 							bottomNext.add( -1 );
@@ -1388,7 +1137,7 @@ public class Object3DSlicer
 					{
 						if ( ( index != intervalIndex1 ) && ( ( topNext.get( index ) < 0 ) || ( bottomNext.get( index ) < 0 ) ) )
 						{
-							final double position = intersectionPositions.get( index - outlineLength );
+							double position = intersectionPositions.get( index - outlineLength );
 							if ( ( position >= intervalPosition1 ) && ( position < intervalPosition2 ) )
 							{
 								intervalIndex2 = index;
@@ -1443,7 +1192,7 @@ public class Object3DSlicer
 								}
 								else // add intersection vertex
 								{
-									final Vector3D point = intersectionPoints.get( index - outlineLength );
+									Vector3D point = intersectionPoints.get( index - outlineLength );
 									newTopOutline.add( topFace.getVertexIndex( point, getVertexIndex( topObject, point ), 0.0f, 0.0f ) );
 								}
 							}
@@ -1468,7 +1217,7 @@ public class Object3DSlicer
 								}
 								else // add intersection vertex
 								{
-									final Vector3D point = intersectionPoints.get( index - outlineLength );
+									Vector3D point = intersectionPoints.get( index - outlineLength );
 									newBottomOutline.add( bottomFace.getVertexIndex( point, getVertexIndex( bottomObject, point ), 0.0f, 0.0f ) );
 								}
 							}
@@ -1492,16 +1241,16 @@ public class Object3DSlicer
 				double prevDist = 0.0;
 				boolean prevTop = false;
 
-				for ( final int vertexIndex : outline )
+				for ( int vertexIndex : outline )
 				{
-					final Vertex3D curVertex = face.getVertex( vertexIndex );
-					final Vector3D curPoint = curVertex.point;
-					final double curDist = objectVertexDistances.get( curVertex.vertexCoordinateIndex );
-					final boolean curTop = ( curDist >= 0.0 );
+					Vertex3D curVertex = face.getVertex( vertexIndex );
+					Vector3D curPoint = curVertex.point;
+					double curDist = objectVertexDistances.get( curVertex.vertexCoordinateIndex );
+					boolean curTop = ( curDist >= 0.0 );
 
 					if ( ( prevPoint != null ) && ( curTop != prevTop ) ) // intersecting segment
 					{
-						final Vector3D intersectionPoint = calculateIntersectionPoint( prevPoint, prevDist, curPoint, curDist );
+						Vector3D intersectionPoint = calculateIntersectionPoint( prevPoint, prevDist, curPoint, curDist );
 
 						if ( curTop ) // going from bottom to top
 						{
@@ -1531,7 +1280,6 @@ public class Object3DSlicer
 								newBottomOutline.add( bottomFace.getVertexIndex( intersectionPoint, getVertexIndex( bottomObject, intersectionPoint ), 0.0f, 0.0f ) );
 							}
 						}
-
 					}
 
 					// add current vertex to bottom or top outline
@@ -1550,7 +1298,6 @@ public class Object3DSlicer
 							newBottomOutline.add( copyFaceVertex( object, face, vertexIndex, bottomObject, bottomFace, bottomObjectVertexMap, bottomFaceVertexMap ) );
 						}
 					}
-
 
 					prevPoint = curPoint;
 					prevDist = curDist;
@@ -1600,14 +1347,14 @@ public class Object3DSlicer
 	 * @param targetFaceGroup Group to add copied face to.
 	 * @param objectVertexMap Maps source object vertex coordinate indices
 	 */
-	private void copyFace( final Object3D object, final Face3D face, final Object3D targetObject, final FaceGroup targetFaceGroup, final IntArray objectVertexMap )
+	private void copyFace( Object3D object, Face3D face, Object3D targetObject, FaceGroup targetFaceGroup, IntArray objectVertexMap )
 	{
-		final int vertexCount = face.getVertexCount();
+		int vertexCount = face.getVertexCount();
 
-		final List<Vertex3D> vertices = new ArrayList<>( vertexCount );
+		List<Vertex3D> vertices = new ArrayList<>( vertexCount );
 		for ( int i = 0; i < vertexCount; i++ )
 		{
-			final Vertex3D vertex = face.getVertex( i );
+			Vertex3D vertex = face.getVertex( i );
 			vertices.add( new Vertex3D( vertex.point, vertex.getNormal(), copyObjectVertex( object, vertex.vertexCoordinateIndex, targetObject, objectVertexMap ), vertex.colorMapU, vertex.colorMapV ) );
 		}
 
@@ -1628,9 +1375,9 @@ public class Object3DSlicer
 	 * @param faceVertexMap   Maps vertex indices from{@code #face} to {@code
 	 *                        targetFace}.
 	 */
-	private void copyPrimitive( final Object3D object, final Face3D face, final TessellationPrimitive primitive, final IntArray objectVertexMap, final Object3D targetObject, final Face3DBuilder targetFace, final IntArray faceVertexMap )
+	private void copyPrimitive( Object3D object, Face3D face, TessellationPrimitive primitive, IntArray objectVertexMap, Object3D targetObject, Face3DBuilder targetFace, IntArray faceVertexMap )
 	{
-		final int[] vertices = copyFaceVertices( object, face, primitive.getVertices(), objectVertexMap, targetObject, targetFace, faceVertexMap );
+		int[] vertices = copyFaceVertices( object, face, primitive.getVertices(), objectVertexMap, targetObject, targetFace, faceVertexMap );
 
 		if ( primitive instanceof QuadList )
 		{
@@ -1678,9 +1425,9 @@ public class Object3DSlicer
 	 *
 	 * @return Indices of copied face vertices in {@code targetFace}.
 	 */
-	private int[] copyFaceVertices( final Object3D object, final Face3D face, final int[] vertices, final IntArray objectVertexMap, final Object3D targetObject, final Face3DBuilder targetFace, final IntArray faceVertexMap )
+	private int[] copyFaceVertices( Object3D object, Face3D face, int[] vertices, IntArray objectVertexMap, Object3D targetObject, Face3DBuilder targetFace, IntArray faceVertexMap )
 	{
-		final int[] result = new int[ vertices.length ];
+		int[] result = new int[ vertices.length ];
 
 		for ( int i = 0; i < vertices.length; i++ )
 		{
@@ -1710,7 +1457,7 @@ public class Object3DSlicer
 	 *
 	 * @return Index of copied face vertex in {@code targetFace}.
 	 */
-	private int copyFaceVertex( final Object3D object, final Face3D face, final int faceVertexIndex, final Object3D targetObject, final Face3DBuilder targetFace, final IntArray objectVertexMap, final IntArray faceVertexMap )
+	private int copyFaceVertex( Object3D object, Face3D face, int faceVertexIndex, Object3D targetObject, Face3DBuilder targetFace, IntArray objectVertexMap, IntArray faceVertexMap )
 	{
 		int result;
 
@@ -1719,8 +1466,8 @@ public class Object3DSlicer
 			result = faceVertexMap.get( faceVertexIndex );
 			if ( result < 0 )
 			{
-				final Vertex3D vertex = face.getVertex( faceVertexIndex );
-				final int objectVertexIndex = copyObjectVertex( object, vertex.vertexCoordinateIndex, targetObject, objectVertexMap );
+				Vertex3D vertex = face.getVertex( faceVertexIndex );
+				int objectVertexIndex = copyObjectVertex( object, vertex.vertexCoordinateIndex, targetObject, objectVertexMap );
 				result = targetFace.getVertexIndex( vertex.point, objectVertexIndex, vertex.colorMapU, vertex.colorMapV );
 
 				faceVertexMap.set( faceVertexIndex, result );
@@ -1728,8 +1475,8 @@ public class Object3DSlicer
 		}
 		else
 		{
-			final Vertex3D vertex = face.getVertex( faceVertexIndex );
-			final int objectVertexIndex = copyObjectVertex( object, vertex.vertexCoordinateIndex, targetObject, objectVertexMap );
+			Vertex3D vertex = face.getVertex( faceVertexIndex );
+			int objectVertexIndex = copyObjectVertex( object, vertex.vertexCoordinateIndex, targetObject, objectVertexMap );
 			result = targetFace.getVertexIndex( vertex.point, objectVertexIndex, vertex.colorMapU, vertex.colorMapV );
 
 			faceVertexMap.ensureCapacity( face.getVertexCount() );
@@ -1751,7 +1498,7 @@ public class Object3DSlicer
 	 *
 	 * @return Index of copied face vertex in {@code targetFace}.
 	 */
-	private int copyObjectVertex( final Object3D object, final int vertexIndex, final Object3D targetObject, final IntArray objectVertexMap )
+	private int copyObjectVertex( Object3D object, int vertexIndex, Object3D targetObject, IntArray objectVertexMap )
 	{
 		int result;
 
@@ -1768,7 +1515,7 @@ public class Object3DSlicer
 		{
 			result = getVertexIndex( targetObject, object.getVertex( vertexIndex ) );
 
-			final int vertexCount = object.getVertexCount();
+			int vertexCount = object.getVertexCount();
 			if ( vertexIndex < vertexCount )
 			{
 				objectVertexMap.ensureCapacity( vertexCount );
@@ -1787,7 +1534,7 @@ public class Object3DSlicer
 	 */
 	private Object3D createObject3D()
 	{
-		return _removeDuplicateVertices ? new Object3D() : new Object3D( new ArrayList<>() );
+		return removeDuplicateVertices ? new Object3D() : new Object3D( new ArrayList<>() );
 	}
 
 	/**
@@ -1800,9 +1547,9 @@ public class Object3DSlicer
 	 *
 	 * @see Object3D#getVertexIndex
 	 */
-	private int getVertexIndex( final Object3D object, final Vector3D point )
+	private int getVertexIndex( Object3D object, Vector3D point )
 	{
-		return _removeDuplicateVertices ? object.getVertexIndex( point ) : object.addVertex( point );
+		return removeDuplicateVertices ? object.getVertexIndex( point ) : object.addVertex( point );
 	}
 
 	/**
@@ -1817,15 +1564,15 @@ public class Object3DSlicer
 	 *
 	 * @return Intersection point on cutting plane.
 	 */
-	private Vector3D calculateIntersectionPoint( final Vector3D p1, final double d1, final Vector3D p2, final double d2 )
+	private Vector3D calculateIntersectionPoint( Vector3D p1, double d1, Vector3D p2, double d2 )
 	{
-		final double total = d2 - d1;
-		final double r1 = d2 / total;
-		final double r2 = -d1 / total;
+		double total = d2 - d1;
+		double r1 = d2 / total;
+		double r2 = -d1 / total;
 
-		final double x = r1 * p1.x + r2 * p2.x;
-		final double y = r1 * p1.y + r2 * p2.y;
-		final double z = r1 * p1.z + r2 * p2.z;
+		double x = r1 * p1.x + r2 * p2.x;
+		double y = r1 * p1.y + r2 * p2.y;
+		double z = r1 * p1.z + r2 * p2.z;
 
 		return new Vector3D( x, y, z );
 	}
@@ -1842,21 +1589,21 @@ public class Object3DSlicer
 	 *
 	 * @return Vertex on cutting plane with interpolated properties.
 	 */
-	private Vertex3D calculateIntersectionVertex( final Vertex3D v1, final double d1, final Vertex3D v2, final double d2 )
+	private Vertex3D calculateIntersectionVertex( Vertex3D v1, double d1, Vertex3D v2, double d2 )
 	{
-		final double total = d2 - d1;
-		final double r1 = d2 / total;
-		final double r2 = -d1 / total;
+		double total = d2 - d1;
+		double r1 = d2 / total;
+		double r2 = -d1 / total;
 
-		final Vector3D p1 = v1.point;
-		final Vector3D p2 = v2.point;
+		Vector3D p1 = v1.point;
+		Vector3D p2 = v2.point;
 
-		final double x = r1 * p1.x + r2 * p2.x;
-		final double y = r1 * p1.y + r2 * p2.y;
-		final double z = r1 * p1.z + r2 * p2.z;
+		double x = r1 * p1.x + r2 * p2.x;
+		double y = r1 * p1.y + r2 * p2.y;
+		double z = r1 * p1.z + r2 * p2.z;
 
-		final float u = (float)( r1 * v1.colorMapU + r2 * v2.colorMapU );
-		final float v = (float)( r1 * v1.colorMapV + r2 * v2.colorMapV );
+		float u = (float)( r1 * v1.colorMapU + r2 * v2.colorMapU );
+		float v = (float)( r1 * v1.colorMapV + r2 * v2.colorMapV );
 
 		return new Vertex3D( new Vector3D( x, y, z ), -1, u, v );
 	}
@@ -1868,13 +1615,13 @@ public class Object3DSlicer
 	 * @param v1 First point of edge.
 	 * @param v2 Second point of edge.
 	 */
-	private void addIntersectionEdge( final Vector3D v1, final Vector3D v2 )
+	private void addIntersectionEdge( Vector3D v1, Vector3D v2 )
 	{
 		//noinspection OverlyComplexBooleanExpression
-		if ( ( _sliceEnabled || ( _topEnabled && _topCapped ) || ( _bottomEnabled && _bottomCapped ) ) && !v1.equals( v2 ) )
+		if ( ( sliceEnabled || ( topEnabled && topCapped ) || ( bottomEnabled && bottomCapped ) ) && !v1.equals( v2 ) )
 		{
-			final IntersectionNode node1 = addIntersectionNode( v1 );
-			final IntersectionNode node2 = addIntersectionNode( v2 );
+			IntersectionNode node1 = addIntersectionNode( v1 );
+			IntersectionNode node2 = addIntersectionNode( v2 );
 			if ( node1 != node2 )
 			{
 				node1.connectTo( node2 );
@@ -1889,14 +1636,14 @@ public class Object3DSlicer
 	 *
 	 * @return Node in plane intersection graph.
 	 */
-	private IntersectionNode addIntersectionNode( final Vector3D point )
+	private IntersectionNode addIntersectionNode( Vector3D point )
 	{
-		final Matrix3D object2plane = _object2plane;
-		final Vector2D planePoint = new Vector2D( object2plane.transformX( point ), object2plane.transformY( point ) );
-		final int sliceVertexIndex = _sliceVertices.indexOfOrAdd( planePoint );
+		Matrix3D object2plane = this.object2plane;
+		var planePoint = new Vector2D( object2plane.transformX( point ), object2plane.transformY( point ) );
+		int sliceVertexIndex = sliceVertices.indexOfOrAdd( planePoint );
 
-		final Map<Integer, IntersectionNode> graph = _sliceIntersectionGraph;
-		final Integer key = sliceVertexIndex;
+		Map<Integer, IntersectionNode> graph = sliceIntersectionGraph;
+		Integer key = sliceVertexIndex;
 		IntersectionNode result = graph.get( key );
 		if ( result == null )
 		{
@@ -1912,22 +1659,22 @@ public class Object3DSlicer
 	 */
 	private void buildCaps()
 	{
-		final Map<Integer, IntersectionNode> intersectionGraph = _sliceIntersectionGraph;
-		if ( !intersectionGraph.isEmpty() && ( _sliceEnabled || _topCapped || _bottomCapped ) )
+		Map<Integer, IntersectionNode> intersectionGraph = sliceIntersectionGraph;
+		if ( !intersectionGraph.isEmpty() && ( sliceEnabled || topCapped || bottomCapped ) )
 		{
-			final Collection<IntersectionNode> nodes = new ArrayList<>( intersectionGraph.values() );
+			Collection<IntersectionNode> nodes = new ArrayList<>( intersectionGraph.values() );
 
 			/*
 			 * Build mesh from connected nodes and build caps from this mesh.
 			 */
 			if ( !nodes.isEmpty() )
 			{
-				final List<IntersectionNode> path = new ArrayList<>();
-				final Mesh mesh = new Mesh( Mesh.WindingRule.NONZERO );
+				List<IntersectionNode> path = new ArrayList<>();
+				var mesh = new Mesh( Mesh.WindingRule.NONZERO );
 
-				for ( final IntersectionNode node : nodes )
+				for ( IntersectionNode node : nodes )
 				{
-					if ( !node._visited )
+					if ( !node.visited )
 					{
 						addCapContours( mesh, path, node );
 					}
@@ -1945,45 +1692,45 @@ public class Object3DSlicer
 	 *
 	 * @param intersectionMesh Mesh with intersection slice.
 	 */
-	private void buildCapFaces( final Mesh intersectionMesh )
+	private void buildCapFaces( Mesh intersectionMesh )
 	{
-		final HashList<Vector2D> planeVertices = _sliceVertices;
-		final Tessellator tessellator = new Tessellator( planeVertices, intersectionMesh );
+		HashList<Vector2D> planeVertices = this.sliceVertices;
+		var tessellator = new Tessellator( planeVertices, intersectionMesh );
 
-		final List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
+		List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
 		if ( !ccwPrimitives.isEmpty() )
 		{
-			final List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
-			final Tessellation ccwTessellation = new Tessellation( tessellator.getCounterClockwiseOutlines(), ccwPrimitives );
-			final Tessellation cwTessellation = new Tessellation( tessellator.getClockwiseOutlines(), cwPrimitives );
+			List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
+			var ccwTessellation = new Tessellation( tessellator.getCounterClockwiseOutlines(), ccwPrimitives );
+			var cwTessellation = new Tessellation( tessellator.getClockwiseOutlines(), cwPrimitives );
 
-			final Vector3D planeNormal = _cuttingPlane.getNormal();
-			final Vector3D inversePlaneNormal = planeNormal.inverse();
+			Vector3D planeNormal = cuttingPlane.getNormal();
+			Vector3D inversePlaneNormal = planeNormal.inverse();
 
-			final Object3D sliceObject = _sliceEnabled ? _sliceObject : null;
-			final boolean sliceEnabled = ( sliceObject != null );
-			final Appearance sliceAppearance = _sliceAppearance;
-			final UVMap sliceUVMap = _sliceUVMap;
-			final UVGenerator sliceUvGenerator = sliceEnabled ? UVGenerator.getColorMapInstance( sliceAppearance, sliceUVMap, planeNormal, false ) : null;
-			final List<Vertex3D> sliceVertices = sliceEnabled ? new ArrayList<>( planeVertices.size() ) : null;
+			Object3D sliceObject = this.sliceEnabled ? this.sliceObject : null;
+			boolean sliceEnabled = ( sliceObject != null );
+			Appearance sliceAppearance = this.sliceAppearance;
+			UVMap sliceUVMap = this.sliceUVMap;
+			UVGenerator sliceUvGenerator = sliceEnabled ? UVGenerator.getColorMapInstance( sliceAppearance, sliceUVMap, planeNormal, false ) : null;
+			List<Vertex3D> sliceVertices = sliceEnabled ? new ArrayList<>( planeVertices.size() ) : null;
 
-			final Object3D topObject = _topCapped ? _topObject : null;
-			final boolean topCapEnabled = ( topObject != null );
-			final Appearance topAppearance = topCapEnabled ? ( _topAppearance != null ) ? _topAppearance : sliceAppearance : null;
-			final UVGenerator topUvGenerator = topCapEnabled ? UVGenerator.getColorMapInstance( topAppearance, sliceUVMap, inversePlaneNormal, false ) : null;
-			final List<Vertex3D> topVertices = topCapEnabled ? new ArrayList<>( planeVertices.size() ) : null;
+			Object3D topObject = topCapped ? this.topObject : null;
+			boolean topCapEnabled = ( topObject != null );
+			Appearance topAppearance = topCapEnabled ? ( this.topAppearance != null ) ? this.topAppearance : sliceAppearance : null;
+			UVGenerator topUvGenerator = topCapEnabled ? UVGenerator.getColorMapInstance( topAppearance, sliceUVMap, inversePlaneNormal, false ) : null;
+			List<Vertex3D> topVertices = topCapEnabled ? new ArrayList<>( planeVertices.size() ) : null;
 
-			final Object3D bottomObject = _bottomCapped ? _bottomObject : null;
-			final boolean bottomCapEnabled = ( bottomObject != null );
-			final Appearance bottomAppearance = bottomCapEnabled ? ( _bottomAppearance != null ) ? _bottomAppearance : sliceAppearance : null;
-			final UVGenerator bottomUvGenerator = bottomCapEnabled ? UVGenerator.getColorMapInstance( bottomAppearance, sliceUVMap, planeNormal, false ) : null;
-			final List<Vertex3D> bottomVertices = bottomCapEnabled ? new ArrayList<>( planeVertices.size() ) : null;
+			Object3D bottomObject = bottomCapped ? this.bottomObject : null;
+			boolean bottomCapEnabled = ( bottomObject != null );
+			Appearance bottomAppearance = bottomCapEnabled ? ( this.bottomAppearance != null ) ? this.bottomAppearance : sliceAppearance : null;
+			UVGenerator bottomUvGenerator = bottomCapEnabled ? UVGenerator.getColorMapInstance( bottomAppearance, sliceUVMap, planeNormal, false ) : null;
+			List<Vertex3D> bottomVertices = bottomCapEnabled ? new ArrayList<>( planeVertices.size() ) : null;
 
-			final Matrix3D plane2object = _plane2object;
+			Matrix3D plane2object = this.plane2object;
 
-			for ( final Vector2D planePoint : planeVertices )
+			for ( Vector2D planePoint : planeVertices )
 			{
-				final Vector3D point = plane2object.transform( planePoint.getX(), planePoint.getY(), 0.0 );
+				Vector3D point = plane2object.transform( planePoint.getX(), planePoint.getY(), 0.0 );
 
 				if ( sliceEnabled )
 				{
@@ -2030,18 +1777,18 @@ public class Object3DSlicer
 	 * @param path Walked path sofar.
 	 * @param node Node to walk.
 	 */
-	private void addCapContours( final Mesh mesh, final List<IntersectionNode> path, final IntersectionNode node )
+	private void addCapContours( Mesh mesh, List<IntersectionNode> path, IntersectionNode node )
 	{
-		final int pathLength = path.size();
+		int pathLength = path.size();
 		path.add( node );
-		node._visited = true;
+		node.visited = true;
 
-		final IntersectionNode previousNode = ( pathLength > 0 ) ? path.get( pathLength - 1 ) : null;
-		for ( final IntersectionNode nextNode : node._connectedTo )
+		IntersectionNode previousNode = ( pathLength > 0 ) ? path.get( pathLength - 1 ) : null;
+		for ( IntersectionNode nextNode : node.connectedTo )
 		{
 			if ( ( nextNode != node ) && ( nextNode != previousNode ) )
 			{
-				final int cycleIndex = path.indexOf( nextNode );
+				int cycleIndex = path.indexOf( nextNode );
 				if ( cycleIndex < 0 )
 				{
 					// continue tree walk recursively
@@ -2069,13 +1816,13 @@ public class Object3DSlicer
 	 * @param start Index of first point in list (inclusive).
 	 * @param end   Index of last point in list (exclusive).
 	 */
-	private void addContour( final Mesh mesh, final List<IntersectionNode> path, final int start, final int end )
+	private void addContour( Mesh mesh, List<IntersectionNode> path, int start, int end )
 	{
 		mesh.beginContour();
 
 		for ( int i = start; i < end; i++ )
 		{
-			mesh.addVertex( path.get( i )._planePoint );
+			mesh.addVertex( path.get( i ).planePoint );
 		}
 
 		mesh.endContour();
@@ -2091,36 +1838,28 @@ public class Object3DSlicer
 		 * Object3DSlicer#buildCapFaces} to make sure we don't start at graph
 		 * walk at a node that was previously visited.
 		 */
-		private boolean _visited = false;
+		private boolean visited = false;
 
 		/**
 		 * 2D point on intersection plane (projected by {@link
-		 * Object3DSlicer#_object2plane}.
+		 * Object3DSlicer#object2plane}.
 		 */
-		private final Vector2D _planePoint;
+		private final Vector2D planePoint;
 
 		/**
-		 * Index of {@link #_planePoint} in {@link Object3DSlicer#_sliceVertices}.
+		 * Index of {@link #planePoint} in {@link Object3DSlicer#sliceVertices}.
 		 */
-		private final int _sliceVertexIndex;
+		private final int sliceVertexIndex;
 
 		/**
 		 * Set of nodes to which this node is connected.
 		 */
-		private final Set<IntersectionNode> _connectedTo = new HashSet<>();
+		private final Set<IntersectionNode> connectedTo = new HashSet<>();
 
-		/**
-		 * Construct node.
-		 *
-		 * @param planePoint       2D point on intersection plane (projected by
-		 *                         {@link Object3DSlicer#_object2plane}.
-		 * @param sliceVertexIndex Index of {@code planePoint} in {@link
-		 *                         Object3DSlicer#_sliceVertices}.
-		 */
-		IntersectionNode( final Vector2D planePoint, final int sliceVertexIndex )
+		IntersectionNode( Vector2D planePoint, int sliceVertexIndex )
 		{
-			_planePoint = planePoint;
-			_sliceVertexIndex = sliceVertexIndex;
+			this.planePoint = planePoint;
+			this.sliceVertexIndex = sliceVertexIndex;
 		}
 
 		/**
@@ -2128,27 +1867,27 @@ public class Object3DSlicer
 		 *
 		 * @param node Node to connect to this node.
 		 */
-		public void connectTo( final IntersectionNode node )
+		public void connectTo( IntersectionNode node )
 		{
-			_connectedTo.add( node );
+			connectedTo.add( node );
 		}
 
 		@Override
 		public int hashCode()
 		{
-			return _sliceVertexIndex;
+			return sliceVertexIndex;
 		}
 
 		@Override
-		public boolean equals( final Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
-			return ( obj == this ) || ( ( obj instanceof IntersectionNode ) && ( _sliceVertexIndex == ( (IntersectionNode)obj )._sliceVertexIndex ) );
+			return ( obj == this ) || ( ( obj instanceof IntersectionNode in ) && ( sliceVertexIndex == in.sliceVertexIndex ) );
 		}
 
 		@Override
 		public String toString()
 		{
-			return _sliceVertexIndex + ":" + _planePoint;
+			return sliceVertexIndex + ":" + planePoint;
 		}
 	}
 }

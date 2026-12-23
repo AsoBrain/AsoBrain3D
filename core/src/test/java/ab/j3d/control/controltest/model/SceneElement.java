@@ -49,14 +49,11 @@ public abstract class SceneElement
 	 * The PropertyChangeSupport to assist in registering the
 	 * {@link PropertyChangeListener}s.
 	 */
-	private final PropertyChangeSupport _pcs;
+	private final PropertyChangeSupport pcs;
 
-	/**
-	 * Constructs a new SceneElement.
-	 */
 	protected SceneElement()
 	{
-		_pcs = new PropertyChangeSupport( this );
+		pcs = new PropertyChangeSupport( this );
 	}
 
 	/**
@@ -74,9 +71,9 @@ public abstract class SceneElement
 	 * @param   p   property to listen for.
 	 * @param   l   {@link PropertyChangeListener} to add
 	 */
-	protected final void addPropertyChangeListener( final String p, final PropertyChangeListener l )
+	protected final void addPropertyChangeListener( String p, PropertyChangeListener l )
 	{
-		_pcs.addPropertyChangeListener( p, l );
+		pcs.addPropertyChangeListener( p, l );
 	}
 
 	/**
@@ -85,9 +82,9 @@ public abstract class SceneElement
 	 * @param p The property the listener was listening to
 	 * @param l The Listener to remove.
 	 */
-	protected final void removePropertyChangeListener( final String p, final PropertyChangeListener l )
+	protected final void removePropertyChangeListener( String p, PropertyChangeListener l )
 	{
-		_pcs.removePropertyChangeListener( p, l );
+		pcs.removePropertyChangeListener( p, l );
 	}
 
 	/**
@@ -101,6 +98,6 @@ public abstract class SceneElement
 	 */
 	protected final void elementChanged()
 	{
-		_pcs.firePropertyChange( ELEMENT_CHANGED, null, this );
+		pcs.firePropertyChange( ELEMENT_CHANGED, null, this );
 	}
 }

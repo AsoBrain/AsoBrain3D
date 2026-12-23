@@ -45,11 +45,11 @@ public class PerspectiveCheckBox
 	 * @param   locale  Preferred locale for internationalization.
 	 * @param   view    View to create action for.
 	 */
-	public PerspectiveCheckBox( final Locale locale, final View3D view )
+	public PerspectiveCheckBox( Locale locale, View3D view )
 	{
 		setOpaque( false );
 
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 		setText( bundle.getString( "togglePerspective" ) );
 
 		setModel( new ToggleButtonModel()
@@ -61,7 +61,7 @@ public class PerspectiveCheckBox
 			}
 
 			@Override
-			public void setSelected( final boolean value )
+			public void setSelected( boolean value )
 			{
 				super.setSelected( value );
 

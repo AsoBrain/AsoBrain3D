@@ -20,6 +20,8 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 
 import ab.j3d.*;
@@ -40,134 +42,135 @@ public class RenderedPolygon
 	/**
 	 * Object for which the polygon was defined.
 	 */
-	public Object3D _object;
+	public @Nullable Object3D object;
 
 	/**
 	 * Material applied to this face.
 	 *
 	 * @see     FaceGroup#getAppearance()
 	 */
-	public Appearance _appearance;
+	public @Nullable Appearance appearance;
 
 	/**
 	 * The total number of vertices in polygon.
 	 */
-	public final int _vertexCount;
+	public final int vertexCount;
 
 	/**
 	 * Array of projected X coordinates. The number of elements matches the
-	 * {@link #_vertexCount} field, and the {@link #xpoints} field must always
+	 * {@link #vertexCount} field, and the {@link #xpoints} field must always
 	 * remain the same as this field.
 	 */
-	public final int[] _projectedX;
+	public final int[] projectedX;
 
 	/**
 	 * Array of projected Y coordinates. The number of elements matches the
-	 * {@link #_vertexCount} field, and the {@link #xpoints} field must always
+	 * {@link #vertexCount} field, and the {@link #xpoints} field must always
 	 * remain the same as this field.
 	 */
-	public final int[] _projectedY;
+	public final int[] projectedY;
 
 	/**
 	 * Array with X coordinates of points in view space.
 	 */
-	public final double[] _viewX;
+	public final double[] viewX;
 
 	/**
 	 * Array with Y coordinates of points in view space.
 	 */
-	public final double[] _viewY;
+	public final double[] viewY;
 
 	/**
 	 * Array with Z coordinates of points in view space.
 	 */
-	public final double[] _viewZ;
+	public final double[] viewZ;
 
 	/**
 	 * Flag to indicate that the polygon is back facing.
 	 */
-	public boolean _backface;
+	@Getter
+	public boolean backface;
 
 	/**
 	 * X component of face's plane normal in view space.
 	 * <p />
 	 * Any point (x,y,z,) on the face's plane satifies the plane equation:
-	 * <pre>  (x,y,z) &#183; ({@link #_planeNormalX},{@link #_planeNormalY},{@link #_planeNormalZ}) = {@link #_planeConstant}</pre>
+	 * <pre>  (x,y,z) &#183; ({@link #planeNormalX},{@link #planeNormalY},{@link #planeNormalZ}) = {@link #planeConstant}</pre>
 	 */
-	public double _planeNormalX;
+	public double planeNormalX;
 
 	/**
 	 * Y component of face's plane normal in view space.
 	 * <p />
 	 * Any point (x,y,z,) on the face's plane satifies the plane equation:
-	 * <pre>  (x,y,z) &#183; ({@link #_planeNormalX},{@link #_planeNormalY},{@link #_planeNormalZ}) = {@link #_planeConstant}</pre>
+	 * <pre>  (x,y,z) &#183; ({@link #planeNormalX},{@link #planeNormalY},{@link #planeNormalZ}) = {@link #planeConstant}</pre>
 	 */
-	public double _planeNormalY;
+	public double planeNormalY;
 
 	/**
 	 * Z component of face's plane normal in view space.
 	 * <p />
 	 * Any point (x,y,z,) on the face's plane satifies the plane equation:
-	 * <pre>  (x,y,z) &#183; ({@link #_planeNormalX},{@link #_planeNormalY},{@link #_planeNormalZ}) = {@link #_planeConstant}</pre>
+	 * <pre>  (x,y,z) &#183; ({@link #planeNormalX},{@link #planeNormalY},{@link #planeNormalZ}) = {@link #planeConstant}</pre>
 	 */
-	public double _planeNormalZ;
+	public double planeNormalZ;
 
 	/**
 	 * Plane constant of face in view space.
 	 * <p />
 	 * Any point (x,y,z,) on the face's plane satifies the plane equation:
-	 * <pre>  (x,y,z) &#183; ({@link #_planeNormalX},{@link #_planeNormalY},{@link #_planeNormalZ}) = {@link #_planeConstant}</pre>
+	 * <pre>  (x,y,z) &#183; ({@link #planeNormalX},{@link #planeNormalY},{@link #planeNormalZ}) = {@link #planeConstant}</pre>
 	 */
-	public double _planeConstant;
+	public double planeConstant;
 
 	/**
 	* The smallest of all the x values of this polygon.
 	*/
-	public int _minImageX;
+	public int minImageX;
 
 	/**
 	* The largest of all the x values of this polygon.
 	*/
-	public int _maxImageX;
+	public int maxImageX;
 
 	/**
 	* The smallest of all the y values of this polygon.
 	*/
-	public int _minImageY;
+	public int minImageY;
 
 	/**
 	* The largest of all the y values of this polygon.
 	*/
-	public int _maxImageY;
+	public int maxImageY;
 
 	/**
 	 * The smallest of all the z values of this polygon.
 	 */
-	public double _minViewZ;
+	public double minViewZ;
 
 	/**
 	 * The largest of all the z values of this polygon.
 	 */
-	public double _maxViewZ;
+	public double maxViewZ;
 
 	/**
 	 * Debugging variable. Not for other uses. Should be removed once
 	 * {@link RenderQueue} works properly.
 	 */
-	public String _name = "";
+	public String name = "";
 
 	/**
 	 * Debugging variable. Not for other uses. Should be removed once
 	 * {@link RenderQueue} works properly.
 	 */
-	public String _text = "";
+	public String text = "";
 
 	/**
 	 * Construct polygon.
 	 *
 	 * @param   vertexCount     Desired number of vertices in polygon.
 	 */
-	RenderedPolygon( final int vertexCount )
+	RenderedPolygon( int vertexCount )
 	{
 		this( vertexCount, new int[ vertexCount ], new int[ vertexCount ] );
 	}
@@ -181,34 +184,34 @@ public class RenderedPolygon
 	 * @param   projectedX      Newly created array for projected X coordinates.
 	 * @param   projectedY      Newly created array for projected Y coordinates.
 	 */
-	private RenderedPolygon( final int vertexCount, final int[] projectedX, final int[] projectedY )
+	private RenderedPolygon( int vertexCount, int[] projectedX, int[] projectedY )
 	{
 		super( projectedX, projectedY, 0 );
 
-		_object              = null;
-		_vertexCount         = vertexCount;
+		object              = null;
+		this.vertexCount         = vertexCount;
 
-		_viewX = new double[ vertexCount ];
-		_viewY = new double[ vertexCount ];
-		_viewZ = new double[ vertexCount ];
+		viewX = new double[ vertexCount ];
+		viewY = new double[ vertexCount ];
+		viewZ = new double[ vertexCount ];
 
-		_projectedX = projectedX;
-		_projectedY = projectedY;
+		this.projectedX = projectedX;
+		this.projectedY = projectedY;
 
-		_planeNormalX  = 0.0;
-		_planeNormalY  = 0.0;
-		_planeNormalZ  = 1.0;
-		_planeConstant = 0.0;
-		_backface      = false;
+		planeNormalX  = 0.0;
+		planeNormalY  = 0.0;
+		planeNormalZ  = 1.0;
+		planeConstant = 0.0;
+		backface      = false;
 
-		_minImageX = 0;
-		_maxImageX = 0;
-		_minImageY = 0;
-		_maxImageY = 0;
-		_minViewZ = 0.0;
-		_maxViewZ = 0.0;
+		minImageX = 0;
+		maxImageX = 0;
+		minImageY = 0;
+		maxImageY = 0;
+		minViewZ = 0.0;
+		maxViewZ = 0.0;
 
-		_appearance = null;
+		appearance = null;
 
 		xpoints = projectedX;
 		ypoints = projectedY;
@@ -225,14 +228,9 @@ public class RenderedPolygon
 	 * @param   face            Face to initialize polygon with.
 	 * @param   vertexIndices   Convex face vertices.
 	 */
-	public void initialize( final Matrix3D object2view, final Projector projector, final Object3D object, final FaceGroup faceGroup, final Face3D face, final int[] vertexIndices )
+	public void initialize( Matrix3D object2view, @Nullable Projector projector, Object3D object, FaceGroup faceGroup, Face3D face, int[] vertexIndices )
 	{
-		final int      pointCount = _vertexCount;
-		final int[]    projectedX = _projectedX;
-		final int[]    projectedY = _projectedY;
-		final double[] viewX      = _viewX;
-		final double[] viewY      = _viewY;
-		final double[] viewZ      = _viewZ;
+		int      pointCount = vertexCount;
 
 		if ( ( xpoints != projectedX ) || ( ypoints != projectedY ) || ( npoints != pointCount ) )
 		{
@@ -251,16 +249,16 @@ public class RenderedPolygon
 		double minViewZ = Double.POSITIVE_INFINITY;
 		double maxViewZ = Double.NEGATIVE_INFINITY;
 
-		final int[] projectedPoint = new int[ 2 ];
+		int[] projectedPoint = new int[ 2 ];
 
 		for ( int vertexIndex = 0 ; vertexIndex < pointCount ; vertexIndex++ )
 		{
-			final Vertex3D vertex = face.getVertex( vertexIndices[ vertexIndex ] );
-			final Vector3D oPoint = vertex.point;
+			Vertex3D vertex = face.getVertex( vertexIndices[ vertexIndex ] );
+			Vector3D oPoint = vertex.point;
 
-			final double x = object2view.transformX( oPoint );
-			final double y = object2view.transformY( oPoint );
-			final double z = object2view.transformZ( oPoint );
+			double x = object2view.transformX( oPoint );
+			double y = object2view.transformY( oPoint );
+			double z = object2view.transformZ( oPoint );
 
 			viewX[ vertexIndex ] = x;
 			viewY[ vertexIndex ] = y;
@@ -272,8 +270,8 @@ public class RenderedPolygon
 			if ( projector != null )
 			{
 				projector.project( projectedPoint, 0, x, y, z );
-				final int projX = projectedPoint[ 0 ];
-				final int projY = projectedPoint[ 1 ];
+				int projX = projectedPoint[ 0 ];
+				int projY = projectedPoint[ 1 ];
 
 				projectedX[ vertexIndex ] = projX;
 				projectedY[ vertexIndex ] = projY;
@@ -285,26 +283,26 @@ public class RenderedPolygon
 			}
 		}
 
-		final Vector3D faceNormal = face.getNormal();
-		final double  planeNormalX  = object2view.rotateX( faceNormal );
-		final double  planeNormalY  = object2view.rotateY( faceNormal );
-		final double  planeNormalZ  = object2view.rotateZ( faceNormal );
-		final double  planeConstant = planeNormalX * viewX[ 0 ] + planeNormalY * viewY[ 0 ] + planeNormalZ * viewZ[ 0 ];
-		final boolean backface  =  ( ( ( projectedX[ 0 ] - projectedX[ 1 ] ) * ( projectedY[ 2 ] - projectedY[ 1 ] ) - ( projectedY[ 0 ] - projectedY[ 1 ] ) * ( projectedX[ 2 ] - projectedX[ 1 ] ) ) >= 0 );
+		Vector3D faceNormal = face.getNormal();
+		double  planeNormalX  = object2view.rotateX( faceNormal );
+		double  planeNormalY  = object2view.rotateY( faceNormal );
+		double  planeNormalZ  = object2view.rotateZ( faceNormal );
+		double  planeConstant = planeNormalX * viewX[ 0 ] + planeNormalY * viewY[ 0 ] + planeNormalZ * viewZ[ 0 ];
+		boolean backface  =  ( ( ( projectedX[ 0 ] - projectedX[ 1 ] ) * ( projectedY[ 2 ] - projectedY[ 1 ] ) - ( projectedY[ 0 ] - projectedY[ 1 ] ) * ( projectedX[ 2 ] - projectedX[ 1 ] ) ) >= 0 );
 
-		_object = object;
-		_planeNormalX = planeNormalX;
-		_planeNormalY = planeNormalY;
-		_planeNormalZ = planeNormalZ;
-		_planeConstant = planeConstant;
-		_backface = backface;
-		_minImageX = minImageX;
-		_maxImageX = maxImageX;
-		_minImageY = minImageY;
-		_maxImageY = maxImageY;
-		_minViewZ = minViewZ;
-		_maxViewZ = maxViewZ;
-		_appearance = faceGroup.getAppearance();
+		this.object = object;
+		this.planeNormalX = planeNormalX;
+		this.planeNormalY = planeNormalY;
+		this.planeNormalZ = planeNormalZ;
+		this.planeConstant = planeConstant;
+		this.backface = backface;
+		this.minImageX = minImageX;
+		this.maxImageX = maxImageX;
+		this.minImageY = minImageY;
+		this.maxImageY = maxImageY;
+		this.minViewZ = minViewZ;
+		this.maxViewZ = maxViewZ;
+		appearance = faceGroup.getAppearance();
 	}
 
 	/**
@@ -313,8 +311,8 @@ public class RenderedPolygon
 	void destroy()
 	{
 		invalidate();
-		_object   = null;
-		_appearance = null;
+		object   = null;
+		appearance = null;
 	}
 
 	/**
@@ -326,20 +324,9 @@ public class RenderedPolygon
 	 * @return  <code>true</code> if polygon is (possibly) in view volume;
 	 *          <code>false</code> if polygon is (surely) outside view volume.
 	 */
-	public boolean inViewVolume( final int imageWidth, final int imageHeight )
+	public boolean inViewVolume( int imageWidth, int imageHeight )
 	{
-		return ( _minImageX < imageWidth ) && ( _maxImageX >= 0 ) && ( _minImageY < imageHeight ) && ( _maxImageY >= 0 );
-	}
-
-	/**
-	 * Test if this is a back face.
-	 *
-	 * @return  <code>true</code> if this is a backface;
-	 *          <code>false</code> if this is not a (back)face.
-	 */
-	public boolean isBackface()
-	{
-		return _backface;
+		return ( minImageX < imageWidth ) && ( maxImageX >= 0 ) && ( minImageY < imageHeight ) && ( maxImageY >= 0 );
 	}
 
 	/**
@@ -355,15 +342,15 @@ public class RenderedPolygon
 	 */
 	public double getEstimatedSurfaceAreaFactor()
 	{
-		final double x1 = _viewX[ 1 ] - _viewX[ 0 ];
-		final double x2 = _viewX[ 2 ] - _viewX[ 1 ];
-		final double y1 = _viewY[ 1 ] - _viewY[ 0 ];
-		final double y2 = _viewY[ 2 ] - _viewY[ 1 ];
-		final double z1 = _viewZ[ 1 ] - _viewZ[ 0 ];
-		final double z2 = _viewZ[ 2 ] - _viewZ[ 1 ];
+		double x1 = viewX[ 1 ] - viewX[ 0 ];
+		double x2 = viewX[ 2 ] - viewX[ 1 ];
+		double y1 = viewY[ 1 ] - viewY[ 0 ];
+		double y2 = viewY[ 2 ] - viewY[ 1 ];
+		double z1 = viewZ[ 1 ] - viewZ[ 0 ];
+		double z2 = viewZ[ 2 ] - viewZ[ 1 ];
 
-		final double d1   = ( x1 * x1 ) + ( y1 * y1 ) + ( z1 * z1 );
-		final double d2   = ( x2 * x2 ) + ( y2 * y2 ) + ( z2 * z2 );
+		double d1   = ( x1 * x1 ) + ( y1 * y1 ) + ( z1 * z1 );
+		double d2   = ( x2 * x2 ) + ( y2 * y2 ) + ( z2 * z2 );
 
 		return d1 * d2;
 	}
@@ -377,36 +364,36 @@ public class RenderedPolygon
 	 */
 	public String toFriendlyString()
 	{
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 
-		sb.append(   "Object: "               ); sb.append( _object.getTag() );
-		sb.append( "\nAppearance: "           ); sb.append( _appearance );
-		sb.append( "\nNormal: "               ); sb.append( Vector3D.toFriendlyString( _planeNormalX, _planeNormalY, _planeNormalZ ) );
-		sb.append( "\nPlane constant: "       ); sb.append( _planeConstant );
-		sb.append( "\nBackface: "             ); sb.append( _backface );
+		sb.append(   "Object: "               ); sb.append( object.getTag() );
+		sb.append( "\nAppearance: "           ); sb.append( appearance );
+		sb.append( "\nNormal: "               ); sb.append( Vector3D.toFriendlyString( planeNormalX, planeNormalY, planeNormalZ ) );
+		sb.append( "\nPlane constant: "       ); sb.append( planeConstant );
+		sb.append( "\nBackface: "             ); sb.append( backface );
 
 		sb.append( "\nCoordinates:" );
-		for ( int i = 0; i < _vertexCount; i++ )
+		for ( int i = 0; i < vertexCount; i++ )
 		{
 			sb.append( "\n\t" );
-			sb.append( Vector3D.toFriendlyString( _viewX[ i ], _viewY[ i ], _viewZ[ i ] ) );
+			sb.append( Vector3D.toFriendlyString( viewX[ i ], viewY[ i ], viewZ[ i ] ) );
 			sb.append( '\n' );
 		}
 
 		sb.append( "Projected coordinates:" );
-		for ( int i = 0 ; i < _vertexCount ; i++ )
+		for ( int i = 0 ; i < vertexCount ; i++ )
 		{
 			sb.append( "\n\t[ " );
-			sb.append( _projectedX[ i ] );
+			sb.append( projectedX[ i ] );
 			sb.append( ", " );
-			sb.append( _projectedY[ i ] );
+			sb.append( projectedY[ i ] );
 			sb.append( " ]\n" );
 		}
 
 		sb.append( "\nMinimum Z: " );
-		sb.append( _minViewZ );
+		sb.append( minViewZ );
 		sb.append( "\nMaximum Z: " );
-		sb.append( _maxViewZ );
+		sb.append( maxViewZ );
 
 		sb.append( '\n' );
 

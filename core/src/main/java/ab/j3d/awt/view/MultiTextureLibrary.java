@@ -24,7 +24,7 @@ import java.net.*;
 import java.util.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that combines multiple texture libraries.
@@ -34,35 +34,31 @@ import org.jetbrains.annotations.*;
 public class MultiTextureLibrary
 implements TextureLibrary
 {
-	/**
-	 * Texture libraries.
-	 */
-	private final List<TextureLibrary> _textureLibraries = new ArrayList<TextureLibrary>();
+	private final List<TextureLibrary> textureLibraries = new ArrayList<>();
 
-	public void addTextureLibrary( @NotNull final TextureLibrary textureLibrary )
+	public void addTextureLibrary( TextureLibrary textureLibrary )
 	{
-		_textureLibraries.add( textureLibrary );
+		textureLibraries.add( textureLibrary );
 	}
 
-	public void removeTextureLibrary( @NotNull final TextureLibrary textureLibrary )
+	public void removeTextureLibrary( TextureLibrary textureLibrary )
 	{
-		_textureLibraries.add( textureLibrary );
+		textureLibraries.add( textureLibrary );
 	}
 
 	public void clearTextureLibraries()
 	{
-		_textureLibraries.clear();
+		textureLibraries.clear();
 	}
 
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
 		BufferedImage result = null;
 		IOException exception = null;
 
-		for ( final TextureLibrary textureLibrary : _textureLibraries )
+		for ( TextureLibrary textureLibrary : textureLibraries )
 		{
 			try
 			{
@@ -90,15 +86,14 @@ implements TextureLibrary
 		return result;
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
 		InputStream result = null;
 		IOException exception = null;
 
-		for ( final TextureLibrary textureLibrary : _textureLibraries )
+		for ( TextureLibrary textureLibrary : textureLibraries )
 		{
 			try
 			{
@@ -126,12 +121,11 @@ implements TextureLibrary
 		return result;
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
 		File result = null;
-		for ( final TextureLibrary textureLibrary : _textureLibraries )
+		for ( TextureLibrary textureLibrary : textureLibraries )
 		{
 			result = textureLibrary.getFile( textureMap );
 			if ( result != null )
@@ -142,12 +136,11 @@ implements TextureLibrary
 		return result;
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		URL result = null;
-		for ( final TextureLibrary textureLibrary : _textureLibraries )
+		for ( TextureLibrary textureLibrary : textureLibraries )
 		{
 			result = textureLibrary.getUrl( textureMap );
 			if ( result != null )

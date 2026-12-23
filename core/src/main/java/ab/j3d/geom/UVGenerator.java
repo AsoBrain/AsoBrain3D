@@ -18,9 +18,10 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This generator can be requested from {@link UVMap} to generate a series of
@@ -45,13 +46,13 @@ public abstract class UVGenerator
 	 *
 	 * @return Generator for U/V-coordinates.
 	 */
-	public static UVGenerator getColorMapInstance( @Nullable final Appearance appearance, @Nullable final UVMap uvMap, @NotNull final Vector3D normal, final boolean flipTexture )
+	public static UVGenerator getColorMapInstance( @Nullable Appearance appearance, @Nullable UVMap uvMap, Vector3D normal, boolean flipTexture )
 	{
 		UVGenerator result = ZERO_GENERATOR;
 
 		if ( ( appearance != null ) && ( uvMap != null ) )
 		{
-			final TextureMap colorMap = appearance.getColorMap();
+			TextureMap colorMap = appearance.getColorMap();
 			if ( colorMap != null )
 			{
 				result = uvMap.getGenerator( colorMap, normal, flipTexture );
@@ -64,12 +65,16 @@ public abstract class UVGenerator
 	/**
 	 * Last generated U-coordinate.
 	 */
-	private float _u = 0.0f;
+	@Getter
+	@Setter( AccessLevel.PROTECTED )
+	private float u = 0.0f;
 
 	/**
 	 * Last generated V-coordinate.
 	 */
-	private float _v = 0.0f;
+	@Getter
+	@Setter( AccessLevel.PROTECTED )
+	private float v = 0.0f;
 
 	/**
 	 * Generate U/V coordinate for the given 3D point. The generated U/V
@@ -77,7 +82,7 @@ public abstract class UVGenerator
 	 *
 	 * @param point 3D point to generate U/V coordinates for.
 	 */
-	public void generate( @NotNull final Vector3D point )
+	public void generate( Vector3D point )
 	{
 		generate( point.x, point.y, point.z );
 	}
@@ -90,49 +95,5 @@ public abstract class UVGenerator
 	 * @param y Y coordinate of 3D point to generate U/V coordinates for.
 	 * @param z Z coordinate of 3D point to generate U/V coordinates for.
 	 */
-	public abstract void generate( final double x, final double y, final double z );
-
-	/**
-	 * Set generated U-coordinate. This should be called by the implementation.
-	 *
-	 * @param u U-coordinate to set.
-	 */
-	protected void setU( final float u )
-	{
-		_u = u;
-	}
-
-	/**
-	 * Set generated V-coordinate. This should be called by the implementation.
-	 *
-	 * @param v V-coordinate to set.
-	 */
-	protected void setV( final float v )
-	{
-		_v = v;
-	}
-
-	/**
-	 * Get generated U-coordinate for last point that was passed to the {@link
-	 * #generate} method.
-	 *
-	 * @return Last generated U-coordinate.
-	 */
-
-	public float getU()
-	{
-		return _u;
-	}
-
-	/**
-	 * Get generated V-coordinate for last point that was passed to the {@link
-	 * #generate} method.
-	 *
-	 * @return Last generated V-coordinate.
-	 */
-
-	public float getV()
-	{
-		return _v;
-	}
+	public abstract void generate( double x, double y, double z );
 }

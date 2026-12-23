@@ -18,6 +18,8 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -36,43 +38,43 @@ public class Face3DBuilder
 	 *
 	 * @see Object3D#getVertexIndex
 	 */
-	private Object3D _object = null;
+	@Getter
+	@Setter
+	private @Nullable Object3D object = null;
 
 	/**
 	 * Face vertices.
 	 */
-	private final HashList<Vertex3D> _vertices = new HashList<Vertex3D>();
+	private final HashList<Vertex3D> vertices = new HashList<>();
 
 	/**
 	 * Face outlines.
 	 */
-	private final List<int[]> _outlines = new ArrayList<int[]>();
+	private final List<int[]> outlines = new ArrayList<>();
 
 	/**
 	 * Independent triangles.
 	 */
-	private final IntArray _triangles = new IntArray( 24 );
+	private final IntArray triangles = new IntArray( 24 );
 
 	/**
 	 * Independent quads.
 	 */
-	private final IntArray _quads = new IntArray( 32 );
+	private final IntArray quads = new IntArray( 32 );
 
 	/**
 	 * Tessellation primitives. The independent triangles and quads will be added
 	 * to this list when the actual face is build.
 	 */
-	private final Collection<TessellationPrimitive> _primitives = new ArrayList<TessellationPrimitive>();
+	private final Collection<TessellationPrimitive> primitives = new ArrayList<>();
 
 	/**
 	 * Face normal ({@code null} => derive from vertices).
 	 */
-	private Vector3D _normal = null;
+	@Getter
+	@Setter
+	private @Nullable Vector3D normal = null;
 
-	/**
-	 * Create uninitialized 3D face builder. The caller must still call the {@link
-	 * #initialize} before starting the build process.
-	 */
 	public Face3DBuilder()
 	{
 	}
@@ -83,7 +85,7 @@ public class Face3DBuilder
 	 * @param object 3D object to build face(s) for.
 	 * @param normal Face normal ({@code null} => derive from vertices).
 	 */
-	public Face3DBuilder( final Object3D object, final Vector3D normal )
+	public Face3DBuilder( Object3D object, Vector3D normal )
 	{
 		initialize( object, normal );
 	}
@@ -93,9 +95,9 @@ public class Face3DBuilder
 	 *
 	 * @param outline Outline to add to this face.
 	 */
-	public void addOutline( final int[] outline )
+	public void addOutline( int[] outline )
 	{
-		_outlines.add( outline );
+		outlines.add( outline );
 	}
 
 	/**
@@ -106,7 +108,7 @@ public class Face3DBuilder
 	 *
 	 * @param primitive Primitive to add to this face.
 	 */
-	public void addPrimitive( final TessellationPrimitive primitive )
+	public void addPrimitive( TessellationPrimitive primitive )
 	{
 		if ( primitive instanceof TriangleList )
 		{
@@ -118,7 +120,7 @@ public class Face3DBuilder
 		}
 		else
 		{
-			_primitives.add( primitive );
+			primitives.add( primitive );
 		}
 	}
 
@@ -130,7 +132,7 @@ public class Face3DBuilder
 	 * @param p3 Coordinates of third vertex of quad.
 	 * @param p4 Coordinates of fourth vertex of quad.
 	 */
-	public void addQuad( final Vector3D p1, final Vector3D p2, final Vector3D p3, final Vector3D p4 )
+	public void addQuad( Vector3D p1, Vector3D p2, Vector3D p3, Vector3D p4 )
 	{
 		addQuad( p1, 0.0f, 0.0f, p2, 0.0f, 0.0f, p3, 0.0f, 0.0f, p4, 0.0f, 0.0f );
 	}
@@ -151,10 +153,10 @@ public class Face3DBuilder
 	 * @param u4 Texture coordinate U of fourth vertex of quad.
 	 * @param v4 Texture coordinate V of fourth vertex of quad.
 	 */
-	public void addQuad( final Vector3D p1, final float u1, final float v1,
-	                     final Vector3D p2, final float u2, final float v2,
-	                     final Vector3D p3, final float u3, final float v3,
-	                     final Vector3D p4, final float u4, final float v4 )
+	public void addQuad( Vector3D p1, float u1, float v1,
+	                     Vector3D p2, float u2, float v2,
+	                     Vector3D p3, float u3, float v3,
+	                     Vector3D p4, float u4, float v4 )
 	{
 		addQuad( getVertexIndex( p1, u1, v1 ), getVertexIndex( p2, u2, v2 ), getVertexIndex( p3, u3, v3 ), getVertexIndex( p4, u4, v4 ) );
 	}
@@ -167,9 +169,8 @@ public class Face3DBuilder
 	 * @param v3 Third vertex of quad.
 	 * @param v4 Fourth vertex of quad.
 	 */
-	public void addQuad( final int v1, final int v2, final int v3, final int v4 )
+	public void addQuad( int v1, int v2, int v3, int v4 )
 	{
-		final IntArray quads = _quads;
 		quads.ensureRemainingCapacity( 4 );
 		quads.add( v1 );
 		quads.add( v2 );
@@ -182,9 +183,9 @@ public class Face3DBuilder
 	 *
 	 * @param vertices Quad vertices (length must be multiple of 4).
 	 */
-	public void addQuads( final int... vertices )
+	public void addQuads( int... vertices )
 	{
-		_quads.add( vertices );
+		quads.add( vertices );
 	}
 
 	/**
@@ -194,7 +195,7 @@ public class Face3DBuilder
 	 * @param p2 Coordinates of second vertex of triangle.
 	 * @param p3 Coordinates of third vertex of triangle.
 	 */
-	public void addTriangle( final Vector3D p1, final Vector3D p2, final Vector3D p3 )
+	public void addTriangle( Vector3D p1, Vector3D p2, Vector3D p3 )
 	{
 		addTriangle( p1, 0.0f, 0.0f, p2, 0.0f, 0.0f, p3, 0.0f, 0.0f );
 	}
@@ -212,9 +213,9 @@ public class Face3DBuilder
 	 * @param u3 Texture coordinate U of third vertex of triangle.
 	 * @param v3 Texture coordinate V of third vertex of triangle.
 	 */
-	public void addTriangle( final Vector3D p1, final float u1, final float v1,
-	                         final Vector3D p2, final float u2, final float v2,
-	                         final Vector3D p3, final float u3, final float v3 )
+	public void addTriangle( Vector3D p1, float u1, float v1,
+	                         Vector3D p2, float u2, float v2,
+	                         Vector3D p3, float u3, float v3 )
 	{
 		addTriangle( getVertexIndex( p1, u1, v1 ), getVertexIndex( p2, u2, v2 ), getVertexIndex( p3, u3, v3 ) );
 	}
@@ -226,9 +227,8 @@ public class Face3DBuilder
 	 * @param v2 Second vertex of triangle.
 	 * @param v3 Third vertex of triangle.
 	 */
-	public void addTriangle( final int v1, final int v2, final int v3 )
+	public void addTriangle( int v1, int v2, int v3 )
 	{
-		final IntArray triangles = _triangles;
 		triangles.ensureRemainingCapacity( 3 );
 		triangles.add( v1 );
 		triangles.add( v2 );
@@ -240,9 +240,9 @@ public class Face3DBuilder
 	 *
 	 * @param vertices Triangle vertices (length must be multiple of 3).
 	 */
-	public void addTriangles( final int... vertices )
+	public void addTriangles( int... vertices )
 	{
-		_triangles.add( vertices );
+		triangles.add( vertices );
 	}
 
 	/**
@@ -257,24 +257,17 @@ public class Face3DBuilder
 			throw new IllegalStateException( "can't build face from nothing" );
 		}
 
-		final List<Vertex3D> vertices = createVertices();
-		final Tessellation tessellation = new Tessellation( createOutlines(), createPrimitives() );
+		List<Vertex3D> vertices = createVertices();
+		var tessellation = new Tessellation( createOutlines(), createPrimitives() );
 
-		final Face3D result;
-
-		final Vector3D normal = getNormal();
+		Vector3D normal = getNormal();
 		if ( normal != null )
 		{
-			final Vector3D anyPoint = vertices.get( 0 ).point;
-			final double planeDistance = Vector3D.dot( normal, anyPoint );
-			result = new Face3D( normal, planeDistance, vertices, tessellation );
+			Vector3D anyPoint = vertices.getFirst().point;
+			double planeDistance = Vector3D.dot( normal, anyPoint );
+			return new Face3D( normal, planeDistance, vertices, tessellation );
 		}
-		else
-		{
-			result = new Face3D( vertices, tessellation );
-		}
-
-		return result;
+		return new Face3D( vertices, tessellation );
 	}
 
 	/**
@@ -285,7 +278,7 @@ public class Face3DBuilder
 	 */
 	protected List<int[]> createOutlines()
 	{
-		return new ArrayList<int[]>( _outlines );
+		return new ArrayList<>( outlines );
 	}
 
 	/**
@@ -296,18 +289,14 @@ public class Face3DBuilder
 	 */
 	protected List<TessellationPrimitive> createPrimitives()
 	{
-		final List<TessellationPrimitive> result;
+		List<TessellationPrimitive> result;
 
-		final IntArray triangles = _triangles;
-		final IntArray quads = _quads;
-		final Collection<TessellationPrimitive> primitives = _primitives;
-
-		final boolean hasTriangles = !triangles.isEmpty();
-		final boolean hasQuads = !quads.isEmpty();
+		boolean hasTriangles = !triangles.isEmpty();
+		boolean hasQuads = !quads.isEmpty();
 		if ( hasTriangles || hasQuads )
 		{
-			final int primitiveCount = primitives.size() + ( hasTriangles ? 1 : 0 ) + ( hasQuads ? 1 : 0 );
-			result = new ArrayList<TessellationPrimitive>( primitiveCount );
+			int primitiveCount = primitives.size() + ( hasTriangles ? 1 : 0 ) + ( hasQuads ? 1 : 0 );
+			result = new ArrayList<>( primitiveCount );
 			result.addAll( primitives );
 
 			if ( hasTriangles )
@@ -322,7 +311,7 @@ public class Face3DBuilder
 		}
 		else if ( !primitives.isEmpty() )
 		{
-			result = new ArrayList<TessellationPrimitive>( primitives );
+			result = new ArrayList<>( primitives );
 		}
 		else
 		{
@@ -340,27 +329,7 @@ public class Face3DBuilder
 	 */
 	protected List<Vertex3D> createVertices()
 	{
-		return new ArrayList<Vertex3D>( _vertices );
-	}
-
-	/**
-	 * Get face normal.
-	 *
-	 * @return Face normal ({@code null} => derive from vertices).
-	 */
-	public Vector3D getNormal()
-	{
-		return _normal;
-	}
-
-	/**
-	 * Get 3D object for which face(s) are built.
-	 *
-	 * @return 3D object for which face(s) are built.
-	 */
-	public Object3D getObject()
-	{
-		return _object;
+		return new ArrayList<>( vertices );
 	}
 
 	/**
@@ -373,9 +342,9 @@ public class Face3DBuilder
 	 *
 	 * @return Vertex index.
 	 */
-	public int getVertexIndex( final Vector3D point, final float colorMapU, final float colorMapV )
+	public int getVertexIndex( Vector3D point, float colorMapU, float colorMapV )
 	{
-		return getVertexIndex( point, _object.getVertexIndex( point ), colorMapU, colorMapV );
+		return getVertexIndex( point, object.getVertexIndex( point ), colorMapU, colorMapV );
 	}
 
 	/**
@@ -389,9 +358,9 @@ public class Face3DBuilder
 	 *
 	 * @return Vertex index.
 	 */
-	public int getVertexIndex( final Vector3D point, final int objectVertexIndex, final float colorMapU, final float colorMapV )
+	public int getVertexIndex( Vector3D point, int objectVertexIndex, float colorMapU, float colorMapV )
 	{
-		return _vertices.indexOfOrAdd( new Vertex3D( point, objectVertexIndex, colorMapU, colorMapV ) );
+		return vertices.indexOfOrAdd( new Vertex3D( point, objectVertexIndex, colorMapU, colorMapV ) );
 	}
 
 	/**
@@ -401,11 +370,11 @@ public class Face3DBuilder
 	 * @param object 3D object to build face(s) for.
 	 * @param normal Face normal ({@code null} => derive from vertices).
 	 */
-	public void initialize( final Object3D object, final Vector3D normal )
+	public void initialize( Object3D object, Vector3D normal )
 	{
 		reset();
-		_object = object;
-		_normal = normal;
+		this.object = object;
+		this.normal = normal;
 	}
 
 	/**
@@ -416,7 +385,7 @@ public class Face3DBuilder
 	 */
 	public boolean isEmpty()
 	{
-		return _triangles.isEmpty() && _quads.isEmpty() && _primitives.isEmpty() && _outlines.isEmpty();
+		return triangles.isEmpty() && quads.isEmpty() && primitives.isEmpty() && outlines.isEmpty();
 	}
 
 	/**
@@ -425,33 +394,10 @@ public class Face3DBuilder
 	 */
 	public void reset()
 	{
-		_vertices.clear();
-		_outlines.clear();
-		_primitives.clear();
-		_triangles.clear();
-		_quads.clear();
-	}
-
-	/**
-	 * Set face normal.
-	 *
-	 * @param normal Face normal ({@code null} => derive from vertices).
-	 */
-	public void setNormal( final Vector3D normal )
-	{
-		_normal = normal;
-	}
-
-	/**
-	 * Set 3D object to build face(s) for. Only used for vertex coordinate
-	 * indices.
-	 *
-	 * @param object 3D object to build face(s) for.
-	 *
-	 * @see Object3D#getVertexIndex
-	 */
-	public void setObject( final Object3D object )
-	{
-		_object = object;
+		vertices.clear();
+		outlines.clear();
+		primitives.clear();
+		triangles.clear();
+		quads.clear();
 	}
 }

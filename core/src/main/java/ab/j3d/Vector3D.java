@@ -18,6 +18,8 @@
  */
 package ab.j3d;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.text.*;
 import java.util.*;
 
@@ -69,6 +71,7 @@ extends Vector2D
 	/**
 	 * Z component of 3D vector.
 	 */
+	@Getter
 	public final double z;
 
 	/**
@@ -76,27 +79,10 @@ extends Vector2D
 	 */
 	private static final long serialVersionUID = 234972165412209583L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param nx X-coordinate of vector.
-	 * @param ny Y-coordinate of vector.
-	 * @param nz Z-coordinate of vector.
-	 */
-	public Vector3D( final double nx, final double ny, final double nz )
+	public Vector3D( double nx, double ny, double nz )
 	{
 		super( nx, ny );
 		z = nz;
-	}
-
-	/**
-	 * Get Z component of this vector.
-	 *
-	 * @return Z component of this vector.
-	 */
-	public double getZ()
-	{
-		return z;
 	}
 
 	/**
@@ -109,7 +95,7 @@ extends Vector2D
 	 * @return {@link Vector3D} object; {@code null} if property value is
 	 *         absent/invalid.
 	 */
-	public static Vector3D getProperty( final Properties properties, final String name )
+	public static Vector3D getProperty( Properties properties, String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -125,13 +111,13 @@ extends Vector2D
 	 * @return {@link Vector3D} object; {@code defaultValue} if property value is
 	 *         absent/invalid.
 	 */
-	public static Vector3D getProperty( final Properties properties, final String name, final Vector3D defaultValue )
+	public static Vector3D getProperty( @Nullable Properties properties, String name, @Nullable Vector3D defaultValue )
 	{
 		Vector3D result = defaultValue;
 
 		if ( properties != null )
 		{
-			final String stringValue = properties.getProperty( name, null );
+			String stringValue = properties.getProperty( name, null );
 			if ( stringValue != null )
 			{
 				try
@@ -154,7 +140,7 @@ extends Vector2D
 	 *
 	 * @return angle between vectors in radians.
 	 */
-	public static double angle( final Vector3D v1, final Vector3D v2 )
+	public static double angle( Vector3D v1, Vector3D v2 )
 	{
 		return Math.acos( cosAngle( v1, v2 ) );
 	}
@@ -167,7 +153,7 @@ extends Vector2D
 	 *
 	 * @return {@code true} if the vectors are parallel; {@code false} if not.
 	 */
-	public static boolean areParallel( final Vector3D v1, final Vector3D v2 )
+	public static boolean areParallel( Vector3D v1, Vector3D v2 )
 	{
 		return GeometryTools.almostEqual( Math.abs( cosAngle( v1, v2 ) ) - 1.0, 0.0 );
 	}
@@ -181,7 +167,7 @@ extends Vector2D
 	 * @return {@code true} if the vectors define the same direction; {@code false}
 	 *         if not.
 	 */
-	public static boolean areSameDirection( final Vector3D v1, final Vector3D v2 )
+	public static boolean areSameDirection( Vector3D v1, Vector3D v2 )
 	{
 		return GeometryTools.almostEqual( cosAngle( v1, v2 ) - 1.0, 0.0 );
 	}
@@ -195,7 +181,7 @@ extends Vector2D
 	 * @return {@code true} if the vectors are perpendicular; {@code false} if
 	 *         not.
 	 */
-	public static boolean arePerpendicular( final Vector3D v1, final Vector3D v2 )
+	public static boolean arePerpendicular( Vector3D v1, Vector3D v2 )
 	{
 		return GeometryTools.almostEqual( dot( v1, v2 ), 0.0 );
 	}
@@ -208,7 +194,7 @@ extends Vector2D
 	 *
 	 * @return cos(angle) between vectors.
 	 */
-	public static double cosAngle( final Vector3D v1, final Vector3D v2 )
+	public static double cosAngle( Vector3D v1, Vector3D v2 )
 	{
 		return cosAngle( v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -225,9 +211,9 @@ extends Vector2D
 	 *
 	 * @return cos(angle) between vectors.
 	 */
-	public static double cosAngle( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public static double cosAngle( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
-		final double l = length( x1, y1, z1 ) * length( x2, y2, z2 );
+		double l = length( x1, y1, z1 ) * length( x2, y2, z2 );
 		return ( l == 0.0 ) ? 0.0 : dot( x1, y1, z1, x2, y2, z2 ) / l;
 	}
 
@@ -243,7 +229,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public static Vector3D cross( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public static Vector3D cross( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		return ZERO.set( y1 * z2 - z1 * y2,
 		                 z1 * x2 - x1 * z2,
@@ -264,7 +250,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public static Vector3D cross( final Vector3D v1, final Vector3D v2 )
+	public static Vector3D cross( Vector3D v1, Vector3D v2 )
 	{
 		return cross( v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -279,7 +265,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public static double crossZ( final double x1, final double y1, final double x2, final double y2 )
+	public static double crossZ( double x1, double y1, double x2, double y2 )
 	{
 		return x1 * y2 - y1 * x2;
 	}
@@ -292,7 +278,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public static double crossZ( final Vector3D v1, final Vector3D v2 )
+	public static double crossZ( Vector3D v1, Vector3D v2 )
 	{
 		return crossZ( v1.getX(), v1.getY(), v2.getX(), v2.getY() );
 	}
@@ -305,7 +291,7 @@ extends Vector2D
 	 *
 	 * @return Distance between this and the specified other vector.
 	 */
-	public static double distanceBetween( final Vector3D p1, final Vector3D p2 )
+	public static double distanceBetween( Vector3D p1, Vector3D p2 )
 	{
 		return length( p1.getX() - p2.getX(), p1.getY() - p2.getY(), p1.getZ() - p2.getZ() );
 	}
@@ -317,7 +303,7 @@ extends Vector2D
 	 *
 	 * @return Distance between this and the other vector.
 	 */
-	public double distanceTo( final Vector3D other )
+	public double distanceTo( Vector3D other )
 	{
 		return distanceBetween( this, other );
 	}
@@ -330,7 +316,7 @@ extends Vector2D
 	 *
 	 * @return Direction from from-point to to-point.
 	 */
-	public static Vector3D direction( final Vector3D from, final Vector3D to )
+	public static Vector3D direction( Vector3D from, Vector3D to )
 	{
 		return direction( from.getX(), from.getY(), from.getZ(), to.getX(), to.getY(), to.getZ() );
 	}
@@ -347,7 +333,7 @@ extends Vector2D
 	 *
 	 * @return Direction from from-point to to-point.
 	 */
-	public static Vector3D direction( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public static Vector3D direction( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		return normalize( x2 - x1, y2 - y1, z2 - z1 );
 	}
@@ -359,7 +345,7 @@ extends Vector2D
 	 *
 	 * @return Direction from this to the other vector.
 	 */
-	public Vector3D directionTo( final Vector3D other )
+	public Vector3D directionTo( Vector3D other )
 	{
 		return direction( getX(), getY(), getZ(), other.getX(), other.getY(), other.getZ() );
 	}
@@ -373,7 +359,7 @@ extends Vector2D
 	 *
 	 * @return Direction from this to the other vector.
 	 */
-	public Vector3D directionTo( final double x, final double y, final double z )
+	public Vector3D directionTo( double x, double y, double z )
 	{
 		return direction( getX(), getY(), getZ(), x, y, z );
 	}
@@ -386,7 +372,7 @@ extends Vector2D
 	 *
 	 * @return Average vector (i.e. center point).
 	 */
-	public static Vector3D average( final Vector3D v1, final Vector3D v2 )
+	public static Vector3D average( Vector3D v1, Vector3D v2 )
 	{
 		return v1.equals( v2 ) ? v1 : new Vector3D( 0.5 * ( v1.getX() + v2.getX() ), 0.5 * ( v1.getY() + v2.getY() ), 0.5 * ( v1.getZ() + v2.getZ() ) );
 	}
@@ -404,7 +390,7 @@ extends Vector2D
 	 *
 	 * @return Dot product.
 	 */
-	public static double dot( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public static double dot( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		return x1 * x2 + y1 * y2 + z1 * z2;
 	}
@@ -424,7 +410,7 @@ extends Vector2D
 	 *
 	 * @return Dot product.
 	 */
-	public static double dot( final Vector3D v1, final Vector3D v2 )
+	public static double dot( Vector3D v1, Vector3D v2 )
 	{
 		return dot( v1.getX(), v1.getY(), v1.getZ(), v2.getX(), v2.getY(), v2.getZ() );
 	}
@@ -438,7 +424,7 @@ extends Vector2D
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( final Vector3D other )
+	public boolean almostEquals( @Nullable Vector3D other )
 	{
 		return ( other == this ) || ( ( other != null ) && almostEquals( other.getX(), other.getY(), other.getZ() ) );
 	}
@@ -454,7 +440,7 @@ extends Vector2D
 	 *
 	 * @see GeometryTools#almostEqual
 	 */
-	public boolean almostEquals( final double otherX, final double otherY, final double otherZ )
+	public boolean almostEquals( double otherX, double otherY, double otherZ )
 	{
 		return GeometryTools.almostEqual( getX(), otherX ) &&
 		       GeometryTools.almostEqual( getY(), otherY ) &&
@@ -470,7 +456,7 @@ extends Vector2D
 	 *
 	 * @return {@code true} if vectors are equal; {@code false} if not.
 	 */
-	public boolean equals( final double otherX, final double otherY, final double otherZ )
+	public boolean equals( double otherX, double otherY, double otherZ )
 	{
 		return ( Double.isNaN( otherX ) || ( otherX == getX() ) ) &&
 		       ( Double.isNaN( otherY ) || ( otherY == getY() ) ) &&
@@ -478,25 +464,18 @@ extends Vector2D
 	}
 
 	@Override
-	public boolean equals( final Object other )
+	public boolean equals( @Nullable Object other )
 	{
-		final boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( !( other instanceof Vector3D ) )
+		if ( !( other instanceof Vector3D ) )
 		{
-			result = false;
+			return false;
 		}
-		else
-		{
-			final Vector3D v = (Vector3D)other;
-			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
-		}
-
-		return result;
+		Vector3D v = (Vector3D)other;
+		return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 	}
 
 	@Override
@@ -522,29 +501,29 @@ extends Vector2D
 	 * formatted.
 	 * @see #toString()
 	 */
-	public static Vector3D fromString( final String value )
+	public static Vector3D fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
 			throw new NullPointerException( "value" );
 		}
 
-		final int comma1 = value.indexOf( (int)',' );
+		int comma1 = value.indexOf( (int)',' );
 		if ( comma1 < 1 )
 		{
 			throw new IllegalArgumentException( value );
 		}
 
-		final double x = Double.parseDouble( value.substring( 0, comma1 ) );
+		double x = Double.parseDouble( value.substring( 0, comma1 ) );
 
-		final int comma2 = value.indexOf( (int)',', comma1 + 1 );
+		int comma2 = value.indexOf( (int)',', comma1 + 1 );
 		if ( comma2 < 1 )
 		{
 			throw new IllegalArgumentException( value );
 		}
 
-		final double y = Double.parseDouble( value.substring( comma1 + 1, comma2 ) );
-		final double z = Double.parseDouble( value.substring( comma2 + 1 ) );
+		double y = Double.parseDouble( value.substring( comma1 + 1, comma2 ) );
+		double z = Double.parseDouble( value.substring( comma2 + 1 ) );
 
 		return ZERO.set( x, y, z );
 	}
@@ -592,7 +571,7 @@ extends Vector2D
 	 *
 	 * @return Length of vector.
 	 */
-	public static double length( final double x, final double y, final double z )
+	public static double length( double x, double y, double z )
 	{
 		return Math.sqrt( x * x + y * y + z * z );
 	}
@@ -604,7 +583,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D minus( final Vector3D other )
+	public Vector3D minus( Vector3D other )
 	{
 		return minus( other.getX(), other.getY(), other.getZ() );
 	}
@@ -618,7 +597,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D minus( final double otherX, final double otherY, final double otherZ )
+	public Vector3D minus( double otherX, double otherY, double otherZ )
 	{
 		return set( getX() - otherX, getY() - otherY, getZ() - otherZ );
 	}
@@ -631,7 +610,7 @@ extends Vector2D
 	 * @return Resulting vector.
 	 */
 	@Override
-	public Vector3D multiply( final double factor )
+	public Vector3D multiply( double factor )
 	{
 		return set( getX() * factor, getY() * factor, getZ() * factor );
 	}
@@ -645,7 +624,7 @@ extends Vector2D
 	@Override
 	public Vector3D normalize()
 	{
-		final double l = length();
+		double l = length();
 		return ( ( l == 0.0 ) || ( l == 1.0 ) ) ? this : set( getX() / l, getY() / l, getZ() / l );
 	}
 
@@ -659,9 +638,9 @@ extends Vector2D
 	 *
 	 * @return Normalized vector.
 	 */
-	public static Vector3D normalize( final double x, final double y, final double z )
+	public static Vector3D normalize( double x, double y, double z )
 	{
-		final double l = length( x, y, z );
+		double l = length( x, y, z );
 		return ( l == 0.0 ) ? ZERO : new Vector3D( x / l, y / l, z / l );
 	}
 
@@ -672,7 +651,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D plus( final Vector3D other )
+	public Vector3D plus( Vector3D other )
 	{
 		return plus( other.getX(), other.getY(), other.getZ() );
 	}
@@ -686,7 +665,7 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D plus( final double otherX, final double otherY, final double otherZ )
+	public Vector3D plus( double otherX, double otherY, double otherZ )
 	{
 		return set( getX() + otherX, getY() + otherY, getZ() + otherZ );
 	}
@@ -700,24 +679,17 @@ extends Vector2D
 	 *
 	 * @return Resulting vector.
 	 */
-	public Vector3D set( final double x, final double y, final double z )
+	public Vector3D set( double x, double y, double z )
 	{
-		final Vector3D result;
-
 		if ( ZERO.equals( x, y, z ) )
 		{
-			result = ZERO;
+			return ZERO;
 		}
-		else if ( ( this != ZERO ) && equals( x, y, z ) )
+		if ( ( this != ZERO ) && equals( x, y, z ) )
 		{
-			result = this;
+			return this;
 		}
-		else
-		{
-			result = new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
-		}
-
-		return result;
+		return new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
 	}
 
 	/**
@@ -768,28 +740,21 @@ extends Vector2D
 	 * @return Polar coordinates (radius,azimuth,zenith) based on cartesian
 	 *         coordinates defined by this vector.
 	 */
-	public static Vector3D cartesianToPolar( final double x, final double y, final double z )
+	public static Vector3D cartesianToPolar( double x, double y, double z )
 	{
-		final Vector3D result;
-
-		final double xSquared = x * x;
-		final double ySquared = y * y;
-		final double zSquared = z * z;
+		double xSquared = x * x;
+		double ySquared = y * y;
+		double zSquared = z * z;
 
 		if ( ( xSquared == 0.0 ) && ( ySquared == 0.0 ) && ( zSquared == 0.0 ) )
 		{
-			result = ZERO;
+			return ZERO;
 		}
-		else
-		{
-			final double radius = Math.sqrt( xSquared + ySquared + zSquared );
-			final double azimuth = Math.atan2( y, x );
-			final double zenith = Math.atan2( Math.sqrt( xSquared + ySquared ), z );
+		double radius = Math.sqrt( xSquared + ySquared + zSquared );
+		double azimuth = Math.atan2( y, x );
+		double zenith = Math.atan2( Math.sqrt( xSquared + ySquared ), z );
 
-			result = new Vector3D( radius, azimuth, zenith );
-		}
-
-		return result;
+		return new Vector3D( radius, azimuth, zenith );
 	}
 
 	/**
@@ -831,24 +796,17 @@ extends Vector2D
 	 * @return Cartesian coordinates based on polar coordinates
 	 *         (radius,azimuth,zenith) defined by this vector.
 	 */
-	public static Vector3D polarToCartesian( final double radius, final double azimuth, final double zenith )
+	public static Vector3D polarToCartesian( double radius, double azimuth, double zenith )
 	{
-		final Vector3D result;
-
 		if ( radius == 0.0 )
 		{
-			result = ZERO;
+			return ZERO;
 		}
-		else
-		{
-			final double radiusXY = radius * Math.sin( zenith );
+		double radiusXY = radius * Math.sin( zenith );
 
-			result = new Vector3D( radiusXY * Math.cos( azimuth ),
-			                       radiusXY * Math.sin( azimuth ),
-			                       radius * Math.cos( zenith ) );
-		}
-
-		return result;
+		return new Vector3D( radiusXY * Math.cos( azimuth ),
+		                       radiusXY * Math.sin( azimuth ),
+		                       radius * Math.cos( zenith ) );
 	}
 
 	/**
@@ -871,7 +829,7 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of {@link Vector3D} object.
 	 */
-	public static String toFriendlyString( final Vector3D vector )
+	public static String toFriendlyString( @Nullable Vector3D vector )
 	{
 		return ( vector == null ) ? "null" : toFriendlyString( vector.getX(), vector.getY(), vector.getZ() );
 	}
@@ -885,9 +843,9 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of vector.
 	 */
-	public static String toFriendlyString( final double x, final double y, final double z )
+	public static String toFriendlyString( double x, double y, double z )
 	{
-		final NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
 		twoDecimals.setMinimumFractionDigits( 2 );
 		twoDecimals.setMaximumFractionDigits( 2 );
 		twoDecimals.setGroupingUsed( false );
@@ -912,7 +870,7 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of {@link Vector3D} object.
 	 */
-	public static String toShortFriendlyString( final Vector3D vector )
+	public static String toShortFriendlyString( @Nullable Vector3D vector )
 	{
 		return ( vector == null ) ? "null" : toShortFriendlyString( vector.getX(), vector.getY(), vector.getZ() );
 	}
@@ -926,9 +884,9 @@ extends Vector2D
 	 *
 	 * @return Human-readable representation of vector.
 	 */
-	public static String toShortFriendlyString( final double x, final double y, final double z )
+	public static String toShortFriendlyString( double x, double y, double z )
 	{
-		final NumberFormat oneDecimal = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat oneDecimal = NumberFormat.getNumberInstance( Locale.US );
 		oneDecimal.setMinimumFractionDigits( 1 );
 		oneDecimal.setMaximumFractionDigits( 1 );
 		oneDecimal.setGroupingUsed( false );

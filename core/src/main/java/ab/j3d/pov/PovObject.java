@@ -37,6 +37,6 @@ public abstract class PovObject
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public abstract void write( final PovWriter out )
+	public abstract void write( PovWriter out )
 	throws IOException;
 }

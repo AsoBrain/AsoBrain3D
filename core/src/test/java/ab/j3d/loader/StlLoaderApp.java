@@ -42,61 +42,58 @@ public class StlLoaderApp
 	 *
 	 * @throws  Exception if the application crashes.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 		throws Exception
 	{
-		final double unit = Scene.MM;
-		final Matrix3D transform = Matrix3D.IDENTITY.rotateX( Math.toRadians( 180.0 ) );
+		double unit = Scene.MM;
+		Matrix3D transform = Matrix3D.IDENTITY.rotateX( Math.toRadians( 180.0 ) );
 
-		final StlLoader loader = new StlLoader();
-		final Object3D object3D = loader.load( transform, StlLoaderApp.class.getResourceAsStream( "bordatore.stl" ) );
+		var loader = new StlLoader();
+		Object3D object3D = loader.load( transform, StlLoaderApp.class.getResourceAsStream( "bordatore.stl" ) );
 
-		final Bounds3D bounds = object3D.getOrientedBoundingBox();
+		Bounds3D bounds = object3D.getOrientedBoundingBox();
 		if ( bounds == null )
 		{
 			throw new RuntimeException( "No bounds?" );
 		}
 
-		final Vector3D size = bounds.size();
-		final double toCM = 100.0 * unit;
+		Vector3D size = bounds.size();
+		double toCM = 100.0 * unit;
 		System.out.println( "size = " + Math.round( toCM * size.x ) + " x " + Math.round( toCM * size.y ) + " x " + Math.round( toCM * size.z ) + " cm" );
 
-		final Vector3D viewFrom = new Vector3D( 0.0, -size.y - 0.5 / unit, bounds.v1.z - 0.5 / unit );
-		final Vector3D viewAt = bounds.center();
+		var viewFrom = new Vector3D( 0.0, -size.y - 0.5 / unit, bounds.v1.z - 0.5 / unit );
+		Vector3D viewAt = bounds.center();
 
-		final Scene scene = new Scene( unit );
+		var scene = new Scene( unit );
 		Scene.addLegacyLights( scene );
 		scene.addContentNode( "object", Matrix3D.IDENTITY, object3D );
 
-		final RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
+		RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
 
-		final View3D view = renderEngine.createView( scene );
+		View3D view = renderEngine.createView( scene );
 		view.setBackground( Background.createGradient( new Color4f( 0x67, 0x79, 0x88 ), new Color4f( 0x17, 0x47, 0x72 ), new Color4f( 0x85, 0xA4, 0xBF ), new Color4f( 0x9F, 0xB8, 0xCE ) ) );
 
 		view.setCameraControl( new FromToCameraControl( view, viewFrom, viewAt ) );
 
-		final JPanel viewPanel = new JPanel( new BorderLayout() );
+		var viewPanel = new JPanel( new BorderLayout() );
 		viewPanel.add( view.getComponent(), BorderLayout.CENTER );
 		viewPanel.add( View3DPanel.createToolBar( view, new Locale( "nl" ) ), BorderLayout.SOUTH );
 
-		final JFrame frame = new JFrame( StlLoaderApp.class.getName() );
+		var frame = new JFrame( StlLoaderApp.class.getName() );
 		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 		frame.setContentPane( viewPanel );
 		frame.setSize( 800, 600 );
 
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width  + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 		                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 
 		frame.setVisible( true );
 	}
 
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private StlLoaderApp()
 	{
 	}

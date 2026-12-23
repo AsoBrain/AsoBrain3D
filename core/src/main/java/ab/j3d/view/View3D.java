@@ -18,6 +18,7 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import java.awt.*;
 import java.beans.*;
 import java.util.*;
@@ -27,7 +28,7 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a 3D view of a {@link Scene}.
@@ -60,7 +61,8 @@ public abstract class View3D
 	/**
 	 * Scene being viewed.
 	 */
-	private Scene _scene = null;
+	@Getter
+	private @Nullable Scene scene = null;
 
 	/**
 	 * Resolution of image in meters per pixel. If is set to <code>0.0</code>,
@@ -69,34 +71,40 @@ public abstract class View3D
 	 * @see     #getResolution
 	 * @see     #setResolution
 	 */
-	private double _resolution;
+	private double resolution;
 
 	/**
 	 * Scale factor from pixels to radians.
 	 *
 	 * @see     #getPixelsToRadiansFactor()
 	 */
-	private double _pixelsToRadiansFactor;
+	@Getter
+	@Setter
+	private double pixelsToRadiansFactor;
 
 	/**
 	 * Projection policy of this view.
 	 */
-	private ProjectionPolicy _projectionPolicy;
+	@Getter
+	private ProjectionPolicy projectionPolicy;
 
 	/**
 	 * Rendering policy of this view.
 	 */
-	private RenderingPolicy _renderingPolicy;
+	@Getter
+	private RenderingPolicy renderingPolicy;
 
 	/**
 	 * Matrix that transforms scene to view coordinates.
 	 */
-	private Matrix3D _scene2view;
+	private Matrix3D scene2view;
 
 	/**
 	 * Field of view (in radians). This only applies to perspective projections.
 	 */
-	private double _fieldOfView;
+	@Getter
+	@Setter
+	private double fieldOfView;
 
 	/**
 	 * Linear zoom factor. This factor use in combination with the image
@@ -104,59 +112,63 @@ public abstract class View3D
 	 *
 	 * @see     #getPixelsToUnitsFactor()
 	 */
-	private double _zoomFactor;
+	@Getter
+	@Setter
+	private double zoomFactor;
 
 	/**
 	 * Control for this view.
 	 */
-	private CameraControl _cameraControl;
+	private @Nullable CameraControl cameraControl;
 
 	/**
 	 * A {@link List} of {@link ViewOverlay}s that are to paint over this
 	 * view after rendering is completed.
 	 */
-	private final List<ViewOverlay> _overlays = new ArrayList<ViewOverlay>();
+	private final List<ViewOverlay> overlays = new ArrayList<>();
 
 	/**
 	 * Label of this view (<code>null</code> if none).
 	 */
-	private String _label;
+	@Getter
+	@Setter
+	private @Nullable String label;
 
-	/**
-	 * Render style filters.
-	 */
-	private final List<RenderStyleFilter> _renderStyleFilters = new ArrayList<RenderStyleFilter>();
+	private final List<RenderStyleFilter> renderStyleFilters = new ArrayList<>();
 
 	/**
 	 * Grid to be shown (when enabled).
 	 */
-	private final Grid _grid;
+	@Getter
+	private final Grid grid;
 
 	/**
 	 * Background of the view.
 	 */
-	private final Background _background;
+	@Getter
+	private final Background background;
 
 	/**
 	 * Provides support for bound properties.
 	 */
-	protected final PropertyChangeSupport _pcs = new PropertyChangeSupport( this );
+	protected final PropertyChangeSupport pcs = new PropertyChangeSupport( this );
 
-	/**
-	 * View listeners.
-	 */
-	private final List<ViewListener> _viewListeners = new ArrayList<ViewListener>();
+	private final List<ViewListener> viewListeners = new ArrayList<>();
 
 	/**
 	 * Whether view frustum culling should be enabled, if supported by the view.
 	 */
-	private boolean _viewFrustumCulling = true;
+	@Getter
+	@Setter
+	private boolean viewFrustumCulling = true;
 
 	/**
 	 * Whether dynamic level of detail should be enabled, if supported by the
 	 * view.
 	 */
-	private boolean _levelOfDetail = true;
+	@Getter
+	@Setter
+	private boolean levelOfDetail = true;
 
 	/**
 	 * Increase bounds of scene by this amount before calculating how to fit
@@ -165,7 +177,9 @@ public abstract class View3D
 	 *
 	 * @see     #zoomToFitSceneBounds
 	 */
-	private Vector3D _zoomToFitSceneSizeAdjustment = Vector3D.ZERO;
+	@Getter
+	@Setter
+	private Vector3D zoomToFitSceneSizeAdjustment = Vector3D.ZERO;
 
 	/**
 	 * Adjustment to zoom factor when fitting bounds within a view. This can be
@@ -173,35 +187,37 @@ public abstract class View3D
 	 *
 	 * @see     #zoomToFitViewBounds
 	 */
-	private double _zoomToFitZoomAdjust = 0.95;
+	@Getter
+	@Setter
+	private double zoomToFitZoomAdjust = 0.95;
 
 	/**
 	 * Construct new view.
 	 *
 	 * @param   scene   Scene to view.
 	 */
-	protected View3D( @NotNull final Scene scene )
+	protected View3D( Scene scene )
 	{
-		_resolution = 0.0;
+		resolution = 0.0;
 
-		_pixelsToRadiansFactor = DEFAULT_PIXELS_TO_RADIANS_FACTOR;
+		pixelsToRadiansFactor = DEFAULT_PIXELS_TO_RADIANS_FACTOR;
 
-		_projectionPolicy = ProjectionPolicy.PERSPECTIVE;
+		projectionPolicy = ProjectionPolicy.PERSPECTIVE;
 
-		_renderingPolicy = RenderingPolicy.SOLID;
+		renderingPolicy = RenderingPolicy.SOLID;
 
-		_label = null;
+		label = null;
 
-		_fieldOfView = Math.toRadians( 45.0 );
-		_zoomFactor = 1.0;
+		fieldOfView = Math.toRadians( 45.0 );
+		zoomFactor = 1.0;
 
-		_scene2view = Matrix3D.IDENTITY;
+		scene2view = Matrix3D.IDENTITY;
 
-		_cameraControl = null;
+		cameraControl = null;
 
-		_grid = new Grid();
+		grid = new Grid();
 
-		_background = Background.createDefault();
+		background = Background.createDefault();
 
 		setScene( scene );
 
@@ -213,16 +229,16 @@ public abstract class View3D
 	 */
 	public void dispose()
 	{
-		for ( final ViewOverlay overlay : new ArrayList<ViewOverlay>( _overlays ) )
+		for ( ViewOverlay overlay : new ArrayList<ViewOverlay>( overlays ) )
 		{
 			removeOverlay( overlay );
 		}
 
-		_renderStyleFilters.clear();
+		renderStyleFilters.clear();
 
-		_scene2view = Matrix3D.IDENTITY;
-		_cameraControl = null;
-		_label = null;
+		scene2view = Matrix3D.IDENTITY;
+		cameraControl = null;
+		label = null;
 	}
 
 	/**
@@ -230,78 +246,23 @@ public abstract class View3D
 	 *
 	 * @param   background  Background to be set.
 	 */
-	public void setBackground( @NotNull final Background background )
+	public void setBackground( Background background )
 	{
-		_background.set( background );
-	}
-
-	/**
-	 * Returns the grid shown in the view (when enabled).
-	 *
-	 * @return  Grid.
-	 */
-	public Grid getGrid()
-	{
-		return _grid;
-	}
-
-	/**
-	 * Returns the background of the view.
-	 *
-	 * @return  Background.
-	 */
-	public Background getBackground()
-	{
-		return _background;
-	}
-
-	/**
-	 * Get scene being viewed.
-	 *
-	 * @return  View being viewed.
-	 */
-	public Scene getScene()
-	{
-		return _scene;
+		this.background.set( background );
 	}
 
 	public void setScene( Scene scene )
 	{
-		Scene oldScene = _scene;
+		Scene oldScene = this.scene;
 		if ( oldScene != null )
 		{
 			oldScene.removeSceneUpdateListener( this );
 		}
 
-		_scene = scene;
-		_grid.setCellSize( (int)Math.round( 1.0 / scene.getUnit() ) );
+		this.scene = scene;
+		grid.setCellSize( (int)Math.round( 1.0 / scene.getUnit() ) );
 
 		scene.addSceneUpdateListener( this );
-	}
-
-	/**
-	 * Get multiplicative scale factor from image coordinates (pixels) to
-	 * rotational units (radians).
-	 *
-	 * @return  Scale factor from pixels to radians.
-	 *
-	 * @see     #getResolution
-	 */
-	public double getPixelsToRadiansFactor()
-	{
-		return _pixelsToRadiansFactor;
-	}
-
-	/**
-	 * Set factor from pixels to radians.
-	 *
-	 * @param   factor  Scale factor from pixels to radians (radians per pixel).
-	 *
-	 * @see     #getResolution
-	 */
-	public void setPixelsToRadiansFactor( final double factor )
-	{
-		_pixelsToRadiansFactor = factor;
 	}
 
 	/**
@@ -316,54 +277,8 @@ public abstract class View3D
 	 */
 	public double getPixelsToUnitsFactor()
 	{
-		final Scene scene = getScene();
+		Scene scene = getScene();
 		return getResolution() / ( getZoomFactor() * scene.getUnit() );
-	}
-
-	/**
-	 * Get field of view. This only applies to perspective projections.
-	 *
-	 * @return  Field of view in radians.
-	 */
-	public double getFieldOfView()
-	{
-		return _fieldOfView;
-	}
-
-	/**
-	 * Set field of view. This only applies to perspective projections.
-	 *
-	 * @param   fieldOfView     Field of view in radians.
-	 */
-	public void setFieldOfView( final double fieldOfView )
-	{
-		_fieldOfView = fieldOfView;
-	}
-
-	/**
-	 * Get linear zoom factor. This factor use in combination with the image
-	 * resolution and scene units to translated view units to pixels.
-	 *
-	 * @return  Linear zoom factor.
-	 *
-	 * @see     #getPixelsToUnitsFactor()
-	 */
-	public double getZoomFactor()
-	{
-		return _zoomFactor;
-	}
-
-	/**
-	 * Set linear zoom factor. This factor use in combination with the image
-	 * resolution and scene units to translated view units to pixels.
-	 *
-	 * @param   zoomFactor  Linear zoom factor.
-	 *
-	 * @see     #getPixelsToUnitsFactor()
-	 */
-	public void setZoomFactor( final double zoomFactor )
-	{
-		_zoomFactor = zoomFactor;
 	}
 
 	/**
@@ -423,26 +338,6 @@ public abstract class View3D
 	public abstract void setBackClipDistance( double back );
 
 	/**
-	 * Sets whether view frustum culling is enabled, if supported.
-	 *
-	 * @param   viewFrustumCulling  <code>true</code> to enable view frustum culling.
-	 */
-	public void setViewFrustumCulling( final boolean viewFrustumCulling )
-	{
-		_viewFrustumCulling = viewFrustumCulling;
-	}
-
-	/**
-	 * Sets whether view frustum culling is enabled, if supported.
-	 *
-	 * @return  <code>true</code> if view frustum culling is enabled.
-	 */
-	public boolean isViewFrustumCulling()
-	{
-		return _viewFrustumCulling;
-	}
-
-	/**
 	 * Returns whether the given object is visible in this view.
 	 *
 	 * @param   transform   Object-to-world transformation.
@@ -450,36 +345,15 @@ public abstract class View3D
 	 *
 	 * @return  <code>true</code> if the object is visible.
 	 */
-	public boolean isVisible( final Matrix3D transform, final Object3D object )
+	public boolean isVisible( Matrix3D transform, Object3D object )
 	{
-		boolean result = true;
 		if ( isViewFrustumCulling() )
 		{
-			final Projector projector = getProjector();
-			final Bounds3D obb = object.getOrientedBoundingBox();
-			result = ( obb != null ) && projector.inViewVolume( transform.multiply( getScene2View() ), obb );
+			Projector projector = getProjector();
+			Bounds3D obb = object.getOrientedBoundingBox();
+			return ( obb != null ) && projector.inViewVolume( transform.multiply( getScene2View() ), obb );
 		}
-		return result;
-	}
-
-	/**
-	 * Returns whether (dynamic) level of detail is enabled.
-	 *
-	 * @return  <code>true</code> if level of detail is enabled.
-	 */
-	public boolean isLevelOfDetail()
-	{
-		return _levelOfDetail;
-	}
-
-	/**
-	 * Sets whether (dynamic) level of detail is enabled.
-	 *
-	 * @param   levelOfDetail   <code>true</code> to enable level of detail.
-	 */
-	public void setLevelOfDetail( final boolean levelOfDetail )
-	{
-		_levelOfDetail = levelOfDetail;
+		return true;
 	}
 
 	/**
@@ -487,9 +361,9 @@ public abstract class View3D
 	 *
 	 * @return  Control for this view.
 	 */
-	public CameraControl getCameraControl()
+	public @Nullable CameraControl getCameraControl()
 	{
-		return _cameraControl;
+		return cameraControl;
 	}
 
 	/**
@@ -497,14 +371,14 @@ public abstract class View3D
 	 *
 	 * @param   cameraControl     Control for this view.
 	 */
-	public void setCameraControl( final CameraControl cameraControl )
+	public void setCameraControl( @Nullable CameraControl cameraControl )
 	{
-		final CameraControl oldCameraControl = getCameraControl();
-		_cameraControl = cameraControl;
+		CameraControl oldCameraControl = getCameraControl();
+		this.cameraControl = cameraControl;
 
 		if ( oldCameraControl != cameraControl )
 		{
-			final ViewControlInput controlInput = getControlInput();
+			ViewControlInput controlInput = getControlInput();
 			if ( controlInput != null )
 			{
 				if ( oldCameraControl != null )
@@ -527,7 +401,7 @@ public abstract class View3D
 	 */
 	public Matrix3D getScene2View()
 	{
-		return _scene2view;
+		return scene2view;
 	}
 
 	/**
@@ -535,11 +409,11 @@ public abstract class View3D
 	 *
 	 * @param   scene2view  Scene to view transform.
 	 */
-	public void setScene2View( @NotNull final Matrix3D scene2view )
+	public void setScene2View( Matrix3D scene2view )
 	{
 		if ( !scene2view.equals( getScene2View() ) )
 		{
-			_scene2view = scene2view;
+			this.scene2view = scene2view;
 			update();
 		}
 	}
@@ -551,7 +425,7 @@ public abstract class View3D
 	 */
 	public Matrix3D getView2Scene()
 	{
-		return _scene2view.inverse();
+		return scene2view.inverse();
 	}
 
 	/**
@@ -559,7 +433,7 @@ public abstract class View3D
 	 *
 	 * @return  Component that represents this view.
 	 */
-	public abstract Component getComponent();
+	public abstract @Nullable Component getComponent();
 
 	/**
 	 * Returns the width of the view, in pixels.
@@ -568,7 +442,7 @@ public abstract class View3D
 	 */
 	protected int getWidth()
 	{
-		final Component viewComponent = getComponent();
+		Component viewComponent = getComponent();
 		return viewComponent.getWidth();
 	}
 
@@ -579,7 +453,7 @@ public abstract class View3D
 	 */
 	protected int getHeight()
 	{
-		final Component viewComponent = getComponent();
+		Component viewComponent = getComponent();
 		return viewComponent.getHeight();
 	}
 
@@ -590,12 +464,12 @@ public abstract class View3D
 	 */
 	public double getResolution()
 	{
-		double result = _resolution;
+		double result = resolution;
 
 		if ( result == 0.0 )
 		{
-			final Component component = getComponent();
-			final Toolkit   toolkit   = ( component != null ) ? component.getToolkit() : Toolkit.getDefaultToolkit();
+			Component component = getComponent();
+			Toolkit   toolkit   = ( component != null ) ? component.getToolkit() : Toolkit.getDefaultToolkit();
 
 			result = Scene.INCH / (double)toolkit.getScreenResolution();
 		}
@@ -609,14 +483,14 @@ public abstract class View3D
 	 *
 	 * @param   resolution  Resolution in meters per pixel, 0.0 if automatic.
 	 */
-	public void setResolution( final double resolution )
+	public void setResolution( double resolution )
 	{
 		if ( ( resolution < 0.0 ) || Double.isNaN( resolution ) )
 		{
 			throw new IllegalArgumentException( String.valueOf( resolution ) );
 		}
 
-		_resolution = resolution;
+		this.resolution = resolution;
 	}
 
 	/**
@@ -642,7 +516,7 @@ public abstract class View3D
 	 */
 	public boolean isAnimationRunning()
 	{
-		final Scene scene = getScene();
+		Scene scene = getScene();
 		return scene.isAnimated();
 	}
 
@@ -653,39 +527,19 @@ public abstract class View3D
 	public abstract void update();
 
 	/**
-	 * Get projection policy of this view.
-	 *
-	 * @return  Projection policy.
-	 */
-	public ProjectionPolicy getProjectionPolicy()
-	{
-		return _projectionPolicy;
-	}
-
-	/**
 	 * Set projection policy of this view.
 	 *
 	 * @param   policy  Projection policy.
 	 */
-	public void setProjectionPolicy( final ProjectionPolicy policy )
+	public void setProjectionPolicy( ProjectionPolicy policy )
 	{
-		final ProjectionPolicy oldValue = _projectionPolicy;
+		ProjectionPolicy oldValue = projectionPolicy;
 		if ( policy != oldValue )
 		{
-			_projectionPolicy = policy;
-			_pcs.firePropertyChange( PROJECTION_POLICY_PROPERTY, oldValue, policy );
+			projectionPolicy = policy;
+			pcs.firePropertyChange( PROJECTION_POLICY_PROPERTY, oldValue, policy );
 			update();
 		}
-	}
-
-	/**
-	 * Get rendering policy of this view.
-	 *
-	 * @return  Projection policy.
-	 */
-	public RenderingPolicy getRenderingPolicy()
-	{
-		return _renderingPolicy;
 	}
 
 	/**
@@ -693,13 +547,13 @@ public abstract class View3D
 	 *
 	 * @param   policy  Rendering policy.
 	 */
-	public void setRenderingPolicy( final RenderingPolicy policy )
+	public void setRenderingPolicy( RenderingPolicy policy )
 	{
-		final RenderingPolicy oldValue = _renderingPolicy;
+		RenderingPolicy oldValue = renderingPolicy;
 		if ( policy != oldValue )
 		{
-			_renderingPolicy = policy;
-			_pcs.firePropertyChange( RENDERING_POLICY_PROPERTY, oldValue, policy );
+			renderingPolicy = policy;
+			pcs.firePropertyChange( RENDERING_POLICY_PROPERTY, oldValue, policy );
 			update();
 		}
 	}
@@ -709,10 +563,9 @@ public abstract class View3D
 	 *
 	 * @return  Render style filters.
 	 */
-	@NotNull
 	public Collection<RenderStyleFilter> getRenderStyleFilters()
 	{
-		return Collections.unmodifiableList( _renderStyleFilters );
+		return Collections.unmodifiableList( renderStyleFilters );
 	}
 
 	/**
@@ -720,9 +573,9 @@ public abstract class View3D
 	 *
 	 * @param   styleFilter     Render style filter to add.
 	 */
-	public void appendRenderStyleFilter( @NotNull final RenderStyleFilter styleFilter )
+	public void appendRenderStyleFilter( RenderStyleFilter styleFilter )
 	{
-		_renderStyleFilters.add( styleFilter );
+		renderStyleFilters.add( styleFilter );
 	}
 
 	/**
@@ -730,9 +583,9 @@ public abstract class View3D
 	 *
 	 * @param   styleFilter     Render style filter to remove.
 	 */
-	public void removeRenderStyleFilter( @NotNull final RenderStyleFilter styleFilter )
+	public void removeRenderStyleFilter( RenderStyleFilter styleFilter )
 	{
-		if ( !_renderStyleFilters.remove( styleFilter ) )
+		if ( !renderStyleFilters.remove( styleFilter ) )
 		{
 			throw new IllegalArgumentException();
 		}
@@ -743,7 +596,7 @@ public abstract class View3D
 	 */
 	public void clearRenderStyleFilters()
 	{
-		_renderStyleFilters.clear();
+		renderStyleFilters.clear();
 	}
 
 	/**
@@ -751,7 +604,7 @@ public abstract class View3D
 	 *
 	 * @return  the {@link Projector} for this view
 	 */
-	public abstract Projector getProjector();
+	public abstract @Nullable Projector getProjector();
 
 	/**
 	 * Returns the {@link ViewControlInput}, if this class has one. If it
@@ -768,9 +621,8 @@ public abstract class View3D
 	 *
 	 * @param   overlay     {@link ViewOverlay} to add.
 	 */
-	public void addOverlay( @NotNull final ViewOverlay overlay )
+	public void addOverlay( ViewOverlay overlay )
 	{
-		final List<ViewOverlay> overlays = _overlays;
 		if ( overlays.contains( overlay ) )
 		{
 			throw new IllegalArgumentException();
@@ -786,9 +638,8 @@ public abstract class View3D
 	 *
 	 * @param   overlay     {@link ViewOverlay} to remove.
 	 */
-	public void removeOverlay( @NotNull final ViewOverlay overlay )
+	public void removeOverlay( ViewOverlay overlay )
 	{
-		final List<ViewOverlay> overlays = _overlays;
 		if ( !overlays.remove( overlay ) )
 		{
 			throw new IllegalArgumentException();
@@ -804,7 +655,7 @@ public abstract class View3D
 	 */
 	protected boolean hasOverlay()
 	{
-		return !_overlays.isEmpty();
+		return !overlays.isEmpty();
 	}
 
 	/**
@@ -812,91 +663,12 @@ public abstract class View3D
 	 *
 	 * @param   g2d     Graphics to paint to.
 	 */
-	protected void paintOverlay( @NotNull final Graphics2D g2d )
+	protected void paintOverlay( Graphics2D g2d )
 	{
-		for ( final ViewOverlay overlay : _overlays )
+		for ( ViewOverlay overlay : overlays )
 		{
 			overlay.paintOverlay( this, g2d );
 		}
-	}
-
-	/**
-	 * Get label of view.
-	 *
-	 * @return  Label of view;
-	 *          <code>null</code> if label has no label.
-	 */
-	public String getLabel()
-	{
-		return _label;
-	}
-
-	/**
-	 * Set label of view.
-	 *
-	 * @param   label   Label of view (<code>null</code> to remove label).
-	 */
-	public void setLabel( final String label )
-	{
-		_label = label;
-	}
-
-	/**
-	 * Get scene size adjustment for zoom-to-fit operation. The scene bounds are
-	 * increased by this amount before calculating how to fit the scene in the
-	 * view. This can be used when additional room around the viewed scene is
-	 * desired.
-	 *
-	 * @return  Scene size adjustment for zoom-to-fit operation.
-	 *
-	 * @see     #zoomToFitScene
-	 * @see     #zoomToFitSceneBounds
-	 */
-	public Vector3D getZoomToFitSceneSizeAdjustment()
-	{
-		return _zoomToFitSceneSizeAdjustment;
-	}
-
-	/**
-	 * Set scene size adjustment for zoom-to-fit operation. The scene bounds are
-	 * increased by this amount before calculating how to fit the scene in the
-	 * view. This can be used when additional room around the viewed scene is
-	 * desired.
-	 *
-	 * @param   adjustment  Scene size adjustment for zoom-to-fit operation.
-	 *
-	 * @see     #zoomToFitScene
-	 * @see     #zoomToFitSceneBounds
-	 */
-	public void setZoomToFitSceneSizeAdjustment( final Vector3D adjustment )
-	{
-		_zoomToFitSceneSizeAdjustment = adjustment;
-	}
-
-	/**
-	 * Get adjustment to zoom factor when fitting bounds within a view. This can
-	 * be used when additional room around the viewed bounds is desired.
-	 *
-	 * @return  Zoom factor adjustment factor (e.g. 0.95 to zoom to 95%).
-	 *
-	 * @see     #zoomToFitViewBounds
-	 */
-	public double getZoomToFitZoomAdjust()
-	{
-		return _zoomToFitZoomAdjust;
-	}
-
-	/**
-	 * Set adjustment to zoom factor when fitting bounds within a view. This can
-	 * be used when additional room around the viewed bounds is desired.
-	 *
-	 * @param   adjustment  Zoom factor adjustment factor (e.g. 0.95 to zoom to 95%).
-	 *
-	 * @see     #zoomToFitViewBounds
-	 */
-	public void setZoomToFitZoomAdjust( final double adjustment )
-	{
-		_zoomToFitZoomAdjust = adjustment;
 	}
 
 	/**
@@ -908,9 +680,9 @@ public abstract class View3D
 	 */
 	public void zoomToFitScene()
 	{
-		final Scene scene = getScene();
+		Scene scene = getScene();
 
-		final Bounds3D sceneBounds = scene.getBounds();
+		Bounds3D sceneBounds = scene.getBounds();
 		if ( sceneBounds != null )
 		{
 			zoomToFitSceneBounds( sceneBounds );
@@ -924,11 +696,11 @@ public abstract class View3D
 	 *
 	 * @param   sceneBounds     Bounds in scene to fit in view.
 	 */
-	public void zoomToFitSceneBounds( @NotNull final Bounds3D sceneBounds )
+	public void zoomToFitSceneBounds( Bounds3D sceneBounds )
 	{
-		final Bounds3D adjustedBounds;
+		Bounds3D adjustedBounds;
 
-		final Vector3D adjustment = _zoomToFitSceneSizeAdjustment;
+		Vector3D adjustment = zoomToFitSceneSizeAdjustment;
 		if ( ( adjustment != null ) && !Vector3D.ZERO.equals( adjustment ) )
 		{
 			adjustedBounds = new Bounds3D( sceneBounds.v1.x - 0.5 * adjustment.x, sceneBounds.v1.y - 0.5 * adjustment.y, sceneBounds.v1.z - 0.5 * adjustment.z,
@@ -949,66 +721,66 @@ public abstract class View3D
 	 *
 	 * @param   viewBounds  Bounds in view to fit in view.
 	 */
-	public void zoomToFitViewBounds( @NotNull final Bounds3D viewBounds )
+	public void zoomToFitViewBounds( Bounds3D viewBounds )
 	{
-		final double viewSizeX = viewBounds.v2.x - viewBounds.v1.x;
-		final double viewSizeY = viewBounds.v2.y - viewBounds.v1.y;
+		double viewSizeX = viewBounds.v2.x - viewBounds.v1.x;
+		double viewSizeY = viewBounds.v2.y - viewBounds.v1.y;
 
-		final Scene scene = getScene();
-		final double unscaledPixels2units = getResolution() / scene.getUnit();
-		final double aspectRatio = getAspectRatio();
-		final double fieldOfView = getFieldOfView();
-		final double frontClipDistance = getFrontClipDistance();
+		Scene scene = getScene();
+		double unscaledPixels2units = getResolution() / scene.getUnit();
+		double aspectRatio = getAspectRatio();
+		double fieldOfView = getFieldOfView();
+		double frontClipDistance = getFrontClipDistance();
 
-		final double scaleX = (double)getWidth() / viewSizeX;
-		final double scaleY = (double)getHeight() / viewSizeY;
-		final double zoomFactor = Math.min( scaleX, scaleY ) * unscaledPixels2units;
+		double scaleX = (double)getWidth() / viewSizeX;
+		double scaleY = (double)getHeight() / viewSizeY;
+		double zoomFactor = Math.min( scaleX, scaleY ) * unscaledPixels2units;
 
-		final double eyeDistance2width = 2.0 * Math.tan( fieldOfView / 2.0 );
-		final double eyeDistance = Math.max( viewSizeX, aspectRatio * viewSizeY ) / eyeDistance2width;
+		double eyeDistance2width = 2.0 * Math.tan( fieldOfView / 2.0 );
+		double eyeDistance = Math.max( viewSizeX, aspectRatio * viewSizeY ) / eyeDistance2width;
 
-		final double viewOriginX = 0.5 * ( viewBounds.v1.x + viewBounds.v2.x );
-		final double viewOriginY = 0.5 * ( viewBounds.v1.y + viewBounds.v2.y );
-		final double viewOriginZ = viewBounds.v2.z + Math.max( frontClipDistance, eyeDistance );
+		double viewOriginX = 0.5 * ( viewBounds.v1.x + viewBounds.v2.x );
+		double viewOriginY = 0.5 * ( viewBounds.v1.y + viewBounds.v2.y );
+		double viewOriginZ = viewBounds.v2.z + Math.max( frontClipDistance, eyeDistance );
 
-		final Matrix3D oldScene2View = getScene2View();
-		final Matrix3D scene2view = oldScene2View.minus( viewOriginX, viewOriginY, viewOriginZ );
+		Matrix3D oldScene2View = getScene2View();
+		Matrix3D scene2view = oldScene2View.minus( viewOriginX, viewOriginY, viewOriginZ );
 
-		setZoomFactor( _zoomToFitZoomAdjust * zoomFactor );
+		setZoomFactor( zoomToFitZoomAdjust * zoomFactor );
 		setScene2View( scene2view );
 	}
 
-	public void contentNodeAdded( final SceneUpdateEvent event )
+	public void contentNodeAdded( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void contentNodeContentUpdated( final SceneUpdateEvent event )
+	public void contentNodeContentUpdated( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void contentNodePropertyChanged( final SceneUpdateEvent event )
+	public void contentNodePropertyChanged( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void contentNodeRemoved( final SceneUpdateEvent event )
+	public void contentNodeRemoved( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void ambientLightChanged( final SceneUpdateEvent event )
+	public void ambientLightChanged( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void animationStarted( final SceneUpdateEvent event )
+	public void animationStarted( SceneUpdateEvent event )
 	{
 		update();
 	}
 
-	public void animationStopped( final SceneUpdateEvent event )
+	public void animationStopped( SceneUpdateEvent event )
 	{
 	}
 
@@ -1019,9 +791,9 @@ public abstract class View3D
 	 *
 	 * @param   listener    Listener to be added.
 	 */
-	public void addPropertyChangeListener( final PropertyChangeListener listener )
+	public void addPropertyChangeListener( PropertyChangeListener listener )
 	{
-		_pcs.addPropertyChangeListener( listener );
+		pcs.addPropertyChangeListener( listener );
 	}
 
 	/**
@@ -1032,9 +804,9 @@ public abstract class View3D
 	 * @param   propertyName    Name of the property.
 	 * @param   listener        Listener to be added.
 	 */
-	public void addPropertyChangeListener( final String propertyName, final PropertyChangeListener listener )
+	public void addPropertyChangeListener( String propertyName, PropertyChangeListener listener )
 	{
-		_pcs.addPropertyChangeListener( propertyName, listener );
+		pcs.addPropertyChangeListener( propertyName, listener );
 	}
 
 	/**
@@ -1042,9 +814,9 @@ public abstract class View3D
 	 *
 	 * @param   listener    Listener to be added.
 	 */
-	public void addViewListener( final ViewListener listener )
+	public void addViewListener( ViewListener listener )
 	{
-		_viewListeners.add( listener );
+		viewListeners.add( listener );
 	}
 
 	/**
@@ -1052,9 +824,9 @@ public abstract class View3D
 	 *
 	 * @param   listener    Listener to be removed.
 	 */
-	public void removeViewListener( final ViewListener listener )
+	public void removeViewListener( ViewListener listener )
 	{
-		_viewListeners.remove( listener );
+		viewListeners.remove( listener );
 	}
 
 	/**
@@ -1062,7 +834,7 @@ public abstract class View3D
 	 */
 	protected void fireBeforeFrameEvent()
 	{
-		for ( final ViewListener listener : _viewListeners )
+		for ( ViewListener listener : viewListeners )
 		{
 			listener.beforeFrame( this );
 		}
@@ -1073,10 +845,9 @@ public abstract class View3D
 	 */
 	protected void fireAfterFrameEvent()
 	{
-		for ( final ViewListener listener : _viewListeners )
+		for ( ViewListener listener : viewListeners )
 		{
 			listener.afterFrame( this );
 		}
 	}
-
 }

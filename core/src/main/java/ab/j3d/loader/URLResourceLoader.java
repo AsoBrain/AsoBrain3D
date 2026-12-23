@@ -20,10 +20,9 @@
  */
 package ab.j3d.loader;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.net.*;
-
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements the {@link ResourceLoader} interface for resources
@@ -32,23 +31,18 @@ import org.jetbrains.annotations.*;
  * @author  Peter S. Heijnen.
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class URLResourceLoader
 	implements ResourceLoader
 {
 	/**
 	 * Base URL to load resources from.
 	 */
-	@NotNull
-	private final URL _baseUrl;
+	private final URL baseUrl;
 
-	/**
-	 * Construct resource loader.
-	 *
-	 * @param   baseUrl     Base URL to load resources from.
-	 */
-	public URLResourceLoader( @NotNull final URL baseUrl )
+	public URLResourceLoader( URL baseUrl )
 	{
-		_baseUrl = baseUrl;
+		this.baseUrl = baseUrl;
 	}
 
 	/**
@@ -56,13 +50,13 @@ public class URLResourceLoader
 	 *
 	 * @param   baseFile   Image file.
 	 */
-	public URLResourceLoader( @NotNull final File baseFile )
+	public URLResourceLoader( File baseFile )
 	{
-		final URI uri = baseFile.toURI();
+		URI uri = baseFile.toURI();
 		try
 		{
-			final URL url = uri.toURL();
-			_baseUrl = url;
+			URL url = uri.toURL();
+			baseUrl = url;
 		}
 		catch ( MalformedURLException e )
 		{
@@ -71,11 +65,11 @@ public class URLResourceLoader
 		}
 	}
 
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
 		try
 		{
-			return new URL( _baseUrl, path );
+			return new URL( baseUrl, path );
 		}
 		catch ( MalformedURLException e )
 		{
@@ -83,11 +77,11 @@ public class URLResourceLoader
 		}
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
 		InputStream result = null;
 
-		final URL url = getResource( path );
+		URL url = getResource( path );
 		if ( url != null )
 		{
 			try
@@ -96,7 +90,7 @@ public class URLResourceLoader
 			}
 			catch ( IOException e )
 			{
-				System.err.println( "error: getResource( '" + url + "' ) => " + e );
+				log.warn( "error: getResource( '{}' ) => {}", url, e );
 			}
 		}
 

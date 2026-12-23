@@ -23,7 +23,7 @@ import java.io.*;
 import java.net.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Library providing texture images.
@@ -41,8 +41,7 @@ public interface TextureLibrary
 	 *
 	 * @throws IOException if an I/O error occurs while reading the image.
 	 */
-	@Nullable
-	BufferedImage loadImage( @NotNull TextureMap textureMap )
+	@Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException;
 
 	/**
@@ -54,8 +53,7 @@ public interface TextureLibrary
 	 *
 	 * @throws IOException if an I/O error occurs while reading the image.
 	 */
-	@Nullable
-	InputStream openImageStream( @NotNull TextureMap textureMap )
+	@Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException;
 
 	/**
@@ -66,8 +64,7 @@ public interface TextureLibrary
 	 *
 	 * @return Texture image file, if available.
 	 */
-	@Nullable
-	File getFile( @NotNull TextureMap textureMap );
+	@Nullable File getFile( TextureMap textureMap );
 
 	/**
 	 * Returns a URL of the image for the given texture map, if available.
@@ -76,6 +73,5 @@ public interface TextureLibrary
 	 *
 	 * @return Texture image URL, if available.
 	 */
-	@Nullable
-	URL getUrl( @NotNull TextureMap textureMap );
+	@Nullable URL getUrl( TextureMap textureMap );
 }

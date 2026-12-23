@@ -18,6 +18,8 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -48,22 +50,58 @@ import ab.j3d.view.*;
 public class OrbitCameraControl
 	extends CameraControl
 {
-	private double _originX;
-	private double _originY;
-	private double _originZ;
-	private double _rotationX;
-	private double _rotationY;
-	private double _rotationZ;
-	private double _translationX;
-	private double _translationY;
-	private double _translationZ;
+	private double originX;
+	private double originY;
+	private double originZ;
+	/**
+	 * Get rotation around X axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double rotationX;
+	/**
+	 * Get rotation around Y axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double rotationY;
+	/**
+	 * Get rotation around Z axis (in degrees).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double rotationZ;
+	/**
+	 * Get translation along X axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double translationX;
+	/**
+	 * Get translation along Y axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double translationY;
+	/**
+	 * Get translation along Z axis (in model units).
+	 *
+	 */
+	@Getter
+	@Setter
+	private double translationZ;
 
-	private double _dragStartRotationX;
-	private double _dragStartRotationY;
+	private double dragStartRotationX;
+	private double dragStartRotationY;
 //	private double _dragStartRotationZ;
-	private double _dragStartTranslationX;
-	private double _dragStartTranslationY;
-	private double _dragStartTranslationZ;
+	private double dragStartTranslationX;
+	private double dragStartTranslationY;
+	private double dragStartTranslationZ;
 
 	/**
 	 * Saved view settings.
@@ -71,7 +109,7 @@ public class OrbitCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private final double[] _savedSettings;
+	private final double[] savedSettings;
 
 	/**
 	 * Create orbit camera control with no rotations and a distance of one meter
@@ -79,7 +117,7 @@ public class OrbitCameraControl
 	 *
 	 * @param   view    View to be controlled.
 	 */
-	public OrbitCameraControl( final View3D view )
+	public OrbitCameraControl( View3D view )
 	{
 		this( view, 1.0 );
 	}
@@ -91,7 +129,7 @@ public class OrbitCameraControl
 	 * @param   view        View to be controlled.
 	 * @param   distance    Distance from origin.
 	 */
-	public OrbitCameraControl( final View3D view, final double distance )
+	public OrbitCameraControl( View3D view, double distance )
 	{
 		this( view, 0.0, 0.0, 0.0, 0.0, -distance, 0.0 );
 	}
@@ -107,7 +145,7 @@ public class OrbitCameraControl
 	 * @param   y           Initial translation along Y axis.
 	 * @param   z           Initial translation along Z axis.
 	 */
-	public OrbitCameraControl( final View3D view, final double rx, final double ry, final double rz, final double x, final double y, final double z )
+	public OrbitCameraControl( View3D view, double rx, double ry, double rz, double x, double y, double z )
 	{
 		this( view, 0.0, 0.0, 0.0, rx, ry, rz, x, y, z );
 	}
@@ -127,92 +165,92 @@ public class OrbitCameraControl
 	 * @param   y       Initial translation along Y axis.
 	 * @param   z       Initial translation along Z axis.
 	 */
-	public OrbitCameraControl( final View3D view, final double ox, final double oy, final double oz, final double rx, final double ry, final double rz, final double x, final double y, final double z )
+	public OrbitCameraControl( View3D view, double ox, double oy, double oz, double rx, double ry, double rz, double x, double y, double z )
 	{
 		super( view );
 
-		_originX               = 0.0;
-		_originY               = 0.0;
-		_originZ               = 0.0;
-		_dragStartRotationX    = 0.0;
-		_dragStartRotationY    = 0.0;
+		originX               = 0.0;
+		originY               = 0.0;
+		originZ               = 0.0;
+		dragStartRotationX    = 0.0;
+		dragStartRotationY    = 0.0;
 //		_dragStartRotationZ    = 0.0;
-		_dragStartTranslationX = 0.0;
-		_dragStartTranslationY = 0.0;
-		_dragStartTranslationZ = 0.0;
+		dragStartTranslationX = 0.0;
+		dragStartTranslationY = 0.0;
+		dragStartTranslationZ = 0.0;
 
-		_savedSettings = new double[] { _originX = ox, _originY = oy, _originZ = oz, _rotationX = rx, _rotationY = ry, _rotationZ = rz, _translationX = x, _translationY = y, _translationZ = z };
+		savedSettings = new double[] { originX = ox, originY = oy, originZ = oz, rotationX = rx, rotationY = ry, rotationZ = rz, translationX = x, translationY = y, translationZ = z };
 		updateTransform();
 	}
 
 	private void updateTransform()
 	{
-		final Matrix3D originTransform = Matrix3D.getTranslation( _originX, _originY, _originZ );
+		Matrix3D originTransform = Matrix3D.getTranslation( originX, originY, originZ );
 
-		setScene2View( originTransform.multiply( Matrix3D.getTransform( _rotationX, _rotationY, _rotationZ, _translationX, _translationY, _translationZ ) ) );
+		setScene2View( originTransform.multiply( Matrix3D.getTransform( rotationX, rotationY, rotationZ, translationX, translationY, translationZ ) ) );
 	}
 
 	public void save()
 	{
-		final double[] saved = _savedSettings;
-		saved[ 0 ] = _originX;
-		saved[ 1 ] = _originY;
-		saved[ 2 ] = _originZ;
-		saved[ 3 ] = _rotationX;
-		saved[ 4 ] = _rotationY;
-		saved[ 5 ] = _rotationZ;
-		saved[ 6 ] = _translationX;
-		saved[ 7 ] = _translationY;
-		saved[ 8 ] = _translationZ;
+		double[] saved = savedSettings;
+		saved[ 0 ] = originX;
+		saved[ 1 ] = originY;
+		saved[ 2 ] = originZ;
+		saved[ 3 ] = rotationX;
+		saved[ 4 ] = rotationY;
+		saved[ 5 ] = rotationZ;
+		saved[ 6 ] = translationX;
+		saved[ 7 ] = translationY;
+		saved[ 8 ] = translationZ;
 	}
 
 	public void restore()
 	{
-		final double[] saved = _savedSettings;
-		_originX      = saved[ 0 ];
-		_originY      = saved[ 1 ];
-		_originZ      = saved[ 2 ];
-		_rotationX    = saved[ 3 ];
-		_rotationY    = saved[ 4 ];
-		_rotationZ    = saved[ 5 ];
-		_translationX = saved[ 6 ];
-		_translationY = saved[ 7 ];
-		_translationZ = saved[ 8 ];
+		double[] saved = savedSettings;
+		originX      = saved[ 0 ];
+		originY      = saved[ 1 ];
+		originZ      = saved[ 2 ];
+		rotationX    = saved[ 3 ];
+		rotationY    = saved[ 4 ];
+		rotationZ    = saved[ 5 ];
+		translationX = saved[ 6 ];
+		translationY = saved[ 7 ];
+		translationZ = saved[ 8 ];
 
 		updateTransform();
 	}
 
-	public void saveSettings( final Properties settings )
+	public void saveSettings( @Nullable Properties settings )
 	{
 		if ( settings == null )
 			throw new NullPointerException( "settings" );
 
-		settings.setProperty( "ox", String.valueOf( _originX      ) );
-		settings.setProperty( "oy", String.valueOf( _originY      ) );
-		settings.setProperty( "oz", String.valueOf( _originZ      ) );
-		settings.setProperty( "rx", String.valueOf( _rotationX    ) );
-		settings.setProperty( "ry", String.valueOf( _rotationY    ) );
-		settings.setProperty( "rz", String.valueOf( _rotationZ    ) );
-		settings.setProperty( "x" , String.valueOf( _translationX ) );
-		settings.setProperty( "y" , String.valueOf( _translationY ) );
-		settings.setProperty( "z" , String.valueOf( _translationZ ) );
+		settings.setProperty( "ox", String.valueOf( originX      ) );
+		settings.setProperty( "oy", String.valueOf( originY      ) );
+		settings.setProperty( "oz", String.valueOf( originZ      ) );
+		settings.setProperty( "rx", String.valueOf( rotationX    ) );
+		settings.setProperty( "ry", String.valueOf( rotationY    ) );
+		settings.setProperty( "rz", String.valueOf( rotationZ    ) );
+		settings.setProperty( "x" , String.valueOf( translationX ) );
+		settings.setProperty( "y" , String.valueOf( translationY ) );
+		settings.setProperty( "z" , String.valueOf( translationZ ) );
 	}
 
-	public void loadSettings( final Properties settings )
+	public void loadSettings( Properties settings )
 	{
 		try
 		{
-			final double ox = Double.parseDouble( settings.getProperty( "ox" ) );
-			final double oy = Double.parseDouble( settings.getProperty( "oy" ) );
-			final double oz = Double.parseDouble( settings.getProperty( "oz" ) );
-			final double rx = Double.parseDouble( settings.getProperty( "rx" ) );
-			final double ry = Double.parseDouble( settings.getProperty( "ry" ) );
-			final double rz = Double.parseDouble( settings.getProperty( "rz" ) );
-			final double x  = Double.parseDouble( settings.getProperty( "x" ) );
-			final double y  = Double.parseDouble( settings.getProperty( "y" ) );
-			final double z  = Double.parseDouble( settings.getProperty( "z" ) );
+			double ox = Double.parseDouble( settings.getProperty( "ox" ) );
+			double oy = Double.parseDouble( settings.getProperty( "oy" ) );
+			double oz = Double.parseDouble( settings.getProperty( "oz" ) );
+			double rx = Double.parseDouble( settings.getProperty( "rx" ) );
+			double ry = Double.parseDouble( settings.getProperty( "ry" ) );
+			double rz = Double.parseDouble( settings.getProperty( "rz" ) );
+			double x  = Double.parseDouble( settings.getProperty( "x" ) );
+			double y  = Double.parseDouble( settings.getProperty( "y" ) );
+			double z  = Double.parseDouble( settings.getProperty( "z" ) );
 
-			final double[] saved = _savedSettings;
+			double[] saved = savedSettings;
 			saved[ 0 ] = ox;
 			saved[ 1 ] = oy;
 			saved[ 2 ] = oz;
@@ -231,26 +269,26 @@ public class OrbitCameraControl
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		_dragStartRotationX    = _rotationX;
-		_dragStartRotationY    = _rotationY;
+		dragStartRotationX    = rotationX;
+		dragStartRotationY    = rotationY;
 //		_dragStartRotationZ    = _rotationZ;
-		_dragStartTranslationX = _translationX;
-		_dragStartTranslationY = _translationY;
-		_dragStartTranslationZ = _translationZ;
+		dragStartTranslationX = translationX;
+		dragStartTranslationY = translationY;
+		dragStartTranslationZ = translationZ;
 
 		super.mousePressed( event );
 	}
 
 	@Override
-	protected boolean isDragStartEvent( final ControlInputEvent event )
+	protected boolean isDragStartEvent( ControlInputEvent event )
 	{
 		return true;
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 		if ( isCaptured() )
 		{
@@ -269,151 +307,31 @@ public class OrbitCameraControl
 		}
 	}
 
-	protected void rotate( final ControlInputEvent event )
+	protected void rotate( ControlInputEvent event )
 	{
-		final double toDegrees = Math.toDegrees( _view.getPixelsToRadiansFactor() );
+		double toDegrees = Math.toDegrees( view.getPixelsToRadiansFactor() );
 
-		_rotationY = _dragStartRotationY + toDegrees * (double)event.getDragDeltaX();
-		_rotationX = _dragStartRotationX - toDegrees * (double)event.getDragDeltaY();
+		rotationY = dragStartRotationY + toDegrees * (double)event.getDragDeltaX();
+		rotationX = dragStartRotationX - toDegrees * (double)event.getDragDeltaY();
 
 		updateTransform();
 	}
 
-	protected void pan( final ControlInputEvent event )
+	protected void pan( ControlInputEvent event )
 	{
-		final double toUnits = _view.getPixelsToUnitsFactor();
+		double toUnits = view.getPixelsToUnitsFactor();
 
-		_translationX = _dragStartTranslationX + toUnits * (double)event.getDragDeltaX();
-		_translationY = _dragStartTranslationY - toUnits * (double)event.getDragDeltaY();
+		translationX = dragStartTranslationX + toUnits * (double)event.getDragDeltaX();
+		translationY = dragStartTranslationY - toUnits * (double)event.getDragDeltaY();
 
 		updateTransform();
 	}
 
-	protected void zoom( final ControlInputEvent event )
+	protected void zoom( ControlInputEvent event )
 	{
-		final double toUnits = _view.getPixelsToUnitsFactor();
+		double toUnits = view.getPixelsToUnitsFactor();
 
-		_translationZ = _dragStartTranslationZ - toUnits * (double)event.getDragDeltaY();
+		translationZ = dragStartTranslationZ - toUnits * (double)event.getDragDeltaY();
 		updateTransform();
-	}
-
-	/**
-	 * Get rotation around X axis (in degrees).
-	 *
-	 * @return  Rotation around X axis (in degrees).
-	 */
-	public double getRotationX()
-	{
-		return _rotationX;
-	}
-
-	/**
-	 * Set rotation around X axis (in degrees).
-	 *
-	 * @param   value   Rotation around X axis (in degrees).
-	 */
-	public void setRotationX( final double value )
-	{
-		_rotationX = value;
-	}
-
-	/**
-	 * Get rotation around Y axis (in degrees).
-	 *
-	 * @return  Rotation around Y axis (in degrees).
-	 */
-	public double getRotationY()
-	{
-		return _rotationY;
-	}
-
-	/**
-	 * Set rotation around Y axis (in degrees).
-	 *
-	 * @param   value   Rotation around Y axis (in degrees).
-	 */
-	public void setRotationY( final double value )
-	{
-		_rotationY = value;
-	}
-
-	/**
-	 * Get rotation around Z axis (in degrees).
-	 *
-	 * @return  Rotation around Z axis (in degrees).
-	 */
-	public double getRotationZ()
-	{
-		return _rotationZ;
-	}
-
-	/**
-	 * Set rotation around Z axis (in degrees).
-	 *
-	 * @param   value   Rotation around Z axis (in degrees).
-	 */
-	public void setRotationZ( final double value )
-	{
-		_rotationZ = value;
-	}
-
-	/**
-	 * Get translation along X axis (in model units).
-	 *
-	 * @return  Translation along X axis (in model units).
-	 */
-	public double getTranslationX()
-	{
-		return _translationX;
-	}
-
-	/**
-	 * Set translation along X axis (in model units).
-	 *
-	 * @param   value   Translation along X axis (in model units).
-	 */
-	public void setTranslationX( final double value )
-	{
-		_translationX = value;
-	}
-
-	/**
-	 * Get translation along Y axis (in model units).
-	 *
-	 * @return  Translation along Y axis (in model units).
-	 */
-	public double getTranslationY()
-	{
-		return _translationY;
-	}
-
-	/**
-	 * Set translation along Y axis (in model units).
-	 *
-	 * @param   value   Translation along Y axis (in model units).
-	 */
-	public void setTranslationY( final double value )
-	{
-		_translationY = value;
-	}
-
-	/**
-	 * Get translation along Z axis (in model units).
-	 *
-	 * @return  Translation along Z axis (in model units).
-	 */
-	public double getTranslationZ()
-	{
-		return _translationZ;
-	}
-
-	/**
-	 * Set translation along Z axis (in model units).
-	 *
-	 * @param   value   Translation along Z axis (in model units).
-	 */
-	public void setTranslationZ( final double value )
-	{
-		_translationZ = value;
 	}
 }

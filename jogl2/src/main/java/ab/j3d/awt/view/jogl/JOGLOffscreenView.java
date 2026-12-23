@@ -18,6 +18,9 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.image.*;
 import java.util.*;
@@ -36,63 +39,68 @@ import com.jogamp.opengl.util.awt.*;
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class JOGLOffscreenView
 	extends OffscreenView3D
 {
 	/**
 	 * Engine that created this view.
 	 */
-	private final JOGLEngine _joglEngine;
+	private final JOGLEngine joglEngine;
 
 	/**
 	 * Off-screen rendering target.
 	 */
-	private final GLOffscreenAutoDrawable _drawable;
+	private final GLOffscreenAutoDrawable drawable;
 
 	/**
 	 * Specifies which OpenGL capabilities should be used, if available.
 	 */
-	private final JOGLConfiguration _configuration;
+	@Getter
+	private final JOGLConfiguration configuration;
 
 	/**
 	 * Provides information about OpenGL capabilities.
 	 */
-	private JOGLCapabilities _capabilities = null;
+	private @Nullable JOGLCapabilities capabilities = null;
 
 	/**
 	 * Scene input translator for this View.
 	 */
-	private final ViewControlInput _controlInput;
+	@Getter
+	private final ViewControlInput controlInput;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
-	private double _frontClipDistance;
+	@Getter
+	private double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
-	private double _backClipDistance;
+	@Getter
+	private double backClipDistance;
 
 	/**
 	 * JOGL renderer.
 	 */
-	private JOGLRenderer _renderer;
+	private @Nullable JOGLRenderer renderer;
 
 	/**
 	 * Graphics context for painting 2D graphics to the GL.
 	 */
-	private JOGLGraphics2D _graphics2D;
+	private @Nullable JOGLGraphics2D graphics2D;
 
 	/**
 	 * Prevents the view from being disposed multiple times.
 	 */
-	private boolean _disposed = false;
+	private boolean disposed = false;
 
 	/**
 	 * Copies the framebuffer to an AWT buffered image.
 	 */
-	private AWTGLReadBufferUtil _framebufferReader = null;
+	private @Nullable AWTGLReadBufferUtil framebufferReader = null;
 
 	/**
 	 * Construct new view with an alpha channel.
@@ -100,7 +108,7 @@ public class JOGLOffscreenView
 	 * @param joglEngine Engine that created this view.
 	 * @param scene      Scene to view.
 	 */
-	public JOGLOffscreenView( final JOGLEngine joglEngine, final Scene scene )
+	public JOGLOffscreenView( JOGLEngine joglEngine, Scene scene )
 	{
 		this( joglEngine, scene, true );
 	}
@@ -112,26 +120,26 @@ public class JOGLOffscreenView
 	 * @param scene      Scene to view.
 	 * @param alpha      {@code true} to include an alpha channel.
 	 */
-	public JOGLOffscreenView( final JOGLEngine joglEngine, final Scene scene, final boolean alpha )
+	public JOGLOffscreenView( JOGLEngine joglEngine, Scene scene, boolean alpha )
 	{
 		super( scene );
 
-		final GLProfile profile = GLProfile.get( GLProfile.GL2 );
+		GLProfile profile = GLProfile.get( GLProfile.GL2 );
 		if ( !Threading.isOpenGLThread() )
 		{
 			throw new IllegalStateException( "Must be called from OpenGL thread" );
 		}
 
-		_joglEngine = joglEngine;
-		_frontClipDistance = 0.1 / scene.getUnit();
-		_backClipDistance = 100.0 / scene.getUnit();
-		_renderer = null;
-		_graphics2D = null;
+		this.joglEngine = joglEngine;
+		frontClipDistance = 0.1 / scene.getUnit();
+		backClipDistance = 100.0 / scene.getUnit();
+		renderer = null;
+		graphics2D = null;
 
 		/* Use heavyweight popups, since we use a heavyweight canvas */
 		JPopupMenu.setDefaultLightWeightPopupEnabled( false );
 
-		final GLCapabilities capabilities = new GLCapabilities( profile );
+		var capabilities = new GLCapabilities( profile );
 		capabilities.setRedBits( 8 );
 		capabilities.setGreenBits( 8 );
 		capabilities.setBlueBits( 8 );
@@ -142,13 +150,13 @@ public class JOGLOffscreenView
 		capabilities.setDoubleBuffered( false );
 		capabilities.setBackgroundOpaque( !alpha );
 
-		final GLDrawableFactory drawableFactory = GLDrawableFactory.getFactory( profile );
-		final GLOffscreenAutoDrawable drawable = drawableFactory.createOffscreenAutoDrawable( null, capabilities, null, 640, 480 );
+		GLDrawableFactory drawableFactory = GLDrawableFactory.getFactory( profile );
+		GLOffscreenAutoDrawable drawable = drawableFactory.createOffscreenAutoDrawable( null, capabilities, null, 640, 480 );
 		drawable.setContext( drawable.createContext( null ), true );
-		_drawable = drawable;
+		this.drawable = drawable;
 
-		final JOGLConfiguration configuration = joglEngine.getConfiguration();
-		_configuration = configuration;
+		JOGLConfiguration configuration = joglEngine.getConfiguration();
+		this.configuration = configuration;
 //		if ( configuration.isFSAAEnabled() )
 //		{
 //			capabilities.setSampleBuffers( true );
@@ -156,10 +164,10 @@ public class JOGLOffscreenView
 //			capabilities.setNumSamples( 4 );
 //		}
 
-		final ViewControlInput controlInput = new ViewControlInput( this );
-		_controlInput = controlInput;
+		var controlInput = new ViewControlInput( this );
+		this.controlInput = controlInput;
 
-		final DefaultViewControl defaultViewControl = new DefaultViewControl();
+		var defaultViewControl = new DefaultViewControl();
 		controlInput.addControlInputListener( defaultViewControl );
 		addOverlay( defaultViewControl );
 
@@ -179,22 +187,21 @@ public class JOGLOffscreenView
 	}
 
 	@Override
-	public BufferedImage renderImage( final int width, final int height )
+	public BufferedImage renderImage( int width, int height )
 	{
-		final BufferedImage[] result = new BufferedImage[ 1 ];
+		BufferedImage[] result = new BufferedImage[ 1 ];
 
 		Threading.invokeOnOpenGLThread( true, new Runnable()
 		{
 			@Override
 			public void run()
 			{
-				final GLOffscreenAutoDrawable drawable = _drawable;
 				if ( ( drawable.getSurfaceWidth() != width ) || ( drawable.getSurfaceHeight() != height ) )
 				{
 					drawable.setSurfaceSize( width, height );
 				}
 
-				final GLContext context = drawable.getContext();
+				GLContext context = drawable.getContext();
 				if ( context.makeCurrent() == GLContext.CONTEXT_NOT_CURRENT )
 				{
 					throw new GLException( "Failed to make offscreen context current." );
@@ -202,11 +209,11 @@ public class JOGLOffscreenView
 
 				try
 				{
-					final GL gl = context.getGL();
+					GL gl = context.getGL();
 					gl.glViewport( 0, 0, drawable.getSurfaceWidth(), drawable.getSurfaceHeight() );
 					display( drawable );
 
-					final AWTGLReadBufferUtil readBufferUtil = getFramebufferReader();
+					AWTGLReadBufferUtil readBufferUtil = getFramebufferReader();
 					result[ 0 ] = readBufferUtil.readPixelsToBufferedImage( gl, true );
 				}
 				finally
@@ -227,58 +234,36 @@ public class JOGLOffscreenView
 	 */
 	private AWTGLReadBufferUtil getFramebufferReader()
 	{
-		AWTGLReadBufferUtil result = _framebufferReader;
+		AWTGLReadBufferUtil result = framebufferReader;
 		if ( result == null )
 		{
-			final GLCapabilitiesImmutable chosenGLCapabilities = _drawable.getChosenGLCapabilities();
-			result = new AWTGLReadBufferUtil( _drawable.getGLProfile(), !chosenGLCapabilities.isBackgroundOpaque() );
-			_framebufferReader = result;
+			GLCapabilitiesImmutable chosenGLCapabilities = drawable.getChosenGLCapabilities();
+			result = new AWTGLReadBufferUtil( drawable.getGLProfile(), !chosenGLCapabilities.isBackgroundOpaque() );
+			framebufferReader = result;
 		}
 		return result;
 	}
 
-	/**
-	 * Returns the view's rendering configuration.
-	 *
-	 * @return Rendering configuration.
-	 */
-	public JOGLConfiguration getConfiguration()
-	{
-		return _configuration;
-	}
-
 	@Override
-	public double getFrontClipDistance()
+	public void setFrontClipDistance( double frontClipDistance )
 	{
-		return _frontClipDistance;
-	}
-
-	@Override
-	public void setFrontClipDistance( final double frontClipDistance )
-	{
-		_frontClipDistance = frontClipDistance;
+		this.frontClipDistance = frontClipDistance;
 		update();
 	}
 
 	@Override
-	public double getBackClipDistance()
+	public void setBackClipDistance( double backClipDistance )
 	{
-		return _backClipDistance;
-	}
-
-	@Override
-	public void setBackClipDistance( final double backClipDistance )
-	{
-		_backClipDistance = backClipDistance;
+		this.backClipDistance = backClipDistance;
 		update();
 	}
 
 	@Override
 	public void dispose()
 	{
-		if ( !_disposed )
+		if ( !disposed )
 		{
-			_disposed = true;
+			disposed = true;
 
 			try
 			{
@@ -288,18 +273,18 @@ public class JOGLOffscreenView
 					public void run()
 					{
 						disposeContext();
-						_drawable.destroy();
+						drawable.destroy();
 					}
 				} );
 
 				super.dispose();
 			}
-			catch ( final Exception e )
+			catch ( Exception e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to dispose offscreen view", e );
 			}
 
-			_framebufferReader = null;
+			framebufferReader = null;
 		}
 	}
 
@@ -309,7 +294,7 @@ public class JOGLOffscreenView
 	 */
 	private void disposeContext()
 	{
-		final GLContext context = _drawable.getContext();
+		GLContext context = drawable.getContext();
 		if ( context != null )
 		{
 			try
@@ -319,10 +304,10 @@ public class JOGLOffscreenView
 					throw new GLException( "Failed to make offscreen context current before disposal." );
 				}
 
-				if ( _renderer != null )
+				if ( renderer != null )
 				{
-					_renderer.dispose();
-					_renderer = null;
+					renderer.dispose();
+					renderer = null;
 				}
 
 				context.release();
@@ -333,18 +318,18 @@ public class JOGLOffscreenView
 			}
 		}
 
-		_capabilities = null;
+		capabilities = null;
 
-		final JOGLGraphics2D graphics2D = _graphics2D;
+		JOGLGraphics2D graphics2D = this.graphics2D;
 		if ( graphics2D != null )
 		{
 			graphics2D.dispose();
-			_graphics2D = null;
+			this.graphics2D = null;
 		}
 	}
 
 	@Override
-	public Component getComponent()
+	public @Nullable Component getComponent()
 	{
 		return null;
 	}
@@ -357,44 +342,38 @@ public class JOGLOffscreenView
 	@Override
 	public Projector getProjector()
 	{
-		final GLDrawable viewComponent = _drawable;
-		final int imageWidth = viewComponent.getSurfaceWidth();
-		final int imageHeight = viewComponent.getSurfaceHeight();
-		final double imageResolution = getResolution();
+		GLDrawable viewComponent = drawable;
+		int imageWidth = viewComponent.getSurfaceWidth();
+		int imageHeight = viewComponent.getSurfaceHeight();
+		double imageResolution = getResolution();
 
-		final Scene scene = getScene();
-		final double viewUnit = scene.getUnit();
+		Scene scene = getScene();
+		double viewUnit = scene.getUnit();
 
-		final double fieldOfView = getFieldOfView();
-		final double zoomFactor = getZoomFactor();
-		final double frontClipDistance = _frontClipDistance;
-		final double backClipDistance = _backClipDistance;
+		double fieldOfView = getFieldOfView();
+		double zoomFactor = getZoomFactor();
+		double frontClipDistance = this.frontClipDistance;
+		double backClipDistance = this.backClipDistance;
 
 		return Projector.createInstance( getProjectionPolicy(), imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
 	}
 
 	@Override
-	public ViewControlInput getControlInput()
+	public void setSize( int width, int height )
 	{
-		return _controlInput;
-	}
-
-	@Override
-	public void setSize( final int width, final int height )
-	{
-		_drawable.setSurfaceSize( width, height );
+		drawable.setSurfaceSize( width, height );
 	}
 
 	@Override
 	protected int getWidth()
 	{
-		return _drawable.getSurfaceWidth();
+		return drawable.getSurfaceWidth();
 	}
 
 	@Override
 	protected int getHeight()
 	{
-		return _drawable.getSurfaceHeight();
+		return drawable.getSurfaceHeight();
 	}
 
 	/**
@@ -402,20 +381,20 @@ public class JOGLOffscreenView
 	 *
 	 * @param glAutoDrawable Target for performing OpenGL rendering.
 	 */
-	private void init( final GLAutoDrawable glAutoDrawable )
+	private void init( GLAutoDrawable glAutoDrawable )
 	{
-		_capabilities = new JOGLCapabilities( _drawable.getContext() );
+		capabilities = new JOGLCapabilities( drawable.getContext() );
 
 		try
 		{
-			final GL gl = new DebugGL2( glAutoDrawable.getGL().getGL2() );
+			GL gl = new DebugGL2( glAutoDrawable.getGL().getGL2() );
 			glAutoDrawable.setGL( gl );
 
 			getOrCreateRenderer( gl, true );
 		}
-		catch ( final Throwable t )
+		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to initialize renderer", t );
 		}
 	}
 
@@ -424,7 +403,7 @@ public class JOGLOffscreenView
 	 *
 	 * @param glAutoDrawable Target for performing OpenGL rendering.
 	 */
-	private void display( final GLAutoDrawable glAutoDrawable )
+	private void display( GLAutoDrawable glAutoDrawable )
 	{
 		fireBeforeFrameEvent();
 
@@ -432,9 +411,9 @@ public class JOGLOffscreenView
 		{
 			displayImpl( glAutoDrawable );
 		}
-		catch ( final Throwable t )
+		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Rendering failed", t );
 		}
 
 		fireAfterFrameEvent();
@@ -445,29 +424,29 @@ public class JOGLOffscreenView
 	 *
 	 * @param glAutoDrawable Component to render to.
 	 */
-	protected void displayImpl( final GLAutoDrawable glAutoDrawable )
+	protected void displayImpl( GLAutoDrawable glAutoDrawable )
 	{
-		final GL gl = GLContext.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLContext.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		final int width = glAutoDrawable.getSurfaceWidth();
-		final int height = glAutoDrawable.getSurfaceHeight();
+		int width = glAutoDrawable.getSurfaceWidth();
+		int height = glAutoDrawable.getSurfaceHeight();
 
 		if ( ( width > 0 ) && ( height > 0 ) )
 		{
-			final double aspect = (double)width / (double)height;
+			double aspect = (double)width / (double)height;
 
-			final ProjectionPolicy projectionPolicy = getProjectionPolicy();
+			ProjectionPolicy projectionPolicy = getProjectionPolicy();
 			if ( projectionPolicy == ProjectionPolicy.PARALLEL )
 			{
-				final Scene scene = getScene();
-				final double left = -0.5 * (double)width;
-				final double right = 0.5 * (double)width;
-				final double bottom = -0.5 * (double)height;
-				final double top = 0.5 * (double)height;
-				final double scale = getZoomFactor() * scene.getUnit() / getResolution();
-				final double near = _frontClipDistance * scale;
-				final double far = _backClipDistance * scale;
+				Scene scene = getScene();
+				double left = -0.5 * (double)width;
+				double right = 0.5 * (double)width;
+				double bottom = -0.5 * (double)height;
+				double top = 0.5 * (double)height;
+				double scale = getZoomFactor() * scene.getUnit() / getResolution();
+				double near = frontClipDistance * scale;
+				double far = backClipDistance * scale;
 
 				gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 				gl2.glLoadIdentity();
@@ -476,15 +455,15 @@ public class JOGLOffscreenView
 			}
 			else if ( projectionPolicy == ProjectionPolicy.PERSPECTIVE )
 			{
-				final double fov = Math.toDegrees( getFieldOfView() );
-				final double near = _frontClipDistance;
-				final double far = _backClipDistance;
+				double fov = Math.toDegrees( getFieldOfView() );
+				double near = frontClipDistance;
+				double far = backClipDistance;
 
 				/* Setup the projection matrix. */
 				gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 				gl2.glLoadIdentity();
 
-				final GLU glu = new GLU();
+				var glu = new GLU();
 				glu.gluPerspective( fov, 1.0, near, far );
 				gl.glHint( GL2ES1.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST );
 
@@ -499,11 +478,11 @@ public class JOGLOffscreenView
 
 			if ( hasOverlay() )
 			{
-				JOGLGraphics2D joglGraphics2D = _graphics2D;
+				JOGLGraphics2D joglGraphics2D = graphics2D;
 				if ( joglGraphics2D == null )
 				{
 					joglGraphics2D = new JOGLGraphics2D( glAutoDrawable );
-					_graphics2D = joglGraphics2D;
+					graphics2D = joglGraphics2D;
 				}
 				else
 				{
@@ -520,22 +499,22 @@ public class JOGLOffscreenView
 	 *
 	 * @param gl OpenGL pipeline.
 	 */
-	private void renderScene( final GL gl )
+	private void renderScene( GL gl )
 	{
-		final Scene scene = getScene();
+		Scene scene = getScene();
 
 		/* Setup initial style and apply style filters to this view. */
-		final RenderStyle defaultStyle = new RenderStyle();
-		final Collection<RenderStyleFilter> styleFilters = getRenderStyleFilters();
-		final RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters, this );
+		var defaultStyle = new RenderStyle();
+		Collection<RenderStyleFilter> styleFilters = getRenderStyleFilters();
+		RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters, this );
 
 		/* Apply view transform. */
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 		gl2.glLoadIdentity();
 		JOGLTools.glMultMatrixd( gl, getScene2View() );
 
-		final JOGLRenderer renderer = getOrCreateRenderer( gl, false );
+		JOGLRenderer renderer = getOrCreateRenderer( gl, false );
 		renderer.setSceneToViewTransform( getScene2View() );
 		renderer.renderScene( scene, styleFilters, viewStyle, getBackground(), getGrid() );
 	}
@@ -550,17 +529,17 @@ public class JOGLOffscreenView
 	 *
 	 * @return New or existing renderer.
 	 */
-	private JOGLRenderer getOrCreateRenderer( final GL gl, final boolean alwaysInit )
+	private JOGLRenderer getOrCreateRenderer( GL gl, boolean alwaysInit )
 	{
-		JOGLRenderer renderer = _renderer;
+		JOGLRenderer renderer = this.renderer;
 		if ( renderer == null )
 		{
-			final TextureCache textureCache = _joglEngine.getTextureCache();
+			TextureCache textureCache = joglEngine.getTextureCache();
 			textureCache.setAsynchronous( false );
 
-			renderer = new JOGLRenderer( gl, _configuration, textureCache, this );
+			renderer = new JOGLRenderer( gl, configuration, textureCache, this );
 			renderer.init();
-			_renderer = renderer;
+			this.renderer = renderer;
 		}
 		else if ( alwaysInit )
 		{
@@ -573,6 +552,6 @@ public class JOGLOffscreenView
 	@Override
 	public void setTextureLibrary( TextureLibrary textureLibrary )
 	{
-		_joglEngine.getTextureCache().setTextureLibrary( textureLibrary );
+		joglEngine.getTextureCache().setTextureLibrary( textureLibrary );
 	}
 }

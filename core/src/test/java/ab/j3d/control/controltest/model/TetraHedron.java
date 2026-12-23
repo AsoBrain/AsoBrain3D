@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -55,29 +56,33 @@ public class TetraHedron
 	/**
 	 * The X coordinate of the location of this tetrahedron.
 	 */
-	private double _x;
+	@Getter
+	private double x;
 
 	/**
 	 * The Y coordinate of the location of this tetrahedron.
 	 */
-	private double _y;
+	@Getter
+	private double y;
 
 	/**
 	 * This tetrahedron's rotation around the Z-axis.
 	 */
-	private double _rotation;
+	@Getter
+	private double rotation;
 
 	/**
 	 * The size of this tetrahedron. This is the length of all edges.
 	 */
-	private double _size;
+	@Getter
+	private double size;
 
 	/**
 	 * The faces of this tetrahedron. This is an array with all four faces. The
 	 * indices of the faces correspond to the static integers BOTTOM_FACE,
 	 * BACK_FACE, LEFT_FACE and RIGHT_FACE
 	 */
-	private final PaintableTriangle[] _faces;
+	private final PaintableTriangle[] faces;
 
 	/**
 	 * Construct a new {@link TetraHedron}.
@@ -88,17 +93,17 @@ public class TetraHedron
 	 * @param   size        Size of the tetrahedron. This will be the length of
 	 *                      the edges.
 	 */
-	public TetraHedron( final double x, final double y, final double rotation, final double size )
+	public TetraHedron( double x, double y, double rotation, double size )
 	{
-		_x        = x;
-		_y        = y;
-		_rotation = rotation;
-		_size     = size;
+		this.x        = x;
+		this.y        = y;
+		this.rotation = rotation;
+		this.size     = size;
 
-		_faces = new PaintableTriangle[ 4 ];
+		faces = new PaintableTriangle[ 4 ];
 		for ( int i = 0 ; i < 4 ; i++ )
 		{
-			_faces[ i ] = new PaintableTriangle( this, i, size );
+			faces[ i ] = new PaintableTriangle( this, i, size );
 		}
 	}
 
@@ -111,17 +116,7 @@ public class TetraHedron
 	@Override
 	public Matrix3D getTransform()
 	{
-		return Matrix3D.getTransform( 0.0, 0.0, _rotation, _x, _y, 0.0 );
-	}
-
-	/**
-	 * Returns the x coordinate of the location of this tetrahedron.
-	 *
-	 * @return  X coordinate of the location of this tetrahedron
-	 */
-	public double getX()
-	{
-		return _x;
+		return Matrix3D.getTransform( 0.0, 0.0, rotation, x, y, 0.0 );
 	}
 
 	/**
@@ -129,20 +124,10 @@ public class TetraHedron
 	 *
 	 * @param   x   new x coordinate.
 	 */
-	public void setX( final double x )
+	public void setX( double x )
 	{
-		_x = x;
+		this.x = x;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the y coordinate of the location of this tetrahedron.
-	 *
-	 * @return  Y coordinate of the location of this tetrahedron
-	 */
-	public double getY()
-	{
-		return _y;
 	}
 
 	/**
@@ -150,9 +135,9 @@ public class TetraHedron
 	 *
 	 * @param   y   new y coordinate.
 	 */
-	public void setY( final double y )
+	public void setY( double y )
 	{
-		_y = y;
+		this.y = y;
 		elementChanged();
 	}
 
@@ -162,22 +147,11 @@ public class TetraHedron
 	 * @param   x   x coordinate of the new location
 	 * @param   y   y coordinate of the new location
 	 */
-	public void setLocation( final double x, final double y )
+	public void setLocation( double x, double y )
 	{
-		_x = x;
-		_y = y;
+		this.x = x;
+		this.y = y;
 		elementChanged();
-	}
-
-	/**
-	 * Returns this tetrahedron's rotation. This is always a rotation around the
-	 * z-axis, in degrees.
-	 *
-	 * @return  This tetrahedron's rotation.
-	 */
-	public double getRotation()
-	{
-		return _rotation;
 	}
 
 	/**
@@ -186,20 +160,10 @@ public class TetraHedron
 	 *
 	 * @param   r   new rotation of the tetrahedron, in degrees.
 	 */
-	public void setRotation( final double r )
+	public void setRotation( double r )
 	{
-		_rotation = r;
+		rotation = r;
 		elementChanged();
-	}
-
-	/**
-	 * Returns the size of the edges of this tetrahedron.
-	 *
-	 * @return  size of the edges of this tetrahedron.
-	 */
-	public double getSize()
-	{
-		return _size;
 	}
 
 	/**
@@ -207,13 +171,13 @@ public class TetraHedron
 	 *
 	 * @param   size    new size of the edges of the tetrahedron.
 	 */
-	public void setSize( final double size )
+	public void setSize( double size )
 	{
-		_size = size;
+		this.size = size;
 
 		for ( int i = 0; i < 4; i++ )
 		{
-			_faces[i].setSize( size );
+			faces[i].setSize( size );
 		}
 
 		elementChanged();
@@ -228,8 +192,8 @@ public class TetraHedron
 	 *
 	 * @return  One of the faces of this tetrahedron.
 	 */
-	public PaintableTriangle getFace( final int face )
+	public PaintableTriangle getFace( int face )
 	{
-		return _faces[ face ];
+		return faces[ face ];
 	}
 }

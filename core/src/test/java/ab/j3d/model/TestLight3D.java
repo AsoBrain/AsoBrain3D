@@ -20,7 +20,11 @@
  */
 package ab.j3d.model;
 
-import junit.framework.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit test for the {@link Light3D} class.
@@ -28,54 +32,45 @@ import junit.framework.*;
  * @author  G. Meinders
  * @version $Revision$ $Date$
  */
-public class TestLight3D
-	extends TestCase
+class TestLight3D
 {
 	/**
 	 * Test that the distance at which half attenuation is reached is calculated
 	 * correctly.
 	 */
-	public void testHalfAttenuationDistance()
+	@ParameterizedTest
+	@MethodSource( "attenuations" )
+	void testHalfAttenuationDistance( float constant, float linear, float quadratic, float expected, String message )
 	{
-		final Light3D light3D = new Light3D();
+		var light3D = new Light3D();
 
-		light3D.setAttenuation( 0.0f, 0.0f, 1.0f );
-		assertEquals( "For inverse square attenuation, distance should be sqrt(2)", (float)Math.sqrt( 2.0 ), light3D.getHalfIntensityDistance(), 0.0f );
+		light3D.setAttenuation( constant, linear, quadratic );
+		assertEquals( expected, light3D.getHalfIntensityDistance(), 0.0f, message );
+	}
 
-		light3D.setAttenuation( 0.0f, 1.0f, 0.0f );
-		assertEquals( "For inverse linear attenuation, distance should be 2", 2.0f, light3D.getHalfIntensityDistance(), 0.0f );
-
-		light3D.setAttenuation( 2.0f, 0.0f, 0.0f );
-		assertEquals( "For constant attenuation, the return value must be 0.0", 0.0f, light3D.getHalfIntensityDistance(), 0.0f );
-
-		light3D.setAttenuation( 1.0f, 0.0f, 1.0f );
-		assertEquals( "Attenuation should be 0.5 at distance 1.", 1.0f, light3D.getHalfIntensityDistance(), 0.0f );
-
-		light3D.setAttenuation( 1.0f, 1.0f, 0.0f );
-		assertEquals( "Attenuation should be 0.5 at distance 1.", 1.0f, light3D.getHalfIntensityDistance(), 0.0f );
-
-		light3D.setAttenuation( 1.0f, 0.0f, 2.0f );
-		assertEquals( "Attenuation should be 0.5 at distance sqrt(0.5).", (float)Math.sqrt( 0.5 ), light3D.getHalfIntensityDistance(), 0.0f );
-
-		light3D.setAttenuation( 1.0f, 2.0f, 0.0f );
-		assertEquals( "Attenuation should be 0.5 at distance 0.5.", 0.5f, light3D.getHalfIntensityDistance(), 0.0f );
+	private static Stream<Arguments> attenuations()
+	{
+		return Stream.of(
+		Arguments.of( 0.0f, 0.0f, 1.0f, (float)Math.sqrt( 2.0 ), "For inverse square attenuation, distance should be sqrt(2)" ),
+		Arguments.of( 0.0f, 1.0f, 0.0f, 2.0f, "For inverse linear attenuation, distance should be 2" ),
+		Arguments.of( 2.0f, 0.0f, 0.0f, 0.0f, "For constant attenuation, the return value must be 0.0" ),
+		Arguments.of( 1.0f, 0.0f, 1.0f, 1.0f, "Attenuation should be 0.5 at distance 1." ),
+		Arguments.of( 1.0f, 1.0f, 0.0f, 1.0f, "Attenuation should be 0.5 at distance 1." ),
+		Arguments.of( 1.0f, 0.0f, 2.0f, (float)Math.sqrt( 0.5 ), "Attenuation should be 0.5 at distance sqrt(0.5)." ),
+		Arguments.of( 1.0f, 2.0f, 0.0f, 0.5f, "Attenuation should be 0.5 at distance 0.5." ) );
 	}
 
 	/**
 	 * Tests that the legacy fall-off distance is consistent with the new light
 	 * attenuation factors.
 	 */
-	public void testFallOff()
+	@ParameterizedTest
+	@ValueSource( doubles = { 200000.0, 200.0, 0.0 } )
+	void testFallOff( double fallOff )
 	{
-		final Light3D light3D = new Light3D();
+		var light3D = new Light3D();
 
-		light3D.setFallOff( 200000.0 );
-		assertEquals( "Half attenuation distance must match fall-off.", 200000.0f, light3D.getHalfIntensityDistance(), 1.0e-6f );
-
-		light3D.setFallOff( 200.0 );
-		assertEquals( "Half attenuation distance must match fall-off.", 200.0f, light3D.getHalfIntensityDistance(), 1.0e-6f );
-
-		light3D.setFallOff( 0.0 );
-		assertEquals( "Half attenuation distance must match fall-off.", 0.0f, light3D.getHalfIntensityDistance(), 1.0e-6f );
+		light3D.setFallOff( fallOff );
+		assertEquals( (float)fallOff, light3D.getHalfIntensityDistance(), 1.0e-6f, "Half attenuation distance must match fall-off." );
 	}
 }

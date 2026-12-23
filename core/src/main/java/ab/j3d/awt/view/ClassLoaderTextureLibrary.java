@@ -18,36 +18,38 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
 import java.awt.image.*;
 import java.io.*;
 import java.net.*;
 import javax.imageio.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that loads textures using a {@link ClassLoader}.
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class ClassLoaderTextureLibrary
 implements TextureLibrary
 {
 	/**
 	 * Class loader used to resolve textures.
 	 */
-	private final ClassLoader _classLoader;
+	private final ClassLoader classLoader;
 
 	/**
 	 * Prefix added to texture names before resolving with the class loader.
 	 */
-	private final String _namePrefix;
+	private final @Nullable String namePrefix;
 
 	/**
 	 * Suffix that is added to texture names if no texture is found.
 	 */
-	private String _optionalNameSuffix = ".jpg";
+	private @Nullable String optionalNameSuffix = ".jpg";
 
 	/**
 	 * Constructs a new instance using the system class loader.
@@ -57,53 +59,38 @@ implements TextureLibrary
 		this( ClassLoader.getSystemClassLoader() );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param classLoader Class loader used to resolve textures.
-	 */
-	public ClassLoaderTextureLibrary( @NotNull final ClassLoader classLoader )
+	public ClassLoaderTextureLibrary( ClassLoader classLoader )
 	{
-		_classLoader = classLoader;
-		_namePrefix = null;
+		this.classLoader = classLoader;
+		namePrefix = null;
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param classLoader Class loader used to resolve textures.
-	 * @param namePrefix  Prefix added to texture names before resolving with
-	 *                    the class loader.
-	 */
-	public ClassLoaderTextureLibrary( @NotNull final ClassLoader classLoader, final String namePrefix )
+	public ClassLoaderTextureLibrary( ClassLoader classLoader, String namePrefix )
 	{
-		_classLoader = classLoader;
-		_namePrefix = namePrefix;
+		this.classLoader = classLoader;
+		this.namePrefix = namePrefix;
 	}
 
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		return url == null ? null : ImageIO.read( url );
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		return url == null ? null : url.openStream();
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		try
 		{
 			return url == null || !"file".equals( url.getProtocol() ) ? null : new File( url.toURI() );
@@ -114,29 +101,28 @@ implements TextureLibrary
 		}
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
 		String name = textureMap.getName();
 
-		if ( _namePrefix != null )
+		if ( namePrefix != null )
 		{
-			name = _namePrefix + name;
+			name = namePrefix + name;
 		}
 
-		URL result = _classLoader.getResource( name );
+		URL result = classLoader.getResource( name );
 
 		if ( result == null )
 		{
-			if ( _optionalNameSuffix != null )
+			if ( optionalNameSuffix != null )
 			{
-				result = _classLoader.getResource( name + _optionalNameSuffix );
+				result = classLoader.getResource( name + optionalNameSuffix );
 			}
 
 			if ( result == null )
 			{
-				System.out.println( "Texture not found (using class loader): " + name );
+				log.debug( "Texture not found (using class loader): {}", name );
 			}
 		}
 

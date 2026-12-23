@@ -22,7 +22,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class implements a camera control that allows only camera panning and
@@ -43,24 +43,24 @@ public class PanAndZoomCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	protected final Map<String,Object> _savedSettings = new HashMap<String, Object>();
+	protected final Map<String,Object> savedSettings = new HashMap<>();
 
 	/**
 	 * View transform at start of drag operation.
 	 */
-	protected Matrix3D _dragStartScene2View = Matrix3D.IDENTITY;
+	protected Matrix3D dragStartScene2View = Matrix3D.IDENTITY;
 
 	/**
 	 * Projector used when dragging started.
 	 */
-	protected Projector _dragStartProjector = null;
+	protected @Nullable Projector dragStartProjector = null;
 
 	/**
 	 * Create pan and zoom camera control.
 	 *
 	 * @param   view    View to be controlled.
 	 */
-	public PanAndZoomCameraControl( final View3D view )
+	public PanAndZoomCameraControl( View3D view )
 	{
 		super( view );
 		save();
@@ -72,18 +72,16 @@ public class PanAndZoomCameraControl
 	 *
 	 * @param   center  Point to center the view on.
 	 */
-	public void setCenter( final Vector3D center )
+	public void setCenter( Vector3D center )
 	{
-		final Matrix3D transform = getScene2View();
-		final Vector3D centerOnPlane = transform.rotate( center );
+		Matrix3D transform = getScene2View();
+		Vector3D centerOnPlane = transform.rotate( center );
 		setScene2View( transform.setTranslation( -centerOnPlane.x , -centerOnPlane.y , transform.zo ) );
 	}
 
 	@Override
 	public void save()
 	{
-		final View3D view = _view;
-		final Map<String, Object> savedSettings = _savedSettings;
 		savedSettings.put( "scene2view", view.getScene2View() );
 		savedSettings.put( "zoomFactor", Double.valueOf( view.getZoomFactor() ) );
 	}
@@ -91,34 +89,29 @@ public class PanAndZoomCameraControl
 	@Override
 	public void restore()
 	{
-		final View3D view = _view;
-		final Map<String, Object> savedSettings = _savedSettings;
 		view.setZoomFactor( (Double)savedSettings.get( "zoomFactor" ) );
 		view.setScene2View( (Matrix3D)savedSettings.get( "scene2view" ) );
 	}
 
 	@Override
-	public void saveSettings( @NotNull final Properties settings )
+	public void saveSettings( Properties settings )
 	{
-		final View3D view = _view;
 		settings.setProperty( "scene2view", String.valueOf( view.getScene2View() ) );
 		settings.setProperty( "zoomFactor", String.valueOf( view.getZoomFactor() ) );
 	}
 
 	@Override
-	public void loadSettings( final Properties settings )
+	public void loadSettings( Properties settings )
 	{
 		try
 		{
-			final View3D view = _view;
-
-			final String scene2viewString = settings.getProperty( "scene2view" );
+			String scene2viewString = settings.getProperty( "scene2view" );
 			if ( scene2viewString != null )
 			{
-				final Matrix3D scene2view = Matrix3D.fromString( scene2viewString );
+				Matrix3D scene2view = Matrix3D.fromString( scene2viewString );
 
 				double zoomFactor = view.getZoomFactor();
-				final String zoomFactorString = settings.getProperty( "zoomFactor" );
+				String zoomFactorString = settings.getProperty( "zoomFactor" );
 				if ( ( zoomFactorString != null ) && ( zoomFactorString.length() > 0 ) )
 				{
 					try
@@ -147,23 +140,22 @@ public class PanAndZoomCameraControl
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		final View3D view = _view;
-		_dragStartProjector = view.getProjector();
-		_dragStartScene2View = view.getScene2View();
+		dragStartProjector = view.getProjector();
+		dragStartScene2View = view.getScene2View();
 
 		super.mousePressed( event );
 	}
 
 	@Override
-	protected boolean isDragStartEvent( final ControlInputEvent event )
+	protected boolean isDragStartEvent( ControlInputEvent event )
 	{
 		return event.isMouseButton2Down() || event.isMouseButton3Down();
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 		if ( isCaptured() )
 		{
@@ -179,7 +171,7 @@ public class PanAndZoomCameraControl
 	}
 
 	@Override
-	public void mouseWheelMoved( final ControlInputEvent event )
+	public void mouseWheelMoved( ControlInputEvent event )
 	{
 		zoomWheel( event );
 	}
@@ -189,12 +181,12 @@ public class PanAndZoomCameraControl
 	 *
 	 * @param   event   Mouse event.
 	 */
-	protected void pan( final ControlInputEvent event )
+	protected void pan( ControlInputEvent event )
 	{
-		double toUnits = _view.getProjector().imageToViewScale( 0 );
+		double toUnits = view.getProjector().imageToViewScale( 0 );
 		double dx = toUnits * event.getDragDeltaX();
 		double dy = -toUnits * event.getDragDeltaY();
-		setScene2View( _dragStartScene2View.plus( dx, dy, 0 ) );
+		setScene2View( dragStartScene2View.plus( dx, dy, 0 ) );
 	}
 
 	/**
@@ -202,25 +194,24 @@ public class PanAndZoomCameraControl
 	 *
 	 * @param   event   Mouse event.
 	 */
-	protected void zoomDrag( final ControlInputEvent event )
+	protected void zoomDrag( ControlInputEvent event )
 	{
-		final View3D view = _view;
-		final double zoomToX = (double)event.getDragStartX();
-		final double zoomToY = (double)event.getDragStartY();
+		double zoomToX = (double)event.getDragStartX();
+		double zoomToY = (double)event.getDragStartY();
 
-		final int    deltaY        = event.getDragDeltaY();
-		final double sensitivity   = 150.0; /* should this be configurable? */
-		final double adjustment    = 1.0 + (double)Math.abs( deltaY ) / sensitivity;
+		int    deltaY        = event.getDragDeltaY();
+		double sensitivity   = 150.0; /* should this be configurable? */
+		double adjustment    = 1.0 + (double)Math.abs( deltaY ) / sensitivity;
 
-		final Projector oldProjector    = _dragStartProjector;
-		final Vector3D  oldViewPosition = oldProjector.imageToView( zoomToX , zoomToY , 0.0 );
-		final Matrix3D  oldScene2View   = _dragStartScene2View;
+		Projector oldProjector    = dragStartProjector;
+		Vector3D  oldViewPosition = oldProjector.imageToView( zoomToX , zoomToY , 0.0 );
+		Matrix3D  oldScene2View   = dragStartScene2View;
 
 		view.setZoomFactor( ( deltaY > 0 ) ? oldProjector.getZoomFactor() / adjustment : oldProjector.getZoomFactor() * adjustment );
 
-		final Projector newProjector    = view.getProjector();
-		final Vector3D  newViewPosition = newProjector.imageToView( zoomToX , zoomToY , 0.0 );
-		final Matrix3D  newScene2View   = oldScene2View.plus( newViewPosition.minus( oldViewPosition ) );
+		Projector newProjector    = view.getProjector();
+		Vector3D  newViewPosition = newProjector.imageToView( zoomToX , zoomToY , 0.0 );
+		Matrix3D  newScene2View   = oldScene2View.plus( newViewPosition.minus( oldViewPosition ) );
 
 		view.setScene2View( newScene2View );
 	}
@@ -230,16 +221,15 @@ public class PanAndZoomCameraControl
 	 *
 	 * @param   event   Mouse event.
 	 */
-	protected void zoomWheel( final ControlInputEvent event )
+	protected void zoomWheel( ControlInputEvent event )
 	{
-		final View3D view = _view;
-		final double zoomToX = (double)event.getX();
-		final double zoomToY = (double)event.getY();
+		double zoomToX = (double)event.getX();
+		double zoomToY = (double)event.getY();
 
-		final MouseWheelEvent mouseWheelEvent = (MouseWheelEvent)event.getMouseEvent();
-		final int steps = mouseWheelEvent.getWheelRotation();
+		MouseWheelEvent mouseWheelEvent = (MouseWheelEvent)event.getMouseEvent();
+		int steps = mouseWheelEvent.getWheelRotation();
 
-		final double sensitivity = 0.1;
+		double sensitivity = 0.1;
 
 		double factor = 0.0;
 		for ( int i = 0 ; i < Math.abs( steps ) ; i++ )
@@ -248,15 +238,15 @@ public class PanAndZoomCameraControl
 		}
 		factor += 1.0;
 
-		final Projector oldProjector    = view.getProjector();
-		final Vector3D  oldViewPosition = oldProjector.imageToView( zoomToX , zoomToY , 0.0 );
-		final Matrix3D  oldScene2View   = view.getScene2View();
+		Projector oldProjector    = view.getProjector();
+		Vector3D  oldViewPosition = oldProjector.imageToView( zoomToX , zoomToY , 0.0 );
+		Matrix3D  oldScene2View   = view.getScene2View();
 
 		view.setZoomFactor( ( steps > 0 ) ? oldProjector.getZoomFactor() / factor : oldProjector.getZoomFactor() * factor );
 
-		final Projector newProjector    = view.getProjector();
-		final Vector3D  newViewPosition = newProjector.imageToView( zoomToX , zoomToY , 0.0 );
-		final Matrix3D  newScene2View   = oldScene2View.plus( newViewPosition.minus( oldViewPosition ) );
+		Projector newProjector    = view.getProjector();
+		Vector3D  newViewPosition = newProjector.imageToView( zoomToX , zoomToY , 0.0 );
+		Matrix3D  newScene2View   = oldScene2View.plus( newViewPosition.minus( oldViewPosition ) );
 
 		view.setScene2View( newScene2View );
 	}

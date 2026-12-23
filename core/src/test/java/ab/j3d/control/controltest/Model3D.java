@@ -18,6 +18,7 @@
  */
 package ab.j3d.control.controltest;
 
+import org.jspecify.annotations.*;
 import java.beans.*;
 import java.util.*;
 
@@ -37,14 +38,8 @@ import ab.j3d.view.View3D;
  */
 public class Model3D
 {
-	/**
-	 * The appearance for the floor.
-	 */
 	private static final Appearance FLOOR_APPEARANCE = createApperance( Color4.WHITE );
 
-	/**
-	 * The appearance for a Wall.
-	 */
 	private static final Appearance WALL_APPEARANCE = createApperance( Color4.RED );
 
 	/**
@@ -69,9 +64,9 @@ public class Model3D
 	 *
 	 * @return  Appearance for solid color.
 	 */
-	public static Appearance createApperance( final Color4 color )
+	public static Appearance createApperance( Color4 color )
 	{
-		final BasicAppearance result = new BasicAppearance();
+		var result = new BasicAppearance();
 		result.setAmbientColor( color );
 		result.setDiffuseColor( color );
 		result.setSpecularColor( Color4.WHITE );
@@ -82,22 +77,22 @@ public class Model3D
 	/**
 	 * {@link Model} whose objects should be translated to 3d.
 	 */
-	private final Model _model;
+	private final Model model;
 
 	/**
 	 * 3D scene.
 	 */
-	private final Scene _scene;
+	private final Scene scene;
 
 	/**
 	 * Render engine for 3D scene.
 	 */
-	private final RenderEngine _renderEngine;
+	private final RenderEngine renderEngine;
 
 	/**
 	 * A {@link Set} with all {@link SceneElement}s in the 3d scene.
 	 */
-	private final Set<SceneElement> _elements;
+	private final Set<SceneElement> elements;
 
 	/**
 	 * Construct new Model3D to represent the given {@link Model} in 3D.
@@ -106,11 +101,11 @@ public class Model3D
 	 *
 	 * @throws  NullPointerException if <code>main</code> is <code>null</code>.
 	 */
-	public Model3D( final Model model )
+	public Model3D( Model model )
 	{
-		final PropertyChangeListener propertyListener = new PropertyChangeListener()
+		PropertyChangeListener propertyListener = new PropertyChangeListener()
 		{
-			public void propertyChange( final PropertyChangeEvent event )
+			public void propertyChange( PropertyChangeEvent event )
 			{
 				Model3D.this.propertyChange( event );
 			}
@@ -119,15 +114,15 @@ public class Model3D
 		model.addPropertyChangeListener( SceneElement.ELEMENT_CHANGED, propertyListener );
 		model.addPropertyChangeListener( Model.SELECTION_CHANGED, propertyListener );
 		model.addPropertyChangeListener( Model.FACE_SELECTION_CHANGED, propertyListener );
-		_model = model;
+		this.model = model;
 
-		final Scene scene = new Scene( Scene.FOOT );
+		var scene = new Scene( Scene.FOOT );
 		Scene.addLegacyLights( scene );
-		_scene = scene;
+		this.scene = scene;
 
-		_renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
+		renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() );
 
-		_elements = new HashSet<SceneElement>();
+		elements = new HashSet<>();
 
 		updateScene();
 	}
@@ -140,7 +135,7 @@ public class Model3D
 	 */
 	public View3D createView()
 	{
-		return _renderEngine.createView( _scene );
+		return renderEngine.createView( scene );
 	}
 
 	/**
@@ -149,9 +144,9 @@ public class Model3D
 	 *
 	 * @param   event   {@link PropertyChangeEvent} that was thrown.
 	 */
-	private void propertyChange( final PropertyChangeEvent event )
+	private void propertyChange( PropertyChangeEvent event )
 	{
-		final String property = event.getPropertyName();
+		String property = event.getPropertyName();
 
 		if ( Model.MODEL_CHANGED == property )
 		{
@@ -159,19 +154,19 @@ public class Model3D
 		}
 		else if ( SceneElement.ELEMENT_CHANGED == property )
 		{
-			final SceneElement element = (SceneElement)event.getNewValue();
+			SceneElement element = (SceneElement)event.getNewValue();
 			updateElement( element );
 		}
 		else if ( Model.SELECTION_CHANGED == property )
 		{
-			final SceneElement oldSelection = (SceneElement)event.getOldValue();
-			final SceneElement newSelection = (SceneElement)event.getNewValue();
+			SceneElement oldSelection = (SceneElement)event.getOldValue();
+			SceneElement newSelection = (SceneElement)event.getNewValue();
 			updateSelection( oldSelection, newSelection );
 		}
 		else if ( Model.FACE_SELECTION_CHANGED == property )
 		{
-			final PaintableTriangle oldFace = (PaintableTriangle)event.getOldValue();
-			final PaintableTriangle newFace = (PaintableTriangle)event.getNewValue();
+			PaintableTriangle oldFace = (PaintableTriangle)event.getOldValue();
+			PaintableTriangle newFace = (PaintableTriangle)event.getNewValue();
 			updateFaceSelection( oldFace, newFace );
 		}
 	}
@@ -182,15 +177,13 @@ public class Model3D
 	 */
 	private void updateScene()
 	{
-		final Scene scene = _scene;
-
 		/*** ALLEEN 'EIGEN' NODES REMOVEN (LAZY REMOVE) ****/
 
-		final Set<SceneElement> removedElements = new HashSet<SceneElement>( _elements );
+		Set<SceneElement> removedElements = new HashSet<>( elements );
 
-		for ( final SceneElement element : _model.getScene() )
+		for ( SceneElement element : model.getScene() )
 		{
-			if ( _elements.contains( element ) )
+			if ( elements.contains( element ) )
 			{
 				scene.removeContentNode( element );
 				removedElements.remove( element );
@@ -199,7 +192,7 @@ public class Model3D
 			updateElement( element );
 		}
 
-		for ( final SceneElement element : removedElements )
+		for ( SceneElement element : removedElements )
 		{
 			scene.removeContentNode( element );
 		}
@@ -211,31 +204,31 @@ public class Model3D
 	 *
 	 * @param   element     {@link SceneElement} to update.
 	 */
-	private void updateElement( final SceneElement element )
+	private void updateElement( SceneElement element )
 	{
 		Object3D element3D = null;
-		final Matrix3D transform = element.getTransform();
+		Matrix3D transform = element.getTransform();
 
-		if ( element instanceof Floor )
+		if ( element instanceof Floor floor )
 		{
-			element3D = createFloor3D( (Floor)element );
+			element3D = createFloor3D( floor );
 		}
-		else if ( element instanceof Wall )
+		else if ( element instanceof Wall wall )
 		{
-			element3D = createWall3D( (Wall)element );
+			element3D = createWall3D( wall );
 		}
-		else if ( element instanceof TetraHedron )
+		else if ( element instanceof TetraHedron hedron )
 		{
-			element3D = createTetraHedron3D( (TetraHedron)element );
+			element3D = createTetraHedron3D( hedron );
 		}
 
-		if ( element == _model.getSelection() )
+		if ( element == model.getSelection() )
 		{
 			setAppearanceOfAllFaces( element3D, SELECTION_APPEARANCE );
 		}
 
-		_scene.addContentNode( element, transform, element3D );
-		_elements.add( element );
+		scene.addContentNode( element, transform, element3D );
+		elements.add( element );
 	}
 
 	/**
@@ -245,12 +238,12 @@ public class Model3D
 	 *
 	 * @return  3D object representing the {@link Floor}.
 	 */
-	private static Object3D createFloor3D( final Floor floor )
+	private static Object3D createFloor3D( Floor floor )
 	{
-		final double halfX = floor.getXSize() / 2.0;
-		final double halfY = floor.getYSize() / 2.0;
+		double halfX = floor.getXSize() / 2.0;
+		double halfY = floor.getYSize() / 2.0;
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.addQuad( new Vector3D( -halfX, -halfY, 0.0 ),
 		                 new Vector3D( -halfX,  halfY, 0.0 ),
 		                 new Vector3D(  halfX,  halfY, 0.0 ),
@@ -265,13 +258,13 @@ public class Model3D
 	 *
 	 * @return  3D object representing the {@link Wall}.
 	 */
-	private static Object3D createWall3D( final Wall wall )
+	private static Object3D createWall3D( Wall wall )
 	{
-		final double width  = wall.getXSize();
-		final double height = wall.getZSize();
-		final double depth  = wall.getYSize();
+		double width  = wall.getXSize();
+		double height = wall.getZSize();
+		double depth  = wall.getYSize();
 
-		final Appearance appearance = WALL_APPEARANCE;
+		Appearance appearance = WALL_APPEARANCE;
 		return new Box3D( width, depth, height, new BoxUVMap( Scene.MM ), appearance );
 	}
 
@@ -283,26 +276,26 @@ public class Model3D
 	 *
 	 * @return  3D object representing the {@link TetraHedron}.
 	 */
-	private static Object3D createTetraHedron3D( final TetraHedron hedron )
+	private static Object3D createTetraHedron3D( TetraHedron hedron )
 	{
-		final Object3D result = new Object3D();
+		var result = new Object3D();
 
-		final Appearance appearance = HEDRON_APPEARANCE;
+		Appearance appearance = HEDRON_APPEARANCE;
 
-		final double width     = hedron.getSize();
-		final double depth     = Math.cos( Math.toRadians( 30.0 ) ) * width;
-		final double height    = Math.sin( Math.toRadians( 71.0 ) ) * depth;
+		double width     = hedron.getSize();
+		double depth     = Math.cos( Math.toRadians( 30.0 ) ) * width;
+		double height    = Math.sin( Math.toRadians( 71.0 ) ) * depth;
 
-		final double halfWidth = width  / 2.0;
-		final double depth1    = height / Math.tan( Math.toRadians( 51.0 ) );
-		final double depth2    = depth  - depth1;
+		double halfWidth = width  / 2.0;
+		double depth1    = height / Math.tan( Math.toRadians( 51.0 ) );
+		double depth2    = depth  - depth1;
 
-		final Vector3D v0 = new Vector3D( -halfWidth, -depth2,    0.0 );
-		final Vector3D v1 = new Vector3D(  halfWidth, -depth2,    0.0 );
-		final Vector3D v2 = new Vector3D(        0.0,  depth1,    0.0 );
-		final Vector3D v3 = new Vector3D(        0.0,     0.0, height );
+		var v0 = new Vector3D( -halfWidth, -depth2,    0.0 );
+		var v1 = new Vector3D(  halfWidth, -depth2,    0.0 );
+		var v2 = new Vector3D(        0.0,  depth1,    0.0 );
+		var v3 = new Vector3D(        0.0,     0.0, height );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		/* Bottom */ builder.addTriangle( v2, v0, v1, appearance, false );
 		/* Back   */ builder.addTriangle( v3, v1, v0, appearance, false );
 		/* Left   */ builder.addTriangle( v3, v0, v2, appearance, false );
@@ -320,14 +313,12 @@ public class Model3D
 	 * @param   oldSelection   Previous selection (may be <code>null</code>).
 	 * @param   newSelection   New selection (may be <code>null</code>).
 	 */
-	private void updateSelection( final SceneElement oldSelection, final SceneElement newSelection )
+	private void updateSelection( @Nullable SceneElement oldSelection, @Nullable SceneElement newSelection )
 	{
-		final Scene scene = _scene;
-
 		if ( oldSelection != null )
 		{
-			final ContentNode oldNode = scene.getContentNode( oldSelection );
-			final Object3D oldObject3D = ( oldNode != null ) ? (Object3D)oldNode.getNode3D() : null;
+			ContentNode oldNode = scene.getContentNode( oldSelection );
+			Object3D oldObject3D = ( oldNode != null ) ? (Object3D)oldNode.getNode3D() : null;
 
 			Appearance appearance = null;
 
@@ -346,17 +337,17 @@ public class Model3D
 
 			setAppearanceOfAllFaces( oldObject3D, appearance );
 
-			final ContentNode contentNode = scene.getContentNode( oldSelection );
+			ContentNode contentNode = scene.getContentNode( oldSelection );
 			contentNode.fireContentUpdated();
 		}
 
 		if ( newSelection != null )
 		{
-			final ContentNode newNode = scene.getContentNode( newSelection );
-			final Object3D newObject3D = ( newNode != null ) ? (Object3D)newNode.getNode3D() : null;
+			ContentNode newNode = scene.getContentNode( newSelection );
+			Object3D newObject3D = ( newNode != null ) ? (Object3D)newNode.getNode3D() : null;
 
 			setAppearanceOfAllFaces( newObject3D, SELECTION_APPEARANCE );
-			final ContentNode contentNode = scene.getContentNode( newSelection );
+			ContentNode contentNode = scene.getContentNode( newSelection );
 			contentNode.fireContentUpdated();
 		}
 	}
@@ -370,17 +361,15 @@ public class Model3D
 	 * @param   oldFace   Previous selection (may be <code>null</code>).
 	 * @param   newFace   New selection (may be <code>null</code>).
 	 */
-	private void updateFaceSelection( final PaintableTriangle oldFace, final PaintableTriangle newFace )
+	private void updateFaceSelection( @Nullable PaintableTriangle oldFace, @Nullable PaintableTriangle newFace )
 	{
-		final Scene scene = _scene;
-
 		TetraHedron oldHedron = null;
 		if ( oldFace != null )
 		{
 			oldHedron = oldFace.getTetraHedron();
 
-			final ContentNode hedronNode = scene.getContentNode( oldHedron );
-			final Object3D hedron3D = ( hedronNode != null ) ? (Object3D)hedronNode.getNode3D() : null;
+			ContentNode hedronNode = scene.getContentNode( oldHedron );
+			Object3D hedron3D = ( hedronNode != null ) ? (Object3D)hedronNode.getNode3D() : null;
 			setAppearanceOfAllFaces( hedron3D, SELECTION_APPEARANCE );
 		}
 
@@ -389,10 +378,10 @@ public class Model3D
 		{
 			newHedron = newFace.getTetraHedron();
 
-			final ContentNode hedronNode = scene.getContentNode( newHedron );
+			ContentNode hedronNode = scene.getContentNode( newHedron );
 			if ( hedronNode != null )
 			{
-				final Object3D hedron3D = (Object3D)hedronNode.getNode3D();
+				Object3D hedron3D = (Object3D)hedronNode.getNode3D();
 
 				// FIXME: broken
 /*
@@ -404,13 +393,13 @@ public class Model3D
 
 		if ( oldHedron != null )
 		{
-			final ContentNode contentNode = scene.getContentNode( oldHedron );
+			ContentNode contentNode = scene.getContentNode( oldHedron );
 			contentNode.fireContentUpdated();
 		}
 
 		if ( ( newHedron != null ) && ( newHedron != oldHedron ) )
 		{
-			final ContentNode contentNode = scene.getContentNode( newHedron );
+			ContentNode contentNode = scene.getContentNode( newHedron );
 			contentNode.fireContentUpdated();
 		}
 	}
@@ -421,9 +410,9 @@ public class Model3D
 	 * @param   object      3D object whose face appearance to set.
 	 * @param   appearance    Appearance to set.
 	 */
-	private static void setAppearanceOfAllFaces( final Object3D object, final Appearance appearance )
+	private static void setAppearanceOfAllFaces( Object3D object, Appearance appearance )
 	{
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
 			faceGroup.setAppearance( appearance );
 		}

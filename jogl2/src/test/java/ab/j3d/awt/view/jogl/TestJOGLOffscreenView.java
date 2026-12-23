@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.image.*;
 
 import ab.j3d.*;
@@ -27,15 +29,13 @@ import ab.j3d.control.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
 import com.jogamp.opengl.*;
-import org.junit.*;
-import static org.junit.Assert.*;
 
 /**
  * Unit test for {@link JOGLOffscreenView}.
  *
  * @author Gerrit Meinders
  */
-public class TestJOGLOffscreenView
+class TestJOGLOffscreenView
 {
 	/**
 	 * Name of this class.
@@ -46,17 +46,17 @@ public class TestJOGLOffscreenView
 	 * Tests if any offscreen rendering takes place.
 	 */
 	@Test
-	public void testRenderer()
+	void testRenderer()
 	{
-		final String where = CLASS_NAME + ".testRenderer()";
+		String where = CLASS_NAME + ".testRenderer()";
 		System.out.println( where );
 
-		final JOGLEngine joglEngine = new JOGLEngine( new ClassLoaderTextureLibrary( getClass().getClassLoader() ), JOGLConfiguration.createLusciousInstance() );
+		var joglEngine = new JOGLEngine( new ClassLoaderTextureLibrary( getClass().getClassLoader() ), JOGLConfiguration.createLusciousInstance() );
 
-		final Scene scene = new Scene( Scene.METER );
+		var scene = new Scene( Scene.METER );
 		scene.setAmbient( 1, 1, 1 );
 		scene.addContentNode( "light", Matrix3D.IDENTITY, new Light3D( 0.0f, 0.0f ) );
-		final Appearance green = BasicAppearances.GREEN;
+		Appearance green = BasicAppearances.GREEN;
 		scene.addContentNode( "box", Matrix3D.getTranslation( -0.5, -0.5, -0.5 ), new Box3D( 1.0, 1.0, 1.0, null, green ) );
 
 		try
@@ -65,9 +65,9 @@ public class TestJOGLOffscreenView
 			new JOGLOffscreenView( joglEngine, scene );
 			fail( "Must throw an exception if not called from OpenGL thread." );
 		}
-		catch ( final IllegalStateException ignored )
+		catch ( IllegalStateException ignored )
 		{
-			assertFalse( "Test must not be run on OpenGL thread.", Threading.isOpenGLThread() );
+			assertFalse( Threading.isOpenGLThread(), "Test must not be run on OpenGL thread." );
 		}
 
 		Threading.invokeOnOpenGLThread( true, new Runnable()
@@ -78,12 +78,12 @@ public class TestJOGLOffscreenView
 				System.out.println( " - When called from OpenGL thread (" + Thread.currentThread() + ")" );
 				try
 				{
-					final JOGLOffscreenView view = new JOGLOffscreenView( joglEngine, scene );
+					var view = new JOGLOffscreenView( joglEngine, scene );
 					try
 					{
 						view.setCameraControl( new FromToCameraControl( view, 1.0 ) );
-						final BufferedImage image = view.renderImage( 1, 1 );
-						assertEquals( "Unexpected rendering: should be a green pixel.", Integer.toHexString( green.getDiffuseColor().getARGB() ), Integer.toHexString( image.getRGB( 0, 0 ) ) );
+						BufferedImage image = view.renderImage( 1, 1 );
+						assertEquals( Integer.toHexString( green.getDiffuseColor().getARGB() ), Integer.toHexString( image.getRGB( 0, 0 ) ), "Unexpected rendering: should be a green pixel." );
 					}
 					finally
 					{

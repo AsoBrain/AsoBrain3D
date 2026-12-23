@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.IOException;
 import java.io.OutputStream;
 
@@ -29,37 +30,23 @@ import java.io.OutputStream;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsOutputStream
+public class Ab3dsOutputStream
 {
 	/**
 	 * Stream to write to.
 	 */
-	private final OutputStream _os;
+	private final OutputStream os;
 
 	/**
 	 * Current file pointer.
 	 */
-	private long _pointer;
+	@Getter
+	private long pointer;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param   os      Stream to write to.
-	 */
-	public Ab3dsOutputStream( final OutputStream os )
+	public Ab3dsOutputStream( OutputStream os )
 	{
-		_os = os;
-		_pointer = 0;
-	}
-
-	/**
-	 * Gets the current filepointer of the stream.
-	 *
-	 * @return  Current position in the file.
-	 */
-	public long getPointer()
-	{
-		return _pointer;
+		this.os = os;
+		pointer = 0;
 	}
 
 	/**
@@ -69,11 +56,11 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeBoolean( final boolean b )
+	public void writeBoolean( boolean b )
 		throws IOException
 	{
-		_os.write( b ? 1 : 0 );
-		_pointer += 1;
+		os.write( b ? 1 : 0 );
+		pointer += 1;
 	}
 
 	/**
@@ -83,11 +70,11 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeByte( final byte b )
+	public void writeByte( byte b )
 		throws IOException
 	{
-		_os.write( b );
-		_pointer += 1;
+		os.write( b );
+		pointer += 1;
 	}
 
 	/**
@@ -97,7 +84,7 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeFloat( final float f )
+	public void writeFloat( float f )
 		throws IOException
 	{
 		writeLong( Float.floatToIntBits( f ) );
@@ -110,15 +97,15 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeInt( final int i )
+	public void writeInt( int i )
 		throws IOException
 	{
-		final int high = i >> 8;
-		final int low = i & 255;
+		int high = i >> 8;
+		int low = i & 255;
 
-		_os.write( low );
-		_os.write( high );
-		_pointer += 2;
+		os.write( low );
+		os.write( high );
+		pointer += 2;
 	}
 
 	/**
@@ -128,7 +115,7 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeLong( final long l )
+	public void writeLong( long l )
 		throws IOException
 	{
 		writeInt( (int)( l &  0xFFFF ) );
@@ -142,13 +129,13 @@ public final class Ab3dsOutputStream
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void writeString( final String str )
+	public void writeString( String str )
 		throws IOException
 	{
 		for ( int i = 0 ; i < str.length() ; i++ )
-			_os.write( (int)str.charAt( i ) );
-		_os.write( 0 );
+			os.write( (int)str.charAt( i ) );
+		os.write( 0 );
 
-		_pointer += str.length() + 1;
+		pointer += str.length() + 1;
 	}
 }

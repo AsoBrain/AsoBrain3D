@@ -20,6 +20,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.font.*;
 import java.awt.geom.*;
@@ -44,30 +45,23 @@ public class PlanarGraphics2D
 	/**
 	 * Encapsulated {@link Graphics2D} that renders to image.
 	 */
-	final Graphics2D _g2d;
+	final Graphics2D g2d;
 
 	/**
 	 * Transformation matrix that transforms planar coordinates to view coordinates.
 	 */
-	private final Matrix3D _plane2view;
+	private final Matrix3D plane2view;
 
 	/**
 	 * Projector that projects view coordinates to image coordinates.
 	 */
-	private final Projector _projector;
+	private final Projector projector;
 
-	/**
-	 * Construct {@link PlanarGraphics2D}.
-	 *
-	 * @param   g2d         {@link Graphics2D} that renders to image.
-	 * @param   plane2view  Transformation matrix that transforms planar coordinates to view coordinates.
-	 * @param   projector   Projector that projects view coordinates to image coordinates.
-	 */
-	public PlanarGraphics2D( final Graphics2D g2d, final Matrix3D plane2view, final Projector projector )
+	public PlanarGraphics2D( Graphics2D g2d, Matrix3D plane2view, Projector projector )
 	{
-		_g2d        = g2d;
-		_plane2view = plane2view;
-		_projector  = projector;
+		this.g2d        = g2d;
+		this.plane2view = plane2view;
+		this.projector  = projector;
 	}
 
 	/**
@@ -88,11 +82,10 @@ public class PlanarGraphics2D
 	 *
 	 * @return  Image coordinates.
 	 */
-	private double[] plane2image( final double x, final double y )
+	private double[] plane2image( double x, double y )
 	{
-		final double[] result = new double[ 2 ];
-		final Matrix3D plane2view = _plane2view;
-		_projector.project( result, 0, plane2view.transformX( x, y, 0.0 ), plane2view.transformY( x, y, 0.0 ), plane2view.transformZ( x, y, 0.0 ) );
+		double[] result = new double[ 2 ];
+		projector.project( result, 0, plane2view.transformX( x, y, 0.0 ), plane2view.transformY( x, y, 0.0 ), plane2view.transformZ( x, y, 0.0 ) );
 		return result;
 	}
 
@@ -103,76 +96,58 @@ public class PlanarGraphics2D
 	 *
 	 * @return  shape on image.
 	 */
-	private Shape planeShape2ImageShape( final Shape shape )
+	private Shape planeShape2ImageShape( Shape shape )
 	{
-		final Shape result;
-
-		if ( shape instanceof Line2D )
+		if ( shape instanceof Line2D line )
 		{
-			final Line2D line = (Line2D)shape;
+			double[] p1 = plane2image( line.getX1(), line.getY1() );
+			double[] p2 = plane2image( line.getX2(), line.getY2() );
 
-			final double[] p1 = plane2image( line.getX1(), line.getY1() );
-			final double[] p2 = plane2image( line.getX2(), line.getY2() );
-
-			result = new Line2D.Double( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
+			return new Line2D.Double( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
 		}
-		else
+		PathIterator pathIterator = shape.getPathIterator( getTransform() );
+
+		var imageShape = new GeneralPath( pathIterator.getWindingRule(), 10 );
+
+		double[] coordinates = new double[ 6 ];
+
+		while ( !pathIterator.isDone() )
 		{
-			final PathIterator pathIterator = shape.getPathIterator( getTransform() );
-
-			final GeneralPath imageShape = new GeneralPath( pathIterator.getWindingRule(), 10 );
-
-			final double[] coordinates = new double[ 6 ];
-
-			while ( !pathIterator.isDone() )
+			switch ( pathIterator.currentSegment( coordinates ) )
 			{
-				switch ( pathIterator.currentSegment( coordinates ) )
+				case PathIterator.SEG_MOVETO ->
 				{
-					case PathIterator.SEG_MOVETO :
-						{
-							final double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							imageShape.moveTo( p[ 0 ], p[ 1 ] );
-						}
-						break;
-
-					case PathIterator.SEG_LINETO :
-						{
-							final double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							imageShape.lineTo( p[ 0 ], p[ 1 ] );
-						}
-						break;
-
-					case PathIterator.SEG_QUADTO :
-						{
-							final double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							final double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
-							imageShape.quadTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
-						}
-						break;
-
-					case PathIterator.SEG_CUBICTO :
-						{
-							final double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							final double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
-							final double[] p3 = plane2image( coordinates[ 4 ], coordinates[ 5 ] );
-							imageShape.curveTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ], p3[ 0 ], p3[ 1 ] );
-						}
-						break;
-
-					case PathIterator.SEG_CLOSE :
-						{
-							imageShape.closePath();
-						}
-						break;
-				}
-
-				pathIterator.next();
+						double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						imageShape.moveTo( p[ 0 ], p[ 1 ] );
+					}
+				case PathIterator.SEG_LINETO ->
+				{
+						double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						imageShape.lineTo( p[ 0 ], p[ 1 ] );
+					}
+				case PathIterator.SEG_QUADTO ->
+				{
+						double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
+						imageShape.quadTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
+					}
+				case PathIterator.SEG_CUBICTO ->
+				{
+						double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
+						double[] p3 = plane2image( coordinates[ 4 ], coordinates[ 5 ] );
+						imageShape.curveTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ], p3[ 0 ], p3[ 1 ] );
+					}
+				case PathIterator.SEG_CLOSE ->
+				{
+						imageShape.closePath();
+					}
 			}
 
-			result = imageShape;
+			pathIterator.next();
 		}
 
-		return result;
+		return imageShape;
 	}
 
 	@Override
@@ -189,37 +164,37 @@ public class PlanarGraphics2D
 	@Override
 	public GraphicsConfiguration getDeviceConfiguration()
 	{
-		return _g2d.getDeviceConfiguration();
+		return g2d.getDeviceConfiguration();
 	}
 
 	@Override
-	public Object getRenderingHint( final RenderingHints.Key hintKey )
+	public Object getRenderingHint( RenderingHints.Key hintKey )
 	{
-		return _g2d.getRenderingHint( hintKey );
+		return g2d.getRenderingHint( hintKey );
 	}
 
 	@Override
 	public RenderingHints getRenderingHints()
 	{
-		return _g2d.getRenderingHints();
+		return g2d.getRenderingHints();
 	}
 
 	@Override
-	public void addRenderingHints( final Map<?, ?> hints )
+	public void addRenderingHints( Map<?, ?> hints )
 	{
-		_g2d.addRenderingHints( hints );
+		g2d.addRenderingHints( hints );
 	}
 
 	@Override
-	public void setRenderingHint( final RenderingHints.Key hintKey, final Object hintValue )
+	public void setRenderingHint( RenderingHints.Key hintKey, Object hintValue )
 	{
-		_g2d.setRenderingHint( hintKey, hintValue );
+		g2d.setRenderingHint( hintKey, hintValue );
 	}
 
 	@Override
-	public void setRenderingHints( final Map<?,?> hints )
+	public void setRenderingHints( Map<?,?> hints )
 	{
-		_g2d.setRenderingHints( hints );
+		g2d.setRenderingHints( hints );
 	}
 
 	@Override
@@ -229,13 +204,13 @@ public class PlanarGraphics2D
 	}
 
 	@Override
-	public void setClip( final Shape clip )
+	public void setClip( Shape clip )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void clip( final Shape s )
+	public void clip( Shape s )
 	{
 		notImplemented();
 	}
@@ -247,26 +222,26 @@ public class PlanarGraphics2D
 	}
 
 	@Override
-	public void setClip( final int x, final int y, final int width, final int height )
+	public void setClip( int x, int y, int width, int height )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void clipRect( final int x, final int y, final int width, final int height )
+	public void clipRect( int x, int y, int width, int height )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public boolean hit( final Rectangle rectangle, final Shape shape, final boolean onStroke )
+	public boolean hit( Rectangle rectangle, Shape shape, boolean onStroke )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public void copyArea( final int x, final int y, final int width, final int height, final int dx, final int dy )
+	public void copyArea( int x, int y, int width, int height, int dx, int dy )
 	{
 		notImplemented();
 	}
@@ -274,373 +249,373 @@ public class PlanarGraphics2D
 	@Override
 	public Color getBackground()
 	{
-		return _g2d.getBackground();
+		return g2d.getBackground();
 	}
 
 	@Override
-	public void setBackground( final Color color )
+	public void setBackground( Color color )
 	{
-		_g2d.setBackground( color );
+		g2d.setBackground( color );
 	}
 
 	@Override
 	public Color getColor()
 	{
-		return _g2d.getColor();
+		return g2d.getColor();
 	}
 
 	@Override
-	public void setColor( final Color c )
+	public void setColor( Color c )
 	{
-		_g2d.setColor( c );
+		g2d.setColor( c );
 	}
 
 	@Override
 	public Composite getComposite()
 	{
-		return _g2d.getComposite();
+		return g2d.getComposite();
 	}
 
 	@Override
-	public void setComposite( final Composite composite )
+	public void setComposite( Composite composite )
 	{
-		_g2d.setComposite( composite );
+		g2d.setComposite( composite );
 	}
 
 	@Override
 	public Font getFont()
 	{
-		return _g2d.getFont();
+		return g2d.getFont();
 	}
 
 	@Override
-	public void setFont( final Font font )
+	public void setFont( Font font )
 	{
-		_g2d.setFont( font );
+		g2d.setFont( font );
 	}
 
 	@Override
-	public FontMetrics getFontMetrics( final Font font )
+	public FontMetrics getFontMetrics( Font font )
 	{
-		return _g2d.getFontMetrics( font );
+		return g2d.getFontMetrics( font );
 	}
 
 	@Override
 	public FontRenderContext getFontRenderContext()
 	{
-		return _g2d.getFontRenderContext();
+		return g2d.getFontRenderContext();
 	}
 
 	@Override
 	public Paint getPaint()
 	{
-		return _g2d.getPaint();
+		return g2d.getPaint();
 	}
 
 	@Override
-	public void setPaint( final Paint paint )
+	public void setPaint( Paint paint )
 	{
-		_g2d.setPaint( paint );
+		g2d.setPaint( paint );
 	}
 
 	@Override
 	public Stroke getStroke()
 	{
-		return _g2d.getStroke();
+		return g2d.getStroke();
 	}
 
 	@Override
-	public void setStroke( final Stroke stroke )
+	public void setStroke( Stroke stroke )
 	{
-		_g2d.setStroke( stroke );
+		g2d.setStroke( stroke );
 	}
 
 	@Override
 	public void setPaintMode()
 	{
-		_g2d.setPaintMode();
+		g2d.setPaintMode();
 	}
 
 	@Override
-	public void setXORMode( final Color color )
+	public void setXORMode( Color color )
 	{
-		_g2d.setXORMode( color );
+		g2d.setXORMode( color );
 	}
 
 	@Override
-	public AffineTransform getTransform()
+	public @Nullable AffineTransform getTransform()
 	{
 		return null;
 	}
 
 	@Override
-	public void setTransform( final AffineTransform tx )
+	public void setTransform( AffineTransform tx )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void rotate( final double theta )
+	public void rotate( double theta )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void rotate( final double theta, final double x, final double y )
+	public void rotate( double theta, double x, double y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void scale( final double sx, final double sy )
+	public void scale( double sx, double sy )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void shear( final double shx, final double shy )
+	public void shear( double shx, double shy )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void transform( final AffineTransform tx )
+	public void transform( AffineTransform tx )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void translate( final double tx, final double ty )
+	public void translate( double tx, double ty )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void translate( final int x, final int y )
+	public void translate( int x, int y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void draw( final Shape s )
+	public void draw( Shape s )
 	{
-		_g2d.draw( planeShape2ImageShape( s ) );
+		g2d.draw( planeShape2ImageShape( s ) );
 	}
 
 	@Override
-	public void fill( final Shape s )
+	public void fill( Shape s )
 	{
-		_g2d.fill( planeShape2ImageShape( s ) );
+		g2d.fill( planeShape2ImageShape( s ) );
 	}
 
 	@Override
-	public void drawArc( final int x, final int y, final int width, final int height, final int startAngle, final int arcAngle )
+	public void drawArc( int x, int y, int width, int height, int startAngle, int arcAngle )
 	{
 		draw( new Arc2D.Double( (double)x, (double)y, (double)width, (double)height, (double)startAngle, (double)arcAngle, Arc2D.OPEN ) );
 	}
 
 	@Override
-	public void fillArc( final int x, final int y, final int width, final int height, final int startAngle, final int arcAngle )
+	public void fillArc( int x, int y, int width, int height, int startAngle, int arcAngle )
 	{
 		fill( new Arc2D.Double( (double)x, (double)y, (double)width, (double)height, (double)startAngle, (double)arcAngle, Arc2D.OPEN ) );
 	}
 
 	@Override
-	public void drawGlyphVector( final GlyphVector g, final float x, final float y )
+	public void drawGlyphVector( GlyphVector g, float x, float y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawImage( final BufferedImage img, final BufferedImageOp op, final int x, final int y )
+	public void drawImage( BufferedImage img, BufferedImageOp op, int x, int y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final int dx1, final int dy1, final int dx2, final int dy2, final int sx1, final int sy1, final int sx2, final int sy2, final ImageObserver observer )
-	{
-		notImplemented();
-		return false;
-	}
-
-	@Override
-	public boolean drawImage( final Image img, final int dx1, final int dy1, final int dx2, final int dy2, final int sx1, final int sy1, final int sx2, final int sy2, final Color bgcolor, final ImageObserver observer )
+	public boolean drawImage( Image img, int dx1, int dy1, int dx2, int dy2, int sx1, int sy1, int sx2, int sy2, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final int x, final int y, final Color bgcolor, final ImageObserver observer )
+	public boolean drawImage( Image img, int dx1, int dy1, int dx2, int dy2, int sx1, int sy1, int sx2, int sy2, Color bgcolor, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final int x, final int y, final ImageObserver observer )
+	public boolean drawImage( Image img, int x, int y, Color bgcolor, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final int x, final int y, final int width, final int height, final Color bgcolor, final ImageObserver observer )
+	public boolean drawImage( Image img, int x, int y, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final int x, final int y, final int width, final int height, final ImageObserver observer )
+	public boolean drawImage( Image img, int x, int y, int width, int height, Color bgcolor, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public boolean drawImage( final Image img, final AffineTransform xform, final ImageObserver obs )
+	public boolean drawImage( Image img, int x, int y, int width, int height, ImageObserver observer )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public void drawLine( final int x1, final int y1, final int x2, final int y2 )
+	public boolean drawImage( Image img, AffineTransform xform, ImageObserver obs )
 	{
-		final double[] p1 = plane2image( (double)x1, (double)y1 );
-		final double[] p2 = plane2image( (double)x2, (double)y2 );
-
-		_g2d.drawLine( (int)p1[ 0 ], (int)p1[ 1 ], (int)p2[ 0 ], (int)p2[ 1 ] );
+		notImplemented();
+		return false;
 	}
 
 	@Override
-	public void drawOval( final int x, final int y, final int width, final int height )
+	public void drawLine( int x1, int y1, int x2, int y2 )
+	{
+		double[] p1 = plane2image( (double)x1, (double)y1 );
+		double[] p2 = plane2image( (double)x2, (double)y2 );
+
+		g2d.drawLine( (int)p1[ 0 ], (int)p1[ 1 ], (int)p2[ 0 ], (int)p2[ 1 ] );
+	}
+
+	@Override
+	public void drawOval( int x, int y, int width, int height )
 	{
 		draw( new Ellipse2D.Double( (double)x, (double)y, (double)width, (double)height ) );
 	}
 
 	@Override
-	public void fillOval( final int x, final int y, final int width, final int height )
+	public void fillOval( int x, int y, int width, int height )
 	{
 		fill( new Ellipse2D.Double( (double)x, (double)y, (double)width, (double)height ) );
 	}
 
 	@Override
-	public void drawPolygon( final int[] xPoints, final int[] yPoints, final int nPoints )
+	public void drawPolygon( int[] xPoints, int[] yPoints, int nPoints )
 	{
-		final int[] imageX = new int[ nPoints ];
-		final int[] imageY = new int[ nPoints ];
+		int[] imageX = new int[ nPoints ];
+		int[] imageY = new int[ nPoints ];
 
 		for ( int i = 0 ; i < nPoints ; i++ )
 		{
-			final double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
+			double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
 
 			imageX[ i ] = (int)p[ 0 ];
 			imageY[ i ] = (int)p[ 1 ];
 		}
 
-		_g2d.drawPolygon( imageX, imageY, nPoints );
+		g2d.drawPolygon( imageX, imageY, nPoints );
 	}
 
 	@Override
-	public void fillPolygon( final int[] xPoints, final int[] yPoints, final int nPoints )
+	public void fillPolygon( int[] xPoints, int[] yPoints, int nPoints )
 	{
-		final int[] imageX = new int[ nPoints ];
-		final int[] imageY = new int[ nPoints ];
+		int[] imageX = new int[ nPoints ];
+		int[] imageY = new int[ nPoints ];
 
 		for ( int i = 0 ; i < nPoints ; i++ )
 		{
-			final double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
+			double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
 
 			imageX[ i ] = (int)p[ 0 ];
 			imageY[ i ] = (int)p[ 1 ];
 		}
 
-		_g2d.fillPolygon( imageX, imageY, nPoints );
+		g2d.fillPolygon( imageX, imageY, nPoints );
 	}
 
 	@Override
-	public void drawPolyline( final int[] xPoints, final int[] yPoints, final int nPoints )
+	public void drawPolyline( int[] xPoints, int[] yPoints, int nPoints )
 	{
-		final int[] imageX = new int[ nPoints ];
-		final int[] imageY = new int[ nPoints ];
+		int[] imageX = new int[ nPoints ];
+		int[] imageY = new int[ nPoints ];
 
 		for ( int i = 0 ; i < nPoints ; i++ )
 		{
-			final double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
+			double[] p = plane2image( (double)xPoints[ i ], (double)yPoints[ i ] );
 
 			imageX[ i ] = (int)p[ 0 ];
 			imageY[ i ] = (int)p[ 1 ];
 		}
 
-		_g2d.drawPolyline( imageX, imageY, nPoints );
+		g2d.drawPolyline( imageX, imageY, nPoints );
 	}
 
 	@Override
-	public void drawRect( final int x, final int y, final int width, final int height )
+	public void drawRect( int x, int y, int width, int height )
 	{
 		draw( new Rectangle2D.Double( (double)x, (double)y, (double)width, (double)height ) );
 	}
 
 	@Override
-	public void fillRect( final int x, final int y, final int width, final int height )
+	public void fillRect( int x, int y, int width, int height )
 	{
 		fill( new Rectangle2D.Double( (double)x, (double)y, (double)width, (double)height ) );
 	}
 
 	@Override
-	public void clearRect( final int x, final int y, final int width, final int height )
+	public void clearRect( int x, int y, int width, int height )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawRenderableImage( final RenderableImage img, final AffineTransform xform )
+	public void drawRenderableImage( RenderableImage img, AffineTransform xform )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawRenderedImage( final RenderedImage img, final AffineTransform xform )
+	public void drawRenderedImage( RenderedImage img, AffineTransform xform )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawRoundRect( final int x, final int y, final int width, final int height, final int arcWidth, final int arcHeight )
+	public void drawRoundRect( int x, int y, int width, int height, int arcWidth, int arcHeight )
 	{
 		draw( new RoundRectangle2D.Double( (double)x, (double)y, (double)width, (double)height, (double)arcWidth, (double)arcHeight ) );
 	}
 
 	@Override
-	public void fillRoundRect( final int x, final int y, final int width, final int height, final int arcWidth, final int arcHeight )
+	public void fillRoundRect( int x, int y, int width, int height, int arcWidth, int arcHeight )
 	{
 		fill( new RoundRectangle2D.Double( (double)x, (double)y, (double)width, (double)height, (double)arcWidth, (double)arcHeight ) );
 	}
 
 	@Override
-	public void drawString( final AttributedCharacterIterator iterator, final float x, final float y )
+	public void drawString( AttributedCharacterIterator iterator, float x, float y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawString( final AttributedCharacterIterator iterator, final int x, final int y )
+	public void drawString( AttributedCharacterIterator iterator, int x, int y )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawString( final String str, final float x, final float y )
+	public void drawString( String str, float x, float y )
 	{
-		final double[] point2d = plane2image( (double)x, (double)y );
-		_g2d.drawString( str, (float)point2d[ 0 ], (float)point2d[ 1 ] );
+		double[] point2d = plane2image( (double)x, (double)y );
+		g2d.drawString( str, (float)point2d[ 0 ], (float)point2d[ 1 ] );
 	}
 
 	@Override
-	public void drawString( final String str, final int x, final int y )
+	public void drawString( String str, int x, int y )
 	{
 		drawString( str, (float)x, (float)y );
 	}

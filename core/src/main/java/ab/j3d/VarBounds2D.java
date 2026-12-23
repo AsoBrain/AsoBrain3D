@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 /**
  * This is an implementation of {@link Bounds2D} with variable properties.
  *
@@ -32,47 +33,43 @@ public class VarBounds2D
 	/**
 	 * Minimum X coordinate of these bounds.
 	 */
-	private double _minX;
+	@Getter
+	private double minX;
 
 	/**
 	 * Minimum Y coordinate of these bounds.
 	 */
-	private double _minY;
+	@Getter
+	private double minY;
 
 	/**
 	 * Maximum X coordinate of these bounds.
 	 */
-	private double _maxX;
+	@Getter
+	private double maxX;
 
 	/**
 	 * Maximum Y coordinate of these bounds.
 	 */
-	private double _maxY;
+	@Getter
+	private double maxY;
 
 	/**
 	 * Constructs bounds from other bounds.
 	 *
 	 * @param   bounds  Bounds whose properties to copy.
 	 */
-	public VarBounds2D( final Bounds2D bounds )
+	public VarBounds2D( Bounds2D bounds )
 	{
 		this( bounds.getMinX(), bounds.getMinY(), bounds.getMaxX(), bounds.getMaxY() );
 	}
 
-	/**
-	 * Construct bounds.
-	 *
-	 * @param   minX    Minimum X coordinate of bounds.
-	 * @param   minY    Minimum Y coordinate of bounds.
-	 * @param   maxX    Maximum X coordinate of bounds.
-	 * @param   maxY    Maximum Y coordinate of bounds.
-	 */
-	public VarBounds2D( final double minX, final double minY, final double maxX, final double maxY )
+	public VarBounds2D( double minX, double minY, double maxX, double maxY )
 	{
-		_minX = minX;
-		_minY = minY;
-		_maxX = maxX;
-		_maxY = maxY;
+		this.minX = minX;
+		this.minY = minY;
+		this.maxX = maxX;
+		this.maxY = maxY;
 	}
 
 	@Override
@@ -95,23 +92,12 @@ public class VarBounds2D
 	 * @param   maxX    Maximum X coordinate of bounds.
 	 * @param   maxY    Maximum Y coordinate of bounds.
 	 */
-	public void setBounds( final double minX, final double minY, final double maxX, final double maxY )
+	public void setBounds( double minX, double minY, double maxX, double maxY )
 	{
-		_minX = minX;
-		_minY = minY;
-		_maxX = maxX;
-		_maxY = maxY;
-	}
-
-	/**
-	 * Get minimum X coordinate of bounds.
-	 *
-	 * @return  Minimum X coordinate of bounds.
-	 */
-	@Override
-	public double getMinX()
-	{
-		return _minX;
+		this.minX = minX;
+		this.minY = minY;
+		this.maxX = maxX;
+		this.maxY = maxY;
 	}
 
 	/**
@@ -121,18 +107,7 @@ public class VarBounds2D
 	 */
 	public double setMinX()
 	{
-		return _minX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of bounds.
-	 *
-	 * @return  Minimum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMinY()
-	{
-		return _minY;
+		return minX;
 	}
 
 	/**
@@ -142,18 +117,7 @@ public class VarBounds2D
 	 */
 	public double setMinY()
 	{
-		return _minY;
-	}
-
-	/**
-	 * Get maximum X coordinate of bounds.
-	 *
-	 * @return  Maximum X coordinate of bounds.
-	 */
-	@Override
-	public double getMaxX()
-	{
-		return _maxX;
+		return minY;
 	}
 
 	/**
@@ -163,18 +127,7 @@ public class VarBounds2D
 	 */
 	public double setMaxX()
 	{
-		return _maxX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of bounds.
-	 *
-	 * @return  Maximum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMaxY()
-	{
-		return _maxY;
+		return maxX;
 	}
 
 	/**
@@ -184,7 +137,7 @@ public class VarBounds2D
 	 */
 	public double setMaxY()
 	{
-		return _maxY;
+		return maxY;
 	}
 
 	/**
@@ -193,7 +146,7 @@ public class VarBounds2D
 	 *
 	 * @param   point   Point to add.
 	 */
-	public void add( final Vector2D point )
+	public void add( Vector2D point )
 	{
 		add( point.getX(), point.getY() );
 	}
@@ -205,7 +158,7 @@ public class VarBounds2D
 	 * @param   x   X coordinate of point to add.
 	 * @param   y   Y coordinate of point to add.
 	 */
-	public void add( final double x, final double y )
+	public void add( double x, double y )
 	{
 		setBounds( Math.min( getMinX(), x ), Math.min( getMinY(), y ), Math.max( getMaxX(), x ), Math.max( getMaxY(), y ) );
 	}
@@ -215,7 +168,7 @@ public class VarBounds2D
 	 *
 	 * @param   bounds  Bounds to add.
 	 */
-	public void add( final VarBounds2D bounds )
+	public void add( VarBounds2D bounds )
 	{
 		setBounds( Math.min( getMinX(), bounds.getMinX() ), Math.min( getMinY(), bounds.getMinY() ), Math.max( getMaxX(), bounds.getMaxX() ), Math.max( getMaxY(), bounds.getMaxY() ) );
 	}

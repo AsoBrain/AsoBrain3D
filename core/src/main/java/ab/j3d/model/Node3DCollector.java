@@ -20,9 +20,10 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This visitor collects collects paths to visited nodes of a specific type.
@@ -36,14 +37,13 @@ public class Node3DCollector
 	/**
 	 * List with paths to collected nodes.
 	 */
-	@NotNull
-	private final List<Node3DPath> _collectedNodes;
+	@Getter
+	private final List<Node3DPath> collectedNodes;
 
 	/**
 	 * Type of nodes that will be collected (<code>null</code> if any).
 	 */
-	@Nullable
-	private final Class<? extends Node3D> _collectedNodeType;
+	private final @Nullable Class<? extends Node3D> collectedNodeType;
 
 	/**
 	 * Construct collector.
@@ -51,39 +51,21 @@ public class Node3DCollector
 	 * @param   collectedNodeType   Type of nodes that will be collected
 	 *                              (<code>null</code> if any).
 	 */
-	public Node3DCollector( @Nullable final Class<? extends Node3D> collectedNodeType )
+	public Node3DCollector( @Nullable Class<? extends Node3D> collectedNodeType )
 	{
-		this( new ArrayList<Node3DPath>(), collectedNodeType );
+		this( new ArrayList<>(), collectedNodeType );
 	}
 
-	/**
-	 * Construct collector.
-	 *
-	 * @param   collectedNodes      Target collection for collected nodes.
-	 * @param   collectedNodeType   Type of nodes that will be collected
-	 *                              (<code>null</code> if any).
-	 */
-	public Node3DCollector( final List<Node3DPath> collectedNodes, @Nullable final Class<? extends Node3D> collectedNodeType )
+	public Node3DCollector( List<Node3DPath> collectedNodes, @Nullable Class<? extends Node3D> collectedNodeType )
 	{
-		_collectedNodeType = collectedNodeType;
-		_collectedNodes = collectedNodes;
-	}
-
-	/**
-	 * Get collection with paths to collected nodes.
-	 *
-	 * @return  Paths to collected nodes.
-	 */
-	@NotNull
-	public List<Node3DPath> getCollectedNodes()
-	{
-		return _collectedNodes;
+		this.collectedNodeType = collectedNodeType;
+		this.collectedNodes = collectedNodes;
 	}
 
 	@Override
-	public boolean visitNode( @NotNull final Node3DPath path )
+	public boolean visitNode( Node3DPath path )
 	{
-		final boolean typeMatched = ( _collectedNodeType == null ) || _collectedNodeType.isInstance( path.getNode() );
+		boolean typeMatched = ( collectedNodeType == null ) || collectedNodeType.isInstance( path.getNode() );
 		return !typeMatched || collectNode( path );
 	}
 
@@ -95,9 +77,9 @@ public class Node3DCollector
 	 * @return  <code>true</code> if the tree walk should continue;
 	 *          <code>false</code> if the tree walk should be aborted.
 	 */
-	protected boolean collectNode( final Node3DPath path )
+	protected boolean collectNode( Node3DPath path )
 	{
-		_collectedNodes.add( path );
+		collectedNodes.add( path );
 		return true;
 	}
 }

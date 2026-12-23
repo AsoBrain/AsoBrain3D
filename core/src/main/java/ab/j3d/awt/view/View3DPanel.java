@@ -20,6 +20,8 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.util.*;
 import javax.swing.*;
@@ -38,12 +40,16 @@ public class View3DPanel
 	/**
 	 * 3D view.
 	 */
-	private final View3D _view;
+	@Getter
+	private final View3D view;
 
 	/**
-	 * Tool bar.
+	 * Get tool bar.
+	 *
+	 *          <code>null</code> if panel has no tool bar.
 	 */
-	public JToolBar _toolBar = null;
+	@Getter
+	public @Nullable JToolBar toolBar = null;
 
 	/**
 	 * Create panel that displays a 3D view.
@@ -51,10 +57,10 @@ public class View3DPanel
 	 * @param   locale  Locale to use for controls.
 	 * @param   view    3D view to display.
 	 */
-	public View3DPanel( final Locale locale, final View3D view )
+	public View3DPanel( Locale locale, View3D view )
 	{
 		super( new BorderLayout() );
-		_view = view;
+		this.view = view;
 		setLocale( locale );
 		add( view.getComponent(), BorderLayout.CENTER );
 	}
@@ -68,40 +74,19 @@ public class View3DPanel
 	}
 
 	/**
-	 * Get tool bar.
-	 *
-	 * @return  Tool bar;
-	 *          <code>null</code> if panel has no tool bar.
-	 */
-	public JToolBar getToolBar()
-	{
-		return _toolBar;
-	}
-
-	/**
 	 * Set tool bar. Note that can only be done once.
 	 *
 	 * @param   toolBar     Tool bar to use.
 	 */
-	public void setToolBar( final JToolBar toolBar )
+	public void setToolBar( JToolBar toolBar )
 	{
-		if ( _toolBar != null )
+		if ( this.toolBar != null )
 		{
 			throw new IllegalStateException( "Already have a tool bar" );
 		}
 
 		add( toolBar, BorderLayout.SOUTH );
-		_toolBar = toolBar;
-	}
-
-	/**
-	 * Get 3D view.
-	 *
-	 * @return  3D view.
-	 */
-	public View3D getView()
-	{
-		return _view;
+		this.toolBar = toolBar;
 	}
 
 	/**
@@ -112,11 +97,11 @@ public class View3DPanel
 	 *
 	 * @return  Tool bar.
 	 */
-	public static JToolBar createToolBar( final View3D view, final Locale locale )
+	public static JToolBar createToolBar( View3D view, Locale locale )
 	{
-		final String label = view.getLabel();
+		String label = view.getLabel();
 
-		final JToolBar toolbar = new JToolBar( label );
+		var toolbar = new JToolBar( label );
 		toolbar.setFloatable( false );
 
 		if ( label != null )

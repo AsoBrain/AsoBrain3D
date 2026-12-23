@@ -38,30 +38,27 @@ public class FrameCounter
 	/**
 	 * Value of {@link System#nanoTime()} when the current second started.
 	 */
-	private long _start = 0L;
+	private long start = 0L;
 
 	/**
 	 * Number of frames rendered so far during the current second.
 	 */
-	private int _counter = 0;
+	private int counter = 0;
 
 	/**
 	 * Total number of frames rendered during the previous second.
 	 */
-	private int _value = 0;
+	private int value = 0;
 
 	/**
 	 * Listeners to be notified when the frame counter value is updated.
 	 */
-	private final List<ChangeListener> _listeners;
+	private final List<ChangeListener> listeners;
 
-	/**
-	 * Constructs a new frame counter.
-	 */
 	public FrameCounter()
 	{
-		_start = System.nanoTime();
-		_listeners = new ArrayList<ChangeListener>();
+		start = System.nanoTime();
+		listeners = new ArrayList<>();
 	}
 
 	/**
@@ -70,7 +67,7 @@ public class FrameCounter
 	 */
 	public void increment()
 	{
-		_counter++;
+		counter++;
 	}
 
 	/**
@@ -81,7 +78,7 @@ public class FrameCounter
 	public int get()
 	{
 		update();
-		return _value;
+		return value;
 	}
 
 	/**
@@ -90,12 +87,12 @@ public class FrameCounter
 	 */
 	private void update()
 	{
-		final int secondsPassed = (int)TimeUnit.NANOSECONDS.toSeconds( System.nanoTime() - _start );
+		int secondsPassed = (int)TimeUnit.NANOSECONDS.toSeconds( System.nanoTime() - start );
 		if ( secondsPassed > 0 )
 		{
-			_start += TimeUnit.SECONDS.toNanos( (long)secondsPassed );
-			_value = _counter / secondsPassed;
-			_counter = 0;
+			start += TimeUnit.SECONDS.toNanos( (long)secondsPassed );
+			value = counter / secondsPassed;
+			counter = 0;
 			fireChangeEvent();
 		}
 	}
@@ -106,9 +103,9 @@ public class FrameCounter
 	 *
 	 * @param   changeListener  Change listener to be added.
 	 */
-	public void addChangeListener( final ChangeListener changeListener )
+	public void addChangeListener( ChangeListener changeListener )
 	{
-		_listeners.add( changeListener );
+		listeners.add( changeListener );
 	}
 
 	/**
@@ -116,9 +113,9 @@ public class FrameCounter
 	 *
 	 * @param   changeListener  Change listener to be added.
 	 */
-	public void removeChangeListener( final ChangeListener changeListener )
+	public void removeChangeListener( ChangeListener changeListener )
 	{
-		_listeners.remove( changeListener );
+		listeners.remove( changeListener );
 	}
 
 	/**
@@ -126,10 +123,10 @@ public class FrameCounter
 	 */
 	protected void fireChangeEvent()
 	{
-		if ( !_listeners.isEmpty() )
+		if ( !listeners.isEmpty() )
 		{
-			final ChangeEvent event = new ChangeEvent( this );
-			for ( final ChangeListener listener : _listeners )
+			var event = new ChangeEvent( this );
+			for ( ChangeListener listener : listeners )
 			{
 				listener.stateChanged( event );
 			}

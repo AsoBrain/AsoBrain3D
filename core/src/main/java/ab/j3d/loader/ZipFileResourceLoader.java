@@ -22,7 +22,7 @@ import java.io.*;
 import java.net.*;
 import java.util.zip.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class loads resources from a ZIP-archive file.
@@ -32,10 +32,7 @@ import org.jetbrains.annotations.*;
 public class ZipFileResourceLoader
 implements ResourceLoader
 {
-	/**
-	 * ZIP file.
-	 */
-	private final ZipFile _zipFile;
+	private final ZipFile zipFile;
 
 	/**
 	 * Constructs resource loader for ZIP file.
@@ -44,49 +41,42 @@ implements ResourceLoader
 	 *
 	 * @throws IOException if an error occurs while accessing the ZIP file.
 	 */
-	public ZipFileResourceLoader( @NotNull final File zipFile )
+	public ZipFileResourceLoader( File zipFile )
 	throws IOException
 	{
 		this( new ZipFile( zipFile ) );
 	}
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param zipFile ZIP file.
-	 */
-	public ZipFileResourceLoader( @NotNull final ZipFile zipFile )
+	public ZipFileResourceLoader( ZipFile zipFile )
 	{
-		_zipFile = zipFile;
+		this.zipFile = zipFile;
 	}
 
-	@Nullable
-	public URL getResource( final String path )
+	public @Nullable URL getResource( String path )
 	{
 		try
 		{
-			final String zipFileUrl = new File( _zipFile.getName() ).toURI().toURL().toExternalForm();
+			String zipFileUrl = new File( zipFile.getName() ).toURI().toURL().toExternalForm();
 			return new URL( "jar:" + zipFileUrl + ( ( path.charAt( 0 ) == '/' ) ? "!" : "!/" ) + path );
 		}
-		catch ( final MalformedURLException e )
+		catch ( MalformedURLException e )
 		{
 			throw new IllegalArgumentException( path, e );
 		}
 	}
 
-	@Nullable
-	public InputStream getResourceAsStream( final String path )
+	public @Nullable InputStream getResourceAsStream( String path )
 	{
 		InputStream result = null;
 
-		final ZipEntry entry = _zipFile.getEntry( path );
+		ZipEntry entry = zipFile.getEntry( path );
 		if ( entry != null )
 		{
 			try
 			{
-				result = _zipFile.getInputStream( entry );
+				result = zipFile.getInputStream( entry );
 			}
-			catch ( final IOException ignored )
+			catch ( IOException ignored )
 			{
 			}
 		}

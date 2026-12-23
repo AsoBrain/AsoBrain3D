@@ -17,13 +17,14 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.event.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements a camera control based on a 'from' and 'to' point. The
@@ -50,13 +51,15 @@ import org.jetbrains.annotations.*;
  * @author G. Meinders
  * @author Peter S. Heijnen
  */
+@Slf4j
 public class FromToCameraControl
 	extends CameraControl
 {
 	/**
 	 * Distance of target point, relative to view position.
 	 */
-	private double _distance = 1000.0;
+	@Getter
+	private double distance = 1000.0;
 
 	/**
 	 * Saved view transform.
@@ -64,7 +67,7 @@ public class FromToCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private Matrix3D _savedScene2View = Matrix3D.IDENTITY;
+	private Matrix3D savedScene2View = Matrix3D.IDENTITY;
 
 	/**
 	 * Saved distance of target point, relative to view position..
@@ -72,7 +75,7 @@ public class FromToCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private double _savedDistance = 1000.0;
+	private double savedDistance = 1000.0;
 
 	/**
 	 * Saved zoom factor.
@@ -80,35 +83,39 @@ public class FromToCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private double _savedZoomFactor = 1.0;
+	private double savedZoomFactor = 1.0;
 
 	/**
 	 * View transform when dragging started.
 	 * <p />
 	 * This is used as temporary state variable for dragging operations.
 	 */
-	private Matrix3D _dragStartScene2View = Matrix3D.IDENTITY;
+	private Matrix3D dragStartScene2View = Matrix3D.IDENTITY;
 
 	/**
 	 * Distance of target point, relative to view position, when dragging started.
 	 * <p />
 	 * This is used as temporary state variable for dragging operations.
 	 */
-	private double _dragStartDistance = 1000.0;
+	private double dragStartDistance = 1000.0;
 
 	/**
 	 * Event modifiers that allow rotating around the to-point. This valus is
 	 * tested for equality against the event's
 	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
 	 */
-	private int _rotateAroundToEventModifiers = InputEvent.BUTTON1_DOWN_MASK;
+	@Getter
+	@Setter
+	private int rotateAroundToEventModifiers = InputEvent.BUTTON1_DOWN_MASK;
 
 	/**
 	 * Event modifiers that allow panning. This valus is tested for equality
 	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
 	 * supported modifiers}.
 	 */
-	private int _panEventModifiers = InputEvent.BUTTON3_DOWN_MASK;
+	@Getter
+	@Setter
+	private int panEventModifiers = InputEvent.BUTTON3_DOWN_MASK;
 
 	/**
 	 * Construct default first person view. This creates a view from (0,-1,0) to
@@ -116,7 +123,7 @@ public class FromToCameraControl
 	 *
 	 * @param   view    View to be controlled.
 	 */
-	public FromToCameraControl( final View3D view )
+	public FromToCameraControl( View3D view )
 	{
 		this( view, 1000.0 );
 	}
@@ -130,7 +137,7 @@ public class FromToCameraControl
 	 *
 	 * @throws  IllegalArgumentException if the distance is (almost) 0.
 	 */
-	public FromToCameraControl( final View3D view, final double distance )
+	public FromToCameraControl( View3D view, double distance )
 	{
 		this( view, new Vector3D( 0.0, -distance, 0.0 ), Vector3D.ZERO );
 	}
@@ -147,7 +154,7 @@ public class FromToCameraControl
 	 * @throws NullPointerException if any of the arguments is {@code null}.
 	 * @throws IllegalArgumentException if the from and two points are too close.
 	 */
-	public FromToCameraControl( final View3D view, final Vector3D from, final Vector3D to )
+	public FromToCameraControl( View3D view, Vector3D from, Vector3D to )
 	{
 		super( view );
 		look( from, to );
@@ -167,7 +174,7 @@ public class FromToCameraControl
 	 * @throws NullPointerException if any of the arguments is {@code null}.
 	 * @throws IllegalArgumentException if the from and two points are too close.
 	 */
-	public FromToCameraControl( final View3D view, final Vector3D from, final Vector3D to, final Vector3D up )
+	public FromToCameraControl( View3D view, Vector3D from, Vector3D to, Vector3D up )
 	{
 		super( view );
 		look( from, to, up );
@@ -191,7 +198,7 @@ public class FromToCameraControl
 	 *
 	 * @return  Point being looked from.
 	 */
-	private static Vector3D getFrom( final Matrix3D scene2view )
+	private static Vector3D getFrom( Matrix3D scene2view )
 	{
 		return scene2view.inverseTransform( 0.0, 0.0, 0.0 );
 	}
@@ -203,7 +210,7 @@ public class FromToCameraControl
 	 */
 	public Vector3D getTo()
 	{
-		return getTo( getScene2View(), _distance );
+		return getTo( getScene2View(), distance );
 	}
 
 	/**
@@ -214,7 +221,7 @@ public class FromToCameraControl
 	 *
 	 * @return  Point being looked at.
 	 */
-	private static Vector3D getTo( final Matrix3D scene2view, final double distance )
+	private static Vector3D getTo( Matrix3D scene2view, double distance )
 	{
 		return scene2view.inverseTransform( 0.0, 0.0, -distance );
 	}
@@ -236,20 +243,10 @@ public class FromToCameraControl
 	 *
 	 * @return  View direction.
 	 */
-	private static Vector3D getDirection( final Matrix3D scene2view )
+	private static Vector3D getDirection( Matrix3D scene2view )
 	{
 		/* view direction = negative direction of view's Z-axis in scene */
 		return new Vector3D( -scene2view.zx, -scene2view.zy, -scene2view.zz );
-	}
-
-	/**
-	 * Get distance of target point, relative to view position.
-	 *
-	 * @return  Distance of target point, relative to view position.
-	 */
-	public double getDistance()
-	{
-		return _distance;
 	}
 
 	/**
@@ -269,7 +266,7 @@ public class FromToCameraControl
 	 *
 	 * @return  Up-vector.
 	 */
-	private static Vector3D getUp( final Matrix3D scene2view )
+	private static Vector3D getUp( Matrix3D scene2view )
 	{
 		/* up = view's Y-axis direction in scene */
 		return new Vector3D( scene2view.yx, scene2view.yy, scene2view.yz );
@@ -292,7 +289,7 @@ public class FromToCameraControl
 	 *
 	 * @return  Right-vector.
 	 */
-	private static Vector3D getRight( final Matrix3D scene2view )
+	private static Vector3D getRight( Matrix3D scene2view )
 	{
 		/* right = view's X-axis direction in scene */
 		return new Vector3D( scene2view.xx, scene2view.xy, scene2view.xz );
@@ -310,14 +307,14 @@ public class FromToCameraControl
 	 * @throws NullPointerException if any of the arguments is {@code null}.
 	 * @throws IllegalArgumentException if the from and two points are too close.
 	 */
-	public void look( final Vector3D from, final Vector3D to )
+	public void look( Vector3D from, Vector3D to )
 	{
-		final Vector3D viewingDirection = Vector3D.normalize( to.x - from.x, to.y - from.y, to.z - from.z );
-		final boolean isZAxis = viewingDirection.almostEquals( Vector3D.POSITIVE_Z_AXIS ) || viewingDirection.almostEquals( Vector3D.NEGATIVE_Z_AXIS );
+		Vector3D viewingDirection = Vector3D.normalize( to.x - from.x, to.y - from.y, to.z - from.z );
+		boolean isZAxis = viewingDirection.almostEquals( Vector3D.POSITIVE_Z_AXIS ) || viewingDirection.almostEquals( Vector3D.NEGATIVE_Z_AXIS );
 
-		final Vector3D reference = !isZAxis ? Vector3D.POSITIVE_Z_AXIS : Vector3D.POSITIVE_Y_AXIS;
-		final Vector3D normal    = Vector3D.cross( viewingDirection, reference );
-		final Vector3D up        = Vector3D.cross( normal, viewingDirection );
+		Vector3D reference = !isZAxis ? Vector3D.POSITIVE_Z_AXIS : Vector3D.POSITIVE_Y_AXIS;
+		Vector3D normal    = Vector3D.cross( viewingDirection, reference );
+		Vector3D up        = Vector3D.cross( normal, viewingDirection );
 
 		look( from, to, up.normalize() );
 	}
@@ -333,82 +330,80 @@ public class FromToCameraControl
 	 * @throws NullPointerException if any of the arguments is {@code null}.
 	 * @throws IllegalArgumentException if the from and two points are too close.
 	 */
-	public void look( final Vector3D from, final Vector3D to, final Vector3D up )
+	public void look( Vector3D from, Vector3D to, Vector3D up )
 	{
-		_distance = from.distanceTo( to );
+		distance = from.distanceTo( to );
 		setScene2View( Matrix3D.getFromToTransform( from, to, up, Vector3D.ZERO ) );
 	}
 
 	@Override
 	public void zoomToFit()
 	{
-		final View3D view = _view;
-		final Scene scene = view.getScene();
+		Scene scene = view.getScene();
 
-		final Bounds3D sceneBounds = scene.getBounds();
+		Bounds3D sceneBounds = scene.getBounds();
 		if ( sceneBounds != null )
 		{
 			view.zoomToFitSceneBounds( sceneBounds );
-			_distance = Vector3D.distanceBetween( sceneBounds.center(), getFrom() );
+			distance = Vector3D.distanceBetween( sceneBounds.center(), getFrom() );
 		}
 	}
 
 	@Override
 	public void save()
 	{
-		_savedScene2View = getScene2View();
-		_savedZoomFactor = _view.getZoomFactor();
-		_savedDistance = _distance;
+		savedScene2View = getScene2View();
+		savedZoomFactor = view.getZoomFactor();
+		savedDistance = distance;
 	}
 
 	@Override
 	public void restore()
 	{
-		_distance = _savedDistance;
-		_view.setZoomFactor( _savedZoomFactor );
-		setScene2View( _savedScene2View );
+		distance = savedDistance;
+		view.setZoomFactor( savedZoomFactor );
+		setScene2View( savedScene2View );
 	}
 
 	@Override
-	public void saveSettings( @NotNull final Properties settings )
+	public void saveSettings( Properties settings )
 	{
 		settings.setProperty( "scene2view", String.valueOf( getScene2View() ) );
-		settings.setProperty( "distance", String.valueOf( _distance ) );
-		settings.setProperty( "zoomFactor", String.valueOf( _view.getZoomFactor() ) );
-		settings.setProperty( "savedScene2View", String.valueOf( _savedScene2View ) );
-		settings.setProperty( "savedDistance", String.valueOf( _savedDistance ) );
-		settings.setProperty( "savedZoomFactor", String.valueOf( _savedZoomFactor ) );
+		settings.setProperty( "distance", String.valueOf( distance ) );
+		settings.setProperty( "zoomFactor", String.valueOf( view.getZoomFactor() ) );
+		settings.setProperty( "savedScene2View", String.valueOf( savedScene2View ) );
+		settings.setProperty( "savedDistance", String.valueOf( savedDistance ) );
+		settings.setProperty( "savedZoomFactor", String.valueOf( savedZoomFactor ) );
 	}
 
 	@Override
-	public void loadSettings( final Properties settings )
+	public void loadSettings( Properties settings )
 	{
 		try
 		{
 			if ( settings.getProperty( "savedDistance" ) != null )
 			{
-				_savedDistance = Double.parseDouble( settings.getProperty( "savedDistance" ) );
+				savedDistance = Double.parseDouble( settings.getProperty( "savedDistance" ) );
 			}
-
 
 			if ( settings.getProperty( "savedZoomFactor" ) != null )
 			{
-				_savedZoomFactor = Double.parseDouble( settings.getProperty( "savedZoomFactor" ) );
+				savedZoomFactor = Double.parseDouble( settings.getProperty( "savedZoomFactor" ) );
 			}
 
 			if ( settings.getProperty( "savedScene2View" ) != null )
 			{
-				_savedScene2View = Matrix3D.fromString( settings.getProperty( "savedScene2View" ) );
+				savedScene2View = Matrix3D.fromString( settings.getProperty( "savedScene2View" ) );
 			}
 
 			if ( settings.getProperty( "distance" ) != null )
 			{
-				_distance = Double.parseDouble( settings.getProperty( "distance" ) );
+				distance = Double.parseDouble( settings.getProperty( "distance" ) );
 			}
 
 			if ( settings.getProperty( "zoomFactor" ) != null )
 			{
-				_view.setZoomFactor( Double.parseDouble( settings.getProperty( "zoomFactor" ) ) );
+				view.setZoomFactor( Double.parseDouble( settings.getProperty( "zoomFactor" ) ) );
 			}
 
 			if ( settings.getProperty( "scene2view" ) != null )
@@ -416,32 +411,31 @@ public class FromToCameraControl
 				setScene2View( Matrix3D.fromString( settings.getProperty( "scene2view" ) ) );
 			}
 
-			_view.update();
-
+			view.update();
 		}
 		catch ( NullPointerException e )
 		{
-			e.printStackTrace();
+			log.error( "Camera settings are missing properties", e );
 			/* ignored, caused by missing properties */
 		}
 		catch ( IllegalArgumentException e )
 		{
-			e.printStackTrace();
+			log.error( "Invalid camera settings", e );
 			/* ignored, caused by malformed properties or invalid control properties */
 		}
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		_dragStartScene2View = getScene2View();
-		_dragStartDistance = _distance;
+		dragStartScene2View = getScene2View();
+		dragStartDistance = distance;
 
 		super.mousePressed( event );
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 		if ( isCaptured() )
 		{
@@ -461,7 +455,7 @@ public class FromToCameraControl
 	}
 
 	@Override
-	public boolean isDragStartEvent( final ControlInputEvent event )
+	public boolean isDragStartEvent( ControlInputEvent event )
 	{
 		return isDragFromAroundToEvent( event ) || isPanEvent( event ) || isZoomEvent( event );
 	}
@@ -475,9 +469,9 @@ public class FromToCameraControl
 	 * @return  {@code true} if the event is a match;
 	 *          {@code false} otherwise.
 	 */
-	protected boolean isDragFromAroundToEvent( final ControlInputEvent event )
+	protected boolean isDragFromAroundToEvent( ControlInputEvent event )
 	{
-		return ( _rotateAroundToEventModifiers != 0 ) && ( event.getSupportedModifiers() == _rotateAroundToEventModifiers );
+		return ( rotateAroundToEventModifiers != 0 ) && ( event.getSupportedModifiers() == rotateAroundToEventModifiers );
 	}
 
 	/**
@@ -488,9 +482,9 @@ public class FromToCameraControl
 	 * @return  {@code true} if the event is a match;
 	 *          {@code false} otherwise.
 	 */
-	protected boolean isPanEvent( final ControlInputEvent event )
+	protected boolean isPanEvent( ControlInputEvent event )
 	{
-		return ( ( _panEventModifiers != 0 ) && ( event.getSupportedModifiers() == _panEventModifiers ) );
+		return ( ( panEventModifiers != 0 ) && ( event.getSupportedModifiers() == panEventModifiers ) );
 	}
 
 	/**
@@ -501,15 +495,15 @@ public class FromToCameraControl
 	 * @return  {@code true} if the event is a match;
 	 *          {@code false} otherwise.
 	 */
-	protected boolean isZoomEvent( final ControlInputEvent event )
+	protected boolean isZoomEvent( ControlInputEvent event )
 	{
 		return false;
 	}
 
 	@Override
-	public void mouseWheelMoved( final ControlInputEvent event )
+	public void mouseWheelMoved( ControlInputEvent event )
 	{
-		final MouseWheelEvent mouseWheelEvent = (MouseWheelEvent)event.getMouseEvent();
+		MouseWheelEvent mouseWheelEvent = (MouseWheelEvent)event.getMouseEvent();
 		zoom( -mouseWheelEvent.getWheelRotation(), event.isControlDown() );
 	}
 
@@ -518,20 +512,20 @@ public class FromToCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void dragFromAroundTo( final ControlInputEvent event )
+	protected void dragFromAroundTo( ControlInputEvent event )
 	{
-		final Matrix3D scene2view = _dragStartScene2View;
-		final Vector3D from = getFrom( scene2view );
-		final double distance = _dragStartDistance;
-		final Vector3D to = getTo( scene2view, distance );
-		final Vector3D up = getUp( scene2view );
+		Matrix3D scene2view = dragStartScene2View;
+		Vector3D from = getFrom( scene2view );
+		double distance = dragStartDistance;
+		Vector3D to = getTo( scene2view, distance );
+		Vector3D up = getUp( scene2view );
 
-		final double   toRadians    = _view.getPixelsToRadiansFactor();
-		final double   deltaAzimuth = -toRadians * (double)event.getDragDeltaX();
-		final double   deltaZenith  =  toRadians * (double)event.getDragDeltaY();
+		double   toRadians    = view.getPixelsToRadiansFactor();
+		double   deltaAzimuth = -toRadians * (double)event.getDragDeltaX();
+		double   deltaZenith  =  toRadians * (double)event.getDragDeltaY();
 
-		final Matrix3D orientation = Matrix3D.getRotationTransform( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, deltaAzimuth );
-		final Vector3D orientedUp  = orientation.transform( up );
+		Matrix3D orientation = Matrix3D.getRotationTransform( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, deltaAzimuth );
+		Vector3D orientedUp  = orientation.transform( up );
 
 		Vector3D delta = from.minus( to );
 		delta = orientation.transform( delta );
@@ -539,8 +533,8 @@ public class FromToCameraControl
 		Vector3D elevationAxis = Vector3D.cross( delta, orientedUp );
 		elevationAxis = elevationAxis.normalize();
 
-		final Matrix3D elevation = Matrix3D.getRotationTransform( Vector3D.ZERO, elevationAxis, deltaZenith );
-		final Vector3D newUp  = elevation.transform( orientedUp );
+		Matrix3D elevation = Matrix3D.getRotationTransform( Vector3D.ZERO, elevationAxis, deltaZenith );
+		Vector3D newUp  = elevation.transform( orientedUp );
 
 		Vector3D newFrom = elevation.transform( delta );
 		newFrom = newFrom.plus( to );
@@ -557,15 +551,15 @@ public class FromToCameraControl
 	 * @param   moveTarget  Whether to move the target point, such that the
 	 *                      distance to the target remains constant.
 	 */
-	public void zoom( final int amount, final boolean moveTarget )
+	public void zoom( int amount, boolean moveTarget )
 	{
-		final Vector3D from = getFrom();
-		final Vector3D direction = getDirection();
-		final double distance = getDistance();
-		final Vector3D to = getTo();
-		final Vector3D up = getUp();
+		Vector3D from = getFrom();
+		Vector3D direction = getDirection();
+		double distance = getDistance();
+		Vector3D to = getTo();
+		Vector3D up = getUp();
 
-		final double sensitivity = 0.1;
+		double sensitivity = 0.1;
 
 		double factor = 0.0;
 		for ( int i = 0 ; i < Math.abs( amount ) ; i++ )
@@ -578,7 +572,7 @@ public class FromToCameraControl
 			factor = 1.0 - 1.0 / ( 1.0 - factor );
 		}
 
-		final Vector3D displacement = direction.multiply( distance * factor );
+		Vector3D displacement = direction.multiply( distance * factor );
 
 		look( from.plus( displacement ), moveTarget ? to.plus( displacement ) : to, up );
 	}
@@ -588,17 +582,17 @@ public class FromToCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void zoom( final ControlInputEvent event )
+	protected void zoom( ControlInputEvent event )
 	{
-		final Matrix3D scene2view = _dragStartScene2View;
-		final Vector3D from = getFrom( scene2view );
-		final double distance = _dragStartDistance;
-		final Vector3D to = getTo( scene2view, distance );
-		final Vector3D up = getUp( scene2view );
+		Matrix3D scene2view = dragStartScene2View;
+		Vector3D from = getFrom( scene2view );
+		double distance = dragStartDistance;
+		Vector3D to = getTo( scene2view, distance );
+		Vector3D up = getUp( scene2view );
 
-		final double deltaY = (double)event.getDragDeltaY();
+		double deltaY = (double)event.getDragDeltaY();
 
-		final double zoom = Math.max( 0.1, 1.0 + deltaY / 100.0 );
+		double zoom = Math.max( 0.1, 1.0 + deltaY / 100.0 );
 
 		Vector3D newFrom = from;
 		newFrom = newFrom.multiply( zoom );
@@ -611,59 +605,11 @@ public class FromToCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void pan( final ControlInputEvent event )
+	protected void pan( ControlInputEvent event )
 	{
-		double toUnits = _view.getProjector().imageToViewScale( getDistance() );
+		double toUnits = view.getProjector().imageToViewScale( getDistance() );
 		double dx = toUnits * event.getDragDeltaX();
 		double dy = -toUnits * event.getDragDeltaY();
-		setScene2View( _dragStartScene2View.plus( dx, dy, 0 ) );
-	}
-
-	/**
-	 * Get event modifiers that allow panning. This valus is tested for equality
-	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
-	 * supported modifiers}.
-	 *
-	 * @return  Event modifiers for panning.
-	 */
-	public int getPanEventModifiers()
-	{
-		return _panEventModifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow panning. This valus is tested for equality
-	 * against the event's {@link ControlInputEvent#getSupportedModifiers()
-	 * supported modifiers}.
-	 *
-	 * @param   modifiers   Event modifiers for panning.
-	 */
-	public void setPanEventModifiers( final int modifiers )
-	{
-		_panEventModifiers = modifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow rotating around the to-point. This valus
-	 * is tested for equality against the event's
-	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
-	 *
-	 * @return  Event modifiers for dragging from-point around to-point.
-	 */
-	public int getRotateAroundToEventModifiers()
-	{
-		return _rotateAroundToEventModifiers;
-	}
-
-	/**
-	 * Get event modifiers that allow rotating around the to-point. This valus
-	 * is tested for equality against the event's
-	 * {@link ControlInputEvent#getSupportedModifiers() supported modifiers}.
-	 *
-	 * @param   modifiers   Event modifiers for rotating around the to-point.
-	 */
-	public void setRotateAroundToEventModifiers( final int modifiers )
-	{
-		_rotateAroundToEventModifiers = modifiers;
+		setScene2View( dragStartScene2View.plus( dx, dy, 0 ) );
 	}
 }

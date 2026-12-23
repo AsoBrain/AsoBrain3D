@@ -20,6 +20,8 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -28,47 +30,49 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsRGB extends DataChunk
+@Slf4j
+public class Ab3dsRGB extends DataChunk
 {
 	/**
 	 * If true, the color is specified by floats, otherwise by ints.
 	 */
-	private final boolean _floats;
+	private final boolean floats;
 
 	/**
 	 * <code>true</code> is the color is gamma-corrected.
 	 */
-	private boolean _gamma;
+	@Getter
+	private boolean gamma;
 
 	/**
 	 * Float value (0..1) of color's red segment.
 	 */
-	private float _fr;
+	private float fr;
 
 	/**
 	 * Float value (0..1) of color's green segment.
 	 */
-	private float _fg;
+	private float fg;
 
 	/**
 	 * Float value (0..1) of color's blue segment.
 	 */
-	private float _fb;
+	private float fb;
 
 	/**
 	 * Integer value (0..255) of color's red segment.
 	 */
-	private byte  _r;
+	private byte  r;
 
 	/**
 	 * Integer value (0..255) of color's green segment.
 	 */
-	private byte  _g;
+	private byte  g;
 
 	/**
 	 * Integer value (0..255) of color's blue segment.
 	 */
-	private byte  _b;
+	private byte  b;
 
 	/**
 	 * Constructs a rgb color with specified float values.
@@ -77,12 +81,12 @@ public final class Ab3dsRGB extends DataChunk
 	 * @param   g   Green segment (0..1).
 	 * @param   b   Blue segment (0..1).
 	 */
-	public Ab3dsRGB( final float r , final float g , final float b )
+	public Ab3dsRGB( float r , float g , float b )
 	{
 		this( RGB_FLOAT, true, false );
-		_fr = r;
-		_fg = g;
-		_fb = b;
+		fr = r;
+		fg = g;
+		fb = b;
 	}
 
 	/**
@@ -93,21 +97,21 @@ public final class Ab3dsRGB extends DataChunk
 	 * @param   floats  If true, the rgb is specified as floats, otherwise with bytes.
 	 * @param   gamma   <code>true</code> is the color is gamma-corrected.
 	 */
-	public Ab3dsRGB( final int id, final boolean floats, final boolean gamma )
+	public Ab3dsRGB( int id, boolean floats, boolean gamma )
 	{
 		super( id );
 
-		_floats = floats;
-		_gamma  = gamma;
-		_fr     = 0.0f;
-		_fg     = 0.0f;
-		_fb     = 0.0f;
-		_r      = (byte)0;
-		_g      = (byte)0;
-		_b      = (byte)0;
+		this.floats = floats;
+		this.gamma  = gamma;
+		fr     = 0.0f;
+		fg     = 0.0f;
+		fb     = 0.0f;
+		r      = (byte)0;
+		g      = (byte)0;
+		b      = (byte)0;
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - RGB " + (floats?"floats":"bytes") );
+			log.debug( "  - RGB {}", (floats?"floats":"bytes") );
 	}
 
 	/**
@@ -117,55 +121,55 @@ public final class Ab3dsRGB extends DataChunk
 	 * @param   g   Green segment (0..255).
 	 * @param   b   Blue segment (0..255).
 	 */
-	public Ab3dsRGB( final int r , final int g , final int b )
+	public Ab3dsRGB( int r , int g , int b )
 	{
 		this( RGB_BYTE, false, false );
 
-		_r      = (byte)r;
-		_g      = (byte)g;
-		_b      = (byte)b;
+		this.r      = (byte)r;
+		this.g      = (byte)g;
+		this.b      = (byte)b;
 	}
 
 	public long getSize()
 	{
-		return HEADER_SIZE + (_floats ? 3*FLOAT_SIZE : 3*BYTE_SIZE);
+		return HEADER_SIZE + (floats ? 3*FLOAT_SIZE : 3*BYTE_SIZE);
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		if ( _floats )
+		if ( floats )
 		{
-			_fr = is.readFloat();
-			_fg = is.readFloat();
-			_fb = is.readFloat();
+			fr = is.readFloat();
+			fg = is.readFloat();
+			fb = is.readFloat();
 		}
 		else
 		{
-			_r = is.readByte();
-			_g = is.readByte();
-			_b = is.readByte();
+			r = is.readByte();
+			g = is.readByte();
+			b = is.readByte();
 		}
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
-		if ( _floats )
+		if ( floats )
 		{
-			os.writeFloat( _fr );
-			os.writeFloat( _fg );
-			os.writeFloat( _fb );
+			os.writeFloat( fr );
+			os.writeFloat( fg );
+			os.writeFloat( fb );
 		}
 		else
 		{
-			os.writeByte( _r );
-			os.writeByte( _g );
-			os.writeByte( _b );
+			os.writeByte( r );
+			os.writeByte( g );
+			os.writeByte( b );
 		}
 	}
 
@@ -176,14 +180,9 @@ public final class Ab3dsRGB extends DataChunk
 	 */
 	public String toString()
 	{
-		final String result;
-
-		if ( _floats )
-			result = "R:" + _fr + " G:" + _fg + " B:" + _fb;
-		else
-			result = "R:" + ( _r & 0xff ) + " G:" + ( _g & 0xff ) + " B:" + ( _b & 0xff );
-
-		return result;
+		if ( floats )
+			return "R:" + fr + " G:" + fg + " B:" + fb;
+		return "R:" + ( r & 0xff ) + " G:" + ( g & 0xff ) + " B:" + ( b & 0xff );
 	}
 
 	/**
@@ -193,7 +192,7 @@ public final class Ab3dsRGB extends DataChunk
 	 *
 	 * @return  Float value.
 	 */
-	private static float byteToFloat( final byte b )
+	private static float byteToFloat( byte b )
 	{
 		return (float)( (int)b & 0xff ) / 255.0f;
 	}
@@ -205,7 +204,7 @@ public final class Ab3dsRGB extends DataChunk
 	 */
 	public float getRed()
 	{
-		return _floats ? _fr : byteToFloat( _r );
+		return floats ? fr : byteToFloat( r );
 	}
 
 	/**
@@ -215,7 +214,7 @@ public final class Ab3dsRGB extends DataChunk
 	 */
 	public float getGreen()
 	{
-		return _floats ? _fg : byteToFloat( _g );
+		return floats ? fg : byteToFloat( g );
 	}
 
 	/**
@@ -225,16 +224,6 @@ public final class Ab3dsRGB extends DataChunk
 	 */
 	public float getBlue()
 	{
-		return _floats ? _fb : byteToFloat( _b );
-	}
-
-	/**
-	 * Returns whether the color is gamma-corrected.
-	 *
-	 * @return  <code>true</code> if the color is gamma-corrected.
-	 */
-	public boolean isGamma()
-	{
-		return _gamma;
+		return floats ? fb : byteToFloat( b );
 	}
 }

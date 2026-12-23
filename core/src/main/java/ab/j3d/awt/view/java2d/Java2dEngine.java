@@ -22,7 +22,7 @@ import java.awt.*;
 
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Java 2D render engine implementation.
@@ -35,7 +35,7 @@ implements RenderEngine
 	/**
 	 * Background color for the model.
 	 */
-	private final Color _background;
+	private final Color background;
 
 	/**
 	 * Construct new Java 2D render engine.
@@ -45,29 +45,19 @@ implements RenderEngine
 		this( null );
 	}
 
-	/**
-	 * Construct new Java 2D render engine.
-	 *
-	 * @param background Background color to use for 3D views. May be
-	 *                   {@code null}, in which case the default
-	 *                   background color of the current look and feel is
-	 *                   used.
-	 */
-	public Java2dEngine( final @Nullable Color background )
+	public Java2dEngine( @Nullable Color background )
 	{
-		_background = background;
+		this.background = background;
 	}
 
-	@NotNull
-	public Java2dView createView( final @NotNull Scene scene )
+	public Java2dView createView( Scene scene )
 	{
-		return new Java2dView( scene, _background );
+		return new Java2dView( scene, background );
 	}
 
-	@NotNull
-	public Java2dView createOffscreenView( final @NotNull Scene scene )
+	public Java2dView createOffscreenView( Scene scene )
 	{
-		return new Java2dView( scene, _background );
+		return new Java2dView( scene, background );
 	}
 
 	public void dispose()

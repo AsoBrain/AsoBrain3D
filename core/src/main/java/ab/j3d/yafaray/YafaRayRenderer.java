@@ -39,16 +39,11 @@ public class YafaRayRenderer
 	/**
 	 * File name of the YafaRay executable.
 	 */
-	private String _executable;
+	private String executable;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   executable  File name of the YafaRay executable.
-	 */
-	public YafaRayRenderer( final String executable )
+	public YafaRayRenderer( String executable )
 	{
-		_executable = executable;
+		this.executable = executable;
 	}
 
 	/**
@@ -62,22 +57,22 @@ public class YafaRayRenderer
 	 * @throws  InterruptedException if the current thread is interrupted while
 	 *          waiting for YafaRay.
 	 */
-	public void render( final File scene, final File target )
+	public void render( File scene, File target )
 	throws IOException, InterruptedException
 	{
-		final File outputFolder = File.createTempFile( "yafaray", null );
+		File outputFolder = File.createTempFile( "yafaray", null );
 		outputFolder.delete();
 		outputFolder.mkdir();
 
-		final File outputFile = new File( outputFolder, "yafaray.tga" );
-		final BufferedImage renderedImage;
+		var outputFile = new File( outputFolder, "yafaray.tga" );
+		BufferedImage renderedImage;
 
 		try
 		{
-			final ProcessBuilder processBuilder = new ProcessBuilder( _executable, "-o", outputFolder.getAbsolutePath(), scene.getAbsolutePath() );
-			final Process process = processBuilder.start();
+			var processBuilder = new ProcessBuilder( executable, "-o", outputFolder.getAbsolutePath(), scene.getAbsolutePath() );
+			Process process = processBuilder.start();
 
-			final InputStream processOutput = process.getInputStream();
+			InputStream processOutput = process.getInputStream();
 			int read;
 			while ( ( read = processOutput.read() ) != -1 )
 			{
@@ -92,10 +87,10 @@ public class YafaRayRenderer
 				throw new IOException( "YafaRay process exited with value " + process.exitValue() );
 			}
 
-			final InputStream tgaIn = new BufferedInputStream( new FileInputStream( outputFile ) );
+			InputStream tgaIn = new BufferedInputStream( new FileInputStream( outputFile ) );
 			try
 			{
-				final TargaReader targaReader = new TargaReader();
+				var targaReader = new TargaReader();
 				renderedImage = targaReader.read( tgaIn );
 			}
 			finally

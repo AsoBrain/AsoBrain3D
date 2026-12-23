@@ -21,8 +21,8 @@ package ab.j3d.junit;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
-import org.junit.*;
+import org.jspecify.annotations.*;
+import org.junit.jupiter.api.*;
 
 /**
  * JUnit unit tool class to help with testing {@link Vector3D} objects.
@@ -31,9 +31,6 @@ import org.junit.*;
  */
 public class Vector3DTester
 {
-	/**
-	 * Utility class is not supposed to be instantiated.
-	 */
 	private Vector3DTester()
 	{
 	}
@@ -48,14 +45,14 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final @Nullable String messagePrefix, final @NotNull Vector3D expected, final @NotNull Vector3D actual, final double delta )
+	public static void assertEquals( @Nullable String messagePrefix, Vector3D expected, Vector3D actual, double delta )
 	{
-		final String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
+		String actualPrefix = ( messagePrefix != null ) ? messagePrefix + " - " : "";
 
 		AssertionError errorX = null;
 		try
 		{
-			Assert.assertEquals( actualPrefix + "Incorrect 'x' value.", expected.x, actual.x, delta );
+			Assertions.assertEquals( expected.x, actual.x, delta, actualPrefix + "Incorrect 'x' value." );
 		}
 		catch ( AssertionError e )
 		{
@@ -65,7 +62,7 @@ public class Vector3DTester
 		AssertionError errorY = null;
 		try
 		{
-			Assert.assertEquals( actualPrefix + "Incorrect 'y' value.", expected.y, actual.y, delta );
+			Assertions.assertEquals( expected.y, actual.y, delta, actualPrefix + "Incorrect 'y' value." );
 		}
 		catch ( AssertionError e )
 		{
@@ -75,7 +72,7 @@ public class Vector3DTester
 		AssertionError errorZ = null;
 		try
 		{
-			Assert.assertEquals( actualPrefix + "Incorrect 'z' value.", expected.z, actual.z, delta );
+			Assertions.assertEquals( expected.z, actual.z, delta, actualPrefix + "Incorrect 'z' value." );
 		}
 		catch ( AssertionError e )
 		{
@@ -85,7 +82,7 @@ public class Vector3DTester
 		if ( ( ( errorX != null ) && ( ( errorY != null ) || ( errorZ != null ) ) )
 		                          || ( ( errorY != null ) && ( errorZ != null ) ) )
 		{
-			Assert.assertEquals( messagePrefix, expected, actual );
+			Assertions.assertEquals( expected, actual, messagePrefix );
 		}
 		else
 		{
@@ -116,7 +113,7 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final String messagePrefix, final Vector3D[] expected, final Vector3D[] actual, final double delta )
+	public static void assertEquals( String messagePrefix, Vector3D[] expected, Vector3D[] actual, double delta )
 	{
 		assertEquals( messagePrefix, Arrays.asList( expected ), Arrays.asList( actual ), delta );
 	}
@@ -131,25 +128,25 @@ public class Vector3DTester
 	 *
 	 * @throws AssertionError is the assertion fails.
 	 */
-	public static void assertEquals( final String messagePrefix, final List<Vector3D> expected, final List<Vector3D> actual, final double delta )
+	public static void assertEquals( @Nullable String messagePrefix, @Nullable List<Vector3D> expected, List<Vector3D> actual, double delta )
 	{
-		final String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + " - " : "" );
+		String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + " - " : "" );
 
 		if ( expected == null )
 		{
-			Assert.assertNull( actualPrefix + "expected" + " is 'null', '" + "actual" + "' is not", actual );
+			Assertions.assertNull( actual, actualPrefix + "expected" + " is 'null', '" + "actual" + "' is not" );
 		}
 		else
 		{
-			Assert.assertNotNull( actualPrefix + "actual" + " is 'null', '" + "expected" + "' is not", actual );
-			Assert.assertEquals( actualPrefix + '\'' + "expected" + "' should have same length as '" + "actual" + '\'', expected.size(), actual.size() );
+			Assertions.assertNotNull( actual, actualPrefix + "actual" + " is 'null', '" + "expected" + "' is not" );
+			Assertions.assertEquals( expected.size(), actual.size(), actualPrefix + '\'' + "expected" + "' should have same length as '" + "actual" + '\'' );
 
 			for ( int i = 0; i < expected.size(); i++ )
 			{
-				final String expectedValueName = "expected" + "[ " + i + " ]";
-				final String actualValueName = "actual" + "[ " + i + " ]";
-				final Vector3D expectedValue = expected.get( i );
-				final Vector3D actualValue = actual.get( i );
+				String expectedValueName = "expected" + "[ " + i + " ]";
+				String actualValueName = "actual" + "[ " + i + " ]";
+				Vector3D expectedValue = expected.get( i );
+				Vector3D actualValue = actual.get( i );
 
 				assertEquals( actualPrefix + "mismatch " + expectedValueName + " == " + actualValueName, expectedValue, actualValue, delta );
 			}

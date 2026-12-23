@@ -22,7 +22,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class contains utility methods to solve common geometric problems.
@@ -50,9 +50,6 @@ public class GeometryTools
 	@SuppressWarnings( "ConstantMathCall" )
 	private static final double COSINE_ONE_DEGREE = Math.cos( Math.toRadians( 1.0 ) );
 
-	/**
-	 * Tools class is not supposed to be instantiated.
-	 */
 	private GeometryTools()
 	{
 	}
@@ -66,8 +63,7 @@ public class GeometryTools
 	 *
 	 * @return Axis-aligned bounding box.
 	 */
-	@NotNull
-	public static Bounds3D convertObbToAabb( @NotNull final Matrix3D box2world, @NotNull final Bounds3D box )
+	public static Bounds3D convertObbToAabb( Matrix3D box2world, Bounds3D box )
 	{
 		return convertObbToAabb( box2world, box.v1.x, box.v1.y, box.v1.z, box.v2.x, box.v2.y, box.v2.z );
 	}
@@ -86,8 +82,7 @@ public class GeometryTools
 	 *
 	 * @return Axis-aligned bounding box.
 	 */
-	@NotNull
-	public static Bounds3D convertObbToAabb( @NotNull final Matrix3D box2world, final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public static Bounds3D convertObbToAabb( Matrix3D box2world, double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		double tx = box2world.transformX( x1, y1, z1 );
 		double ty = box2world.transformY( x1, y1, z1 );
@@ -183,11 +178,11 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the spheres intersect; {@code false} otherwise.
 	 */
-	public static boolean testSphereIntersection( final Vector3D center1, final double radius1, final Matrix3D from2to1, final Vector3D center2, final double radius2 )
+	public static boolean testSphereIntersection( Vector3D center1, double radius1, Matrix3D from2to1, Vector3D center2, double radius2 )
 	{
-		final double dx = from2to1.transformX( center2 ) - center1.x;
-		final double dy = from2to1.transformY( center2 ) - center1.y;
-		final double dz = from2to1.transformZ( center2 ) - center1.z;
+		double dx = from2to1.transformX( center2 ) - center1.x;
+		double dy = from2to1.transformY( center2 ) - center1.y;
+		double dz = from2to1.transformZ( center2 ) - center1.z;
 		return testSphereIntersection( radius1, dx, dy, dz, radius2 );
 	}
 
@@ -202,9 +197,9 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the spheres intersect; {@code false} otherwise.
 	 */
-	public static boolean testSphereIntersection( final double radius1, final double centerDx, final double centerDy, final double centerDz, final double radius2 )
+	public static boolean testSphereIntersection( double radius1, double centerDx, double centerDy, double centerDz, double radius2 )
 	{
-		final double maxDistance = radius1 + radius2;
+		double maxDistance = radius1 + radius2;
 		return ( centerDx * centerDx + centerDy * centerDy + centerDz * centerDz ) < ( maxDistance * maxDistance );
 	}
 
@@ -223,7 +218,7 @@ public class GeometryTools
 	 * @return {@code true} if the bounding boxes intersect; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testOrientedBoundingBoxIntersection( @NotNull final Bounds3D box1, @NotNull final Matrix3D from2to1, @NotNull final Bounds3D box2 )
+	public static boolean testOrientedBoundingBoxIntersection( Bounds3D box1, Matrix3D from2to1, Bounds3D box2 )
 	{
 		return testOrientedBoundingBoxIntersection( box1.v1.x, box1.v1.y, box1.v1.z, box1.v2.x - box1.v1.x, box1.v2.y - box1.v1.y, box1.v2.z - box1.v1.z, from2to1, box2.v1.x, box2.v1.y, box2.v1.z, box2.v2.x - box2.v1.x, box2.v2.y - box2.v1.y, box2.v2.z - box2.v1.z );
 	}
@@ -253,33 +248,33 @@ public class GeometryTools
 	 * @return {@code true} if the bounding boxes intersect; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testOrientedBoundingBoxIntersection( final double ox1, final double oy1, final double oz1, final double dx1, final double dy1, final double dz1, @NotNull final Matrix3D from2to1, final double ox2, final double oy2, final double oz2, final double dx2, final double dy2, final double dz2 )
+	public static boolean testOrientedBoundingBoxIntersection( double ox1, double oy1, double oz1, double dx1, double dy1, double dz1, Matrix3D from2to1, double ox2, double oy2, double oz2, double dx2, double dy2, double dz2 )
 	{
-		final double extents1X = 0.5 * dx1;
-		final double extents1Y = 0.5 * dy1;
-		final double extents1Z = 0.5 * dz1;
+		double extents1X = 0.5 * dx1;
+		double extents1Y = 0.5 * dy1;
+		double extents1Z = 0.5 * dz1;
 
-		final double extents2X = 0.5 * dx2;
-		final double extents2Y = 0.5 * dy2;
-		final double extents2Z = 0.5 * dz2;
+		double extents2X = 0.5 * dx2;
+		double extents2Y = 0.5 * dy2;
+		double extents2Z = 0.5 * dz2;
 
-		final double centerOtherX = ox2 + 0.5 * dx2;
-		final double centerOtherY = oy2 + 0.5 * dy2;
-		final double centerOtherZ = oz2 + 0.5 * dz2;
+		double centerOtherX = ox2 + 0.5 * dx2;
+		double centerOtherY = oy2 + 0.5 * dy2;
+		double centerOtherZ = oz2 + 0.5 * dz2;
 
-		final double separationX = from2to1.transformX( centerOtherX, centerOtherY, centerOtherZ ) - ( ox1 + 0.5 * dx1 );
-		final double separationY = from2to1.transformY( centerOtherX, centerOtherY, centerOtherZ ) - ( oy1 + 0.5 * dy1 );
-		final double separationZ = from2to1.transformZ( centerOtherX, centerOtherY, centerOtherZ ) - ( oz1 + 0.5 * dz1 );
+		double separationX = from2to1.transformX( centerOtherX, centerOtherY, centerOtherZ ) - ( ox1 + 0.5 * dx1 );
+		double separationY = from2to1.transformY( centerOtherX, centerOtherY, centerOtherZ ) - ( oy1 + 0.5 * dy1 );
+		double separationZ = from2to1.transformZ( centerOtherX, centerOtherY, centerOtherZ ) - ( oz1 + 0.5 * dz1 );
 
-		final double absXX = Math.abs( from2to1.xx );
-		final double absXY = Math.abs( from2to1.xy );
-		final double absXZ = Math.abs( from2to1.xz );
-		final double absYX = Math.abs( from2to1.yx );
-		final double absYY = Math.abs( from2to1.yy );
-		final double absYZ = Math.abs( from2to1.yz );
-		final double absZX = Math.abs( from2to1.zx );
-		final double absZY = Math.abs( from2to1.zy );
-		final double absZZ = Math.abs( from2to1.zz );
+		double absXX = Math.abs( from2to1.xx );
+		double absXY = Math.abs( from2to1.xy );
+		double absXZ = Math.abs( from2to1.xz );
+		double absYX = Math.abs( from2to1.yx );
+		double absYY = Math.abs( from2to1.yy );
+		double absYZ = Math.abs( from2to1.yz );
+		double absZX = Math.abs( from2to1.zx );
+		double absZY = Math.abs( from2to1.zy );
+		double absZZ = Math.abs( from2to1.zz );
 
 		return
 		/* Test 1 X axis */ significantlyLessThan( Math.abs( separationX ), extents1X + Vector3D.dot( extents2X, extents2Y, extents2Z, absXX, absXY, absXZ ) ) &&
@@ -314,8 +309,8 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the rectangles intersect.
 	 */
-	public static boolean testRectangleRectangleIntersection( final double ax1, final double ay1, final double ax2, final double ay2,
-	                                                          final double bx1, final double by1, final double bx2, final double by2 )
+	public static boolean testRectangleRectangleIntersection( double ax1, double ay1, double ax2, double ay2,
+	                                                          double bx1, double by1, double bx2, double by2 )
 	{
 		return ( Math.min( ax1, ax2 ) <= Math.max( bx1, bx2 ) ) &&
 		       ( Math.min( bx1, bx2 ) <= Math.max( ax1, ax2 ) ) &&
@@ -335,7 +330,7 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the triangles intersect; {@code false} otherwise.
 	 */
-	public static boolean testTriangleTriangleIntersection( final Vector3D v0, final Vector3D v1, final Vector3D v2, final Vector3D u0, final Vector3D u1, final Vector3D u2 )
+	public static boolean testTriangleTriangleIntersection( Vector3D v0, Vector3D v1, Vector3D v2, Vector3D u0, Vector3D u1, Vector3D u2 )
 	{
 		return TriTriMoeler.testTriangleTriangle( v0, v1, v2, u0, u1, u2 );
 	}
@@ -350,7 +345,7 @@ public class GeometryTools
 	 * @return {@code true} if sphere intersects with box; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testSphereBoxIntersection( final Vector3D sphereCenter, final double sphereRadius, final Bounds3D box )
+	public static boolean testSphereBoxIntersection( Vector3D sphereCenter, double sphereRadius, Bounds3D box )
 	{
 		return testSphereBoxIntersection( sphereCenter.x, sphereCenter.y, sphereCenter.z, sphereRadius, box.v1.x, box.v1.y, box.v1.z, box.v2.x, box.v2.y, box.v2.z );
 	}
@@ -374,14 +369,14 @@ public class GeometryTools
 	 *
 	 * @noinspection MethodWithMultipleReturnPoints
 	 */
-	public static boolean testSphereBoxIntersection( final double sphereCenterX, final double sphereCenterY, final double sphereCenterZ, final double sphereRadius, final double boxMinX, final double boxMinY, final double boxMinZ, final double boxMaxX, final double boxMaxY, final double boxMaxZ )
+	public static boolean testSphereBoxIntersection( double sphereCenterX, double sphereCenterY, double sphereCenterZ, double sphereRadius, double boxMinX, double boxMinY, double boxMinZ, double boxMaxX, double boxMaxY, double boxMaxZ )
 	{
 		double maxDistance = 0.0;
 
 		//noinspection Duplicates
 		if ( sphereCenterX < boxMinX )
 		{
-			final double dx = boxMinX - sphereCenterX;
+			double dx = boxMinX - sphereCenterX;
 			if ( dx > sphereRadius )
 			{
 				return false;
@@ -391,7 +386,7 @@ public class GeometryTools
 		}
 		else if ( sphereCenterX > boxMaxX )
 		{
-			final double dx = sphereCenterX - boxMaxX;
+			double dx = sphereCenterX - boxMaxX;
 			if ( dx > sphereRadius )
 			{
 				return false;
@@ -403,7 +398,7 @@ public class GeometryTools
 		//noinspection Duplicates
 		if ( sphereCenterY < boxMinY )
 		{
-			final double dy = boxMinY - sphereCenterY;
+			double dy = boxMinY - sphereCenterY;
 			if ( dy > sphereRadius )
 			{
 				return false;
@@ -413,7 +408,7 @@ public class GeometryTools
 		}
 		else if ( sphereCenterY > boxMaxY )
 		{
-			final double dy = sphereCenterY - boxMaxY;
+			double dy = sphereCenterY - boxMaxY;
 			if ( dy > sphereRadius )
 			{
 				return false;
@@ -425,7 +420,7 @@ public class GeometryTools
 		//noinspection Duplicates
 		if ( sphereCenterZ < boxMinZ )
 		{
-			final double dz = boxMinZ - sphereCenterZ;
+			double dz = boxMinZ - sphereCenterZ;
 			if ( dz > sphereRadius )
 			{
 				return false;
@@ -435,7 +430,7 @@ public class GeometryTools
 		}
 		else if ( sphereCenterZ > boxMaxZ )
 		{
-			final double dz = sphereCenterZ - boxMaxZ;
+			double dz = sphereCenterZ - boxMaxZ;
 			if ( dz > sphereRadius )
 			{
 				return false;
@@ -462,11 +457,11 @@ public class GeometryTools
 	 * @return {@code true} if sphere intersects with cylinder; {@code false}
 	 * otherwise.
 	 */
-	public static boolean testSphereCylinderIntersection( final double sphereCenterX, final double sphereCenterY, final double sphereCenterZ, final double sphereRadius, final Matrix3D toSphere, final double cylinderHeight, final double cylinderRadius )
+	public static boolean testSphereCylinderIntersection( double sphereCenterX, double sphereCenterY, double sphereCenterZ, double sphereRadius, Matrix3D toSphere, double cylinderHeight, double cylinderRadius )
 	{
-		final double x = toSphere.inverseTransformX( sphereCenterX, sphereCenterY, sphereCenterZ );
-		final double y = toSphere.inverseTransformY( sphereCenterX, sphereCenterY, sphereCenterZ );
-		final double z = toSphere.inverseTransformZ( sphereCenterX, sphereCenterY, sphereCenterZ );
+		double x = toSphere.inverseTransformX( sphereCenterX, sphereCenterY, sphereCenterZ );
+		double y = toSphere.inverseTransformY( sphereCenterX, sphereCenterY, sphereCenterZ );
+		double z = toSphere.inverseTransformZ( sphereCenterX, sphereCenterY, sphereCenterZ );
 		return testSphereCylinderIntersection( x, y, z, sphereRadius, cylinderHeight, cylinderRadius );
 	}
 
@@ -486,9 +481,9 @@ public class GeometryTools
 	 *
 	 * @noinspection MethodWithMultipleReturnPoints
 	 */
-	public static boolean testSphereCylinderIntersection( final double sphereCenterX, final double sphereCenterY, final double sphereCenterZ, final double sphereRadius, final double cylinderHeight, final double cylinderRadius )
+	public static boolean testSphereCylinderIntersection( double sphereCenterX, double sphereCenterY, double sphereCenterZ, double sphereRadius, double cylinderHeight, double cylinderRadius )
 	{
-		final double effectiveSphereRadius;
+		double effectiveSphereRadius;
 
 		if ( sphereCenterZ < 0.0 )
 		{
@@ -506,7 +501,7 @@ public class GeometryTools
 				return false;
 			}
 
-			final double offsetZ = sphereCenterZ - cylinderHeight;
+			double offsetZ = sphereCenterZ - cylinderHeight;
 			effectiveSphereRadius = Math.sqrt( sphereRadius * sphereRadius - offsetZ * offsetZ );
 		}
 		else
@@ -529,7 +524,7 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if cylinder contains point; {@code false} otherwise.
 	 */
-	public static boolean testCylinderContainsPoint( final double pointX, final double pointY, final double pointZ, final double cylinderHeight, final double cylinderRadius )
+	public static boolean testCylinderContainsPoint( double pointX, double pointY, double pointZ, double cylinderHeight, double cylinderRadius )
 	{
 		return greaterOrAlmostEqual( pointZ, 0.0 ) &&
 		       lessOrAlmostEqual( pointZ, cylinderHeight ) &&
@@ -551,25 +546,18 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if cylinder contains point; {@code false} otherwise.
 	 */
-	public static boolean testCylinderContainsPoint( final double pointX, final double pointY, final double pointZ, final double cylinderAxisX, final double cylinderAxisY, final double cylinderAxisZ, final double cylinderHeight, final double cylinderRadius )
+	public static boolean testCylinderContainsPoint( double pointX, double pointY, double pointZ, double cylinderAxisX, double cylinderAxisY, double cylinderAxisZ, double cylinderHeight, double cylinderRadius )
 	{
-		final boolean result;
-
-		final double distance = Vector3D.dot( pointX, pointY, pointZ, cylinderAxisX, cylinderAxisY, cylinderAxisZ );
+		double distance = Vector3D.dot( pointX, pointY, pointZ, cylinderAxisX, cylinderAxisY, cylinderAxisZ );
 		if ( greaterOrAlmostEqual( distance, 0.0 ) &&
 		     lessOrAlmostEqual( distance, cylinderHeight ) )
 		{
-			final double x = pointX - distance * cylinderAxisX;
-			final double y = pointY - distance * cylinderAxisY;
-			final double z = pointZ - distance * cylinderAxisZ;
-			result = lessOrAlmostEqual( x * x + y * y + z * z, cylinderRadius * cylinderRadius );
+			double x = pointX - distance * cylinderAxisX;
+			double y = pointY - distance * cylinderAxisY;
+			double z = pointZ - distance * cylinderAxisZ;
+			return lessOrAlmostEqual( x * x + y * y + z * z, cylinderRadius * cylinderRadius );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -582,9 +570,9 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the circles intersect; {@code false} otherwise.
 	 */
-	private static boolean testCircleIntersection( final double radius1, final double centerDx, final double centerDy, final double radius2 )
+	private static boolean testCircleIntersection( double radius1, double centerDx, double centerDy, double radius2 )
 	{
-		final double combinedRadius = radius1 + radius2;
+		double combinedRadius = radius1 + radius2;
 		return lessOrAlmostEqual( centerDx * centerDx + centerDy * centerDy, combinedRadius * combinedRadius );
 	}
 
@@ -599,7 +587,7 @@ public class GeometryTools
 	 * @return Points describing the intersection (1 or 2 points); {@code null}
 	 * if no intersection was found.
 	 */
-	public static Vector2D[] getIntersectionBetweenLineSegments( final Vector2D p1, final Vector2D p2, final Vector2D p3, final Vector2D p4 )
+	public static Vector2D[] getIntersectionBetweenLineSegments( Vector2D p1, Vector2D p2, Vector2D p3, Vector2D p4 )
 	{
 		return getIntersectionBetweenLineSegments( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
 	}
@@ -624,13 +612,10 @@ public class GeometryTools
 	 * @return Points describing the intersection (1 or 2 points); {@code null}
 	 * if no intersection was found.
 	 */
-	@Nullable
-	public static Vector2D[] getIntersectionBetweenLineSegments( final double x1, final double y1, final double x2, final double y2, final double x3, final double y3, final double x4, final double y4 )
+	public static Vector2D @Nullable [] getIntersectionBetweenLineSegments( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
-		Vector2D[] result = null;
-
-		final double n1 = ( x4 - x3 ) * ( y1 - y3 ) - ( y4 - y3 ) * ( x1 - x3 );
-		final double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
+		double n1 = ( x4 - x3 ) * ( y1 - y3 ) - ( y4 - y3 ) * ( x1 - x3 );
+		double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
 
 		if ( almostEqual( d, 0.0 ) ) /* lines are parallel */
 		{
@@ -729,16 +714,13 @@ public class GeometryTools
 						 */
 						if ( almostEqual( sx1, sx2 ) && almostEqual( sy1, sy2 ) )
 						{
-							result = new Vector2D[] { new Vector2D( sx1, sy1 ) };
+							return new Vector2D[] { new Vector2D( sx1, sy1 ) };
 						}
-						else if ( isPositive )
+						if ( isPositive )
 						{
-							result = new Vector2D[] { new Vector2D( sx1, sy1 ), new Vector2D( sx2, sy2 ) };
+							return new Vector2D[] { new Vector2D( sx1, sy1 ), new Vector2D( sx2, sy2 ) };
 						}
-						else
-						{
-							result = new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
-						}
+						return new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
 					}
 				}
 			}
@@ -748,24 +730,23 @@ public class GeometryTools
 			/*
 			 * Test if intersection point is within both line segments
 			 */
-			final double ua = n1 / d;
+			double ua = n1 / d;
 			if ( ( ua >= -EPSILON ) && ( ua <= ( 1.0 + EPSILON ) ) ) // float round error fix
 			{
-
-				final double n2 = ( x2 - x1 ) * ( y1 - y3 ) - ( y2 - y1 ) * ( x1 - x3 );
-				final double ub = n2 / d;
+				double n2 = ( x2 - x1 ) * ( y1 - y3 ) - ( y2 - y1 ) * ( x1 - x3 );
+				double ub = n2 / d;
 
 				if ( ( ub >= -EPSILON ) && ( ub <= ( 1.0 + EPSILON ) ) ) // float round error fix
 				{
-					final double x = x1 + ua * ( x2 - x1 );
-					final double y = y1 + ua * ( y2 - y1 );
+					double x = x1 + ua * ( x2 - x1 );
+					double y = y1 + ua * ( y2 - y1 );
 
-					result = new Vector2D[] { new Vector2D( x, y ) };
+					return new Vector2D[] { new Vector2D( x, y ) };
 				}
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -779,8 +760,7 @@ public class GeometryTools
 	 * @return Point of intersection; {@code null} if no intersection exists
 	 * (parallel lines).
 	 */
-	@Nullable
-	public static Vector2D getIntersectionBetweenLines( final Vector2D p1, final Vector2D p2, final Vector2D p3, final Vector2D p4 )
+	public static @Nullable Vector2D getIntersectionBetweenLines( Vector2D p1, Vector2D p2, Vector2D p3, Vector2D p4 )
 	{
 		return getIntersectionBetweenLines( p1.getX(), p1.getY(), p2.getX(), p2.getY(), p3.getX(), p3.getY(), p4.getX(), p4.getY() );
 	}
@@ -800,24 +780,21 @@ public class GeometryTools
 	 * @return Point of intersection; {@code null} if no intersection exists
 	 * (parallel lines).
 	 */
-	@Nullable
-	public static Vector2D getIntersectionBetweenLines( final double x1, final double y1, final double x2, final double y2, final double x3, final double y3, final double x4, final double y4 )
+	public static @Nullable Vector2D getIntersectionBetweenLines( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
-		Vector2D result = null;
-
-		final double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
+		double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
 		if ( !almostEqual( d, 0.0 ) ) /* are not parallel, so they intersect at some point */
 		{
-			final double n1 = ( x4 - x3 ) * ( y1 - y3 ) - ( y4 - y3 ) * ( x1 - x3 );
-			final double ua = n1 / d;
+			double n1 = ( x4 - x3 ) * ( y1 - y3 ) - ( y4 - y3 ) * ( x1 - x3 );
+			double ua = n1 / d;
 
-			final double x = x1 + ua * ( x2 - x1 );
-			final double y = y1 + ua * ( y2 - y1 );
+			double x = x1 + ua * ( x2 - x1 );
+			double y = y1 + ua * ( y2 - y1 );
 
-			result = new Vector2D( x, y );
+			return new Vector2D( x, y );
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -839,12 +816,11 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPolygon( final Polygon3D polygon, final Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPolygon( Polygon3D polygon, Ray3D ray )
 	{
 		Vector3D result = null;
 
-		final int vertexCount = polygon.getVertexCount();
+		int vertexCount = polygon.getVertexCount();
 		if ( vertexCount >= 3 )
 		{
 			result = getIntersectionBetweenRayAndPlane( polygon, ray );
@@ -877,8 +853,7 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( final Matrix3D planeTransform, final boolean twoSidedPlane, final Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( Matrix3D planeTransform, boolean twoSidedPlane, Ray3D ray )
 	{
 		return getIntersectionBetweenRayAndPlane( planeTransform.xz, planeTransform.yz, planeTransform.zz, Vector3D.dot( planeTransform.xz, planeTransform.yz, planeTransform.zz, planeTransform.xo, planeTransform.yo, planeTransform.zo ), twoSidedPlane, ray.getOrigin(), ray.getDirection(), ray.isHalfRay() );
 	}
@@ -902,10 +877,9 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( final Plane3D plane, final Ray3D ray )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( Plane3D plane, Ray3D ray )
 	{
-		final Vector3D planeNormal = plane.getNormal();
+		Vector3D planeNormal = plane.getNormal();
 		return getIntersectionBetweenRayAndPlane( planeNormal.x, planeNormal.y, planeNormal.z, plane.getDistance(), plane.isTwoSided(), ray.getOrigin(), ray.getDirection(), ray.isHalfRay() );
 	}
 
@@ -934,38 +908,35 @@ public class GeometryTools
 	 * @throws NullPointerException if a required input argument is {@code
 	 * null}.
 	 */
-	@Nullable
-	public static Vector3D getIntersectionBetweenRayAndPlane( final double planeNormalX, final double planeNormalY, final double planeNormalZ, final double planeDistance, final boolean twoSidedPlane, final Vector3D rayOrigin, final Vector3D rayDirection, final boolean halfRay )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean twoSidedPlane, Vector3D rayOrigin, Vector3D rayDirection, boolean halfRay )
 	{
-		Vector3D result = null;
-
-		final double denominator = planeNormalX * rayDirection.x
+		double denominator = planeNormalX * rayDirection.x
 		                           + planeNormalY * rayDirection.y
 		                           + planeNormalZ * rayDirection.z;
 
 		if ( twoSidedPlane ? !almostEqual( denominator, 0.0 ) : significantlyLessThan( denominator, 0.0 ) ) /* line parallel to plane */
 		{
-			final double numerator = planeDistance - planeNormalX * rayOrigin.x
+			double numerator = planeDistance - planeNormalX * rayOrigin.x
 			                         - planeNormalY * rayOrigin.y
 			                         - planeNormalZ * rayOrigin.z;
 
-			final double intersectionDistance = numerator / denominator;
+			double intersectionDistance = numerator / denominator;
 
 			if ( almostEqual( intersectionDistance, 0.0 ) ) /* (almost) on plane */
 			{
-				result = rayOrigin;
+				return rayOrigin;
 			}
-			else if ( !halfRay || ( intersectionDistance > 0.0 ) ) /* complete ray, or ray pointing in plane direction */
+			if ( !halfRay || ( intersectionDistance > 0.0 ) ) /* complete ray, or ray pointing in plane direction */
 			{
-				final double x = rayOrigin.x + intersectionDistance * rayDirection.x;
-				final double y = rayOrigin.y + intersectionDistance * rayDirection.y;
-				final double z = rayOrigin.z + intersectionDistance * rayDirection.z;
+				double x = rayOrigin.x + intersectionDistance * rayDirection.x;
+				double y = rayOrigin.y + intersectionDistance * rayDirection.y;
+				double z = rayOrigin.z + intersectionDistance * rayDirection.z;
 
-				result = new Vector3D( x, y, z );
+				return new Vector3D( x, y, z );
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -982,7 +953,7 @@ public class GeometryTools
 	 * @return Intersection-point between ray and box; {@code null} if no
 	 * intersection exists.
 	 */
-	public static @Nullable Vector3D getIntersectionBetweenRayAndBox( final @NotNull Bounds3D box, final @NotNull Vector3D rayOrigin, final @NotNull Vector3D rayDirection )
+	public static @Nullable Vector3D getIntersectionBetweenRayAndBox( Bounds3D box, Vector3D rayOrigin, Vector3D rayDirection )
 	{
 		double tMin = Double.NEGATIVE_INFINITY;
 		double tMax = Double.POSITIVE_INFINITY;
@@ -999,8 +970,8 @@ public class GeometryTools
 		}
 		else
 		{
-			final double tx1 = ( box.minX() - rayOrigin.x ) / rayDirection.x;
-			final double tx2 = ( box.maxX() - rayOrigin.x ) / rayDirection.x;
+			double tx1 = ( box.minX() - rayOrigin.x ) / rayDirection.x;
+			double tx2 = ( box.maxX() - rayOrigin.x ) / rayDirection.x;
 
 			tMin = Math.max( tMin, Math.min( tx1, tx2 ) );
 			tMax = Math.min( tMax, Math.max( tx1, tx2 ) );
@@ -1018,8 +989,8 @@ public class GeometryTools
 		}
 		else
 		{
-			final double ty1 = ( box.minY() - rayOrigin.y ) / rayDirection.y;
-			final double ty2 = ( box.maxY() - rayOrigin.y ) / rayDirection.y;
+			double ty1 = ( box.minY() - rayOrigin.y ) / rayDirection.y;
+			double ty2 = ( box.maxY() - rayOrigin.y ) / rayDirection.y;
 
 			tMin = Math.max( tMin, Math.min( ty1, ty2 ) );
 			tMax = Math.min( tMax, Math.max( ty1, ty2 ) );
@@ -1037,8 +1008,8 @@ public class GeometryTools
 		}
 		else
 		{
-			final double tz1 = ( box.minZ() - rayOrigin.z ) / rayDirection.z;
-			final double tz2 = ( box.maxZ() - rayOrigin.z ) / rayDirection.z;
+			double tz1 = ( box.minZ() - rayOrigin.z ) / rayDirection.z;
+			double tz2 = ( box.maxZ() - rayOrigin.z ) / rayDirection.z;
 
 			tMin = Math.max( tMin, Math.min( tz1, tz2 ) );
 			tMax = Math.min( tMax, Math.max( tz1, tz2 ) );
@@ -1057,8 +1028,7 @@ public class GeometryTools
 	 * @return Plane normal vector; {@code null} if no plane normal could be
 	 * determined.
 	 */
-	@Nullable
-	public static Vector3D getPlaneNormal( final Vector3D... points )
+	public static @Nullable Vector3D getPlaneNormal( Vector3D... points )
 	{
 		return ( points.length > 3 ) ? getPlaneNormal( points[ 0 ], points[ 1 ], points[ 2 ] ) : null;
 	}
@@ -1078,22 +1048,21 @@ public class GeometryTools
 	 * @see Plane3D#getNormal
 	 * @see Plane3D#isTwoSided
 	 */
-	@Nullable
-	public static Vector3D getPlaneNormal( final Vector3D p1, final Vector3D p2, final Vector3D p3 )
+	public static @Nullable Vector3D getPlaneNormal( Vector3D p1, Vector3D p2, Vector3D p3 )
 	{
-		final double ux = p1.x - p2.x;
-		final double uy = p1.y - p2.y;
-		final double uz = p1.z - p2.z;
+		double ux = p1.x - p2.x;
+		double uy = p1.y - p2.y;
+		double uz = p1.z - p2.z;
 
-		final double vx = p3.x - p2.x;
-		final double vy = p3.y - p2.y;
-		final double vz = p3.z - p2.z;
+		double vx = p3.x - p2.x;
+		double vy = p3.y - p2.y;
+		double vz = p3.z - p2.z;
 
-		final double crossX = uy * vz - uz * vy;
-		final double crossY = uz * vx - ux * vz;
-		final double crossZ = ux * vy - uy * vx;
+		double crossX = uy * vz - uz * vy;
+		double crossY = uz * vx - ux * vz;
+		double crossZ = ux * vy - uy * vx;
 
-		final double len = Vector3D.length( crossX, crossY, crossZ );
+		double len = Vector3D.length( crossX, crossY, crossZ );
 		return ( len == 0.0 ) ? null : ( len == 1.0 ) ? new Vector3D( crossX, crossY, crossZ ) : new Vector3D( crossX / len, crossY / len, crossZ / len );
 	}
 
@@ -1112,7 +1081,7 @@ public class GeometryTools
 	 *
 	 * @throws NullPointerException if an input argument is {@code null}.
 	 */
-	public static boolean isPointInsidePolygon( final Polygon3D polygon, final Vector3D point )
+	public static boolean isPointInsidePolygon( Polygon3D polygon, Vector3D point )
 	{
 		return isPointInsidePolygon( polygon, point.x, point.y, point.z );
 	}
@@ -1135,11 +1104,9 @@ public class GeometryTools
 	 *
 	 * @throws NullPointerException if {@code polygon} is {@code null}.
 	 */
-	public static boolean isPointInsidePolygon( final Polygon3D polygon, final double x, final double y, final double z )
+	public static boolean isPointInsidePolygon( Polygon3D polygon, double x, double y, double z )
 	{
-		final boolean result;
-
-		final int vertexCount = polygon.getVertexCount();
+		int vertexCount = polygon.getVertexCount();
 		if ( vertexCount >= 3 )
 		{
 			/*
@@ -1188,14 +1155,9 @@ public class GeometryTools
 			 *  - Aborted prematurely; or
 			 *  - Angle sum is 2PI
 			 */
-			result = ( i < vertexCount ) || almostEqual( angleSum, TWO_PI );
+			return ( i < vertexCount ) || almostEqual( angleSum, TWO_PI );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -1216,41 +1178,34 @@ public class GeometryTools
 	 *
 	 * @return {@code true} if the point is inside the triangle.
 	 */
-	public static boolean isPointInsideTriangle( final Vector3D v1, final Vector3D v2, final Vector3D v3, final Vector3D p )
+	public static boolean isPointInsideTriangle( Vector3D v1, Vector3D v2, Vector3D v3, Vector3D p )
 	{
-		final double ux = v2.x - v1.x;
-		final double uy = v2.y - v1.y;
-		final double uz = v2.z - v1.z;
-		final double vx = v3.x - v1.x;
-		final double vy = v3.y - v1.y;
-		final double vz = v3.z - v1.z;
-		final double wx = p.x - v1.x;
-		final double wy = p.y - v1.y;
-		final double wz = p.z - v1.z;
+		double ux = v2.x - v1.x;
+		double uy = v2.y - v1.y;
+		double uz = v2.z - v1.z;
+		double vx = v3.x - v1.x;
+		double vy = v3.y - v1.y;
+		double vz = v3.z - v1.z;
+		double wx = p.x - v1.x;
+		double wy = p.y - v1.y;
+		double wz = p.z - v1.z;
 
 		// Various dot products
-		final double uu = ux * ux + uy * uy + uz * uz;
-		final double uv = ux * vx + uy * vy + uz * vz;
-		final double vv = vx * vx + vy * vy + vz * vz;
-		final double wu = wx * ux + wy * uy + wz * uz;
-		final double wv = wx * vx + wy * vy + wz * vz;
-		final double d = uv * uv - uu * vv;
+		double uu = ux * ux + uy * uy + uz * uz;
+		double uv = ux * vx + uy * vy + uz * vz;
+		double vv = vx * vx + vy * vy + vz * vz;
+		double wu = wx * ux + wy * uy + wz * uz;
+		double wv = wx * vx + wy * vy + wz * vz;
+		double d = uv * uv - uu * vv;
 
 		// Compute and test barycentric coordinates
-		final boolean result;
-
-		final double s = ( uv * wv - vv * wu ) / d;
+		double s = ( uv * wv - vv * wu ) / d;
 		if ( s >= 0.0 && s <= 1.0 )
 		{
-			final double t = ( uv * wu - uu * wv ) / d;
-			result = ( t >= 0.0 ) && ( s + t <= 1.0 );
+			double t = ( uv * wu - uu * wv ) / d;
+			return ( t >= 0.0 ) && ( s + t <= 1.0 );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -1286,13 +1241,12 @@ public class GeometryTools
 	 * @return Point on line closest to the given point; {@code null} if point
 	 * lies outside the line segment.
 	 */
-	@Nullable
-	public static Vector3D getClosestPointOnLine( final Vector3D p, final Vector3D p1, final Vector3D p2, final boolean segmentOnly )
+	public static @Nullable Vector3D getClosestPointOnLine( Vector3D p, Vector3D p1, Vector3D p2, boolean segmentOnly )
 	{
-		final double dx = p2.x - p1.x;
-		final double dy = p2.y - p1.y;
-		final double dz = p2.z - p1.z;
-		final double u = ( ( p.x - p1.x ) * dx + ( p.y - p1.y ) * dy + ( p.z - p1.z ) * dz ) / ( dx * dx + dy * dy + dz * dz );
+		double dx = p2.x - p1.x;
+		double dy = p2.y - p1.y;
+		double dz = p2.z - p1.z;
+		double u = ( ( p.x - p1.x ) * dx + ( p.y - p1.y ) * dy + ( p.z - p1.z ) * dz ) / ( dx * dx + dy * dy + dz * dz );
 
 		return ( !segmentOnly || ( ( u >= -EPSILON ) && u <= ( 1.0 + EPSILON ) ) ) ? p1.plus( u * dx, u * dy, p.z ) : null;
 	}
@@ -1307,12 +1261,12 @@ public class GeometryTools
 	 *
 	 * @return Area of specified triangle.
 	 */
-	public static double getTriangleArea( final Vector2D p1, final Vector2D p2, final Vector2D p3 )
+	public static double getTriangleArea( Vector2D p1, Vector2D p2, Vector2D p3 )
 	{
-		final double a = p1.distanceTo( p2 );
-		final double b = p2.distanceTo( p3 );
-		final double c = p3.distanceTo( p1 );
-		final double p = ( a + b + c ) / 2.0;
+		double a = p1.distanceTo( p2 );
+		double b = p2.distanceTo( p3 );
+		double c = p3.distanceTo( p1 );
+		double p = ( a + b + c ) / 2.0;
 
 		return Math.sqrt( p * ( p - a ) * ( p - b ) * ( p - c ) );
 	}
@@ -1327,9 +1281,9 @@ public class GeometryTools
 	 * @return {@code true} is the values are within a tolerance of {@link
 	 * #EPSILON} of each other; {@code false} otherwise.
 	 */
-	public static boolean almostEqual( final double value1, final double value2 )
+	public static boolean almostEqual( double value1, double value2 )
 	{
-		final double delta = value1 - value2;
+		double delta = value1 - value2;
 		return ( delta <= EPSILON ) && ( delta >= -EPSILON );
 	}
 
@@ -1344,7 +1298,7 @@ public class GeometryTools
 	 * tolerance of {@link #EPSILON} of {@code value2}; {@code false}
 	 * otherwise.
 	 */
-	public static boolean greaterOrAlmostEqual( final double value1, final double value2 )
+	public static boolean greaterOrAlmostEqual( double value1, double value2 )
 	{
 		return ( ( value2 - value1 ) <= EPSILON );
 	}
@@ -1360,7 +1314,7 @@ public class GeometryTools
 	 * tolerance of {@link #EPSILON} of {@code value2}; {@code false}
 	 * otherwise.
 	 */
-	public static boolean lessOrAlmostEqual( final double value1, final double value2 )
+	public static boolean lessOrAlmostEqual( double value1, double value2 )
 	{
 		return ( ( value1 - value2 ) <= EPSILON );
 	}
@@ -1376,7 +1330,7 @@ public class GeometryTools
 	 * @return {@code true} is {@code value1} is at least {@link #EPSILON}
 	 * greater than {@code value2}; {@code false} otherwise.
 	 */
-	public static boolean significantlyGreaterThan( final double value1, final double value2 )
+	public static boolean significantlyGreaterThan( double value1, double value2 )
 	{
 		return ( ( value1 - value2 ) > EPSILON );
 	}
@@ -1391,7 +1345,7 @@ public class GeometryTools
 	 * @return {@code true} is {@code value1} is at least {@link #EPSILON}
 	 * less than {@code value2}; {@code false} otherwise.
 	 */
-	public static boolean significantlyLessThan( final double value1, final double value2 )
+	public static boolean significantlyLessThan( double value1, double value2 )
 	{
 		return ( ( value2 - value1 ) > EPSILON );
 	}
@@ -1404,9 +1358,9 @@ public class GeometryTools
 	 *
 	 * @return Radius of the arc.
 	 */
-	public static double arcHeightToRadius( final double chordLength, final double height )
+	public static double arcHeightToRadius( double chordLength, double height )
 	{
-		final double halfChordLength = chordLength / 2.0;
+		double halfChordLength = chordLength / 2.0;
 		return ( halfChordLength * halfChordLength + height * height ) / ( 2.0 * height );
 	}
 
@@ -1421,9 +1375,9 @@ public class GeometryTools
 	 *
 	 * @return Height of the arc; {@code NaN} if there is no solution.
 	 */
-	public static double arcRadiusToHeight( final double chordLength, final double radius )
+	public static double arcRadiusToHeight( double chordLength, double radius )
 	{
-		final double halfChordLength = chordLength / 2.0;
+		double halfChordLength = chordLength / 2.0;
 		return Math.signum( radius ) * ( Math.abs( radius ) - Math.sqrt( radius * radius - halfChordLength * halfChordLength ) );
 	}
 
@@ -1435,9 +1389,9 @@ public class GeometryTools
 	 *
 	 * @return Included angle.
 	 */
-	public static double arcHeightToAngle( final double chordLength, final double height )
+	public static double arcHeightToAngle( double chordLength, double height )
 	{
-		final double halfChordLength = chordLength / 2.0;
+		double halfChordLength = chordLength / 2.0;
 		return 4.0 * Math.atan2( height, halfChordLength );
 	}
 
@@ -1449,9 +1403,9 @@ public class GeometryTools
 	 *
 	 * @return Height of the arc.
 	 */
-	public static double arcAngleToHeight( final double chordLength, final double angle )
+	public static double arcAngleToHeight( double chordLength, double angle )
 	{
-		final double halfChordLength = chordLength / 2.0;
+		double halfChordLength = chordLength / 2.0;
 		return halfChordLength * Math.tan( angle / 4.0 );
 	}
 
@@ -1466,56 +1420,49 @@ public class GeometryTools
 	 *
 	 * @return Arc height.
 	 */
-	public static double arcThroughPoint( final Vector3D start, final Vector3D end, final Vector3D point, final Vector3D normal )
+	public static double arcThroughPoint( Vector3D start, Vector3D end, Vector3D point, Vector3D normal )
 	{
 		// line segment SE is a chord of the circle
-		final Vector3D s = start;
-		final Vector3D e = end;
+		Vector3D s = start;
+		Vector3D e = end;
 
 		// P is an arbitrary point on the circle
-		final Vector3D p = point;
+		Vector3D p = point;
 
 		// line segments SE and SP
-		final Vector3D se = e.minus( s );
-		final Vector3D sp = p.minus( s );
-
-		final double result;
+		Vector3D se = e.minus( s );
+		Vector3D sp = p.minus( s );
 
 		// check for straight line
-		final Vector3D n = Vector3D.cross( se, sp );
+		Vector3D n = Vector3D.cross( se, sp );
 		if ( Vector3D.ZERO.almostEquals( n ) )
 		{
-			result = 0.0;
+			return 0.0;
 		}
-		else
+		// midpoints of SE en SP
+		Vector3D halfSE = s.plus( 0.5 * se.x, 0.5 * se.y, 0.5 * se.z );
+		Vector3D halfSP = s.plus( 0.5 * sp.x, 0.5 * sp.y, 0.5 * sp.z );
+
+		// direction of perpendiculars of SE and SP
+		Vector3D towardsCenterFromSE = Vector3D.cross( se, n );
+		Vector3D towardsCenterFromSP = Vector3D.cross( sp, n );
+
+		// center point of the circle
+		Vector3D c = intersectLinesPointDirection( halfSE, towardsCenterFromSE, halfSP, towardsCenterFromSP );
+		if ( c == null )
 		{
-			// midpoints of SE en SP
-			final Vector3D halfSE = s.plus( 0.5 * se.x, 0.5 * se.y, 0.5 * se.z );
-			final Vector3D halfSP = s.plus( 0.5 * sp.x, 0.5 * sp.y, 0.5 * sp.z );
-
-			// direction of perpendiculars of SE and SP
-			final Vector3D towardsCenterFromSE = Vector3D.cross( se, n );
-			final Vector3D towardsCenterFromSP = Vector3D.cross( sp, n );
-
-			// center point of the circle
-			final Vector3D c = intersectLinesPointDirection( halfSE, towardsCenterFromSE, halfSP, towardsCenterFromSP );
-			if ( c == null )
-			{
-				// lines must intersect
-				throw new AssertionError( "no intersection found" );
-			}
-
-			// are points C and P on the same side of line segment SE?
-			final Vector3D sc = c.minus( s );
-			final double tripleProduct = Vector3D.dot( n, Vector3D.cross( se, sc ) );
-
-			final double radius = Vector3D.distanceBetween( c, s );
-			final double sagitta = Vector3D.distanceBetween( c, halfSE );
-			final double arcHeight = radius + sagitta * Math.signum( tripleProduct );
-			result = arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
+			// lines must intersect
+			throw new AssertionError( "no intersection found" );
 		}
 
-		return result;
+		// are points C and P on the same side of line segment SE?
+		Vector3D sc = c.minus( s );
+		double tripleProduct = Vector3D.dot( n, Vector3D.cross( se, sc ) );
+
+		double radius = Vector3D.distanceBetween( c, s );
+		double sagitta = Vector3D.distanceBetween( c, halfSE );
+		double arcHeight = radius + sagitta * Math.signum( tripleProduct );
+		return arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
 	}
 
 	/**
@@ -1548,17 +1495,17 @@ public class GeometryTools
 	 *
 	 * @see <a href="http://www.ambrsoft.com/TrigoCalc/Circle3D.htm">Equation of a circle passing through 3 points (x<sub>1</sub>, y<sub>1</sub>) (x<sub>2</sub>, y<sub>2</sub>) and (x<sub>3</sub>, y<sub>3</sub>)</a>
 	 */
-	public static Vector2D centerOfCircleFromThreePoints( final double x1, final double y1, final double x2, final double y2, final double x3, final double y3 )
+	public static Vector2D centerOfCircleFromThreePoints( double x1, double y1, double x2, double y2, double x3, double y3 )
 	{
-		final double s1 = x1 * x1 + y1 * y1;
-		final double s2 = x2 * x2 + y2 * y2;
-		final double s3 = x3 * x3 + y3 * y3;
+		double s1 = x1 * x1 + y1 * y1;
+		double s2 = x2 * x2 + y2 * y2;
+		double s3 = x3 * x3 + y3 * y3;
 
-		final double a = x1 * ( y2 - y3 ) - y1 * ( x2 - x3 ) + x2 * y3 - x3 * y2;
-		final double b = s1 * ( y2 - y3 ) + s2 * ( y3 - y1 ) + s3 * ( y1 - y2 );
-		final double c = s1 * ( x3 - x2 ) + s2 * ( x1 - x3 ) + s3 * ( x2 - x1 );
-		final double x = b / ( 2 * a );
-		final double y = c / ( 2 * a );
+		double a = x1 * ( y2 - y3 ) - y1 * ( x2 - x3 ) + x2 * y3 - x3 * y2;
+		double b = s1 * ( y2 - y3 ) + s2 * ( y3 - y1 ) + s3 * ( y1 - y2 );
+		double c = s1 * ( x3 - x2 ) + s2 * ( x1 - x3 ) + s3 * ( x2 - x1 );
+		double x = b / ( 2 * a );
+		double y = c / ( 2 * a );
 
 		return new Vector2D( x, y );
 	}
@@ -1580,26 +1527,18 @@ public class GeometryTools
 	 * @see <a href="http://local.wasp.uwa.edu.au/~pbourke/geometry/lineline2d/">Intersection
 	 * point of two lines (2 dimensions)</a>
 	 */
-	@Nullable
-	private static Vector3D intersectLinesPointDirection( final Vector3D p1, final Vector3D d1, final Vector3D p2, final Vector3D d2 )
+	private static @Nullable Vector3D intersectLinesPointDirection( Vector3D p1, Vector3D d1, Vector3D p2, Vector3D d2 )
 	{
-		final Vector3D result;
-
 		// p1 + ua . d1 = p2 + ub . d2
 		// ua = (d2 × (p1 - p2)) / (d2 × d1)
 
-		final double d = d2.y * d1.x - d2.x * d1.y;
+		double d = d2.y * d1.x - d2.x * d1.y;
 		if ( almostEqual( d, 0.0 ) )
 		{
-			result = null;
+			return null;
 		}
-		else
-		{
-			final double ua = ( d2.x * ( p1.y - p2.y ) - d2.y * ( p1.x - p2.x ) ) / d;
-			result = new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
-		}
-
-		return result;
+		double ua = ( d2.x * ( p1.y - p2.y ) - d2.y * ( p1.x - p2.x ) ) / d;
+		return new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
 	}
 
 	/**
@@ -1611,9 +1550,9 @@ public class GeometryTools
 	 *
 	 * @return 2D paths representing the cross-section.
 	 */
-	public static List<List<Vector2D>> createCrossSectionPath( final Object3D object, final Plane3D plane )
+	public static List<List<Vector2D>> createCrossSectionPath( Object3D object, Plane3D plane )
 	{
-		final Vector3DGraph graph = createCrossSectionGraph( object, plane );
+		Vector3DGraph graph = createCrossSectionGraph( object, plane );
 		return createPathFromGraph( graph, plane );
 	}
 
@@ -1625,11 +1564,11 @@ public class GeometryTools
 	 *
 	 * @return 2D path.
 	 */
-	static List<List<Vector2D>> createPathFromGraph( final Iterable<Graph.Node<Vector3D>> segmentGraph, final Plane3D plane )
+	static List<List<Vector2D>> createPathFromGraph( Iterable<Graph.Node<Vector3D>> segmentGraph, Plane3D plane )
 	{
-		final Vector3D planeNormal = plane.getNormal();
-		final Vector3D xAxis;
-		final Vector3D yAxis;
+		Vector3D planeNormal = plane.getNormal();
+		Vector3D xAxis;
+		Vector3D yAxis;
 		if ( Vector3D.POSITIVE_Z_AXIS.equals( planeNormal ) )
 		{
 			xAxis = Vector3D.POSITIVE_X_AXIS;
@@ -1643,14 +1582,14 @@ public class GeometryTools
 			xAxis = Vector3D.cross( yAxis, planeNormal );
 		}
 
-		final Bounds3DBuilder boundsBuilder = new Bounds3DBuilder();
-		for ( final Graph.Node<Vector3D> node : segmentGraph )
+		var boundsBuilder = new Bounds3DBuilder();
+		for ( Graph.Node<Vector3D> node : segmentGraph )
 		{
 			boundsBuilder.addPoint( node.getData() );
 		}
-		final List<List<Vector2D>> result = new ArrayList<>();
+		List<List<Vector2D>> result = new ArrayList<>();
 
-		for ( final Graph.Node<Vector3D> startNode : segmentGraph )
+		for ( Graph.Node<Vector3D> startNode : segmentGraph )
 		{
 			Set<Graph.Node<Vector3D>> neighbours = startNode.getConnected();
 			if ( !neighbours.isEmpty() )
@@ -1658,20 +1597,20 @@ public class GeometryTools
 				/*
 				 * Build a line strip starting at the current node.
 				 */
-				final List<Vector3D> strip = new ArrayList<>();
+				List<Vector3D> strip = new ArrayList<>();
 				strip.add( startNode.getData() );
 
 				Graph.Node<Vector3D> currentNode = startNode;
 				while ( true )
 				{
 					neighbours = currentNode.getConnected();
-					final Iterator<Graph.Node<Vector3D>> i = neighbours.iterator();
+					Iterator<Graph.Node<Vector3D>> i = neighbours.iterator();
 					if ( !i.hasNext() )
 					{
 						break;
 					}
 
-					final Graph.Node<Vector3D> neighbour = i.next();
+					Graph.Node<Vector3D> neighbour = i.next();
 					strip.add( neighbour.getData() );
 					currentNode.disconnect( neighbour );
 					neighbour.disconnect( currentNode );
@@ -1681,17 +1620,17 @@ public class GeometryTools
 				/*
 				 * Filter out redundant line segments.
 				 */
-				final List<Vector2D> path2d = new ArrayList<>( strip.size() );
+				List<Vector2D> path2d = new ArrayList<>( strip.size() );
 
 				double prevX = 0.0;
 				double prevY = 0.0;
 
-				final int lastPoint = strip.size() - 1;
+				int lastPoint = strip.size() - 1;
 				for ( int i = 0; i <= lastPoint; i++ )
 				{
-					final Vector2D cur3d = strip.get( i );
-					final double curX = Vector2D.dot( xAxis, cur3d );
-					final double curY = Vector2D.dot( yAxis, cur3d );
+					Vector2D cur3d = strip.get( i );
+					double curX = Vector2D.dot( xAxis, cur3d );
+					double curY = Vector2D.dot( yAxis, cur3d );
 
 					if ( ( i == 0 ) || ( i == lastPoint ) )
 					{
@@ -1699,11 +1638,11 @@ public class GeometryTools
 					}
 					else
 					{
-						final Vector2D next3d = strip.get( i );
-						final double nextX = Vector2D.dot( xAxis, next3d );
-						final double nextY = Vector2D.dot( yAxis, next3d );
+						Vector2D next3d = strip.get( i );
+						double nextX = Vector2D.dot( xAxis, next3d );
+						double nextY = Vector2D.dot( yAxis, next3d );
 
-						final double cosAngle = Vector2D.cosAngle( curX - prevX, curY - prevY, nextX - curX, nextY - curY );
+						double cosAngle = Vector2D.cosAngle( curX - prevX, curY - prevY, nextX - curX, nextY - curY );
 						if ( Math.abs( cosAngle ) < COSINE_ONE_DEGREE )
 						{
 							path2d.add( new Vector2D( curX, curY ) );
@@ -1732,61 +1671,61 @@ public class GeometryTools
 	 *
 	 * @return Graph representing the cross-section.
 	 */
-	static @NotNull Vector3DGraph createCrossSectionGraph( final @NotNull Object3D object, final @NotNull Plane3D plane )
+	static Vector3DGraph createCrossSectionGraph( Object3D object, Plane3D plane )
 	{
-		final double planeDistance = plane.getDistance();
-		final Vector3D planeNormal = plane.getNormal();
+		double planeDistance = plane.getDistance();
+		Vector3D planeNormal = plane.getNormal();
 
-		final List<Vector3D> segments = new ArrayList<>();
+		List<Vector3D> segments = new ArrayList<>();
 
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Vector3D faceNormal = face.getNormal();
-				final Tessellation tessellation = face.getTessellation();
+				Vector3D faceNormal = face.getNormal();
+				Tessellation tessellation = face.getTessellation();
 
-				final boolean coplanar = ( almostEqual( planeNormal.x, faceNormal.x ) && almostEqual( planeNormal.y, faceNormal.y ) && almostEqual( planeNormal.z, faceNormal.z ) && almostEqual( planeDistance, face.getDistance() ) ) ||
+				boolean coplanar = ( almostEqual( planeNormal.x, faceNormal.x ) && almostEqual( planeNormal.y, faceNormal.y ) && almostEqual( planeNormal.z, faceNormal.z ) && almostEqual( planeDistance, face.getDistance() ) ) ||
 				                         ( almostEqual( planeNormal.x, -faceNormal.x ) && almostEqual( planeNormal.y, -faceNormal.y ) && almostEqual( planeNormal.z, -faceNormal.z ) && almostEqual( planeDistance, -face.getDistance() ) );
 
 				if ( !coplanar )
 				{
-					for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+					for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 					{
-						final int[] triangles = primitive.getTriangles();
+						int[] triangles = primitive.getTriangles();
 
 						for ( int i = 0; i < triangles.length; i += 3 )
 						{
-							final Vertex3D vertex1 = face.getVertex( triangles[ i ] );
-							final Vertex3D vertex2 = face.getVertex( triangles[ i + 1 ] );
-							final Vertex3D vertex3 = face.getVertex( triangles[ i + 2 ] );
+							Vertex3D vertex1 = face.getVertex( triangles[ i ] );
+							Vertex3D vertex2 = face.getVertex( triangles[ i + 1 ] );
+							Vertex3D vertex3 = face.getVertex( triangles[ i + 2 ] );
 
-							final Vector3D p1 = vertex1.point;
-							final Vector3D p2 = vertex2.point;
-							final Vector3D p3 = vertex3.point;
+							Vector3D p1 = vertex1.point;
+							Vector3D p2 = vertex2.point;
+							Vector3D p3 = vertex3.point;
 
-							final double d1 = Vector3D.dot( planeNormal, p1 );
-							final double d2 = Vector3D.dot( planeNormal, p2 );
-							final double d3 = Vector3D.dot( planeNormal, p3 );
+							double d1 = Vector3D.dot( planeNormal, p1 );
+							double d2 = Vector3D.dot( planeNormal, p2 );
+							double d3 = Vector3D.dot( planeNormal, p3 );
 
-							final boolean p1p2 = ( d1 <= planeDistance ) && ( d2 >= planeDistance ) ||
+							boolean p1p2 = ( d1 <= planeDistance ) && ( d2 >= planeDistance ) ||
 							                     ( d2 <= planeDistance ) && ( d1 >= planeDistance );
-							final boolean p1p3 = ( d1 <= planeDistance ) && ( d3 >= planeDistance ) ||
+							boolean p1p3 = ( d1 <= planeDistance ) && ( d3 >= planeDistance ) ||
 							                     ( d3 <= planeDistance ) && ( d1 >= planeDistance );
-							final boolean p2p3 = ( d2 <= planeDistance ) && ( d3 >= planeDistance ) ||
+							boolean p2p3 = ( d2 <= planeDistance ) && ( d3 >= planeDistance ) ||
 							                     ( d3 <= planeDistance ) && ( d2 >= planeDistance );
 
 							if ( p1p2 )
 							{
-								final double u = ( planeDistance - d1 ) / ( d2 - d1 );
-								final Vector3D a = new Vector3D( u * ( p2.x - p1.x ) + p1.x,
+								double u = ( planeDistance - d1 ) / ( d2 - d1 );
+								var a = new Vector3D( u * ( p2.x - p1.x ) + p1.x,
 								                                 u * ( p2.y - p1.y ) + p1.y,
 								                                 u * ( p2.z - p1.z ) + p1.z );
 
 								if ( p1p3 )
 								{
-									final double v = ( planeDistance - d1 ) / ( d3 - d1 );
-									final Vector3D b = new Vector3D( v * ( p3.x - p1.x ) + p1.x,
+									double v = ( planeDistance - d1 ) / ( d3 - d1 );
+									var b = new Vector3D( v * ( p3.x - p1.x ) + p1.x,
 									                                 v * ( p3.y - p1.y ) + p1.y,
 									                                 v * ( p3.z - p1.z ) + p1.z );
 									segments.add( a );
@@ -1794,8 +1733,8 @@ public class GeometryTools
 								}
 								else if ( p2p3 )
 								{
-									final double v = ( planeDistance - d2 ) / ( d3 - d2 );
-									final Vector3D b = new Vector3D( v * ( p3.x - p2.x ) + p2.x,
+									double v = ( planeDistance - d2 ) / ( d3 - d2 );
+									var b = new Vector3D( v * ( p3.x - p2.x ) + p2.x,
 									                                 v * ( p3.y - p2.y ) + p2.y,
 									                                 v * ( p3.z - p2.z ) + p2.z );
 									segments.add( a );
@@ -1804,13 +1743,13 @@ public class GeometryTools
 							}
 							else if ( p1p3 && p2p3 )
 							{
-								final double u = ( planeDistance - d1 ) / ( d3 - d1 );
-								final Vector3D a = new Vector3D( u * ( p3.x - p1.x ) + p1.x,
+								double u = ( planeDistance - d1 ) / ( d3 - d1 );
+								var a = new Vector3D( u * ( p3.x - p1.x ) + p1.x,
 								                                 u * ( p3.y - p1.y ) + p1.y,
 								                                 u * ( p3.z - p1.z ) + p1.z );
 
-								final double v = ( planeDistance - d2 ) / ( d3 - d2 );
-								final Vector3D b = new Vector3D( v * ( p3.x - p2.x ) + p2.x,
+								double v = ( planeDistance - d2 ) / ( d3 - d2 );
+								var b = new Vector3D( v * ( p3.x - p2.x ) + p2.x,
 								                                 v * ( p3.y - p2.y ) + p2.y,
 								                                 v * ( p3.z - p2.z ) + p2.z );
 								segments.add( a );
@@ -1822,15 +1761,15 @@ public class GeometryTools
 			}
 		}
 
-		final Vector3DGraph segmentGraph = new Vector3DGraph();
+		var segmentGraph = new Vector3DGraph();
 		for ( int i = 0; i < segments.size(); i += 2 )
 		{
-			final Vector3D p1 = segments.get( i );
-			final Vector3D p2 = segments.get( i + 1 );
+			Vector3D p1 = segments.get( i );
+			Vector3D p2 = segments.get( i + 1 );
 			if ( !p1.almostEquals( p2 ) )
 			{
-				final Graph.Node<Vector3D> node1 = segmentGraph.getOrAdd( p1 );
-				final Graph.Node<Vector3D> node2 = segmentGraph.getOrAdd( p2 );
+				Graph.Node<Vector3D> node1 = segmentGraph.getOrAdd( p1 );
+				Graph.Node<Vector3D> node2 = segmentGraph.getOrAdd( p2 );
 				node1.connect( node2 );
 				node2.connect( node1 );
 			}
@@ -1849,24 +1788,24 @@ public class GeometryTools
 	 *
 	 * @return Sliced hardware shape.
 	 */
-	public static Object3D slice( final Object3D object, final Plane3D plane )
+	public static Object3D slice( Object3D object, Plane3D plane )
 	{
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.setVertexCoordinates( object.getVertexCoordinates() );
 
-		final double planeDistance = plane.getDistance();
-		final Vector3D normal = plane.getNormal();
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		double planeDistance = plane.getDistance();
+		Vector3D normal = plane.getNormal();
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
 				boolean front = false;
 				boolean rear = false;
 
 				for ( int i = 0; i < face.getVertexCount(); i++ )
 				{
-					final Vertex3D vertex = face.getVertex( i );
-					final double faceDistance = Vector3D.dot( normal, vertex.point );
+					Vertex3D vertex = face.getVertex( i );
+					double faceDistance = Vector3D.dot( normal, vertex.point );
 					if ( faceDistance > planeDistance )
 					{
 						front = true;

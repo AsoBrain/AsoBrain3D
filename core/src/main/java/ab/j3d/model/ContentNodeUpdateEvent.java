@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 /**
@@ -46,35 +47,17 @@ public class ContentNodeUpdateEvent
 	 */
 	public static final int CONTENT_UPDATED = 2;
 
-	/**
-	 * Event ID.
-	 */
-	private final int _id;
+	@Getter
+	private final int id;
 
 	/**
 	 * Serialized data version.
 	 */
 	private static final long serialVersionUID = -2324880479966704631L;
 
-	/**
-	 * Construct event.
-	 *
-	 * @param   node    Origin of event.
-	 * @param   id      Event ID.
-	 */
-	public ContentNodeUpdateEvent( final ContentNode node, final int id )
+	public ContentNodeUpdateEvent( ContentNode node, int id )
 	{
 		super( node );
-		_id = id;
-	}
-
-	/**
-	 * Get event ID.
-	 *
-	 * @return  Event ID.
-	 */
-	public int getId()
-	{
-		return _id;
+		this.id = id;
 	}
 }

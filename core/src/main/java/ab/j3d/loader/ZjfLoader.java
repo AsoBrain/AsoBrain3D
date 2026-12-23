@@ -18,6 +18,7 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -28,7 +29,7 @@ import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import static java.io.StreamTokenizer.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Loader for ZJF/ZJV files. This is a propriety format used by Cadenas
@@ -47,7 +48,7 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull final URL url )
+	public static Node3D load( URL url )
 		throws IOException
 	{
 		return convertAssemblyToNode3D( parse( url ) );
@@ -62,39 +63,32 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	public static Node3D load( @NotNull final Reader reader )
+	public static Node3D load( Reader reader )
 		throws IOException
 	{
 		return convertAssemblyToNode3D( parse( reader ) );
 	}
 
-	/**
-	 * Convert {@link Assembly} to {@link Node3D}.
-	 *
-	 * @param   assembly    Assembly to convert.
-	 *
-	 * @return  {@link Node3D}.
-	 */
-	public static Node3D convertAssemblyToNode3D( final Assembly assembly )
+	public static Node3D convertAssemblyToNode3D( Assembly assembly )
 	{
-		final Node3D result = new Node3D();
+		var result = new Node3D();
 
-		final List<Part> parts = assembly._partDefinitions;
-		final List<Integer> partlist = assembly._partList;
-		final List<Matrix3D> matrixlist = assembly._matrixList;
+		List<Part> parts = assembly.partDefinitions;
+		List<Integer> partlist = assembly.partList;
+		List<Matrix3D> matrixlist = assembly.matrixList;
 
-		final List<Object3D> convertedParts = new ArrayList<Object3D>( parts.size() );
-		for ( final Part part : parts )
+		List<Object3D> convertedParts = new ArrayList<>( parts.size() );
+		for ( Part part : parts )
 		{
 			convertedParts.add( convertPartToObject3D( part ) );
 		}
 
 		for ( int i = 0 ; i < partlist.size() ; i++ )
 		{
-			final int partNr = partlist.get( i );
-			final Part part = parts.get( partNr );
+			int partNr = partlist.get( i );
+			Part part = parts.get( partNr );
 
-			final Transform3D insert = new Transform3D( matrixlist.get( i ), convertedParts.get( partNr ) );
+			var insert = new Transform3D( matrixlist.get( i ), convertedParts.get( partNr ) );
 			insert.setTag( part.name );
 			result.addChild( insert );
 		}
@@ -102,28 +96,21 @@ public class ZjfLoader
 		return result;
 	}
 
-	/**
-	 * Convert {@link Part} to {@link Object3D}.
-	 *
-	 * @param   part    Part to convert.
-	 *
-	 * @return  {@link Object3D}.
-	 */
-	public static Object3D convertPartToObject3D( final Part part )
+	public static Object3D convertPartToObject3D( Part part )
 	{
-		final List<Vector3D> partVertices = part.vertexCoordinates;
-		final List<Vector3D> partNormals = part.normals;
+		List<Vector3D> partVertices = part.vertexCoordinates;
+		List<Vector3D> partNormals = part.normals;
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.setVertexCoordinates( partVertices );
 
-		for ( final Triangle triangle : part.triangles )
+		for ( Triangle triangle : part.triangles )
 		{
-			final int[] vertices = triangle.vertices;
-			final int[] normalList = triangle.normalList;
+			int[] vertices = triangle.vertices;
+			int[] normalList = triangle.normalList;
 
-			final Vector3D[] vertexNormals = ( normalList != null ) ? new Vector3D[] { partNormals.get( normalList[ 0 ] ), partNormals.get( normalList[ 1 ] ), partNormals.get( normalList[ 2 ] ) } : null;
-			final Appearance appearance = BasicAppearance.createForColor( null, triangle.color );
+			Vector3D[] vertexNormals = ( normalList != null ) ? new Vector3D[] { partNormals.get( normalList[ 0 ] ), partNormals.get( normalList[ 1 ] ), partNormals.get( normalList[ 2 ] ) } : null;
+			Appearance appearance = BasicAppearance.createForColor( null, triangle.color );
 
 			builder.addFace( vertices, appearance, null, vertexNormals, false, true );
 		}
@@ -140,23 +127,22 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O or parse error occurs.
 	 */
-	public static Assembly parse( final URL url )
+	public static Assembly parse( URL url )
 		throws IOException
 	{
+		Assembly result;
 
-		final Assembly result;
-
-		final InputStream is = url.openStream();
+		InputStream is = url.openStream();
 		try
 		{
-			final String file = url.getFile();
+			String file = url.getFile();
 			if ( file.endsWith( ".zjv" ) || file.endsWith( ".ZJV" ) )
 			{
-				final ZipInputStream zipInputStream = new ZipInputStream( is );
+				var zipInputStream = new ZipInputStream( is );
 				try
 				{
 					zipInputStream.getNextEntry();
-					final BufferedReader reader = new BufferedReader( new InputStreamReader( zipInputStream ), 131072 );
+					var reader = new BufferedReader( new InputStreamReader( zipInputStream ), 131072 );
 					try
 					{
 						result = parse( reader );
@@ -173,7 +159,7 @@ public class ZjfLoader
 			}
 			else
 			{
-				final BufferedReader reader = new BufferedReader( new InputStreamReader( is ), 131072 );
+				var reader = new BufferedReader( new InputStreamReader( is ), 131072 );
 				try
 				{
 					result = parse( reader );
@@ -201,12 +187,12 @@ public class ZjfLoader
 	 *
 	 * @throws  IOException if an I/O or parse error occurs.
 	 */
-	public static Assembly parse( final Reader reader )
+	public static @Nullable Assembly parse( Reader reader )
 		throws IOException
 	{
-		final Assembly assembly = new Assembly();
+		var assembly = new Assembly();
 
-		final StreamTokenizer stream = new StreamTokenizer( reader );
+		var stream = new StreamTokenizer( reader );
 
 		stream.resetSyntax();
 		stream.wordChars( (int) 'a', (int) 'z' );
@@ -234,23 +220,24 @@ public class ZjfLoader
 
 			switch ( state )
 			{
-				case READ_OPEN:
+				case READ_OPEN ->
+				{
 					if ( stream.ttype != (int)'{' )
 					{
 						return null;
 					}
 					state = nextState;
-					break;
-
-				case READ_CLOSE:
+				}
+				case READ_CLOSE ->
+				{
 					if ( stream.ttype != (int)'}' )
 					{
 						return null;
 					}
 					state = nextState;
-					break;
-
-				case START:
+				}
+				case START ->
+				{
 					if ( stream.ttype == TT_EOF )
 					{
 						continue;
@@ -259,7 +246,7 @@ public class ZjfLoader
 					if ( ( stream.ttype == TT_WORD ) && ( "P".equals( stream.sval ) ) )
 					{
 						currentPart = new Part();
-						assembly._partDefinitions.add( currentPart );
+						assembly.partDefinitions.add( currentPart );
 						state = READ_OPEN;
 						nextState = IN_PART;
 					}
@@ -272,9 +259,9 @@ public class ZjfLoader
 					currentPart = new Part();
 					state = READ_OPEN;
 					nextState = IN_STRUCT;
-					break;
-
-				case IN_STRUCT:
+				}
+				case IN_STRUCT ->
+				{
 					if ( ( stream.ttype == TT_WORD ) && "N".equals( stream.sval ) )
 					{
 						state = READ_OPEN;
@@ -294,68 +281,65 @@ public class ZjfLoader
 					{
 						state = START;
 					}
-					break;
-
-				case READ_MEMBER_MATRIX:
+				}
+				case READ_MEMBER_MATRIX ->
+				{
 				{
 					if ( stream.ttype != TT_WORD )
 					{
 						return null;
 					}
 
-					final int partNr = (int)getDoubleValue( stream );
-					stream.nextToken(); final double ax = getDoubleValue( stream );
-					stream.nextToken(); final double ay = getDoubleValue( stream );
-					stream.nextToken(); final double az = getDoubleValue( stream );
-					stream.nextToken(); final double bx = getDoubleValue( stream );
-					stream.nextToken(); final double by = getDoubleValue( stream );
-					stream.nextToken(); final double bz = getDoubleValue( stream );
-					stream.nextToken(); final double cx = getDoubleValue( stream );
-					stream.nextToken(); final double cy = getDoubleValue( stream );
-					stream.nextToken(); final double cz = getDoubleValue( stream );
-					stream.nextToken(); final double tx = getDoubleValue( stream );
-					stream.nextToken(); final double ty = getDoubleValue( stream );
-					stream.nextToken(); final double tz = getDoubleValue( stream );
+					int partNr = (int)getDoubleValue( stream );
+					stream.nextToken(); double ax = getDoubleValue( stream );
+					stream.nextToken(); double ay = getDoubleValue( stream );
+					stream.nextToken(); double az = getDoubleValue( stream );
+					stream.nextToken(); double bx = getDoubleValue( stream );
+					stream.nextToken(); double by = getDoubleValue( stream );
+					stream.nextToken(); double bz = getDoubleValue( stream );
+					stream.nextToken(); double cx = getDoubleValue( stream );
+					stream.nextToken(); double cy = getDoubleValue( stream );
+					stream.nextToken(); double cz = getDoubleValue( stream );
+					stream.nextToken(); double tx = getDoubleValue( stream );
+					stream.nextToken(); double ty = getDoubleValue( stream );
+					stream.nextToken(); double tz = getDoubleValue( stream );
 
-					assembly._matrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
-					assembly._partList.add( Integer.valueOf( partNr ) );
+					assembly.matrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
+					assembly.partList.add( Integer.valueOf( partNr ) );
 
 					state = READ_MEMBER;
-					break;
 				}
-
-				case READ_EXPLOSION_MATRIX:
+				}
+				case READ_EXPLOSION_MATRIX ->
+				{
 				{
 					if ( stream.ttype != TT_WORD )
 					{
 						return null;
 					}
 
-					final int partNr = (int) getDoubleValue( stream );
-					stream.nextToken(); final double ax = getDoubleValue( stream );
-					stream.nextToken(); final double ay = getDoubleValue( stream );
-					stream.nextToken(); final double az = getDoubleValue( stream );
-					stream.nextToken(); final double bx = getDoubleValue( stream );
-					stream.nextToken(); final double by = getDoubleValue( stream );
-					stream.nextToken(); final double bz = getDoubleValue( stream );
-					stream.nextToken(); final double cx = getDoubleValue( stream );
-					stream.nextToken(); final double cy = getDoubleValue( stream );
-					stream.nextToken(); final double cz = getDoubleValue( stream );
-					stream.nextToken(); final double tx = getDoubleValue( stream );
-					stream.nextToken(); final double ty = getDoubleValue( stream );
-					stream.nextToken(); final double tz = getDoubleValue( stream );
+					int partNr = (int) getDoubleValue( stream );
+					stream.nextToken(); double ax = getDoubleValue( stream );
+					stream.nextToken(); double ay = getDoubleValue( stream );
+					stream.nextToken(); double az = getDoubleValue( stream );
+					stream.nextToken(); double bx = getDoubleValue( stream );
+					stream.nextToken(); double by = getDoubleValue( stream );
+					stream.nextToken(); double bz = getDoubleValue( stream );
+					stream.nextToken(); double cx = getDoubleValue( stream );
+					stream.nextToken(); double cy = getDoubleValue( stream );
+					stream.nextToken(); double cz = getDoubleValue( stream );
+					stream.nextToken(); double tx = getDoubleValue( stream );
+					stream.nextToken(); double ty = getDoubleValue( stream );
+					stream.nextToken(); double tz = getDoubleValue( stream );
 
-					assembly._explosionMatrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
+					assembly.explosionMatrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
 
 					state = READ_MEMBER;
-					break;
 				}
-
-				case READ_MEMBER:
-					state = IN_STRUCT;
-					break;
-
-				case IN_PART:
+				}
+				case READ_MEMBER -> state = IN_STRUCT;
+				case IN_PART ->
+				{
 					if ( ( stream.ttype == TT_WORD ) && ( "N".equals( stream.sval ) ) )
 					{
 						state = READ_OPEN;
@@ -420,14 +404,14 @@ public class ZjfLoader
 					{
 						state = READY_PART;
 					}
-					break;
-
-				case READY_PART:
+				}
+				case READY_PART ->
+				{
 					stream.pushBack();
 					state = 0;
-					break;
-
-				case READ_PART_POINT_LIST:
+				}
+				case READ_PART_POINT_LIST ->
+				{
 					stream.pushBack();
 					do
 					{
@@ -436,20 +420,20 @@ public class ZjfLoader
 						{
 							continue;
 						}
-						final double v1 = getDoubleValue( stream );
+						double v1 = getDoubleValue( stream );
 						stream.nextToken();
-						final double v2 = getDoubleValue( stream );
+						double v2 = getDoubleValue( stream );
 						stream.nextToken();
-						final double v3 = getDoubleValue( stream );
+						double v3 = getDoubleValue( stream );
 
 						currentPart.vertexCoordinates.add( new Vector3D( v1, v2, v3 ) );
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_LIST3:
+				}
+				case READ_PART_FACE_LIST3 ->
+				{
 					stream.pushBack();
 
 					do
@@ -465,7 +449,7 @@ public class ZjfLoader
 							return null;
 						}
 
-						final int v1 = (int) getDoubleValue( stream );
+						int v1 = (int) getDoubleValue( stream );
 
 						stream.nextToken();
 						if ( stream.ttype != TT_WORD )
@@ -473,7 +457,7 @@ public class ZjfLoader
 							return null;
 						}
 
-						final int v2 = (int) getDoubleValue( stream );
+						int v2 = (int) getDoubleValue( stream );
 
 						stream.nextToken();
 						if ( stream.ttype != TT_WORD )
@@ -481,16 +465,16 @@ public class ZjfLoader
 							return null;
 						}
 
-						final int v3 = (int) getDoubleValue( stream );
+						int v3 = (int) getDoubleValue( stream );
 
 						currentPart.triangles.add( new Triangle( currentPart, v1, v2, v3, currentPart.color ) );
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_NORMAL_LIST:
+				}
+				case READ_PART_NORMAL_LIST ->
+				{
 					stream.pushBack();
 
 					do
@@ -500,20 +484,20 @@ public class ZjfLoader
 						{
 							continue;
 						}
-						final double v1 = getDoubleValue( stream );
+						double v1 = getDoubleValue( stream );
 						stream.nextToken();
-						final double v2 = getDoubleValue( stream );
+						double v2 = getDoubleValue( stream );
 						stream.nextToken();
-						final double v3 = getDoubleValue( stream );
+						double v3 = getDoubleValue( stream );
 
 						currentPart.normals.add( new Vector3D( v1, v2, v3 ) );
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_NORMAL_LIST3:
+				}
+				case READ_PART_FACE_NORMAL_LIST3 ->
+				{
 					stream.pushBack();
 
 					int i = 0;
@@ -528,29 +512,29 @@ public class ZjfLoader
 						{
 							return null;
 						}
-						final int v1 = (int) getDoubleValue( stream );
+						int v1 = (int) getDoubleValue( stream );
 						stream.nextToken();
 						if ( stream.ttype != TT_WORD )
 						{
 							return null;
 						}
-						final int v2 = (int) getDoubleValue( stream );
+						int v2 = (int) getDoubleValue( stream );
 						stream.nextToken();
 						if ( stream.ttype != TT_WORD )
 						{
 							return null;
 						}
-						final int v3 = (int) getDoubleValue( stream );
+						int v3 = (int) getDoubleValue( stream );
 
-						final Triangle triangel = currentPart.triangles.get( i++ );
+						Triangle triangel = currentPart.triangles.get( i++ );
 						triangel.normalList = new int[] { v1, v2, v3 };
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_FACE_COLOR_LIST3:
+				}
+				case READ_PART_FACE_COLOR_LIST3 ->
+				{
 					stream.pushBack();
 
 					do
@@ -560,9 +544,9 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_PART_COLS:
+				}
+				case READ_PART_COLS ->
+				{
 					stream.pushBack();
 
 					do
@@ -572,10 +556,10 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_HARD_POINTS:
-					currentPart.hardPoints = new ArrayList<Integer>();
+				}
+				case READ_HARD_POINTS ->
+				{
+					currentPart.hardPoints = new ArrayList<>();
 					stream.pushBack();
 
 					do
@@ -583,17 +567,17 @@ public class ZjfLoader
 						stream.nextToken();
 						if ( stream.ttype != (int)'}' )
 						{
-							final int val = (int) getDoubleValue( stream );
+							int val = (int) getDoubleValue( stream );
 							currentPart.hardPoints.add( Integer.valueOf( val ) );
 						}
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_SOFT_POINTS:
-					currentPart.softPoints = new ArrayList<Integer>();
+				}
+				case READ_SOFT_POINTS ->
+				{
+					currentPart.softPoints = new ArrayList<>();
 					stream.pushBack();
 
 					do
@@ -601,18 +585,18 @@ public class ZjfLoader
 						stream.nextToken();
 						if ( stream.ttype != (int)'}' )
 						{
-							final int val = (int) getDoubleValue( stream );
+							int val = (int) getDoubleValue( stream );
 							currentPart.softPoints.add( Integer.valueOf( val ) );
 						}
 					}
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
-
-				case READ_THREAD_DATA:
+				}
+				case READ_THREAD_DATA ->
 				{
-					final List<Double> data = new ArrayList<Double>( 8 );
+				{
+					List<Double> data = new ArrayList<>( 8 );
 					stream.pushBack();
 
 					do
@@ -625,9 +609,9 @@ public class ZjfLoader
 
 						if ( data.size() == 8 )
 						{
-							final Double threadType = data.get( 0 );
+							Double threadType = data.getFirst();
 
-							final Thread thread = new Thread();
+							var thread = new Thread();
 							thread.type = threadType.intValue();
 							thread.startPoint = new Vector3D( data.get( 1 ), data.get( 2 ), data.get( 3 ) );
 							thread.endPoint = new Vector3D( data.get( 4 ), data.get( 5 ), data.get( 6 ) );
@@ -640,10 +624,10 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-					break;
 				}
-
-				case READ_PART_COL:
+				}
+				case READ_PART_COL ->
+				{
 					int a = 0;
 
 					if ( stream.ttype != TT_WORD )
@@ -651,7 +635,7 @@ public class ZjfLoader
 						return null;
 					}
 
-					final int red = (int) getDoubleValue( stream );
+					int red = (int) getDoubleValue( stream );
 
 					stream.nextToken();
 					if ( stream.ttype != TT_WORD )
@@ -659,7 +643,7 @@ public class ZjfLoader
 						return null;
 					}
 
-					final int green = (int) getDoubleValue( stream );
+					int green = (int) getDoubleValue( stream );
 
 					stream.nextToken();
 					if ( stream.ttype != TT_WORD )
@@ -667,7 +651,7 @@ public class ZjfLoader
 						return null;
 					}
 
-					final int blue = (int) getDoubleValue( stream );
+					int blue = (int) getDoubleValue( stream );
 					currentPart.color = new Color4f( red, green, blue );
 
 					stream.nextToken();
@@ -685,9 +669,9 @@ public class ZjfLoader
 
 					currentPart.alpha = a;
 					nextState = IN_PART;
-					break;
-
-				case READ_PART_MID:
+				}
+				case READ_PART_MID ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -696,9 +680,9 @@ public class ZjfLoader
 					currentPart.mid = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_PART;
-					break;
-
-				case READ_PART_NAME:
+				}
+				case READ_PART_NAME ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -707,9 +691,9 @@ public class ZjfLoader
 					currentPart.name = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_PART;
-					break;
-
-				case READ_STRUCT_NAME:
+				}
+				case READ_STRUCT_NAME ->
+				{
 					if ( stream.ttype != (int)'"' )
 					{
 						return null;
@@ -718,9 +702,10 @@ public class ZjfLoader
 					currentPart.name = stream.sval;
 					state = READ_CLOSE;
 					nextState = IN_STRUCT;
-					break;
-
-				case END:
+				}
+				case END ->
+				{
+				}
 			}
 		}
 		while ( stream.ttype != TT_EOF );
@@ -735,25 +720,18 @@ public class ZjfLoader
 	 *
 	 * @return  Double value.
 	 */
-	private static double getDoubleValue( final StreamTokenizer stream )
+	private static double getDoubleValue( StreamTokenizer stream )
 	{
-		final double result;
-
 		if ( stream.ttype == TT_WORD )
 		{
-			final String val = stream.sval;
-			result = Double.parseDouble( val );
+			String val = stream.sval;
+			return Double.parseDouble( val );
 		}
-		else if ( stream.ttype == TT_NUMBER )
+		if ( stream.ttype == TT_NUMBER )
 		{
-			result = stream.nval;
+			return stream.nval;
 		}
-		else
-		{
-			result = 1.0;
-		}
-
-		return result;
+		return 1.0;
 	}
 
 	/*
@@ -789,10 +767,10 @@ public class ZjfLoader
 	 */
 	public static class Assembly
 	{
-		private List<Part> _partDefinitions = new ArrayList<Part>();
-		private List<Integer> _partList = new ArrayList<Integer>();
-		private List<Matrix3D> _matrixList = new ArrayList<Matrix3D>();
-		private List<Matrix3D> _explosionMatrixList = new ArrayList<Matrix3D>();
+		private List<Part> partDefinitions = new ArrayList<>();
+		private List<Integer> partList = new ArrayList<>();
+		private List<Matrix3D> matrixList = new ArrayList<>();
+		private List<Matrix3D> explosionMatrixList = new ArrayList<>();
 
 		/**
 		 * Get part definitions in this assembly.
@@ -801,7 +779,7 @@ public class ZjfLoader
 		 */
 		public List<Part> getPartDefinitions()
 		{
-			return Collections.unmodifiableList( _partDefinitions );
+			return Collections.unmodifiableList( partDefinitions );
 		}
 
 		/**
@@ -812,7 +790,7 @@ public class ZjfLoader
 		 */
 		public List<Integer> getPartList()
 		{
-			return Collections.unmodifiableList( _partList );
+			return Collections.unmodifiableList( partList );
 		}
 
 		/**
@@ -823,7 +801,7 @@ public class ZjfLoader
 		 */
 		public List<Matrix3D> getMatrixList()
 		{
-			return Collections.unmodifiableList( _matrixList );
+			return Collections.unmodifiableList( matrixList );
 		}
 	}
 
@@ -831,19 +809,15 @@ public class ZjfLoader
 	{
 		private int alpha;
 		private Color4f color;
+		@Getter
 		private String name;
-		private List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
+		private List<Vector3D> vertexCoordinates = new ArrayList<>();
 		private String mid;
-		private List<Triangle> triangles = new ArrayList<Triangle>();
-		private List<Vector3D> normals = new ArrayList<Vector3D>();
+		private List<Triangle> triangles = new ArrayList<>();
+		private List<Vector3D> normals = new ArrayList<>();
 		private List<Integer> hardPoints;
 		private List<Integer> softPoints;
-		private List<Thread> threads = new ArrayList<Thread>();
-
-		public String getName()
-		{
-			return name;
-		}
+		private List<Thread> threads = new ArrayList<>();
 	}
 
 	private static class Triangle
@@ -853,14 +827,14 @@ public class ZjfLoader
 		int[] normalList;
 		Vector3D normal;
 
-		private Triangle( final Part part, final int v1, final int v2, final int v3, final Color4f col )
+		private Triangle( Part part, int v1, int v2, int v3, Color4f col )
 		{
 			vertices = new int[] { v1, v2, v3 };
 			color = col;
 
-			final Vector3D p1 = part.vertexCoordinates.get( v1 );
-			final Vector3D p2 = part.vertexCoordinates.get( v2 );
-			final Vector3D p3 = part.vertexCoordinates.get( v3 );
+			Vector3D p1 = part.vertexCoordinates.get( v1 );
+			Vector3D p2 = part.vertexCoordinates.get( v2 );
+			Vector3D p3 = part.vertexCoordinates.get( v3 );
 			normal = GeometryTools.getPlaneNormal( p1, p2, p3 );
 		}
 	}
@@ -868,12 +842,12 @@ public class ZjfLoader
 	public static class Thread
 	{
 		int type = -1;
-		Vector3D startPoint = null;
-		Vector3D endPoint = null;
+		@Nullable Vector3D startPoint = null;
+		@Nullable Vector3D endPoint = null;
 		double diameter = -1D;
-		List<Vector3D> helixPoints = null;
-		List<Vector3D> helixvectors = null;
-		Matrix3D helixMatrix = null;
+		@Nullable List<Vector3D> helixPoints = null;
+		@Nullable List<Vector3D> helixvectors = null;
+		@Nullable Matrix3D helixMatrix = null;
 
 		private Thread()
 		{
@@ -881,24 +855,24 @@ public class ZjfLoader
 
 		protected void calcHelix()
 		{
-			final double l = Vector3D.length( endPoint.x - startPoint.x, endPoint.y - startPoint.y, endPoint.z - startPoint.z );
-			final double r = ( type == 0 ) ? diameter / 1.9 : diameter / 2.1;
+			double l = Vector3D.length( endPoint.x - startPoint.x, endPoint.y - startPoint.y, endPoint.z - startPoint.z );
+			double r = ( type == 0 ) ? diameter / 1.9 : diameter / 2.1;
 
-			final int rotations = (int) ( ( l / r ) * 3.0 );
-			final int degrees = rotations * 360;
-			final double stepX = (float) ( l / (double) degrees );
+			int rotations = (int) ( ( l / r ) * 3.0 );
+			int degrees = rotations * 360;
+			double stepX = (float) ( l / (double) degrees );
 
-			helixPoints = new ArrayList<Vector3D>( 1 + degrees / 30 );
-			helixvectors = new ArrayList<Vector3D>( 1 + degrees / 30 );
+			helixPoints = new ArrayList<>( 1 + degrees / 30 );
+			helixvectors = new ArrayList<>( 1 + degrees / 30 );
 
 			double xpos = 0.0;
 
 			for ( int angle = 1 ; angle < degrees ; angle += 30 )
 			{
 				xpos += stepX;
-				final double x = ( l / (double) degrees ) * (double) ( degrees - angle );
-				final double y = r * Math.cos( Math.toRadians( angle ) );
-				final double z = r * Math.sin( Math.toRadians( angle ) );
+				double x = ( l / (double) degrees ) * (double) ( degrees - angle );
+				double y = r * Math.cos( Math.toRadians( angle ) );
+				double z = r * Math.sin( Math.toRadians( angle ) );
 
 				helixPoints.add( new Vector3D( x, y, z ) );
 				helixvectors.add( new Vector3D( xpos, 0.0, 0.0 ) );
@@ -909,18 +883,18 @@ public class ZjfLoader
 
 		void calcMatrix()
 		{
-			final Vector3D xVec = Vector3D.normalize( endPoint.x - startPoint.x, endPoint.y - startPoint.y, endPoint.z - startPoint.z );
+			Vector3D xVec = Vector3D.normalize( endPoint.x - startPoint.x, endPoint.y - startPoint.y, endPoint.z - startPoint.z );
 
-			final double absX = Math.abs( xVec.x );
-			final double absY = Math.abs( xVec.y );
-			final double absZ = Math.abs( xVec.z );
+			double absX = Math.abs( xVec.x );
+			double absY = Math.abs( xVec.y );
+			double absZ = Math.abs( xVec.z );
 
-			final Vector3D zVec = ( absX < absY ) ? ( absX < absZ ) ? Vector3D.cross( xVec, Vector3D.POSITIVE_X_AXIS )
+			Vector3D zVec = ( absX < absY ) ? ( absX < absZ ) ? Vector3D.cross( xVec, Vector3D.POSITIVE_X_AXIS )
 			                                                        : Vector3D.cross( Vector3D.POSITIVE_Z_AXIS, xVec )
 			                                      : ( absY < absZ ) ? Vector3D.cross( Vector3D.POSITIVE_Y_AXIS, xVec )
 			                                                        : Vector3D.cross( Vector3D.POSITIVE_Z_AXIS, xVec );
 
-			final Vector3D yVec = Vector3D.cross( xVec, zVec );
+			Vector3D yVec = Vector3D.cross( xVec, zVec );
 
 			helixMatrix = new Matrix3D( xVec.x, yVec.x, zVec.x, startPoint.x,
 			                            xVec.y, yVec.y, zVec.y, startPoint.y,

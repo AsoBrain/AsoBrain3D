@@ -20,6 +20,8 @@
  */
 package ab.j3d;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -34,12 +36,13 @@ public class IntArray
 	/**
 	 * The array used for storage.
 	 */
-	private int[] _data;
+	private int[] data;
 
 	/**
 	 * Number of elements in the array.
 	 */
-	private int _size;
+	@Getter
+	private int size;
 
 	/**
 	 * Constructs empty array with an initial capacity of ten.
@@ -54,7 +57,7 @@ public class IntArray
 	 *
 	 * @param   data    Static array to base this dynamic array on.
 	 */
-	public IntArray( final int[] data )
+	public IntArray( int[] data )
 	{
 		this( data, data.length );
 	}
@@ -66,7 +69,7 @@ public class IntArray
 	 * @param   data    Array used for storage.
 	 * @param   size    Number of elements in the array.
 	 */
-	public IntArray( final int[] data, final int size )
+	public IntArray( int @Nullable [] data, int size )
 	{
 		if ( data == null )
 		{
@@ -79,8 +82,8 @@ public class IntArray
 		}
 
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_data = data;
-		_size = size;
+		this.data = data;
+		this.size = size;
 	}
 
 	/**
@@ -88,7 +91,7 @@ public class IntArray
 	 *
 	 * @param   initialCapacity     Initial array capacity.
 	 */
-	public IntArray( final int initialCapacity )
+	public IntArray( int initialCapacity )
 	{
 		this( new int[ initialCapacity ], 0 );
 	}
@@ -98,17 +101,17 @@ public class IntArray
 	 *
 	 * @param   collection  Collection to copy elements from.
 	 */
-	public void add( final Collection<Integer> collection )
+	public void add( Collection<Integer> collection )
 	{
 		ensureRemainingCapacity( collection.size() );
 
-		final int[] data = _data;
-		int size = _size;
-		for ( final Integer element : collection )
+		int[] data = this.data;
+		int size = this.size;
+		for ( Integer element : collection )
 		{
 			data[ size++ ] = ( element != null ) ? element : 0;
 		}
-		_size = size;
+		this.size = size;
 	}
 
 	/**
@@ -116,10 +119,10 @@ public class IntArray
 	 *
 	 * @param   element     Element to add.
 	 */
-	public void add( final int element )
+	public void add( int element )
 	{
-		ensureCapacity( _size + 1 );
-		_data[ _size++ ] = element;
+		ensureCapacity( size + 1 );
+		data[ size++ ] = element;
 	}
 
 	/**
@@ -127,9 +130,9 @@ public class IntArray
 	 *
 	 * @param   array   Array to copy elements from.
 	 */
-	public void add( final int... array )
+	public void add( int... array )
 	{
-		insert( _size, array, 0, array.length );
+		insert( size, array, 0, array.length );
 	}
 
 	/**
@@ -137,9 +140,9 @@ public class IntArray
 	 *
 	 * @param   array   Array to copy elements from.
 	 */
-	public void add( final IntArray array )
+	public void add( IntArray array )
 	{
-		insert( _size, array.getData(), 0, array.size() );
+		insert( size, array.getData(), 0, array.size() );
 	}
 
 	/**
@@ -147,7 +150,7 @@ public class IntArray
 	 */
 	public void clear()
 	{
-		_size = 0;
+		size = 0;
 	}
 
 	/**
@@ -159,7 +162,7 @@ public class IntArray
 	 * @return  {@code true} if this array contains the given value;
 	 *          {@code false} if this array does not contain the given value.
 	 */
-	public boolean contains( final int element )
+	public boolean contains( int element )
 	{
 		return ( indexOf( element ) >= 0 );
 	}
@@ -170,13 +173,13 @@ public class IntArray
 	 *
 	 * @param minCapacity Desired minimum capacity.
 	 */
-	public void ensureCapacity( final int minCapacity )
+	public void ensureCapacity( int minCapacity )
 	{
-		final int[] data = _data;
-		final int curCapacity = data.length;
+		int[] data = this.data;
+		int curCapacity = data.length;
 		if ( minCapacity > curCapacity )
 		{
-			_data = Arrays.copyOf( data, Math.max( minCapacity, ( curCapacity * 3 ) / 2 + 1 ) );
+			this.data = Arrays.copyOf( data, Math.max( minCapacity, ( curCapacity * 3 ) / 2 + 1 ) );
 		}
 	}
 
@@ -186,9 +189,9 @@ public class IntArray
 	 *
 	 * @param   minCapacity     Desired minimum remaining capacity.
 	 */
-	public void ensureRemainingCapacity( final int minCapacity )
+	public void ensureRemainingCapacity( int minCapacity )
 	{
-		ensureCapacity( _size + minCapacity );
+		ensureCapacity( size + minCapacity );
 	}
 
 	/**
@@ -198,7 +201,7 @@ public class IntArray
 	 * @param minimumSize Minimum size of array.
 	 * @param initValue Value to use for any added elements.
 	 */
-	public void ensureSize( final int minimumSize, final int initValue )
+	public void ensureSize( int minimumSize, int initValue )
 	{
 		if ( minimumSize > size() )
 		{
@@ -216,15 +219,15 @@ public class IntArray
 	 * @param   toIndex     Index of the last element to fill (exclusive).
 	 * @param   value       Value to fill array with.
 	 */
-	public void fill( final int fromIndex, final int toIndex, final int value )
+	public void fill( int fromIndex, int toIndex, int value )
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( ( fromIndex < 0 ) || ( fromIndex > toIndex ) || ( toIndex > size ) )
 		{
 			throw new IndexOutOfBoundsException( "fromIndex: " + fromIndex + ", end: " + toIndex + ", size=" + size );
 		}
 
-		Arrays.fill( _data, fromIndex, toIndex, value );
+		Arrays.fill( data, fromIndex, toIndex, value );
 	}
 
 	/**
@@ -234,15 +237,15 @@ public class IntArray
 	 *
 	 * @return  Element.
 	 */
-	public int get( final int index )
+	public int get( int index )
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( index >= size )
 		{
 			throw new IndexOutOfBoundsException( "index: " + index + ", size=" + size );
 		}
 
-		return _data[ index ];
+		return data[ index ];
 	}
 
 	/**
@@ -255,7 +258,7 @@ public class IntArray
 	public int[] getData()
 	{
 		//noinspection ReturnOfCollectionOrArrayField
-		return _data;
+		return data;
 	}
 
 	/**
@@ -267,23 +270,13 @@ public class IntArray
 	 */
 	public int getLast()
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( size == 0 )
 		{
 			throw new NoSuchElementException( "size=0" );
 		}
 
-		return _data[ size -1 ];
-	}
-
-	/**
-	 * Get number of elements in this array.
-	 *
-	 * @return number of elements in this array.
-	 */
-	public int getSize()
-	{
-		return _size;
+		return data[ size -1 ];
 	}
 
 	/**
@@ -294,23 +287,20 @@ public class IntArray
 	 * @return  Index of first occurrence of the value in this array;
 	 *          -1 if no element with the requested value was found.
 	 */
-	public int indexOf( final int element )
+	public int indexOf( int element )
 	{
-		int result = -1;
-
-		final int size = _size;
-		final int[] data = _data;
+		int size = this.size;
+		int[] data = this.data;
 
 		for ( int i = 0; i < size; i++ )
 		{
 			if ( data[ i ] == element )
 			{
-				result = i;
-				break;
+				return i;
 			}
 		}
 
-		return result;
+		return -1;
 	}
 
 	/**
@@ -319,22 +309,22 @@ public class IntArray
 	 * @param   index       Index to insert element at.
 	 * @param   element     Element to insert.
 	 */
-	public void insert( final int index, final int element )
+	public void insert( int index, int element )
 	{
-		final int oldSize = _size;
+		int oldSize = size;
 		if ( index > oldSize )
 		{
 			throw new IndexOutOfBoundsException( "index: " + index + ", size=" + oldSize );
 		}
 
 		ensureRemainingCapacity( 1 );
-		final int[] data = _data;
+		int[] data = this.data;
 		if ( index < oldSize )
 		{
 			System.arraycopy( data, index, data, index + 1, oldSize - index );
 		}
 		data[ oldSize ] = element;
-		_size = oldSize + 1;
+		size = oldSize + 1;
 	}
 
 	/**
@@ -343,7 +333,7 @@ public class IntArray
 	 * @param   index   Index in this array to insert elements at.
 	 * @param   array   Array to copy elements from.
 	 */
-	public void insert( final int index, final int[] array )
+	public void insert( int index, int[] array )
 	{
 		insert( index, array, 0, array.length );
 	}
@@ -356,9 +346,9 @@ public class IntArray
 	 * @param   offset  Index of first element in array to copy.
 	 * @param   length  Number of elements to insert.
 	 */
-	public void insert( final int index, final int[] array, final int offset, final int length )
+	public void insert( int index, int[] array, int offset, int length )
 	{
-		final int oldSize = _size;
+		int oldSize = size;
 		if ( index > oldSize )
 		{
 			throw new IndexOutOfBoundsException( "index: " + index + ", size=" + oldSize );
@@ -368,13 +358,13 @@ public class IntArray
 		{
 			ensureRemainingCapacity( length );
 
-			final int[] data = _data;
+			int[] data = this.data;
 			if ( index < oldSize )
 			{
 				System.arraycopy( data, index, data, index + length, oldSize - index );
 			}
 			System.arraycopy( array, offset, data, index, length );
-			_size = oldSize + length;
+			size = oldSize + length;
 		}
 	}
 
@@ -384,7 +374,7 @@ public class IntArray
 	 * @param   index   Index in this array to insert elements at.
 	 * @param   array   Array to copy elements from.
 	 */
-	public void insert( final int index, final IntArray array )
+	public void insert( int index, IntArray array )
 	{
 		insert( index, array.getData(), 0, array.size() );
 	}
@@ -397,7 +387,7 @@ public class IntArray
 	 * @param   offset  Index of first element in array to copy.
 	 * @param   length  Number of elements to insert.
 	 */
-	public void insert( final int index, final IntArray array, final int offset, final int length )
+	public void insert( int index, IntArray array, int offset, int length )
 	{
 		insert( index, array.getData(), offset, length );
 	}
@@ -409,7 +399,7 @@ public class IntArray
 	 */
 	public boolean isEmpty()
 	{
-		return _size == 0;
+		return size == 0;
 	}
 
 	/**
@@ -419,18 +409,18 @@ public class IntArray
 	 *
 	 * @return  Element that was removed.
 	 */
-	public int remove( final int index )
+	public int remove( int index )
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( index >= size )
 		{
 			throw new IndexOutOfBoundsException( "index: " + index + ", size=" + size );
 		}
 
-		final int[] data = _data;
-		final int oldValue = data[ index ];
+		int[] data = this.data;
+		int oldValue = data[ index ];
 
-		final int numMoved = _size - index - 1;
+		int numMoved = this.size - index - 1;
 		if ( numMoved > 0 )
 		{
 			System.arraycopy( data, index + 1, data, index, numMoved );
@@ -446,22 +436,22 @@ public class IntArray
 	 * @param   start   Index of first element to remove (inclusive).
 	 * @param   end     Index of the last element to remove (exclusive).
 	 */
-	public void remove( final int start, final int end )
+	public void remove( int start, int end )
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( ( start < 0 ) || ( start > end ) || ( end > size ) )
 		{
 			throw new IndexOutOfBoundsException( "start: " + start + ", end: " + end + ", size=" + size );
 		}
 
-		final int numRemoved = end - start;
+		int numRemoved = end - start;
 		if ( numRemoved > 0 )
 		{
 			if( end < size )
 			{
-				System.arraycopy( _data, end, _data, start, size - end );
+				System.arraycopy( data, end, data, start, size - end );
 			}
-			_size = size - numRemoved;
+			this.size = size - numRemoved;
 		}
 	}
 
@@ -474,14 +464,14 @@ public class IntArray
 	 */
 	public int removeLast()
 	{
-		final int newSize = _size - 1;
+		int newSize = size - 1;
 		if ( newSize < 0 )
 		{
 			throw new NoSuchElementException( "size=0" );
 		}
 
-		_size = newSize;
-		return _data[ newSize ];
+		size = newSize;
+		return data[ newSize ];
 	}
 
 	/**
@@ -492,16 +482,16 @@ public class IntArray
 	 *
 	 * @return  Previous element at the index.
 	 */
-	public int set( final int index, final int element )
+	public int set( int index, int element )
 	{
-		final int size = _size;
+		int size = this.size;
 		if ( index >= size )
 		{
 			throw new IndexOutOfBoundsException( "index: " + index + ", size=" + size );
 		}
 
-		final int oldValue = _data[ index ];
-		_data[ index ] = element;
+		int oldValue = data[ index ];
+		data[ index ] = element;
 		return oldValue;
 	}
 
@@ -512,7 +502,7 @@ public class IntArray
 	 *
 	 * @param   data    Array used for storage.
 	 */
-	public void setData( final int[] data )
+	public void setData( int[] data )
 	{
 		setData( data, data.length );
 	}
@@ -524,7 +514,7 @@ public class IntArray
 	 * @param   data    Array used for storage.
 	 * @param   size    Number of elements in the array.
 	 */
-	public void setData( final int[] data, final int size )
+	public void setData( int @Nullable [] data, int size )
 	{
 		if ( data == null )
 		{
@@ -537,8 +527,8 @@ public class IntArray
 		}
 
 		//noinspection AssignmentToCollectionOrArrayFieldFromParameter
-		_data = data;
-		_size = size;
+		this.data = data;
+		this.size = size;
 	}
 
 	/**
@@ -549,15 +539,15 @@ public class IntArray
 	 * @param   size        New size of the array.
 	 * @param   initValue   Value to use for any added elements.
 	 */
-	public void setSize( final int size, final int initValue )
+	public void setSize( int size, int initValue )
 	{
-		final int oldSize = _size;
+		int oldSize = this.size;
 		if ( size > oldSize )
 		{
 			ensureCapacity( size );
-			Arrays.fill( _data, oldSize, _data.length, initValue );
+			Arrays.fill( data, oldSize, data.length, initValue );
 		}
-		_size = size;
+		this.size = size;
 	}
 
 	/**
@@ -567,7 +557,7 @@ public class IntArray
 	 */
 	public int size()
 	{
-		return _size;
+		return size;
 	}
 
 	/**
@@ -577,7 +567,7 @@ public class IntArray
 	 */
 	public int[] toArray()
 	{
-		return Arrays.copyOf( _data, _size );
+		return Arrays.copyOf( data, size );
 	}
 
 	/**
@@ -586,45 +576,38 @@ public class IntArray
 	 */
 	public void trimToSize()
 	{
-		final int[] data = _data;
-		final int size = _size;
+		int[] data = this.data;
+		int size = this.size;
 		if ( size < data.length )
 		{
-			_data = Arrays.copyOf( data, size );
+			this.data = Arrays.copyOf( data, size );
 		}
 	}
 
 	@Override
 	public String toString()
 	{
-		final String result;
-
-		final int size = _size;
+		int size = this.size;
 		if ( size == 0 )
 		{
-			result = "[]";
+			return "[]";
 		}
-		else
+		int[] data = this.data;
+
+		var sb = new StringBuilder();
+		sb.append( '[' );
+
+		for ( int i = 0; i < size; i++ )
 		{
-			final int[] data = _data;
-
-			final StringBuilder sb = new StringBuilder();
-			sb.append( '[' );
-
-			for ( int i = 0; i < size; i++ )
+			if ( i > 0 )
 			{
-				if ( i > 0 )
-				{
-					sb.append( ", " );
-				}
-
-				sb.append( data[ i ] );
+				sb.append( ", " );
 			}
 
-			sb.append( ']' );
-			result = sb.toString();
+			sb.append( data[ i ] );
 		}
 
-		return result;
+		sb.append( ']' );
+		return sb.toString();
 	}
 }

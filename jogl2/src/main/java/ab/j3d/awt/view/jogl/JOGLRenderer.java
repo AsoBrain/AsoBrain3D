@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 import java.util.logging.*;
@@ -31,7 +33,7 @@ import com.jogamp.opengl.*;
 import com.jogamp.opengl.fixedfunc.*;
 import com.jogamp.opengl.util.gl2.*;
 import com.jogamp.opengl.util.texture.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Renderer implemented using JOGL.
@@ -39,6 +41,7 @@ import org.jetbrains.annotations.*;
  * @author Peter S. Heijnen
  * @author G. Meinders
  */
+@Slf4j
 public class JOGLRenderer
 {
 	/**
@@ -74,80 +77,78 @@ public class JOGLRenderer
 	/**
 	 * OpenGL pipeline.
 	 */
-	private final GL _gl;
+	private final GL gl;
 
 	/**
 	 * Encapsulates complex and/or cacheable OpenGL state changes.
 	 */
-	private GLStateHelper _state;
+	private @Nullable GLStateHelper state;
 
-	/**
-	 * Texture cache.
-	 */
-	private final TextureCache _textureCache;
+	private final TextureCache textureCache;
 
 	/**
 	 * Scene to view transformation.
 	 */
-	private Matrix3D _sceneToView;
+	private Matrix3D sceneToView;
 
 	/**
 	 * View to scene transformation.
 	 */
-	private Matrix3D _viewToScene;
+	private Matrix3D viewToScene;
 
 	/**
 	 * Scene to view transformation, excluding any translation components. This
 	 * transformation is used for the sky box.
 	 */
-	private Matrix3D _sceneToViewRotation;
+	private Matrix3D sceneToViewRotation;
 
 	/**
 	 * View to scene transformation, excluding any translation components. This
 	 * transformation is used for environment mapping.
 	 */
-	private Matrix3D _viewToSceneRotation;
+	private Matrix3D viewToSceneRotation;
 
 	/**
 	 * Manages shader programs.
 	 */
-	private ShaderManager _shaderManager;
+	@Getter
+	private @Nullable ShaderManager shaderManager;
 
 	/**
 	 * Specifies which objects should be rendered during the current rendering pass
 	 * when performing multi-pass rendering.
 	 */
-	private MultiPassRenderMode _renderMode = MultiPassRenderMode.ALL;
+	private MultiPassRenderMode renderMode = MultiPassRenderMode.ALL;
 
 	/**
 	 * Rendering configuration to be used.
 	 */
-	private final JOGLConfiguration _configuration;
+	private final JOGLConfiguration configuration;
 
 	/**
 	 * Available rendering capabilities.
 	 */
-	private JOGLCapabilities _capabilities = null;
+	private @Nullable JOGLCapabilities capabilities = null;
 
 	/**
 	 * Size of the shadow map texture (both width and height), in pixels.
 	 */
-	private final int _shadowSize = 512;
+	private final int shadowSize = 512;
 
 	/**
 	 * Set to {@code true} while a shadow map is being rendered.
 	 */
-	private boolean _shadowPass;
+	private boolean shadowPass;
 
 	/**
 	 * Framebuffer for multi-pass rendering.
 	 */
-	private final ColorDepthFramebuffer _accumulationBuffer1 = new ColorDepthFramebuffer();
+	private final ColorDepthFramebuffer accumulationBuffer1 = new ColorDepthFramebuffer();
 
 	/**
 	 * Additional framebuffer for multi-pass rendering on MacOS.
 	 */
-	private final ColorDepthFramebuffer _accumulationBuffer2 = new ColorDepthFramebuffer();
+	private final ColorDepthFramebuffer accumulationBuffer2 = new ColorDepthFramebuffer();
 
 	/**
 	 * Whether color should be rendered for shadow maps, instead of only depth.
@@ -158,23 +159,23 @@ public class JOGLRenderer
 	/**
 	 * Shadow map instance, reused to render all shadow maps.
 	 */
-	private ShadowMap _shadowMap;
+	private @Nullable ShadowMap shadowMap;
 
 	/**
 	 * Indicates whether the first lighting pass is currently being rendered.
 	 * Always {@code true} when using single-pass lighting.
 	 */
-	private boolean _renderUnlit = false;
+	private boolean renderUnlit = false;
 
 	/**
 	 * Manages geometry for objects in the scene.
 	 */
-	private GeometryObjectManager _geometryObjectManager;
+	private @Nullable GeometryObjectManager geometryObjectManager;
 
 	/**
 	 * Projector to be used for view frustum culling.
 	 */
-	private View3D _view;
+	private View3D view;
 
 	/**
 	 * Specifies which objects should be rendered during the current rendering pass
@@ -202,18 +203,17 @@ public class JOGLRenderer
 	 * Flag used during multi-pass rendering to disable reflections in all but the
 	 * first rendering pass.
 	 */
-	private boolean _multiPassReflectionsDisabled;
+	private boolean multiPassReflectionsDisabled;
 
 	/**
 	 * Keeps track of various statistics about the rendering process.
 	 */
-	@Nullable
-	private RenderStatistics _statistics;
+	private @Nullable RenderStatistics statistics;
 
 	/**
 	 * Environment map for {@link #renderEnvironment()}.
 	 */
-	private CubeMap _environmentMap = null;
+	private @Nullable CubeMap environmentMap = null;
 
 	/**
 	 * Construct new JOGL renderer.
@@ -224,34 +224,34 @@ public class JOGLRenderer
 	 * @param textureCache  Map containing {@link Texture}s used in the scene.
 	 * @param view          View to be rendered.
 	 */
-	public JOGLRenderer( final GL gl, final JOGLConfiguration configuration, final TextureCache textureCache, final View3D view )
+	public JOGLRenderer( GL gl, JOGLConfiguration configuration, TextureCache textureCache, @Nullable View3D view )
 	{
-		_gl = gl;
-		_state = null;
+		this.gl = gl;
+		state = null;
 
-		_textureCache = textureCache;
-		_configuration = configuration;
-		_view = view;
+		this.textureCache = textureCache;
+		this.configuration = configuration;
+		this.view = view;
 
-		_shaderManager = null;
+		shaderManager = null;
 
-		_sceneToView = Matrix3D.IDENTITY;
-		_viewToScene = Matrix3D.IDENTITY;
-		_sceneToViewRotation = Matrix3D.IDENTITY;
-		_viewToSceneRotation = Matrix3D.IDENTITY;
+		sceneToView = Matrix3D.IDENTITY;
+		viewToScene = Matrix3D.IDENTITY;
+		sceneToViewRotation = Matrix3D.IDENTITY;
+		viewToSceneRotation = Matrix3D.IDENTITY;
 
-		_shadowMap = null;
-		_shadowPass = false;
+		shadowMap = null;
+		shadowPass = false;
 
-		_statistics = null;
+		statistics = null;
 
-		final GeometryObjectFactory geometryObjectFactory = new GeometryObjectFactory();
+		var geometryObjectFactory = new GeometryObjectFactory();
 		if ( !configuration.isVertexBufferObjectsEnabled() )
 		{
 			geometryObjectFactory.setImplementation( GeometryObjectFactory.Implementation.IMMEDIATE_MODE );
 		}
 
-		_geometryObjectManager = new GeometryObjectManager( geometryObjectFactory );
+		geometryObjectManager = new GeometryObjectManager( geometryObjectFactory );
 	}
 
 	/**
@@ -261,7 +261,7 @@ public class JOGLRenderer
 	 *
 	 * @return Create helper.
 	 */
-	private static GLStateHelper createGLStateHelper( final GL gl )
+	private static GLStateHelper createGLStateHelper( GL gl )
 	{
 		return new CachingGLStateHelper( gl );
 	}
@@ -271,9 +271,8 @@ public class JOGLRenderer
 	 */
 	public void init()
 	{
-		final GL gl = _gl;
-		final GLStateHelper state = createGLStateHelper( gl );
-		_state = state;
+		GLStateHelper state = createGLStateHelper( gl );
+		this.state = state;
 
 		/* Enable depth buffering. */
 		state.setEnabled( GL.GL_DEPTH_TEST, true );
@@ -288,14 +287,13 @@ public class JOGLRenderer
 		/* Normalize lighting normals after scaling */
 		state.setEnabled( GLLightingFunc.GL_NORMALIZE, true );
 
-		_textureCache.init();
+		textureCache.init();
 
-		final JOGLConfiguration configuration = _configuration;
-		final JOGLCapabilities capabilities = new JOGLCapabilities( GLContext.getCurrent() );
+		var capabilities = new JOGLCapabilities( GLContext.getCurrent() );
 		capabilities.logSummary( LOG, Level.FINE );
-		_capabilities = capabilities;
+		this.capabilities = capabilities;
 
-		final ShaderManager shaderManager;
+		ShaderManager shaderManager;
 		{
 			ShaderImplementation shaderImplementation = null;
 
@@ -323,19 +321,19 @@ public class JOGLRenderer
 			}
 			catch ( IOException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to initialize shaders", e );
 				shaderManager.disableShaders();
 			}
 			catch ( GLException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to initialize shaders", e );
 				shaderManager.disableShaders();
 			}
 		}
 
-		_shaderManager = shaderManager;
+		this.shaderManager = shaderManager;
 
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		/* Set Light Model to two sided lighting. */
 		gl2.glLightModeli( GL2.GL_LIGHT_MODEL_TWO_SIDE, GL.GL_TRUE );
@@ -349,21 +347,11 @@ public class JOGLRenderer
 			gl2.glLightModeli( GL2.GL_LIGHT_MODEL_COLOR_CONTROL, GL2.GL_SEPARATE_SPECULAR_COLOR );
 		}
 
-		final ShadowMap shadowMap = _shadowMap;
+		ShadowMap shadowMap = this.shadowMap;
 		if ( shadowMap != null )
 		{
 			shadowMap.init( gl );
 		}
-	}
-
-	/**
-	 * Returns the shader manager.
-	 *
-	 * @return Shader manager.
-	 */
-	public ShaderManager getShaderManager()
-	{
-		return _shaderManager;
 	}
 
 	/**
@@ -372,14 +360,13 @@ public class JOGLRenderer
 	 *
 	 * @return Rendering statistics.
 	 */
-	@Nullable
-	public RenderStatistics getStatistics()
+	public @Nullable RenderStatistics getStatistics()
 	{
-		RenderStatistics result = _statistics;
+		RenderStatistics result = statistics;
 		if ( result == null )
 		{
 			result = new RenderStatistics();
-			_statistics = result;
+			statistics = result;
 		}
 
 		return result;
@@ -393,10 +380,10 @@ public class JOGLRenderer
 	 */
 	private boolean isReflectionsEnabled()
 	{
-		return !_multiPassReflectionsDisabled &&
-		       _configuration.isReflectionMapsEnabled() &&
-		       _capabilities.isCubeMapSupported() &&
-		       _capabilities.getMaxTextureUnits() >= 3;
+		return !multiPassReflectionsDisabled &&
+		       configuration.isReflectionMapsEnabled() &&
+		       capabilities.isCubeMapSupported() &&
+		       capabilities.getMaxTextureUnits() >= 3;
 	}
 
 	/**
@@ -406,10 +393,10 @@ public class JOGLRenderer
 	 */
 	private boolean isMultiPassLightingEnabled()
 	{
-		return _shaderManager.isShaderSupportAvailable() &&
-		       _configuration.isShadowEnabled() &&
-		       _capabilities.isNonPowerOfTwoSupported() &&
-		       _capabilities.isTextureRectangleSupported();
+		return shaderManager.isShaderSupportAvailable() &&
+		       configuration.isShadowEnabled() &&
+		       capabilities.isNonPowerOfTwoSupported() &&
+		       capabilities.isTextureRectangleSupported();
 	}
 
 	/**
@@ -419,7 +406,7 @@ public class JOGLRenderer
 	 *
 	 * @return {@code true} if there is at least one shadow casting light.
 	 */
-	public static boolean isAnyLightCastingShadows( final Scene scene )
+	public static boolean isAnyLightCastingShadows( Scene scene )
 	{
 		return !scene.walk( SHADOW_CASTING_LIGHT_VISITOR );
 	}
@@ -431,10 +418,10 @@ public class JOGLRenderer
 	private static final Node3DVisitor SHADOW_CASTING_LIGHT_VISITOR = new Node3DVisitor()
 	{
 		@Override
-		public boolean visitNode( @NotNull final Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
-			final Node3D node = path.getNode();
-			return !( ( node instanceof Light3D ) && ( (Light3D)node ).isCastingShadows() );
+			Node3D node = path.getNode();
+			return !( ( node instanceof Light3D ld ) && ld.isCastingShadows() );
 		}
 	};
 
@@ -445,15 +432,15 @@ public class JOGLRenderer
 	 *
 	 * @param sceneToView Scene to view transformation.
 	 */
-	public void setSceneToViewTransform( final Matrix3D sceneToView )
+	public void setSceneToViewTransform( Matrix3D sceneToView )
 	{
-		final Matrix3D viewToScene = sceneToView.inverse();
+		Matrix3D viewToScene = sceneToView.inverse();
 
-		_sceneToView = sceneToView;
-		_viewToScene = viewToScene;
+		this.sceneToView = sceneToView;
+		this.viewToScene = viewToScene;
 
-		_sceneToViewRotation = sceneToView.setTranslation( 0.0, 0.0, 0.0 );
-		_viewToSceneRotation = viewToScene.setTranslation( 0.0, 0.0, 0.0 );
+		sceneToViewRotation = sceneToView.setTranslation( 0.0, 0.0, 0.0 );
+		viewToSceneRotation = viewToScene.setTranslation( 0.0, 0.0, 0.0 );
 	}
 
 	/**
@@ -461,25 +448,25 @@ public class JOGLRenderer
 	 */
 	public void dispose()
 	{
-		if ( _shaderManager != null )
+		if ( shaderManager != null )
 		{
-			_shaderManager.dispose();
-			_shaderManager = null;
+			shaderManager.dispose();
+			shaderManager = null;
 		}
 
-		if (_geometryObjectManager != null )
+		if (geometryObjectManager != null )
 		{
-			_geometryObjectManager.dispose();
-			_geometryObjectManager = null;
+			geometryObjectManager.dispose();
+			geometryObjectManager = null;
 		}
 
-		_accumulationBuffer1.delete();
-		_accumulationBuffer2.delete();
+		accumulationBuffer1.delete();
+		accumulationBuffer2.delete();
 
-		if ( _shadowMap != null )
+		if ( shadowMap != null )
 		{
-			_shadowMap.delete();
-			_shadowMap = null;
+			shadowMap.delete();
+			shadowMap = null;
 		}
 	}
 
@@ -492,16 +479,16 @@ public class JOGLRenderer
 	 * @param background   Background to be rendered.
 	 * @param grid         Grid to be rendered (when enabled).
 	 */
-	public void renderScene( final Scene scene, final Collection<RenderStyleFilter> styleFilters, final RenderStyle sceneStyle, final Background background, final Grid grid )
+	public void renderScene( Scene scene, Collection<RenderStyleFilter> styleFilters, RenderStyle sceneStyle, Background background, Grid grid )
 	{
-		final RenderStatistics statistics = _statistics;
+		RenderStatistics statistics = this.statistics;
 
-		_state = createGLStateHelper( _gl );
+		state = createGLStateHelper( gl );
 
-		final boolean hasLights = !scene.walk( new Node3DVisitor()
+		boolean hasLights = !scene.walk( new Node3DVisitor()
 		{
 			@Override
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
 				return !( path.getNode() instanceof Light3D );
 			}
@@ -521,7 +508,7 @@ public class JOGLRenderer
 			statistics.frameRendered();
 		}
 
-		_geometryObjectManager.frameRendered();
+		geometryObjectManager.frameRendered();
 	}
 
 	/**
@@ -533,18 +520,17 @@ public class JOGLRenderer
 	 * @param background   Background to be rendered.
 	 * @param grid         Grid to be rendered (when enabled).
 	 */
-	private void renderSceneMultiPass( final Scene scene, final Collection<RenderStyleFilter> styleFilters, final RenderStyle sceneStyle, final Background background, final Grid grid )
+	private void renderSceneMultiPass( Scene scene, Collection<RenderStyleFilter> styleFilters, RenderStyle sceneStyle, Background background, Grid grid )
 	{
-		final GL gl = _gl;
-		final GLStateHelper state = _state;
+		GLStateHelper state = this.state;
 
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		/*
 		 * Set texture matrices to identity matrix (this should already be the
 		 * case by default, but some OpenGL drivers seem to think otherwise).
 		 */
-		final ShaderManager shaderManager = _shaderManager;
+		ShaderManager shaderManager = this.shaderManager;
 		if ( shaderManager.isShaderSupportAvailable() || isReflectionsEnabled() )
 		{
 			gl2.glMatrixMode( GL.GL_TEXTURE );
@@ -559,18 +545,16 @@ public class JOGLRenderer
 		/*
 		 * Create or update accumulation texture.
 		 */
-		final int[] viewport = new int[ 4 ];
+		int[] viewport = new int[ 4 ];
 		gl.glGetIntegerv( GL.GL_VIEWPORT, viewport, 0 );
-		final int width = viewport[ 2 ];
-		final int height = viewport[ 3 ];
+		int width = viewport[ 2 ];
+		int height = viewport[ 3 ];
 
-		final ColorDepthFramebuffer accumulationBuffer1 = _accumulationBuffer1;
 		accumulationBuffer1.update( width, height );
 
 		// MacOS compatibility: render using two FBOs instead of the default back buffer and one FBO.
 		Framebuffer.unbind();
-		final boolean framebufferCompatibility = JOGLTools.getInteger( gl, GL.GL_FRAMEBUFFER_BINDING ) != 0;
-		final ColorDepthFramebuffer accumulationBuffer2 = _accumulationBuffer2;
+		boolean framebufferCompatibility = JOGLTools.getInteger( gl, GL.GL_FRAMEBUFFER_BINDING ) != 0;
 		if ( framebufferCompatibility )
 		{
 			accumulationBuffer2.update( width, height );
@@ -579,9 +563,9 @@ public class JOGLRenderer
 		/*
 		 * Render scene per light.
 		 */
-		final Node3DCollector lightCollector = new Node3DCollector( Light3D.class );
+		var lightCollector = new Node3DCollector( Light3D.class );
 		scene.walk( lightCollector );
-		final List<Node3DPath> lightPaths = lightCollector.getCollectedNodes();
+		List<Node3DPath> lightPaths = lightCollector.getCollectedNodes();
 		if ( lightPaths.isEmpty() )
 		{
 			throw new IllegalStateException( "Can't render multi-pass: there are no lights." );
@@ -591,15 +575,15 @@ public class JOGLRenderer
 
 		for ( int i = 0; i < lightPaths.size(); i++ )
 		{
-			final boolean firstPass = i == 0;
-			final boolean lastPass = i == lightPaths.size() - 1;
+			boolean firstPass = i == 0;
+			boolean lastPass = i == lightPaths.size() - 1;
 
-			_renderUnlit = firstPass;
+			renderUnlit = firstPass;
 
-			final Node3DPath path = lightPaths.get( i );
-			final Light3D light = (Light3D)path.getNode();
-			final Matrix3D lightTransform = path.getTransform();
-			final boolean castingShadows = shaderManager.isShaderSupportAvailable() && _configuration.isShadowEnabled() && light.isCastingShadows();
+			Node3DPath path = lightPaths.get( i );
+			Light3D light = (Light3D)path.getNode();
+			Matrix3D lightTransform = path.getTransform();
+			boolean castingShadows = shaderManager.isShaderSupportAvailable() && configuration.isShadowEnabled() && light.isCastingShadows();
 
 			/*
 			 * Shadow mapping pass (optional).
@@ -607,21 +591,21 @@ public class JOGLRenderer
 			ShadowMap shadowMap = null;
 			if ( castingShadows )
 			{
-				shadowMap = _shadowMap;
+				shadowMap = this.shadowMap;
 				if ( shadowMap == null )
 				{
-					shadowMap = new ShadowMap( _shadowSize, DEBUG_RENDER_SHADOW_MAP );
+					shadowMap = new ShadowMap( shadowSize, DEBUG_RENDER_SHADOW_MAP );
 					shadowMap.init( gl );
-					_shadowMap = shadowMap;
+					this.shadowMap = shadowMap;
 				}
 
 				shadowMap.setLight( light, lightTransform );
 				shadowMap.begin( gl, scene );
 
 				// Render to depth texture.
-				_shadowPass = true;
+				shadowPass = true;
 				renderContentNodes( scene.getContentNodes(), styleFilters, sceneStyle );
-				_shadowPass = false;
+				shadowPass = false;
 
 				shadowMap.end( gl );
 			}
@@ -653,7 +637,7 @@ public class JOGLRenderer
 				gl.glBindTexture( GL.GL_TEXTURE_2D, shadowMap.getDepthTexture() );
 				gl2.glMatrixMode( GL.GL_TEXTURE );
 				shadowMap.loadProjectionMatrix( gl );
-				JOGLTools.glMultMatrixd( gl, _viewToScene );
+				JOGLTools.glMultMatrixd( gl, viewToScene );
 				gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 				gl.glActiveTexture( GL.GL_TEXTURE0 );
 			}
@@ -671,7 +655,7 @@ public class JOGLRenderer
 			}
 			else
 			{
-				_multiPassReflectionsDisabled = true;
+				multiPassReflectionsDisabled = true;
 				gl.glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
 				gl.glClearDepth( 1.0 );
 				gl.glClear( GL.GL_DEPTH_BUFFER_BIT | GL.GL_COLOR_BUFFER_BIT );
@@ -683,7 +667,7 @@ public class JOGLRenderer
 			 */
 			gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 			gl2.glLoadIdentity();
-			JOGLTools.glMultMatrixd( gl, _sceneToView );
+			JOGLTools.glMultMatrixd( gl, sceneToView );
 
 			/*
 			 * Render scene content with only the current light enabled.
@@ -697,7 +681,7 @@ public class JOGLRenderer
 			 */
 			if ( !firstPass )
 			{
-				final TextureObject previousPass = framebufferCompatibility ? ( ( i - 1 ) % 2 == 0 ? accumulationBuffer1.getColorTexture() : accumulationBuffer2.getColorTexture() ) : accumulationBuffer1.getColorTexture();
+				TextureObject previousPass = framebufferCompatibility ? ( ( i - 1 ) % 2 == 0 ? accumulationBuffer1.getColorTexture() : accumulationBuffer2.getColorTexture() ) : accumulationBuffer1.getColorTexture();
 				if ( previousPass != null )
 				{
 					state.setEnabled( GLLightingFunc.GL_LIGHTING, false );
@@ -737,21 +721,21 @@ public class JOGLRenderer
 
 			if ( !framebufferCompatibility )
 			{
-				_accumulationBuffer1.getColorTexture().bind();
+				accumulationBuffer1.getColorTexture().bind();
 				gl.glCopyTexSubImage2D( GL.GL_TEXTURE_2D, 0, 0, 0, 0, 0, width, height );
 			}
 
-			final boolean debugAccumulationBuffers = false;
+			boolean debugAccumulationBuffers = false;
 			if ( debugAccumulationBuffers && lastPass )
 			{
 				Framebuffer.unbind();
 				state.setEnabled( GLLightingFunc.GL_LIGHTING, false );
-				final TextureObject colorTexture1 = _accumulationBuffer1.getColorTexture();
+				TextureObject colorTexture1 = accumulationBuffer1.getColorTexture();
 				if ( colorTexture1 != null )
 				{
 					JOGLTools.renderToScreen( gl, colorTexture1.getTexture(), -0.9f, 0.1f, -0.1f, 0.9f );
 				}
-				final TextureObject colorTexture2 = _accumulationBuffer2.getColorTexture();
+				TextureObject colorTexture2 = accumulationBuffer2.getColorTexture();
 				if ( colorTexture2 != null )
 				{
 					JOGLTools.renderToScreen( gl, colorTexture2.getTexture(), 0.1f, 0.1f, 0.9f, 0.9f );
@@ -760,7 +744,7 @@ public class JOGLRenderer
 			}
 		}
 
-		_multiPassReflectionsDisabled = false;
+		multiPassReflectionsDisabled = false;
 	}
 
 	/**
@@ -772,17 +756,16 @@ public class JOGLRenderer
 	 * @param background   Background to be rendered.
 	 * @param grid         Grid to be rendered (when enabled).
 	 */
-	private void renderSceneSinglePass( final Scene scene, final Collection<RenderStyleFilter> styleFilters, final RenderStyle sceneStyle, final Background background, final Grid grid )
+	private void renderSceneSinglePass( Scene scene, Collection<RenderStyleFilter> styleFilters, RenderStyle sceneStyle, Background background, Grid grid )
 	{
 		// TODO: Support single-pass shadow mapping.
 
-		final ShaderManager shaderManager = _shaderManager;
+		ShaderManager shaderManager = this.shaderManager;
 		shaderManager.setShadowsEnabled( false );
 		shaderManager.setMultiPassLightingEnabled( false );
 
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
-		_renderUnlit = true;
+		GL2 gl2 = gl.getGL2();
+		renderUnlit = true;
 
 		/*
 		 * Set texture matrices to identity matrix (this should already be the
@@ -802,7 +785,7 @@ public class JOGLRenderer
 		/*
 		 * Render background.
 		 */
-		final GLStateHelper state = _state;
+		GLStateHelper state = this.state;
 		state.setEnabled( GLLightingFunc.GL_LIGHTING, false );
 		renderBackground( background );
 		gl2.glLightModelfv( GL2ES1.GL_LIGHT_MODEL_AMBIENT, new float[] { scene.getAmbientRed(), scene.getAmbientGreen(), scene.getAmbientBlue(), 1.0f }, 0 );
@@ -816,32 +799,25 @@ public class JOGLRenderer
 			/**
 			 * Current light number(0=first).
 			 */
-			int _lightNumber = 0;
+			int lightNumber = 0;
 
 			/**
 			 * Maximum supported number of lights (typically 8).
 			 */
-			final int _maxlights = getMaxLights();
+			final int maxlights = getMaxLights();
 
 			@Override
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
-				final boolean result;
-
-				final Node3D node = path.getNode();
-				if ( node instanceof Light3D )
+				Node3D node = path.getNode();
+				if ( node instanceof Light3D light3D )
 				{
-					int lightNumber = _lightNumber;
-					renderLight( GLLightingFunc.GL_LIGHT0 + lightNumber, (Light3D)node, path.getTransform() );
-					_lightNumber = ++lightNumber;
-					result = ( lightNumber < _maxlights );
+					int lightNumber = this.lightNumber;
+					renderLight( GLLightingFunc.GL_LIGHT0 + lightNumber, light3D, path.getTransform() );
+					this.lightNumber = ++lightNumber;
+					return ( lightNumber < maxlights );
 				}
-				else
-				{
-					result = true;
-				}
-
-				return result;
+				return true;
 			}
 		} );
 
@@ -850,7 +826,7 @@ public class JOGLRenderer
 		 */
 		gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 		gl2.glLoadIdentity();
-		JOGLTools.glMultMatrixd( gl, _sceneToView );
+		JOGLTools.glMultMatrixd( gl, sceneToView );
 		renderContentNodes( scene.getContentNodes(), styleFilters, sceneStyle );
 
 		/*
@@ -868,25 +844,24 @@ public class JOGLRenderer
 	 *
 	 * @param background Background to be rendered.
 	 */
-	private void renderBackground( final Background background )
+	private void renderBackground( Background background )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
-		final GLStateHelper state = _state;
+		GL2 gl2 = gl.getGL2();
+		GLStateHelper state = this.state;
 
 		/* Clear depth and color buffer. */
-		final Color4 backgroundColor = background.getColor();
+		Color4 backgroundColor = background.getColor();
 		gl.glClearColor( backgroundColor.getRedFloat(), backgroundColor.getGreenFloat(), backgroundColor.getBlueFloat(), backgroundColor.getAlphaFloat() );
 		gl.glClearDepth( 1.0 );
 		gl.glClear( GL.GL_DEPTH_BUFFER_BIT | GL.GL_COLOR_BUFFER_BIT );
 
-		final List<Color4> gradient = background.getGradient();
+		List<Color4> gradient = background.getGradient();
 		if ( !gradient.isEmpty() )
 		{
-			final Color4 color0 = gradient.get( 0 % gradient.size() );
-			final Color4 color1 = gradient.get( 1 % gradient.size() );
-			final Color4 color2 = gradient.get( 2 % gradient.size() );
-			final Color4 color3 = gradient.get( 3 % gradient.size() );
+			Color4 color0 = gradient.get( 0 % gradient.size() );
+			Color4 color1 = gradient.get( 1 % gradient.size() );
+			Color4 color2 = gradient.get( 2 % gradient.size() );
+			Color4 color3 = gradient.get( 3 % gradient.size() );
 
 			state.setEnabled( GL.GL_CULL_FACE, false );
 			state.setEnabled( GL.GL_DEPTH_TEST, false );
@@ -991,28 +966,27 @@ public class JOGLRenderer
 	 */
 	private void renderEnvironment()
 	{
-		CubeMap environmentMap = _environmentMap;
+		CubeMap environmentMap = this.environmentMap;
 		if ( environmentMap == null )
 		{
 			environmentMap = new CubeMap( "maps/reflect-sky-bw" );
-			_environmentMap = environmentMap;
+			this.environmentMap = environmentMap;
 		}
 
-		final Texture cubeMapTexture = _textureCache.getCubeMap( environmentMap );
+		Texture cubeMapTexture = textureCache.getCubeMap( environmentMap );
 		if ( cubeMapTexture != null )
 		{
-			final GL gl = _gl;
-			final GLStateHelper state = _state;
+			GLStateHelper state = this.state;
 
 			state.setEnabled( GL.GL_DEPTH_TEST, false );
 			state.setEnabled( GL.GL_CULL_FACE, false );
 
-			final GL2 gl2 = gl.getGL2();
+			GL2 gl2 = gl.getGL2();
 
 			gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 			gl2.glPushMatrix();
 			gl2.glLoadIdentity();
-			JOGLTools.glMultMatrixd( gl, _sceneToViewRotation );
+			JOGLTools.glMultMatrixd( gl, sceneToViewRotation );
 
 			cubeMapTexture.bind( gl );
 			cubeMapTexture.enable( gl );
@@ -1027,7 +1001,7 @@ public class JOGLRenderer
 			state.setEnabled( GL2.GL_TEXTURE_GEN_T, true );
 			state.setEnabled( GL2.GL_TEXTURE_GEN_R, true );
 
-			final GLUT glut = new GLUT();
+			var glut = new GLUT();
 			state.setColor( 1.0f, 1.0f, 1.0f, 1.0f );
 			glut.glutSolidCube( 1000.0f );
 
@@ -1051,32 +1025,30 @@ public class JOGLRenderer
 	 * @param styleFilters Render style filters to be applied.
 	 * @param sceneStyle   Base render style for the entire scene.
 	 */
-	private void renderContentNodes( final List<ContentNode> nodes, final Collection<RenderStyleFilter> styleFilters, final RenderStyle sceneStyle )
+	private void renderContentNodes( List<ContentNode> nodes, Collection<RenderStyleFilter> styleFilters, RenderStyle sceneStyle )
 	{
-		final GL gl = _gl;
+		state.setEnabled( GL.GL_CULL_FACE, true );
 
-		_state.setEnabled( GL.GL_CULL_FACE, true );
-
-		if ( _shadowPass )
+		if ( shadowPass )
 		{
 			gl.glCullFace( GL.GL_FRONT );
 
-			_renderMode = MultiPassRenderMode.ALL;
+			renderMode = MultiPassRenderMode.ALL;
 			renderObjects( nodes, styleFilters, sceneStyle );
 		}
 		else
 		{
 			gl.glCullFace( GL.GL_BACK );
 
-			_shaderManager.enable();
+			shaderManager.enable();
 
-			_renderMode = MultiPassRenderMode.OPAQUE_ONLY;
+			renderMode = MultiPassRenderMode.OPAQUE_ONLY;
 			renderObjects( nodes, styleFilters, sceneStyle );
 
-			_renderMode = MultiPassRenderMode.TRANSPARENT_ONLY;
+			renderMode = MultiPassRenderMode.TRANSPARENT_ONLY;
 			renderObjects( nodes, styleFilters, sceneStyle );
 
-			_shaderManager.disable();
+			shaderManager.disable();
 		}
 	}
 
@@ -1087,59 +1059,55 @@ public class JOGLRenderer
 	 * @param styleFilters Style filters to apply.
 	 * @param sceneStyle   Render style to use as base for scene.
 	 */
-	private void renderObjects( final List<ContentNode> nodes, final Collection<RenderStyleFilter> styleFilters, final RenderStyle sceneStyle )
+	private void renderObjects( List<ContentNode> nodes, Collection<RenderStyleFilter> styleFilters, RenderStyle sceneStyle )
 	{
-		final boolean shadowPass = _shadowPass;
+		boolean shadowPass = this.shadowPass;
 
-		final Map<StyledObject3D, List<Node3DPath>> objectPathsByGroup = new LinkedHashMap<StyledObject3D, List<Node3DPath>>();
-		final Map<JOGLNode3D, List<Node3DPath>> renderNodes = new LinkedHashMap<JOGLNode3D, List<Node3DPath>>();
+		Map<StyledObject3D, List<Node3DPath>> objectPathsByGroup = new LinkedHashMap<>();
+		Map<JOGLNode3D, List<Node3DPath>> renderNodes = new LinkedHashMap<>();
 
-		for ( final ContentNode node : nodes )
+		for ( ContentNode node : nodes )
 		{
 			if ( shadowPass && !node.isCastingShadows() )
 			{
 				continue;
 			}
 
-			final RenderStyle nodeStyle = sceneStyle.applyFilters( styleFilters, node );
+			RenderStyle nodeStyle = sceneStyle.applyFilters( styleFilters, node );
 
-			final Node3DTreeWalker treeWalker = new LevelOfDetailTreeWalker();
+			Node3DTreeWalker treeWalker = new LevelOfDetailTreeWalker();
 			treeWalker.walkNode( new Node3DVisitor()
 			{
 				@Override
-				public boolean visitNode( @NotNull final Node3DPath path )
+				public boolean visitNode( Node3DPath path )
 				{
-					final Node3D node = path.getNode();
-					if ( node instanceof Object3D )
+					Node3D node = path.getNode();
+					if ( node instanceof Object3D object )
 					{
-						final Object3D object = (Object3D)node;
-
-						final View3D view = _view;
-						final boolean visibleByCamera = view.isVisible( path.getTransform(), object );
+						View3D view = JOGLRenderer.this.view;
+						boolean visibleByCamera = view.isVisible( path.getTransform(), object );
 
 						if ( shadowPass || visibleByCamera )
 						{
-							final RenderStyle objectStyle = nodeStyle.applyFilters( styleFilters, path );
-							final StyledObject3D key = new StyledObject3D( object, objectStyle );
+							RenderStyle objectStyle = nodeStyle.applyFilters( styleFilters, path );
+							var key = new StyledObject3D( object, objectStyle );
 
 							List<Node3DPath> paths = objectPathsByGroup.get( key );
 							if ( paths == null )
 							{
-								paths = new ArrayList<Node3DPath>();
+								paths = new ArrayList<>();
 								objectPathsByGroup.put( key, paths );
 							}
 
 							paths.add( path );
 						}
 					}
-					else if ( node instanceof JOGLNode3D )
+					else if ( node instanceof JOGLNode3D renderNode )
 					{
-						final JOGLNode3D renderNode = (JOGLNode3D)node;
-
 						List<Node3DPath> paths = renderNodes.get( renderNode );
 						if ( paths == null )
 						{
-							paths = new ArrayList<Node3DPath>();
+							paths = new ArrayList<>();
 							renderNodes.put( renderNode, paths );
 						}
 
@@ -1150,25 +1118,24 @@ public class JOGLRenderer
 			}, node.getTransform(), node.getNode3D() );
 		}
 
-		for ( final Map.Entry<StyledObject3D, List<Node3DPath>> objectGroupEntry : objectPathsByGroup.entrySet() )
+		for ( Map.Entry<StyledObject3D, List<Node3DPath>> objectGroupEntry : objectPathsByGroup.entrySet() )
 		{
-			final StyledObject3D objectGroup = objectGroupEntry.getKey();
-			final List<Node3DPath> paths = objectGroupEntry.getValue();
+			StyledObject3D objectGroup = objectGroupEntry.getKey();
+			List<Node3DPath> paths = objectGroupEntry.getValue();
 			renderObject( objectGroup.getObject(), paths, objectGroup.getRenderStyle() );
 		}
 
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
-		final GLStateHelper state = _state;
-		final ShaderManager shaderManager = _shaderManager;
+		GL2 gl2 = gl.getGL2();
+		GLStateHelper state = this.state;
+		ShaderManager shaderManager = this.shaderManager;
 
-		for ( final Map.Entry<JOGLNode3D, List<Node3DPath>> entry : renderNodes.entrySet() )
+		for ( Map.Entry<JOGLNode3D, List<Node3DPath>> entry : renderNodes.entrySet() )
 		{
-			final JOGLNode3D node = entry.getKey();
-			final List<Node3DPath> paths = entry.getValue();
-			for ( final Node3DPath path : paths )
+			JOGLNode3D node = entry.getKey();
+			List<Node3DPath> paths = entry.getValue();
+			for ( Node3DPath path : paths )
 			{
-				final Matrix3D object2world = path.getTransform();
+				Matrix3D object2world = path.getTransform();
 				gl2.glPushMatrix();
 				JOGLTools.glMultMatrixd( gl, object2world );
 				node.render( gl, state, shaderManager );
@@ -1185,7 +1152,7 @@ public class JOGLRenderer
 	 */
 	private int getMaxLights()
 	{
-		return JOGLTools.getInteger( _gl, GL2ES1.GL_MAX_LIGHTS );
+		return JOGLTools.getInteger( gl, GL2ES1.GL_MAX_LIGHTS );
 	}
 
 	/**
@@ -1193,23 +1160,22 @@ public class JOGLRenderer
 	 *
 	 * @param texture Texture to be rendered.
 	 */
-	private void renderToViewport( final Texture texture )
+	private void renderToViewport( Texture texture )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		texture.enable( gl );
 		texture.bind( gl );
 		toViewportSpace();
 
-		final TextureCoords textureCoords = texture.getImageTexCoords();
+		TextureCoords textureCoords = texture.getImageTexCoords();
 
-		final float left = textureCoords.left();
-		final float bottom = textureCoords.bottom();
-		final float right = textureCoords.right();
-		final float top = textureCoords.top();
+		float left = textureCoords.left();
+		float bottom = textureCoords.bottom();
+		float right = textureCoords.right();
+		float top = textureCoords.top();
 
-		_state.setColor( 1.0f, 1.0f, 1.0f, 1.0f );
+		state.setColor( 1.0f, 1.0f, 1.0f, 1.0f );
 		gl2.glBegin( GL2.GL_QUADS );
 		gl2.glMultiTexCoord2f( TEXTURE_UNIT_COLOR, left, bottom );
 		gl2.glVertex2d( -1.0, -1.0 );
@@ -1232,8 +1198,7 @@ public class JOGLRenderer
 	 */
 	private void toViewportSpace()
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 		gl2.glPushMatrix();
 		gl2.glLoadIdentity();
@@ -1248,8 +1213,7 @@ public class JOGLRenderer
 	 */
 	private void fromViewportSpace()
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 		gl2.glPopMatrix();
 		gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
@@ -1266,10 +1230,9 @@ public class JOGLRenderer
 	 *                 the screen, <code>1.0</code> for the right.
 	 * @param blend    Whether the texture should be alpha-blended.
 	 */
-	private void displayTextures( final Texture[] textures, final double x, final boolean blend )
+	private void displayTextures( Texture[] textures, double x, boolean blend )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		/*
 		 * Render one of the buffers to a small rectangle on screen.
@@ -1291,23 +1254,23 @@ public class JOGLRenderer
 
 		for ( int i = 0; i < textures.length; i++ )
 		{
-			final Texture texture = textures[ i ];
+			Texture texture = textures[ i ];
 
 			gl.glActiveTexture( TEXTURE_UNIT_COLOR );
 			texture.enable( gl );
 			texture.bind( gl );
 
-			final double minX = x * 0.75 - 0.2;
-			final double maxX = minX + 0.4;
-			final double minY = -0.95 + 0.5 * (double)i;
-			final double maxY = minY + 0.4;
+			double minX = x * 0.75 - 0.2;
+			double maxX = minX + 0.4;
+			double minY = -0.95 + 0.5 * (double)i;
+			double maxY = minY + 0.4;
 
-			final TextureCoords textureCoords = texture.getImageTexCoords();
+			TextureCoords textureCoords = texture.getImageTexCoords();
 
-			final float left = textureCoords.left();
-			final float bottom = textureCoords.bottom();
-			final float right = textureCoords.right();
-			final float top = textureCoords.top();
+			float left = textureCoords.left();
+			float bottom = textureCoords.bottom();
+			float right = textureCoords.right();
+			float top = textureCoords.top();
 
 			gl2.glColor4f( 1.0f, 1.0f, 1.0f, 1.0f );
 			gl2.glBegin( GL2.GL_QUADS );
@@ -1333,19 +1296,17 @@ public class JOGLRenderer
 	 * @param light       Light to be rendered.
 	 * @param light2world Light to world transformation.
 	 */
-	private void renderLight( final int lightNumber, final Light3D light, final Matrix3D light2world )
+	private void renderLight( int lightNumber, Light3D light, Matrix3D light2world )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 
 		gl2.glLightfv( lightNumber, GLLightingFunc.GL_AMBIENT, new float[] { 0.0f, 0.0f, 0.0f, 1.0f }, 0 );
 		gl2.glLightfv( lightNumber, GLLightingFunc.GL_DIFFUSE, new float[] { light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue(), 1.0f }, 0 );
 		gl2.glLightfv( lightNumber, GLLightingFunc.GL_SPECULAR, new float[] { light.getSpecularRed(), light.getSpecularGreen(), light.getSpecularBlue(), 1.0f }, 0 );
 
-		if ( light instanceof DirectionalLight3D )
+		if ( light instanceof DirectionalLight3D directional )
 		{
-			final DirectionalLight3D directional = (DirectionalLight3D)light;
-			final Vector3D direction = light2world.rotate( directional.getDirection() );
+			Vector3D direction = light2world.rotate( directional.getDirection() );
 			gl2.glLightfv( lightNumber, GLLightingFunc.GL_POSITION, new float[] { -(float)direction.x, -(float)direction.y, -(float)direction.z, 0.0f }, 0 );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_CONSTANT_ATTENUATION, 1.0f );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_LINEAR_ATTENUATION, 0.0f );
@@ -1359,10 +1320,9 @@ public class JOGLRenderer
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_QUADRATIC_ATTENUATION, light.getQuadraticAttenuation() );
 		}
 
-		if ( light instanceof SpotLight3D )
+		if ( light instanceof SpotLight3D spot )
 		{
-			final SpotLight3D spot = (SpotLight3D)light;
-			final Vector3D direction = light2world.rotate( spot.getDirection() );
+			Vector3D direction = light2world.rotate( spot.getDirection() );
 			gl2.glLightfv( lightNumber, GLLightingFunc.GL_SPOT_DIRECTION, new float[] { (float)direction.x, (float)direction.y, (float)direction.z }, 0 );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_SPOT_CUTOFF, spot.getSpreadAngle() );
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_SPOT_EXPONENT, spot.getConcentration() );
@@ -1373,7 +1333,7 @@ public class JOGLRenderer
 			gl2.glLightf( lightNumber, GLLightingFunc.GL_SPOT_EXPONENT, 0.0f );
 		}
 
-		_state.setEnabled( lightNumber, true );
+		state.setEnabled( lightNumber, true );
 	}
 
 	/**
@@ -1383,16 +1343,16 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style applied to the object.
 	 */
-	private void renderObject( final Object3D object, final List<Node3DPath> paths, final RenderStyle objectStyle )
+	private void renderObject( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
-		final boolean anyMaterialEnabled = objectStyle.isMaterialEnabled();
-		final boolean anyFillEnabled = objectStyle.isFillEnabled() && ( objectStyle.getFillColor() != null );
-		final boolean anyStrokeEnabled = objectStyle.isStrokeEnabled() && ( objectStyle.getStrokeColor() != null );
-		final boolean anyVertexEnabled = objectStyle.isVertexEnabled() && ( objectStyle.getVertexColor() != null );
+		boolean anyMaterialEnabled = objectStyle.isMaterialEnabled();
+		boolean anyFillEnabled = objectStyle.isFillEnabled() && ( objectStyle.getFillColor() != null );
+		boolean anyStrokeEnabled = objectStyle.isStrokeEnabled() && ( objectStyle.getStrokeColor() != null );
+		boolean anyVertexEnabled = objectStyle.isVertexEnabled() && ( objectStyle.getVertexColor() != null );
 
 		if ( anyMaterialEnabled || anyFillEnabled || anyStrokeEnabled || anyVertexEnabled )
 		{
-			final RenderStatistics statistics = _statistics;
+			RenderStatistics statistics = this.statistics;
 			if ( statistics != null )
 			{
 				statistics.objectRendered( object, paths.size() );
@@ -1407,7 +1367,7 @@ public class JOGLRenderer
 				renderObjectFilled( object, paths, objectStyle );
 			}
 
-			if ( !_shadowPass )
+			if ( !shadowPass )
 			{
 				if ( anyStrokeEnabled )
 				{
@@ -1429,30 +1389,28 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectMaterial( @NotNull final Object3D object, @NotNull final List<Node3DPath> paths, @NotNull final RenderStyle objectStyle )
+	private void renderObjectMaterial( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			final Appearance appearance = faceGroup.getAppearance();
+			Appearance appearance = faceGroup.getAppearance();
 
 			if ( appearance != null )
 			{
-				final GL gl = _gl;
-				final GL2 gl2 = gl.getGL2();
-				final MultiPassRenderMode renderMode = _renderMode;
+				GL2 gl2 = gl.getGL2();
+				MultiPassRenderMode renderMode = this.renderMode;
 
 				/*
 				 * Get textures.
 				 */
-				final TextureCache textureCache = _textureCache;
 
-				final float extraAlpha = objectStyle.getExtraAlpha();
-				final Color4 diffuseColor = appearance.getDiffuseColor();
-				final float combinedAlpha = diffuseColor.getAlphaFloat() * extraAlpha;
-				final boolean isTransparent = ( combinedAlpha < 0.99f ) || textureCache.hasAlpha( appearance.getColorMap() );
-				final boolean blend = ( renderMode != MultiPassRenderMode.OPAQUE_ONLY ) && isTransparent;
+				float extraAlpha = objectStyle.getExtraAlpha();
+				Color4 diffuseColor = appearance.getDiffuseColor();
+				float combinedAlpha = diffuseColor.getAlphaFloat() * extraAlpha;
+				boolean isTransparent = ( combinedAlpha < 0.99f ) || textureCache.hasAlpha( appearance.getColorMap() );
+				boolean blend = ( renderMode != MultiPassRenderMode.OPAQUE_ONLY ) && isTransparent;
 
-				if ( _shadowPass && ( diffuseColor.getAlphaFloat() < 0.50f ) )
+				if ( shadowPass && ( diffuseColor.getAlphaFloat() < 0.50f ) )
 				{
 					continue;
 				}
@@ -1460,17 +1418,17 @@ public class JOGLRenderer
 				if ( ( ( renderMode != MultiPassRenderMode.OPAQUE_ONLY ) || !isTransparent ) &&
 				     ( ( renderMode != MultiPassRenderMode.TRANSPARENT_ONLY ) || isTransparent ) )
 				{
-					final boolean hasLighting = objectStyle.isMaterialLightingEnabled();
+					boolean hasLighting = objectStyle.isMaterialLightingEnabled();
 
-					final ShaderManager shaderManager = _shaderManager;
+					ShaderManager shaderManager = this.shaderManager;
 
-					final Texture colorMap = textureCache.getColorMapTexture( appearance );
-					final Texture bumpMap = shaderManager.isShaderSupportAvailable() && hasLighting ? textureCache.getBumpMapTexture( appearance ) : null;
+					Texture colorMap = textureCache.getColorMapTexture( appearance );
+					Texture bumpMap = shaderManager.isShaderSupportAvailable() && hasLighting ? textureCache.getBumpMapTexture( appearance ) : null;
 
 					/*
 					 * Set render/material properties.
 					 */
-					final GLStateHelper state = _state;
+					GLStateHelper state = this.state;
 					if ( blend )
 					{
 						if ( combinedAlpha < 0.25f )
@@ -1495,10 +1453,10 @@ public class JOGLRenderer
 						gl.glActiveTexture( TEXTURE_UNIT_COLOR );
 					}
 
-					final boolean reflectionsEnabled = isReflectionsEnabled();
+					boolean reflectionsEnabled = isReflectionsEnabled();
 
-					final CubeMap reflectionMap = appearance.getReflectionMap();
-					final Texture reflectionTexture = reflectionsEnabled && ( reflectionMap != null ) ? textureCache.getCubeMap( reflectionMap ) : null;
+					CubeMap reflectionMap = appearance.getReflectionMap();
+					Texture reflectionTexture = reflectionsEnabled && ( reflectionMap != null ) ? textureCache.getCubeMap( reflectionMap ) : null;
 					if ( reflectionTexture != null )
 					{
 						gl.glActiveTexture( TEXTURE_UNIT_ENVIRONMENT );
@@ -1511,7 +1469,7 @@ public class JOGLRenderer
 							 * Interpolate with previous texture stage.
 							 */
 							gl2.glTexEnvi( GL2ES1.GL_TEXTURE_ENV, GL2ES1.GL_TEXTURE_ENV_MODE, GL2ES1.GL_COMBINE );
-							final float reflectivity = ( appearance.getReflectionMin() + appearance.getReflectionMax() ) / 2.0f;
+							float reflectivity = ( appearance.getReflectionMin() + appearance.getReflectionMax() ) / 2.0f;
 							gl2.glTexEnvfv( GL2ES1.GL_TEXTURE_ENV, GL2ES1.GL_TEXTURE_ENV_COLOR, new float[] { 0.0f, 0.0f, 0.0f, reflectivity }, 0 );
 
 							gl2.glTexEnvi( GL2ES1.GL_TEXTURE_ENV, GL2ES1.GL_COMBINE_RGB, GL2ES1.GL_INTERPOLATE );
@@ -1540,7 +1498,7 @@ public class JOGLRenderer
 						 */
 						gl2.glMatrixMode( GL.GL_TEXTURE );
 						gl2.glPushMatrix();
-						JOGLTools.glMultMatrixd( gl, _viewToSceneRotation.rotateX( Math.PI / -2 ) );
+						JOGLTools.glMultMatrixd( gl, viewToSceneRotation.rotateX( Math.PI / -2 ) );
 						gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 
 						gl.glActiveTexture( TEXTURE_UNIT_COLOR );
@@ -1557,9 +1515,9 @@ public class JOGLRenderer
 
 					shaderManager.setLightingEnabled( true );
 					shaderManager.setTextureEnabled( colorMap != null );
-					final Color4 reflectionColor = appearance.getReflectionColor();
-					final float reflectionMin = ( reflectionTexture == null ) ? 0.0f : appearance.getReflectionMin();
-					final float reflectionMax = ( reflectionTexture == null ) ? 0.0f : appearance.getReflectionMax();
+					Color4 reflectionColor = appearance.getReflectionColor();
+					float reflectionMin = ( reflectionTexture == null ) ? 0.0f : appearance.getReflectionMin();
+					float reflectionMax = ( reflectionTexture == null ) ? 0.0f : appearance.getReflectionMax();
 					shaderManager.setReflectivity( reflectionMin, reflectionMax, reflectionColor.getRedFloat(), reflectionColor.getGreenFloat(), reflectionColor.getBlueFloat() );
 
 					/*
@@ -1567,10 +1525,10 @@ public class JOGLRenderer
 					 */
 					state.setEnabled( GL.GL_CULL_FACE, objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided() );
 
-					final GeometryObject geometryObject = _geometryObjectManager.getGeometryObject( faceGroup, GeometryType.FACES );
-					for ( final Node3DPath path : paths )
+					GeometryObject geometryObject = geometryObjectManager.getGeometryObject( faceGroup, GeometryType.FACES );
+					for ( Node3DPath path : paths )
 					{
-						final Matrix3D object2world = path.getTransform();
+						Matrix3D object2world = path.getTransform();
 						gl2.glPushMatrix();
 						JOGLTools.glMultMatrixd( gl, object2world );
 						geometryObject.draw();
@@ -1645,20 +1603,18 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectFilled( @NotNull final Object3D object, @NotNull final List<Node3DPath> paths, @NotNull final RenderStyle objectStyle )
+	private void renderObjectFilled( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
-		final MultiPassRenderMode renderMode = _renderMode;
+		MultiPassRenderMode renderMode = this.renderMode;
 
-		final GL gl = _gl;
+		Color4 color = objectStyle.getFillColor();
+		float alpha = color.getAlphaFloat() * objectStyle.getExtraAlpha();
+		boolean blend = ( renderMode != MultiPassRenderMode.OPAQUE_ONLY ) && ( alpha < 1.0f );
+		boolean hasLighting = objectStyle.isFillLightingEnabled();
 
-		final Color4 color = objectStyle.getFillColor();
-		final float alpha = color.getAlphaFloat() * objectStyle.getExtraAlpha();
-		final boolean blend = ( renderMode != MultiPassRenderMode.OPAQUE_ONLY ) && ( alpha < 1.0f );
-		final boolean hasLighting = objectStyle.isFillLightingEnabled();
-
-		if ( ( alpha >= 0.50f ) || !_shadowPass )
+		if ( ( alpha >= 0.50f ) || !shadowPass )
 		{
-			if ( !hasLighting && !_renderUnlit )
+			if ( !hasLighting && !renderUnlit )
 			{
 				gl.glColorMask( false, false, false, false );
 			}
@@ -1669,7 +1625,7 @@ public class JOGLRenderer
 				/*
 				 * Set render/material properties.
 				 */
-				final GLStateHelper state = _state;
+				GLStateHelper state = this.state;
 				if ( blend )
 				{
 					if ( alpha < 0.25 )
@@ -1683,7 +1639,7 @@ public class JOGLRenderer
 				state.setEnabled( GLLightingFunc.GL_LIGHTING, hasLighting );
 
 				state.setColor( color.getRedFloat(), color.getGreenFloat(), color.getBlueFloat(), alpha );
-				final ShaderManager shaderManager = _shaderManager;
+				ShaderManager shaderManager = this.shaderManager;
 				shaderManager.setLightingEnabled( hasLighting );
 				shaderManager.setTextureEnabled( false );
 				shaderManager.setReflectivity( 0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
@@ -1691,15 +1647,15 @@ public class JOGLRenderer
 				/*
 				 * Render faces.
 				 */
-				final GL2 gl2 = gl.getGL2();
-				for ( final FaceGroup faceGroup : object.getFaceGroups() )
+				GL2 gl2 = gl.getGL2();
+				for ( FaceGroup faceGroup : object.getFaceGroups() )
 				{
 					state.setEnabled( GL.GL_CULL_FACE, objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided() );
 
-					final GeometryObject geometryObject = _geometryObjectManager.getGeometryObject( faceGroup, GeometryType.FACES );
-					for ( final Node3DPath path : paths )
+					GeometryObject geometryObject = geometryObjectManager.getGeometryObject( faceGroup, GeometryType.FACES );
+					for ( Node3DPath path : paths )
 					{
-						final Matrix3D object2world = path.getTransform();
+						Matrix3D object2world = path.getTransform();
 						gl2.glPushMatrix();
 						JOGLTools.glMultMatrixd( gl, object2world );
 						geometryObject.draw();
@@ -1716,7 +1672,7 @@ public class JOGLRenderer
 				}
 			}
 
-			if ( !hasLighting && !_renderUnlit )
+			if ( !hasLighting && !renderUnlit )
 			{
 				gl.glColorMask( true, true, true, true );
 			}
@@ -1730,42 +1686,40 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectStroked( final Object3D object, @NotNull final List<Node3DPath> paths, @NotNull final RenderStyle objectStyle )
+	private void renderObjectStroked( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
-		final GL gl = _gl;
+		Color4 color = objectStyle.getStrokeColor();
+		float width = objectStyle.getStrokeWidth();
+		boolean hasLighting = objectStyle.isStrokeLightingEnabled();
 
-		final Color4 color = objectStyle.getStrokeColor();
-		final float width = objectStyle.getStrokeWidth();
-		final boolean hasLighting = objectStyle.isStrokeLightingEnabled();
-
-		final boolean depthOnly = !hasLighting && !_renderUnlit;
+		boolean depthOnly = !hasLighting && !renderUnlit;
 		if ( depthOnly )
 		{
 			gl.glColorMask( false, false, false, false );
 		}
 
-		final GLStateHelper state = _state;
+		GLStateHelper state = this.state;
 		state.setEnabled( GL.GL_BLEND, false );
 		state.setEnabled( GLLightingFunc.GL_LIGHTING, hasLighting );
 		state.setColor( color );
 
 		gl.glLineWidth( width );
 
-		final ShaderManager shaderManager = _shaderManager;
+		ShaderManager shaderManager = this.shaderManager;
 		shaderManager.setLightingEnabled( hasLighting );
 		shaderManager.setTextureEnabled( false );
 		shaderManager.setReflectivity( 0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
 
-		final GL2 gl2 = gl.getGL2();
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		GL2 gl2 = gl.getGL2();
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
 			// FIXME: Backface culling doesn't work on lines. Do it ourselves? (Shader?)
-			final boolean backfaceCulling = objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided();
+			boolean backfaceCulling = objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided();
 
-			final GeometryObject geometryObject = _geometryObjectManager.getGeometryObject( faceGroup, GeometryType.OUTLINES );
-			for ( final Node3DPath path : paths )
+			GeometryObject geometryObject = geometryObjectManager.getGeometryObject( faceGroup, GeometryType.OUTLINES );
+			for ( Node3DPath path : paths )
 			{
-				final Matrix3D object2world = path.getTransform();
+				Matrix3D object2world = path.getTransform();
 				gl2.glPushMatrix();
 				JOGLTools.glMultMatrixd( gl, object2world );
 				geometryObject.draw();
@@ -1786,38 +1740,36 @@ public class JOGLRenderer
 	 * @param paths       Node paths to the object.
 	 * @param objectStyle Render style to be applied.
 	 */
-	private void renderObjectVertices( @NotNull final Object3D object, @NotNull final List<Node3DPath> paths, @NotNull final RenderStyle objectStyle )
+	private void renderObjectVertices( Object3D object, List<Node3DPath> paths, RenderStyle objectStyle )
 	{
-		final GL gl = _gl;
+		boolean hasLighting = objectStyle.isVertexLightingEnabled();
 
-		final boolean hasLighting = objectStyle.isVertexLightingEnabled();
-
-		final boolean depthOnly = !hasLighting && !_renderUnlit;
+		boolean depthOnly = !hasLighting && !renderUnlit;
 		if ( depthOnly )
 		{
 			gl.glColorMask( false, false, false, false );
 		}
 
-		final GLStateHelper state = _state;
+		GLStateHelper state = this.state;
 		state.setEnabled( GL.GL_BLEND, false );
 		state.setEnabled( GLLightingFunc.GL_LIGHTING, hasLighting );
 		state.setColor( objectStyle.getVertexColor() );
 
-		final ShaderManager shaderManager = _shaderManager;
+		ShaderManager shaderManager = this.shaderManager;
 		shaderManager.setLightingEnabled( hasLighting );
 		shaderManager.setTextureEnabled( false );
 		shaderManager.setReflectivity( 0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
 
-		final GL2 gl2 = gl.getGL2();
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		GL2 gl2 = gl.getGL2();
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
 			// FIXME: Backface culling doesn't work on vertices. Do it ourselves? (Shader?)
-			final boolean backfaceCulling = objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided();
+			boolean backfaceCulling = objectStyle.isBackfaceCullingEnabled() && !faceGroup.isTwoSided();
 
-			final GeometryObject geometryObject = _geometryObjectManager.getGeometryObject( faceGroup, GeometryType.OUTLINES );
-			for ( final Node3DPath path : paths )
+			GeometryObject geometryObject = geometryObjectManager.getGeometryObject( faceGroup, GeometryType.OUTLINES );
+			for ( Node3DPath path : paths )
 			{
-				final Matrix3D object2world = path.getTransform();
+				Matrix3D object2world = path.getTransform();
 				gl2.glPushMatrix();
 				JOGLTools.glMultMatrixd( gl, object2world );
 				geometryObject.draw();
@@ -1836,30 +1788,29 @@ public class JOGLRenderer
 	 *
 	 * @param faces Faces to be rendered.
 	 */
-	private void renderFaceNormals( @NotNull final Collection<Face3D> faces )
+	private void renderFaceNormals( Collection<Face3D> faces )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glBegin( GL.GL_LINES );
 
-		for ( final Face3D face : faces )
+		for ( Face3D face : faces )
 		{
-			final Vector3D normal = face.getNormal();
+			Vector3D normal = face.getNormal();
 
 			double x = 0.0;
 			double y = 0.0;
 			double z = 0.0;
 
-			final double scale = 10.0;
+			double scale = 10.0;
 			for ( int i = 0; i < face.getVertexCount(); i++ )
 			{
-				final Vector3D point = face.getVertex( i ).point;
+				Vector3D point = face.getVertex( i ).point;
 
 				x += point.x;
 				y += point.y;
 				z += point.z;
 
-				final Vector3D vertexNormal = face.getVertexNormal( i );
+				Vector3D vertexNormal = face.getVertexNormal( i );
 				gl2.glVertex3d( point.x, point.y, point.z );
 				gl2.glVertex3d( point.x + scale * vertexNormal.x, point.y + scale * vertexNormal.y, point.z + scale * vertexNormal.z );
 			}
@@ -1884,11 +1835,10 @@ public class JOGLRenderer
 	 *
 	 * @param grid Grid to be rendered.
 	 */
-	private void renderGrid( @NotNull final Grid grid )
+	private void renderGrid( Grid grid )
 	{
-		final GL gl = _gl;
-		final GL2 gl2 = gl.getGL2();
-		final GLStateHelper state = _state;
+		GL2 gl2 = gl.getGL2();
+		GLStateHelper state = this.state;
 
 		gl2.glPushMatrix();
 		JOGLTools.glMultMatrixd( gl, grid.getGrid2wcs() );
@@ -1898,19 +1848,19 @@ public class JOGLRenderer
 		state.setEnabled( GL.GL_LINE_SMOOTH, true );
 		state.setEnabled( GLLightingFunc.GL_LIGHTING, false );
 
-		final int minCellX = grid.getMinimumX();
-		final int maxCellX = grid.getMaximumX();
-		final int minCellY = grid.getMinimumY();
-		final int maxCellY = grid.getMaximumY();
+		int minCellX = grid.getMinimumX();
+		int maxCellX = grid.getMaximumX();
+		int minCellY = grid.getMinimumY();
+		int maxCellY = grid.getMaximumY();
 
-		final int cellSize = grid.getCellSize();
-		final int minX = minCellX * cellSize;
-		final int maxX = maxCellX * cellSize;
-		final int minY = minCellY * cellSize;
-		final int maxY = maxCellY * cellSize;
+		int cellSize = grid.getCellSize();
+		int minX = minCellX * cellSize;
+		int maxX = maxCellX * cellSize;
+		int minY = minCellY * cellSize;
+		int maxY = maxCellY * cellSize;
 
-		final boolean highlightAxes = grid.isHighlightAxes();
-		final int highlightInterval = grid.getHighlightInterval();
+		boolean highlightAxes = grid.isHighlightAxes();
+		int highlightInterval = grid.getHighlightInterval();
 
 		gl.glLineWidth( 1.0f );
 		state.setColor( 0.75f, 0.75f, 0.75f, 1.0f );
@@ -1938,13 +1888,13 @@ public class JOGLRenderer
 
 		if ( highlightInterval > 1 )
 		{
-			final int highlightMinX = minCellX - minCellX % highlightInterval;
-			final int highLightMaxX = maxCellX - maxCellX % highlightInterval;
-			final int highlightMinY = minCellX - minCellX % highlightInterval;
-			final int highLightMaxY = maxCellX - maxCellX % highlightInterval;
+			int highlightMinX = minCellX - minCellX % highlightInterval;
+			int highLightMaxX = maxCellX - maxCellX % highlightInterval;
+			int highlightMinY = minCellX - minCellX % highlightInterval;
+			int highLightMaxY = maxCellX - maxCellX % highlightInterval;
 
-			final boolean hasHighlightX = ( highLightMaxX >= highlightMinX ) && ( !highlightAxes || ( highlightMinX < 0 ) || ( highLightMaxX > 0 ) );
-			final boolean hasHighlightY = ( highLightMaxY >= highlightMinY ) && ( !highlightAxes || ( highlightMinY < 0 ) || ( highLightMaxY > 0 ) );
+			boolean hasHighlightX = ( highLightMaxX >= highlightMinX ) && ( !highlightAxes || ( highlightMinX < 0 ) || ( highLightMaxX > 0 ) );
+			boolean hasHighlightY = ( highLightMaxY >= highlightMinY ) && ( !highlightAxes || ( highlightMinY < 0 ) || ( highLightMaxY > 0 ) );
 
 			if ( hasHighlightX || hasHighlightY )
 			{
@@ -1976,8 +1926,8 @@ public class JOGLRenderer
 
 		if ( highlightAxes )
 		{
-			final boolean hasXaxis = ( minCellY <= 0 ) && ( maxCellY >= 0 );
-			final boolean hasYaxis = ( minCellX <= 0 ) && ( maxCellX >= 0 );
+			boolean hasXaxis = ( minCellY <= 0 ) && ( maxCellY >= 0 );
+			boolean hasYaxis = ( minCellX <= 0 ) && ( maxCellX >= 0 );
 
 			if ( ( hasXaxis || hasYaxis ) )
 			{
@@ -2013,51 +1963,51 @@ public class JOGLRenderer
 		/**
 		 * Number of primitives rendered so far during the current frame.
 		 */
-		private int _primitiveCounter;
+		private int primitiveCounter;
 
 		/**
 		 * Number of primitives rendered during the last frame.
 		 */
-		private int _primitiveCount;
+		@Getter
+		private int primitiveCount;
 
 		/**
 		 * Number of objects rendered so far during the current frame.
 		 */
-		private int _objectCounter;
+		private int objectCounter;
 
 		/**
 		 * Number of objects rendered during the last frame.
 		 */
-		private int _objectCount;
+		@Getter
+		private int objectCount;
 
 		/**
 		 * Set of unique objects rendered so far during the current frame.
 		 */
-		private final Set<Object> _uniqueObjects;
+		private final Set<Object> uniqueObjects;
 
 		/**
 		 * Number of unique objects rendered during the last frame.
 		 */
-		private int _uniqueObjectCount;
+		@Getter
+		private int uniqueObjectCount;
 
 		/**
 		 * Determines the rendering framerate.
 		 */
-		private final FrameCounter _frameCounter;
+		private final FrameCounter frameCounter;
 
-		/**
-		 * Constructs a new instance.
-		 */
 		private RenderStatistics()
 		{
-			_primitiveCounter = 0;
-			_primitiveCount = 0;
-			_objectCounter = 0;
-			_objectCount = 0;
-			_uniqueObjects = new HashSet<Object>();
-			_uniqueObjectCount = 0;
+			primitiveCounter = 0;
+			primitiveCount = 0;
+			objectCounter = 0;
+			objectCount = 0;
+			uniqueObjects = new HashSet<>();
+			uniqueObjectCount = 0;
 
-			final FrameCounter frameCounter = new FrameCounter();
+			var frameCounter = new FrameCounter();
 //			frameCounter.addChangeListener( new ChangeListener()
 //			{
 //				@Override
@@ -2066,40 +2016,7 @@ public class JOGLRenderer
 //					System.out.println( frameCounter.get() + " fps" );
 //				}
 //			} );
-			_frameCounter = frameCounter;
-		}
-
-		/**
-		 * Returns the number of primitives rendered during the last frame.
-		 *
-		 * @return Number of primitives.
-		 */
-		public int getPrimitiveCount()
-		{
-			return _primitiveCount;
-		}
-
-		/**
-		 * Returns the number of unique objects rendered during the last frame. Unique
-		 * is defined here as not equal to any of the other objects, based on {@link
-		 * Object#equals(Object)}.
-		 *
-		 * @return Number of unique objects.
-		 */
-		public int getUniqueObjectCount()
-		{
-			return _uniqueObjectCount;
-		}
-
-		/**
-		 * Returns the number of objects rendered during the last frame. This includes
-		 * objects that are equal and objects being rendered multiple times.
-		 *
-		 * @return Number of objects.
-		 */
-		public int getObjectCount()
-		{
-			return _objectCount;
+			this.frameCounter = frameCounter;
 		}
 
 		/**
@@ -2108,16 +2025,15 @@ public class JOGLRenderer
 		 */
 		private void frameRendered()
 		{
-			_primitiveCount = _primitiveCounter;
-			_primitiveCounter = 0;
+			primitiveCount = primitiveCounter;
+			primitiveCounter = 0;
 
-			_objectCount = _objectCounter;
-			_objectCounter = 0;
+			objectCount = objectCounter;
+			objectCounter = 0;
 
-			_uniqueObjectCount = _uniqueObjects.size();
-			_uniqueObjects.clear();
+			uniqueObjectCount = uniqueObjects.size();
+			uniqueObjects.clear();
 
-			final FrameCounter frameCounter = _frameCounter;
 			frameCounter.increment();
 			frameCounter.get();
 		}
@@ -2129,10 +2045,10 @@ public class JOGLRenderer
 		 * @param object Object that was rendered.
 		 * @param count  Number of times the object was rendered.
 		 */
-		private void objectRendered( final Object object, final int count )
+		private void objectRendered( Object object, int count )
 		{
-			_uniqueObjects.add( object );
-			_objectCounter += count;
+			uniqueObjects.add( object );
+			objectCounter += count;
 		}
 
 		/**
@@ -2141,7 +2057,7 @@ public class JOGLRenderer
 		 */
 		private void primitiveRendered()
 		{
-			_primitiveCounter++;
+			primitiveCounter++;
 		}
 
 		/**
@@ -2151,7 +2067,7 @@ public class JOGLRenderer
 		 */
 		public int getFPS()
 		{
-			return _frameCounter.get();
+			return frameCounter.get();
 		}
 	}
 
@@ -2164,34 +2080,33 @@ public class JOGLRenderer
 		/**
 		 * Calculates projected object bounds.
 		 */
-		private final ConvexHull2D _projectedBounds = new ConvexHull2D( 8 );
+		private final ConvexHull2D projectedBounds = new ConvexHull2D( 8 );
 
 		@Override
-		public boolean walkNode( @NotNull final Node3DVisitor visitor, @NotNull final Node3DPath path )
+		public boolean walkNode( Node3DVisitor visitor, Node3DPath path )
 		{
 			boolean result = visitor.visitNode( path );
 			if ( result )
 			{
-				final Node3D node = path.getNode();
-				final Matrix3D transform = path.getTransform();
+				Node3D node = path.getNode();
+				Matrix3D transform = path.getTransform();
 
-				for ( final Node3D child : node.getChildren() )
+				for ( Node3D child : node.getChildren() )
 				{
 					Node3D renderedChild = child;
-					if ( _view.isLevelOfDetail() && ( renderedChild instanceof Object3D ) )
+					if ( view.isLevelOfDetail() && ( renderedChild instanceof Object3D object ) )
 					{
-						final Object3D object = (Object3D)renderedChild;
 						if ( object.isLowDetailAvailable() )
 						{
-							final Bounds3D boundingBox = object.getOrientedBoundingBox();
+							Bounds3D boundingBox = object.getOrientedBoundingBox();
 							if ( boundingBox != null )
 							{
-								final Projector projector = _view.getProjector();
-								final Matrix3D scene2View = _view.getScene2View();
-								final Matrix3D object2scene = path.getTransform();
-								final Matrix3D object2View = object2scene.multiply( scene2View );
+								Projector projector = view.getProjector();
+								Matrix3D scene2View = view.getScene2View();
+								Matrix3D object2scene = path.getTransform();
+								Matrix3D object2View = object2scene.multiply( scene2View );
 
-								final double[] points =
+								double[] points =
 									{
 										boundingBox.v1.x, boundingBox.v1.y, boundingBox.v1.z,
 										boundingBox.v2.x, boundingBox.v1.y, boundingBox.v1.z,
@@ -2206,11 +2121,10 @@ public class JOGLRenderer
 								object2View.transform( points, points, 8 );
 								projector.project( points, points, 8 );
 
-								final ConvexHull2D projectedBounds = _projectedBounds;
 								projectedBounds.clear();
 								projectedBounds.add( points, 0, 8 );
 
-								final double area = projectedBounds.area();
+								double area = projectedBounds.area();
 								renderedChild = object.getLevelOfDetail( area );
 							}
 						}
@@ -2240,67 +2154,31 @@ public class JOGLRenderer
 		/**
 		 * 3D object.
 		 */
-		private final Object3D _object;
+		@Getter
+		private final @Nullable Object3D object;
 
-		/**
-		 * Render style.
-		 */
-		private final RenderStyle _renderStyle;
+		@Getter
+		private final @Nullable RenderStyle renderStyle;
 
-		/**
-		 * Construct.
-		 *
-		 * @param object      3D object.
-		 * @param renderStyle Render style.
-		 */
-		StyledObject3D( final Object3D object, final RenderStyle renderStyle )
+		StyledObject3D( Object3D object, RenderStyle renderStyle )
 		{
-			_object = object;
-			_renderStyle = renderStyle;
+			this.object = object;
+			this.renderStyle = renderStyle;
 		}
 
-		/**
-		 * Get 3D object.
-		 *
-		 * @return 3D object.
-		 */
-		public Object3D getObject()
+		public boolean equals( @Nullable Object obj )
 		{
-			return _object;
-		}
-
-		/**
-		 * Get render style.
-		 *
-		 * @return Render style.
-		 */
-		public RenderStyle getRenderStyle()
-		{
-			return _renderStyle;
-		}
-
-		public boolean equals( final Object obj )
-		{
-			final boolean result;
-
-			if ( obj instanceof StyledObject3D )
+			if ( obj instanceof StyledObject3D other )
 			{
-				final StyledObject3D other = (StyledObject3D)obj;
-				result = _object.equals( other._object ) && _renderStyle.equals( other.getRenderStyle() );
+				return object.equals( other.object ) && renderStyle.equals( other.getRenderStyle() );
 			}
-			else
-			{
-				result = false;
-			}
-
-			return result;
+			return false;
 		}
 
 		public int hashCode()
 		{
-			return ( ( _object != null ) ? _object.hashCode() : 0 ) ^
-			       ( ( _renderStyle != null ) ? _renderStyle.hashCode() : 0 );
+			return ( ( object != null ) ? object.hashCode() : 0 ) ^
+			       ( ( renderStyle != null ) ? renderStyle.hashCode() : 0 );
 		}
-
 	}
 }

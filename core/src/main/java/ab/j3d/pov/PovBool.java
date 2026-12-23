@@ -20,9 +20,10 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
-
 
 /**
  * Constructive Solid Geometry.
@@ -57,12 +58,13 @@ public class PovBool
 	 * The type of this operation ({@link #UNION}, {@link #INTERSECTION},
 	 * {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
 	 */
-	private final int _type;
+	@Getter
+	private final int type;
 
 	/**
 	 * Sub geometry.
 	 */
-	private List _items = new ArrayList();
+	private List items = new ArrayList();
 
 	/**
 	 * Construct {@link PovBool} with the specified name and type.
@@ -71,35 +73,16 @@ public class PovBool
 	 * @param   type        Type of operation ({@link #UNION}, {@link #INTERSECTION},
 	 *                      {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
 	 */
-	public PovBool( final String name , final int type )
+	public PovBool( String name , int type )
 	{
 		this( name , type , null );
 	}
 
-	/**
-	 * Construct {@link PovBool} with the specified name and type, and texture.
-	 *
-	 * @param   name        Name of the object.
-	 * @param   type        Type of operation ({@link #UNION}, {@link #INTERSECTION},
-	 *                      {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
-	 * @param   texture     Texture for the shape.
-	 */
-	public PovBool( final String name , final int type , final PovTexture texture )
+	public PovBool( String name , int type , @Nullable PovTexture texture )
 	{
 		super( name , texture );
 
-		_type = type;
-	}
-
-	/**
-	 * Get type of this operation.
-	 *
-	 * @return  Type of this operation ({@link #UNION}, {@link #INTERSECTION},
-	 *          {@link #DIFFERENCE}, {@link #MERGE}, or {@link #OBJECT}).
-	 */
-	public int getType()
-	{
-		return _type;
+		this.type = type;
 	}
 
 	/**
@@ -114,16 +97,16 @@ public class PovBool
 	 *
 	 * @param   object  New geometry to add.
 	 */
-	public void add( final PovGeometry object )
+	public void add( PovGeometry object )
 	{
 		if ( ( object instanceof PovCamera )
 		  || ( object instanceof PovLight  ) )
 			throw new RuntimeException( "Cannot add camera's or light to a bool" );
 
-		if ( ( getType() == OBJECT ) && !_items.isEmpty() )
+		if ( ( getType() == OBJECT ) && !items.isEmpty() )
 			throw new RuntimeException( "OBJECT type may only contain one child" );
 
-		_items.add( object );
+		items.add( object );
 	}
 
 	/**
@@ -133,7 +116,7 @@ public class PovBool
 	 */
 	public int size()
 	{
-		return _items.size();
+		return items.size();
 	}
 
 	/**
@@ -143,19 +126,19 @@ public class PovBool
 	 *
 	 * @return  Geometry at specified index.
 	 */
-	public PovGeometry get( final int index )
+	public PovGeometry get( int index )
 	{
-		return (PovGeometry)_items.get( index );
+		return (PovGeometry)items.get( index );
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
-		final List items = _items;
+		List items = this.items;
 
 		if ( ( items.size() == 1 ) && !isTransformed() && ( getTexture() == null ) )
 		{
-			final PovGeometry geometry = get( 0 );
+			PovGeometry geometry = get( 0 );
 			geometry.write( out );
 		}
 		else if ( !items.isEmpty() )
@@ -173,7 +156,7 @@ public class PovBool
 
 			for ( int i = 0 ; i < items.size() ; i++ )
 			{
-				final PovGeometry geometry = get( i );
+				PovGeometry geometry = get( i );
 				geometry.write( out );
 			}
 

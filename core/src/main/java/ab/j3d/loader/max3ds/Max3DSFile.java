@@ -41,18 +41,11 @@ import ab.j3d.model.*;
 public class Max3DSFile
 	extends Chunk
 {
-	public EditableObjectChunk _editableObject;
+	public EditableObjectChunk editableObject;
 
-	public KeyFramesChunk _keyframes;
+	public KeyFramesChunk keyframes;
 
-	/**
-	 * Read 3D Studio file.
-	 *
-	 * @param   in  Stream to read file from.
-	 *
-	 * @throws  IOException if a read error occurred.
-	 */
-	public Max3DSFile( final InputStream in )
+	public Max3DSFile( InputStream in )
 		throws IOException
 	{
 		super( in, readUnsignedShort( in ), readInt( in ) - 6 );
@@ -63,22 +56,22 @@ public class Max3DSFile
 	 *
 	 * @return  3D scene.
 	 */
-	public void addMeshesToScene( final Scene scene )
+	public void addMeshesToScene( Scene scene )
 	{
-		final EditableObjectChunk editableObject = _editableObject;
-		final Map<String,TriangleMeshChunk> meshes = editableObject._meshes;
-		final Map<String,MaterialChunk> materials = editableObject._materials;
+		EditableObjectChunk editableObject = this.editableObject;
+		Map<String,TriangleMeshChunk> meshes = editableObject.meshes;
+		Map<String,MaterialChunk> materials = editableObject.materials;
 
-		for ( final Map.Entry<String,TriangleMeshChunk> meshChunkEntry : meshes.entrySet() )
+		for ( Map.Entry<String,TriangleMeshChunk> meshChunkEntry : meshes.entrySet() )
 		{
-			final String name = meshChunkEntry.getKey();
-			final TriangleMeshChunk triangleMeshChunk = meshChunkEntry.getValue();
+			String name = meshChunkEntry.getKey();
+			TriangleMeshChunk triangleMeshChunk = meshChunkEntry.getValue();
 
-			final Matrix3D transform = Matrix3D.IDENTITY; // triangleMeshChunk._transform;
+			Matrix3D transform = Matrix3D.IDENTITY; // triangleMeshChunk._transform;
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			buildMesh( builder, materials, triangleMeshChunk );
-			final Object3D object3d = builder.getObject3D();
+			Object3D object3d = builder.getObject3D();
 
 			scene.addContentNode( name, transform, object3d );
 		}
@@ -91,7 +84,7 @@ public class Max3DSFile
 	 */
 	public Node3D createSceneNode3D()
 	{
-		final Node3D result = new Node3D();
+		var result = new Node3D();
 		buildScene( result );
 		return ( result.getChildCount() == 1 ) ? result.getChild( 0 ) : result;
 	}
@@ -101,19 +94,19 @@ public class Max3DSFile
 	 *
 	 * @param   target  Target node to add contents to.
 	 */
-	public void buildScene( final Node3D target )
+	public void buildScene( Node3D target )
 	{
-		final EditableObjectChunk editableObject = _editableObject;
-		final Map<String,TriangleMeshChunk> meshes = editableObject._meshes;
-		final Map<String,MaterialChunk> materials = editableObject._materials;
+		EditableObjectChunk editableObject = this.editableObject;
+		Map<String,TriangleMeshChunk> meshes = editableObject.meshes;
+		Map<String,MaterialChunk> materials = editableObject.materials;
 
-		for ( final TriangleMeshChunk triangleMeshChunk : meshes.values() )
+		for ( TriangleMeshChunk triangleMeshChunk : meshes.values() )
 		{
-			final Matrix3D transform = triangleMeshChunk._transform;
+			Matrix3D transform = triangleMeshChunk.transform;
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			buildMesh( builder, materials, triangleMeshChunk );
-			final Object3D object3d = builder.getObject3D();
+			Object3D object3d = builder.getObject3D();
 
 			if ( Matrix3D.IDENTITY.equals( transform ) )
 			{
@@ -121,49 +114,49 @@ public class Max3DSFile
 			}
 			else
 			{
-				final Transform3D transform3d = new Transform3D( transform );
+				var transform3d = new Transform3D( transform );
 				transform3d.addChild( object3d );
 				target.addChild( transform3d );
 			}
 		}
 	}
 
-	public static void buildMesh( final Object3DBuilder builder, final Map<String,MaterialChunk> materials, final TriangleMeshChunk mesh )
+	public static void buildMesh( Object3DBuilder builder, Map<String,MaterialChunk> materials, TriangleMeshChunk mesh )
 	{
-		final List<Vector3D> vertices = mesh._vertices;
-		final Vector2f[] textureCoordinates = mesh._textureCoordinates;
-		final FacesChunk facesChunk = mesh._faces;
+		List<Vector3D> vertices = mesh.vertices;
+		Vector2f[] textureCoordinates = mesh.textureCoordinates;
+		FacesChunk facesChunk = mesh.faces;
 
-		final int     numberOfFaces   = facesChunk._numberOfFaces;
-		final int[][] faces           = facesChunk._faces;
-		final int[]   smoothingGroups = facesChunk._smoothingGroups;
+		int     numberOfFaces   = facesChunk.numberOfFaces;
+		int[][] faces           = facesChunk.faces;
+		int[]   smoothingGroups = facesChunk.smoothingGroups;
 
 		builder.setVertexCoordinates( vertices );
 
-		final Vector3D[] faceNormals = new Vector3D[ numberOfFaces ];
+		Vector3D[] faceNormals = new Vector3D[ numberOfFaces ];
 		for ( int i = 0; i < numberOfFaces; i++ )
 		{
-			final int[] face = faces[ i ];
+			int[] face = faces[ i ];
 			faceNormals[ i ] = GeometryTools.getPlaneNormal( vertices.get( face[ 2 ] ), vertices.get( face[ 1 ] ), vertices.get( face[ 0 ] ) );
 		}
 
-		final MaterialChunk[] faceMaterials = new MaterialChunk[ numberOfFaces ];
-		for ( int i = 0; i < facesChunk._materialNames.size(); i++ )
+		MaterialChunk[] faceMaterials = new MaterialChunk[ numberOfFaces ];
+		for ( int i = 0; i < facesChunk.materialNames.size(); i++ )
 		{
-			final MaterialChunk material = materials.get( facesChunk._materialNames.get( i ) );
+			MaterialChunk material = materials.get( facesChunk.materialNames.get( i ) );
 
-			for ( final int faceIndex : facesChunk._materialIndices.get(  i ) )
+			for ( int faceIndex : facesChunk.materialIndices.get(  i ) )
 			{
 				faceMaterials[ faceIndex ] = material;
 			}
 		}
 
-		final int[][] faceIndicesPerVertex;
+		int[][] faceIndicesPerVertex;
 		{
-			final int[] faceCountPerVertex = new int[ vertices.size() ];
+			int[] faceCountPerVertex = new int[ vertices.size() ];
 			for ( int faceIndex = 0; faceIndex < numberOfFaces; faceIndex++ )
 			{
-				final int[] face = faces[ faceIndex ];
+				int[] face = faces[ faceIndex ];
 				faceCountPerVertex[ face[ 0 ] ]++;
 				faceCountPerVertex[ face[ 1 ] ]++;
 				faceCountPerVertex[ face[ 2 ] ]++;
@@ -177,34 +170,34 @@ public class Max3DSFile
 
 			for ( int faceIndex = 0; faceIndex < numberOfFaces; faceIndex++ )
 			{
-				final int[] face = faces[ faceIndex ];
+				int[] face = faces[ faceIndex ];
 
 				for ( int i = 0; i < 3; i++ )
 				{
-					final int vertexIndex = face[ i ];
+					int vertexIndex = face[ i ];
 					faceIndicesPerVertex[ vertexIndex ][ --faceCountPerVertex[ vertexIndex ] ] = faceIndex;
 				}
 			}
 		}
 
-		final Vector3D[] facePoints = new Vector3D[ 3 ];
-		final Vector3D[] vertexNormals = new Vector3D[ 3 ];
-		final float[] texturePoints = ( textureCoordinates != null ) ? new float[ 6 ] : null;
+		Vector3D[] facePoints = new Vector3D[ 3 ];
+		Vector3D[] vertexNormals = new Vector3D[ 3 ];
+		float[] texturePoints = ( textureCoordinates != null ) ? new float[ 6 ] : null;
 
 		for ( int faceIndex = 0; faceIndex < faces.length; faceIndex++ )
 		{
-			final int[] face = faces[ faceIndex ];
-			final Vector3D faceNormal = faceNormals[ faceIndex ];
+			int[] face = faces[ faceIndex ];
+			Vector3D faceNormal = faceNormals[ faceIndex ];
 			boolean isSmooth = false;
 
 			for ( int k = 0; k < 3; k++ )
 			{
-				final int vertexIndex = face[ k ];
+				int vertexIndex = face[ k ];
 				facePoints[ 2 - k ] = vertices.get( vertexIndex );
 
-				final Vector3D vertexNormal;
+				Vector3D vertexNormal;
 
-				final int smoothingGroupMask = smoothingGroups[ faceIndex ];
+				int smoothingGroupMask = smoothingGroups[ faceIndex ];
 				if ( smoothingGroupMask != 0 )
 				{
 					isSmooth = true;
@@ -212,11 +205,11 @@ public class Max3DSFile
 					double ny = 0.0;
 					double nz = 0.0;
 
-					for ( final int otherFaceIndex : faceIndicesPerVertex[ vertexIndex ] )
+					for ( int otherFaceIndex : faceIndicesPerVertex[ vertexIndex ] )
 					{
 						if ( ( smoothingGroups[ otherFaceIndex ] & smoothingGroupMask ) != 0 )
 						{
-							final Vector3D n = faceNormals[ otherFaceIndex ];
+							Vector3D n = faceNormals[ otherFaceIndex ];
 							if ( n != null )
 							{
 								nx += n.x;
@@ -237,19 +230,19 @@ public class Max3DSFile
 
 				if ( textureCoordinates != null )
 				{
-					final Vector2f texturePoint = textureCoordinates[ vertexIndex ];
+					Vector2f texturePoint = textureCoordinates[ vertexIndex ];
 					texturePoints[ ( 2 - k ) * 2     ] = texturePoint.getX();
 					texturePoints[ ( 2 - k ) * 2 + 1 ] = texturePoint.getY();
 				}
 			}
 
-			final MaterialChunk materialChunk = faceMaterials[ faceIndex ];
-			builder.addFace( facePoints, materialChunk != null ? materialChunk._appearance : null, texturePoints, vertexNormals, isSmooth, true );
+			MaterialChunk materialChunk = faceMaterials[ faceIndex ];
+			builder.addFace( facePoints, materialChunk != null ? materialChunk.appearance : null, texturePoints, vertexNormals, isSmooth, true );
 		}
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		if ( chunkType != MAIN_3DS )
@@ -261,25 +254,22 @@ public class Max3DSFile
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
-			case TDS_VERSION :
+			case TDS_VERSION ->
+			{
 				/*int version =*/readInt( in );
-				break;
-
-			case EDIT_3DS :
-				_editableObject = new EditableObjectChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case KEYFRAMES :
-				_keyframes = new KeyFramesChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			case EDIT_3DS -> editableObject = new EditableObjectChunk( in, chunkType, remainingChunkBytes );
+			case KEYFRAMES -> keyframes = new KeyFramesChunk( in, chunkType, remainingChunkBytes );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

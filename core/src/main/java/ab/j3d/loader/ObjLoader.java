@@ -18,6 +18,8 @@
  */
 package ab.j3d.loader;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -27,7 +29,6 @@ import java.util.zip.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Loader for Wavefront Object Files (.obj).
@@ -96,6 +97,7 @@ import org.jetbrains.annotations.*;
  *
  * @author  Peter S. Heijnen
  */
+@Slf4j
 public class ObjLoader
 {
 	/**
@@ -111,7 +113,7 @@ public class ObjLoader
 	/**
 	 * Materials read from MTL file and/or referenced by OBJ file.
 	 */
-	private final Map<String,Appearance> _materials = new HashMap<String,Appearance>();
+	private final Map<String,Appearance> materials = new HashMap<>();
 
 	/**
 	 * Default materials to use for OBJ files.
@@ -120,7 +122,7 @@ public class ObjLoader
 
 	static
 	{
-		final Map<String,Appearance> materials = new HashMap<String,Appearance>();
+		Map<String,Appearance> materials = new HashMap<>();
 
 		/* default material (also used for unknown materials) */
 		materials.put( "default"      , BasicAppearance.createForColor( "default"      , new Color4f( 0xFFC0C0C0 ) ) );
@@ -152,12 +154,14 @@ public class ObjLoader
 	/**
 	 * Transformation applied to all geometry.
 	 */
-	private final Matrix3D _transform;
+	private final Matrix3D transform;
 
 	/**
 	 * If set, skip loading MTL files.
 	 */
-	private boolean _skipMtl = false;
+	@Getter
+	@Setter
+	private boolean skipMtl = false;
 
 	/**
 	 * Load the specified OBJ file.
@@ -171,10 +175,10 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public static Object3D load( final Matrix3D transform, final ResourceLoader loader, final String objFileName )
+	public static Object3D load( Matrix3D transform, ResourceLoader loader, String objFileName )
 		throws IOException
 	{
-		final ObjLoader objLoader = new ObjLoader( transform );
+		var objLoader = new ObjLoader( transform );
 		return objLoader.load( loader, objFileName );
 	}
 
@@ -191,10 +195,10 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occurred while loading the OBJ file.
 	 */
-	public static String load( @NotNull final Object3DBuilder builder, @NotNull final Matrix3D transform, @NotNull final ResourceLoader loader, @NotNull final String objFileName )
+	public static String load( Object3DBuilder builder, Matrix3D transform, ResourceLoader loader, String objFileName )
 		throws IOException
 	{
-		final ObjLoader objLoader = new ObjLoader( transform );
+		var objLoader = new ObjLoader( transform );
 		return objLoader.load( builder, loader, objFileName );
 	}
 
@@ -211,10 +215,10 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public static String load( @NotNull final Object3DBuilder builder, @NotNull final Matrix3D transform, @NotNull final ResourceLoader loader, @NotNull final BufferedReader objReader )
+	public static String load( Object3DBuilder builder, Matrix3D transform, ResourceLoader loader, BufferedReader objReader )
 		throws IOException
 	{
-		final ObjLoader objLoader = new ObjLoader( transform );
+		var objLoader = new ObjLoader( transform );
 		return objLoader.load( builder, loader, objReader );
 	}
 
@@ -228,12 +232,12 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public Object3D load( final ResourceLoader loader, final String objFileName )
+	public Object3D load( ResourceLoader loader, String objFileName )
 		throws IOException
 	{
-		final Object3DBuilder builder = new Object3DBuilder();
-		final String objectName = load( builder, loader, objFileName );
-		final Object3D result = builder.getObject3D();
+		var builder = new Object3DBuilder();
+		String objectName = load( builder, loader, objFileName );
+		Object3D result = builder.getObject3D();
 		result.setTag( objectName );
 		return result;
 	}
@@ -249,7 +253,7 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public String load( @NotNull final Object3DBuilder builder, @NotNull final ResourceLoader loader, @NotNull final String objFileName )
+	public String load( Object3DBuilder builder, ResourceLoader loader, String objFileName )
 		throws IOException
 	{
 		InputStream inputStream = loader.getResourceAsStream( objFileName );
@@ -284,19 +288,19 @@ public class ObjLoader
 	 *
 	 * @throws  IOException if an error occured while loading the OBJ file.
 	 */
-	public String load( @NotNull final Object3DBuilder builder, @NotNull final ResourceLoader loader, @NotNull final BufferedReader objReader )
+	public String load( Object3DBuilder builder, ResourceLoader loader, BufferedReader objReader )
 		throws IOException
 	{
 		/*
 		 * Read OBJ data
 		 */
-		final List<Vector3D> vertexCoordinates = new ArrayList<Vector3D>();
-		final List<Vector3f> textureVertices = new ArrayList<Vector3f>();
-		final List<Vector3D> vertexNormals = new ArrayList<Vector3D>();
-		final List<ObjFace> faces = new ArrayList<ObjFace>();
+		List<Vector3D> vertexCoordinates = new ArrayList<>();
+		List<Vector3f> textureVertices = new ArrayList<>();
+		List<Vector3D> vertexNormals = new ArrayList<>();
+		List<ObjFace> faces = new ArrayList<>();
 
 		Appearance material = DEFAULT_MATERIALS.get( "default" );
-		final boolean skipMtl = isSkipMtl();
+		boolean skipMtl = isSkipMtl();
 
 		String objectName = null;
 
@@ -306,9 +310,9 @@ public class ObjLoader
 		{
 			if ( !line.isEmpty() )
 			{
-				final String[] tokens = WHITESPACE.split( line.trim(), 0 );
-				final String name = tokens[ 0 ];
-				final int argCount = tokens.length - 1;
+				String[] tokens = WHITESPACE.split( line.trim(), 0 );
+				String name = tokens[ 0 ];
+				int argCount = tokens.length - 1;
 
 				try
 				{
@@ -339,12 +343,12 @@ public class ObjLoader
 							throw new IOException( "malformed vertex entry: " + line );
 						}
 
-						final double x = Double.parseDouble( tokens[ 1 ] );
-						final double y = Double.parseDouble( tokens[ 2 ] );
-						final double z = Double.parseDouble( tokens[ 3 ] );
+						double x = Double.parseDouble( tokens[ 1 ] );
+						double y = Double.parseDouble( tokens[ 2 ] );
+						double z = Double.parseDouble( tokens[ 3 ] );
 //						final double w = ( argCount >= 4 ) ? Double.parseDouble( tokens[ 4 ] ) : 1.0;
 
-						vertexCoordinates.add( _transform.transform( x, y, z ) );
+						vertexCoordinates.add( transform.transform( x, y, z ) );
 					}
 					/*
 					 * vt u v w
@@ -374,9 +378,9 @@ public class ObjLoader
 							throw new IOException( "malformed texture vertex entry: " + line );
 						}
 
-						final float u = Float.parseFloat( tokens[ 1 ] );
-						final float v = Float.parseFloat( tokens[ 2 ] );
-						final float w = ( argCount >= 3 ) ? Float.parseFloat( tokens[ 3 ] ) : 0.0f;
+						float u = Float.parseFloat( tokens[ 1 ] );
+						float v = Float.parseFloat( tokens[ 2 ] );
+						float w = ( argCount >= 3 ) ? Float.parseFloat( tokens[ 3 ] ) : 0.0f;
 
 						textureVertices.add( new Vector3f( u, v, w ) );
 					}
@@ -403,11 +407,11 @@ public class ObjLoader
 							throw new IOException( "malformed vertex normal entry: " + line );
 						}
 
-						final double ni = Double.parseDouble( tokens[ 1 ] );
-						final double nj = Double.parseDouble( tokens[ 2 ] );
-						final double nk = Double.parseDouble( tokens[ 3 ] );
+						double ni = Double.parseDouble( tokens[ 1 ] );
+						double nj = Double.parseDouble( tokens[ 2 ] );
+						double nk = Double.parseDouble( tokens[ 3 ] );
 
-						vertexNormals.add( _transform.rotate( ni, nj, nk ) );
+						vertexNormals.add( transform.rotate( ni, nj, nk ) );
 					}
 					/*
 					 * p  v1 v2 v3 . . .
@@ -496,27 +500,27 @@ public class ObjLoader
 							throw new IOException( "too few face arguments in: " + line );
 						}
 
-						final int objVertexCount = vertexCoordinates.size();
+						int objVertexCount = vertexCoordinates.size();
 						if ( objVertexCount < 1 )
 						{
 							throw new IOException( "vertex used before vertex declaration" );
 						}
 
-						final List<ObjFaceVertex> faceVertices = new ArrayList<ObjFaceVertex>( argCount - 1 );
+						List<ObjFaceVertex> faceVertices = new ArrayList<>( argCount - 1 );
 
 						for ( int argIndex = 1 ; argIndex <= argCount ; argIndex++ )
 						{
-							final String arg = tokens[ argIndex ];
+							String arg = tokens[ argIndex ];
 
-							final Matcher matcher = POLYGON_VERTEX_PATTERN.matcher( arg );
+							Matcher matcher = POLYGON_VERTEX_PATTERN.matcher( arg );
 							if ( !matcher.matches() )
 							{
 								throw new IOException( "malformed face argument in: " + line );
 							}
 
-							final int vertexIndex        = Integer.parseInt( matcher.group( 1 ) ) - 1;
-							final int textureVertexIndex = ( matcher.group( 3 ) != null ) ? Integer.parseInt( matcher.group( 3 ) ) - 1 : -1;
-							final int vertexNormalIndex  = ( matcher.group( 5 ) != null ) ? Integer.parseInt( matcher.group( 5 ) ) - 1 : -1;
+							int vertexIndex        = Integer.parseInt( matcher.group( 1 ) ) - 1;
+							int textureVertexIndex = ( matcher.group( 3 ) != null ) ? Integer.parseInt( matcher.group( 3 ) ) - 1 : -1;
+							int vertexNormalIndex  = ( matcher.group( 5 ) != null ) ? Integer.parseInt( matcher.group( 5 ) ) - 1 : -1;
 
 							faceVertices.add( new ObjFaceVertex( vertexIndex, textureVertexIndex, vertexNormalIndex ) );
 						}
@@ -611,7 +615,7 @@ public class ObjLoader
 							materialName = getStringAfter( line, tokens, 1 );
 							materialName = materialName.replace( ' ', '_' );
 						}
-						material = _materials.get( materialName );
+						material = materials.get( materialName );
 
 						if ( material == null )
 						{
@@ -621,11 +625,11 @@ public class ObjLoader
 						if ( material == null )
 						{
 							material = new BasicAppearance();
-							_materials.put( materialName, material );
+							materials.put( materialName, material );
 
 							if ( !skipMtl )
 							{
-								System.err.println( "'usemtl' references unknown material '" + materialName + '\'' );
+								log.warn( "'usemtl' references unknown material '{}'", materialName );
 							}
 						}
 					}
@@ -649,29 +653,29 @@ public class ObjLoader
 
 		List<Vector3D> assignedVertexNormals = null;
 
-		for ( final ObjFace objFace : faces )
+		for ( ObjFace objFace : faces )
 		{
-			final List<ObjFaceVertex> faceVertices = objFace._vertices;
-			final int faceVertexCount = faceVertices.size();
-			final List<Vertex3D> vertices = new ArrayList<Vertex3D>( faceVertexCount );
+			List<ObjFaceVertex> faceVertices = objFace.vertices;
+			int faceVertexCount = faceVertices.size();
+			List<Vertex3D> vertices = new ArrayList<>( faceVertexCount );
 
 			boolean smooth = false;
 			Vector3D fixedVertexNormal = null;
 
 			for ( int faceVertexIndex = 0 ; faceVertexIndex < faceVertexCount ; faceVertexIndex++ )
 			{
-				final ObjFaceVertex objFaceVertex = faceVertices.get( faceVertexCount - faceVertexIndex - 1 );
+				ObjFaceVertex objFaceVertex = faceVertices.get( faceVertexCount - faceVertexIndex - 1 );
 
-				final int vertexIndex = objFaceVertex._vertexIndex;
+				int vertexIndex = objFaceVertex.vertexIndex;
 				if ( vertexIndex >= vertexCoordinates.size() )
 				{
 					throw new IOException( "out-of-bounds vertex (" + vertexIndex + " >= " + vertexCoordinates.size() + ')' );
 				}
 
-				final Vertex3D vertex = new Vertex3D( vertexCoordinates.get( vertexIndex ), vertexIndex );
+				var vertex = new Vertex3D( vertexCoordinates.get( vertexIndex ), vertexIndex );
 				vertices.add( vertex );
 
-				final int textureVertexIndex = objFaceVertex._textureVertexIndex;
+				int textureVertexIndex = objFaceVertex.textureVertexIndex;
 				if ( textureVertexIndex >= 0 )
 				{
 					if ( textureVertexIndex >= textureVertices.size() )
@@ -679,12 +683,12 @@ public class ObjLoader
 						throw new IOException( "out-of-bounds texture vertex (" + textureVertexIndex + " >= " + textureVertices.size() + ')' );
 					}
 
-					final Vector3f texturePoint = textureVertices.get( textureVertexIndex );
+					Vector3f texturePoint = textureVertices.get( textureVertexIndex );
 					vertex.colorMapU = texturePoint.getX();
 					vertex.colorMapV = texturePoint.getY();
 				}
 
-				final int vertexNormalIndex = objFaceVertex._vertexNormalIndex;
+				int vertexNormalIndex = objFaceVertex.vertexNormalIndex;
 				if ( vertexNormalIndex >= 0 )
 				{
 					if ( vertexNormalIndex >= vertexNormals.size() )
@@ -692,11 +696,11 @@ public class ObjLoader
 						throw new IOException( "out-of-bounds vertex normal (" + vertexNormalIndex + " >= " + vertexNormals.size() + ')' );
 					}
 
-					final Vector3D vertexNormal = vertexNormals.get( vertexNormalIndex );
+					Vector3D vertexNormal = vertexNormals.get( vertexNormalIndex );
 
 					if ( assignedVertexNormals == null )
 					{
-						assignedVertexNormals = new ArrayList<Vector3D>( vertexCoordinates.size() );
+						assignedVertexNormals = new ArrayList<>( vertexCoordinates.size() );
 						for ( int i = vertexCoordinates.size() ; --i >= 0 ; )
 						{
 							assignedVertexNormals.add( Vector3D.ZERO );
@@ -718,7 +722,7 @@ public class ObjLoader
 				}
 			}
 
-			builder.addFace( vertices, null, objFace._appearance, smooth, false );
+			builder.addFace( vertices, null, objFace.appearance, smooth, false );
 		}
 
 		return objectName;
@@ -738,7 +742,7 @@ public class ObjLoader
 	 * @throws  IllegalArgumentException if the <code>startIndex</code> is out
 	 *          of range.
 	 */
-	private static String getStringAfter( final String line, final String[] tokens, final int startIndex )
+	private static String getStringAfter( String line, String[] tokens, int startIndex )
 	{
 		if ( ( startIndex < 0 ) || ( startIndex >= tokens.length ) )
 		{
@@ -765,15 +769,9 @@ public class ObjLoader
 		return line.substring( start, end );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   transform       Transformation to apply to the OBJ (mostly used
-	 *                          to for scaling and axis alignment).
-	 */
-	public ObjLoader( final Matrix3D transform )
+	public ObjLoader( Matrix3D transform )
 	{
-		_transform = transform;
+		this.transform = transform;
 	}
 
 	/**
@@ -783,29 +781,7 @@ public class ObjLoader
 	 */
 	public Map<String, Appearance> getMaterials()
 	{
-		return Collections.unmodifiableMap( _materials );
-	}
-
-	/**
-	 * Get whether MTL files are skipped.
-	 *
-	 * @return  {@code true} if MTL files are skipped (not loaded);
-	 *          {@code false} if MTL files are loaded (default).
-	 */
-	public boolean isSkipMtl()
-	{
-		return _skipMtl;
-	}
-
-	/**
-	 * Set whether MTL files are skipped.
-	 *
-	 * @param   skipMtl     {@code true} to skip MTL files (not loaded);
-	 *                      {@code false} to load MTL files (default).
-	 */
-	public void setSkipMtl( final boolean skipMtl )
-	{
-		_skipMtl = skipMtl;
+		return Collections.unmodifiableMap( materials );
 	}
 
 	/**
@@ -820,11 +796,10 @@ public class ObjLoader
 	 *          "Ka foobar" will throw an exception, but "Kgt foobar" won't
 	 *          because Kgt is not a known MTL entry.
 	 */
-	private void loadMtlFile( final ResourceLoader loader, final String mtlFilePath )
+	private void loadMtlFile( ResourceLoader loader, String mtlFilePath )
 		throws IOException
 	{
-
-		final InputStream in = loader.getResourceAsStream( mtlFilePath );
+		InputStream in = loader.getResourceAsStream( mtlFilePath );
 		try
 		{
 			if ( in != null )
@@ -832,14 +807,14 @@ public class ObjLoader
 				String line;
 				BasicAppearance tempMaterial = null;
 
-				final BufferedReader bufferedReader = new BufferedReader( new InputStreamReader( in ) );
+				var bufferedReader = new BufferedReader( new InputStreamReader( in ) );
 				while ( ( line = readLine( bufferedReader ) ) != null )
 				{
 					if ( !line.isEmpty() )
 					{
-						final String[] tokens = WHITESPACE.split( line.trim(), 0 );
-						final String name = tokens[ 0 ];
-						final int argCount = tokens.length - 1;
+						String[] tokens = WHITESPACE.split( line.trim(), 0 );
+						String name = tokens[ 0 ];
+						int argCount = tokens.length - 1;
 
 						try
 						{
@@ -853,7 +828,7 @@ public class ObjLoader
 									materialName = materialName.replace( ' ', '_' );
 								}
 								tempMaterial = new BasicAppearance();
-								_materials.put( materialName, tempMaterial );
+								materials.put( materialName, tempMaterial );
 							}
 							// Ambient lighting
 							else if ( "Ka".equals( name ) )
@@ -889,7 +864,7 @@ public class ObjLoader
 								{
 									throw new IOException( "Malformed shininess entry: " + line );
 								}
-								final float shininess = Float.parseFloat( tokens[ 1 ] );
+								float shininess = Float.parseFloat( tokens[ 1 ] );
 								// value range is from 0 to 1000
 								if ( shininess > 1000.0f )
 								{
@@ -908,7 +883,7 @@ public class ObjLoader
 								{
 									throw new IOException( "Malformed transparency entry: " + line );
 								}
-								final Color4 diffuseColor = tempMaterial.getDiffuseColor();
+								Color4 diffuseColor = tempMaterial.getDiffuseColor();
 								tempMaterial.setDiffuseColor( new Color4f( diffuseColor.getRedFloat(), diffuseColor.getGreenFloat(), diffuseColor.getBlueFloat(), Float.valueOf( tokens[ 1 ] ) ) );
 							}
 							// Texture mapping
@@ -967,13 +942,13 @@ public class ObjLoader
 	 *
 	 * @throws  IOException  if next line could not be read.
 	 */
-	private static String readLine( final BufferedReader bufferedReader )
+	private static String readLine( BufferedReader bufferedReader )
 		throws IOException
 	{
 		String line = bufferedReader.readLine();
 		if ( line != null )
 		{
-		final int hash = line.indexOf( (int) '#' );
+		int hash = line.indexOf( (int) '#' );
 			if ( hash >= 0 )
 			{
 				line = line.substring( 0, hash );
@@ -993,25 +968,17 @@ public class ObjLoader
 	 */
 	private static class ObjFace
 	{
-		/**
-		 * Vertices in face.
-		 */
-		private final List<ObjFaceVertex> _vertices;
+		private final List<ObjFaceVertex> vertices;
 
 		/**
 		 * Material of face.
 		 */
-		private final Appearance _appearance;
+		private final Appearance appearance;
 
-		/**
-		 * Construct face.
-		 * @param   vertices    Vertices in face.
-		 * @param   appearance    Material of face.
-		 */
-		private ObjFace( final List<ObjFaceVertex> vertices, final Appearance appearance )
+		private ObjFace( List<ObjFaceVertex> vertices, Appearance appearance )
 		{
-			_vertices = vertices;
-			_appearance = appearance;
+			this.vertices = vertices;
+			this.appearance = appearance;
 		}
 	}
 
@@ -1023,30 +990,23 @@ public class ObjLoader
 		/**
 		 * Index of vertex (0=first).
 		 */
-		private final int _vertexIndex;
+		private final int vertexIndex;
 
 		/**
 		 * Index of texture vertex (0=first, -1=undefined).
 		 */
-		private final int _textureVertexIndex;
+		private final int textureVertexIndex;
 
 		/**
 		 * Index of vertex normal (0=first, -1=undefined).
 		 */
-		private final int _vertexNormalIndex;
+		private final int vertexNormalIndex;
 
-		/**
-		 * Construct vertex.
-		 *
-		 * @param   vertexIndex         Index of vertex (0=first).
-		 * @param   textureVertexIndex  Index of texture vertex (0=first, -1=undefined).
-		 * @param   vertexNormalIndex   Index of vertex normal (0=first, -1=undefined).
-		 */
-		private ObjFaceVertex( final int vertexIndex, final int textureVertexIndex, final int vertexNormalIndex )
+		private ObjFaceVertex( int vertexIndex, int textureVertexIndex, int vertexNormalIndex )
 		{
-			_vertexIndex = vertexIndex;
-			_textureVertexIndex = textureVertexIndex;
-			_vertexNormalIndex = vertexNormalIndex;
+			this.vertexIndex = vertexIndex;
+			this.textureVertexIndex = textureVertexIndex;
+			this.vertexNormalIndex = vertexNormalIndex;
 		}
 	}
 }

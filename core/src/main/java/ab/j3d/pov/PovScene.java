@@ -18,11 +18,12 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.io.*;
 import java.util.*;
 
 import ab.j3d.awt.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * World/Scene contains all geometry and predefined textures.
@@ -36,39 +37,46 @@ public class PovScene
 	/**
 	 * All main branches of geometry in the scene.
 	 */
-	private final List<PovGeometry> _geometry = new ArrayList<PovGeometry>();
+	private final List<PovGeometry> geometry = new ArrayList<>();
 
 	/**
 	 * All globally defined textures in the scene.
 	 * These textures will be declared on top of the pov source
 	 * like : #declare TEX_name = texture { definition }
 	 */
-	private final Map<String,PovTexture> _textures = new LinkedHashMap<String,PovTexture>();
+	private final Map<String,PovTexture> textures = new LinkedHashMap<>();
 
 	/**
 	 * Declared or predefined shapes in the scene.
 	 */
-	private final Map<String,PovGeometry> _declaredShapes = new HashMap<String,PovGeometry>();
+	private final Map<String,PovGeometry> declaredShapes = new HashMap<>();
 
 	/**
 	 * Background color of the scene.
 	 */
-	private PovVector _background = new PovVector( 0.0f, 0.0f, 0.0f );
+	@Getter
+	@Setter
+	private @Nullable PovVector background = new PovVector( 0.0f, 0.0f, 0.0f );
 
 	/**
-	 * Ambient light in the scene.
+	 * Returns the scene's ambient light intensity.
+	 *
 	 */
-	private PovVector _ambientLight = new PovVector( 0.0f, 0.0f, 0.0f );
+	@Getter
+	@Setter
+	private PovVector ambientLight = new PovVector( 0.0f, 0.0f, 0.0f );
 
 	/**
 	 * Assumed gamma level.
 	 */
-	private double _assumedGamma = 2.2;
+	private double assumedGamma = 2.2;
 
 	/**
 	 * Indicates whether radiosity is enabled.
 	 */
-	private boolean _radiosity = false;
+	@Getter
+	@Setter
+	private boolean radiosity = false;
 
 	/**
 	 * Changes the intensity of radiosity effects. A value of <code>0.0</code>
@@ -77,7 +85,8 @@ public class PovScene
 	 * strong you can reduce this. Larger values lead to quite strange results
 	 * in most cases.
 	 */
-	private double _radiosityBrightness = 1.0;
+	@Getter
+	private double radiosityBrightness = 1.0;
 
 	/**
 	 * The integer number of rays that are sent out whenever a new radiosity
@@ -88,7 +97,9 @@ public class PovScene
 	 * (as in the case that you have a bump map or if you have a strong texture)
 	 * then by all means use a lower number.
 	 */
-	private int _radiosityCount = 35;
+	@Getter
+	@Setter
+	private int radiosityCount = 35;
 
 	/**
 	 * This value mainly affects the structures of the shadows. Values larger
@@ -96,7 +107,8 @@ public class PovScene
 	 * the shadows even flatter. Extremely low values can lead to very good
 	 * results, but the rendering time can become very long.
 	 */
-	private double _radiosityErrorBound = 1.8;
+	@Getter
+	private double radiosityErrorBound = 1.8;
 
 	/**
 	 * Fraction of the image width which sets the minimum radius of reuse for
@@ -109,7 +121,9 @@ public class PovScene
 	 * illumination near inside edges, since it reuses.
 	 * The default value is <code>0.015</code>.
 	 */
-	private double _radiosityMinimumReuse = 0.015;
+	@Getter
+	@Setter
+	private double radiosityMinimumReuse = 0.015;
 
 	/**
 	 * Get indenting writer from the specified writer. If the specified writer
@@ -123,29 +137,19 @@ public class PovScene
 	 *
 	 * @throws NullPointerException if <code>out</code> is <code>null</code>.
 	 */
-	static PovWriter getPovWriter( @NotNull final Writer out, @Nullable final TextureLibrary textureLibrary )
+	static PovWriter getPovWriter( Writer out, @Nullable TextureLibrary textureLibrary )
 	{
-		return ( out instanceof PovWriter ) ? (PovWriter)out : new PovWriter( out, textureLibrary, "\t" );
+		return ( out instanceof PovWriter pw ) ? pw : new PovWriter( out, textureLibrary, "\t" );
 	}
 
-	/**
-	 * Adds new geometry to the scene.
-	 *
-	 * @param   object the geometry to add.
-	 */
-	public void add( final PovGeometry object )
+	public void add( PovGeometry object )
 	{
-		_geometry.add( object );
+		geometry.add( object );
 	}
 
-	/**
-	 * Removes an object from the scene.
-	 *
-	 * @param   object  Object to remove.
-	 */
-	public void remove( final PovGeometry object )
+	public void remove( PovGeometry object )
 	{
-		_geometry.remove( object );
+		geometry.remove( object );
 	}
 
 	/**
@@ -157,10 +161,10 @@ public class PovScene
 	 *
 	 * @return  the name of the declared geometry.
 	 */
-	public String declare( final PovGeometry geom )
+	public String declare( PovGeometry geom )
 	{
-		final String name = PovDeclared.getDeclaredName( geom.getName() );
-		_declaredShapes.put( name, geom );
+		String name = PovDeclared.getDeclaredName( geom.getName() );
+		declaredShapes.put( name, geom );
 		return name;
 	}
 
@@ -172,7 +176,7 @@ public class PovScene
 	 */
 	public List<PovGeometry> getGeometry()
 	{
-		return Collections.unmodifiableList( _geometry );
+		return Collections.unmodifiableList( geometry );
 	}
 
 	/**
@@ -183,10 +187,10 @@ public class PovScene
 	 *
 	 * @return  Geometry in the scene.
 	 */
-	public <T extends PovGeometry> List<T> getGeometry( final Class<T> type )
+	public <T extends PovGeometry> List<T> getGeometry( Class<T> type )
 	{
-		final List<T> result = new ArrayList<T>();
-		for ( final PovGeometry geometry : _geometry )
+		List<T> result = new ArrayList<>();
+		for ( PovGeometry geometry : this.geometry )
 		{
 			if ( type.isInstance( geometry ) )
 			{
@@ -202,9 +206,9 @@ public class PovScene
 	 * @param   code        Reference name of the texture.
 	 * @param   texture     Texture to add.
 	 */
-	public void addTexture( final String code, final PovTexture texture )
+	public void addTexture( String code, PovTexture texture )
 	{
-		_textures.put( code, texture );
+		textures.put( code, texture );
 	}
 
 	/**
@@ -214,9 +218,9 @@ public class PovScene
 	 *
 	 * @return  the texture with the specified reference name.
 	 */
-	public PovTexture getTexture( final String code )
+	public PovTexture getTexture( String code )
 	{
-		return _textures.get( code );
+		return textures.get( code );
 	}
 
 	/**
@@ -226,47 +230,7 @@ public class PovScene
 	 */
 	public Set<String> getTextureCodes()
 	{
-		return Collections.unmodifiableSet( _textures.keySet() );
-	}
-
-	/**
-	 * Returns the background color of the scene.
-	 *
-	 * @return  Background color.
-	 */
-	public PovVector getBackground()
-	{
-		return _background;
-	}
-
-	/**
-	 * Sets the background color of the scene.
-	 *
-	 * @param   background  Background color to be set.
-	 */
-	public void setBackground( final PovVector background )
-	{
-		_background = background;
-	}
-
-	/**
-	 * Returns the scene's ambient light intensity.
-	 *
-	 * @return  Ambient light.
-	 */
-	public PovVector getAmbientLight()
-	{
-		return _ambientLight;
-	}
-
-	/**
-	 * Sets the scene's ambient light intensity.
-	 *
-	 * @param   ambientLight    Ambient light to be set.
-	 */
-	public void setAmbientLight( final PovVector ambientLight )
-	{
-		_ambientLight = ambientLight;
+		return Collections.unmodifiableSet( textures.keySet() );
 	}
 
 	/**
@@ -276,7 +240,7 @@ public class PovScene
 	 */
 	public final double getAssumedGamma()
 	{
-		return _assumedGamma;
+		return assumedGamma;
 	}
 
 	/**
@@ -284,41 +248,9 @@ public class PovScene
 	 *
 	 * @param   assumedGamma   Assumed gamma level.
 	 */
-	public final void setAssumedGamma( final double assumedGamma )
+	public final void setAssumedGamma( double assumedGamma )
 	{
-		_assumedGamma = assumedGamma;
-	}
-
-	/**
-	 * Returns whether radiosity is enabled.
-	 *
-	 * @return  <code>true</code> if radiosity is enabled;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isRadiosity()
-	{
-		return _radiosity;
-	}
-
-	/**
-	 * Sets whether radiosity is enabled.
-	 *
-	 * @param   radiosity   <code>true</code> to enable radiosity;
-	 *                      <code>false</code> to disable radiosity.
-	 */
-	public void setRadiosity( final boolean radiosity )
-	{
-		_radiosity = radiosity;
-	}
-
-	/**
-	 * Returns the value that specifies the intensity of radiosity effects.
-	 *
-	 * @return  Brightness of radiosity effects.
-	 */
-	public double getRadiosityBrightness()
-	{
-		return _radiosityBrightness;
+		this.assumedGamma = assumedGamma;
 	}
 
 	/**
@@ -334,52 +266,14 @@ public class PovScene
 	 *
 	 * @throws  IllegalArgumentException if <code>radiosityBrightness < 0.0</code>.
 	 */
-	public void setRadiosityBrightness( final double radiosityBrightness )
+	public void setRadiosityBrightness( double radiosityBrightness )
 	{
 		if ( radiosityBrightness < 0.0 )
 		{
 			throw new IllegalArgumentException( "radiosityBrightness" );
 		}
 
-		_radiosityBrightness = radiosityBrightness;
-	}
-
-	/**
-	 * Returns the number of rays that are sent out whenever a new radiosity
-	 * value has to be calculated.
-	 *
-	 * @return  Number of rays for radiosity calculations.
-	 */
-	public int getRadiosityCount()
-	{
-		return _radiosityCount;
-	}
-
-	/**
-	 * Sets the number of rays that are sent out whenever a new radiosity
-	 * value has to be calculated.
-	 *
-	 * <p>A value of 35 is the default, the maximum is 1600. When this value is
-	 * too low, the light level will tend to look a little bit blotchy, as if
-	 * the surfaces you are looking at were slightly warped. If this is not
-	 * important to your scene (as in the case that you have a bump map or if
-	 * you have a strong texture) then by all means use a lower number.
-	 *
-	 * @param   radiosityCount  Number of rays for radiosity calculations.
-	 */
-	public void setRadiosityCount( final int radiosityCount )
-	{
-		_radiosityCount = radiosityCount;
-	}
-
-	/**
-	 * Returns the value of the 'error_bound' setting for radiosity effects.
-	 *
-	 * @return  Error bound for radiosity effects.
-	 */
-	public double getRadiosityErrorBound()
-	{
-		return _radiosityErrorBound;
+		this.radiosityBrightness = radiosityBrightness;
 	}
 
 	/**
@@ -394,45 +288,14 @@ public class PovScene
 	 *
 	 * @throws  IllegalArgumentException if <code>radiosityErrorBound <= 0.0</code>.
 	 */
-	public void setRadiosityErrorBound( final double radiosityErrorBound )
+	public void setRadiosityErrorBound( double radiosityErrorBound )
 	{
 		if ( radiosityErrorBound <= 0.0 )
 		{
 			throw new IllegalArgumentException( "radiosityErrorBound" );
 		}
 
-		_radiosityErrorBound = radiosityErrorBound;
-	}
-
-	/**
-	 * Returns the fraction of the image width which sets the minimum radius of
-	 * reuse for each sample point (actually, it is the fraction of the distance
-	 * from the eye but the two are roughly equal).
-	 *
-	 * @return  Minimum reuse for radiosity effects.
-	 */
-	public double getRadiosityMinimumReuse()
-	{
-		return _radiosityMinimumReuse;
-	}
-
-	/**
-	 * Sets the fraction of the image width which sets the minimum radius of
-	 * reuse for each sample point (actually, it is the fraction of the distance
-	 * from the eye but the two are roughly equal).
-	 *
-	 * <p>The theory is that you do not want to calculate values for every pixel
-	 * into every crevice everywhere in the scene, it will take too long. If
-	 * this value is too low, (which it should be in theory) rendering gets
-	 * slow, and inside corners can get a little grainy. If it is set too high,
-	 * you do not get the natural darkening of illumination near inside edges,
-	 * since it reuses. The default value is <code>0.015</code>.
-	 *
-	 * @param   radiosityMinimumReuse   Minimum reuse for radiosity effects.
-	 */
-	public void setRadiosityMinimumReuse( final double radiosityMinimumReuse )
-	{
-		_radiosityMinimumReuse = radiosityMinimumReuse;
+		this.radiosityErrorBound = radiosityErrorBound;
 	}
 
 	/**
@@ -447,8 +310,7 @@ public class PovScene
 	 *
 	 * @throws IOException if the file could not be written.
 	 */
-	@Nullable
-	public File write( final File file, @Nullable final TextureLibrary textureLibrary )
+	public @Nullable File write( @Nullable File file, @Nullable TextureLibrary textureLibrary )
 		throws IOException
 	{
 		File result;
@@ -472,7 +334,7 @@ public class PovScene
 
 		try
 		{
-			final FileWriter writer = new FileWriter( result );
+			var writer = new FileWriter( result );
 			try
 			{
 				write( writer, textureLibrary );
@@ -503,12 +365,11 @@ public class PovScene
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void write( @NotNull final Writer out, @Nullable final TextureLibrary textureLibrary )
+	public void write( Writer out, @Nullable TextureLibrary textureLibrary )
 	throws IOException
 	{
 		write( getPovWriter( out, textureLibrary ) );
 	}
-
 
 	/**
 	 * Saves the current scene as a .pov file.
@@ -517,13 +378,13 @@ public class PovScene
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	public void write( @NotNull final PovWriter out )
+	public void write( PovWriter out )
 	throws IOException
 	{
 		/*
 		 * Make sure, all geometry is sorted alfabetically.
 		 */
-		final PovGeometry[] geometry = _geometry.toArray( new PovGeometry[ _geometry.size() ] );
+		PovGeometry[] geometry = this.geometry.toArray( new PovGeometry[ this.geometry.size() ] );
 		Arrays.sort( geometry );
 
 		//System.out.println( "WRITING POV FILE" );
@@ -538,7 +399,7 @@ public class PovScene
 		writeGeometry( out, geometry );
 	}
 
-	protected static void writeFileHeader( @NotNull final PovWriter out )
+	protected static void writeFileHeader( PovWriter out )
 		throws IOException
 	{
 		//out.writeln( "#version unofficial MegaPov 0.7;" );
@@ -549,23 +410,23 @@ public class PovScene
 		out.newLine();
 	}
 
-	protected void writeAtmosphericEffects( @NotNull final PovWriter out )
+	protected void writeAtmosphericEffects( PovWriter out )
 		throws IOException
 	{
-		if ( _background != null )
+		if ( background != null )
 		{
 			out.writeln( "background" );
 			out.writeln( "{" );
 			out.indentIn();
 			out.write( "rgb " );
-			_background.write( out );
+			background.write( out );
 			out.newLine();
 			out.indentOut();
 			out.writeln( "}" );
 		}
 	}
 
-	protected void writeGlobalSettings( @NotNull final PovWriter out )
+	protected void writeGlobalSettings( PovWriter out )
 		throws IOException
 	{
 		out.writeln( "global_settings" );
@@ -573,39 +434,39 @@ public class PovScene
 		out.indentIn();
 
 		out.write( "ambient_light rgb " );
-		_ambientLight.write( out );
+		ambientLight.write( out );
 		out.newLine();
 		out.write( "assumed_gamma " );
 		out.writeln( out.format( getAssumedGamma() ) );
 
-		if ( _radiosity )
+		if ( radiosity )
 		{
 			out.writeln( "radiosity" );
 			out.writeln( "{" );
 			out.indentIn();
 
-			if ( _radiosityBrightness != 1.0 )
+			if ( radiosityBrightness != 1.0 )
 			{
 				out.write( "brightness " );
-				out.writeln( String.valueOf( _radiosityBrightness ) );
+				out.writeln( String.valueOf( radiosityBrightness ) );
 			}
 
-			if ( _radiosityCount != 35 )
+			if ( radiosityCount != 35 )
 			{
 				out.write( "count " );
-				out.writeln( String.valueOf( _radiosityCount ) );
+				out.writeln( String.valueOf( radiosityCount ) );
 			}
 
-			if ( _radiosityErrorBound != 1.8 )
+			if ( radiosityErrorBound != 1.8 )
 			{
 				out.write( "error_bound " );
-				out.writeln( String.valueOf( _radiosityErrorBound ) );
+				out.writeln( String.valueOf( radiosityErrorBound ) );
 			}
 
-			if ( _radiosityMinimumReuse != 0.015 )
+			if ( radiosityMinimumReuse != 0.015 )
 			{
 				out.write( "minimum_reuse " );
-				out.writeln( String.valueOf( _radiosityMinimumReuse ) );
+				out.writeln( String.valueOf( radiosityMinimumReuse ) );
 			}
 
 			out.indentOut();
@@ -618,10 +479,10 @@ public class PovScene
 		out.newLine();
 	}
 
-	protected static void writeCameras( @NotNull final PovWriter out, @NotNull final PovGeometry[] geometry )
+	protected static void writeCameras( PovWriter out, PovGeometry[] geometry )
 		throws IOException
 	{
-		for ( final PovGeometry geom : geometry )
+		for ( PovGeometry geom : geometry )
 		{
 			if ( geom instanceof PovCamera )
 			{
@@ -631,10 +492,10 @@ public class PovScene
 		}
 	}
 
-	protected static void writeLights( @NotNull final PovWriter out, @NotNull final PovGeometry[] geometry )
+	protected static void writeLights( PovWriter out, PovGeometry[] geometry )
 		throws IOException
 	{
-		for ( final PovGeometry geom : geometry )
+		for ( PovGeometry geom : geometry )
 		{
 			if ( geom instanceof PovLight )
 			{
@@ -651,18 +512,16 @@ public class PovScene
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected void writeTextureDefs( @NotNull final PovWriter out )
+	protected void writeTextureDefs( PovWriter out )
 		throws IOException
 	{
-		final Map<String,PovTexture> textures = _textures;
-
 		if ( !textures.isEmpty() )
 		{
 			out.writeln( "/*" );
 			out.writeln( " * Texture definitions" );
 			out.writeln( " */" );
 
-			for ( final PovTexture texture : textures.values() )
+			for ( PovTexture texture : textures.values() )
 			{
 				texture.declare( out );
 				out.newLine();
@@ -677,24 +536,22 @@ public class PovScene
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected void writeDeclaredShapes( @NotNull final PovWriter out )
+	protected void writeDeclaredShapes( PovWriter out )
 		throws IOException
 	{
-		final Map<String,PovGeometry> declaredShapes = _declaredShapes;
-
 		if ( !declaredShapes.isEmpty() )
 		{
-			final Set<String> declaredKeySet = declaredShapes.keySet();
-			final String[]    declaredKeys   = declaredKeySet.toArray( new String[ declaredKeySet.size() ] );
+			Set<String> declaredKeySet = declaredShapes.keySet();
+			String[]    declaredKeys   = declaredKeySet.toArray( new String[ declaredKeySet.size() ] );
 			Arrays.sort( declaredKeys );
 
 			out.writeln( "/*" );
 			out.writeln( " * Declared geometry" );
 			out.writeln( " */" );
 
-			for ( final String name : declaredKeys )
+			for ( String name : declaredKeys )
 			{
-				final PovGeometry geom = declaredShapes.get( name );
+				PovGeometry geom = declaredShapes.get( name );
 
 				out.write( "#declare " );
 				out.write( name );
@@ -710,7 +567,7 @@ public class PovScene
 		}
 	}
 
-	protected static void writeGeometry( @NotNull final PovWriter out, @Nullable final PovGeometry[] geometry )
+	protected static void writeGeometry( PovWriter out, PovGeometry @Nullable [] geometry )
 		throws IOException
 	{
 		if ( ( geometry != null ) && ( geometry.length > 0 ) )
@@ -720,7 +577,7 @@ public class PovScene
 			out.writeln( " */" );
 
 			//System.out.print( "Writing geometry : " );
-			for ( final PovGeometry geom : geometry )
+			for ( PovGeometry geom : geometry )
 			{
 				if ( !( geom instanceof PovLight  ) &&
 				     !( geom instanceof PovCamera ) )
@@ -738,9 +595,9 @@ public class PovScene
 	 */
 	public void removeLights()
 	{
-		for ( final Iterator<PovGeometry> i = _geometry.iterator() ; i.hasNext() ; )
+		for ( Iterator<PovGeometry> i = this.geometry.iterator() ; i.hasNext() ; )
 		{
-			final PovGeometry geometry = i.next();
+			PovGeometry geometry = i.next();
 			if ( geometry instanceof PovLight )
 			{
 				i.remove();

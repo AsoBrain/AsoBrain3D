@@ -21,6 +21,7 @@
  */
 package ab.j3d.view.control.planar;
 
+import org.jspecify.annotations.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -56,7 +57,7 @@ public interface ContentNodeControl
 	 * @return  Depth value for the given pointer ray;
 	 *          <code>null</code> if the ray cannot activate the control.
 	 */
-	Double getDepth( Ray3D pointerRay );
+	@Nullable Double getDepth( Ray3D pointerRay );
 
 	/**
 	 * Notifies the control that mouse cursor was moved.

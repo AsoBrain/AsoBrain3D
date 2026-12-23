@@ -35,24 +35,19 @@ public class SmoothingGroups
 	/**
 	 * Smoothing group bit mask by face index.
 	 */
-	private int[] _smoothingGroupsPerFace;
+	private int[] smoothingGroupsPerFace;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   parent  Parent chunk.
-	 */
-	public SmoothingGroups( final Chunk parent )
+	public SmoothingGroups( Chunk parent )
 	{
 		super( TRI_SMOOTH );
-		final FaceList faceList = (FaceList)parent;
-		_smoothingGroupsPerFace = new int[ faceList.getFaceCount() ];
+		FaceList faceList = (FaceList)parent;
+		smoothingGroupsPerFace = new int[ faceList.getFaceCount() ];
 	}
 
 	@Override
 	public long getSize()
 	{
-		return HEADER_SIZE + (long)( _smoothingGroupsPerFace.length * LONG_SIZE );
+		return HEADER_SIZE + (long)( smoothingGroupsPerFace.length * LONG_SIZE );
 	}
 
 	/**
@@ -62,28 +57,28 @@ public class SmoothingGroups
 	 *
 	 * @return  Smoothing groups, as a bit mask.
 	 */
-	public int getSmoothingGroup( final int faceIndex )
+	public int getSmoothingGroup( int faceIndex )
 	{
-		return _smoothingGroupsPerFace[ faceIndex ];
+		return smoothingGroupsPerFace[ faceIndex ];
 	}
 
 	@Override
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
-		for ( int i = 0 ; i < _smoothingGroupsPerFace.length ; i++ )
+		for ( int i = 0 ; i < smoothingGroupsPerFace.length ; i++ )
 		{
-			_smoothingGroupsPerFace[ i ] = (int)is.readLong();
+			smoothingGroupsPerFace[ i ] = (int)is.readLong();
 		}
 	}
 
 	@Override
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
-		for ( final int smoothingGroup : _smoothingGroupsPerFace )
+		for ( int smoothingGroup : smoothingGroupsPerFace )
 		{
 			os.writeLong( (long)smoothingGroup );
 		}

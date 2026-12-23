@@ -18,11 +18,12 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 
 import com.jogamp.opengl.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Handles the creation, modification and deletion of shader objects.
@@ -30,58 +31,48 @@ import org.jetbrains.annotations.*;
  * @author G. Meinders
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class ShaderManager
 {
-	/**
-	 * Shader implementation to be used.
-	 */
-	private ShaderImplementation _shaderImplementation;
+	private @Nullable ShaderImplementation shaderImplementation;
 
 	/**
 	 * Shaders by name.
 	 */
-	private final Map<String, Shader> _shaders;
+	private final Map<String, Shader> shaders;
 
 	/**
 	 * Shader programs by name.
 	 */
-	private final Map<String, ShaderProgram> _shaderPrograms;
+	private final Map<String, ShaderProgram> shaderPrograms;
 
 	/**
 	 * Currently active shader program.
 	 */
-	private ShaderProgram _activeShaderProgram = null;
+	private @Nullable ShaderProgram activeShaderProgram = null;
 
 	/**
 	 * Whether texturing is enabled.
 	 */
-	private boolean _textureEnabled = false;
+	private boolean textureEnabled = false;
 
-	/**
-	 * Whether lighting is enabled.
-	 */
-	private boolean _lightingEnabled = false;
+	private boolean lightingEnabled = false;
 
 	/**
 	 * Whether shadow casting is enabled.
 	 */
-	private boolean _shadowsEnabled = false;
+	private boolean shadowsEnabled = false;
 
 	/**
 	 * Whether lighting is rendered in multiple passes, i.e. per-light.
 	 */
-	private boolean _multiPassLightingEnabled = false;
+	private boolean multiPassLightingEnabled = false;
 
-	/**
-	 * Constructs a new shader manager.
-	 *
-	 * @param   shaderImplementation    Shader implementation to be used.
-	 */
-	public ShaderManager( final ShaderImplementation shaderImplementation )
+	public ShaderManager( ShaderImplementation shaderImplementation )
 	{
-		_shaderImplementation = shaderImplementation;
-		_shaders = new HashMap<String, Shader>();
-		_shaderPrograms = new HashMap<String, ShaderProgram>();
+		this.shaderImplementation = shaderImplementation;
+		shaders = new HashMap<>();
+		shaderPrograms = new HashMap<>();
 	}
 
 	/**
@@ -194,15 +185,15 @@ public class ShaderManager
 	 * @param   name        Name that identifies the shader program.
 	 * @param   shaders     Names of shaders to be attached.
 	 */
-	public void createShaderProgram( final String name, final String... shaders )
+	public void createShaderProgram( String name, String... shaders )
 	{
-		final ShaderImplementation shaderImplementation = _shaderImplementation;
+		ShaderImplementation shaderImplementation = this.shaderImplementation;
 		if ( shaderImplementation != null )
 		{
-			final ShaderProgram shaderProgram = shaderImplementation.createProgram( name );
-			_shaderPrograms.put( name, shaderProgram );
+			ShaderProgram shaderProgram = shaderImplementation.createProgram( name );
+			shaderPrograms.put( name, shaderProgram );
 
-			for ( final String shader : shaders )
+			for ( String shader : shaders )
 			{
 				shaderProgram.attach( getShader( shader ) );
 			}
@@ -216,9 +207,9 @@ public class ShaderManager
 	 *
 	 * @param   lightingEnabled     <code>true</code> to enable lighting.
 	 */
-	public void setLightingEnabled( final boolean lightingEnabled )
+	public void setLightingEnabled( boolean lightingEnabled )
 	{
-		_lightingEnabled = lightingEnabled;
+		this.lightingEnabled = lightingEnabled;
 		update();
 	}
 
@@ -227,9 +218,9 @@ public class ShaderManager
 	 *
 	 * @param   textureEnabled  <code>true</code> to enable textures.
 	 */
-	public void setTextureEnabled( final boolean textureEnabled )
+	public void setTextureEnabled( boolean textureEnabled )
 	{
-		_textureEnabled = textureEnabled;
+		this.textureEnabled = textureEnabled;
 		update();
 	}
 
@@ -238,9 +229,9 @@ public class ShaderManager
 	 *
 	 * @param   shadowsEnabled  <code>true</code> to enable shadows.
 	 */
-	public void setShadowsEnabled( final boolean shadowsEnabled )
+	public void setShadowsEnabled( boolean shadowsEnabled )
 	{
-		_shadowsEnabled = shadowsEnabled;
+		this.shadowsEnabled = shadowsEnabled;
 		update();
 	}
 
@@ -249,9 +240,9 @@ public class ShaderManager
 	 *
 	 * @param   multiPassLightingEnabled    <code>true</code> to enable it.
 	 */
-	public void setMultiPassLightingEnabled( final boolean multiPassLightingEnabled )
+	public void setMultiPassLightingEnabled( boolean multiPassLightingEnabled )
 	{
-		_multiPassLightingEnabled = multiPassLightingEnabled;
+		this.multiPassLightingEnabled = multiPassLightingEnabled;
 		update();
 	}
 
@@ -264,9 +255,9 @@ public class ShaderManager
 	 * @param   reflectionGreen     Green intensity of reflections.
 	 * @param   reflectionBlue      Blue intensity of reflections.
 	 */
-	public void setReflectivity( final float reflectionMin, final float reflectionMax, final float reflectionRed, final float reflectionGreen, final float reflectionBlue )
+	public void setReflectivity( float reflectionMin, float reflectionMax, float reflectionRed, float reflectionGreen, float reflectionBlue )
 	{
-		final ShaderProgram active = _activeShaderProgram;
+		ShaderProgram active = activeShaderProgram;
 		if ( active != null )
 		{
 			active.setUniform( "reflectionMin", reflectionMin );
@@ -280,7 +271,7 @@ public class ShaderManager
 	 */
 	private void update()
 	{
-		if ( _activeShaderProgram != null )
+		if ( activeShaderProgram != null )
 		{
 			useShader( getShaderProgram() );
 		}
@@ -292,32 +283,21 @@ public class ShaderManager
 	 *
 	 * @return  Shader program.
 	 */
-	@Nullable
-	private ShaderProgram getShaderProgram()
+	private @Nullable ShaderProgram getShaderProgram()
 	{
-		final ShaderProgram result;
-
-		final boolean shadowsEnabled = _shadowsEnabled;
-		if ( _lightingEnabled )
+		boolean shadowsEnabled = this.shadowsEnabled;
+		if ( lightingEnabled )
 		{
-			final boolean multiPassLightingEnabled = _multiPassLightingEnabled;
-			if ( _textureEnabled )
+			boolean multiPassLightingEnabled = this.multiPassLightingEnabled;
+			if ( textureEnabled )
 			{
-				result = getShaderProgram( shadowsEnabled ? "textured-shadow" :
+				return getShaderProgram( shadowsEnabled ? "textured-shadow" :
 				                           multiPassLightingEnabled ? "textured-multi" : "textured" );
 			}
-			else
-			{
-				result = getShaderProgram( shadowsEnabled ? "colored-shadow" :
-				                           multiPassLightingEnabled ? "colored-multi" : "colored" );
-			}
+			return getShaderProgram( shadowsEnabled ? "colored-shadow" :
+			                           multiPassLightingEnabled ? "colored-multi" : "colored" );
 		}
-		else
-		{
-			result = getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
-		}
-
-		return result;
+		return getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
 	}
 
 	/**
@@ -327,22 +307,14 @@ public class ShaderManager
 	 *
 	 * @return  Shader program.
 	 */
-	@Nullable
-	public ShaderProgram getShaderProgram( final String name )
+	public @Nullable ShaderProgram getShaderProgram( String name )
 	{
-		return _shaderPrograms.get( name );
+		return shaderPrograms.get( name );
 	}
 
-	/**
-	 * Returns the shader with the given name.
-	 *
-	 * @param   name    Name of the shader.
-	 *
-	 * @return  Shader object.
-	 */
-	private Shader getShader( final String name )
+	private Shader getShader( String name )
 	{
-		final Shader result = _shaders.get( name );
+		Shader result = shaders.get( name );
 		if ( result == null )
 		{
 			throw new NoSuchElementException( "Unknown shader: " + name );
@@ -360,9 +332,9 @@ public class ShaderManager
 	 *
 	 * @see     #createShaderProgram(String, String...)
 	 */
-	public void register( final String name, final Shader shader )
+	public void register( String name, Shader shader )
 	{
-		_shaders.put( name, shader );
+		shaders.put( name, shader );
 	}
 
 	/**
@@ -377,29 +349,28 @@ public class ShaderManager
 	 * @throws  GLException if compilation of the shader fails.
 	 * @throws  IOException if there was a problem reading the shader file.
 	 */
-	@NotNull
-	public Shader loadShader( final Shader.Type shaderType, final String name, final String... prefixLines )
+	public Shader loadShader( Shader.Type shaderType, String name, String... prefixLines )
 		throws IOException
 	{
-		final ShaderImplementation shaderImplementation = _shaderImplementation;
+		ShaderImplementation shaderImplementation = this.shaderImplementation;
 		if ( shaderImplementation == null )
 		{
 			throw new IllegalStateException( "Must have shader implementation to be able to load any shaders" );
 		}
 
-		final Class<?> clazz = JOGLRenderer.class;
-		final InputStream sourceIn = clazz.getResourceAsStream( name );
+		Class<?> clazz = JOGLRenderer.class;
+		InputStream sourceIn = clazz.getResourceAsStream( name );
 		if ( sourceIn == null )
 		{
 			throw new FileNotFoundException( name );
 		}
 
-		final String source;
+		String source;
 		try
 		{
-			final BufferedInputStream bis = new BufferedInputStream( sourceIn );
+			var bis = new BufferedInputStream( sourceIn );
 
-			final StringBuilder sb = new StringBuilder( Math.min( 10, bis.available() ) );
+			var sb = new StringBuilder( Math.min( 10, bis.available() ) );
 			for ( int c = bis.read(), l = -1; c >= 0; l = c, c = bis.read() )
 			{
 				if ( ( l != (int)'\r' || c != (int)'\n' ) && ( l != (int)'\n' || c != (int)'\r' ) )
@@ -414,18 +385,18 @@ public class ShaderManager
 			sourceIn.close();
 		}
 
-		final List<String> prefixedSource = new ArrayList<String>();
-		prefixedSource.add( "#define TEXTURE_UNIT_COLOR " + ( JOGLRenderer.TEXTURE_UNIT_COLOR - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_BUMP " + ( JOGLRenderer.TEXTURE_UNIT_BUMP - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_ENVIRONMENT " + ( JOGLRenderer.TEXTURE_UNIT_ENVIRONMENT - GL.GL_TEXTURE0 ) + "\n" );
-		prefixedSource.add( "#define TEXTURE_UNIT_SHADOW " + ( JOGLRenderer.TEXTURE_UNIT_SHADOW - GL.GL_TEXTURE0 ) + "\n" );
-		for ( final String prefixLine : prefixLines )
+		List<String> prefixedSource = new ArrayList<>( List.of(
+		"#define TEXTURE_UNIT_COLOR " + (JOGLRenderer.TEXTURE_UNIT_COLOR - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_BUMP " + (JOGLRenderer.TEXTURE_UNIT_BUMP - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_ENVIRONMENT " + (JOGLRenderer.TEXTURE_UNIT_ENVIRONMENT - GL.GL_TEXTURE0) + "\n",
+		"#define TEXTURE_UNIT_SHADOW " + (JOGLRenderer.TEXTURE_UNIT_SHADOW - GL.GL_TEXTURE0) + "\n" ) );
+		for ( String prefixLine : prefixLines )
 		{
 			prefixedSource.add( prefixLine + '\n' );
 		}
 		prefixedSource.add( source );
 
-		final Shader result = shaderImplementation.createShader( shaderType );
+		Shader result = shaderImplementation.createShader( shaderType );
 		result.setSource( prefixedSource.toArray( new String[ prefixedSource.size() ] ) );
 		return result;
 	}
@@ -437,17 +408,17 @@ public class ShaderManager
 	{
 		useShader( null );
 
-		for ( final ShaderProgram shaderProgram : _shaderPrograms.values() )
+		for ( ShaderProgram shaderProgram : shaderPrograms.values() )
 		{
 			shaderProgram.dispose();
 		}
-		_shaderPrograms.clear();
+		shaderPrograms.clear();
 
-		for ( final Shader shader : _shaders.values() )
+		for ( Shader shader : shaders.values() )
 		{
 			shader.dispose();
 		}
-		_shaders.clear();
+		shaders.clear();
 	}
 
 	/**
@@ -462,15 +433,14 @@ public class ShaderManager
 	 *
 	 * @return  Created vertex shader.
 	 */
-	@Nullable
-	private Shader createVertexShaderMain( @NotNull final String colorFunction, @Nullable final String lightingFunction )
+	private @Nullable Shader createVertexShaderMain( String colorFunction, @Nullable String lightingFunction )
 	{
 		Shader result = null;
 
-		final ShaderImplementation shaderImplementation = _shaderImplementation;
+		ShaderImplementation shaderImplementation = this.shaderImplementation;
 		if ( shaderImplementation != null )
 		{
-			final StringBuilder source = new StringBuilder();
+			var source = new StringBuilder();
 
 			source.append( "void " );
 			source.append( colorFunction );
@@ -523,15 +493,14 @@ public class ShaderManager
 	 *
 	 * @return  Created vertex shader.
 	 */
-	@Nullable
-	private Shader createFragmentShaderMain( @NotNull final String colorFunction, @Nullable final String lightingFunction )
+	private @Nullable Shader createFragmentShaderMain( String colorFunction, @Nullable String lightingFunction )
 	{
 		Shader result = null;
 
-		final ShaderImplementation shaderImplementation = _shaderImplementation;
+		ShaderImplementation shaderImplementation = this.shaderImplementation;
 		if ( shaderImplementation != null )
 		{
-			final StringBuilder source = new StringBuilder();
+			var source = new StringBuilder();
 
 			source.append( "vec4 " );
 			source.append( colorFunction );
@@ -578,12 +547,12 @@ public class ShaderManager
 	 * @param   shaderProgram   Shader program to be used; <code>null</code> to
 	 *                          use OpenGL's fixed functionality instead.
 	 */
-	private void useShader( @Nullable final ShaderProgram shaderProgram )
+	private void useShader( @Nullable ShaderProgram shaderProgram )
 	{
-		final ShaderProgram active = _activeShaderProgram;
+		ShaderProgram active = activeShaderProgram;
 		if ( active != shaderProgram )
 		{
-			_activeShaderProgram = shaderProgram;
+			activeShaderProgram = shaderProgram;
 
 			try
 			{
@@ -599,7 +568,7 @@ public class ShaderManager
 			}
 			catch ( GLException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to enable shader program", e );
 				disableShaders();
 			}
 		}
@@ -611,9 +580,9 @@ public class ShaderManager
 	 */
 	public void disableShaders()
 	{
-		System.out.println( "ShaderManager: Disabling shaders. (" + _shaderImplementation + ')' );
+		log.debug( "ShaderManager: Disabling shaders. ({})", shaderImplementation );
 		dispose();
-		_shaderImplementation = null;
+		shaderImplementation = null;
 	}
 
 	/**
@@ -625,7 +594,7 @@ public class ShaderManager
 	 */
 	public boolean isShaderSupportAvailable()
 	{
-		return ( _shaderImplementation != null );
+		return ( shaderImplementation != null );
 	}
 
 	/**
@@ -636,7 +605,7 @@ public class ShaderManager
 	{
 		try
 		{
-			for ( final ShaderProgram shaderProgram : _shaderPrograms.values() )
+			for ( ShaderProgram shaderProgram : shaderPrograms.values() )
 			{
 				shaderProgram.enable();
 				shaderProgram.setUniform( "colorMap", JOGLRenderer.TEXTURE_UNIT_COLOR - GL.GL_TEXTURE0 );
@@ -648,14 +617,14 @@ public class ShaderManager
 				shaderProgram.validate();
 			}
 
-			if ( _activeShaderProgram != null )
+			if ( activeShaderProgram != null )
 			{
-				_activeShaderProgram.enable();
+				activeShaderProgram.enable();
 			}
 		}
 		catch ( GLException e )
 		{
-			e.printStackTrace();
+			log.error( "Failed to enable shader program", e );
 			disableShaders();
 		}
 	}

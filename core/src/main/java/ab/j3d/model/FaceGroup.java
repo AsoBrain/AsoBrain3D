@@ -18,10 +18,11 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * A group of faces with a common appearance.
@@ -33,8 +34,7 @@ public class FaceGroup
 	/**
 	 * Faces in this group.
 	 */
-	@NotNull
-	private final List<Face3D> _faces;
+	private final List<Face3D> faces;
 
 	/**
 	 * Smooth rendering flag for faces in this group. Smooth faces are used to
@@ -42,20 +42,24 @@ public class FaceGroup
 	 * typically used to adjust the shading algorithm, e.g. by interpolating
 	 * vertex normals across the surface (Phong shading).
 	 */
-	private boolean _smooth;
+	@Getter
+	@Setter
+	private boolean smooth;
 
 	/**
 	 * Appearance of faces in this group.
 	 */
-	@Nullable
-	private Appearance _appearance;
+	@Setter
+	private @Nullable Appearance appearance;
 
 	/**
 	 * Flag to indicate that faces in this group are two-sided as opposed to
 	 * single-sided. This means, that the plane is 'visible' on both sides (no
 	 * back-face culling is performed).
 	 */
-	private boolean _twoSided;
+	@Getter
+	@Setter
+	private boolean twoSided;
 
 	/**
 	 * Construct new face group.
@@ -64,12 +68,12 @@ public class FaceGroup
 	 * @param smooth     Face is smooth/curved vs. flat.
 	 * @param twoSided   Face is two-sided.
 	 */
-	public FaceGroup( @Nullable final Appearance appearance, final boolean smooth, final boolean twoSided )
+	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
-		_faces = new ArrayList<Face3D>();
-		_appearance = appearance;
-		_smooth = smooth;
-		_twoSided = twoSided;
+		faces = new ArrayList<>();
+		this.appearance = appearance;
+		this.smooth = smooth;
+		this.twoSided = twoSided;
 	}
 
 	/**
@@ -80,18 +84,17 @@ public class FaceGroup
 	 * @param twoSided   Face is two-sided.
 	 * @param faces      Initial faces in group.
 	 */
-	public FaceGroup( @Nullable final Appearance appearance, final boolean smooth, final boolean twoSided, @NotNull final Collection<Face3D> faces )
+	public FaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided, Collection<Face3D> faces )
 	{
-		_faces = new ArrayList<Face3D>( faces );
-		_appearance = appearance;
-		_smooth = smooth;
-		_twoSided = twoSided;
+		this.faces = new ArrayList<>( faces );
+		this.appearance = appearance;
+		this.smooth = smooth;
+		this.twoSided = twoSided;
 	}
 
-	@NotNull
 	public List<Face3D> getFaces()
 	{
-		return Collections.unmodifiableList( _faces );
+		return Collections.unmodifiableList( faces );
 	}
 
 	/**
@@ -99,9 +102,9 @@ public class FaceGroup
 	 *
 	 * @param face Face to add.
 	 */
-	public void addFace( @NotNull final Face3D face )
+	public void addFace( Face3D face )
 	{
-		_faces.add( face );
+		faces.add( face );
 	}
 
 	/**
@@ -109,68 +112,36 @@ public class FaceGroup
 	 *
 	 * @param face Face to remove.
 	 */
-	public void removeFace( @NotNull final Face3D face )
+	public void removeFace( Face3D face )
 	{
-		_faces.remove( face );
+		faces.remove( face );
 	}
 
-	public boolean isSmooth()
+	public @Nullable Appearance getAppearance()
 	{
-		return _smooth;
-	}
-
-	public void setSmooth( final boolean smooth )
-	{
-		_smooth = smooth;
-	}
-
-	@Nullable
-	public Appearance getAppearance()
-	{
-		return _appearance;
-	}
-
-	public void setAppearance( @Nullable final Appearance appearance )
-	{
-		_appearance = appearance;
-	}
-
-	public boolean isTwoSided()
-	{
-		return _twoSided;
-	}
-
-	public void setTwoSided( final boolean twoSided )
-	{
-		_twoSided = twoSided;
+		return appearance;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return ( ( _appearance != null ) ? _appearance.hashCode() * 31 : 0 ) + _faces.hashCode();
+		return ( ( appearance != null ) ? appearance.hashCode() * 31 : 0 ) + faces.hashCode();
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
-		final boolean result;
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( obj instanceof FaceGroup )
+		if ( obj instanceof FaceGroup other )
 		{
-			final FaceGroup other = (FaceGroup)obj;
-			result = _smooth == other._smooth &&
-			         _twoSided == other._twoSided &&
-			         ( ( _appearance != null ) ? _appearance.equals( other._appearance ) : ( other._appearance == null ) ) &&
-			         _faces.equals( other._faces );
+			return smooth == other.smooth &&
+			         twoSided == other.twoSided &&
+			         ( ( appearance != null ) ? appearance.equals( other.appearance ) : ( other.appearance == null ) ) &&
+			         faces.equals( other.faces );
 		}
-		else
-		{
-			result = false;
-		}
-		return result;
+		return false;
 	}
 }

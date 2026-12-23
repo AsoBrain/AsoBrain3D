@@ -57,14 +57,11 @@ public class KmlWriter
 	/**
 	 * URLs of models to be written.
 	 */
-	private final List<String> _modelHrefs;
+	private final List<String> modelHrefs;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public KmlWriter()
 	{
-		_modelHrefs = new ArrayList<String>();
+		modelHrefs = new ArrayList<>();
 	}
 
 	/**
@@ -72,9 +69,9 @@ public class KmlWriter
 	 *
 	 * @param   modelHref   Model URI.
 	 */
-	public void addModelHref( final String modelHref )
+	public void addModelHref( String modelHref )
 	{
-		_modelHrefs.add( modelHref );
+		modelHrefs.add( modelHref );
 	}
 
 	/**
@@ -84,13 +81,13 @@ public class KmlWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	public void write( final OutputStream out )
+	public void write( OutputStream out )
 		throws XMLException
 	{
-		final XMLWriterFactory factory = XMLWriterFactory.newInstance();
+		XMLWriterFactory factory = XMLWriterFactory.newInstance();
 		factory.setIndenting( true );
 
-		final XMLWriter writer = factory.createXMLWriter( out, "UTF-8" );
+		XMLWriter writer = factory.createXMLWriter( out, "UTF-8" );
 		write( writer );
 		writer.flush();
 	}
@@ -102,7 +99,7 @@ public class KmlWriter
 	 *
 	 * @throws  XMLException if there's a problem writing the XML document.
 	 */
-	public void write( final XMLWriter writer )
+	public void write( XMLWriter writer )
 		throws XMLException
 	{
 		writer.startDocument();
@@ -110,7 +107,7 @@ public class KmlWriter
 		writer.startTag( NS_KML_2_2, "kml" );
 
 		writer.startTag( NS_KML_2_2, "Placemark" );
-		for ( final String modelHref : _modelHrefs )
+		for ( String modelHref : modelHrefs )
 		{
 			writer.startTag( NS_KML_2_2, "Model" );
 

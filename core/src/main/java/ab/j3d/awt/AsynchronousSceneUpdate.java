@@ -21,12 +21,13 @@
  */
 package ab.j3d.awt;
 
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 import java.util.concurrent.*;
 import javax.swing.*;
 
 import ab.j3d.model.*;
-
 
 /**
  * <p>Encapsulates a set of changes to the scene. This implementation
@@ -36,18 +37,19 @@ import ab.j3d.model.*;
  * @author  G. Meinders
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class AsynchronousSceneUpdate
 	extends SceneUpdate
 {
 	/**
 	 * Executor service used to perform tasks asynchronously.
 	 */
-	private ExecutorService _executorService;
+	private ExecutorService executorService;
 
 	/**
 	 * Prepares updates asynchronously.
 	 */
-	private PreparationRunner _preparationRunner;
+	private @Nullable PreparationRunner preparationRunner;
 
 	/**
 	 * If set, the updater should effectively be synchronous, with the exception
@@ -56,40 +58,34 @@ public class AsynchronousSceneUpdate
 	 */
 	private static final boolean WAIT_FOR_PREPARATIONS_ON_EDT = false;
 
-	private void trace( final String message )
+	private void trace( String message )
 	{
-		System.err.println( new Date() + " - " + this + " - " + message );
+		log.debug( "{} - {}", this, message );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   scene               Scene to be updated.
-	 * @param   executorService     Used to perform tasks asynchronously.
-	 */
-	AsynchronousSceneUpdate( final Scene scene, final ExecutorService executorService )
+	AsynchronousSceneUpdate( Scene scene, ExecutorService executorService )
 	{
 		super( scene );
-		_executorService = executorService;
-		_preparationRunner = null;
+		this.executorService = executorService;
+		preparationRunner = null;
 	}
 
 	@Override
-	public void add( final NodeUpdate change )
+	public void add( NodeUpdate change )
 	{
 		if ( !SwingUtilities.isEventDispatchThread() )
 		{
 			throw new IllegalStateException( "Should only be called from EDT." );
 		}
 
-		_updates.add( change );
+		updates.add( change );
 
-		PreparationRunner preparationRunner = _preparationRunner;
+		PreparationRunner preparationRunner = this.preparationRunner;
 		if ( preparationRunner == null )
 		{
 			preparationRunner = new PreparationRunner();
-			_preparationRunner = preparationRunner;
-			_executorService.submit( preparationRunner );
+			this.preparationRunner = preparationRunner;
+			executorService.submit( preparationRunner );
 		}
 
 		preparationRunner.add( change );
@@ -101,17 +97,17 @@ public class AsynchronousSceneUpdate
 		/**
 		 * Updates to be prepared.
 		 */
-		private final Queue<NodeUpdate> _updates = new ConcurrentLinkedQueue<NodeUpdate>();
+		private final Queue<NodeUpdate> updates = new ConcurrentLinkedQueue<>();
 
 		/**
 		 * Set when no more updates will be added.
 		 */
-		private volatile boolean _finish = false;
+		private volatile boolean finish = false;
 
 		/**
 		 * Lock used to implement {@link #waitFor()}.
 		 */
-		private final Semaphore _waitForLock = new Semaphore( 0 );
+		private final Semaphore waitForLock = new Semaphore( 0 );
 
 		/**
 		 * Adds the given update to the queue of updates to be prepared.
@@ -119,19 +115,19 @@ public class AsynchronousSceneUpdate
 		 *
 		 * @param   nodeUpdate  Update to be prepared asynchronously.
 		 */
-		public void add( final NodeUpdate nodeUpdate )
+		public void add( NodeUpdate nodeUpdate )
 		{
 			if ( !SwingUtilities.isEventDispatchThread() )
 			{
 				throw new IllegalStateException( "Should only be called from EDT." );
 			}
 
-			if ( _finish )
+			if ( finish )
 			{
 				throw new IllegalStateException( "Already finished." );
 			}
 
-			_updates.add( nodeUpdate );
+			updates.add( nodeUpdate );
 		}
 
 		/**
@@ -145,7 +141,7 @@ public class AsynchronousSceneUpdate
 				throw new IllegalStateException( "Should only be called from EDT." );
 			}
 
-			_finish = true;
+			finish = true;
 		}
 
 		/**
@@ -158,13 +154,13 @@ public class AsynchronousSceneUpdate
 		public void waitFor()
 			throws InterruptedException
 		{
-			if ( !_finish )
+			if ( !finish )
 			{
 				throw new IllegalStateException( "finish() not called" );
 			}
 
-			_waitForLock.acquire();
-			_waitForLock.release(); /// For any subsequent calls.
+			waitForLock.acquire();
+			waitForLock.release(); /// For any subsequent calls.
 		}
 
 		public void run()
@@ -173,23 +169,20 @@ public class AsynchronousSceneUpdate
 			{
 				while ( true )
 				{
-					final NodeUpdate update = _updates.poll();
+					NodeUpdate update = updates.poll();
 					if ( update == null )
 					{
-						if ( _finish )
+						if ( finish )
 						{
 							break;
 						}
-						else
+						try
 						{
-							try
-							{
-								Thread.sleep( 10L );
-							}
-							catch ( InterruptedException e )
-							{
-								// Ignore.
-							}
+							Thread.sleep( 10L );
+						}
+						catch ( InterruptedException e )
+						{
+							// Ignore.
 						}
 					}
 					else
@@ -200,7 +193,7 @@ public class AsynchronousSceneUpdate
 			}
 			finally
 			{
-				_waitForLock.release();
+				waitForLock.release();
 			}
 		}
 	}
@@ -215,7 +208,7 @@ public class AsynchronousSceneUpdate
 
 		trace( "Running asynchronous scene update." );
 
-		final PreparationRunner preparationRunner = _preparationRunner;
+		PreparationRunner preparationRunner = this.preparationRunner;
 		if ( preparationRunner == null )
 		{
 			trace( "No preparation needed. Running updates." );
@@ -225,7 +218,7 @@ public class AsynchronousSceneUpdate
 		{
 			trace( "Initiating completion of preparations." );
 			preparationRunner.finish();
-			_preparationRunner = null;
+			this.preparationRunner = null;
 
 			if ( WAIT_FOR_PREPARATIONS_ON_EDT )
 			{
@@ -238,14 +231,14 @@ public class AsynchronousSceneUpdate
 				}
 				catch ( InterruptedException e )
 				{
-					e.printStackTrace();
+					log.error( "Interrupted while waiting for preparations", e );
 				}
 				trace( "Done." );
 			}
 			else
 			{
 				trace( "Scheduling update." );
-				_executorService.submit( new Runnable()
+				executorService.submit( new Runnable()
 				{
 					public void run()
 					{
@@ -269,7 +262,7 @@ public class AsynchronousSceneUpdate
 							}
 							catch ( Exception e )
 							{
-								e.printStackTrace();
+								log.error( "Scene update failed", e );
 							}
 						}
 						else

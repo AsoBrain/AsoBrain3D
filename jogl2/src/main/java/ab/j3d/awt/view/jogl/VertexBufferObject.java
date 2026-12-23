@@ -26,7 +26,7 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.fixedfunc.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Stores geometry using vertex buffer objects.
@@ -39,16 +39,13 @@ public abstract class VertexBufferObject
 	/**
 	 * List of draw operations needed to draw the geometry stored in the buffer.
 	 */
-	protected List<DrawOperation> _drawOperations = null;
+	protected @Nullable List<DrawOperation> drawOperations = null;
 
 	/**
 	 * Specifies which attributes are specified for each vertex.
 	 */
-	protected VertexFormat _vertexFormat = null;
+	protected @Nullable VertexFormat vertexFormat = null;
 
-	/**
-	 * Constructs a new vertex buffer object.
-	 */
 	protected VertexBufferObject()
 	{
 	}
@@ -61,33 +58,18 @@ public abstract class VertexBufferObject
 	 *
 	 * @return  Vertex buffer data.
 	 */
-	protected ByteBuffer createBufferData( @NotNull final List<FaceGroup> faceGroups, @NotNull final GeometryType type )
+	protected ByteBuffer createBufferData( List<FaceGroup> faceGroups, GeometryType type )
 	{
-		final ByteBuffer vertexBuffer;
-		switch ( type )
+		return switch ( type )
 		{
 			default:
-			case FACES:
-				vertexBuffer = createBufferDataForFaces( faceGroups );
-				break;
-			case OUTLINES:
-				vertexBuffer = createBufferDataForOutlines( faceGroups );
-				break;
-			case VERTICES:
-				vertexBuffer = createBufferDataForVertices( faceGroups );
-				break;
-		}
-		return vertexBuffer;
+			case FACES: yield createBufferDataForFaces( faceGroups );
+			case OUTLINES: yield createBufferDataForOutlines( faceGroups );
+			case VERTICES: yield createBufferDataForVertices( faceGroups );
+		};
 	}
 
-	/**
-	 * Creates vertex buffer data for the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
-	protected ByteBuffer createBufferDataForFaces( final List<FaceGroup> faceGroups )
+	protected ByteBuffer createBufferDataForFaces( List<FaceGroup> faceGroups )
 	{
 		/*
 		 * Count primitives and vertices. Count triangles and quads, so they can
@@ -103,16 +85,16 @@ public abstract class VertexBufferObject
 		int quadCount = 0;
 		int primitiveCount = 0;
 
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Tessellation tessellation = face.getTessellation();
+				Tessellation tessellation = face.getTessellation();
 
-				final Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
-				for ( final TessellationPrimitive primitive : primitives )
+				Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
+				for ( TessellationPrimitive primitive : primitives )
 				{
-					final int[] vertices = primitive.getVertices();
+					int[] vertices = primitive.getVertices();
 					vertexCount += vertices.length;
 
 					if ( primitive instanceof TriangleList )
@@ -167,46 +149,46 @@ public abstract class VertexBufferObject
 		/*
 		 * Allocate a byte buffer for the vertex data.
 		 */
-		final DefaultVertexFormat vertexFormat = new DefaultVertexFormat();
-		_vertexFormat = vertexFormat;
+		var vertexFormat = new DefaultVertexFormat();
+		this.vertexFormat = vertexFormat;
 
-		final int bytesPerVertex = vertexFormat.getBytesPerVertex();
+		int bytesPerVertex = vertexFormat.getBytesPerVertex();
 
-		final ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
+		ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
 		vertexBuffer.order( ByteOrder.LITTLE_ENDIAN );
 
 		/*
 		 * All triangle faces are stored together, to render with one call.
 		 */
-		final ByteBuffer triangleBuffer = vertexBuffer.duplicate();
-		final int triangleOffset = ( vertexCount - 3 * triangleCount - 4 * quadCount ) * bytesPerVertex;
+		ByteBuffer triangleBuffer = vertexBuffer.duplicate();
+		int triangleOffset = ( vertexCount - 3 * triangleCount - 4 * quadCount ) * bytesPerVertex;
 		triangleBuffer.position( triangleOffset );
 		triangleBuffer.order( ByteOrder.LITTLE_ENDIAN );
 
 		/*
 		 * All quad faces are stored together, to render with one call.
 		 */
-		final ByteBuffer quadBuffer = vertexBuffer.duplicate();
-		final int quadOffset = ( vertexCount - 4 * quadCount ) * bytesPerVertex;
+		ByteBuffer quadBuffer = vertexBuffer.duplicate();
+		int quadOffset = ( vertexCount - 4 * quadCount ) * bytesPerVertex;
 		quadBuffer.position( quadOffset );
 		quadBuffer.order( ByteOrder.LITTLE_ENDIAN );
 
 		/*
 		 * Fill the buffer and keep track of associated draw operations.
 		 */
-		final ArrayList<DrawOperation> drawOperations = new ArrayList<DrawOperation>( primitiveCount );
-		_drawOperations = drawOperations;
+		var drawOperations = new ArrayList<DrawOperation>( primitiveCount );
+		this.drawOperations = drawOperations;
 
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Tessellation tessellation = face.getTessellation();
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				Tessellation tessellation = face.getTessellation();
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
-					final int[] vertices = primitive.getVertices();
+					int[] vertices = primitive.getVertices();
 
-					final ByteBuffer buffer;
+					ByteBuffer buffer;
 					int mode = -1;
 
 					if ( primitive instanceof TriangleList )
@@ -248,9 +230,9 @@ public abstract class VertexBufferObject
 						throw new IllegalArgumentException( "Unsupported primitive: " + primitive );
 					}
 
-					final int offset = buffer.position();
+					int offset = buffer.position();
 
-					for ( final int vertexIndex : vertices )
+					for ( int vertexIndex : vertices )
 					{
 						vertexFormat.encode( buffer, vertexIndex, face, faceGroup );
 					}
@@ -277,25 +259,18 @@ public abstract class VertexBufferObject
 		return vertexBuffer;
 	}
 
-	/**
-	 * Creates vertex buffer data for the outlines of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
-	protected ByteBuffer createBufferDataForOutlines( final List<FaceGroup> faceGroups )
+	protected ByteBuffer createBufferDataForOutlines( List<FaceGroup> faceGroups )
 	{
 		/*
 		 * Count primitives and vertices.
 		 */
 		int vertexCount = 0;
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<int[]> outlines = face.getOutlines();
-				for ( final int[] outline : outlines )
+				List<int[]> outlines = face.getOutlines();
+				for ( int[] outline : outlines )
 				{
 					vertexCount += ( outline.length - 1 ) * 2;
 				}
@@ -305,22 +280,22 @@ public abstract class VertexBufferObject
 		/*
 		 * Allocate a byte buffer for the vertex data.
 		 */
-		final SimpleVertexFormat vertexFormat = new SimpleVertexFormat();
-		_vertexFormat = vertexFormat;
+		var vertexFormat = new SimpleVertexFormat();
+		this.vertexFormat = vertexFormat;
 
-		final int bytesPerVertex = vertexFormat.getBytesPerVertex();
+		int bytesPerVertex = vertexFormat.getBytesPerVertex();
 
-		final ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
+		ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
 		vertexBuffer.order( ByteOrder.LITTLE_ENDIAN );
 
 		/*
 		 * Fill the buffer and keep track of associated draw operations.
 		 */
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				for ( final int[] outline : face.getOutlines() )
+				for ( int[] outline : face.getOutlines() )
 				{
 					for ( int i = 0; i < outline.length - 1; i++ )
 					{
@@ -331,31 +306,24 @@ public abstract class VertexBufferObject
 			}
 		}
 
-		_drawOperations = Collections.<DrawOperation>singletonList( new DrawArrays( GL.GL_LINES, 0, vertexCount ) );
+		drawOperations = Collections.<DrawOperation>singletonList( new DrawArrays( GL.GL_LINES, 0, vertexCount ) );
 
 		vertexBuffer.rewind();
 		return vertexBuffer;
 	}
 
-	/**
-	 * Creates vertex buffer data for the vertices of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 *
-	 * @return  Vertex buffer data.
-	 */
-	protected ByteBuffer createBufferDataForVertices( final List<FaceGroup> faceGroups )
+	protected ByteBuffer createBufferDataForVertices( List<FaceGroup> faceGroups )
 	{
 		/*
 		 * Count primitives and vertices.
 		 */
 		int vertexCount = 0;
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<int[]> outlines = face.getOutlines();
-				for ( final int[] outline : outlines )
+				List<int[]> outlines = face.getOutlines();
+				for ( int[] outline : outlines )
 				{
 					vertexCount += ( outline.length - 1 ) * 2;
 				}
@@ -365,22 +333,22 @@ public abstract class VertexBufferObject
 		/*
 		 * Allocate a byte buffer for the vertex data.
 		 */
-		final SimpleVertexFormat vertexFormat = new SimpleVertexFormat();
-		_vertexFormat = vertexFormat;
+		var vertexFormat = new SimpleVertexFormat();
+		this.vertexFormat = vertexFormat;
 
-		final int bytesPerVertex = vertexFormat.getBytesPerVertex();
+		int bytesPerVertex = vertexFormat.getBytesPerVertex();
 
-		final ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
+		ByteBuffer vertexBuffer = ByteBuffer.allocate( vertexCount * bytesPerVertex );
 		vertexBuffer.order( ByteOrder.LITTLE_ENDIAN );
 
 		/*
 		 * Fill the buffer and keep track of associated draw operations.
 		 */
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				for ( final int[] outline : face.getOutlines() )
+				for ( int[] outline : face.getOutlines() )
 				{
 					for ( int i = 0; i < outline.length - 1; i++ )
 					{
@@ -391,7 +359,7 @@ public abstract class VertexBufferObject
 			}
 		}
 
-		_drawOperations = Collections.<DrawOperation>singletonList( new DrawArrays( GL.GL_LINES, 0, vertexCount ) );
+		drawOperations = Collections.<DrawOperation>singletonList( new DrawArrays( GL.GL_LINES, 0, vertexCount ) );
 
 		vertexBuffer.rewind();
 		return vertexBuffer;
@@ -403,14 +371,14 @@ public abstract class VertexBufferObject
 	 *
 	 * @param   gl  OpenGL interface.
 	 */
-	protected void performDrawOperations( final GL gl )
+	protected void performDrawOperations( GL gl )
 	{
-		_vertexFormat.enable( gl );
-		for ( final DrawOperation drawOperation : _drawOperations )
+		vertexFormat.enable( gl );
+		for ( DrawOperation drawOperation : drawOperations )
 		{
 			drawOperation.draw( gl );
 		}
-		_vertexFormat.disable( gl );
+		vertexFormat.disable( gl );
 	}
 
 	/**
@@ -435,42 +403,35 @@ public abstract class VertexBufferObject
 		/**
 		 * Type of primitives to be drawn.
 		 */
-		private int _mode;
+		private int mode;
 
 		/**
 		 * Index of the first vertex.
 		 */
-		private int _start;
+		private int start;
 
 		/**
 		 * Number of vertices.
 		 */
-		private int _count;
+		private int count;
 
-		/**
-		 * Constructs a new {@link GL#glDrawArrays} call.
-		 *
-		 * @param   mode    Type of primitives to be drawn.
-		 * @param   start   Index of the first vertex.
-		 * @param   count   Number of vertices.
-		 */
-		private DrawArrays( final int mode, final int start, final int count )
+		private DrawArrays( int mode, int start, int count )
 		{
-			_mode = mode;
-			_count = count;
-			_start = start;
+			this.mode = mode;
+			this.count = count;
+			this.start = start;
 		}
 
-		public void draw( final GL gl )
+		public void draw( GL gl )
 		{
-			gl.glDrawArrays( _mode, _start, _count );
+			gl.glDrawArrays( mode, start, count );
 		}
 
 		@Override
 		public String toString()
 		{
-			final Class<?> clazz = getClass();
-			return clazz.getName() + "[mode=" + _mode + ", start=" + _start + ", count=" + _count + ']';
+			Class<?> clazz = getClass();
+			return clazz.getName() + "[mode=" + mode + ", start=" + start + ", count=" + count + ']';
 		}
 	}
 
@@ -483,42 +444,34 @@ public abstract class VertexBufferObject
 		/**
 		 * Type of primitives to be drawn.
 		 */
-		private int _mode;
+		private int mode;
 
 		/**
 		 * Number of vertices.
 		 */
-		private int _count;
+		private int count;
 
 		/**
 		 * Data type of vertex indices.
 		 */
-		private int _type;
+		private int type;
 
 		/**
 		 * Index of the first vertex index.
 		 */
-		private long _indices;
+		private long indices;
 
-		/**
-		 * Constructs a new {@link GL#glDrawArrays} call.
-		 *
-		 * @param   mode        Type of primitives to be drawn.
-		 * @param   count       Number of vertices.
-		 * @param   type        Data type of vertex indices.
-		 * @param   indices     Index of the first vertex index.
-		 */
-		private DrawElements( final int mode, final int count, final int type, final long indices )
+		private DrawElements( int mode, int count, int type, long indices )
 		{
-			_mode = mode;
-			_count = count;
-			_type = type;
-			_indices = indices;
+			this.mode = mode;
+			this.count = count;
+			this.type = type;
+			this.indices = indices;
 		}
 
-		public void draw( final GL gl )
+		public void draw( GL gl )
 		{
-			gl.glDrawElements( _mode, _count, _type, _indices );
+			gl.glDrawElements( mode, count, type, indices );
 		}
 	}
 
@@ -533,14 +486,14 @@ public abstract class VertexBufferObject
 		 *
 		 * @param   gl  OpenGL interface.
 		 */
-		void enable( @NotNull GL gl );
+		void enable( GL gl );
 
 		/**
 		 * Disables drawing of geometry with this vertex format.
 		 *
 		 * @param   gl  OpenGL interface.
 		 */
-		void disable( @NotNull GL gl );
+		void disable( GL gl );
 
 		/**
 		 * Returns the number of bytes needed to store one vertex using this
@@ -559,7 +512,7 @@ public abstract class VertexBufferObject
 		 * @param   face            Face that contains the vertex.
 		 * @param   faceGroup       Face group containing the face.
 		 */
-		void encode( @NotNull ByteBuffer target, int vertexIndex, @NotNull Face3D face, @NotNull FaceGroup faceGroup );
+		void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup );
 	}
 
 	/**
@@ -574,37 +527,37 @@ public abstract class VertexBufferObject
 			return 12 + 12 + 8; // vertex + normal + texcoord
 		}
 
-		public void enable( @NotNull final GL gl )
+		public void enable( GL gl )
 		{
-			final GL2 gl2 = gl.getGL2();
+			GL2 gl2 = gl.getGL2();
 
 			gl2.glEnableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
 			gl2.glEnableClientState( GLPointerFunc.GL_NORMAL_ARRAY );
 			gl2.glEnableClientState( GLPointerFunc.GL_TEXTURE_COORD_ARRAY );
 
-			final int bytesPerVertex = getBytesPerVertex();
+			int bytesPerVertex = getBytesPerVertex();
 			gl2.glVertexPointer( 3, GL.GL_FLOAT, bytesPerVertex, 0L );
 			gl2.glNormalPointer( GL.GL_FLOAT, bytesPerVertex, 12L );
 			gl2.glTexCoordPointer( 2, GL.GL_FLOAT, bytesPerVertex, 24L );
 		}
 
-		public void disable( @NotNull final GL gl )
+		public void disable( GL gl )
 		{
-			final GL2 gl2 = gl.getGL2();
+			GL2 gl2 = gl.getGL2();
 			gl2.glDisableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
 			gl2.glDisableClientState( GLPointerFunc.GL_NORMAL_ARRAY );
 			gl2.glDisableClientState( GLPointerFunc.GL_TEXTURE_COORD_ARRAY );
 		}
 
-		public void encode( @NotNull final ByteBuffer target, final int vertexIndex, @NotNull final Face3D face, @NotNull final FaceGroup faceGroup )
+		public void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup )
 		{
-			final Vertex3D vertex = face.getVertex( vertexIndex );
+			Vertex3D vertex = face.getVertex( vertexIndex );
 
 			target.putFloat( (float)vertex.point.x );
 			target.putFloat( (float)vertex.point.y );
 			target.putFloat( (float)vertex.point.z );
 
-			final Vector3D normal;
+			Vector3D normal;
 			if ( faceGroup.isSmooth() )
 			{
 				normal = face.getVertexNormal( vertexIndex );
@@ -633,24 +586,24 @@ public abstract class VertexBufferObject
 			return 12;
 		}
 
-		public void enable( @NotNull final GL gl )
+		public void enable( GL gl )
 		{
-			final GL2 gl2 = gl.getGL2();
+			GL2 gl2 = gl.getGL2();
 			gl2.glEnableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
 
-			final int bytesPerVertex = getBytesPerVertex();
+			int bytesPerVertex = getBytesPerVertex();
 			gl2.glVertexPointer( 3, GL.GL_FLOAT, bytesPerVertex, 0L );
 		}
 
-		public void disable( @NotNull final GL gl )
+		public void disable( GL gl )
 		{
-			final GL2 gl2 = gl.getGL2();
+			GL2 gl2 = gl.getGL2();
 			gl2.glDisableClientState( GLPointerFunc.GL_VERTEX_ARRAY );
 		}
 
-		public void encode( @NotNull final ByteBuffer target, final int vertexIndex, @NotNull final Face3D face, @NotNull final FaceGroup faceGroup )
+		public void encode( ByteBuffer target, int vertexIndex, Face3D face, FaceGroup faceGroup )
 		{
-			final Vertex3D vertex = face.getVertex( vertexIndex );
+			Vertex3D vertex = face.getVertex( vertexIndex );
 			target.putFloat( (float)vertex.point.x );
 			target.putFloat( (float)vertex.point.y );
 			target.putFloat( (float)vertex.point.z );

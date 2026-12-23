@@ -30,9 +30,6 @@ import ab.j3d.awt.view.java2d.*;
  */
 public class RenderEngineFactory
 {
-	/**
-	 * Constructs a new instance.
-	 */
 	private RenderEngineFactory()
 	{
 	}
@@ -46,13 +43,13 @@ public class RenderEngineFactory
 	 *
 	 * @return JOGL render engine.
 	 */
-	public static RenderEngine createJOGLEngine( final TextureLibrary textureLibrary, final JOGLConfiguration configuration )
+	public static RenderEngine createJOGLEngine( TextureLibrary textureLibrary, JOGLConfiguration configuration )
 	{
 		try
 		{
-			final Class<?> clazz = Class.forName( "ab.j3d.awt.view.jogl.JOGLEngine" );
-			final Class<? extends RenderEngine> engineClass = clazz.asSubclass( RenderEngine.class );
-			final Constructor<? extends RenderEngine> constructor = engineClass.getConstructor( TextureLibrary.class, JOGLConfiguration.class );
+			Class<?> clazz = Class.forName( "ab.j3d.awt.view.jogl.JOGLEngine" );
+			Class<? extends RenderEngine> engineClass = clazz.asSubclass( RenderEngine.class );
+			Constructor<? extends RenderEngine> constructor = engineClass.getConstructor( TextureLibrary.class, JOGLConfiguration.class );
 			return constructor.newInstance( textureLibrary, configuration );
 		}
 		catch ( ClassNotFoundException ignored )

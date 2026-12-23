@@ -18,63 +18,53 @@
  */
 package ab.j3d.loader;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.net.*;
 import java.util.zip.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class loads a specified resource from a ZIP-archive.
  *
  * @author Wijnand Wieskamp
  */
+@Slf4j
 public class ZipResourceLoader
 	implements ResourceLoader
 {
 	/**
 	 * URL of ZIP file.
 	 */
-	private final URL _zipUrl;
+	private final @Nullable URL zipUrl;
 
 	/**
 	 *  The zip file as binary data.
 	 */
-	private byte[] _zipData;
+	private byte @Nullable [] zipData;
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param   zipUrl  URL to ZIP archive.
-	 */
-	public ZipResourceLoader( @NotNull final URL zipUrl )
+	public ZipResourceLoader( URL zipUrl )
 	{
-		_zipUrl = zipUrl;
-		_zipData = null;
+		this.zipUrl = zipUrl;
+		zipData = null;
 	}
 
-	/**
-	 * Constructs resource loader for ZIP file.
-	 *
-	 * @param   zipData     Contents of ZIP file.
-	 */
-	public ZipResourceLoader( @NotNull final byte[] zipData )
+	public ZipResourceLoader( byte[] zipData )
 	{
-		_zipUrl = null;
-		_zipData = zipData;
+		zipUrl = null;
+		this.zipData = zipData;
 	}
 
-	@Nullable
-	public URL getResource( final String path )
+	public @Nullable URL getResource( @Nullable String path )
 	{
 		URL result = null;
 
-		final URL zipUrl = _zipUrl;
 		if ( ( zipUrl != null ) && ( path != null ) && !path.isEmpty() )
 		{
 			try
 			{
-				final String separator = ( path.charAt( 0 ) == '/' ) ? "!" : "!/";
+				String separator = ( path.charAt( 0 ) == '/' ) ? "!" : "!/";
 				result = new URL( "jar:" + zipUrl.toExternalForm() + separator + path );
 			}
 			catch ( MalformedURLException e )
@@ -86,15 +76,15 @@ public class ZipResourceLoader
 		return result;
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
-		final byte[] binaryData = _zipData;
+		byte[] binaryData = zipData;
 		InputStream result = null;
 		if ( ( binaryData == null ) || ( binaryData.length > 0 ) )
 		{
 			try
 			{
-				final ZipInputStream zis = getZipInputStream();
+				ZipInputStream zis = getZipInputStream();
 				try
 				{
 					for ( ZipEntry zipEntry = zis.getNextEntry(); zipEntry != null; zipEntry = zis.getNextEntry() )
@@ -117,7 +107,7 @@ public class ZipResourceLoader
 			}
 			catch ( IOException e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to read zip resource", e );
 			}
 		}
 
@@ -134,15 +124,15 @@ public class ZipResourceLoader
 	private ZipInputStream getZipInputStream()
 		throws IOException
 	{
-		byte[] binaryData = _zipData;
+		byte[] binaryData = zipData;
 		if ( binaryData == null )
 		{
-			final ByteArrayOutputStream bos = new ByteArrayOutputStream();
+			var bos = new ByteArrayOutputStream();
 
-			final InputStream in = _zipUrl.openStream();
+			InputStream in = zipUrl.openStream();
 			try
 			{
-				final byte [] buffer = new byte[ 10240 ];
+				byte [] buffer = new byte[ 10240 ];
 				for ( int length = in.read( buffer ); length > 0; length = in.read( buffer ) )
 				{
 					bos.write( buffer, 0, length );
@@ -154,7 +144,7 @@ public class ZipResourceLoader
 			}
 
 			binaryData = bos.toByteArray();
-			_zipData = binaryData;
+			zipData = binaryData;
 		}
 
 		return new ZipInputStream( new ByteArrayInputStream( binaryData ) );

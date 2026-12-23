@@ -20,6 +20,8 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import javax.swing.*;
 
 import ab.j3d.control.*;
@@ -37,62 +39,26 @@ public class ContentNodeContextMenu
 	/**
 	 * {@link ControlInputEvent} that triggered this popup.
 	 */
-	private final ControlInputEvent _controlInputEvent;
+	@Getter
+	private final ControlInputEvent controlInputEvent;
 
 	/**
 	 * {@link ContentNode} for which this popup is created.
 	 */
-	private final ContentNode _contentNode;
+	@Getter
+	private final ContentNode contentNode;
 
 	/**
 	 * {@link Face3DIntersection} between node and pointer.
 	 */
-	private final Face3DIntersection _face3DIntersection;
+	@Getter
+	private final Face3DIntersection face3DIntersection;
 
-	/**
-	 * Create a {@link ContentNodeContextMenu} with the specified properties.
-	 *
-	 * @param   label               The string that a UI may use to display as a
-	 *                              title for the popup menu.
-	 * @param   controlInputEvent   {@link ControlInputEvent} that triggered this popup.
-	 * @param   contentNode         {@link ContentNode} for which this popup is created.
-	 * @param   face3DIntersection  {@link Face3DIntersection} between node and pointer.
-	 */
-	public ContentNodeContextMenu( final String label, final ControlInputEvent controlInputEvent, final ContentNode contentNode, final Face3DIntersection face3DIntersection )
+	public ContentNodeContextMenu( @Nullable String label, ControlInputEvent controlInputEvent, ContentNode contentNode, Face3DIntersection face3DIntersection )
 	{
 		super( label );
-		_contentNode = contentNode;
-		_controlInputEvent  = controlInputEvent;
-		_face3DIntersection = face3DIntersection;
-	}
-
-	/**
-	 * Get {@link ControlInputEvent} that triggered this popup.
-	 *
-	 * @return  {@link ControlInputEvent} that triggered this popup.
-	 */
-	public ControlInputEvent getControlInputEvent()
-	{
-		return _controlInputEvent;
-	}
-
-	/**
-	 * Get {@link ContentNode} for which this popup is created.
-	 *
-	 * @return  {@link ContentNode} for which this popup is created.
-	 */
-	public ContentNode getContentNode()
-	{
-		return _contentNode;
-	}
-
-	/**
-	 * Get {@link Face3DIntersection} between node and pointer.
-	 *
-	 * @return  {@link Face3DIntersection} between node and pointer.
-	 */
-	public Face3DIntersection getFace3DIntersection()
-	{
-		return _face3DIntersection;
+		this.contentNode = contentNode;
+		this.controlInputEvent  = controlInputEvent;
+		this.face3DIntersection = face3DIntersection;
 	}
 }

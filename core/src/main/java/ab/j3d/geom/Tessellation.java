@@ -18,10 +18,11 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represents a tessellation.
@@ -380,75 +381,47 @@ public class Tessellation
 	/**
 	 * Primitives that the tessellation consists of.
 	 */
-	@NotNull
-	protected final List<TessellationPrimitive> _primitives;
+	@Getter
+	protected final List<TessellationPrimitive> primitives;
 
 	/**
 	 * Outlines of tessellated shapes. Each entry in this list is an array with
 	 * a list of indices in {@link Face3D#getVertices()} that forms a line
 	 * strip.
 	 */
-	@NotNull
-	private List<int[]> _outlines;
+	@Getter
+	@Setter
+	private List<int[]> outlines;
 
-	/**
-	 * Constructs a new tessellation.
-	 * <dl>
-	 *  <dt><strong>WARNING</strong></dt>
-	 *  <dd>The supplied collections are used as-is for efficiency. Therefore,
-	 *    changes to the collections are not isolated from this object!</dd>
-	 * </dl>
-	 *
-	 * @param outlines   Outlines of tessellated shapes.
-	 * @param primitives Primitives that define the tessellation.
-	 */
-	public Tessellation( @NotNull final List<int[]> outlines, @NotNull final List<TessellationPrimitive> primitives )
+	public Tessellation( List<int[]> outlines, List<TessellationPrimitive> primitives )
 	{
-		_outlines = outlines;
-		_primitives = primitives;
-	}
-
-	@NotNull
-	public List<TessellationPrimitive> getPrimitives()
-	{
-		return _primitives;
-	}
-
-	@NotNull
-	public List<int[]> getOutlines()
-	{
-		return _outlines;
-	}
-
-	public void setOutlines( @NotNull final List<int[]> outlines )
-	{
-		_outlines = outlines;
+		this.outlines = outlines;
+		this.primitives = primitives;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _primitives.hashCode() * 31 + _outlines.hashCode();
+		return primitives.hashCode() * 31 + outlines.hashCode();
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
 		boolean result = false;
 		if ( obj == this )
 		{
 			result = true;
 		}
-		else if ( obj instanceof Tessellation )
+		else if ( obj instanceof Tessellation other )
 		{
-			final Tessellation other = (Tessellation)obj;
-			result = _primitives.equals( other._primitives ) &&
-			         _outlines.size() == other._outlines.size();
+			result = primitives.equals( other.primitives ) &&
+			         outlines.size() == other.outlines.size();
 			if ( result )
 			{
-				for ( int i = 0; i < _outlines.size(); i++ )
+				for ( int i = 0; i < outlines.size(); i++ )
 				{
-					if ( !Arrays.equals( _outlines.get( i ), other._outlines.get( i ) ) )
+					if ( !Arrays.equals( outlines.get( i ), other.outlines.get( i ) ) )
 					{
 						result = false;
 						break;

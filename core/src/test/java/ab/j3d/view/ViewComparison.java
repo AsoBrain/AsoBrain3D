@@ -18,6 +18,8 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
@@ -44,9 +46,6 @@ import ab.j3d.pov.*;
 public class ViewComparison
 implements Runnable
 {
-	/**
-	 * Whether to include a POV view.
-	 */
 	private static final boolean INCLUDE_POV_VIEW = true;
 
 	/**
@@ -59,91 +58,88 @@ implements Runnable
 	 */
 	private static final boolean SPECULAR_HIGHLIGHTS = true;
 
-	/**
-	 * Texture library.
-	 */
-	private final ClassLoaderTextureLibrary _textureLibrary = new ClassLoaderTextureLibrary();
+	private final ClassLoaderTextureLibrary textureLibrary = new ClassLoaderTextureLibrary();
 
 	/**
 	 * Run application.
 	 *
 	 * @param args Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		SwingUtilities.invokeLater( new ViewComparison() );
 	}
 
 	public void run()
 	{
-		final ArrayList<Template> templates = new ArrayList<Template>();
+		var templates = new ArrayList<Template>();
 		templates.add( new DefaultTemplate() );
 		templates.add( new DiffuseOnlyTemplate() );
 		templates.add( new AmbientOnlyTemplate() );
 
-		final JFrame frame = new JFrame( "AB3D View Comparison Tool" );
+		var frame = new JFrame( "AB3D View Comparison Tool" );
 		frame.setLayout( new GridLayout( 1, 0 ) );
 		frame.setDefaultCloseOperation( WindowConstants.DISPOSE_ON_CLOSE );
 		frame.addWindowListener( new WindowAdapter()
 		{
 			@Override
-			public void windowClosed( final WindowEvent e )
+			public void windowClosed( WindowEvent e )
 			{
 				System.exit( 0 );
 			}
 		} );
 
-		for ( final Template template : templates )
+		for ( Template template : templates )
 		{
-			final JPanel layoutPanel = new JPanel();
+			var layoutPanel = new JPanel();
 			layoutPanel.setLayout( new GridLayout( 0, 1 ) );
 
-			final Scene scene = new Scene( Scene.MM );
+			var scene = new Scene( Scene.MM );
 			template.createModel( scene );
 
-			final Collection<RenderEngine> renderEngines = createRenderEngines( scene );
+			Collection<RenderEngine> renderEngines = createRenderEngines( scene );
 			View3D view = null;
-			for ( final RenderEngine model : renderEngines )
+			for ( RenderEngine model : renderEngines )
 			{
 				view = model.createView( scene );
 				template.configureView( view );
 
-				final Component component = view.getComponent();
+				Component component = view.getComponent();
 				layoutPanel.add( component );
 			}
 
 			if ( ( view != null ) && INCLUDE_POV_VIEW )
 			{
-				final View3D finalView = view;
+				View3D finalView = view;
 
-				final JLabel povComponent = new JLabel();
+				var povComponent = new JLabel();
 				layoutPanel.add( povComponent );
 
-				final SwingWorker<Object, BufferedImage> povImageRenderer = new SwingWorker<Object, BufferedImage>()
+				SwingWorker<Object, BufferedImage> povImageRenderer = new SwingWorker<>()
 				{
 					@Override
-					protected Object doInBackground()
+					protected @Nullable Object doInBackground()
 					throws Exception
 					{
-						final Thread thread = Thread.currentThread();
+						Thread thread = Thread.currentThread();
 						thread.setPriority( Thread.MIN_PRIORITY );
 
 						while ( !isCancelled() )
 						{
-							final Dimension size = povComponent.getSize();
+							Dimension size = povComponent.getSize();
 							if ( ( size.width > 0 ) && ( size.height > 0 ) )
 							{
-								final String cameraName = finalView.getLabel();
-								final Matrix3D view2Scene = finalView.getView2Scene();
-								final double cameraAngle = Math.toDegrees( finalView.getFieldOfView() );
-								final double aspectRatio = (double)size.width / (double)size.height;
+								String cameraName = finalView.getLabel();
+								Matrix3D view2Scene = finalView.getView2Scene();
+								double cameraAngle = Math.toDegrees( finalView.getFieldOfView() );
+								double aspectRatio = (double)size.width / (double)size.height;
 
-								final AbToPovConverter converter = new AbToPovConverter();
-								final PovScene povScene = converter.convert( scene );
+								var converter = new AbToPovConverter();
+								PovScene povScene = converter.convert( scene );
 								povScene.add( new PovCamera( cameraName, view2Scene, cameraAngle, aspectRatio ) );
 								povScene.setBackground( new PovVector( 0.5f, 0.5f, 0.5f ) );
 
-								publish( PovRenderer.render( povScene, null, null, size.width, size.height, null, new PrintWriter( System.err ), true, _textureLibrary ) );
+								publish( PovRenderer.render( povScene, null, null, size.width, size.height, null, new PrintWriter( System.err ), true, textureLibrary ) );
 							}
 							Thread.sleep( 1000L );
 						}
@@ -151,11 +147,11 @@ implements Runnable
 					}
 
 					@Override
-					protected void process( final List<BufferedImage> chunks )
+					protected void process( List<BufferedImage> chunks )
 					{
 						try
 						{
-							final BufferedImage image = chunks.get( chunks.size() - 1 );
+							BufferedImage image = chunks.getLast();
 							povComponent.setIcon( new ImageIcon( image ) );
 						}
 						catch ( Exception e )
@@ -168,7 +164,7 @@ implements Runnable
 				frame.addWindowListener( new WindowAdapter()
 				{
 					@Override
-					public void windowClosed( final WindowEvent e )
+					public void windowClosed( WindowEvent e )
 					{
 						povImageRenderer.cancel( false );
 					}
@@ -183,58 +179,50 @@ implements Runnable
 		frame.setVisible( true );
 	}
 
-	private Collection<RenderEngine> createRenderEngines( final Scene scene )
+	private Collection<RenderEngine> createRenderEngines( Scene scene )
 	{
-		final Collection<RenderEngine> models = new ArrayList<RenderEngine>();
-		models.add( RenderEngineFactory.createJOGLEngine( _textureLibrary, new JOGLConfiguration() ) );
+		Collection<RenderEngine> models = new ArrayList<>();
+		models.add( RenderEngineFactory.createJOGLEngine( textureLibrary, new JOGLConfiguration() ) );
 //		models.add( new Java3dEngine( scene, Color.GRAY ) );
 		return models;
 	}
 
 	private abstract static class Template
 	{
-		private Vector3D _cameraLocation;
+		@Setter
+		private Vector3D cameraLocation;
 
-		private Vector3D _cameraTarget;
+		@Setter
+		private Vector3D cameraTarget;
 
 		protected Template()
 		{
-			_cameraLocation = new Vector3D( 500.0, -500.0, 500.0 );
-			_cameraTarget = new Vector3D( 0.0, 150.0, 40.0 );
+			cameraLocation = new Vector3D( 500.0, -500.0, 500.0 );
+			cameraTarget = new Vector3D( 0.0, 150.0, 40.0 );
 //			_cameraLocation = new Vector3D( 4000.0, 1500.0, 4000.0 );
 //			_cameraTarget   = new Vector3D( 0.0, 1500.0, 40.0 );
 		}
 
-		public void setCameraLocation( final Vector3D cameraLocation )
+		public void configureView( View3D target )
 		{
-			_cameraLocation = cameraLocation;
+			target.setCameraControl( new FromToCameraControl( target, cameraLocation, cameraTarget ) );
 		}
 
-		public void setCameraTarget( final Vector3D cameraTarget )
-		{
-			_cameraTarget = cameraTarget;
-		}
-
-		public void configureView( final View3D target )
-		{
-			target.setCameraControl( new FromToCameraControl( target, _cameraLocation, _cameraTarget ) );
-		}
-
-		public abstract void createModel( final Scene target );
+		public abstract void createModel( Scene target );
 	}
 
 	private static class DefaultTemplate
 	extends Template
 	{
 		@Override
-		public void createModel( final Scene target )
+		public void createModel( Scene target )
 		{
-			final BasicAppearance solid = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "solid";
-			final BasicAppearance shiny = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "shiny";
-			final BasicAppearance shinier = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "shinier";
-			final BasicAppearance textured = BasicAppearance.createForColor( new Color4f( 0xffffffff ) ); // "textured";
-			final BasicAppearance textured2 = BasicAppearance.createForColor( new Color4f( 0xff0080ff ) ); // "textured2";
-			final BasicAppearance textured3 = BasicAppearance.createForColor( new Color4f( 0xffff0000 ) ); // "textured3";
+			BasicAppearance solid = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "solid";
+			BasicAppearance shiny = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "shiny";
+			BasicAppearance shinier = BasicAppearance.createForColor( new Color4f( 0xffff8000 ) ); // "shinier";
+			BasicAppearance textured = BasicAppearance.createForColor( new Color4f( 0xffffffff ) ); // "textured";
+			BasicAppearance textured2 = BasicAppearance.createForColor( new Color4f( 0xff0080ff ) ); // "textured2";
+			BasicAppearance textured3 = BasicAppearance.createForColor( new Color4f( 0xffff0000 ) ); // "textured3";
 
 			if ( SPECULAR_HIGHLIGHTS )
 			{
@@ -248,7 +236,7 @@ implements Runnable
 
 			shiny.setShininess( 64 );
 			shinier.setShininess( 128 );
-			final TextureMap colorMap = new BasicTextureMap( "decors/CB.jpg" );
+			TextureMap colorMap = new BasicTextureMap( "decors/CB.jpg" );
 			textured.setColorMap( colorMap );
 			textured2.setColorMap( colorMap );
 			textured3.setColorMap( colorMap );
@@ -276,19 +264,19 @@ implements Runnable
 			 */
 			double z = 0.0;
 			int j = 0;
-			for ( final Color4 diffuseColor : Arrays.asList( new Color4f( 0xff8000 ), Color4.GREEN, new Color4f( 0x4080ff ) ) )
+			for ( Color4 diffuseColor : Arrays.asList( new Color4f( 0xff8000 ), Color4.GREEN, new Color4f( 0x4080ff ) ) )
 			{
 				int i = 0;
-				for ( final Color4 ambientColor : Arrays.asList( Color4.RED, Color4.ORANGE, Color4.YELLOW, new Color4f( 0x80ff00 ), Color4.GREEN, Color4.CYAN, new Color4f( 0x0080ff ), Color4.BLUE, Color4.MAGENTA ) )
+				for ( Color4 ambientColor : Arrays.asList( Color4.RED, Color4.ORANGE, Color4.YELLOW, new Color4f( 0x80ff00 ), Color4.GREEN, Color4.CYAN, new Color4f( 0x0080ff ), Color4.BLUE, Color4.MAGENTA ) )
 				{
-					final BasicAppearance appearance = new BasicAppearance(); // code = "ambient" + j;
+					var appearance = new BasicAppearance(); // code = "ambient" + j;
 					appearance.setAmbientColor( ambientColor );
 					appearance.setDiffuseColor( diffuseColor );
 					appearance.setSpecularColor( Color4.WHITE );
 					appearance.setShininess( 16 );
 
-					final double x = (double)( i % 3 ) * 100.0 - 100.0;
-					final double y = (double)( i / 3 ) * 100.0 + 200.0;
+					double x = (double)( i % 3 ) * 100.0 - 100.0;
+					double y = (double)( i / 3 ) * 100.0 + 200.0;
 					target.addContentNode( "ambient-sphere-" + j, Matrix3D.getTranslation( x, y, z ), new Sphere3D( 40.0, 16, 16, appearance ) );
 
 					i++;
@@ -310,20 +298,20 @@ implements Runnable
 			createLights( target );
 		}
 
-		protected void createLights( final Scene target )
+		protected void createLights( Scene target )
 		{
 			target.setAmbient( 0.5f, 0.5f, 0.5f );
 			createDiffuseLights( target );
 		}
 
-		protected void createDiffuseLights( final Scene target )
+		protected void createDiffuseLights( Scene target )
 		{
-			final Light3D pointLight = new Light3D();
+			var pointLight = new Light3D();
 			pointLight.setIntensity( 0.5f );
 			pointLight.setFallOff( FALL_OFF );
 			target.addContentNode( "light-1", Matrix3D.getTranslation( 1000.0, -1000.0, 1000.0 ), pointLight );
 
-			final SpotLight3D spotLight = new SpotLight3D( Vector3D.normalize( 1.0, 1.0, -1.0 ), 10.0f );
+			var spotLight = new SpotLight3D( Vector3D.normalize( 1.0, 1.0, -1.0 ), 10.0f );
 			spotLight.setIntensity( 2.0f );
 			spotLight.setFallOff( FALL_OFF );
 			spotLight.setConcentration( 32.0f );
@@ -335,7 +323,7 @@ implements Runnable
 	extends DefaultTemplate
 	{
 		@Override
-		protected void createLights( final Scene target )
+		protected void createLights( Scene target )
 		{
 			createDiffuseLights( target );
 		}
@@ -345,7 +333,7 @@ implements Runnable
 	extends DefaultTemplate
 	{
 		@Override
-		protected void createLights( final Scene target )
+		protected void createLights( Scene target )
 		{
 			target.setAmbient( 0.5f, 0.5f, 0.5f );
 		}

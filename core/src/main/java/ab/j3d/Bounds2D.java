@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 /**
  * This class represents rectangular 2D bounds.
  *
@@ -129,7 +130,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the point is within these bounds;
 	 *          {@code false} otherwise.
 	 */
-	public boolean contains( final Vector2D point )
+	public boolean contains( Vector2D point )
 	{
 		return contains( point.getX(), point.getY() );
 	}
@@ -143,7 +144,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the point is within these bounds;
 	 *          {@code false} otherwise.
 	 */
-	public boolean contains( final double x, final double y )
+	public boolean contains( double x, double y )
 	{
 		return ( ( x >= getMinX() ) && ( y >= getMinY() ) && ( x <= getMaxX() ) && ( y <= getMaxY() ) );
 	}
@@ -156,7 +157,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the other bounds are contained wihin these
 	 *          bounds; {@code false} otherwise.
 	 */
-	public boolean contains( final Bounds2D other )
+	public boolean contains( Bounds2D other )
 	{
 		return contains( other.getMinX(), other.getMinY(), other.getMaxX(), other.getMaxY() );
 	}
@@ -172,7 +173,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the other bounds are contained wihin these
 	 *          bounds; {@code false} otherwise.
 	 */
-	public boolean contains( final double minX, final double minY, final double maxX, final double maxY )
+	public boolean contains( double minX, double minY, double maxX, double maxY )
 	{
 		return ( ( minX >= getMinX() ) && ( maxX <= getMaxX() ) && ( minY >= getMinY() ) && ( maxY <= getMaxY() ) );
 	}
@@ -185,7 +186,7 @@ public abstract class Bounds2D
 	 * @return  Intersection of bounds;
 	 *          {@code null} if the bounds are disjunct.
 	 */
-	public VarBounds2D intersect( final Bounds2D other )
+	public VarBounds2D intersect( Bounds2D other )
 	{
 		return intersect( this, other );
 	}
@@ -199,12 +200,12 @@ public abstract class Bounds2D
 	 * @return  Intersection of bounds;
 	 *          {@code null} if the bounds are disjunct.
 	 */
-	public static VarBounds2D intersect( final Bounds2D bounds1, final Bounds2D bounds2 )
+	public static @Nullable VarBounds2D intersect( Bounds2D bounds1, Bounds2D bounds2 )
 	{
-		final double x1 = Math.max( bounds1.getMinX(), bounds2.getMinX() );
-		final double y1 = Math.max( bounds1.getMinY(), bounds2.getMinY() );
-		final double x2 = Math.min( bounds1.getMaxX(), bounds2.getMaxX() );
-		final double y2 = Math.min( bounds1.getMaxY(), bounds2.getMaxY() );
+		double x1 = Math.max( bounds1.getMinX(), bounds2.getMinX() );
+		double y1 = Math.max( bounds1.getMinY(), bounds2.getMinY() );
+		double x2 = Math.min( bounds1.getMaxX(), bounds2.getMaxX() );
+		double y2 = Math.min( bounds1.getMaxY(), bounds2.getMaxY() );
 
 		return ( ( ( x2 >= x1 ) && ( y2 >= y1 ) ) ) ? new VarBounds2D( x1, y1, x2 - x1, y2 - y1 ) : null;
 	}
@@ -217,7 +218,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the bounds intersect;
 	 *          {@code false} otherwise.
 	 */
-	public boolean intersects( final Bounds2D other )
+	public boolean intersects( Bounds2D other )
 	{
 		return intersects( other.getMinX(), other.getMinY(), other.getMaxX(), other.getMaxY() );
 	}
@@ -233,7 +234,7 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the bounds intersect;
 	 *          {@code false} otherwise.
 	 */
-	public boolean intersects( final double minX, final double minY, final double maxX, final double maxY )
+	public boolean intersects( double minX, double minY, double maxX, double maxY )
 	{
 		return ( ( minX <= getMaxX() ) && ( maxX >= getMinX() ) && ( minY <= getMaxY() ) && ( maxY >= getMinY() ) );
 	}
@@ -249,20 +250,20 @@ public abstract class Bounds2D
 	 * @return  {@code true} if the line segment intersects these bounds;
 	 *          {@code false} otherwise.
 	 */
-	public boolean intersectsLine( final double startX, final double startY, final double endX, final double endY )
+	public boolean intersectsLine( double startX, double startY, double endX, double endY )
 	{
-		final double minX = getMinX();
-		final double minY = getMinY();
-		final double maxX = getMaxX();
-		final double maxY = getMaxY();
+		double minX = getMinX();
+		double minY = getMinY();
+		double maxX = getMaxX();
+		double maxY = getMaxY();
 
 		boolean result = ( ( minX <= maxX ) && ( minY <= maxY ) );
 		if ( result )
 		{
-			final boolean endOutMinX = ( endX < minX );
-			final boolean endOutMinY = ( endY < minY );
-			final boolean endOutMaxX = ( endX > maxX );
-			final boolean endOutMaxY = ( endY > maxY );
+			boolean endOutMinX = ( endX < minX );
+			boolean endOutMinY = ( endY < minY );
+			boolean endOutMaxX = ( endX > maxX );
+			boolean endOutMaxY = ( endY > maxY );
 
 			if ( endOutMinX || endOutMaxX || endOutMinY || endOutMaxY )
 			{
@@ -271,10 +272,10 @@ public abstract class Bounds2D
 
 				while ( true )
 				{
-					final boolean curOutMinX = ( curX < minX );
-					final boolean curOutMinY = ( curY < minY );
-					final boolean curOutMaxX = ( curX > maxX );
-					final boolean curOutMaxY = ( curY > maxY );
+					boolean curOutMinX = ( curX < minX );
+					boolean curOutMinY = ( curY < minY );
+					boolean curOutMaxX = ( curX > maxX );
+					boolean curOutMaxY = ( curY > maxY );
 
 					if ( ( curOutMinX && endOutMinX ) || ( curOutMinY && endOutMinY ) ||( curOutMaxX && endOutMaxX ) || ( curOutMaxY && endOutMaxY ) )
 					{
@@ -320,7 +321,7 @@ public abstract class Bounds2D
 	 *
 	 * @return  Union of bounds.
 	 */
-	public VarBounds2D union( final Bounds2D other )
+	public VarBounds2D union( Bounds2D other )
 	{
 		return union( this, other );
 	}
@@ -333,12 +334,12 @@ public abstract class Bounds2D
 	 *
 	 * @return  Union of bounds.
 	 */
-	public static VarBounds2D union( final Bounds2D bounds1, final Bounds2D bounds2 )
+	public static VarBounds2D union( Bounds2D bounds1, Bounds2D bounds2 )
 	{
-		final double x1 = Math.min( bounds1.getMinX(), bounds2.getMinX() );
-		final double x2 = Math.max( bounds1.getMaxX(), bounds2.getMaxX() );
-		final double y1 = Math.min( bounds1.getMinY(), bounds2.getMinY() );
-		final double y2 = Math.max( bounds1.getMaxY(), bounds2.getMaxY() );
+		double x1 = Math.min( bounds1.getMinX(), bounds2.getMinX() );
+		double x2 = Math.max( bounds1.getMaxX(), bounds2.getMaxX() );
+		double y1 = Math.min( bounds1.getMinY(), bounds2.getMinY() );
+		double y2 = Math.max( bounds1.getMaxY(), bounds2.getMaxY() );
 
 		return new VarBounds2D( x1, y1, x2 - x1, y2 - y1 );
 	}
@@ -346,7 +347,7 @@ public abstract class Bounds2D
 	@Override
 	public int hashCode()
 	{
-		final long bits = Double.doubleToLongBits( getMinX() ) +
+		long bits = Double.doubleToLongBits( getMinX() ) +
 		                  Double.doubleToLongBits( getMinY() ) * 37L +
 		                  Double.doubleToLongBits( getMaxX() ) * 43L +
 		                  Double.doubleToLongBits( getMaxY() ) * 47L;
@@ -355,29 +356,20 @@ public abstract class Bounds2D
 	}
 
 	@Override
-	public boolean equals( final Object object )
+	public boolean equals( @Nullable Object object )
 	{
-		final boolean result;
-
 		if ( object == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( object instanceof Bounds2D )
+		if ( object instanceof Bounds2D other )
 		{
-			final Bounds2D other = (Bounds2D)object;
-
-			result =  ( ( getMinX() == other.getMinX() ) &&
+			return ( ( getMinX() == other.getMinX() ) &&
 			            ( getMinY() == other.getMinY() ) &&
 			            ( getMaxX() == other.getMaxX() ) &&
 			            ( getMaxY() == other.getMaxY() ) );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	@Override
@@ -403,7 +395,7 @@ public abstract class Bounds2D
 	 *
 	 * @return Human-readable representation of {@link Bounds3D} object.
 	 */
-	public static String toFriendlyString( final Bounds2D bounds )
+	public static String toFriendlyString( @Nullable Bounds2D bounds )
 	{
 		return ( bounds == null ) ? "null" : "[ " + Vector2D.toFriendlyString( bounds.getMinX(), bounds.getMinY() ) + ", " + Vector2D.toFriendlyString( bounds.getMaxX(), bounds.getMaxY() ) + " ]";
 	}

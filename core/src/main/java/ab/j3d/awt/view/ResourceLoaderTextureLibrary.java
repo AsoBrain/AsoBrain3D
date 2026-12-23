@@ -26,7 +26,7 @@ import javax.imageio.*;
 
 import ab.j3d.appearance.*;
 import ab.j3d.loader.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library based on a {@link ResourceLoader}.
@@ -36,43 +36,32 @@ import org.jetbrains.annotations.*;
 public class ResourceLoaderTextureLibrary
 implements TextureLibrary
 {
-	/**
-	 * Resource loader.
-	 */
-	private final ResourceLoader _resourceLoader;
+	private final ResourceLoader resourceLoader;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param resourceLoader Resource loader.
-	 */
-	public ResourceLoaderTextureLibrary( final ResourceLoader resourceLoader )
+	public ResourceLoaderTextureLibrary( ResourceLoader resourceLoader )
 	{
-		_resourceLoader = resourceLoader;
+		this.resourceLoader = resourceLoader;
 	}
 
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		return url == null ? null : ImageIO.read( url );
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
-		return _resourceLoader.getResourceAsStream( textureMap.getName() );
+		return resourceLoader.getResourceAsStream( textureMap.getName() );
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
-		final URL url = getUrl( textureMap );
+		URL url = getUrl( textureMap );
 		try
 		{
 			return ( url != null ) && "file".equals( url.getProtocol() ) ? new File( url.toURI() ) : null;
@@ -83,10 +72,9 @@ implements TextureLibrary
 		}
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
-		return _resourceLoader.getResource( textureMap.getName() );
+		return resourceLoader.getResource( textureMap.getName() );
 	}
 }

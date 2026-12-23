@@ -20,8 +20,9 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This {@link Node3DVisitor} calculates the combined bounds of 3D objects it
@@ -36,7 +37,9 @@ public class Bounds3DBuilderVisitor
 	/**
 	 * Builder of 3D bounds.
 	 */
-	private Bounds3DBuilder _builder;
+	@Getter
+	@Setter
+	private Bounds3DBuilder builder;
 
 	/**
 	 * Construct visitor with default builders.
@@ -46,14 +49,9 @@ public class Bounds3DBuilderVisitor
 		this( new Bounds3DBuilder() );
 	}
 
-	/**
-	 * Create visitor for the given builder.
-	 *
-	 * @param   builder     Builder of 3D bounds.
-	 */
-	public Bounds3DBuilderVisitor( final Bounds3DBuilder builder )
+	public Bounds3DBuilderVisitor( Bounds3DBuilder builder )
 	{
-		_builder = builder;
+		this.builder = builder;
 	}
 
 	/**
@@ -64,40 +62,18 @@ public class Bounds3DBuilderVisitor
 	 *
 	 * @see     Bounds3DBuilder#getBounds
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
-		final Bounds3DBuilder builder = getBuilder();
+		Bounds3DBuilder builder = getBuilder();
 		return builder.getBounds();
 	}
 
-	/**
-	 * Get {@link Bounds3DBuilder} used by this visitor.
-	 *
-	 * @return  {@link Bounds3DBuilder}.
-	 */
-	public Bounds3DBuilder getBuilder()
-	{
-		return _builder;
-	}
-
-	/**
-	 * Set {@link Bounds3DBuilder} to use by this visitor.
-	 *
-	 * @param   builder     Builder of 3D bounds.
-	 */
-	public void setBuilder( final Bounds3DBuilder builder )
-	{
-		_builder = builder;
-	}
-
 	@Override
-	public boolean visitNode( @NotNull final Node3DPath path )
+	public boolean visitNode( Node3DPath path )
 	{
-		final Node3D node = path.getNode();
-		if ( node instanceof Object3D )
+		Node3D node = path.getNode();
+		if ( node instanceof Object3D object3d )
 		{
-			final Object3D object3d = (Object3D) node;
 			object3d.addBounds( getBuilder(), path.getTransform() );
 		}
 		return true;

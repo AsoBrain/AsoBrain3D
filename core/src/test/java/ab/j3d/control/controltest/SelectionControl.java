@@ -41,16 +41,11 @@ public class SelectionControl
 	/**
 	 * The {@link Model} that keeps track of selection.
 	 */
-	private final Model _model;
+	private final Model model;
 
-	/**
-	 * Construct new SelectionControl.
-	 *
-	 * @param   model   {@link Model} that keeps track of selection.
-	 */
-	public SelectionControl( final Model model )
+	public SelectionControl( Model model )
 	{
-		_model = model;
+		this.model = model;
 	}
 
 	/**
@@ -62,25 +57,20 @@ public class SelectionControl
 	 * @param   event   The event passed on.
 	 */
 	@Override
-	public void mouseClicked( final ControlInputEvent event )
+	public void mouseClicked( ControlInputEvent event )
 	{
-		final Model model = _model;
-
-		final List<Face3DIntersection> intersections = event.getIntersections();
+		List<Face3DIntersection> intersections = event.getIntersections();
 		if ( !intersections.isEmpty() )
 		{
-			final Face3DIntersection intersection = intersections.get( 0 );
-			final Object id = intersection.getObjectID();
+			Face3DIntersection intersection = intersections.getFirst();
+			Object id = intersection.getObjectID();
 
-			if ( id instanceof SceneElement && ! ( id instanceof Floor ) )
+			if ( id instanceof SceneElement element && ! ( id instanceof Floor ) )
 			{
-				final SceneElement element = (SceneElement)id;
 				if ( element == model.getSelection() )
 				{
-					if ( id instanceof TetraHedron )
+					if ( id instanceof TetraHedron hedron )
 					{
-						final TetraHedron hedron = (TetraHedron)id;
-
 						// FIXME: broken
 /*
 						final Object3D object = intersection.getObject();

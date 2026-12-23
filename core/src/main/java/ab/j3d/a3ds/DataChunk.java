@@ -31,13 +31,7 @@ import java.io.*;
 public abstract class DataChunk
 	extends Chunk
 {
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
-	protected DataChunk( final int id )
+	protected DataChunk( int id )
 	{
 		super( id );
 	}
@@ -52,16 +46,16 @@ public abstract class DataChunk
 	 *
 	 * @throws IOException when reading failed.
 	 */
-	protected Ab3dsRGB readColor( final Ab3dsInputStream is, final long size )
+	protected Ab3dsRGB readColor( Ab3dsInputStream is, long size )
 		throws IOException
 	{
-		final long start = is.getPointer();
+		long start = is.getPointer();
 
 		Ab3dsRGB result = null;
 
 		do
 		{
-			final Ab3dsRGB rgb = (Ab3dsRGB)createChunk( is.readInt(), this );
+			Ab3dsRGB rgb = (Ab3dsRGB)createChunk( is.readInt(), this );
 			rgb.read( is );
 
 			if ( ( result == null ) || ( !result.isGamma() && rgb.isGamma() ) )
@@ -83,7 +77,7 @@ public abstract class DataChunk
 	 *
 	 * @throws  IOException when reading failed.
 	 */
-	protected static int readDoubleByte( final Ab3dsInputStream is )
+	protected static int readDoubleByte( Ab3dsInputStream is )
 		throws IOException
 	{
 		is.readInt();
@@ -100,7 +94,7 @@ public abstract class DataChunk
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	protected static void writeColor( final Ab3dsOutputStream os , final int id , final Ab3dsRGB chunk )
+	protected static void writeColor( Ab3dsOutputStream os , int id , Ab3dsRGB chunk )
 		throws IOException
 	{
 		os.writeInt( id );
@@ -117,7 +111,7 @@ public abstract class DataChunk
 	 *
 	 * @throws IOException when writing failed.
 	 */
-	protected static void writeDoubleByte( final Ab3dsOutputStream os , final int id , final int value )
+	protected static void writeDoubleByte( Ab3dsOutputStream os , int id , int value )
 		throws IOException
 	{
 		os.writeInt( id );
@@ -126,5 +120,4 @@ public abstract class DataChunk
 		os.writeLong( HEADER_SIZE + INT_SIZE );
 		os.writeInt( value );
 	}
-
 }

@@ -49,26 +49,26 @@ public class ProjectionPolicyComboBox
 	 * @param   view            The view this action belongs to.
 	 * @param   currentPolicy   Current projection policy of the view.
 	 */
-	public ProjectionPolicyComboBox( final Locale locale, final View3D view, final ProjectionPolicy currentPolicy )
+	public ProjectionPolicyComboBox( Locale locale, View3D view, ProjectionPolicy currentPolicy )
 	{
 		super( ProjectionPolicy.values() );
 		setSelectedItem( currentPolicy );
 		setMaximumSize( getPreferredSize() );
 
-		final ProjectionPolicy[] values = ProjectionPolicy.values();
+		ProjectionPolicy[] values = ProjectionPolicy.values();
 
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		final Map<ProjectionPolicy,String> labels = new EnumMap<ProjectionPolicy, String>( ProjectionPolicy.class );
-		for ( final ProjectionPolicy value : values )
+		Map<ProjectionPolicy,String> labels = new EnumMap<>( ProjectionPolicy.class );
+		for ( ProjectionPolicy value : values )
 		{
 			labels.put( value, bundle.getString( value.name() ) );
 		}
 
-		final ListCellRenderer originalRenderer = getRenderer();
+		ListCellRenderer originalRenderer = getRenderer();
 		setRenderer( new ListCellRenderer()
 		{
-			public Component getListCellRendererComponent( final JList list, final Object value, final int index, final boolean isSelected, final boolean cellHasFocus )
+			public Component getListCellRendererComponent( JList list, Object value, int index, boolean isSelected, boolean cellHasFocus )
 			{
 				return originalRenderer.getListCellRendererComponent( list, labels.get( value ), index, isSelected, cellHasFocus );
 			}
@@ -76,7 +76,7 @@ public class ProjectionPolicyComboBox
 
 		addItemListener( new ItemListener()
 		{
-			public void itemStateChanged( final ItemEvent e )
+			public void itemStateChanged( ItemEvent e )
 			{
 				if ( e.getStateChange() == ItemEvent.SELECTED )
 				{
@@ -87,7 +87,7 @@ public class ProjectionPolicyComboBox
 
 		view.addPropertyChangeListener( new PropertyChangeListener()
 		{
-			public void propertyChange( final PropertyChangeEvent e )
+			public void propertyChange( PropertyChangeEvent e )
 			{
 				if ( View3D.PROJECTION_POLICY_PROPERTY.equals( e.getPropertyName() ) )
 				{

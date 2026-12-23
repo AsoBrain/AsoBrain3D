@@ -18,132 +18,141 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
+import java.util.stream.*;
 import java.util.List;
 
 import ab.j3d.*;
 import ab.j3d.awt.*;
 import ab.j3d.model.*;
-import junit.framework.*;
 
 /**
  * Unit test for the {@link Tessellator}.
  *
  * @author G. Meinders
  */
-public class TestTessellator
-extends TestCase
+class TestTessellator
 {
 	/**
 	 * Test some extra shapes to test basic tessellator functionality.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	public void testExtremeShapes()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "shapesWithoutPrimitives" )
+	void testExtremeShapes_noPrimitives( Shape shape )
 	{
-		{
-			final Shape emptyPath = new Path2D.Float();
+		Tessellator tessellator = ShapeTools.createTessellator( shape, 0.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( emptyPath, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		checkIntegrity( tessellator );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertTrue( primitives.isEmpty(), "Expected no primitives." );
+	}
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
-		}
+	private static Stream<Shape> shapesWithoutPrimitives()
+	{
+		return Stream.of( createEmptyPath(), createSinglePoint(), createClosedSinglePoint(), createSingleLine() );
+	}
 
-		{
-			final Path2D point = new Path2D.Float();
-			point.moveTo( 10.0, 10.0 );
+	/**
+	 * Test some extra shapes to test basic tessellator functionality.
+	 */
+	@ParameterizedTest
+	@MethodSource( "shapesWithPrimitives" )
+	void testExtremeShapes_primitives( Shape shape )
+	{
+		Tessellator tessellator = ShapeTools.createTessellator( shape, 0.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		checkIntegrity( tessellator );
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertFalse( primitives.isEmpty(), "Expected primitives." );
+	}
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
-		}
+	private static Stream<Shape> shapesWithPrimitives()
+	{
+		return Stream.of( createTriangle(), createClosedAndOpenTriangle() );
+	}
 
-		{
-			final Path2D point = new Path2D.Float();
-			point.moveTo( 10.0, 10.0 );
-			point.closePath();
+	@Test
+	void testExtremeShapes_twoClosedTriangles()
+	{
+		Tessellator tessellator = ShapeTools.createTessellator( createTwoTriangles(), 0.0 );
 
-			final Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		tessellator.getCounterClockwiseOutlines();
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertFalse( primitives.isEmpty(), "Expected primitives." );
+	}
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
-		}
+	private static Path2D createEmptyPath()
+	{
+		return new Path2D.Float();
+	}
 
-		{
-			final Path2D line = new Path2D.Float();
-			line.moveTo( 10.0, 10.0 );
-			line.lineTo( 20.0, 30.0 );
+	private static Path2D createSinglePoint()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		return path;
+	}
 
-			final Tessellator tessellator = ShapeTools.createTessellator( line, 0.0 );
+	private static Path2D createClosedSinglePoint()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.closePath();
+		return path;
+	}
 
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+	private static Path2D createSingleLine()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		return path;
+	}
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
-		}
+	private static Path2D createTriangle()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		return path;
+	}
 
-		{
-			final Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
+	private static Path2D createTwoTriangles()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		path.moveTo( 110.0, 10.0 );
+		path.lineTo( 120.0, 30.0 );
+		path.lineTo( 115.0, 5.0 );
+		path.closePath();
+		return path;
+	}
 
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
-
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
-		}
-
-		{
-			final Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
-			clockwise.moveTo( 110.0, 10.0 );
-			clockwise.lineTo( 120.0, 30.0 );
-			clockwise.lineTo( 115.0, 5.0 );
-			clockwise.closePath();
-
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			tessellator.getCounterClockwiseOutlines();
-
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
-		}
-
-		{
-			final Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
-			clockwise.moveTo( 110.0, 10.0 );
-			clockwise.lineTo( 120.0, 30.0 );
-			clockwise.lineTo( 115.0, 5.0 );
-
-			final Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
-
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
-		}
+	private static Path2D createClosedAndOpenTriangle()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		path.moveTo( 110.0, 10.0 );
+		path.lineTo( 120.0, 30.0 );
+		path.lineTo( 115.0, 5.0 );
+		return path;
 	}
 
 	/**
@@ -151,7 +160,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testE()
+	@Test
+	void testE()
 	throws Exception
 	{
 		/*
@@ -169,7 +179,7 @@ extends TestCase
 		 *  |            |
 		 *  +------------+
 		 */
-		final Path2D path = new Path2D.Float();
+		Path2D path = new Path2D.Float();
 		path.moveTo( 35.0, -0.65 );
 		path.lineTo( 35.0, 0.65 );
 		path.lineTo( 1.3, 0.65 );
@@ -185,12 +195,12 @@ extends TestCase
 		path.lineTo( 35.0, -0.65 );
 		path.closePath();
 
-		final Tessellator tessellator = ShapeTools.createTessellator( path, 0.2 );
+		Tessellator tessellator = ShapeTools.createTessellator( path, 0.2 );
 		checkIntegrity( tessellator );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		builder.addExtrudedShape( tessellator, false, Matrix3D.IDENTITY, Matrix3D.getTranslation( 0.0, 0.0, 500.0 ), true, true, null, null, false, true, null, null, false, true, null, null, false, false, false, false );
-		final Object3D object = builder.getObject3D();
+		Object3D object = builder.getObject3D();
 
 		SceneIntegrityChecker.ensureIntegrity( object );
 	}
@@ -200,19 +210,19 @@ extends TestCase
 	 *
 	 * @param tessellator Tessellator to check result of.
 	 */
-	public static void checkIntegrity( final Tessellator tessellator )
+	public static void checkIntegrity( Tessellator tessellator )
 	{
-		final List<Vector2D> vertices = tessellator.getVertexList();
-		final List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
-		final List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
-		final List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
-		final List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
+		List<Vector2D> vertices = tessellator.getVertexList();
+		List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
+		List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
+		List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
+		List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
 
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 
 		for ( int vertexIndex = 0; vertexIndex < vertices.size(); vertexIndex++ )
 		{
-			final Vector2D vertex = vertices.get( vertexIndex );
+			Vector2D vertex = vertices.get( vertexIndex );
 
 			if ( Double.isNaN( vertex.x ) || Double.isNaN( vertex.y ) )
 			{
@@ -225,16 +235,16 @@ extends TestCase
 
 		for ( int clock = 0; clock < 2; clock++ )
 		{
-			final boolean clockwise = ( clock == 1 );
-			final String prefix = clockwise ? "cw" : "ccw";
-			final List<TessellationPrimitive> primitives = clockwise ? cwPrimitives : ccwPrimitives;
-			final List<int[]> outlines = clockwise ? cwOutlines : ccwOutlines;
+			boolean clockwise = ( clock == 1 );
+			String prefix = clockwise ? "cw" : "ccw";
+			List<TessellationPrimitive> primitives = clockwise ? cwPrimitives : ccwPrimitives;
+			List<int[]> outlines = clockwise ? cwOutlines : ccwOutlines;
 
 			for ( int primitiveIndex = 0; primitiveIndex < primitives.size(); primitiveIndex++ )
 			{
-				final TessellationPrimitive primitive = primitives.get( primitiveIndex );
+				TessellationPrimitive primitive = primitives.get( primitiveIndex );
 
-				final int[] triangles = primitive.getTriangles();
+				int[] triangles = primitive.getTriangles();
 				if ( ( triangles.length == 0 ) || ( ( triangles.length % 3 ) != 0 ) )
 				{
 					sb.append( "\n\t" );
@@ -249,11 +259,11 @@ extends TestCase
 
 				for ( int triangleIndex = 0; triangleIndex < triangles.length; triangleIndex += 3 )
 				{
-					final Vector2D v1 = vertices.get( triangles[ triangleIndex ] );
-					final Vector2D v2 = vertices.get( triangles[ triangleIndex + 1 ] );
-					final Vector2D v3 = vertices.get( triangles[ triangleIndex + 2 ] );
+					Vector2D v1 = vertices.get( triangles[ triangleIndex ] );
+					Vector2D v2 = vertices.get( triangles[ triangleIndex + 1 ] );
+					Vector2D v3 = vertices.get( triangles[ triangleIndex + 2 ] );
 
-					final double area = GeometryTools.getTriangleArea( v1, v2, v3 );
+					double area = GeometryTools.getTriangleArea( v1, v2, v3 );
 					if ( area == 0.0 )
 					{
 						sb.append( "\n\t" );
@@ -278,7 +288,7 @@ extends TestCase
 
 			for ( int outlineIndex = 0; outlineIndex < outlines.size(); outlineIndex++ )
 			{
-				final int[] outline = outlines.get( outlineIndex );
+				int[] outline = outlines.get( outlineIndex );
 				if ( outline.length < 2 )
 				{
 					sb.append( "\n\t" );
@@ -301,13 +311,13 @@ extends TestCase
 		}
 	}
 
-	private static void appendTessellatorProperties( final StringBuilder sb, final Tessellator tessellator )
+	private static void appendTessellatorProperties( StringBuilder sb, Tessellator tessellator )
 	{
-		final List<Vector2D> vertices = tessellator.getVertexList();
-		final List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
-		final List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
-		final List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
-		final List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
+		List<Vector2D> vertices = tessellator.getVertexList();
+		List<TessellationPrimitive> ccwPrimitives = tessellator.getCounterClockwisePrimitives();
+		List<TessellationPrimitive> cwPrimitives = tessellator.getClockwisePrimitives();
+		List<int[]> ccwOutlines = tessellator.getCounterClockwiseOutlines();
+		List<int[]> cwOutlines = tessellator.getClockwiseOutlines();
 
 		sb.append( "\nTessellator properties:" );
 		sb.append( "\n\tvertex count    = " );
@@ -320,57 +330,51 @@ extends TestCase
 		sb.append( "\n\tCounter-clockwise primitives:" );
 		for ( int i = 0; i < ccwPrimitives.size(); i++ )
 		{
-			final TessellationPrimitive primitive = ccwPrimitives.get( i );
+			TessellationPrimitive primitive = ccwPrimitives.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( primitive );
-
 		}
 
 		sb.append( "\n\tClockwise primitives:" );
 		for ( int i = 0; i < cwPrimitives.size(); i++ )
 		{
-			final TessellationPrimitive primitive = cwPrimitives.get( i );
+			TessellationPrimitive primitive = cwPrimitives.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( primitive );
-
 		}
 
 		sb.append( "\n\tCounter-clockwise outlines:" );
 		for ( int i = 0; i < ccwOutlines.size(); i++ )
 		{
-			final int[] outline = ccwOutlines.get( i );
+			int[] outline = ccwOutlines.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( Arrays.toString( outline ) );
-
 		}
 
 		sb.append( "\n\tClockwise outlines:" );
 		for ( int i = 0; i < cwOutlines.size(); i++ )
 		{
-			final int[] outline = cwOutlines.get( i );
+			int[] outline = cwOutlines.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( Arrays.toString( outline ) );
-
 		}
 
 		sb.append( "\n\tVertices:" );
 		for ( int i = 0; i < vertices.size(); i++ )
 		{
-			final Vector2D vertex = vertices.get( i );
+			Vector2D vertex = vertices.get( i );
 			sb.append( "\n\t\t[" );
 			sb.append( i );
 			sb.append( "]=" );
 			sb.append( vertex.toFriendlyString() );
-
 		}
 	}
-
 }

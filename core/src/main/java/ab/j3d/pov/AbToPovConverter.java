@@ -24,7 +24,7 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to convert a 3D scene from {@code ab.j3d.model} into a
@@ -37,7 +37,7 @@ public class AbToPovConverter
 	/**
 	 * Variable that will hold the converted scene.
 	 */
-	private final @NotNull PovScene _scene = new PovScene();
+	private final PovScene scene = new PovScene();
 
 	/**
 	 * Method to check if an {@link Object3D} contains multiple materials and/or
@@ -48,15 +48,15 @@ public class AbToPovConverter
 	 * @return {@code true} if the {@link Object3D} contains multiple materials
 	 * and/or maps; {@code false} otherwise.
 	 */
-	private static boolean containsMultipleMaterialsOrMaps( final @NotNull Object3D object )
+	private static boolean containsMultipleMaterialsOrMaps( Object3D object )
 	{
 		boolean result = false;
 
 		Appearance lastAppearance = null;
 
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			final Appearance appearance = faceGroup.getAppearance();
+			Appearance appearance = faceGroup.getAppearance();
 			if ( appearance != null )
 			{
 				result = ( ( lastAppearance != null ) && !lastAppearance.equals( appearance ) ) || ( appearance.getColorMap() != null );
@@ -80,9 +80,9 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovScene} object.
 	 */
-	public @NotNull PovScene convert( final @NotNull Scene scene )
+	public PovScene convert( Scene scene )
 	{
-		final PovScene povScene = _scene;
+		PovScene povScene = this.scene;
 		povScene.setAmbientLight( new PovVector( scene.getAmbientRed(), scene.getAmbientGreen(), scene.getAmbientBlue() ) );
 		scene.walk( new ConvertingVisitor() );
 		return povScene;
@@ -96,35 +96,25 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertBox3D( final @NotNull Box3D box )
+	public @Nullable PovGeometry convertBox3D( Box3D box )
 	{
-		final PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( box ) )
 		{
-			result = convertObject3D( box );
+			return convertObject3D( box );
 		}
-		else
+		List<FaceGroup> faceGroups = box.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			final List<FaceGroup> faceGroups = box.getFaceGroups();
-			final FaceGroup faceGroup = faceGroups.get( 0 );
-			final Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				final String name = ( box.getTag() != null ) ? String.valueOf( box.getTag() ) : null;
-				final Vector3D v1 = Vector3D.ZERO;
-				final Vector3D v2 = v1.plus( box.getDX(), box.getDY(), box.getDZ() );
-				final PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( box.getTag() != null ) ? String.valueOf( box.getTag() ) : null;
+			Vector3D v1 = Vector3D.ZERO;
+			Vector3D v2 = v1.plus( box.getDX(), box.getDY(), box.getDZ() );
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovBox( name, v1, v2, texture );
-			}
-			else
-			{
-				result = null;
-			}
+			return new PovBox( name, v1, v2, texture );
 		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -135,33 +125,23 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertCone3D( final @NotNull Cone3D cone )
+	public @Nullable PovGeometry convertCone3D( Cone3D cone )
 	{
-		final PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( cone ) )
 		{
-			result = convertObject3D( cone );
+			return convertObject3D( cone );
 		}
-		else
+		List<FaceGroup> faceGroups = cone.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			final List<FaceGroup> faceGroups = cone.getFaceGroups();
-			final FaceGroup faceGroup = faceGroups.get( 0 );
-			final Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				final String name = ( cone.getTag() != null ) ? String.valueOf( cone.getTag() ) : null;
-				final PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( cone.getTag() != null ) ? String.valueOf( cone.getTag() ) : null;
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
-			}
-			else
-			{
-				result = null;
-			}
+			return new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
 		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -173,33 +153,23 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertCylinder3D( final @NotNull Cylinder3D cylinder )
+	public @Nullable PovGeometry convertCylinder3D( Cylinder3D cylinder )
 	{
-		final PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( cylinder ) )
 		{
-			result = convertObject3D( cylinder );
+			return convertObject3D( cylinder );
 		}
-		else
+		List<FaceGroup> faceGroups = cylinder.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			final List<FaceGroup> faceGroups = cylinder.getFaceGroups();
-			final FaceGroup faceGroup = faceGroups.get( 0 );
-			final Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				final String name = ( cylinder.getTag() != null ) ? String.valueOf( cylinder.getTag() ) : null;
-				final PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( cylinder.getTag() != null ) ? String.valueOf( cylinder.getTag() ) : null;
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
-			}
-			else
-			{
-				result = null;
-			}
+			return new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
 		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -210,30 +180,25 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovLight} object.
 	 */
-	public static @NotNull PovLight convertLight3D( final @NotNull Matrix3D transform, final @NotNull Light3D light )
+	public static PovLight convertLight3D( Matrix3D transform, Light3D light )
 	{
-		final String name = ( light.getTag() != null ) ? String.valueOf( light.getTag() ) : null;
+		String name = ( light.getTag() != null ) ? String.valueOf( light.getTag() ) : null;
 
-		final PovVector color = new PovVector( light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue() );
-		final PovLight result = new PovLight( name, transform.xo, transform.yo, transform.zo, color, true );
+		var color = new PovVector( light.getDiffuseRed(), light.getDiffuseGreen(), light.getDiffuseBlue() );
+		var result = new PovLight( name, transform.xo, transform.yo, transform.zo, color, true );
 
-		if ( light instanceof DirectionalLight3D )
+		if ( light instanceof DirectionalLight3D directionalLight )
 		{
-			/*
-			 * NOTE: Directional lights are not attenuated.
-			 */
-			final DirectionalLight3D directionalLight = (DirectionalLight3D)light;
-			final Vector3D pointAt = transform.transform( directionalLight.getDirection() );
+			Vector3D pointAt = transform.transform( directionalLight.getDirection() );
 
 			result.setPointAt( new PovVector( pointAt ) );
 			result.setParallel( true );
 		}
 		else
 		{
-			if ( light instanceof SpotLight3D )
+			if ( light instanceof SpotLight3D spotLight )
 			{
-				final SpotLight3D spotLight = (SpotLight3D)light;
-				final Vector3D pointAt = transform.transform( spotLight.getDirection() );
+				Vector3D pointAt = transform.transform( spotLight.getDirection() );
 
 				result.setSpotlight( true );
 				result.setPointAt( new PovVector( pointAt ) );
@@ -292,20 +257,18 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovMesh2} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovMesh2 convertObject3D( final @NotNull Object3D object )
+	public @Nullable PovMesh2 convertObject3D( Object3D object )
 	{
-		PovMesh2 result = null;
-
 		boolean hasFaces = false;
 
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
 			if ( faceGroup.getAppearance() != null )
 			{
-				for ( final Face3D face : faceGroup.getFaces() )
+				for ( Face3D face : faceGroup.getFaces() )
 				{
-					final Tessellation tessellation = face.getTessellation();
-					final Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
+					Tessellation tessellation = face.getTessellation();
+					Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
 					if ( !primitives.isEmpty() )
 					{
 						hasFaces = true;
@@ -318,12 +281,12 @@ public class AbToPovConverter
 		if ( hasFaces )
 		{
 			hasFaces = false;
-			final PovMesh2 mesh = new PovMesh2( ( object.getTag() != null ) ? String.valueOf( object.getTag() ) : null );
+			var mesh = new PovMesh2( ( object.getTag() != null ) ? String.valueOf( object.getTag() ) : null );
 
-			final List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
+			List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
 
-			final List<PovVector> vertexVectors = new ArrayList<>( vertexCoordinates.size() );
-			for ( final Vector3D point : vertexCoordinates )
+			List<PovVector> vertexVectors = new ArrayList<>( vertexCoordinates.size() );
+			for ( Vector3D point : vertexCoordinates )
 			{
 				vertexVectors.add( new PovVector( point ) );
 			}
@@ -335,12 +298,12 @@ public class AbToPovConverter
 
 			Appearance lastAppearance = null;
 
-			for ( final FaceGroup faceGroup : object.getFaceGroups() )
+			for ( FaceGroup faceGroup : object.getFaceGroups() )
 			{
-				final Appearance appearance = faceGroup.getAppearance();
+				Appearance appearance = faceGroup.getAppearance();
 				if ( appearance != null )
 				{
-					final boolean smooth = faceGroup.isSmooth();
+					boolean smooth = faceGroup.isSmooth();
 
 					/*
 					 * Convert material.
@@ -352,31 +315,31 @@ public class AbToPovConverter
 						lastAppearance = appearance;
 					}
 
-					for ( final Face3D face : faceGroup.getFaces() )
+					for ( Face3D face : faceGroup.getFaces() )
 					{
 						/*
 						 * Add triangles.
 						 */
-						final Tessellation tessellation = face.getTessellation();
-						for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+						Tessellation tessellation = face.getTessellation();
+						for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 						{
-							final int[] triangles = primitive.getTriangles();
+							int[] triangles = primitive.getTriangles();
 							for ( int j = 0; j < triangles.length; j += 3 )
 							{
-								final Vertex3D vertex0 = face.getVertex( triangles[ j ] );
-								final int v1 = vertex0.vertexCoordinateIndex;
-								final int vn1 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j ] ) ) ) : 0;
-								final int uv1 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex0.colorMapU, vertex0.colorMapV, 0.0 ) ) : -1;
+								Vertex3D vertex0 = face.getVertex( triangles[ j ] );
+								int v1 = vertex0.vertexCoordinateIndex;
+								int vn1 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j ] ) ) ) : 0;
+								int uv1 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex0.colorMapU, vertex0.colorMapV, 0.0 ) ) : -1;
 
-								final Vertex3D vertex1 = face.getVertex( triangles[ j + 1 ] );
-								final int v2 = vertex1.vertexCoordinateIndex;
-								final int vn2 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j + 1 ] ) ) ) : 0;
-								final int uv2 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex1.colorMapU, vertex1.colorMapV, 0.0 ) ) : -1;
+								Vertex3D vertex1 = face.getVertex( triangles[ j + 1 ] );
+								int v2 = vertex1.vertexCoordinateIndex;
+								int vn2 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j + 1 ] ) ) ) : 0;
+								int uv2 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex1.colorMapU, vertex1.colorMapV, 0.0 ) ) : -1;
 
-								final Vertex3D vertex2 = face.getVertex( triangles[ j + 2 ] );
-								final int v3 = vertex2.vertexCoordinateIndex;
-								final int vn3 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j + 2 ] ) ) ) : 0;
-								final int uv3 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex2.colorMapU, vertex2.colorMapV, 0.0 ) ) : -1;
+								Vertex3D vertex2 = face.getVertex( triangles[ j + 2 ] );
+								int v3 = vertex2.vertexCoordinateIndex;
+								int vn3 = smooth ? mesh.getOrAddNormalVectorIndex( new PovVector( face.getVertexNormal( triangles[ j + 2 ] ) ) ) : 0;
+								int uv3 = uvMapping ? mesh.getOrAddUvVectorIndex( new PovVector( vertex2.colorMapU, vertex2.colorMapV, 0.0 ) ) : -1;
 
 								mesh.addTriangle( v1, uv1, vn1, v2, uv2, vn2, v3, uv3, vn3, textureIndex );
 								hasFaces = true;
@@ -388,11 +351,11 @@ public class AbToPovConverter
 
 			if ( hasFaces )
 			{
-				result = mesh;
+				return mesh;
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -403,31 +366,21 @@ public class AbToPovConverter
 	 * @return The resulting {@link PovGeometry} object; {@code null} if the object
 	 * did not produce any geometry.
 	 */
-	public @Nullable PovGeometry convertSphere3D( final @NotNull Sphere3D sphere )
+	public @Nullable PovGeometry convertSphere3D( Sphere3D sphere )
 	{
-		final PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( sphere ) )
 		{
-			result = convertObject3D( sphere );
+			return convertObject3D( sphere );
 		}
-		else
+		List<FaceGroup> faceGroups = sphere.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			final List<FaceGroup> faceGroups = sphere.getFaceGroups();
-			final FaceGroup faceGroup = faceGroups.get( 0 );
-			final Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				final PovTexture texture = convertMaterialToPovTexture( appearance );
-				result = new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
-			}
-			else
-			{
-				result = null;
-			}
+			PovTexture texture = convertMaterialToPovTexture( appearance );
+			return new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
 		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -437,17 +390,17 @@ public class AbToPovConverter
 	 *
 	 * @return The resulting {@link PovTexture}.
 	 */
-	private @NotNull PovTexture convertMaterialToPovTexture( final @NotNull Appearance appearance )
+	private PovTexture convertMaterialToPovTexture( Appearance appearance )
 	{
-		final String textureName = PovTexture.getName( appearance );
+		String textureName = PovTexture.getName( appearance );
 
-		PovTexture result = _scene.getTexture( textureName );
+		PovTexture result = scene.getTexture( textureName );
 		if ( result == null )
 		{
-			final PovTexture newTexture = new PovTexture( appearance );
+			var newTexture = new PovTexture( appearance );
 //			newTexture.setReflection( 0.05 );
 			newTexture.setDeclared();
-			_scene.addTexture( textureName, newTexture );
+			scene.addTexture( textureName, newTexture );
 			result = newTexture;
 		}
 
@@ -464,48 +417,46 @@ public class AbToPovConverter
 		/**
 		 * Keeps track of previously declared objects.
 		 */
-		private final Map<Node3D, String> _declaredNodes = new HashMap<>();
+		private final Map<Node3D, String> declaredNodes = new HashMap<>();
 
-		public boolean visitNode( final @NotNull Node3DPath path )
+		public boolean visitNode( Node3DPath path )
 		{
-			final Node3D node = path.getNode();
+			Node3D node = path.getNode();
 
-			final PovScene scene = _scene;
-
-			if ( node instanceof Light3D )
+			if ( node instanceof Light3D light3D )
 			{
-				scene.add( convertLight3D( path.getTransform(), (Light3D)node ) );
+				scene.add( convertLight3D( path.getTransform(), light3D ) );
 			}
 			else
 			{
-				final String name = _declaredNodes.computeIfAbsent( node, n -> {
+				String name = declaredNodes.computeIfAbsent( node, n -> {
 					String result = null;
 
 					PovGeometry geometry = null;
-					if ( node instanceof Box3D )
+					if ( node instanceof Box3D box3D )
 					{
-						geometry = convertBox3D( (Box3D)node );
+						geometry = convertBox3D( box3D );
 					}
-					else if ( node instanceof Cone3D )
+					else if ( node instanceof Cone3D cone3D )
 					{
-						geometry = convertCone3D( (Cone3D)node );
+						geometry = convertCone3D( cone3D );
 					}
-					else if ( node instanceof Cylinder3D )
+					else if ( node instanceof Cylinder3D cylinder3D )
 					{
-						geometry = convertCylinder3D( (Cylinder3D)node );
+						geometry = convertCylinder3D( cylinder3D );
 					}
-					else if ( node instanceof Sphere3D )
+					else if ( node instanceof Sphere3D sphere3D )
 					{
-						geometry = convertSphere3D( (Sphere3D)node );
+						geometry = convertSphere3D( sphere3D );
 					}
-					else if ( node instanceof Object3D )
+					else if ( node instanceof Object3D object3D )
 					{
-						geometry = convertObject3D( (Object3D)node );
+						geometry = convertObject3D( object3D );
 					}
 
 					if ( geometry != null )
 					{
-						result = "geometry" + _declaredNodes.size();
+						result = "geometry" + declaredNodes.size();
 						geometry.setName( result );
 						scene.declare( geometry );
 					}
@@ -515,7 +466,7 @@ public class AbToPovConverter
 
 				if ( name != null )
 				{
-					final PovDeclared object = new PovDeclared( name );
+					var object = new PovDeclared( name );
 					object.setTransform( new PovMatrix( path.getTransform() ) );
 					scene.add( object );
 				}

@@ -32,76 +32,68 @@ import java.util.*;
 class KeyFramesChunk
 	extends Chunk
 {
-	int _animationLen = 0;
+	int animationLen = 0;
 
-	int _begin = 0;
+	int begin = 0;
 
-	int _end = 0;
+	int end = 0;
 
-	Map<String,KeyFrameChunk> _objectKeyframes;
+	Map<String,KeyFrameChunk> objectKeyframes;
 
-	List<KeyFrameChunk> _cameraKeyframes;
+	List<KeyFrameChunk> cameraKeyframes;
 
-	List<KeyFrameChunk> _lightKeyframes;
+	List<KeyFrameChunk> lightKeyframes;
 
-	KeyFramesChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	KeyFramesChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_objectKeyframes = new HashMap<String,KeyFrameChunk>();
-		_cameraKeyframes = new ArrayList<KeyFrameChunk>();
-		_lightKeyframes = new ArrayList<KeyFrameChunk>();
+		objectKeyframes = new HashMap<>();
+		cameraKeyframes = new ArrayList<>();
+		lightKeyframes = new ArrayList<>();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
-			case KEY_HEADER :
+			case KEY_HEADER ->
+			{
 				readShort( in ); /* revision */
 				readCString( in ); /* filename */
-				_animationLen = readInt( in );
-				break;
-
-			case KEY_SEGMENT :
-				_begin = readInt( in );
-				_end = readInt( in );
-				break;
-
-			case KEY_CURTIME :
+				animationLen = readInt( in );
+			}
+			case KEY_SEGMENT ->
+			{
+				begin = readInt( in );
+				end = readInt( in );
+			}
+			case KEY_CURTIME ->
+			{
 				readInt( in ); /* current frame */
-				break;
-
-			case KEY_OBJECT :
-				final KeyFrameChunk keyFrame = new KeyFrameChunk( in, chunkType, remainingChunkBytes );
-				_objectKeyframes.put( keyFrame._name, keyFrame );
-				break;
-
-			case KEY_CAM_TARGET :
-			case KEY_CAMERA_OBJECT :
-				_cameraKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
-				break;
-
-			case KEY_OMNI_LI_INFO :
-			case KEY_AMB_LI_INFO :
-			case KEY_SPOT_TARGET :
-			case KEY_SPOT_OBJECT :
-				_lightKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
-				break;
-
-			case KEY_VIEWPORT :
-			default : // Ignore unknown chunks
+			}
+			case KEY_OBJECT ->
+			{
+				var keyFrame = new KeyFrameChunk( in, chunkType, remainingChunkBytes );
+				objectKeyframes.put( keyFrame.name, keyFrame );
+			}
+			case KEY_CAM_TARGET, KEY_CAMERA_OBJECT -> cameraKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
+			case KEY_OMNI_LI_INFO, KEY_AMB_LI_INFO, KEY_SPOT_TARGET, KEY_SPOT_OBJECT -> lightKeyframes.add( new KeyFrameChunk( in, chunkType, remainingChunkBytes ) );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

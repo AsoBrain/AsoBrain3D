@@ -40,9 +40,6 @@ import java.io.*;
  */
 class TargaReader
 {
-	/**
-	 * Constructs a new instance.
-	 */
 	public TargaReader()
 	{
 	}
@@ -57,49 +54,49 @@ class TargaReader
 	 * @throws  IOException if an I/O error occurs or the image format is not
 	 *          supported.
 	 */
-	public BufferedImage read( final InputStream in )
+	public BufferedImage read( InputStream in )
 	throws IOException
 	{
-		final int idLength = in.read();
-		final int colorMapType = in.read();
+		int idLength = in.read();
+		int colorMapType = in.read();
 
-		final int imageType = in.read();
+		int imageType = in.read();
 		if ( imageType != 2 )
 		{
 			throw new IOException( "Unsupported image: image type = " + imageType );
 		}
 
 		// Color map specification
-		final int firstEntryIndex = readUnsignedShortLE( in );
-		final int colorMapLength = readUnsignedShortLE( in );
-		final int colorMapEntrySize = in.read();
+		int firstEntryIndex = readUnsignedShortLE( in );
+		int colorMapLength = readUnsignedShortLE( in );
+		int colorMapEntrySize = in.read();
 
 		// Image specification
-		final int originX = readUnsignedShortLE( in );
-		final int originY = readUnsignedShortLE( in );
-		final int imageWidth = readUnsignedShortLE( in );
-		final int imageHeight = readUnsignedShortLE( in );
+		int originX = readUnsignedShortLE( in );
+		int originY = readUnsignedShortLE( in );
+		int imageWidth = readUnsignedShortLE( in );
+		int imageHeight = readUnsignedShortLE( in );
 
-		final int bitsPerPixel = in.read();
+		int bitsPerPixel = in.read();
 		if ( bitsPerPixel != 24 )
 		{
 			throw new IOException( "Unsupported image: bits per pixel = " + bitsPerPixel );
 		}
 
-		final int imageDescriptor = in.read();
+		int imageDescriptor = in.read();
 
 		skip( in, idLength );
 		skip( in, colorMapLength * colorMapEntrySize / 8 );
 
-		final int imageDataLength = imageWidth * imageHeight * bitsPerPixel / 8;
-		final byte[] imageData = new byte[ imageDataLength ];
+		int imageDataLength = imageWidth * imageHeight * bitsPerPixel / 8;
+		byte[] imageData = new byte[ imageDataLength ];
 		readFully( in, imageData );
 
-		final DataBufferByte dataBuffer = new DataBufferByte( imageData, imageData.length );
-		final int[] bandOffsets = { 2, 1, 0 };
-		final WritableRaster raster = WritableRaster.createInterleavedRaster( dataBuffer, imageWidth, imageHeight, imageWidth * bitsPerPixel / 8, bitsPerPixel / 8, bandOffsets, new Point() );
+		var dataBuffer = new DataBufferByte( imageData, imageData.length );
+		int[] bandOffsets = { 2, 1, 0 };
+		WritableRaster raster = WritableRaster.createInterleavedRaster( dataBuffer, imageWidth, imageHeight, imageWidth * bitsPerPixel / 8, bitsPerPixel / 8, bandOffsets, new Point() );
 
-		final BufferedImage result = new BufferedImage( imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB );
+		var result = new BufferedImage( imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB );
 		result.setData( raster );
 		return result;
 	}
@@ -113,13 +110,13 @@ class TargaReader
 	 * @throws  EOFException if the stream ends before the array is full.
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private void readFully( final InputStream in, final byte[] result )
+	private void readFully( InputStream in, byte[] result )
 	throws IOException
 	{
 		int totalRead = 0;
 		do
 		{
-			final int read = in.read( result, totalRead, result.length - totalRead );
+			int read = in.read( result, totalRead, result.length - totalRead );
 			if ( read == -1 )
 			{
 				throw new EOFException();
@@ -138,7 +135,7 @@ class TargaReader
 	 * @throws  EOFException if the stream ends before the bytes are skipped.
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private void skip( final InputStream in, final int count )
+	private void skip( InputStream in, int count )
 	throws IOException
 	{
 		for ( int i = 0; i < count; i++ )
@@ -161,16 +158,16 @@ class TargaReader
 	 * @throws  EOFException if the stream ends before reading two bytes.
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	private int readUnsignedShortLE( final InputStream in )
+	private int readUnsignedShortLE( InputStream in )
 	throws IOException
 	{
-		final int a = in.read();
+		int a = in.read();
 		if ( a == -1 )
 		{
 			throw new EOFException();
 		}
 
-		final int b = in.read();
+		int b = in.read();
 		if ( b == -1 )
 		{
 			throw new EOFException();

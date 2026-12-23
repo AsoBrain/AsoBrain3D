@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.nio.charset.*;
 
 import com.jogamp.opengl.*;
@@ -33,76 +34,57 @@ import com.jogamp.opengl.glu.*;
 public class ARBShader
 implements Shader
 {
-	/**
-	 * Shader type.
-	 */
-	private final Type _shaderType;
+	private final Type shaderType;
 
 	/**
 	 * Shader source.
 	 */
-	private String[] _source = null;
+	private String @Nullable [] source = null;
 
-	/**
-	 * Shader object.
-	 */
-	private final long _shader;
+	private final long shader;
 
-	/**
-	 * Constructs a new shader of the given type.
-	 *
-	 * @param shaderType Type of shader.
-	 */
-	public ARBShader( final Type shaderType )
+	public ARBShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )
 		{
 			throw new NullPointerException( "shaderType" );
 		}
-		_shaderType = shaderType;
+		this.shaderType = shaderType;
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		final long shader;
+		long shader;
 
 		switch ( shaderType )
 		{
-			case VERTEX:
-				shader = gl2.glCreateShaderObjectARB( GL2.GL_VERTEX_SHADER );
-				break;
-
-			case FRAGMENT:
-				shader = gl2.glCreateShaderObjectARB( GL2.GL_FRAGMENT_SHADER );
-				break;
-
-			default:
-				throw new IllegalArgumentException( "Unknown shader type: " + shaderType );
+			case VERTEX -> shader = gl2.glCreateShaderObjectARB( GL2.GL_VERTEX_SHADER );
+			case FRAGMENT -> shader = gl2.glCreateShaderObjectARB( GL2.GL_FRAGMENT_SHADER );
+			default -> throw new IllegalArgumentException( "Unknown shader type: " + shaderType );
 		}
 
-		_shader = shader;
+		this.shader = shader;
 	}
 
 	public long getShaderObject()
 	{
-		return _shader;
+		return shader;
 	}
 
 	@Override
-	public void setSource( final String... source )
+	public void setSource( String... source )
 	{
-		final int[] length = new int[ source.length ];
+		int[] length = new int[ source.length ];
 		for ( int i = 0; i < source.length; i++ )
 		{
 			length[ i ] = source[ i ].length();
 		}
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		final long shader = _shader;
 		gl2.glShaderSourceARB( shader, source.length, source, length, 0 );
-		_source = source.clone();
+		this.source = source.clone();
 
 		compile();
 	}
@@ -114,39 +96,38 @@ implements Shader
 	 */
 	private void compile()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		final long shader = _shader;
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
 		gl2.glCompileShaderARB( shader );
 
-		final int[] compileStatus = new int[ 1 ];
+		int[] compileStatus = new int[ 1 ];
 		gl2.glGetObjectParameterivARB( shader, GL2.GL_OBJECT_COMPILE_STATUS_ARB, compileStatus, 0 );
 
 		if ( compileStatus[ 0 ] == GL.GL_FALSE )
 		{
-			final int[] infoLogLength = new int[ 1 ];
+			int[] infoLogLength = new int[ 1 ];
 			gl2.glGetObjectParameterivARB( shader, GL2.GL_OBJECT_INFO_LOG_LENGTH_ARB, infoLogLength, 0 );
 
-			final StringBuilder message = new StringBuilder();
+			var message = new StringBuilder();
 
 			if ( infoLogLength[ 0 ] == 0 )
 			{
-				message.append( _shaderType );
+				message.append( shaderType );
 				message.append( " shader failed to compile." );
 			}
 			else
 			{
-				final byte[] infoLog = new byte[ infoLogLength[ 0 ] ];
+				byte[] infoLog = new byte[ infoLogLength[ 0 ] ];
 				gl2.glGetInfoLogARB( shader, infoLogLength[ 0 ], infoLogLength, 0, infoLog, 0 );
 				message.append( new String( infoLog, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) ) );
 			}
 
-			final String[] source = _source;
+			String[] source = this.source;
 			if ( ( source != null ) && ( source.length > 0 ) )
 			{
 				message.append( "\n---[ Shader program ]----------------------------\n" );
-				for ( final String text : source )
+				for ( String text : source )
 				{
 					message.append( text );
 					message.append( '\n' );
@@ -161,8 +142,8 @@ implements Shader
 	@Override
 	public void dispose()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
-		gl2.glDeleteObjectARB( _shader );
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
+		gl2.glDeleteObjectARB( shader );
 	}
 }

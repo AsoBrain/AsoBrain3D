@@ -40,6 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.tessellator.PriorityQ.*;
 
@@ -97,7 +98,7 @@ class Sweep
 	private static final Comparator PRIORITY_Q_LEQ = new Comparator()
 	{
 		@Override
-		public boolean leq( final Object key1, final Object key2 )
+		public boolean leq( Object key1, Object key2 )
 		{
 			return Geom.vertLeq( ( (Vertex) key1 ), (Vertex) key2 );
 		}
@@ -106,7 +107,7 @@ class Sweep
 	/**
 	 * Mesh that is processed.
 	 */
-	private final Mesh _mesh;
+	private final Mesh mesh;
 
 	/**
 	 * Edge dictionary for sweep line.
@@ -123,49 +124,44 @@ class Sweep
 	 *  <li>no edge e has zero length</li>
 	 * </ul>
 	 */
-	private RegionDict _dict;
+	private @Nullable RegionDict dict;
 
 	/**
 	 * Priority queue of vertex events
 	 */
-	private PriorityQ _pq;
+	private @Nullable PriorityQ pq;
 
 	/**
 	 * Current sweep event being processed
 	 */
-	Vertex _event;
+	Vertex event;
 
-	/**
-	 * Create sweep.
-	 *
-	 * @param   mesh    Mesh that is processed.
-	 */
-	Sweep( final Mesh mesh )
+	Sweep( Mesh mesh )
 	{
-		_mesh = mesh;
+		this.mesh = mesh;
 	}
 
 	/**
 	 * When we merge two edges into one, we need to compute the combined
 	 * winding of the new edge.
 	 */
-	private void addWinding( final HalfEdge eDst, final HalfEdge eSrc )
+	private void addWinding( HalfEdge eDst, HalfEdge eSrc )
 	{
 		eDst.winding += eSrc.winding;
 		eDst.symmetric.winding += eSrc.symmetric.winding;
 	}
 
-	private Region regionBelow( final Region r )
+	private Region regionBelow( Region r )
 	{
 		return r.nodeUp.prev.key;
 	}
 
-	private Region regionAbove( final Region r )
+	private Region regionAbove( Region r )
 	{
 		return r.nodeUp.next.key;
 	}
 
-	void deleteRegion( final Region reg )
+	void deleteRegion( Region reg )
 	{
 		if ( reg.fixUpperEdge )
 		{
@@ -176,13 +172,13 @@ class Sweep
 			assert ( reg.upperEdge.winding == 0 );
 		}
 		reg.upperEdge.activeRegion = null;
-		_dict.delete( reg.nodeUp );
+		dict.delete( reg.nodeUp );
 	}
 
 	/**
 	 * Replace an upper edge which needs fixing (see ConnectRightVertex).
 	 */
-	private void fixUpperEdge( final Region reg, final HalfEdge newEdge )
+	private void fixUpperEdge( Region reg, HalfEdge newEdge )
 	{
 		assert ( reg.fixUpperEdge );
 		reg.upperEdge.delete();
@@ -193,8 +189,8 @@ class Sweep
 
 	Region topLeftRegion( Region reg )
 	{
-		final Vertex org = reg.upperEdge.origin;
-		final HalfEdge e;
+		Vertex org = reg.upperEdge.origin;
+		HalfEdge e;
 
 		/* Find the region above the uppermost edge with the same origin */
 		do
@@ -217,7 +213,7 @@ class Sweep
 
 	Region topRightRegion( Region reg )
 	{
-		final Vertex dst = reg.upperEdge.symmetric.origin;
+		Vertex dst = reg.upperEdge.symmetric.origin;
 
 		/* Find the region above the uppermost edge with the same destination */
 		do
@@ -234,12 +230,12 @@ class Sweep
 	 * The upper edge of the new region will be "eNewUp".
 	 * Winding number and "inside" flag are not updated.
 	 */
-	Region addRegionBelow( final Region regAbove, final HalfEdge eNewUp )
+	Region addRegionBelow( Region regAbove, HalfEdge eNewUp )
 	{
-		final Region regNew = new Region();
+		var regNew = new Region();
 
 		regNew.upperEdge = eNewUp;
-		regNew.nodeUp = _dict.insertBefore( regAbove.nodeUp, regNew );
+		regNew.nodeUp = dict.insertBefore( regAbove.nodeUp, regNew );
 		regNew.fixUpperEdge = false;
 		regNew.sentinel = false;
 		regNew.dirty = false;
@@ -248,10 +244,10 @@ class Sweep
 		return regNew;
 	}
 
-	void computeWinding( final Region reg )
+	void computeWinding( Region reg )
 	{
 		reg.windingNumber = regionAbove( reg ).windingNumber + reg.upperEdge.winding;
-		reg.inside = _mesh.windingRule.isInside( reg.windingNumber );
+		reg.inside = mesh.windingRule.isInside( reg.windingNumber );
 	}
 
 	/**
@@ -261,10 +257,10 @@ class Sweep
 	 * not do this before -- since the structure of the mesh is always
 	 * changing, this face may not have even existed until now).
 	 */
-	void finishRegion( final Region reg )
+	void finishRegion( Region reg )
 	{
-		final HalfEdge e = reg.upperEdge;
-		final Face f = e.leftFace;
+		HalfEdge e = reg.upperEdge;
+		Face f = e.leftFace;
 
 		f.inside = reg.inside;
 		f.anEdge = e; /* optimization for {@link tessellateMonotoneRegion#tessellateMonotoneRegion} */
@@ -283,7 +279,7 @@ class Sweep
 	 * mesh if necessary, so that the ordering of edges around vOrg is the
 	 * same as in the dictionary.
 	 */
-	HalfEdge finishLeftRegions( final Region regFirst, final Region regLast )
+	HalfEdge finishLeftRegions( Region regFirst, @Nullable Region regLast )
 	{
 		Region reg;
 		Region regPrev;
@@ -341,7 +337,7 @@ class Sweep
 	 * should be null.
 	 */
 
-	void addRightEdges( final Region regUp, final HalfEdge eFirst, final HalfEdge eLast, HalfEdge eTopLeft, final boolean cleanUp )
+	void addRightEdges( Region regUp, HalfEdge eFirst, HalfEdge eLast, @Nullable HalfEdge eTopLeft, boolean cleanUp )
 	{
 		Region reg;
 		Region regPrev;
@@ -386,7 +382,7 @@ class Sweep
 			}
 			/* Compute the winding number and "inside" flag for the new regions */
 			reg.windingNumber = regPrev.windingNumber - e.winding;
-			reg.inside = _mesh.windingRule.isInside( reg.windingNumber );
+			reg.inside = mesh.windingRule.isInside( reg.windingNumber );
 
 			/* Check for two outgoing edges with same slope -- process these
 			 * before any intersection tests (see example in computeInterior).
@@ -413,12 +409,11 @@ class Sweep
 		}
 	}
 
-
 	/**
 	 * Two vertices with idential coordinates are combined into one.
 	 * e1.Org is kept, while e2.Org is discarded.
 	 */
-	void spliceMergeVertices( final HalfEdge e1, final HalfEdge e2 )
+	void spliceMergeVertices( HalfEdge e1, HalfEdge e2 )
 	{
 		// COMBINE CALLBACK HERE
 		Mesh.spliceMesh( e1, e2 );
@@ -449,11 +444,11 @@ class Sweep
 	 * This is a guaranteed solution, no matter how degenerate things get.
 	 * Basically this is a combinatorial solution to a numerical problem.
 	 */
-	private boolean checkForRightSplice( final Region regUp )
+	private boolean checkForRightSplice( Region regUp )
 	{
-		final Region regLo = regionBelow( regUp );
-		final HalfEdge eUp = regUp.upperEdge;
-		final HalfEdge eLo = regLo.upperEdge;
+		Region regLo = regionBelow( regUp );
+		HalfEdge eUp = regUp.upperEdge;
+		HalfEdge eLo = regLo.upperEdge;
 
 		if ( Geom.vertLeq( eUp.origin, eLo.origin ) )
 		{
@@ -469,12 +464,11 @@ class Sweep
 				eLo.symmetric.split();
 				Mesh.spliceMesh( eUp, eLo.symmetric.ccwAroundLeftFace );
 				regUp.dirty = regLo.dirty = true;
-
 			}
 			else if ( eUp.origin != eLo.origin )
 			{
 				/* merge the two vertices, discarding eUp.Org */
-				_pq.pqDelete( eUp.origin.pqHandle ); /* pqSortDelete */
+				pq.pqDelete( eUp.origin.pqHandle ); /* pqSortDelete */
 				spliceMergeVertices( eLo.symmetric.ccwAroundLeftFace, eUp );
 			}
 		}
@@ -511,12 +505,12 @@ class Sweep
 	 * We fix the problem by just splicing the offending vertex into the
 	 * other edge.
 	 */
-	private boolean checkForLeftSplice( final Region regUp )
+	private boolean checkForLeftSplice( Region regUp )
 	{
-		final Region regLo = regionBelow( regUp );
-		final HalfEdge eUp = regUp.upperEdge;
-		final HalfEdge eLo = regLo.upperEdge;
-		final HalfEdge e;
+		Region regLo = regionBelow( regUp );
+		HalfEdge eUp = regUp.upperEdge;
+		HalfEdge eLo = regLo.upperEdge;
+		HalfEdge e;
 
 		assert ( !Geom.vertEq( eUp.symmetric.origin, eLo.symmetric.origin ) );
 
@@ -558,25 +552,25 @@ class Sweep
 	 * call to AddRightEdges(); in this case all "dirty" regions have been
 	 * checked for intersections, and possibly regUp has been deleted.
 	 */
-	private boolean checkForIntersect( Region regUp )
+	private boolean checkForIntersect( @Nullable Region regUp )
 	{
 		Region regLo = regionBelow( regUp );
 		HalfEdge eUp = regUp.upperEdge;
 		HalfEdge eLo = regLo.upperEdge;
-		final Vertex orgUp = eUp.origin;
-		final Vertex orgLo = eLo.origin;
-		final Vertex dstUp = eUp.symmetric.origin;
-		final Vertex dstLo = eLo.symmetric.origin;
-		final double tMinUp;
-		final double tMaxLo;
-		final Vertex isect = new Vertex();
-		final Vertex orgMin;
-		final HalfEdge e;
+		Vertex orgUp = eUp.origin;
+		Vertex orgLo = eLo.origin;
+		Vertex dstUp = eUp.symmetric.origin;
+		Vertex dstLo = eLo.symmetric.origin;
+		double tMinUp;
+		double tMaxLo;
+		var isect = new Vertex();
+		Vertex orgMin;
+		HalfEdge e;
 
 		assert ( !Geom.vertEq( dstLo, dstUp ) );
-		assert ( Geom.edgeSign( dstUp, _event, orgUp ) <= 0 );
-		assert ( Geom.edgeSign( dstLo, _event, orgLo ) >= 0 );
-		assert ( orgUp != _event && orgLo != _event );
+		assert ( Geom.edgeSign( dstUp, event, orgUp ) <= 0 );
+		assert ( Geom.edgeSign( dstLo, event, orgLo ) >= 0 );
+		assert ( orgUp != event && orgLo != event );
 		assert ( !regUp.fixUpperEdge && !regLo.fixUpperEdge );
 
 		if ( orgUp == orgLo )
@@ -615,7 +609,7 @@ class Sweep
 		assert ( Math.min( dstLo.location.getX(), dstUp.location.getX() ) <= isect.location.getX() );
 		assert ( isect.location.getX() <= Math.max( orgLo.location.getX(), orgUp.location.getX() ) );
 
-		if ( Geom.vertLeq( isect, _event ) )
+		if ( Geom.vertLeq( isect, event ) )
 		{
 			/*
 			 * The intersection point lies slightly to the left of the sweep line,
@@ -624,7 +618,7 @@ class Sweep
 			 * in the first place).  The easiest and safest thing to do is
 			 * replace the intersection by _event.
 			 */
-			isect.location = _event.location;
+			isect.location = event.location;
 		}
 		/*
 		 * Similarly, if the computed intersection lies to the right of the
@@ -646,17 +640,17 @@ class Sweep
 			return false;
 		}
 
-		if ( ( !Geom.vertEq( dstUp, _event )
-			&& Geom.edgeSign( dstUp, _event, isect ) >= 0 )
-			|| ( !Geom.vertEq( dstLo, _event )
-			&& Geom.edgeSign( dstLo, _event, isect ) <= 0 ) )
+		if ( ( !Geom.vertEq( dstUp, event )
+			&& Geom.edgeSign( dstUp, event, isect ) >= 0 )
+			|| ( !Geom.vertEq( dstLo, event )
+			&& Geom.edgeSign( dstLo, event, isect ) <= 0 ) )
 		{
 			/*
 			 * Very unusual -- the new upper or lower edge would pass on the
 			 * wrong side of the sweep event, or through it.  This can happen
 			 * due to very small numerical errors in the intersection calculation.
 			 */
-			if ( dstLo == _event )
+			if ( dstLo == event )
 			{
 				/* Splice dstLo into eUp, and process the new region(s) */
 				eUp.symmetric.split();
@@ -671,7 +665,7 @@ class Sweep
 				addRightEdges( regUp, eUp.symmetric.ccwAroundLeftFace, eUp, eUp, true );
 				return true;
 			}
-			if ( dstUp == _event )
+			if ( dstUp == event )
 			{
 				/* Splice dstUp into eLo, and process the new region(s) */
 				eLo.symmetric.split();
@@ -688,17 +682,17 @@ class Sweep
 			 * edge passes on the wrong side of _event, split it
 			 * (and wait for ConnectRightVertex to splice it appropriately).
 			 */
-			if ( Geom.edgeSign( dstUp, _event, isect ) >= 0 )
+			if ( Geom.edgeSign( dstUp, event, isect ) >= 0 )
 			{
 				regionAbove( regUp ).dirty = regUp.dirty = true;
 				eUp.symmetric.split();
-				eUp.origin.location = _event.location;
+				eUp.origin.location = event.location;
 			}
-			if ( Geom.edgeSign( dstLo, _event, isect ) <= 0 )
+			if ( Geom.edgeSign( dstLo, event, isect ) <= 0 )
 			{
 				regUp.dirty = regLo.dirty = true;
 				eLo.symmetric.split();
-				eLo.origin.location = _event.location;
+				eLo.origin.location = event.location;
 			}
 			/* leave the rest for ConnectRightVertex */
 			return false;
@@ -717,7 +711,7 @@ class Sweep
 		eLo.symmetric.split();
 		Mesh.spliceMesh( eLo.symmetric.ccwAroundLeftFace, eUp );
 		eUp.origin.location = isect.location;
-		eUp.origin.pqHandle = _pq.pqInsert( eUp.origin ); /* pqSortInsert */
+		eUp.origin.pqHandle = pq.pqInsert( eUp.origin ); /* pqSortInsert */
 		// COMBINE CALLBACK HERE: eUp.origin.vertexIndex = _tessellationBuilder.addVertex( eUp.origin.getX(), eUp.origin.getY(), 0.0 );
 		regLo.dirty = true;
 		regUp.dirty = true;
@@ -733,7 +727,7 @@ class Sweep
 	 * new dirty regions can be created as we make changes to restore
 	 * the invariants.
 	 */
-	void walkDirtyRegions( Region regUp )
+	void walkDirtyRegions( @Nullable Region regUp )
 	{
 		Region regLo = regionBelow( regUp );
 		HalfEdge eUp;
@@ -766,7 +760,6 @@ class Sweep
 				/* Check that the edge ordering is obeyed at the Dst vertices. */
 				if ( checkForLeftSplice( regUp ) )
 				{
-
 					/*
 					 * If the upper or lower edge was marked fixUpperEdge, then
 					 * we no longer need it (since these edges are needed only for
@@ -792,7 +785,7 @@ class Sweep
 			{
 				if ( eUp.symmetric.origin != eLo.symmetric.origin
 					&& !regUp.fixUpperEdge && !regLo.fixUpperEdge
-					&& ( eUp.symmetric.origin == _event || eLo.symmetric.origin == _event ) )
+					&& ( eUp.symmetric.origin == event || eLo.symmetric.origin == event ) )
 				{
 					/*
 					 * When all else fails in CheckForIntersect(), it uses _event
@@ -859,13 +852,13 @@ class Sweep
 	 * Quite possibly the vertex we connected to will turn out to be the
 	 * closest one, in which case we won''t need to make any changes.
 	 */
-	void connectRightVertex( Region regUp, HalfEdge eBottomLeft )
+	void connectRightVertex( @Nullable Region regUp, HalfEdge eBottomLeft )
 	{
 		HalfEdge eNew;
 		HalfEdge eTopLeft = eBottomLeft.ccwAroundOrigin;
-		final Region regLo = regionBelow( regUp );
-		final HalfEdge eUp = regUp.upperEdge;
-		final HalfEdge eLo = regLo.upperEdge;
+		Region regLo = regionBelow( regUp );
+		HalfEdge eUp = regUp.upperEdge;
+		HalfEdge eLo = regLo.upperEdge;
 		boolean degenerate = false;
 
 		if ( eUp.symmetric.origin != eLo.symmetric.origin )
@@ -876,7 +869,7 @@ class Sweep
 		/* Possible new degeneracies: upper or lower edge of regUp may pass
 		 * through vEvent, or may coincide with new intersection vertex
 		 */
-		if ( Geom.vertEq( eUp.origin, _event ) )
+		if ( Geom.vertEq( eUp.origin, event ) )
 		{
 			Mesh.spliceMesh( eTopLeft.symmetric.ccwAroundLeftFace, eUp );
 			regUp = topLeftRegion( regUp );
@@ -888,7 +881,7 @@ class Sweep
 			finishLeftRegions( regionBelow( regUp ), regLo );
 			degenerate = true;
 		}
-		if ( Geom.vertEq( eLo.origin, _event ) )
+		if ( Geom.vertEq( eLo.origin, event ) )
 		{
 			Mesh.spliceMesh( eBottomLeft, eLo.symmetric.ccwAroundLeftFace );
 			eBottomLeft = finishLeftRegions( regLo, null );
@@ -926,13 +919,13 @@ class Sweep
 	 * Adding the new vertex involves splicing it into the already-processed
 	 * part of the mesh.
 	 */
-	void connectLeftDegenerate( Region regUp, final Vertex vEvent )
+	void connectLeftDegenerate( Region regUp, Vertex vEvent )
 	{
-		final HalfEdge e;
+		HalfEdge e;
 		HalfEdge eTopLeft;
 		HalfEdge eTopRight;
-		final HalfEdge eLast;
-		final Region reg;
+		HalfEdge eLast;
+		Region reg;
 
 		e = regUp.upperEdge;
 		if ( Geom.vertEq( e.origin, vEvent ) )
@@ -1004,22 +997,22 @@ class Sweep
 	 * - merging with the active edge of U or L
 	 * - merging with an already-processed portion of U or L
 	 */
-	void connectLeftVertex( final Vertex vEvent )
+	void connectLeftVertex( Vertex vEvent )
 	{
-		final Region regUp;
-		final Region regLo;
-		final Region reg;
-		final HalfEdge eUp;
-		final HalfEdge eLo;
-		final HalfEdge eNew;
-		final Region tmp = new Region();
+		Region regUp;
+		Region regLo;
+		Region reg;
+		HalfEdge eUp;
+		HalfEdge eLo;
+		HalfEdge eNew;
+		var tmp = new Region();
 
 		/* assert ( vEvent.anEdge.Onext.Onext == vEvent.anEdge ); */
 
 		/* Get a pointer to the active region containing vEvent */
 		tmp.upperEdge = vEvent.anEdge.symmetric;
 		/* __GL_DICTLISTKEY */ /* dictListSearch */
-		regUp = _dict.search( tmp ).key;
+		regUp = dict.search( tmp ).key;
 		regLo = regionBelow( regUp );
 		eUp = regUp.upperEdge;
 		eLo = regLo.upperEdge;
@@ -1045,9 +1038,8 @@ class Sweep
 			}
 			else
 			{
-				final HalfEdge tempHalfEdge = HalfEdge.connectEdges( eLo.symmetric.ccwAroundOrigin.symmetric, vEvent.anEdge );
+				HalfEdge tempHalfEdge = HalfEdge.connectEdges( eLo.symmetric.ccwAroundOrigin.symmetric, vEvent.anEdge );
 				eNew = tempHalfEdge.symmetric;
-
 			}
 			if ( reg.fixUpperEdge )
 			{
@@ -1073,15 +1065,15 @@ class Sweep
 	 * Does everything necessary when the sweep line crosses a vertex.
 	 * Updates the mesh and the edge dictionary.
 	 */
-	void sweepEvent( final Vertex vEvent )
+	void sweepEvent( Vertex vEvent )
 	{
-		final Region regUp;
-		final Region reg;
+		Region regUp;
+		Region reg;
 		HalfEdge e;
-		final HalfEdge eTopLeft;
-		final HalfEdge eBottomLeft;
+		HalfEdge eTopLeft;
+		HalfEdge eBottomLeft;
 
-		_event = vEvent;		/* for access in EdgeLeq() */
+		event = vEvent;		/* for access in EdgeLeq() */
 
 		/*
 		 * Check if this vertex is the right endpoint of an edge that is
@@ -1137,21 +1129,21 @@ class Sweep
 	 * We add two sentinel edges above and below all other edges,
 	 * to avoid special cases at the top and bottom.
 	 */
-	void addSentinel( final double t )
+	void addSentinel( double t )
 	{
-		final HalfEdge sentinelEdge = _mesh.createSelfLoopEdge();
+		HalfEdge sentinelEdge = mesh.createSelfLoopEdge();
 		sentinelEdge.origin.location = new Vector2D( SENTINEL_COORD, t );
 		sentinelEdge.symmetric.origin.location = new Vector2D( -SENTINEL_COORD, t );
-		_event = sentinelEdge.symmetric.origin;
+		event = sentinelEdge.symmetric.origin;
 
-		final Region region = new Region();
+		var region = new Region();
 		region.upperEdge = sentinelEdge;
 		region.windingNumber = 0;
 		region.inside = false;
 		region.fixUpperEdge = false;
 		region.sentinel = true;
 		region.dirty = false;
-		region.nodeUp = _dict.insert( region ); /* dictListInsertBefore */
+		region.nodeUp = dict.insert( region ); /* dictListInsertBefore */
 	}
 
 	/**
@@ -1160,7 +1152,7 @@ class Sweep
 	 */
 	void initEdgeDict()
 	{
-		_dict = new RegionDict( this );
+		dict = new RegionDict( this );
 		addSentinel( -SENTINEL_COORD );
 		addSentinel( SENTINEL_COORD );
 	}
@@ -1173,7 +1165,7 @@ class Sweep
 		HalfEdge e;
 		HalfEdge eNext;
 		HalfEdge eLnext;
-		final HalfEdge eHead = _mesh._edgeListHead;
+		HalfEdge eHead = mesh.edgeListHead;
 
 		for ( e = eHead.next; e != eHead; e = eNext )
 		{
@@ -1216,9 +1208,9 @@ class Sweep
 	 */
 	private void initPriorityQ()
 	{
-		final PriorityQSort pq = new PriorityQSort( PRIORITY_Q_LEQ );
+		var pq = new PriorityQSort( PRIORITY_Q_LEQ );
 
-		final Vertex vHead = _mesh._vertexListHead;
+		Vertex vHead = mesh.vertexListHead;
 		for ( Vertex v = vHead.next; v != vHead; v = v.next )
 		{
 			v.pqHandle = pq.pqInsert( v );
@@ -1226,7 +1218,7 @@ class Sweep
 
 		pq.pqInit();
 
-		_pq = pq;
+		this.pq = pq;
 	}
 
 	/**
@@ -1243,15 +1235,15 @@ class Sweep
 	 * edge at the time, since one of the routines further up the stack
 	 * will sometimes be keeping a pointer to that edge.
 	 */
-	private void removeDegenerateFaces( final Mesh mesh )
+	private void removeDegenerateFaces( Mesh mesh )
 	{
-		final Face head = mesh._faceListHead;
+		Face head = mesh.faceListHead;
 		Face face = head.next;
 		while ( face != head )
 		{
-			final Face nextFace = face.next;
+			Face nextFace = face.next;
 
-			final HalfEdge e = face.anEdge;
+			HalfEdge e = face.anEdge;
 			assert ( e.ccwAroundLeftFace != e );
 
 			if ( e.ccwAroundLeftFace.ccwAroundLeftFace == e )
@@ -1288,11 +1280,11 @@ class Sweep
 		Vertex v;
 		Vertex vNext;
 
-		while ( ( v = (Vertex) _pq.pqExtractMin() ) != null )
+		while ( ( v = (Vertex) pq.pqExtractMin() ) != null )
 		{
 			for (; ; )
 			{
-				vNext = (Vertex) _pq.pqMinimum();
+				vNext = (Vertex) pq.pqMinimum();
 				if ( vNext == null || !Geom.vertEq( vNext, v ) )
 				{
 					break;
@@ -1313,16 +1305,16 @@ class Sweep
 				 * with a small gap between them.  This kind of error is
 				 * especially obvious when using boundary extraction.
 				 */
-				vNext = (Vertex) _pq.pqExtractMin();
+				vNext = (Vertex) pq.pqExtractMin();
 				spliceMergeVertices( v.anEdge, vNext.anEdge );
 			}
 			sweepEvent( v );
 		}
 
-		_event = _dict.min().key.upperEdge.origin;
-		_dict = null;
-		_pq = null;
+		event = dict.min().key.upperEdge.origin;
+		dict = null;
+		pq = null;
 
-		removeDegenerateFaces( _mesh );
+		removeDegenerateFaces( mesh );
 	}
 }

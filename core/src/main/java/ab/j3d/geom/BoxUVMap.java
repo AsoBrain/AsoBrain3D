@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a box UV-mapping.
@@ -45,25 +45,24 @@ public class BoxUVMap
 	/**
 	 * Transforms box to world coordinates.
 	 */
-	@NotNull
-	private final Matrix3D _box2wcs;
+	private final Matrix3D box2wcs;
 
 	/**
 	 * UV maps used to map the sides.
 	 */
-	private final PlanarUVMap[] _maps;
+	private final PlanarUVMap[] maps;
 
 	/**
 	 * Texture flipping for each map.
 	 */
-	private final boolean[] _flips;
+	private final boolean[] flips;
 
 	/**
 	 * Construct new UV-map that applies a uniform box mapping.
 	 *
 	 * @param   modelUnits  Size of a model unit in meters.
 	 */
-	public BoxUVMap( final double modelUnits )
+	public BoxUVMap( double modelUnits )
 	{
 		this( modelUnits, Matrix3D.IDENTITY );
 	}
@@ -75,7 +74,7 @@ public class BoxUVMap
 	 * @param   modelUnits  Size of a model unit in meters.
 	 * @param   origin      Location of the UV-origin in spatial coordinates.
 	 */
-	public BoxUVMap( final double modelUnits, final Vector3D origin )
+	public BoxUVMap( double modelUnits, Vector3D origin )
 	{
 		this( modelUnits, Matrix3D.getTranslation( origin.getX(), origin.getY(), origin.getZ() ) );
 	}
@@ -87,7 +86,7 @@ public class BoxUVMap
 	 * @param   modelUnits  Size of a model unit in meters.
 	 * @param   box2wcs   Transforms spatial to box coordinates.
 	 */
-	public BoxUVMap( final double modelUnits, @NotNull final Matrix3D box2wcs )
+	public BoxUVMap( double modelUnits, Matrix3D box2wcs )
 	{
 		this( modelUnits, box2wcs, false, false, false, false, false, false );
 	}
@@ -105,10 +104,10 @@ public class BoxUVMap
 	 * @param   flipTop     Flip top texture direction.
 	 * @param   flipBottom  Flip bottom texture direction.
 	 */
-	public BoxUVMap( final double modelUnits, @NotNull final Matrix3D box2wcs, final boolean flipLeft, final boolean flipRight, final boolean flipFront, final boolean flipBack, final boolean flipTop, final boolean flipBottom )
+	public BoxUVMap( double modelUnits, Matrix3D box2wcs, boolean flipLeft, boolean flipRight, boolean flipFront, boolean flipBack, boolean flipTop, boolean flipBottom )
 	{
-		final PlanarUVMap[] maps = new PlanarUVMap[ 6 ];
-		final boolean[] flips = new boolean[ 6 ];
+		PlanarUVMap[] maps = new PlanarUVMap[ 6 ];
+		boolean[] flips = new boolean[ 6 ];
 
 		maps[ LEFT ] = new PlanarUVMap( modelUnits, new Matrix3D(
 			-box2wcs.xy,  box2wcs.xz, -box2wcs.xx, box2wcs.xo,     // [  0,  0, -1 ]
@@ -149,9 +148,9 @@ public class BoxUVMap
 
 		flips[ TOP ] = flipTop;
 
-		_box2wcs = box2wcs;
-		_maps = maps;
-		_flips = flips;
+		this.box2wcs = box2wcs;
+		this.maps = maps;
+		this.flips = flips;
 	}
 
 	/**
@@ -161,31 +160,31 @@ public class BoxUVMap
 	 *
 	 * @return  Planar UV-map for the specified side.
 	 */
-	public PlanarUVMap getSide( final int side )
+	public PlanarUVMap getSide( int side )
 	{
-		if ( ( side < 0 ) || ( side >= _maps.length ) )
+		if ( ( side < 0 ) || ( side >= maps.length ) )
 		{
 			throw new IllegalArgumentException( "side: " + side );
 		}
-		return _maps[ side ];
+		return maps[ side ];
 	}
 
-	public float[] generate( @Nullable final TextureMap textureMap, @NotNull final List<? extends Vector3D> vertexCoordinates, @Nullable final int[] vertexIndices, final boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture )
 	{
-		final int map = getTargetMap( vertexCoordinates, vertexIndices );
-		return _maps[ map ].generate( textureMap, vertexCoordinates, vertexIndices, _flips[ map ] ^ flipTexture );
+		int map = getTargetMap( vertexCoordinates, vertexIndices );
+		return maps[ map ].generate( textureMap, vertexCoordinates, vertexIndices, flips[ map ] ^ flipTexture );
 	}
 
-	public void generate( @NotNull final Vector2f result, @Nullable final TextureMap textureMap, @NotNull final Vector3D wcsPoint, @NotNull final Vector3D normal, final boolean flipTexture )
+	public void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D wcsPoint, Vector3D normal, boolean flipTexture )
 	{
-		final int map = getTargetMap( normal );
-		_maps[ map ].generate( result, textureMap, wcsPoint, normal, _flips[ map ] ^ flipTexture );
+		int map = getTargetMap( normal );
+		maps[ map ].generate( result, textureMap, wcsPoint, normal, flips[ map ] ^ flipTexture );
 	}
 
-	public UVGenerator getGenerator( @Nullable final TextureMap textureMap, @NotNull final Vector3D normal, final boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture )
 	{
-		final int map = getTargetMap( normal );
-		return _maps[ map ].getGenerator( textureMap, normal, _flips[ map ] ^ flipTexture );
+		int map = getTargetMap( normal );
+		return maps[ map ].getGenerator( textureMap, normal, flips[ map ] ^ flipTexture );
 	}
 
 	/**
@@ -198,43 +197,29 @@ public class BoxUVMap
 	 *
 	 * @return  Target map.
 	 */
-	private int getTargetMap( @NotNull final List<? extends Vector3D> vertexCoordinates, @Nullable final int[] vertexIndices )
+	private int getTargetMap( List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices )
 	{
-		final int result;
-
 		if ( vertexIndices != null )
 		{
 			if ( vertexIndices.length >= 3 )
 			{
-				final Vector3D p0 = vertexCoordinates.get( vertexIndices[ 0 ] );
-				final Vector3D p1 = vertexCoordinates.get( vertexIndices[ 1 ] );
-				final Vector3D p2 = vertexCoordinates.get( vertexIndices[ 2 ] );
+				Vector3D p0 = vertexCoordinates.get( vertexIndices[ 0 ] );
+				Vector3D p1 = vertexCoordinates.get( vertexIndices[ 1 ] );
+				Vector3D p2 = vertexCoordinates.get( vertexIndices[ 2 ] );
 
-				result = getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
+				return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 			}
-			else
-			{
-				result = 0;
-			}
+			return 0;
 		}
-		else
+		if ( vertexCoordinates.size() >= 3 )
 		{
-			if ( vertexCoordinates.size() >= 3 )
-			{
-				final Vector3D p0 = vertexCoordinates.get( 0 );
-				final Vector3D p1 = vertexCoordinates.get( 1 );
-				final Vector3D p2 = vertexCoordinates.get( 2 );
+			Vector3D p0 = vertexCoordinates.getFirst();
+			Vector3D p1 = vertexCoordinates.get( 1 );
+			Vector3D p2 = vertexCoordinates.get( 2 );
 
-				result = getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
-			}
-			else
-			{
-				result = 0;
-			}
+			return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 		}
-
-
-		return result;
+		return 0;
 	}
 
 	/**
@@ -245,16 +230,16 @@ public class BoxUVMap
 	 *
 	 * @return  Target map.
 	 */
-	private int getTargetMap( final Vector3D normal )
+	private int getTargetMap( Vector3D normal )
 	{
-		final Vector3D boxNormal = _box2wcs.inverseRotate( normal );
+		Vector3D boxNormal = box2wcs.inverseRotate( normal );
 
-		final boolean negX = ( boxNormal.x < 0.0 );
-		final boolean negY = ( boxNormal.y < 0.0 );
-		final boolean negZ = ( boxNormal.z < 0.0 );
-		final double  absX = negX ? -boxNormal.x : boxNormal.x;
-		final double  absY = negY ? -boxNormal.y : boxNormal.y;
-		final double  absZ = negZ ? -boxNormal.z : boxNormal.z;
+		boolean negX = ( boxNormal.x < 0.0 );
+		boolean negY = ( boxNormal.y < 0.0 );
+		boolean negZ = ( boxNormal.z < 0.0 );
+		double  absX = negX ? -boxNormal.x : boxNormal.x;
+		double  absY = negY ? -boxNormal.y : boxNormal.y;
+		double  absZ = negZ ? -boxNormal.z : boxNormal.z;
 
 		return ( absZ >= absX ) ? ( absZ >= absY ) ? negZ ? BOTTOM : TOP
 		                                           : negY ? FRONT : BACK
@@ -263,34 +248,26 @@ public class BoxUVMap
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
-		final boolean result;
-
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( obj instanceof BoxUVMap )
+		if ( obj instanceof BoxUVMap other )
 		{
-			final BoxUVMap other = (BoxUVMap)obj;
-			result = Arrays.equals( _flips, other._flips ) &&
-			         _box2wcs.equals( other._box2wcs ) &&
-			         Arrays.equals( _maps, other._maps );
+			return Arrays.equals( flips, other.flips ) &&
+			         box2wcs.equals( other.box2wcs ) &&
+			         Arrays.equals( maps, other.maps );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _box2wcs.hashCode() ^
-		       Arrays.hashCode( _flips ) ^
-		       Arrays.hashCode( _maps );
+		return box2wcs.hashCode() ^
+		       Arrays.hashCode( flips ) ^
+		       Arrays.hashCode( maps );
 	}
 }

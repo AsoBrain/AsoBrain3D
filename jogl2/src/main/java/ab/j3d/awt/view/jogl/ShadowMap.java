@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -75,56 +77,58 @@ public class ShadowMap
 	/**
 	 * Length and width of the shadow map.
 	 */
-	private final int _size;
+	private final int size;
 
 	/**
 	 * Whether a color map should be rendered.
 	 */
-	private final boolean _renderColorMap;
+	private final boolean renderColorMap;
 
 	/**
 	 * Framebuffer used to render the shadow map.
 	 */
-	private Framebuffer _framebuffer;
+	private @Nullable Framebuffer framebuffer;
 
 	/**
 	 * Texture used as the framebuffer's color attachment.
 	 */
-	private int _colorTexture;
+	@Getter
+	private int colorTexture;
 
 	/**
 	 * Texture used as the framebuffer's depth attachment.
 	 */
-	private int _depthTexture;
+	@Getter
+	private int depthTexture;
 
 	/**
 	 * Light that casts the shadows to be mapped.
 	 */
-	private Light3D _light;
+	private @Nullable Light3D light;
 
 	/**
 	 * Light-to-scene transformation.
 	 */
-	private Matrix3D _transform;
+	private Matrix3D transform;
 
 	/**
 	 * Light projection matrix.
 	 */
-	private double[] _projectionMatrix;
+	private double @Nullable [] projectionMatrix;
 
 	/**
 	 * Transformation matrix to view the scene from the light source.
 	 */
-	private double[] _modelviewMatrix;
+	private double @Nullable [] modelviewMatrix;
 
-	private int[] _textures;
+	private int @Nullable [] textures;
 
 	/**
 	 * Constructs a new shadow map of the given size.
 	 *
 	 * @param shadowSize Length and width of the shadow map.
 	 */
-	public ShadowMap( final int shadowSize )
+	public ShadowMap( int shadowSize )
 	{
 		this( shadowSize, false );
 	}
@@ -138,20 +142,20 @@ public class ShadowMap
 	 * @param renderColorMap <code>true</code> to render a color map;
 	 *                       otherwise only depth is rendered.
 	 */
-	public ShadowMap( final int shadowSize, final boolean renderColorMap )
+	public ShadowMap( int shadowSize, boolean renderColorMap )
 	{
-		_size = shadowSize;
-		_renderColorMap = renderColorMap;
+		size = shadowSize;
+		this.renderColorMap = renderColorMap;
 
-		_framebuffer = null;
-		_colorTexture = 0;
-		_depthTexture = 0;
+		framebuffer = null;
+		colorTexture = 0;
+		depthTexture = 0;
 
-		_light = null;
-		_transform = Matrix3D.IDENTITY;
+		light = null;
+		transform = Matrix3D.IDENTITY;
 
-		_projectionMatrix = null;
-		_modelviewMatrix = null;
+		projectionMatrix = null;
+		modelviewMatrix = null;
 	}
 
 	/**
@@ -160,10 +164,10 @@ public class ShadowMap
 	 * @param light     Light.
 	 * @param transform Light to scene transform.
 	 */
-	public void setLight( final Light3D light, final Matrix3D transform )
+	public void setLight( Light3D light, Matrix3D transform )
 	{
-		_light = light;
-		_transform = transform;
+		this.light = light;
+		this.transform = transform;
 	}
 
 	/**
@@ -171,20 +175,19 @@ public class ShadowMap
 	 *
 	 * @param gl OpenGL pipeline.
 	 */
-	public void init( final GL gl )
+	public void init( GL gl )
 	{
-		final int textureCount = _renderColorMap ? 2 : 1;
+		int textureCount = renderColorMap ? 2 : 1;
 
-		_textures = new int[ textureCount ];
-		gl.glGenTextures( _textures.length, _textures, 0 );
+		textures = new int[ textureCount ];
+		gl.glGenTextures( textures.length, textures, 0 );
 
-		final Framebuffer framebuffer = new Framebuffer();
-		_framebuffer = framebuffer;
+		var framebuffer = new Framebuffer();
+		this.framebuffer = framebuffer;
 		framebuffer.bind();
 
-		final int size = _size;
 		{
-			final int depthTexture = _textures[ 0 ];
+			int depthTexture = textures[ 0 ];
 			gl.glBindTexture( GL.GL_TEXTURE_2D, depthTexture );
 			gl.glTexImage2D( GL.GL_TEXTURE_2D, 0, GL2ES2.GL_DEPTH_COMPONENT, size, size, 0, GL2ES2.GL_DEPTH_COMPONENT, GL.GL_UNSIGNED_INT, null );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR );
@@ -192,22 +195,22 @@ public class ShadowMap
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_CLAMP_TO_EDGE );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_CLAMP_TO_EDGE );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL2ES2.GL_TEXTURE_COMPARE_MODE, GL2.GL_COMPARE_R_TO_TEXTURE );
-			_depthTexture = depthTexture;
+			this.depthTexture = depthTexture;
 		}
-		gl.glFramebufferTexture2D( GL.GL_FRAMEBUFFER, GL.GL_DEPTH_ATTACHMENT, GL.GL_TEXTURE_2D, _depthTexture, 0 );
+		gl.glFramebufferTexture2D( GL.GL_FRAMEBUFFER, GL.GL_DEPTH_ATTACHMENT, GL.GL_TEXTURE_2D, this.depthTexture, 0 );
 
-		if ( _renderColorMap )
+		if ( renderColorMap )
 		{
-			final int colorTexture = _textures[ 1 ];
+			int colorTexture = textures[ 1 ];
 			gl.glBindTexture( GL.GL_TEXTURE_2D, colorTexture );
 			gl.glTexImage2D( GL.GL_TEXTURE_2D, 0, GL.GL_RGBA, size, size, 0, GL.GL_RGBA, GL.GL_UNSIGNED_INT, null );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_CLAMP_TO_EDGE );
 			gl.glTexParameteri( GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_CLAMP_TO_EDGE );
-			_colorTexture = colorTexture;
+			this.colorTexture = colorTexture;
 
-			gl.glFramebufferTexture2D( GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, _colorTexture, 0 );
+			gl.glFramebufferTexture2D( GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, this.colorTexture, 0 );
 		}
 		else
 		{
@@ -222,16 +225,16 @@ public class ShadowMap
 	{
 		GL gl = GLContext.getCurrentGL();
 
-		if ( _framebuffer != null )
+		if ( framebuffer != null )
 		{
-			_framebuffer.delete();
-			_framebuffer = null;
+			framebuffer.delete();
+			framebuffer = null;
 		}
 
-		if ( _textures != null )
+		if ( textures != null )
 		{
-			gl.glDeleteTextures( _textures.length, _textures, 0 );
-			_textures = null;
+			gl.glDeleteTextures( textures.length, textures, 0 );
+			textures = null;
 		}
 	}
 
@@ -241,10 +244,10 @@ public class ShadowMap
 	 * @param gl    OpenGL pipeline.
 	 * @param scene Scene being rendered.
 	 */
-	public void begin( final GL gl, final Scene scene )
+	public void begin( GL gl, Scene scene )
 	{
-		final GL2 gl2 = gl.getGL2();
-		final GLU glu = new GLU();
+		GL2 gl2 = gl.getGL2();
+		var glu = new GLU();
 
 		// Store projection matrix for final rendering pass.
 		gl2.glPushAttrib( GL2.GL_VIEWPORT_BIT );
@@ -252,27 +255,25 @@ public class ShadowMap
 		gl2.glPushMatrix();
 
 		// Adjust viewport size and projection matrix for shadow map.
-		gl.glViewport( 0, 0, _size, _size );
+		gl.glViewport( 0, 0, size, size );
 		gl2.glLoadIdentity();
 
 		// View from light.
 		Matrix3D lightViewTransform = Matrix3D.IDENTITY;
-		final Bounds3D sceneBounds = scene.getBounds();
+		Bounds3D sceneBounds = scene.getBounds();
 		if ( sceneBounds != null )
 		{
-			final Vector3D lightTarget = sceneBounds.center();
+			Vector3D lightTarget = sceneBounds.center();
 
-			final Light3D light = _light;
-			final Matrix3D lightNodeTransform = _transform;
+			Light3D light = this.light;
+			Matrix3D lightNodeTransform = transform;
 
-			if ( light instanceof DirectionalLight3D )
+			if ( light instanceof DirectionalLight3D directional )
 			{
-				final DirectionalLight3D directional = (DirectionalLight3D)light;
 				lightViewTransform = Matrix3D.getFromToTransform( Vector3D.ZERO, lightNodeTransform.rotate( directional.getDirection() ), Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 			}
-			else if ( light instanceof SpotLight3D )
+			else if ( light instanceof SpotLight3D spot )
 			{
-				final SpotLight3D spot = (SpotLight3D)light;
 				lightViewTransform = Matrix3D.getFromToTransform( lightNodeTransform.getTranslation(), lightNodeTransform.transform( spot.getDirection() ), Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 			}
 			else
@@ -280,24 +281,23 @@ public class ShadowMap
 				lightViewTransform = Matrix3D.getFromToTransform( lightNodeTransform.getTranslation(), lightTarget, Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 			}
 
-			final Bounds3D transformedBounds = GeometryTools.convertObbToAabb( lightViewTransform, sceneBounds );
-			final Vector3D min = transformedBounds.min();
-			final Vector3D max = transformedBounds.max();
+			Bounds3D transformedBounds = GeometryTools.convertObbToAabb( lightViewTransform, sceneBounds );
+			Vector3D min = transformedBounds.min();
+			Vector3D max = transformedBounds.max();
 
-			final double zFar = -min.z;
+			double zFar = -min.z;
 
 			if ( light instanceof DirectionalLight3D )
 			{
-				final double zNear = -max.z;
+				double zNear = -max.z;
 				gl2.glOrtho( min.x, max.x, min.y, max.y, zNear, zFar );
 			}
 			else
 			{
-				final double zNear = Math.max( zFar / 10000.0, -max.z );
+				double zNear = Math.max( zFar / 10000.0, -max.z );
 
-				if ( light instanceof SpotLight3D )
+				if ( light instanceof SpotLight3D spot )
 				{
-					final SpotLight3D spot = (SpotLight3D)light;
 					glu.gluPerspective( 2.0 * (double)spot.getSpreadAngle(), 1.0, zNear, zFar );
 				}
 				else // point light
@@ -312,19 +312,19 @@ public class ShadowMap
 		gl2.glLoadIdentity();
 		JOGLTools.glMultMatrixd( gl, lightViewTransform );
 
-		final double[] projectionMatrix = new double[ 16 ];
+		double[] projectionMatrix = new double[ 16 ];
 		gl2.glGetDoublev( GLMatrixFunc.GL_PROJECTION_MATRIX, projectionMatrix, 0 );
-		_projectionMatrix = projectionMatrix;
+		this.projectionMatrix = projectionMatrix;
 
-		final double[] modelviewMatrix = new double[ 16 ];
+		double[] modelviewMatrix = new double[ 16 ];
 		gl2.glGetDoublev( GLMatrixFunc.GL_MODELVIEW_MATRIX, modelviewMatrix, 0 );
-		_modelviewMatrix = modelviewMatrix;
+		this.modelviewMatrix = modelviewMatrix;
 
-		_framebuffer.bind();
+		framebuffer.bind();
 
 		/* Clear buffers. */
 		gl.glClearDepth( 1.0 );
-		if ( _renderColorMap )
+		if ( renderColorMap )
 		{
 			gl.glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
 			gl.glClear( GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT );
@@ -340,12 +340,12 @@ public class ShadowMap
 	 *
 	 * @param gl OpenGL pipeline.
 	 */
-	public void end( final GL gl )
+	public void end( GL gl )
 	{
 		Framebuffer.unbind();
 
 		// Restore viewport size and camera projection.
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 		gl2.glPopMatrix();
 		gl2.glPopAttrib();
@@ -356,31 +356,11 @@ public class ShadowMap
 	 *
 	 * @param gl OpenGL pipeline.
 	 */
-	public void loadProjectionMatrix( final GL gl )
+	public void loadProjectionMatrix( GL gl )
 	{
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glLoadMatrixd( SCREEN_TO_TEXTURE, 0 );
-		gl2.glMultMatrixd( _projectionMatrix, 0 );
-		gl2.glMultMatrixd( _modelviewMatrix, 0 );
-	}
-
-	/**
-	 * Returns the depth texture.
-	 *
-	 * @return OpenGL texture.
-	 */
-	public int getDepthTexture()
-	{
-		return _depthTexture;
-	}
-
-	/**
-	 * Returns the color texture, if any.
-	 *
-	 * @return OpenGL texture.
-	 */
-	public int getColorTexture()
-	{
-		return _colorTexture;
+		gl2.glMultMatrixd( projectionMatrix, 0 );
+		gl2.glMultMatrixd( modelviewMatrix, 0 );
 	}
 }

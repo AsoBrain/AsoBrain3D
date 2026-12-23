@@ -21,9 +21,9 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import ab.j3d.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Represents a side of a box control based on a content node.
@@ -37,52 +37,30 @@ public class ContentNodeBoxSide
 	/**
 	 * Content node to be controlled.
 	 */
-	@NotNull
-	private final ContentNode _node;
+	private final ContentNode node;
 
 	/**
 	 * Precedence of this side.
 	 */
-	private int _precedence = 0;
+	@Getter
+	@Setter
+	private int precedence = 0;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   node            Content node to be controlled.
-	 * @param   side            Normal on this side of the box.
-	 * @param   insideOfBox     <code>true</code> for the inside of the box;
-	 *                          <code>false</code> for the outside of the box.
-	 */
-	public ContentNodeBoxSide( @NotNull final ContentNode node, @NotNull final Side side, final boolean insideOfBox )
+	public ContentNodeBoxSide( ContentNode node, Side side, boolean insideOfBox )
 	{
 		super( side, insideOfBox );
-		_node = node;
+		this.node = node;
 	}
 
 	@Override
 	protected Matrix3D getTransform()
 	{
-		return _node.getTransform();
+		return node.getTransform();
 	}
 
 	@Override
 	protected Bounds3D getBounds()
 	{
-		return _node.getBounds();
-	}
-
-	public int getPrecedence()
-	{
-		return _precedence;
-	}
-
-	/**
-	 * Sets the precedence of this side.
-	 *
-	 * @param   precedence  Precedence to be set.
-	 */
-	public void setPrecedence( final int precedence )
-	{
-		_precedence = precedence;
+		return node.getBounds();
 	}
 }

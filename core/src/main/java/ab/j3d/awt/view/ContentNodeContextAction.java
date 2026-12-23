@@ -20,6 +20,8 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
@@ -30,7 +32,6 @@ import javax.swing.*;
 import ab.j3d.control.*;
 import ab.j3d.model.*;
 
-
 /**
  * This class defines an action for a {@link ContentNode}. This action includes
  * information about the pointer intersection in a 3D view when the action was
@@ -39,6 +40,7 @@ import ab.j3d.model.*;
  * @author  Jark Reijerink
  * @version $Revision$ $Date$
  */
+@Slf4j
 public abstract class ContentNodeContextAction
 	extends AbstractAction
 {
@@ -57,12 +59,12 @@ public abstract class ContentNodeContextAction
 	 * @param   bundle  Resource bundle to get settings from.
 	 * @param   name    Name of action.
 	 */
-	protected ContentNodeContextAction( final ResourceBundle bundle, final String name )
+	protected ContentNodeContextAction( ResourceBundle bundle, String name )
 	{
 		putValue( ACTION_COMMAND_KEY, name );
 
-		final Class<?> thisClass = getClass();
-		final ClassLoader classLoader = thisClass.getClassLoader();
+		Class<?> thisClass = getClass();
+		ClassLoader classLoader = thisClass.getClassLoader();
 
 		try
 		{
@@ -75,12 +77,12 @@ public abstract class ContentNodeContextAction
 
 		try
 		{
-			final String icon = bundle.getString( name + "Icon" );
+			String icon = bundle.getString( name + "Icon" );
 
-			final URL iconUrl = classLoader.getResource( icon );
+			URL iconUrl = classLoader.getResource( icon );
 			if ( iconUrl == null )
 			{
-				System.err.println( "[Icon resource not found: " + icon + ']' );
+				log.warn( "[Icon resource not found: {}]", icon );
 			}
 			else
 			{
@@ -103,7 +105,7 @@ public abstract class ContentNodeContextAction
 
 		try
 		{
-			final KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "KeyStroke" ) );
+			KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "KeyStroke" ) );
 			if ( keyStroke != null )
 			{
 				putValue( ACCELERATOR_KEY, keyStroke );
@@ -116,7 +118,7 @@ public abstract class ContentNodeContextAction
 
 		try
 		{
-			final KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "Mnemonic" ) );
+			KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "Mnemonic" ) );
 			if ( ( keyStroke != null ) && ( keyStroke.getKeyCode() >= 0 ) )
 			{
 				putValue( MNEMONIC_KEY, Integer.valueOf( keyStroke.getKeyCode() ) );
@@ -134,7 +136,7 @@ public abstract class ContentNodeContextAction
 	 * Checks if the topLevelComponent is a {@link ContentNodeContextMenu}, if so
 	 * it passes the parameters to the run method.
 	 */
-	public void actionPerformed( final ActionEvent event )
+	public void actionPerformed( ActionEvent event )
 	{
 		try
 		{
@@ -144,9 +146,8 @@ public abstract class ContentNodeContextAction
 				topLevelComponent = topLevelComponent.getParent();
 			}
 
-			if( topLevelComponent instanceof ContentNodeContextMenu )
+			if( topLevelComponent instanceof ContentNodeContextMenu contentNodeContextMenu )
 			{
-				final ContentNodeContextMenu contentNodeContextMenu = (ContentNodeContextMenu)topLevelComponent;
 				run( contentNodeContextMenu.getControlInputEvent(), contentNodeContextMenu.getContentNode(), contentNodeContextMenu.getFace3DIntersection() );
 			}
 			else
@@ -156,11 +157,11 @@ public abstract class ContentNodeContextAction
 		}
 		catch ( Throwable problem )
 		{
-			final StringWriter sw = new StringWriter();
+			var sw = new StringWriter();
 			problem.printStackTrace( new PrintWriter( sw ) );
-			final String stackTrace = sw.toString();
-			final String[] stackTraceLines = stackTrace.split( "\n" );
-			final Object message = new JScrollPane( new JList( stackTraceLines ) );
+			String stackTrace = sw.toString();
+			String[] stackTraceLines = stackTrace.split( "\n" );
+			Object message = new JScrollPane( new JList( stackTraceLines ) );
 			JOptionPane.showMessageDialog( null, message, problem.getLocalizedMessage(), JOptionPane.ERROR_MESSAGE );
 		}
 	}
@@ -173,6 +174,6 @@ public abstract class ContentNodeContextAction
 	 * @param   contentNode         {@link ContentNode} on which was clicked, can be null.
 	 * @param   face3DIntersection  {@link Face3DIntersection} that was found, can be null.
 	 */
-	protected abstract void run( final ControlInputEvent controlInputEvent, final ContentNode contentNode, Face3DIntersection face3DIntersection );
+	protected abstract void run( @Nullable ControlInputEvent controlInputEvent, @Nullable ContentNode contentNode, @Nullable Face3DIntersection face3DIntersection );
 }
 

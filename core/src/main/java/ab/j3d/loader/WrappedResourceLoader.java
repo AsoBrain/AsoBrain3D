@@ -40,33 +40,25 @@ public class WrappedResourceLoader
 	/**
 	 * Actual resourceloader
 	 */
-	private ResourceLoader _actualResourceLoader;
+	private ResourceLoader actualResourceLoader;
 
-	/**
-	 * Set of requested files.
-	 */
-	private Set<String> _requestedFiles = new HashSet<String>();
+	private Set<String> requestedFiles = new HashSet<>();
 
-	/**
-	 * Constructs a new {@link WrappedResourceLoader}.
-	 *
-	 * @param actualResourceLoader  The actual resourceloader to load resource from.
-	 */
-	public WrappedResourceLoader( final ResourceLoader actualResourceLoader )
+	public WrappedResourceLoader( ResourceLoader actualResourceLoader )
 	{
-		_actualResourceLoader = actualResourceLoader;
+		this.actualResourceLoader = actualResourceLoader;
 	}
 
-	public InputStream getResourceAsStream( final String path )
+	public InputStream getResourceAsStream( String path )
 	{
-		_requestedFiles.add( path );
-		return _actualResourceLoader.getResourceAsStream( path );
+		requestedFiles.add( path );
+		return actualResourceLoader.getResourceAsStream( path );
 	}
 
-	public URL getResource( final String path )
+	public URL getResource( String path )
 	{
-		_requestedFiles.add( path );
-		return _actualResourceLoader.getResource( path );
+		requestedFiles.add( path );
+		return actualResourceLoader.getResource( path );
 	}
 
 	/**
@@ -76,7 +68,6 @@ public class WrappedResourceLoader
 	 */
 	public Collection<String> getRequestedFiles()
 	{
-		return Collections.unmodifiableSet( _requestedFiles );
+		return Collections.unmodifiableSet( requestedFiles );
 	}
-
 }

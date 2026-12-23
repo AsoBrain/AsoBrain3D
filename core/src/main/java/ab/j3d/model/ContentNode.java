@@ -18,12 +18,13 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 import javax.swing.*;
 
 import ab.j3d.*;
 import ab.j3d.view.control.planar.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Content node in {@link Scene}.
@@ -36,65 +37,66 @@ public class ContentNode
 	/**
 	 * Application-assigned ID of this node.
 	 */
-	@NotNull
-	private final Object _id;
+	private final Object id;
 
 	/**
 	 * Transform for this node.
 	 */
-	@NotNull
-	private Matrix3D _transform;
+	@Getter
+	private Matrix3D transform;
 
 	/**
 	 * Use alternate color.
 	 */
-	private boolean _alternate = false;
+	@Getter
+	private boolean alternate = false;
 
 	/**
 	 * Root in the 3D scene associated with this node.
 	 */
-	@NotNull
-	private Node3D _node3D;
+	@Getter
+	private Node3D node3D;
 
-	/**
-	 * Context actions.
-	 */
-	private final List<Action> _contextActions = new ArrayList<Action>();
+	private final List<Action> contextActions = new ArrayList<>();
 
 	/**
 	 * Cached collection of nodes the content of this node.
 	 */
-	private List<Node3DPath> _cachedContent = null;
+	private @Nullable List<Node3DPath> cachedContent = null;
 
 	/**
 	 * Cached node oriented {@link Bounds3D} for all contents of this node.
 	 */
-	private Bounds3D _cachedBounds3d = null;
+	private @Nullable Bounds3D cachedBounds3d = null;
 
 	/**
 	 * List of {@link SubPlaneControl}'s attached to this Node.
 	 */
-	private final List<SubPlaneControl> _subPlaneControls = new ArrayList<SubPlaneControl>();
+	private final List<SubPlaneControl> subPlaneControls = new ArrayList<>();
 
 	/**
 	 * Supported {@link PlaneControl} of this node.
 	 */
-	private PlaneControl _planeControl = null;
+	@Setter
+	private @Nullable PlaneControl planeControl = null;
 
 	/**
 	 * List of listeners to notify about node events.
 	 */
-	private final List<ContentNodeUpdateListener> _contentNodeUpdateListeners = new ArrayList<ContentNodeUpdateListener>();
+	private final List<ContentNodeUpdateListener> contentNodeUpdateListeners = new ArrayList<>();
 
 	/**
 	 * Defines control behavior for the node.
 	 */
-	private ContentNodeControl _control;
+	@Setter
+	private ContentNodeControl control;
 
 	/**
 	 * Whether the content node can cast shadows.
 	 */
-	private boolean _castingShadows = true;
+	@Getter
+	@Setter
+	private boolean castingShadows = true;
 
 	/**
 	 * Construct new content node. The <code>materialOverride</code> and
@@ -105,11 +107,11 @@ public class ContentNode
 	 * @param   transform   Initial transform (<code>null</code> => identity).
 	 * @param   node3D      Root in the 3D scene.
 	 */
-	public ContentNode( @NotNull final Object id, @Nullable final Matrix3D transform, @NotNull final Node3D node3D )
+	public ContentNode( Object id, @Nullable Matrix3D transform, Node3D node3D )
 	{
-		_id = id;
-		_node3D = node3D;
-		_transform = ( transform != null ) ? transform : Matrix3D.IDENTITY;
+		this.id = id;
+		this.node3D = node3D;
+		this.transform = ( transform != null ) ? transform : Matrix3D.IDENTITY;
 	}
 
 	/**
@@ -117,10 +119,9 @@ public class ContentNode
 	 *
 	 * @return  Application-assigned ID of this node.
 	 */
-	@NotNull
 	public Object getID()
 	{
-		return _id;
+		return id;
 	}
 
 	/**
@@ -131,7 +132,7 @@ public class ContentNode
 	 * @return  <code>true</code> if the nodes collide;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean collidesWith( @Nullable final ContentNode thatNode )
+	public boolean collidesWith( @Nullable ContentNode thatNode )
 	{
 		return collidesWith( getTransform(), thatNode );
 	}
@@ -146,37 +147,35 @@ public class ContentNode
 	 * @return  <code>true</code> if the nodes collide;
 	 *          <code>false</code> otherwise.
 	 */
-	public boolean collidesWith( @NotNull final Matrix3D thisNode2World, @Nullable final ContentNode thatContentNode )
+	public boolean collidesWith( Matrix3D thisNode2World, @Nullable ContentNode thatContentNode )
 	{
 		boolean result = false;
 
 		if ( ( thatContentNode != null ) && ( this != thatContentNode ) )
 		{
-			final List<Node3DPath> thisContent = getContent();
-			final List<Node3DPath> thatContent = thatContentNode.getContent();
+			List<Node3DPath> thisContent = getContent();
+			List<Node3DPath> thatContent = thatContentNode.getContent();
 
 			if ( !thisContent.isEmpty() && !thatContent.isEmpty() )
 			{
-				final Matrix3D thatNode2World = thatContentNode.getTransform();
-				final Matrix3D thatNode2ThisNode = thatNode2World.multiplyInverse( thisNode2World );
+				Matrix3D thatNode2World = thatContentNode.getTransform();
+				Matrix3D thatNode2ThisNode = thatNode2World.multiplyInverse( thisNode2World );
 
-				for ( final Node3DPath thisPath : thisContent )
+				for ( Node3DPath thisPath : thisContent )
 				{
-					final Node3D thisNode = thisPath.getNode();
-					if ( thisNode instanceof Object3D )
+					Node3D thisNode = thisPath.getNode();
+					if ( thisNode instanceof Object3D thisObject )
 					{
-						final Object3D thisObject = (Object3D) thisNode;
-						final Matrix3D thisObject2ThisNode = thisPath.getTransform();
-						final Matrix3D thatNode2ThisObject = thatNode2ThisNode.multiplyInverse( thisObject2ThisNode );
+						Matrix3D thisObject2ThisNode = thisPath.getTransform();
+						Matrix3D thatNode2ThisObject = thatNode2ThisNode.multiplyInverse( thisObject2ThisNode );
 
-						for ( final Node3DPath thatPath : thatContent )
+						for ( Node3DPath thatPath : thatContent )
 						{
-							final Node3D thatNode = thatPath.getNode();
-							if ( thatNode instanceof Object3D )
+							Node3D thatNode = thatPath.getNode();
+							if ( thatNode instanceof Object3D thatObject )
 							{
-								final Object3D thatObject = (Object3D) thatNode;
-								final Matrix3D thatObject2ThatNode = thatPath.getTransform();
-								final Matrix3D thatObject2ThisObject = thatObject2ThatNode.multiply( thatNode2ThisObject );
+								Matrix3D thatObject2ThatNode = thatPath.getTransform();
+								Matrix3D thatObject2ThisObject = thatObject2ThatNode.multiply( thatNode2ThisObject );
 
 								if ( thisObject.collidesWith( thatObject2ThisObject, thatObject ) )
 								{
@@ -208,15 +207,14 @@ public class ContentNode
 	 * @return combined bounds of all the {@link ab.j3d.model.Object3D}'s this
 	 * {@link ContentNode} contains.
 	 */
-	@Nullable
-	public Bounds3D getBounds()
+	public @Nullable Bounds3D getBounds()
 	{
-		Bounds3D result = _cachedBounds3d;
+		Bounds3D result = cachedBounds3d;
 		if ( result == null )
 		{
-			final Node3D node3d = getNode3D();
+			Node3D node3d = getNode3D();
 			result = node3d.calculateBounds( Matrix3D.IDENTITY );
-			_cachedBounds3d = result;
+			cachedBounds3d = result;
 		}
 		return result;
 	}
@@ -227,30 +225,18 @@ public class ContentNode
 	 *
 	 * @return  Content of this node.
 	 */
-	@NotNull
 	public List<Node3DPath> getContent()
 	{
-		List<Node3DPath> result = _cachedContent;
+		List<Node3DPath> result = cachedContent;
 		if ( result == null )
 		{
-			final Node3DCollector collector = new Node3DCollector( Object3D.class );
+			var collector = new Node3DCollector( Object3D.class );
 			Node3DTreeWalker.walk( collector, getNode3D() );
 			result = collector.getCollectedNodes();
-			_cachedContent = result;
+			cachedContent = result;
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get the transform for this node.
-	 *
-	 * @return  Transform for this node.
-	 */
-	@NotNull
-	public Matrix3D getTransform()
-	{
-		return _transform;
 	}
 
 	/**
@@ -258,11 +244,11 @@ public class ContentNode
 	 *
 	 * @param   transform   Transform to set.
 	 */
-	public void setTransform( @NotNull final Matrix3D transform )
+	public void setTransform( Matrix3D transform )
 	{
-		if ( !transform.equals( _transform ) )
+		if ( !transform.equals( this.transform ) )
 		{
-			_transform = transform;
+			this.transform = transform;
 			fireTransformUpdated();
 		}
 	}
@@ -270,36 +256,15 @@ public class ContentNode
 	/**
 	 * Get root in the 3D scene associated with this node.
 	 *
-	 * @return  Root in the 3D scene associated with this node.
-	 */
-	@NotNull
-	public Node3D getNode3D()
-	{
-		return _node3D;
-	}
-
-	/**
-	 * Get root in the 3D scene associated with this node.
-	 *
 	 * @param   node3D  Root in the 3D scene associated with this node.
 	 */
-	public void setNode3D( @NotNull final Node3D node3D )
+	public void setNode3D( Node3D node3D )
 	{
-		if ( _node3D != node3D )
+		if ( this.node3D != node3D )
 		{
-			_node3D = node3D;
+			this.node3D = node3D;
 			fireContentUpdated();
 		}
-	}
-
-	/**
-	 * Returns true if an alternate color is to be used.
-	 *
-	 * @return true if an alternate color is to be used.
-	 */
-	public boolean isAlternate()
-	{
-		return _alternate;
 	}
 
 	/**
@@ -307,11 +272,11 @@ public class ContentNode
 	 *
 	 * @param alternate whether to use an alternate color or not.
 	 */
-	public void setAlternate( final boolean alternate )
+	public void setAlternate( boolean alternate )
 	{
-		if ( alternate != _alternate )
+		if ( alternate != this.alternate )
 		{
-			_alternate = alternate;
+			this.alternate = alternate;
 			fireRenderingPropertiesUpdated();
 		}
 	}
@@ -325,16 +290,11 @@ public class ContentNode
 		return hasContextActions() || hasSubPlaneControls() /*|| hasContentNodeUpdateListeners()*/;
 	}
 
-	/**
-	 * Add a context action.
-	 *
-	 * @param   action  Context action to add.
-	 */
-	public void addContextAction( @NotNull final Action action )
+	public void addContextAction( Action action )
 	{
-		if ( !_contextActions.contains( action ) )
+		if ( !contextActions.contains( action ) )
 		{
-			_contextActions.add( action );
+			contextActions.add( action );
 		}
 	}
 
@@ -343,7 +303,7 @@ public class ContentNode
 	 */
 	public void clearContextActions()
 	{
-		_contextActions.clear();
+		contextActions.clear();
 	}
 
 	/**
@@ -353,7 +313,7 @@ public class ContentNode
 	 */
 	public List<Action> getContextActions()
 	{
-		return Collections.unmodifiableList( _contextActions );
+		return Collections.unmodifiableList( contextActions );
 	}
 
 	/**
@@ -364,27 +324,17 @@ public class ContentNode
 	 */
 	private boolean hasContextActions()
 	{
-		return !_contextActions.isEmpty();
+		return !contextActions.isEmpty();
 	}
 
-	/**
-	 * Remove context action.
-	 *
-	 * @param   action  Context action to remove.
-	 */
-	public void removeContextAction( @NotNull final Action action )
+	public void removeContextAction( Action action )
 	{
-		_contextActions.remove( action );
+		contextActions.remove( action );
 	}
 
-	/**
-	 * Add a sub-plane control.
-	 *
-	 * @param   subPlaneControl     Sub-plane control to add.
-	 */
-	public void addSubPlaneControl( @NotNull final SubPlaneControl subPlaneControl )
+	public void addSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
-		_subPlaneControls.add( subPlaneControl );
+		subPlaneControls.add( subPlaneControl );
 	}
 
 	/**
@@ -392,7 +342,7 @@ public class ContentNode
 	 */
 	public void clearSubPlaneControls()
 	{
-		_subPlaneControls.clear();
+		subPlaneControls.clear();
 	}
 
 	/**
@@ -402,7 +352,7 @@ public class ContentNode
 	 */
 	public List<SubPlaneControl> getSubPlaneControls()
 	{
-		return Collections.unmodifiableList( _subPlaneControls );
+		return Collections.unmodifiableList( subPlaneControls );
 	}
 
 	/**
@@ -413,17 +363,12 @@ public class ContentNode
 	 */
 	private boolean hasSubPlaneControls()
 	{
-		return !_subPlaneControls.isEmpty();
+		return !subPlaneControls.isEmpty();
 	}
 
-	/**
-	 * Remove sub-plane control.
-	 *
-	 * @param   subPlaneControl     Sub-plane control to remove.
-	 */
-	public void removeSubPlaneControl( @NotNull final SubPlaneControl subPlaneControl )
+	public void removeSubPlaneControl( SubPlaneControl subPlaneControl )
 	{
-		_subPlaneControls.remove( subPlaneControl );
+		subPlaneControls.remove( subPlaneControl );
 	}
 
 	/**
@@ -431,14 +376,14 @@ public class ContentNode
 	 *
 	 * @param   listener    Listener to add.
 	 */
-	public void addContentNodeUpdateListener( @NotNull final ContentNodeUpdateListener listener )
+	public void addContentNodeUpdateListener( ContentNodeUpdateListener listener )
 	{
-		if ( _contentNodeUpdateListeners.contains( listener ) )
+		if ( contentNodeUpdateListeners.contains( listener ) )
 		{
 			throw new IllegalArgumentException( "already registered" );
 		}
 
-		_contentNodeUpdateListeners.add( listener );
+		contentNodeUpdateListeners.add( listener );
 	}
 
 	/**
@@ -446,9 +391,9 @@ public class ContentNode
 	 *
 	 * @param   listener    Listener to remove.
 	 */
-	public void removeContentNodeUpdateListener( final ContentNodeUpdateListener listener )
+	public void removeContentNodeUpdateListener( ContentNodeUpdateListener listener )
 	{
-		_contentNodeUpdateListeners.remove( listener );
+		contentNodeUpdateListeners.remove( listener );
 	}
 
 	/**
@@ -457,12 +402,12 @@ public class ContentNode
 	 */
 	public void fireRenderingPropertiesUpdated()
 	{
-		final List<ContentNodeUpdateListener> listeners = _contentNodeUpdateListeners;
+		List<ContentNodeUpdateListener> listeners = contentNodeUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final ContentNodeUpdateEvent event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.RENDERING_PROPERTIES_UPDATED );
+			var event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.RENDERING_PROPERTIES_UPDATED );
 
-			for ( final ContentNodeUpdateListener listener : listeners )
+			for ( ContentNodeUpdateListener listener : listeners )
 			{
 				listener.renderingPropertiesUpdated( event );
 			}
@@ -475,14 +420,14 @@ public class ContentNode
 	public void fireTransformUpdated()
 	{
 		//reset bounds
-		_cachedBounds3d = null;
+		cachedBounds3d = null;
 
-		final List<ContentNodeUpdateListener> listeners = _contentNodeUpdateListeners;
+		List<ContentNodeUpdateListener> listeners = contentNodeUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final ContentNodeUpdateEvent event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.TRANSFORM_UPDATED );
+			var event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.TRANSFORM_UPDATED );
 
-			for ( final ContentNodeUpdateListener listener : listeners )
+			for ( ContentNodeUpdateListener listener : listeners )
 			{
 				listener.transformUpdated( event );
 			}
@@ -495,15 +440,15 @@ public class ContentNode
 	public void fireContentUpdated()
 	{
 		//reset bounds and content
-		_cachedContent = null;
-		_cachedBounds3d = null;
+		cachedContent = null;
+		cachedBounds3d = null;
 
-		final List<ContentNodeUpdateListener> listeners = _contentNodeUpdateListeners;
+		List<ContentNodeUpdateListener> listeners = contentNodeUpdateListeners;
 		if ( !listeners.isEmpty() )
 		{
-			final ContentNodeUpdateEvent event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.CONTENT_UPDATED );
+			var event = new ContentNodeUpdateEvent( this, ContentNodeUpdateEvent.CONTENT_UPDATED );
 
-			for ( final ContentNodeUpdateListener listener : listeners )
+			for ( ContentNodeUpdateListener listener : listeners )
 			{
 				listener.contentsUpdated( event );
 			}
@@ -516,38 +461,26 @@ public class ContentNode
 	 * @return  Plane control;
 	 *          <code>null</code> if no plane control is set.
 	 */
-	@Nullable
-	public PlaneControl getPlaneControl()
+	public @Nullable PlaneControl getPlaneControl()
 	{
-		return _planeControl;
-	}
-
-	/**
-	 * Set plane control.
-	 *
-	 * @param   planeControl    Plane control to set or <code>null</code> to
-	 *                          disable plane control.
-	 */
-	public void setPlaneControl( @Nullable final PlaneControl planeControl )
-	{
-		_planeControl = planeControl;
+		return planeControl;
 	}
 
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[id=" + _id +
-		       ", transform=" + _transform.toShortFriendlyString() +
-		       ", alternate=" + _alternate +
-		       ", node3D=" + _node3D +
-		       ", contextActions=" + _contextActions +
-		       ", cachedContent=" + _cachedContent +
-		       ", cachedBounds3d=" + ( _cachedBounds3d != null ? _cachedBounds3d.toFriendlyString() : "null" ) +
-		       ", subPlaneControls=" + _subPlaneControls +
-		       ", planeControl=" + _planeControl +
-		       ", contentNodeUpdateListeners=" + _contentNodeUpdateListeners +
-		       ", control=" + _control +
-		       ", castingShadows=" + _castingShadows +
+		return super.toString() + "[id=" + id +
+		       ", transform=" + transform.toShortFriendlyString() +
+		       ", alternate=" + alternate +
+		       ", node3D=" + node3D +
+		       ", contextActions=" + contextActions +
+		       ", cachedContent=" + cachedContent +
+		       ", cachedBounds3d=" + ( cachedBounds3d != null ? cachedBounds3d.toFriendlyString() : "null" ) +
+		       ", subPlaneControls=" + subPlaneControls +
+		       ", planeControl=" + planeControl +
+		       ", contentNodeUpdateListeners=" + contentNodeUpdateListeners +
+		       ", control=" + control +
+		       ", castingShadows=" + castingShadows +
 		       ']';
 	}
 
@@ -556,39 +489,8 @@ public class ContentNode
 	 *
 	 * @return  Control.
 	 */
-	@Nullable
-	public ContentNodeControl getControl()
+	public @Nullable ContentNodeControl getControl()
 	{
-		return _control;
-	}
-
-	/**
-	 * Sets the control for this content node.
-	 *
-	 * @param   control     Control to be set.
-	 */
-	public void setControl( @Nullable final ContentNodeControl control )
-	{
-		_control = control;
-	}
-
-	/**
-	 * Returns whether the content node can cast shadows.
-	 *
-	 * @return  <code>true</code> if the content node can cast shadows.
-	 */
-	public boolean isCastingShadows()
-	{
-		return _castingShadows;
-	}
-
-	/**
-	 * Sets whether the content node can cast shadows.
-	 *
-	 * @param   castingShadows  <code>true</code> to allow shadow casting.
-	 */
-	public void setCastingShadows( final boolean castingShadows )
-	{
-		_castingShadows = castingShadows;
+		return control;
 	}
 }

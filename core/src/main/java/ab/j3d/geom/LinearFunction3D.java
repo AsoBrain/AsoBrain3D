@@ -18,6 +18,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -30,12 +31,16 @@ public class LinearFunction3D
 	/**
 	 * Gradient a in f(x) = ax + b.
 	 */
-	private Vector3D _gradient;
+	@Getter
+	@Setter
+	private Vector3D gradient;
 
 	/**
 	 * Constant b in f(x) = ax + b.
 	 */
-	private Vector3D _constant;
+	@Getter
+	@Setter
+	private Vector3D constant;
 
 	/**
 	 * Finds a specific linear function f(x) = ax + b based on the given points
@@ -54,12 +59,12 @@ public class LinearFunction3D
 	 *
 	 * @return Specified linear function.
 	 */
-	public static LinearFunction3D fromPoints( final Vector3D parameterA, final Vector3D valueA, final Vector3D parameterB, final Vector3D valueB )
+	public static LinearFunction3D fromPoints( Vector3D parameterA, Vector3D valueA, Vector3D parameterB, Vector3D valueB )
 	{
-		final double epsilon = 1.0e-8;
+		double epsilon = 1.0e-8;
 
-		final double gradientX;
-		final double constantX;
+		double gradientX;
+		double constantX;
 
 		if ( MathTools.almostEqual( valueA.x, valueB.x, epsilon ) )
 		{
@@ -77,8 +82,8 @@ public class LinearFunction3D
 			constantX = valueA.x - gradientX * parameterA.x;
 		}
 
-		final double gradientY;
-		final double constantY;
+		double gradientY;
+		double constantY;
 
 		if ( MathTools.almostEqual( valueA.y, valueB.y, epsilon ) )
 		{
@@ -96,8 +101,8 @@ public class LinearFunction3D
 			constantY = valueA.y - gradientY * parameterA.y;
 		}
 
-		final double gradientZ;
-		final double constantZ;
+		double gradientZ;
+		double constantZ;
 
 		if ( MathTools.almostEqual( valueA.z, valueB.z, epsilon ) )
 		{
@@ -118,16 +123,10 @@ public class LinearFunction3D
 		return new LinearFunction3D( new Vector3D( gradientX, gradientY, gradientZ ), new Vector3D( constantX, constantY, constantZ ) );
 	}
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param gradient Gradient a in f(x) = ax + b.
-	 * @param constant Constant b in f(x) = ax + b.
-	 */
-	public LinearFunction3D( final Vector3D gradient, final Vector3D constant )
+	public LinearFunction3D( Vector3D gradient, Vector3D constant )
 	{
-		_constant = constant;
-		_gradient = gradient;
+		this.constant = constant;
+		this.gradient = gradient;
 	}
 
 	/**
@@ -137,49 +136,9 @@ public class LinearFunction3D
 	 * @param y Y function.
 	 * @param z Z function.
 	 */
-	public LinearFunction3D( final LinearFunction1D x, final LinearFunction1D y, final LinearFunction1D z )
+	public LinearFunction3D( LinearFunction1D x, LinearFunction1D y, LinearFunction1D z )
 	{
 		this( new Vector3D( x.getGradient(), y.getGradient(), z.getGradient() ), new Vector3D( x.getConstant(), y.getConstant(), z.getConstant() ) );
-	}
-
-	/**
-	 * Returns the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @return Gradient.
-	 */
-	public Vector3D getGradient()
-	{
-		return _gradient;
-	}
-
-	/**
-	 * Sets the gradient, i.e. the gradient a in f(x) = ax + b.
-	 *
-	 * @param gradient Gradient.
-	 */
-	public void setGradient( final Vector3D gradient )
-	{
-		_gradient = gradient;
-	}
-
-	/**
-	 * Returns the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @return Constant.
-	 */
-	public Vector3D getConstant()
-	{
-		return _constant;
-	}
-
-	/**
-	 * Sets the constant, i.e. the constant b in f(x) = ax + b.
-	 *
-	 * @param constant Constant.
-	 */
-	public void setConstant( final Vector3D constant )
-	{
-		_constant = constant;
 	}
 
 	/**
@@ -189,8 +148,8 @@ public class LinearFunction3D
 	 */
 	public LinearFunction1D getX()
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 
 		return new LinearFunction1D( gradient.x, constant.x );
 	}
@@ -202,8 +161,8 @@ public class LinearFunction3D
 	 */
 	public LinearFunction1D getY()
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 
 		return new LinearFunction1D( gradient.y, constant.y );
 	}
@@ -215,8 +174,8 @@ public class LinearFunction3D
 	 */
 	public LinearFunction1D getZ()
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 
 		return new LinearFunction1D( gradient.z, constant.z );
 	}
@@ -228,10 +187,10 @@ public class LinearFunction3D
 	 *
 	 * @return Value of the function.
 	 */
-	public Vector3D get( final Vector3D parameter )
+	public Vector3D get( Vector3D parameter )
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 		return new Vector3D( gradient.x * parameter.x + constant.x,
 		                     gradient.y * parameter.y + constant.y,
 		                     gradient.z * parameter.z + constant.z );
@@ -240,7 +199,7 @@ public class LinearFunction3D
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[f(v) = " + _gradient + " * v + " + _constant + ']';
+		return super.toString() + "[f(v) = " + gradient + " * v + " + constant + ']';
 	}
 
 	/**
@@ -251,8 +210,8 @@ public class LinearFunction3D
 	 */
 	public String toFriendlyString()
 	{
-		final Class<?> clazz = getClass();
-		return clazz.getSimpleName() + "[ f(v) = " + _gradient.toFriendlyString() + " * v + " + _constant.toFriendlyString() + " ]";
+		Class<?> clazz = getClass();
+		return clazz.getSimpleName() + "[ f(v) = " + gradient.toFriendlyString() + " * v + " + constant.toFriendlyString() + " ]";
 	}
 
 	/**
@@ -262,10 +221,10 @@ public class LinearFunction3D
 	 *
 	 * @return Sum of the two functions.
 	 */
-	public LinearFunction3D plus( final LinearFunction3D other )
+	public LinearFunction3D plus( LinearFunction3D other )
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 		return new LinearFunction3D( gradient.plus( other.getGradient() ), constant.plus( other.getConstant() ) );
 	}
 
@@ -276,10 +235,10 @@ public class LinearFunction3D
 	 *
 	 * @return (Signed) difference of the two functions.
 	 */
-	public LinearFunction3D minus( final LinearFunction3D other )
+	public LinearFunction3D minus( LinearFunction3D other )
 	{
-		final Vector3D gradient = getGradient();
-		final Vector3D constant = getConstant();
+		Vector3D gradient = getGradient();
+		Vector3D constant = getConstant();
 		return new LinearFunction3D( gradient.minus( other.getGradient() ), constant.minus( other.getConstant() ) );
 	}
 }

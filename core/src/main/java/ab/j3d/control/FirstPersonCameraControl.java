@@ -20,12 +20,12 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.event.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class implements a camera control based on a first person view. The
@@ -56,23 +56,25 @@ public class FirstPersonCameraControl
 	/**
 	 * Point to look from.
 	 */
-	private Vector3D _from;
+	private Vector3D from;
 
 	/**
 	 * Point to look at.
 	 */
-	private Vector3D _to;
+	private Vector3D to;
 
 	/**
 	 * Primary up-vector (must be normalized).
 	 */
-	private Vector3D _upPrimary;
+	@Setter
+	private Vector3D upPrimary;
 
 	/**
 	 * Secondary up vector. This up-vector is used in case the from-to vector is
 	 * parallel to the primary up-vector (must be normalized).
 	 */
-	private Vector3D _upSecondary;
+	@Setter
+	private Vector3D upSecondary;
 
 	/**
 	 * Saved point to look from.
@@ -80,7 +82,7 @@ public class FirstPersonCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private Vector3D _savedFrom;
+	private Vector3D savedFrom;
 
 	/**
 	 * Saved point to look at.
@@ -88,21 +90,21 @@ public class FirstPersonCameraControl
 	 * @see     #save()
 	 * @see     #restore()
 	 */
-	private Vector3D _savedTo;
+	private Vector3D savedTo;
 
 	/**
 	 * Point from where was being looked when dragging started.
 	 * <p />
 	 * This is used as temporary state variable for dragging operations.
 	 */
-	private Vector3D _dragStartFrom = Vector3D.ZERO;
+	private Vector3D dragStartFrom = Vector3D.ZERO;
 
 	/**
 	 * Point to which was being looked when dragging started.
 	 * <p />
 	 * This is used as temporary state variable for dragging operations.
 	 */
-	private Vector3D _dragStartTo = Vector3D.ZERO;
+	private Vector3D dragStartTo = Vector3D.ZERO;
 
 	/**
 	 * Construct default first person view. This creates a view from (1,0,0) to
@@ -110,7 +112,7 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   view    View to be controlled.
 	 */
-	public FirstPersonCameraControl( final View3D view )
+	public FirstPersonCameraControl( View3D view )
 	{
 		this( view, 1.0 );
 	}
@@ -124,7 +126,7 @@ public class FirstPersonCameraControl
 	 *
 	 * @throws  IllegalArgumentException if the distance is (almost) 0.
 	 */
-	public FirstPersonCameraControl( final View3D view, final double distance )
+	public FirstPersonCameraControl( View3D view, double distance )
 	{
 		this( view, new Vector3D( 0.0, -distance, 0.0 ), Vector3D.ZERO );
 	}
@@ -141,7 +143,7 @@ public class FirstPersonCameraControl
 	 * @throws  NullPointerException if any of the arguments is <code>null</code>.
 	 * @throws  IllegalArgumentException if the from and two points are too close.
 	 */
-	public FirstPersonCameraControl( final View3D view, final Vector3D from, final Vector3D to )
+	public FirstPersonCameraControl( View3D view, Vector3D from, Vector3D to )
 	{
 		this( view, from, to, Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
 	}
@@ -161,17 +163,17 @@ public class FirstPersonCameraControl
 	 * @throws  NullPointerException if any of the arguments is <code>null</code>.
 	 * @throws  IllegalArgumentException if the from and two points are too close.
 	 */
-	public FirstPersonCameraControl( final View3D view, final Vector3D from, final Vector3D to, final Vector3D upPrimary, final Vector3D upSecondary )
+	public FirstPersonCameraControl( View3D view, Vector3D from, Vector3D to, Vector3D upPrimary, Vector3D upSecondary )
 	{
 		super( view );
 
-		_from        = from;
-		_to          = to;
-		_upPrimary   = upPrimary;
-		_upSecondary = upSecondary;
+		this.from        = from;
+		this.to          = to;
+		this.upPrimary   = upPrimary;
+		this.upSecondary = upSecondary;
 
-		_savedFrom   = from;
-		_savedTo     = to;
+		savedFrom   = from;
+		savedTo     = to;
 
 		setScene2View( Matrix3D.getFromToTransform( from, to, upPrimary, upSecondary ) );
 	}
@@ -185,7 +187,7 @@ public class FirstPersonCameraControl
 	 * @throws  NullPointerException if any of the arguments is <code>null</code>.
 	 * @throws  IllegalArgumentException if the from and two points are too close.
 	 */
-	public void look( final Vector3D from, final Vector3D to )
+	public void look( Vector3D from, Vector3D to )
 	{
 		setFrom( from );
 		setTo( to );
@@ -199,12 +201,12 @@ public class FirstPersonCameraControl
 	 * @throws  NullPointerException if any of the arguments is <code>null</code>.
 	 * @throws  IllegalArgumentException if the from and two points are too close.
 	 */
-	public void setFrom( @NotNull final Vector3D from )
+	public void setFrom( Vector3D from )
 	{
-		if ( !from.equals( _from ) )
+		if ( !from.equals( this.from ) )
 		{
-			_from = from;
-			setScene2View( Matrix3D.getFromToTransform( from, _to, _upPrimary, _upSecondary ) );
+			this.from = from;
+			setScene2View( Matrix3D.getFromToTransform( from, to, upPrimary, upSecondary ) );
 		}
 	}
 
@@ -213,75 +215,50 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   to      New point to look at.
 	 */
-	public void setTo( @NotNull final Vector3D to )
+	public void setTo( Vector3D to )
 	{
-		if ( !to.equals( _to ) )
+		if ( !to.equals( this.to ) )
 		{
-			_to = to;
-			setScene2View( Matrix3D.getFromToTransform( _from, to, _upPrimary, _upSecondary ) );
+			this.to = to;
+			setScene2View( Matrix3D.getFromToTransform( from, to, upPrimary, upSecondary ) );
 		}
-	}
-
-	/**
-	 * Set primary up-vector.
-	 *
-	 * @param   upPrimary   Primary up-vector (must be normalized).
-	 *
-	 * @see     #setUpSecondary(Vector3D)
-	 */
-	public void setUpPrimary( @NotNull final Vector3D upPrimary )
-	{
-		_upPrimary = upPrimary;
-	}
-
-	/**
-	 * Set secondary up vector. This up-vector is used in case the from-to
-	 * vector is parallel to the primary up-vector.
-	 *
-	 * @param   upSecondary     Secondary up vector (must be normalized).
-	 *
-	 * @see     #setUpPrimary(Vector3D)
-	 */
-	public void setUpSecondary( @NotNull final Vector3D upSecondary )
-	{
-		_upSecondary = upSecondary;
 	}
 
 	@Override
 	public void save()
 	{
-		_savedFrom = _from;
-		_savedTo   = _to;
+		savedFrom = from;
+		savedTo   = to;
 	}
 
 	@Override
 	public void restore()
 	{
-		look( _savedFrom, _savedTo );
+		look( savedFrom, savedTo );
 	}
 
 	@Override
-	public void saveSettings( @NotNull final Properties settings )
+	public void saveSettings( Properties settings )
 	{
-		settings.setProperty( "from"       , _from       .toString() );
-		settings.setProperty( "to"         , _to         .toString() );
-		settings.setProperty( "upPrimary"  , _upPrimary  .toString() );
-		settings.setProperty( "upSecondary", _upSecondary.toString() );
-		settings.setProperty( "savedFrom"  , _savedFrom  .toString() );
-		settings.setProperty( "savedTo"    , _savedTo    .toString() );
+		settings.setProperty( "from"       , from       .toString() );
+		settings.setProperty( "to"         , to         .toString() );
+		settings.setProperty( "upPrimary"  , upPrimary  .toString() );
+		settings.setProperty( "upSecondary", upSecondary.toString() );
+		settings.setProperty( "savedFrom"  , savedFrom  .toString() );
+		settings.setProperty( "savedTo"    , savedTo    .toString() );
 	}
 
 	@Override
-	public void loadSettings( @NotNull final Properties settings )
+	public void loadSettings( Properties settings )
 	{
 		try
 		{
-			final Vector3D from        = Vector3D.fromString( settings.getProperty( "from"        ) );
-			final Vector3D to          = Vector3D.fromString( settings.getProperty( "to"          ) );
-			final Vector3D upPrimary   = Vector3D.fromString( settings.getProperty( "upPrimary"   ) );
-			final Vector3D upSecondary = Vector3D.fromString( settings.getProperty( "upSecondary" ) );
-			final Vector3D savedFrom   = Vector3D.fromString( settings.getProperty( "savedFrom"   ) );
-			final Vector3D savedTo     = Vector3D.fromString( settings.getProperty( "savedTo"     ) );
+			Vector3D from        = Vector3D.fromString( settings.getProperty( "from"        ) );
+			Vector3D to          = Vector3D.fromString( settings.getProperty( "to"          ) );
+			Vector3D upPrimary   = Vector3D.fromString( settings.getProperty( "upPrimary"   ) );
+			Vector3D upSecondary = Vector3D.fromString( settings.getProperty( "upSecondary" ) );
+			Vector3D savedFrom   = Vector3D.fromString( settings.getProperty( "savedFrom"   ) );
+			Vector3D savedTo     = Vector3D.fromString( settings.getProperty( "savedTo"     ) );
 
 			/* verify settings */
 			Matrix3D.getFromToTransform( from, to, upPrimary, upSecondary );
@@ -290,8 +267,8 @@ public class FirstPersonCameraControl
 			setUpPrimary( upPrimary );
 			setUpSecondary( upSecondary );
 			look( from, to );
-			_savedFrom = savedFrom;
-			_savedTo   = savedTo;
+			this.savedFrom = savedFrom;
+			this.savedTo   = savedTo;
 		}
 		catch ( NullPointerException e )
 		{
@@ -303,22 +280,17 @@ public class FirstPersonCameraControl
 		}
 	}
 
-	/**
-	 * Get size of steps.
-	 *
-	 * @return  Size of steps.
-	 */
 	private double getStepSize()
 	{
-		return _from.distanceTo( _to ) / 10.0;
+		return from.distanceTo( to ) / 10.0;
 	}
 
 	@Override
-	public void inputReceived( final ControlInputEvent event )
+	public void inputReceived( ControlInputEvent event )
 	{
 		if ( isEnabled() )
 		{
-			final InputEvent inputEvent = event.getInputEvent();
+			InputEvent inputEvent = event.getInputEvent();
 			if ( ( inputEvent != null ) && ( inputEvent.getID() == KeyEvent.KEY_TYPED ) )
 			{
 				handleKeyTyped( event );
@@ -336,48 +308,49 @@ public class FirstPersonCameraControl
 	 * @return  Filtered event (may be same or modified);
 	 *          <code>null</code> to discard event completely.
 	 */
-	protected EventObject handleKeyTyped( final ControlInputEvent event )
+	protected EventObject handleKeyTyped( ControlInputEvent event )
 	{
 		EventObject result = event;
 
 		if ( event.getID() == KeyEvent.KEY_PRESSED )
 		{
-			final KeyEvent keyEvent = (KeyEvent)event.getInputEvent();
-			final int      keyCode = keyEvent.getKeyCode();
-			final Vector3D from    = _from;
-			final Vector3D to      = _to;
+			KeyEvent keyEvent = (KeyEvent)event.getInputEvent();
+			int      keyCode = keyEvent.getKeyCode();
+			Vector3D from    = this.from;
+			Vector3D to      = this.to;
 
 			switch ( keyCode )
 			{
-				case KeyEvent.VK_LEFT :
+				case KeyEvent.VK_LEFT ->
+				{
 					moveSteps( from, to, getScene2View(), -1.0,  0.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_RIGHT :
+				}
+				case KeyEvent.VK_RIGHT ->
+				{
 					moveSteps( from, to, getScene2View(),  1.0,  0.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_UP :
+				}
+				case KeyEvent.VK_UP ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  1.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_DOWN :
+				}
+				case KeyEvent.VK_DOWN ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0, -1.0,  0.0 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_PAGE_DOWN :
+				}
+				case KeyEvent.VK_PAGE_DOWN ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  0.0, -0.5 );
 					result = null;
-					break;
-
-				case KeyEvent.VK_PAGE_UP :
+				}
+				case KeyEvent.VK_PAGE_UP ->
+				{
 					moveSteps( from, to, getScene2View(),  0.0,  0.0,  0.5 );
 					result = null;
-					break;
+				}
 			}
 		}
 
@@ -385,22 +358,22 @@ public class FirstPersonCameraControl
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		_dragStartFrom = _from;
-		_dragStartTo   = _to;
+		dragStartFrom = from;
+		dragStartTo   = to;
 
 		super.mousePressed( event );
 	}
 
 	@Override
-	protected boolean isDragStartEvent( final ControlInputEvent event )
+	protected boolean isDragStartEvent( ControlInputEvent event )
 	{
 		return event.isMouseButton2Down() || event.isMouseButton3Down();
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 		if ( isCaptured() )
 		{
@@ -432,14 +405,14 @@ public class FirstPersonCameraControl
 	 * @param   ySteps      Steps in Y-direction.
 	 * @param   zSteps      Steps in Z-direction.
 	 */
-	private void moveSteps( final Vector3D from, final Vector3D to, final Matrix3D transform, final double xSteps, final double ySteps, final double zSteps )
+	private void moveSteps( Vector3D from, Vector3D to, Matrix3D transform, double xSteps, double ySteps, double zSteps )
 	{
-		final Vector3D upPrimary = _upPrimary;
-		final Vector3D zAxis     = new Vector3D( transform.zx, transform.zy, transform.zz );
-		final Vector3D xAxis     = Vector3D.cross( upPrimary, zAxis );
-		final Vector3D yAxis     = Vector3D.cross( upPrimary, xAxis );
+		Vector3D upPrimary = this.upPrimary;
+		var zAxis     = new Vector3D( transform.zx, transform.zy, transform.zz );
+		Vector3D xAxis     = Vector3D.cross( upPrimary, zAxis );
+		Vector3D yAxis     = Vector3D.cross( upPrimary, xAxis );
 
-		final double stepSize = getStepSize();
+		double stepSize = getStepSize();
 
 		Vector3D movement = xAxis.multiply( xSteps * stepSize );
 		movement = movement.plus( yAxis.multiply( ySteps * stepSize ) );
@@ -455,19 +428,19 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void dragToAroundFrom( final ControlInputEvent event )
+	protected void dragToAroundFrom( ControlInputEvent event )
 	{
-		final Vector3D upPrimary = _upPrimary;
-		final Vector3D from      = _dragStartFrom;
-		final Vector3D to        = _dragStartTo;
-		final double   distance  = from.distanceTo( to );
+		Vector3D upPrimary = this.upPrimary;
+		Vector3D from      = dragStartFrom;
+		Vector3D to        = dragStartTo;
+		double   distance  = from.distanceTo( to );
 
-		final double   toRadians = _view.getPixelsToRadiansFactor();
-		final double   deltaX    = -toRadians * (double)event.getDragDeltaX();
-		final double   deltaY    = -(double)event.getDragDeltaY();
+		double   toRadians = view.getPixelsToRadiansFactor();
+		double   deltaX    = -toRadians * (double)event.getDragDeltaX();
+		double   deltaY    = -(double)event.getDragDeltaY();
 
-		final Matrix3D rotation  = Matrix3D.getRotationTransform( from, upPrimary, deltaX );
-		final Vector3D elevation = upPrimary.multiply( distance * deltaY / 100.0 );
+		Matrix3D rotation  = Matrix3D.getRotationTransform( from, upPrimary, deltaX );
+		Vector3D elevation = upPrimary.multiply( distance * deltaY / 100.0 );
 
 		Vector3D newto = to;
 		newto = rotation.transform( newto );
@@ -481,19 +454,19 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void dragFromAroundTo( final ControlInputEvent event )
+	protected void dragFromAroundTo( ControlInputEvent event )
 	{
-		final Vector3D upPrimary = _upPrimary;
-		final Vector3D from      = _dragStartFrom;
-		final Vector3D to        = _dragStartTo;
-		final double   distance  = to.distanceTo( from );
+		Vector3D upPrimary = this.upPrimary;
+		Vector3D from      = dragStartFrom;
+		Vector3D to        = dragStartTo;
+		double   distance  = to.distanceTo( from );
 
-		final double   toRadians = _view.getPixelsToRadiansFactor();
-		final double   deltaX    = -toRadians * (double)event.getDragDeltaX();
-		final double   deltaY    = (double)event.getDragDeltaY();
+		double   toRadians = view.getPixelsToRadiansFactor();
+		double   deltaX    = -toRadians * (double)event.getDragDeltaX();
+		double   deltaY    = (double)event.getDragDeltaY();
 
-		final Matrix3D rotation  = Matrix3D.getRotationTransform( to, upPrimary, deltaX );
-		final Vector3D elevation = upPrimary.multiply( distance * deltaY / 100.0 );
+		Matrix3D rotation  = Matrix3D.getRotationTransform( to, upPrimary, deltaX );
+		Vector3D elevation = upPrimary.multiply( distance * deltaY / 100.0 );
 
 		Vector3D newFrom = from;
 		newFrom = rotation.transform( newFrom );
@@ -506,14 +479,14 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void zoom( final ControlInputEvent event )
+	protected void zoom( ControlInputEvent event )
 	{
-		final Vector3D from = _dragStartFrom;
-		final Vector3D to   = _dragStartTo;
+		Vector3D from = dragStartFrom;
+		Vector3D to   = dragStartTo;
 
-		final double deltaY = (double)event.getDragDeltaY();
+		double deltaY = (double)event.getDragDeltaY();
 
-		final double zoom = Math.max( 0.1, 1.0 + deltaY / 100.0 );
+		double zoom = Math.max( 0.1, 1.0 + deltaY / 100.0 );
 
 		Vector3D newFrom = from;
 		newFrom = newFrom.multiply( zoom );
@@ -526,19 +499,18 @@ public class FirstPersonCameraControl
 	 *
 	 * @param   event   Drag event.
 	 */
-	protected void move( final ControlInputEvent event )
+	protected void move( ControlInputEvent event )
 	{
-		final Matrix3D transform = getScene2View();
-		final Vector3D upPrimary = _upPrimary;
-		final Vector3D zAxis     = new Vector3D( transform.zx, transform.zy, transform.zz );
-		final Vector3D xAxis     = Vector3D.cross( upPrimary, zAxis );
-		final Vector3D yAxis     = Vector3D.cross( upPrimary, xAxis );
+		Matrix3D transform = getScene2View();
+		Vector3D upPrimary = this.upPrimary;
+		var zAxis     = new Vector3D( transform.zx, transform.zy, transform.zz );
+		Vector3D xAxis     = Vector3D.cross( upPrimary, zAxis );
+		Vector3D yAxis     = Vector3D.cross( upPrimary, xAxis );
 
-		final Vector3D xMovement = xAxis.multiply( (double) event.getDragDeltaX() * 50.0 );
-		final Vector3D movement  = xMovement.plus( yAxis.multiply( (double)event.getDragDeltaY() * -100.0 ) );
+		Vector3D xMovement = xAxis.multiply( (double) event.getDragDeltaX() * 50.0 );
+		Vector3D movement  = xMovement.plus( yAxis.multiply( (double)event.getDragDeltaY() * -100.0 ) );
 
-		setFrom( _dragStartFrom.plus( movement ) );
-		setTo( _dragStartTo.plus( movement ) );
+		setFrom( dragStartFrom.plus( movement ) );
+		setTo( dragStartTo.plus( movement ) );
 	}
-
 }

@@ -20,9 +20,9 @@
  */
 package ab.j3d;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
-
-import junit.framework.*;
 
 /**
  * Test for the {@link IntArray} class.
@@ -30,27 +30,26 @@ import junit.framework.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
-public class TestIntArray
-	extends TestCase
+class TestIntArray
 {
-	private void assertData( final IntArray actual, final int... expectedData )
+	private void assertData( IntArray actual, int... expectedData )
 	{
 		assertData( actual, expectedData, expectedData.length, -1 );
 	}
 
-	private void assertData( final IntArray actual, final int[] expectedData, final int expectedSize, final int expectedCapacity )
+	private void assertData( IntArray actual, int[] expectedData, int expectedSize, int expectedCapacity )
 	{
-		assertNotNull( "No 'actual' array!", actual );
-		final int[] actualData = actual.getData();
-		assertNotNull( "No 'actual' data!", actualData );
-		assertEquals( "Size mistmatch", expectedSize, actual.getSize() );
+		assertNotNull( actual, "No 'actual' array!" );
+		int[] actualData = actual.getData();
+		assertNotNull( actualData, "No 'actual' data!" );
+		assertEquals( expectedSize, actual.getSize(), "Size mistmatch" );
 		if ( expectedCapacity > 0 )
 		{
-			assertEquals( "Capacity mistmatch", expectedCapacity, actualData.length );
+			assertEquals( expectedCapacity, actualData.length, "Capacity mistmatch" );
 		}
 		for ( int i = 0; i < expectedSize; i++ )
 		{
-			assertEquals( "Element[" + i + "] mismatch", expectedData[ i ], actualData[ i ] );
+			assertEquals( expectedData[ i ], actualData[ i ], "Element[" + i + "] mismatch" );
 		}
 	}
 
@@ -59,13 +58,14 @@ public class TestIntArray
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testAddCollection()
+	@Test
+	void testAddCollection()
 		throws Exception
 	{
-		final IntArray array = new IntArray();
+		var array = new IntArray();
 		array.add( Arrays.asList( Integer.valueOf( 1 ), Integer.valueOf( 2 ), Integer.valueOf( 3 ) ) );
 		assertData( array, 1, 2, 3 );
-		array.add( new TreeSet<Integer>( Arrays.asList( Integer.valueOf( 6 ), Integer.valueOf( 5 ), Integer.valueOf( 4 ) ) ) );
+		array.add( new TreeSet<>( Arrays.asList( Integer.valueOf( 6 ), Integer.valueOf( 5 ), Integer.valueOf( 4 ) ) ) );
 		assertData( array, 1, 2, 3, 4, 5, 6 );
 	}
 }

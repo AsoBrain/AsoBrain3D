@@ -18,16 +18,16 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link Object3DBuilder} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestObject3DBuilder
-extends TestCase
+class TestObject3DBuilder
 {
 	/**
 	 * Name of this class.
@@ -37,26 +37,27 @@ extends TestCase
 	/**
 	 * Test {@link Object3DBuilder#getVertexIndex(Vector3D)} method.
 	 */
-	public void testGetVertexIndex()
+	@Test
+	void testGetVertexIndex()
 	{
 		System.out.println( CLASS_NAME + ".testGetVertexIndex" );
 
-		final Object3DBuilder builder = new Object3DBuilder();
-		assertEquals( "[pre] vertexCount", 0, builder.getVertexCount() );
+		var builder = new Object3DBuilder();
+		assertEquals( 0, builder.getVertexCount(), "[pre] vertexCount" );
 
-		assertEquals( "test1 - vertexIndex", 0, builder.getVertexIndex( Vector3D.ZERO ) );
-		assertEquals( "test1 - vertexCount", 1, builder.getVertexCount() );
+		assertEquals( 0, builder.getVertexIndex( Vector3D.ZERO ), "test1 - vertexIndex" );
+		assertEquals( 1, builder.getVertexCount(), "test1 - vertexCount" );
 
-		assertEquals( "test2 - vertexIndex", 0, builder.getVertexIndex( Vector3D.ZERO ) );
-		assertEquals( "test2 - vertexCount", 1, builder.getVertexCount() );
+		assertEquals( 0, builder.getVertexIndex( Vector3D.ZERO ), "test2 - vertexIndex" );
+		assertEquals( 1, builder.getVertexCount(), "test2 - vertexCount" );
 
-		assertEquals( "test3 - vertexIndex", 1, builder.getVertexIndex( Vector3D.POSITIVE_X_AXIS ) );
-		assertEquals( "test3 - vertexCount", 2, builder.getVertexCount() );
+		assertEquals( 1, builder.getVertexIndex( Vector3D.POSITIVE_X_AXIS ), "test3 - vertexIndex" );
+		assertEquals( 2, builder.getVertexCount(), "test3 - vertexCount" );
 
-		assertEquals( "test4 - vertexIndex", 2, builder.getVertexIndex( Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "test4 - vertexCount", 3, builder.getVertexCount() );
+		assertEquals( 2, builder.getVertexIndex( Vector3D.POSITIVE_Y_AXIS ), "test4 - vertexIndex" );
+		assertEquals( 3, builder.getVertexCount(), "test4 - vertexCount" );
 
-		assertEquals( "test5 - vertexIndex", 3, builder.getVertexIndex( Vector3D.POSITIVE_Z_AXIS ) );
-		assertEquals( "test5 - vertexCount", 4, builder.getVertexCount() );
+		assertEquals( 3, builder.getVertexIndex( Vector3D.POSITIVE_Z_AXIS ), "test5 - vertexIndex" );
+		assertEquals( 4, builder.getVertexCount(), "test5 - vertexCount" );
 	}
 }

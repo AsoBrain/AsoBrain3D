@@ -21,9 +21,10 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
 import java.awt.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Represent an edge on one of the sides of a box control.
@@ -33,55 +34,30 @@ import org.jetbrains.annotations.*;
  */
 public class BoxEdge
 {
-	/**
-	 * Default color for edges.
-	 */
 	public static final Color DEFAULT_COLOR = new Color( 0.0f, 0.0f, 1.0f, 0.25f );
 
 	/**
 	 * Delegate that handles actions performed on the edge.
 	 */
-	private BoxControlDelegate _listener;
+	@Getter
+	@Setter
+	private @Nullable BoxControlDelegate listener;
 
-	/**
-	 * Color of the edge.
-	 */
-	@Nullable
-	private Color _color;
+	@Setter
+	private @Nullable Color color;
 
 	/**
 	 * Width of the edge, in scene units.
 	 */
-	private double _width;
+	@Getter
+	@Setter
+	private double width;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public BoxEdge()
 	{
-		_listener = null;
-		_color = DEFAULT_COLOR;
-		_width = 0.1;
-	}
-
-	/**
-	 * Returns the delegate that handles actions performed on the edge.
-	 *
-	 * @return  Delegate for this edge.
-	 */
-	public BoxControlDelegate getListener()
-	{
-		return _listener;
-	}
-
-	/**
-	 * Sets the delegate that handles actions performed on the edge.
-	 *
-	 * @param   listener    Delegate to be set.
-	 */
-	public void setListener( final BoxControlDelegate listener )
-	{
-		_listener = listener;
+		listener = null;
+		color = DEFAULT_COLOR;
+		width = 0.1;
 	}
 
 	/**
@@ -89,40 +65,9 @@ public class BoxEdge
 	 *
 	 * @return  Edge color; <code>null</code> for invisible.
 	 */
-	@Nullable
-	public Color getColor()
+	public @Nullable Color getColor()
 	{
-		return _color;
-	}
-
-	/**
-	 * Sets the color of the edge.
-	 *
-	 * @param   color   Color to be set.
-	 */
-	public void setColor( @Nullable final Color color )
-	{
-		_color = color;
-	}
-
-	/**
-	 * Returns the width of the edge.
-	 *
-	 * @return  Edge width, in scene units.
-	 */
-	public double getWidth()
-	{
-		return _width;
-	}
-
-	/**
-	 * Sets the width of the edge.
-	 *
-	 * @param   width   Width to be set.
-	 */
-	public void setWidth( final double width )
-	{
-		_width = width;
+		return color;
 	}
 
 	/**
@@ -132,7 +77,7 @@ public class BoxEdge
 	 */
 	public boolean isEnabled()
 	{
-		return ( _listener != null ) && _listener.isEnabled();
+		return ( listener != null ) && listener.isEnabled();
 	}
 
 	/**
@@ -142,6 +87,6 @@ public class BoxEdge
 	 */
 	public boolean isVisible()
 	{
-		return ( _listener != null ) && _listener.isVisible();
+		return ( listener != null ) && listener.isVisible();
 	}
 }

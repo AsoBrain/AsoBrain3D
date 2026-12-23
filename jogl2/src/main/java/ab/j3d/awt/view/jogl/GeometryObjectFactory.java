@@ -18,12 +18,13 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.extern.slf4j.*;
 import java.util.*;
 
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Creates appropriate {@link GeometryObject} instances based on available
@@ -31,6 +32,7 @@ import org.jetbrains.annotations.*;
  *
  * @author G. Meinders
  */
+@Slf4j
 public class GeometryObjectFactory
 {
 	/**
@@ -52,40 +54,26 @@ public class GeometryObjectFactory
 	/**
 	 * Implementation to be used. <code>null</code> if not yet determined.
 	 */
-	@Nullable
-	private Implementation _implementation;
+	private @Nullable Implementation implementation;
 
-	/**
-	 * Constructs a new factory.
-	 */
 	public GeometryObjectFactory()
 	{
-		_implementation = null;
+		implementation = null;
 	}
 
-	/**
-	 * Constructs a new geometry object for the given face groups.
-	 *
-	 * @param faceGroups Face groups.
-	 * @param type       Type of geometry to create.
-	 *
-	 * @return Geometry object.
-	 */
-	@NotNull
-	public GeometryObject newGeometryObject( final List<FaceGroup> faceGroups, final GeometryType type )
+	public GeometryObject newGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
 		GeometryObject result = null;
 
-		final Implementation implementation = getImplementation();
+		Implementation implementation = getImplementation();
 		if ( implementation != null )
 		{
 			switch ( implementation )
 			{
-				case VERTEX_BUFFER_OBJECT_CORE:
-					result = new VertexBufferObjectCore( faceGroups, type );
-					break;
-
-				default:
+				case VERTEX_BUFFER_OBJECT_CORE -> result = new VertexBufferObjectCore( faceGroups, type );
+				default ->
+				{
+				}
 			}
 		}
 
@@ -102,24 +90,18 @@ public class GeometryObjectFactory
 	 *
 	 * @param implementation Implementation to be used.
 	 */
-	public void setImplementation( @NotNull final Implementation implementation )
+	public void setImplementation( Implementation implementation )
 	{
-		System.err.println( "Using " + implementation + " implementation. (explicitly set)" );
-		_implementation = implementation;
+		log.warn( "Using {} implementation. (explicitly set)", implementation );
+		this.implementation = implementation;
 	}
 
-	/**
-	 * Returns the implementation to be used.
-	 *
-	 * @return Implementation to be used.
-	 */
-	@Nullable
-	public Implementation getImplementation()
+	public @Nullable Implementation getImplementation()
 	{
-		Implementation result = _implementation;
+		Implementation result = implementation;
 		if ( result == null )
 		{
-			final GL gl = GLU.getCurrentGL();
+			GL gl = GLU.getCurrentGL();
 			if ( VertexBufferObjectCore.testSupport() )
 			{
 				result = Implementation.VERTEX_BUFFER_OBJECT_CORE;
@@ -135,18 +117,18 @@ public class GeometryObjectFactory
 			if ( result != Implementation.IMMEDIATE_MODE )
 			{
 				// TODO: If the above 'testSupport' calls are sufficiently reliable on Intel hardware, this check may no longer be needed.
-				final String renderer = gl.glGetString( GL.GL_RENDERER );
-				final boolean isCrappyCard = renderer.contains( "Intel" ) && !renderer.contains( "HD" );
+				String renderer = gl.glGetString( GL.GL_RENDERER );
+				boolean isCrappyCard = renderer.contains( "Intel" ) && !renderer.contains( "HD" );
 
 				if ( isCrappyCard )
 				{
-					System.err.println( "Was going to use " + result + ", but we detected a '" + renderer + "' so we degrate to " + Implementation.IMMEDIATE_MODE );
+					log.warn( "Was going to use {}, but we detected a '{}' so we degrate to {}", result, renderer, Implementation.IMMEDIATE_MODE );
 					result = Implementation.IMMEDIATE_MODE;
 				}
 			}
 
-			_implementation = result;
-			System.err.println( "Using " + result + " implementation." );
+			implementation = result;
+			log.warn( "Using {} implementation.", result );
 		}
 		return result;
 	}

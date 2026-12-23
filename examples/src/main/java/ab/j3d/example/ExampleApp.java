@@ -36,34 +36,28 @@ implements Runnable
 	/**
 	 * Example to run.
 	 */
-	private final Example _example;
+	private final Example example;
 
-	/**
-	 * Construct new instance.
-	 *
-	 * @param example Example to run.
-	 */
-	public ExampleApp( final Example example )
+	public ExampleApp( Example example )
 	{
-		_example = example;
+		this.example = example;
 	}
 
 	@Override
 	public void run()
 	{
-		final Example example = _example;
-		final Scene scene = example.createScene();
-		final View3D view = example.createEngine().createView( scene );
+		Scene scene = example.createScene();
+		View3D view = example.createEngine().createView( scene );
 
 		view.addViewListener( new ViewListener()
 		{
 			@Override
-			public void beforeFrame( final View3D view )
+			public void beforeFrame( View3D view )
 			{
 			}
 
 			@Override
-			public void afterFrame( final View3D view )
+			public void afterFrame( View3D view )
 			{
 				if ( example.animate( scene, view ) )
 				{
@@ -74,7 +68,7 @@ implements Runnable
 
 		example.configureView( view );
 
-		final JFrame frame = new JFrame();
+		var frame = new JFrame();
 		frame.setDefaultCloseOperation( WindowConstants.DISPOSE_ON_CLOSE );
 		frame.setLayout( new BorderLayout() );
 		frame.add( view.getComponent(), BorderLayout.CENTER );
@@ -84,13 +78,13 @@ implements Runnable
 		frame.addWindowListener( new WindowAdapter()
 		{
 			@Override
-			public void windowOpened( final WindowEvent e )
+			public void windowOpened( WindowEvent e )
 			{
 				example.animate( scene, view );
 			}
 
 			@Override
-			public void windowClosed( final WindowEvent e )
+			public void windowClosed( WindowEvent e )
 			{
 				view.dispose();
 			}

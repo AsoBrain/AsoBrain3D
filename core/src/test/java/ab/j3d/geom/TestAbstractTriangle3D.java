@@ -20,8 +20,12 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.*;
+import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.*;
-import junit.framework.*;
 
 /**
  * Test {@link BasicTriangle3D} class.
@@ -29,64 +33,28 @@ import junit.framework.*;
  * @author  G.B.M. Rupert
  * @version $Revision$ $Date$
  */
-public class TestAbstractTriangle3D
-	extends TestCase
+class TestAbstractTriangle3D
 {
 	/**
 	 * Tests the {@link AbstractTriangle3D#calculatePerimeter} and {@link AbstractTriangle3D#calculateArea} methods.
 	 */
-	public void testTriangleMath()
+	@ParameterizedTest
+	@MethodSource( "triangles" )
+	void testTriangleMath( Vector3D p1, Vector3D p2, Vector3D p3, double expectedPerimeter, double expectedArea )
 	{
-		/**
-		 * Test properties.
-		 *
-		 * @noinspection JavaDoc
-		 */
-		class Test
-		{
-			Vector3D _p1;
-			Vector3D _p2;
-			Vector3D _p3;
+		double actualPerimeter = AbstractTriangle3D.calculatePerimeter( p1, p2, p3 );
+		assertTrue( MathTools.almostEqual( expectedPerimeter, actualPerimeter ), "Invalid perimeter calculated. Expected: " + expectedPerimeter + " Actual: " + actualPerimeter );
 
-			double _expectedPerimeter;
-			double _expectedArea;
+		double actualArea = AbstractTriangle3D.calculateArea( p1, p2, p3 );
+		assertTrue( MathTools.almostEqual( expectedArea, actualArea ), "Invalid area calculated. Expected: " + expectedArea + " Actual: " + actualArea );
+	}
 
-			Test( final Vector3D p1, final Vector3D p2, final Vector3D p3, final double expectedPerimeter, final double expectedArea )
-			{
-				_p1 = p1;
-				_p2 = p2;
-				_p3 = p3;
-
-				_expectedPerimeter = expectedPerimeter;
-				_expectedArea      = expectedArea;
-			}
-		}
-
-		/*
-		 * Create tests.
-		 */
-		final Test[] tests =
-			{
-				/* Test 1 */ new Test( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 10.0, 10.0,  0.0 ), 34.142, 50.000 ),
-				/* Test 2 */ new Test( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 20.0, 10.0,  0.0 ), 46.502, 49.999 ),
-				/* Test 3 */ new Test( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D(  5.0, 10.0,  0.0 ), 32.360, 50.000 ),
-				/* Test 4 */ new Test( Vector3D.ZERO, new Vector3D(  0.0, 0.0, 10.0 ), new Vector3D(  0.0, 10.0, 10.0 ), 34.142, 50.000 ),
-			};
-
-		/*
-		 * Run tests.
-		 */
-		int testNr = 1;
-
-		for ( final Test test : tests )
-		{
-			final String desc = "Test #" + ( testNr++ ) + ": ";
-
-			final double actualPerimeter = AbstractTriangle3D.calculatePerimeter( test._p1, test._p2, test._p3 );
-			assertTrue( desc + "Invalid perimeter calculated. Expected: " + test._expectedPerimeter + " Actual: " + actualPerimeter, MathTools.almostEqual( test._expectedPerimeter, actualPerimeter ) );
-
-			final double actualArea = AbstractTriangle3D.calculateArea( test._p1, test._p2, test._p3 );
-			assertTrue( desc + "Invalid area calculated. Expected: " + test._expectedArea + " Actual: " + actualArea, MathTools.almostEqual( test._expectedArea, actualArea ) );
-		}
+	private static Stream<Arguments> triangles()
+	{
+		return Stream.of(
+		Arguments.of( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 10.0, 10.0,  0.0 ), 34.142, 50.000 ),
+		Arguments.of( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D( 20.0, 10.0,  0.0 ), 46.502, 49.999 ),
+		Arguments.of( Vector3D.ZERO, new Vector3D( 10.0, 0.0,  0.0 ), new Vector3D(  5.0, 10.0,  0.0 ), 32.360, 50.000 ),
+		Arguments.of( Vector3D.ZERO, new Vector3D(  0.0, 0.0, 10.0 ), new Vector3D(  0.0, 10.0, 10.0 ), 34.142, 50.000 ) );
 	}
 }

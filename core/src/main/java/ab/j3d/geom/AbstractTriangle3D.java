@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 /**
@@ -34,32 +35,29 @@ public abstract class AbstractTriangle3D
 	/**
 	 * Normal vector of triangle. Calculated on-demand by {@link #getNormal}.
 	 */
-	protected Vector3D _normal;
+	protected @Nullable Vector3D normal;
 
 	/**
 	 * Perimeter of triangle. Calculated on-demand by {@link #getPerimeter}.
 	 */
-	protected double _perimeter;
+	protected double perimeter;
 
 	/**
 	 * Area of triangle. Calculated on-demand by {@link #getArea}.
 	 */
-	protected double _area;
+	protected double area;
 
 	/**
 	 * Average point of triangle. Calculated on-demand by {@link #getAveragePoint}.
 	 */
-	protected Vector3D _averagePoint;
+	protected @Nullable Vector3D averagePoint;
 
-	/**
-	 * Construct new AbstractTriangle3D.
-	 */
 	protected AbstractTriangle3D()
 	{
-		_normal = null;
-		_perimeter = -1.0;
-		_averagePoint = null;
-		_area = -1.0;
+		normal = null;
+		perimeter = -1.0;
+		averagePoint = null;
+		area = -1.0;
 	}
 
 	public int getVertexCount()
@@ -67,49 +65,46 @@ public abstract class AbstractTriangle3D
 		return 3;
 	}
 
-	public double getX( final int index )
+	public double getX( int index )
 	{
-		final double result;
+		double result;
 
 		switch ( index )
 		{
-			case 0 : result = getP1().x; break;
-			case 1 : result = getP2().x; break;
-			case 2 : result = getP3().x; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().x;
+			case 1 -> result = getP2().x;
+			case 2 -> result = getP3().x;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;
 	}
 
-	public double getY( final int index )
+	public double getY( int index )
 	{
-		final double result;
+		double result;
 
 		switch ( index )
 		{
-			case 0 : result = getP1().y; break;
-			case 1 : result = getP2().y; break;
-			case 2 : result = getP3().y; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().y;
+			case 1 -> result = getP2().y;
+			case 2 -> result = getP3().y;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;
 	}
 
-	public double getZ( final int index )
+	public double getZ( int index )
 	{
-		final double result;
+		double result;
 
 		switch ( index )
 		{
-			case 0 : result = getP1().z; break;
-			case 1 : result = getP2().z; break;
-			case 2 : result = getP3().z; break;
-
-			default : throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
+			case 0 -> result = getP1().z;
+			case 1 -> result = getP2().z;
+			case 2 -> result = getP3().z;
+			default -> throw new IndexOutOfBoundsException( "No such vertex index for triangle: " + index );
 		}
 
 		return result;
@@ -122,11 +117,11 @@ public abstract class AbstractTriangle3D
 
 	public Vector3D getNormal()
 	{
-		Vector3D result = _normal;
+		Vector3D result = normal;
 		if ( result == null )
 		{
 			result = GeometryTools.getPlaneNormal( getP1(), getP2(), getP3() );
-			_normal = result;
+			normal = result;
 		}
 		return result;
 	}
@@ -138,11 +133,11 @@ public abstract class AbstractTriangle3D
 	 */
 	public double getPerimeter()
 	{
-		double result = _perimeter;
+		double result = perimeter;
 		if ( result == -1.0 )
 		{
 			result = calculatePerimeter( getP1(), getP2(), getP3() );
-			_perimeter = result;
+			perimeter = result;
 		}
 		return result;
 	}
@@ -156,11 +151,11 @@ public abstract class AbstractTriangle3D
 	 *
 	 * @return  Perimeter of specified triangle.
 	 */
-	public static double calculatePerimeter( final Vector3D p1, final Vector3D p2, final Vector3D p3 )
+	public static double calculatePerimeter( Vector3D p1, Vector3D p2, Vector3D p3 )
 	{
-		final double edge1Length = p1.distanceTo( p2 );
-		final double edge2Length = p2.distanceTo( p3 );
-		final double edge3Length = p3.distanceTo( p1 );
+		double edge1Length = p1.distanceTo( p2 );
+		double edge2Length = p2.distanceTo( p3 );
+		double edge3Length = p3.distanceTo( p1 );
 
 		return edge1Length + edge2Length + edge3Length;
 	}
@@ -172,25 +167,25 @@ public abstract class AbstractTriangle3D
 	 */
 	public double getArea()
 	{
-		double result = _area;
+		double result = area;
 		if ( result == -1.0 )
 		{
 			result = calculateArea( getP1(), getP2(), getP3() );
-			_area = result;
+			area = result;
 		}
 		return result;
 	}
 
 	public Vector3D getAveragePoint()
 	{
-		Vector3D result = _averagePoint;
+		Vector3D result = averagePoint;
 		if ( result == null )
 		{
-			final Vector3D p1 = getP1();
-			final Vector3D p2 = getP2();
-			final Vector3D p3 = getP3();
+			Vector3D p1 = getP1();
+			Vector3D p2 = getP2();
+			Vector3D p3 = getP3();
 			result = p1.set( p1.x + p2.x + p3.x / 3.0, p1.y + p2.y + p3.y / 3.0, p1.z + p2.z + p3.z / 3.0 );
-			_averagePoint = result;
+			averagePoint = result;
 		}
 		return result;
 	}
@@ -206,12 +201,12 @@ public abstract class AbstractTriangle3D
 	 *
 	 * @return  Area of specified triangle.
 	 */
-	public static double calculateArea( final Vector3D p1, final Vector3D p2, final Vector3D p3 )
+	public static double calculateArea( Vector3D p1, Vector3D p2, Vector3D p3 )
 	{
-		final double a = p1.distanceTo( p2 );
-		final double b = p2.distanceTo( p3 );
-		final double c = p3.distanceTo( p1 );
-		final double p = ( a + b + c ) / 2.0;
+		double a = p1.distanceTo( p2 );
+		double b = p2.distanceTo( p3 );
+		double c = p3.distanceTo( p1 );
+		double p = ( a + b + c ) / 2.0;
 
 		return Math.sqrt( p * ( p - a ) * ( p - b ) * ( p - c ) );
 	}

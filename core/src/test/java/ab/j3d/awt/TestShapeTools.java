@@ -18,15 +18,19 @@
  */
 package ab.j3d.awt;
 
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
+import java.util.stream.*;
 import java.util.List;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.geom.tessellator.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link ShapeTools} class.
@@ -34,256 +38,156 @@ import junit.framework.*;
  * @author Peter S. Heijnen
  * @version $Revision$ ($Date$, $Author$)
  */
-public class TestShapeTools
-extends TestCase
+class TestShapeTools
 {
-	/**
-	 * Name of this class.
-	 */
-	private static final String CLASS_NAME = TestShapeTools.class.getName();
-
-	/**
-	 * Test {@link ShapeTools#getShapeClass} method.
-	 */
-	public void testGetShapeClass()
+	@ParameterizedTest
+	@MethodSource( "shapeClasses" )
+	void testGetShapeClass( Contour.ShapeClass expected, Shape shape )
 	{
-		System.out.println( CLASS_NAME + ".testGetShapeClass" );
+		assertEquals( expected, ShapeTools.getShapeClass( shape.getPathIterator( null ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result" );
+		assertEquals( expected, ShapeTools.getShapeClass( shape.getPathIterator( null, 0.5 ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result" );
+		assertEquals( expected, ShapeTools.getShapeClass( shape ), "Unexpected 'getShapeClass( shape )' result" );
+	}
 
-		/**
-		 * Defines a test.
-		 *
-		 * @noinspection JavaDoc
-		 */
-		class Test
-		{
-			final Shape _shape;
-
-			final Contour.ShapeClass _expected;
-
-			Test( final Contour.ShapeClass expected, final Shape shape )
-			{
-				_shape = shape;
-				_expected = expected;
-			}
-		}
-
-		/*
-		 * Tests to execute
-		 */
-		final Test[] tests =
-		{
-		new Test( Contour.ShapeClass.OPEN_PATH, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.OPEN ) ),
-		new Test( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.PIE ) ),
-		new Test( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.CHORD ) ),
-		new Test( Contour.ShapeClass.OPEN_PATH, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.OPEN ) ),
-		new Test( Contour.ShapeClass.CW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.PIE ) ),
-		new Test( Contour.ShapeClass.CW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.CHORD ) ),
-		new Test( Contour.ShapeClass.VOID, new Arc2D.Double( 20.0, 10.0, 0.0, 0.0, 45.0, -90.0, Arc2D.PIE ) ),
-		new Test( Contour.ShapeClass.VOID, new Arc2D.Double( 20.0, 10.0, -10.0, -1.0, 45.0, -90.0, Arc2D.PIE ) ),
-		new Test( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 0.0, 0.0, Arc2D.PIE ) ),
-		new Test( Contour.ShapeClass.CCW_CONVEX, new Ellipse2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
-		new Test( Contour.ShapeClass.VOID, new Ellipse2D.Double( 20.0, 10.0, 0.0, 0.0 ) ),
-		new Test( Contour.ShapeClass.VOID, new Ellipse2D.Double( 20.0, 10.0, -100.0, 0.0 ) ),
-		new Test( Contour.ShapeClass.CCW_QUAD, new Rectangle2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
-		new Test( Contour.ShapeClass.VOID, new Rectangle2D.Double( 20.0, 10.0, 0.0, 0.0 ) ),
-		new Test( Contour.ShapeClass.VOID, new Rectangle2D.Double( 20.0, 10.0, 0.0, -80.0 ) ),
-		new Test( Contour.ShapeClass.LINE_SEGMENT, new Line2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
-		new Test( Contour.ShapeClass.VOID, new Line2D.Double( 20.0, 10.0, 20.0, 10.0 ) ),
-		};
-
-		/*
-		 * Execute tests.
-		 */
-		for ( int i = 0; i < tests.length; i++ )
-		{
-			final Test test = tests[ i ];
-			System.out.println( " - Test #" + ( i + 1 ) + ": shape=" + test._shape );
-
-			assertEquals( "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result", test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null ) ) );
-			assertEquals( "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result", test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null, 0.5 ) ) );
-			assertEquals( "Unexpected 'getShapeClass( shape )' result", test._expected, ShapeTools.getShapeClass( test._shape ) );
-		}
+	private static Stream<Arguments> shapeClasses()
+	{
+		return Stream.of(
+		Arguments.of( Contour.ShapeClass.OPEN_PATH, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.OPEN ) ),
+		Arguments.of( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.PIE ) ),
+		Arguments.of( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 45.0, -90.0, Arc2D.CHORD ) ),
+		Arguments.of( Contour.ShapeClass.OPEN_PATH, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.OPEN ) ),
+		Arguments.of( Contour.ShapeClass.CW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.PIE ) ),
+		Arguments.of( Contour.ShapeClass.CW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, -45.0, 90.0, Arc2D.CHORD ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Arc2D.Double( 20.0, 10.0, 0.0, 0.0, 45.0, -90.0, Arc2D.PIE ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Arc2D.Double( 20.0, 10.0, -10.0, -1.0, 45.0, -90.0, Arc2D.PIE ) ),
+		Arguments.of( Contour.ShapeClass.CCW_CONVEX, new Arc2D.Double( 20.0, 10.0, 100.0, 80.0, 0.0, 0.0, Arc2D.PIE ) ),
+		Arguments.of( Contour.ShapeClass.CCW_CONVEX, new Ellipse2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Ellipse2D.Double( 20.0, 10.0, 0.0, 0.0 ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Ellipse2D.Double( 20.0, 10.0, -100.0, 0.0 ) ),
+		Arguments.of( Contour.ShapeClass.CCW_QUAD, new Rectangle2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Rectangle2D.Double( 20.0, 10.0, 0.0, 0.0 ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Rectangle2D.Double( 20.0, 10.0, 0.0, -80.0 ) ),
+		Arguments.of( Contour.ShapeClass.LINE_SEGMENT, new Line2D.Double( 20.0, 10.0, 100.0, 80.0 ) ),
+		Arguments.of( Contour.ShapeClass.VOID, new Line2D.Double( 20.0, 10.0, 20.0, 10.0 ) ) );
 	}
 
 	/**
 	 * Test {@link ShapeTools#addPathToMesh(Mesh, PathIterator)} method.
 	 */
-	public void testAddPathToMesh()
+	@ParameterizedTest( name = "{0}" )
+	@MethodSource( "pathsForMesh" )
+	void testAddPathToMesh( String description, Shape shape, List<Vector2D> expected )
 	{
-		System.out.println( CLASS_NAME + ".testAddPathToMesh" );
+		assertAddPathToMesh( shape, expected );
+	}
 
-		System.out.println( " - Test #1 - Line" );
-		{
-			final Shape shape = new Line2D.Double( -10.0, -5.0, 10.0, 5.0 );
+	private static Stream<Arguments> pathsForMesh()
+	{
+		return Stream.of(
+		Arguments.of( "Test #1 - Line", new Line2D.Double( -10.0, -5.0, 10.0, 5.0 ), List.of() ),
 
-			final List<Vector2D> expected = Collections.emptyList();
-
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #2 - Rectangle" );
-		{
-			final Shape shape = new Rectangle2D.Double( -10.0, -5.0, 20.0, 10.0 );
-
-			final List<Vector2D> expected = Arrays.asList(
+		Arguments.of( "Test #2 - Rectangle", new Rectangle2D.Double( -10.0, -5.0, 20.0, 10.0 ), List.of(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
-			new Vector2D( -10.0, 5.0 ) );
+			new Vector2D( -10.0, 5.0 ) ) ),
 
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #3 - Tail bites collinear head" );
-		{
-			/*
-			 *  shape                 expected contour
-			 *
-			 *  L------L/C/M----L     3---------------0
-			 *  |               |     |               |
-			 *  L---------------L     2---------------1
-			 */
-			final Path2D.Double shape = new Path2D.Double();
-			shape.moveTo( 5.0, 5.0 );
-			shape.lineTo( 10.0, 5.0 );
-			shape.lineTo( 10.0, -5.0 );
-			shape.lineTo( -10.0, -5.0 );
-			shape.lineTo( -10.0, 5.0 );
-			shape.lineTo( 5.0, 5.0 );
-			shape.closePath();
-
-			final List<Vector2D> expected = Arrays.asList(
+		/*
+		 *  shape                 expected contour
+		 *
+		 *  L------L/C/M----L     3---------------0
+		 *  |               |     |               |
+		 *  L---------------L     2---------------1
+		 */
+		Arguments.of( "Test #3 - Tail bites collinear head", createClosedPath( 5.0, 5.0, 10.0, 5.0, 10.0, -5.0, -10.0, -5.0, -10.0, 5.0, 5.0, 5.0 ), List.of(
 			new Vector2D( 10.0, 5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( -10.0, -5.0 ),
-			new Vector2D( -10.0, 5.0 ) );
+			new Vector2D( -10.0, 5.0 ) ) ),
 
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #4 - Triangle" );
-		{
-			/*
-			 *  shape          expected contour
-			 *
-			 *  M              1
-			 *  |              |\
-			 *  |              | \
-			 *  |  + Close     |  \
-			 *  |              |   \
-			 *  |              |    \
-			 *  L-----L        2-----0
-			 */
-			final Path2D.Double shape = new Path2D.Double();
-			shape.moveTo( -10.0, 20.0 );
-			shape.lineTo( -10.0, -20.0 );
-			shape.lineTo( 10.0, -20.0 );
-			shape.closePath();
-
-			final List<Vector2D> expected = Arrays.asList(
+		/*
+		 *  shape          expected contour
+		 *
+		 *  M              1
+		 *  |              |\
+		 *  |              | \
+		 *  |  + Close     |  \
+		 *  |              |   \
+		 *  |              |    \
+		 *  L-----L        2-----0
+		 */
+		Arguments.of( "Test #4 - Triangle", createClosedPath( -10.0, 20.0, -10.0, -20.0, 10.0, -20.0 ), List.of(
 			new Vector2D( 10.0, -20.0 ),
 			new Vector2D( -10.0, 20.0 ),
-			new Vector2D( -10.0, -20.0 ) );
+			new Vector2D( -10.0, -20.0 ) ) ),
 
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #5 - Rectangle with closed gate" );
-		{
-			/*
-			 *  shape                 expected contour
-			 *
-			 *  L----L  C  M----L     3---------------0
-			 *  |               |     |               |
-			 *  L---------------L     2---------------1
-			 */
-			final Path2D.Double shape = new Path2D.Double();
-			shape.moveTo( 5.0, 5.0 );
-			shape.lineTo( 10.0, 5.0 );
-			shape.lineTo( 10.0, -5.0 );
-			shape.lineTo( -10.0, -5.0 );
-			shape.lineTo( -10.0, 5.0 );
-			shape.lineTo( -5.0, 5.0 );
-			shape.closePath();
-
-			final List<Vector2D> expected = Arrays.asList(
+		/*
+		 *  shape                 expected contour
+		 *
+		 *  L----L  C  M----L     3---------------0
+		 *  |               |     |               |
+		 *  L---------------L     2---------------1
+		 */
+		Arguments.of( "Test #5 - Rectangle with closed gate", createClosedPath( 5.0, 5.0, 10.0, 5.0, 10.0, -5.0, -10.0, -5.0, -10.0, 5.0, -5.0, 5.0 ), List.of(
 			new Vector2D( 10.0, 5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( -10.0, -5.0 ),
-			new Vector2D( -10.0, 5.0 ) );
+			new Vector2D( -10.0, 5.0 ) ) ),
 
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #6 - Rectangle with common corner" );
-		{
-			/*
-			 *  shape                 expected contour
-			 *
-			 *  L---------------L     2---------------1
-			 *  |               |     |               |
-			 *  L/C/M-----------L     3---------------0
-			 */
-			final Path2D.Double shape = new Path2D.Double();
-			shape.moveTo( -10.0, -5.0 );
-			shape.lineTo( 10.0, -5.0 );
-			shape.lineTo( 10.0, 5.0 );
-			shape.lineTo( -10.0, 5.0 );
-			shape.lineTo( -10.0, -5.0 );
-			shape.closePath();
-
-			final List<Vector2D> expected = Arrays.asList(
+		/*
+		 *  shape                 expected contour
+		 *
+		 *  L---------------L     2---------------1
+		 *  |               |     |               |
+		 *  L/C/M-----------L     3---------------0
+		 */
+		Arguments.of( "Test #6 - Rectangle with common corner", createClosedPath( -10.0, -5.0, 10.0, -5.0, 10.0, 5.0, -10.0, 5.0, -10.0, -5.0 ), List.of(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
-			new Vector2D( -10.0, 5.0 ) );
+			new Vector2D( -10.0, 5.0 ) ) ),
 
-			assertAddPathToMesh( shape, expected );
-		}
-
-		System.out.println( " - Test #6 - Rectangle with common corner" );
-		{
-			/*
-			 *  shape                 expected contour
-			 *
-			 *  L---------------L     2---------------1
-			 *  |               |     |               |
-			 *  L/C/M-----------L     3---------------0
-			 */
-			final Path2D.Double shape = new Path2D.Double();
-			shape.moveTo( -10.0, -5.0 );
-			shape.lineTo( 10.0, -5.0 );
-			shape.lineTo( 10.0, 5.0 );
-			shape.lineTo( -10.0, 5.0 );
-			shape.lineTo( -10.0, -5.0 );
-			shape.closePath();
-
-			final List<Vector2D> expected = Arrays.asList(
+		/*
+		 *  shape                 expected contour
+		 *
+		 *  L---------------L     2---------------1
+		 *  |               |     |               |
+		 *  L/C/M-----------L     3---------------0
+		 */
+		Arguments.of( "Test #6 - Rectangle with common corner", createClosedPath( -10.0, -5.0, 10.0, -5.0, 10.0, 5.0, -10.0, 5.0, -10.0, -5.0 ), List.of(
 			new Vector2D( -10.0, -5.0 ),
 			new Vector2D( 10.0, -5.0 ),
 			new Vector2D( 10.0, 5.0 ),
-			new Vector2D( -10.0, 5.0 ) );
+			new Vector2D( -10.0, 5.0 ) ) ) );
+	}
 
-			assertAddPathToMesh( shape, expected );
+	private static Path2D createClosedPath( double... coordinates )
+	{
+		var path = new Path2D.Double();
+		path.moveTo( coordinates[ 0 ], coordinates[ 1 ] );
+		for ( int i = 2; i < coordinates.length; i += 2 )
+		{
+			path.lineTo( coordinates[ i ], coordinates[ i + 1 ] );
 		}
-
+		path.closePath();
+		return path;
 	}
 
 	/**
-	 * Helper-method for {@link #testAddPathToMesh()} to assert that the actual
+	 * Helper-method for {@link #testAddPathToMesh} to assert that the actual
 	 * result is the expected result.
 	 *
 	 * @param shape    Shape to
 	 * @param expected Expected contour vertices.
 	 */
-	private static void assertAddPathToMesh( final Shape shape, final List<Vector2D> expected )
+	private static void assertAddPathToMesh( Shape shape, List<Vector2D> expected )
 	{
-		final Collection<Vector2D> actual = new ArrayList<Vector2D>();
+		Collection<Vector2D> actual = new ArrayList<>();
 
-		final Mesh mesh = new Mesh( Mesh.WindingRule.ODD )
+		Mesh mesh = new Mesh( Mesh.WindingRule.ODD )
 		{
 			@Override
-			public void addVertex( final Vector2D location )
+			public void addVertex( Vector2D location )
 			{
 				actual.add( location );
 				super.addVertex( location );
@@ -292,7 +196,6 @@ extends TestCase
 
 		ShapeTools.addPathToMesh( mesh, shape.getPathIterator( null, 0.1 ) );
 
-		assertEquals( "Shape: " + shape + "\nExpected:" + expected + "\nActual: " + actual + "\n\n", expected, actual );
+		assertEquals( expected, actual, "Shape: " + shape + "\nExpected:" + expected + "\nActual: " + actual + "\n\n" );
 	}
-
 }

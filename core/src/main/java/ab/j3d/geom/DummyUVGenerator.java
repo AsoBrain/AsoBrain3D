@@ -30,7 +30,7 @@ public class DummyUVGenerator
 	extends UVGenerator
 {
 	@Override
-	public void generate( final double x, final double y, final double z )
+	public void generate( double x, double y, double z )
 	{
 	}
 }

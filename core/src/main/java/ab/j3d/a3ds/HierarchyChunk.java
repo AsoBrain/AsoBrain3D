@@ -20,10 +20,11 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 import java.util.*;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This chunk is the base class for any chunk that has subchunks.
@@ -32,13 +33,14 @@ import org.jetbrains.annotations.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class HierarchyChunk
 	extends Chunk
 {
 	/**
 	 * Collection of subchunks.
 	 */
-	private final List<Chunk> _chunks = new ArrayList<Chunk>();
+	private final List<Chunk> chunks = new ArrayList<>();
 
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -46,21 +48,16 @@ public class HierarchyChunk
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public HierarchyChunk( final int id )
+	public HierarchyChunk( int id )
 	{
 		super( id );
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "New Hierarchy Chunk ID = " + getHex( id ) );
+			log.debug( "New Hierarchy Chunk ID = {}", getHex( id ) );
 	}
 
-	/**
-	 * Adds a new chunk to the hierarchy.
-	 *
-	 * @param   chunk   The new chunk.
-	 */
-	public final void add( final Chunk chunk )
+	public final void add( Chunk chunk )
 	{
-		_chunks.add( chunk );
+		chunks.add( chunk );
 	}
 
 	/**
@@ -70,9 +67,9 @@ public class HierarchyChunk
 	 *
 	 * @return  the chunk at specified index.
 	 */
-	public final Chunk getChunk( final int index )
+	public final Chunk getChunk( int index )
 	{
-		final List<Chunk> chunks = getChunks();
+		List<Chunk> chunks = getChunks();
 		return chunks.get( index );
 	}
 
@@ -83,7 +80,7 @@ public class HierarchyChunk
 	 */
 	public final int getChunkCount()
 	{
-		final List<Chunk> chunks = getChunks();
+		List<Chunk> chunks = getChunks();
 		return chunks.size();
 	}
 
@@ -94,7 +91,7 @@ public class HierarchyChunk
 	 */
 	public final List<Chunk> getChunks()
 	{
-		return _chunks;
+		return chunks;
 	}
 
 	/**
@@ -104,13 +101,13 @@ public class HierarchyChunk
 	 *
 	 * @return  List with all chunks matching the ID.
 	 */
-	public final List<Chunk> getChunksByID( final int id )
+	public final List<Chunk> getChunksByID( int id )
 	{
-		final List<Chunk> collect = new ArrayList<Chunk>();
+		List<Chunk> collect = new ArrayList<>();
 
 		for ( int i = 0 ; i < getChunkCount() ; i++ )
 		{
-			final Chunk chunk = getChunk( i );
+			Chunk chunk = getChunk( i );
 			if ( chunk.getID() == id )
 			{
 				collect.add( chunk );
@@ -127,31 +124,27 @@ public class HierarchyChunk
 	 *
 	 * @return  Chunk with specified ID or null if not found.
 	 */
-	@Nullable
-	public final Chunk getFirstChunkByID( final int id )
+	public final @Nullable Chunk getFirstChunkByID( int id )
 	{
-		Chunk result = null;
-
 		for ( int i = 0 ; i < getChunkCount() ; i++ )
 		{
-			final Chunk chunk = getChunk( i );
+			Chunk chunk = getChunk( i );
 			if ( chunk.getID() == id )
 			{
-				result = chunk;
-				break;
+				return chunk;
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	@Override
 	public long getSize()
 	{
-		final List<Chunk> sub = getChunks();
+		List<Chunk> sub = getChunks();
 
 		int size = 0;
-		for ( final Chunk chunk : sub )
+		for ( Chunk chunk : sub )
 		{
 			size += (int)chunk.getSize();
 		}
@@ -160,12 +153,12 @@ public class HierarchyChunk
 	}
 
 	@Override
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "size = " + _chunkSize );
+			log.debug( "size = {}", chunkSize );
 		readSubChunks( is );
 	}
 
@@ -176,23 +169,23 @@ public class HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public final void readSubChunks( final Ab3dsInputStream is )
+	public final void readSubChunks( Ab3dsInputStream is )
 		throws IOException
 	{
 		int id = is.readInt();
-		while ( !is.isEOF() && is.getPointer() < _chunkEnd )
+		while ( !is.isEOF() && is.getPointer() < chunkEnd )
 		{
 			if ( Ab3dsFile.DEBUG )
 			{
-				System.out.println( this + " found id : " + getHex(id) + " at " + is.getPointer() );
+				log.debug( "{} found id : {} at {}", this, getHex(id), is.getPointer() );
 			}
 
-			final Chunk sub = createChunk( id, this );
+			Chunk sub = createChunk( id, this );
 			sub.read( is );
-			final List<Chunk> chunks = getChunks();
+			List<Chunk> chunks = getChunks();
 			chunks.add( sub );
 
-			if ( is.getPointer() < _chunkEnd )
+			if ( is.getPointer() < chunkEnd )
 			{
 				id = is.readInt();
 			}
@@ -200,7 +193,7 @@ public class HierarchyChunk
 	}
 
 	@Override
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
@@ -214,14 +207,13 @@ public class HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public final void writeSubChunks( final Ab3dsOutputStream os )
+	public final void writeSubChunks( Ab3dsOutputStream os )
 		throws IOException
 	{
-		final List<Chunk> sub = getChunks();
-		for ( final Chunk chunk : sub )
+		List<Chunk> sub = getChunks();
+		for ( Chunk chunk : sub )
 		{
 			chunk.write( os );
 		}
 	}
-
 }

@@ -42,17 +42,17 @@ public class Max3DSFileApp
 	 *
 	 * @param args Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		try
 		{
 //			final double   unit      = Scene.FOOT;
-			final double   unit      = Scene.MM;
+			double   unit      = Scene.MM;
 
-			final Matrix3D transform = Matrix3D.IDENTITY; // .rotateX( Math.toRadians( 90.0 ) );
+			Matrix3D transform = Matrix3D.IDENTITY; // .rotateX( Math.toRadians( 90.0 ) );
 
 //			final String   path      = "fishtank/fishtank.3ds";
-			final String   path      = "flower01_s/flower01.3ds";
+			String   path      = "flower01_s/flower01.3ds";
 //			final String   path      = "vtr/vtr.3ds";
 //			final String   path      = "man1/man1.3ds"; // standing straight
 //			final String   path      = "man2/man2.3ds"; // sitting + lifted arms
@@ -73,38 +73,37 @@ public class Max3DSFileApp
 //			final String   path      = "woman9/woman1.3ds"; // full nudity
 //			final String   path      = "tricycle/trecic3.3ds";
 
+			var maxFile = new Max3DSFile( new FileInputStream( path ) );
 
-			final Max3DSFile maxFile = new Max3DSFile( new FileInputStream( path ) );
+			Bounds3D bounds   = Bounds3D.EMPTY; // object3d.getBounds( null , null );
+			Vector3D size     = bounds.size();
+			double   toCM     = 100.0 * unit;
 
-			final Bounds3D bounds   = Bounds3D.EMPTY; // object3d.getBounds( null , null );
-			final Vector3D size     = bounds.size();
-			final double   toCM     = 100.0 * unit;
-
-			final Vector3D viewFrom = new Vector3D( 0.0 , bounds.v1.y - 3.0 / unit , bounds.v2.z / 2.0 + 1.2 / unit );
-			final Vector3D viewAt   = new Vector3D( 0.0 , 0.0 , bounds.v2.z / 2.0 );
+			var viewFrom = new Vector3D( 0.0 , bounds.v1.y - 3.0 / unit , bounds.v2.z / 2.0 + 1.2 / unit );
+			var viewAt   = new Vector3D( 0.0 , 0.0 , bounds.v2.z / 2.0 );
 
 			System.out.println( "object size = " + Math.round( toCM * size.x ) + " x " + Math.round( toCM * size.y ) + " x " + Math.round( toCM * size.z ) + " cm" );
 
-			final Scene scene = new Scene( unit );
+			var scene = new Scene( unit );
 			Scene.addLegacyLights( scene );
 			maxFile.addMeshesToScene( scene );
 
-			final RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() ); // new Color( 51 , 77 , 102 ) );
+			RenderEngine renderEngine = RenderEngineFactory.createJOGLEngine( new DebugTextureLibrary(), new JOGLConfiguration() ); // new Color( 51 , 77 , 102 ) );
 
-			final View3D view = renderEngine.createView( scene );
+			View3D view = renderEngine.createView( scene );
 			view.setCameraControl( new FromToCameraControl( view , viewFrom , viewAt ) );
 
-			final JPanel viewPanel = new JPanel( new BorderLayout() );
+			var viewPanel = new JPanel( new BorderLayout() );
 			viewPanel.add( view.getComponent() , BorderLayout.CENTER );
 			viewPanel.add( View3DPanel.createToolBar( view, new Locale( "nl" ) ) , BorderLayout.SOUTH );
 
-			final JFrame frame = new JFrame( renderEngine.getClass() + " example" );
+			var frame = new JFrame( renderEngine.getClass() + " example" );
 			frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 			frame.setContentPane( viewPanel );
-			final Toolkit toolkit = frame.getToolkit();
-			final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-			final Rectangle screenBounds = graphicsConfiguration.getBounds();
-			final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+			Toolkit toolkit = frame.getToolkit();
+			GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+			Rectangle screenBounds = graphicsConfiguration.getBounds();
+			Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 			frame.setSize( 800, 800 );
 			frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2,
 			                   screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
@@ -117,9 +116,6 @@ public class Max3DSFileApp
 		}
 	}
 
-	/**
-	 * Utility/Application class is not supposed to be instantiated.
-	 */
 	private Max3DSFileApp()
 	{
 	}

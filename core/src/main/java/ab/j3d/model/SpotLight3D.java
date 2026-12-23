@@ -20,6 +20,7 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
 
 /**
@@ -58,20 +59,26 @@ public class SpotLight3D
 	/**
 	 * Direction that the spot light points in.
 	 */
-	private Vector3D _direction = Vector3D.ZERO;
+	@Getter
+	@Setter
+	private Vector3D direction = Vector3D.ZERO;
 
 	/**
 	 * The angle between the light direction and the edge of the light cone
 	 * being emitted, in the range from <code>0.0</code> to <code>90.0</code>
 	 * degrees.
 	 */
-	private float _spreadAngle = 0.0f;
+	@Getter
+	@Setter
+	private float spreadAngle = 0.0f;
 
 	/**
 	 * An exponent specifying the concentration of the emitted light, in the
 	 * range from <code>0.0</code> (sharp) to <code>128.0</code> (smooth).
 	 */
-	private float _concentration = 0.0f;
+	@Getter
+	@Setter
+	private float concentration = 0.0f;
 
 	/**
 	 * Constructs a new spot light with an intensity of <code>1.0</code>,
@@ -83,86 +90,9 @@ public class SpotLight3D
 	 *                          the light cone, in degrees. Must be between
 	 *                          <code>0.0</code> and <code>90.0</code>.
 	 */
-	public SpotLight3D( final Vector3D direction, final float spreadAngle )
+	public SpotLight3D( Vector3D direction, float spreadAngle )
 	{
 		setDirection( direction );
 		setSpreadAngle( spreadAngle );
-	}
-
-	/**
-	 * Returns the direction that the spot light points in.
-	 *
-	 * @return  Direction of the spot light.
-	 */
-	public Vector3D getDirection()
-	{
-		return _direction;
-	}
-
-	/**
-	 * Sets the direction that the spot light points in.
-	 *
-	 * @param   direction   Direction of the spot light.
-	 */
-	public void setDirection( final Vector3D direction )
-	{
-		_direction = direction;
-	}
-
-	/**
-	 * Returns the angle between the direction of the spot light and the outer
-	 * edge of the light cone.
-	 *
-	 * @return  Angle between the direction and outer edge of the light cone,
-	 *          in degrees.
-	 */
-	public float getSpreadAngle()
-	{
-		return _spreadAngle;
-	}
-
-	/**
-	 * Sets the angle between the direction of the spot light and the outer
-	 * edge of the light cone.
-	 *
-	 * @param   spreadAngle     Angle between the direction and outer edge of
-	 *                          the light cone, in degrees. Must be between
-	 *                          <code>0.0</code> and <code>90.0</code>.
-	 */
-	public void setSpreadAngle( final float spreadAngle )
-	{
-		_spreadAngle = spreadAngle;
-	}
-
-	/**
-	 * Returns the concentration of the emitted light. Light is attenuated
-	 * towards the outer edge of the spot's cone. For lower values, the light
-	 * has a sharper edge, such that only light closer to the edge is noticeably
-	 * attenuated. For higher values, the edge is smoother, with noticeable
-	 * attenuation starting closer to the center of the cone.
-	 *
-	 * @return  Concentration of the light cone, in the range from
-	 *          <code>0.0</code> (sharp edge) to <code>128.0</code>
-	 *          (smooth edge).
-	 */
-	public float getConcentration()
-	{
-		return _concentration;
-	}
-
-	/**
-	 * Sets the concentration of the emitted light. Light is attenuated
-	 * towards the outer edge of the spot's cone. For lower values, the light
-	 * has a sharper edge, such that only light closer to the edge is noticeably
-	 * attenuated. For higher values, the edge is smoother, with noticeable
-	 * attenuation starting closer to the center of the cone.
-	 *
-	 * @param   concentration   Concentration of the light cone, in the range
-	 *                          from <code>0.0</code> (sharp edge) to
-	 *                          <code>128.0</code> (smooth edge).
-	 */
-	public void setConcentration( final float concentration )
-	{
-		_concentration = concentration;
 	}
 }

@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.font.*;
 import java.awt.geom.*;
@@ -39,69 +41,78 @@ import com.jogamp.opengl.util.awt.*;
 public class JOGLGraphics2D
 	extends Graphics2D
 {
-	/**
-	 * Default font render context.
-	 */
 	private static final FontRenderContext DEFAULT_FONT_RENDER_CONTEXT = new FontRenderContext( null , false , false );
 
 	/**
 	 * Used for getting the size of the canvas.
 	 */
-	private GLAutoDrawable _gla;
+	private @Nullable GLAutoDrawable gla;
 
 	/**
 	 * Used for displaying text using java2d and opengl, not accelerated.
 	 */
-	private TextRenderer _renderer = null;
+	private @Nullable TextRenderer renderer = null;
 
 	/**
 	 * Current clip shape.
 	 */
-	private Shape _clip = null;
+	@Getter
+	@Setter
+	private @Nullable Shape clip = null;
 
 	/**
 	 * Current transform.
 	 */
-	private AffineTransform _transform = new AffineTransform();
+	@Getter
+	@Setter
+	private AffineTransform transform = new AffineTransform();
 
 	/**
 	 * Current background.
 	 */
-	private Color _background = null;
+	@Getter
+	@Setter
+	private @Nullable Color background = null;
 
 	/**
 	 * Current paint.
 	 */
-	private Paint _paint = null;
+	@Getter
+	@Setter
+	private @Nullable Paint paint = null;
 
 	/**
 	 * Current stroke.
 	 */
-	private Stroke _stroke = null;
+	@Getter
+	@Setter
+	private @Nullable Stroke stroke = null;
 
 	/**
 	 * Current composite.
 	 */
-	private Composite _composite = null;
+	@Getter
+	@Setter
+	private @Nullable Composite composite = null;
 
 	/**
 	 * Current font.
 	 */
-	private Font _font = null;
+	@Getter
+	@Setter
+	private @Nullable Font font = null;
 
-	/**
-	 * Rendering hints.
-	 */
-	private final RenderingHints _renderingHints = new RenderingHints( Collections.<RenderingHints.Key,Object>emptyMap() );
+	@Getter
+	private final RenderingHints renderingHints = new RenderingHints( Collections.<RenderingHints.Key,Object>emptyMap() );
 
 	/**
 	 * Construct new JOGL2dGraphics.
 	 *
 	 * @param   gla     Used to get the size of the canvas
 	 */
-	public JOGLGraphics2D( final GLAutoDrawable gla )
+	public JOGLGraphics2D( GLAutoDrawable gla )
 	{
-		_gla  = gla;
+		this.gla  = gla;
 		reset();
 	}
 
@@ -110,9 +121,9 @@ public class JOGLGraphics2D
 	 */
 	public void reset()
 	{
-		_font = new Font( Font.SANS_SERIF , Font.PLAIN , 12 );
-		_paint = Color.BLACK;
-		_background = Color.GRAY;
+		font = new Font( Font.SANS_SERIF , Font.PLAIN , 12 );
+		paint = Color.BLACK;
+		background = Color.GRAY;
 	}
 
 	/**
@@ -130,10 +141,10 @@ public class JOGLGraphics2D
 	 */
 	private void glBegin2D()
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
-		final DoubleBuffer vPort = DoubleBuffer.allocate( 4 );
+		DoubleBuffer vPort = DoubleBuffer.allocate( 4 );
 		gl2.glGetDoublev( GL.GL_VIEWPORT, vPort );
 		gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 
@@ -156,14 +167,14 @@ public class JOGLGraphics2D
 		gl.glEnable( GL.GL_BLEND );
 		gl.glBlendFunc( GL.GL_SRC_ALPHA , GL.GL_ONE_MINUS_SRC_ALPHA );
 
-		final Color   color = getColor();
-		final float[] argb  = color.getRGBComponents( null );
+		Color   color = getColor();
+		float[] argb  = color.getRGBComponents( null );
 		gl2.glColor4f( argb[ 0 ] , argb[ 1 ] , argb[ 2 ] , argb[ 3 ] );
 
-		final Stroke stroke = getStroke();
-		if( stroke instanceof BasicStroke )
+		Stroke stroke = getStroke();
+		if( stroke instanceof BasicStroke basicStroke )
 		{
-			gl.glLineWidth( ((BasicStroke)stroke).getLineWidth() );
+			gl.glLineWidth( basicStroke.getLineWidth() );
 		}
 	}
 
@@ -172,8 +183,8 @@ public class JOGLGraphics2D
 	 */
 	private void glEnd2D()
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		gl.glEnable( GL.GL_CULL_FACE );
 		gl.glEnable( GL.GL_DEPTH_TEST );
@@ -196,19 +207,14 @@ public class JOGLGraphics2D
 	 *
 	 * @return  Normalized coordinate, no more than 0.5 units from the original.
 	 */
-	private float normalize( final float coordinate )
+	private float normalize( float coordinate )
 	{
-		final float result;
-		final Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
+		Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
 		if ( strokeControl == RenderingHints.VALUE_STROKE_PURE )
 		{
-			result = coordinate;
+			return coordinate;
 		}
-		else
-		{
-			result = (float)(int)coordinate + 0.5f;
-		}
-		return result;
+		return (float)(int)coordinate + 0.5f;
 	}
 
 	/**
@@ -219,19 +225,14 @@ public class JOGLGraphics2D
 	 *
 	 * @return  Normalized coordinate, no more than 0.5 units from the original.
 	 */
-	private double normalize( final double coordinate )
+	private double normalize( double coordinate )
 	{
-		final double result;
-		final Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
+		Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
 		if ( strokeControl == RenderingHints.VALUE_STROKE_PURE )
 		{
-			result = coordinate;
+			return coordinate;
 		}
-		else
-		{
-			result = Math.floor( coordinate ) + 0.5;
-		}
-		return result;
+		return Math.floor( coordinate ) + 0.5;
 	}
 
 	@Override
@@ -243,9 +244,9 @@ public class JOGLGraphics2D
 	@Override
 	public void dispose()
 	{
-		_gla = null;
+		gla = null;
 
-		final TextRenderer textRenderer = _renderer;
+		TextRenderer textRenderer = renderer;
 		if ( textRenderer != null )
 		{
 			if ( GLContext.getCurrent() != null )
@@ -253,7 +254,7 @@ public class JOGLGraphics2D
 				textRenderer.dispose();
 			}
 
-			_renderer = null;
+			renderer = null;
 		}
 	}
 
@@ -264,89 +265,47 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Object getRenderingHint( final RenderingHints.Key hintKey )
+	public Object getRenderingHint( RenderingHints.Key hintKey )
 	{
-		return _renderingHints.get( hintKey );
+		return renderingHints.get( hintKey );
 	}
 
 	@Override
-	public RenderingHints getRenderingHints()
+	public void addRenderingHints( Map<?,?> hints )
 	{
-		return _renderingHints;
+		renderingHints.putAll( hints );
 	}
 
 	@Override
-	public void addRenderingHints( final Map<?,?> hints )
+	public void setRenderingHint( RenderingHints.Key hintKey , Object hintValue )
 	{
-		_renderingHints.putAll( hints );
+		renderingHints.put( hintKey , hintValue  );
 	}
 
 	@Override
-	public void setRenderingHint( final RenderingHints.Key hintKey , final Object hintValue )
+	public void setRenderingHints( Map<?,?> hints )
 	{
-		_renderingHints.put( hintKey , hintValue  );
+		renderingHints.clear();
+		renderingHints.putAll( hints );
 	}
 
 	@Override
-	public void setRenderingHints( final Map<?,?> hints )
-	{
-		_renderingHints.clear();
-		_renderingHints.putAll( hints );
-	}
-
-	@Override
-	public void copyArea( final int x , final int y , final int width , final int height , final int dx , final int dy )
+	public void copyArea( int x , int y , int width , int height , int dx , int dy )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public Color getBackground()
+	public @Nullable Color getColor()
 	{
-		return _background;
+		Paint p = getPaint();
+		return ( p instanceof Color c ) ? c : null;
 	}
 
 	@Override
-	public void setBackground( final Color color )
-	{
-		_background = color;
-	}
-
-	@Override
-	public Color getColor()
-	{
-		final Paint p = getPaint();
-		return ( p instanceof Color ) ? (Color)p : null;
-	}
-
-	@Override
-	public void setColor( final Color c )
+	public void setColor( Color c )
 	{
 		setPaint( c );
-	}
-
-	@Override
-	public Paint getPaint()
-	{
-		return _paint;
-	}
-
-	@Override
-	public void setPaint( final Paint paint )
-	{
-		_paint = paint;
-	}
-
-	@Override
-	public Stroke getStroke()
-	{
-		return _stroke;
-	}
-
-	@Override
-	public void setStroke( final Stroke stroke )
-	{
-		_stroke = stroke;
 	}
 
 	@Override
@@ -356,32 +315,20 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void setXORMode( final Color color )
+	public void setXORMode( Color color )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public Shape getClip()
-	{
-		return _clip;
-	}
-
-	@Override
-	public void setClip( final Shape clip )
-	{
-		_clip = clip;
-	}
-
-	@Override
-	public void clip( final Shape clip )
+	public void clip( @Nullable Shape clip )
 	{
 		if ( clip != null )
 		{
-			final Shape previousClip = _clip;
+			Shape previousClip = this.clip;
 			if ( previousClip != null )
 			{
-				final Area area = new Area( previousClip );
+				var area = new Area( previousClip );
 				area.intersect( new Area( clip ) );
 				setClip( area );
 			}
@@ -393,85 +340,73 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Rectangle getClipBounds()
+	public @Nullable Rectangle getClipBounds()
 	{
-		final Shape clip = getClip();
+		Shape clip = getClip();
 		return ( clip == null ) ? null : clip.getBounds();
 	}
 
 	@Override
-	public void clipRect( final int x , final int y , final int width , final int height )
+	public void clipRect( int x , int y , int width , int height )
 	{
 		clip( new Rectangle2D.Float( (float)x , (float)y , (float)width , (float)height ) );
 	}
 
 	@Override
-	public void setClip( final int x , final int y , final int width , final int height )
+	public void setClip( int x , int y , int width , int height )
 	{
 		setClip( new Rectangle2D.Float( (float)x , (float)y , (float)width , (float)height ) );
 	}
 
 	@Override
-	public AffineTransform getTransform()
-	{
-		return _transform;
-	}
-
-	@Override
-	public void setTransform( final AffineTransform transform )
-	{
-		_transform = transform;
-	}
-
-	@Override
-	public void translate( final int x , final int y )
+	public void translate( int x , int y )
 	{
 		translate( (double)x , (double)y );
 	}
 
 	@Override
-	public void translate( final double tx, final double ty )
+	public void translate( double tx, double ty )
 	{
 		transform( AffineTransform.getTranslateInstance( tx , ty ) );
 	}
 
 	@Override
-	public void rotate( final double theta )
+	public void rotate( double theta )
 	{
 		transform( AffineTransform.getRotateInstance( theta ) );
 	}
 
 	@Override
-	public void rotate( final double theta, final double x, final double y )
+	public void rotate( double theta, double x, double y )
 	{
 		transform( AffineTransform.getRotateInstance( theta , x , y ) );
 	}
 
 	@Override
-	public void scale( final double sx, final double sy )
+	public void scale( double sx, double sy )
 	{
 		transform( AffineTransform.getScaleInstance( sx , sy ) );
 	}
 
 	@Override
-	public void shear( final double shx , final double shy )
+	public void shear( double shx , double shy )
 	{
 		transform( AffineTransform.getShearInstance( shx , shy ) );
 	}
 
 	@Override
-	public void transform( final AffineTransform tx )
+	public void transform( AffineTransform tx )
 	{
-		final AffineTransform transform = new AffineTransform( getTransform() );
+		var transform = new AffineTransform( getTransform() );
 		transform.concatenate( tx );
 		setTransform( transform );
 	}
 
 	@Override
-	public void draw( final Shape shape )
+	public void draw( Shape shape )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 
@@ -479,14 +414,15 @@ public class JOGLGraphics2D
 		double  startX  = 0.0;
 		double  startY  = 0.0;
 
-		final double[] coordinates = new double[ 2 ];
+		double[] coordinates = new double[ 2 ];
 
-		final PathIterator pathIterator = shape.getPathIterator( getTransform() , 1.0 );
+		PathIterator pathIterator = shape.getPathIterator( getTransform() , 1.0 );
 		while ( !pathIterator.isDone() )
 		{
 			switch ( pathIterator.currentSegment( coordinates ) )
 			{
-				case PathIterator.SEG_MOVETO :
+				case PathIterator.SEG_MOVETO ->
+				{
 					if ( started )
 					{
 						gl2.glEnd();
@@ -497,23 +433,23 @@ public class JOGLGraphics2D
 					startY = coordinates[ 1 ];
 					gl2.glVertex2d( normalize( startX ), normalize( startY ) );
 					started = true;
-					break;
-
-				case PathIterator.SEG_CLOSE :
+				}
+				case PathIterator.SEG_CLOSE ->
+				{
 					if ( started )
 					{
 						gl2.glVertex2d( normalize( startX ), normalize( startY ) );
 						gl2.glEnd();
 						started = false;
 					}
-					break;
-
-				case PathIterator.SEG_LINETO :
+				}
+				case PathIterator.SEG_LINETO ->
+				{
 					if ( started )
 					{
 						gl2.glVertex2d( normalize( coordinates[ 0 ] ), normalize( coordinates[ 1 ] ) );
 					}
-					break;
+				}
 			}
 
 			pathIterator.next();
@@ -528,24 +464,22 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void fill( final Shape shape )
+	public void fill( Shape shape )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 
-		if ( shape instanceof Line2D )
+		if ( shape instanceof Line2D line )
 		{
-			final Line2D line = (Line2D)shape;
 			gl2.glBegin( GL.GL_LINES );
 			gl2.glVertex2d( line.getX1(), line.getY1() );
 			gl2.glVertex2d( line.getX2(), line.getY2() );
 			gl2.glEnd();
 		}
-		else if ( shape instanceof Rectangle2D )
+		else if ( shape instanceof Rectangle2D rectangle )
 		{
-			final Rectangle2D rectangle = (Rectangle2D)shape;
 			glBegin2D();
 			gl2.glBegin( GL2.GL_QUADS );
 			gl2.glVertex2d( rectangle.getMinX(), rectangle.getMinY() );
@@ -563,14 +497,15 @@ public class JOGLGraphics2D
 			double  startX  = 0.0;
 			double  startY  = 0.0;
 
-			final double[] coordinates = new double[ 2 ];
+			double[] coordinates = new double[ 2 ];
 
-			final PathIterator pathIterator = shape.getPathIterator( getTransform() , 1.0 );
+			PathIterator pathIterator = shape.getPathIterator( getTransform() , 1.0 );
 			while ( !pathIterator.isDone() )
 			{
 				switch ( pathIterator.currentSegment( coordinates ) )
 				{
-					case PathIterator.SEG_MOVETO :
+					case PathIterator.SEG_MOVETO ->
+					{
 						if ( started )
 						{
 							gl2.glEnd();
@@ -581,23 +516,23 @@ public class JOGLGraphics2D
 						startY = coordinates[ 1 ];
 						gl2.glVertex2d( startX , startY );
 						started = true;
-						break;
-
-					case PathIterator.SEG_CLOSE :
+					}
+					case PathIterator.SEG_CLOSE ->
+					{
 						if ( started )
 						{
 							gl2.glVertex2d( startX , startY );
 							gl2.glEnd();
 							started = false;
 						}
-						break;
-
-					case PathIterator.SEG_LINETO :
+					}
+					case PathIterator.SEG_LINETO ->
+					{
 						if ( started )
 						{
 							gl2.glVertex2d( coordinates[ 0 ] , coordinates[ 1 ] );
 						}
-						break;
+					}
 				}
 
 				pathIterator.next();
@@ -613,34 +548,10 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public Composite getComposite()
+	public FontMetrics getFontMetrics( Font font )
 	{
-		return _composite;
-	}
-
-	@Override
-	public void setComposite( final Composite composite )
-	{
-		_composite = composite;
-	}
-
-	@Override
-	public Font getFont()
-	{
-		return _font;
-	}
-
-	@Override
-	public void setFont( final Font font )
-	{
-		_font = font;
-	}
-
-	@Override
-	public FontMetrics getFontMetrics( final Font font )
-	{
-		final TextRenderer textRenderer = getTextRenderer();
-		final LineMetrics lineMetrics = font.getLineMetrics( "", textRenderer.getFontRenderContext() );
+		TextRenderer textRenderer = getTextRenderer();
+		LineMetrics lineMetrics = font.getLineMetrics( "", textRenderer.getFontRenderContext() );
 
 		return new FontMetrics( font )
 		{
@@ -669,16 +580,16 @@ public class JOGLGraphics2D
 			}
 
 			@Override
-			public int charWidth( final char ch )
+			public int charWidth( char ch )
 			{
-				final Rectangle2D bounds = font.getStringBounds( new char[] { ch }, 0, 0, _renderer.getFontRenderContext() );
+				Rectangle2D bounds = font.getStringBounds( new char[] { ch }, 0, 0, renderer.getFontRenderContext() );
 				return (int)bounds.getWidth();
 			}
 
 			@Override
-			public int charsWidth( final char[] data, final int off, final int len )
+			public int charsWidth( char[] data, int off, int len )
 			{
-				final Rectangle2D bounds = font.getStringBounds( data, off, off + len, _renderer.getFontRenderContext() );
+				Rectangle2D bounds = font.getStringBounds( data, off, off + len, renderer.getFontRenderContext() );
 				return (int)bounds.getWidth();
 			}
 		};
@@ -691,25 +602,25 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void drawArc( final int x , final int y , final int width , final int height , final int startAngle , final int arcAngle )
+	public void drawArc( int x , int y , int width , int height , int startAngle , int arcAngle )
 	{
 		draw( new Arc2D.Float( (float)x , (float)y , (float)width , (float)height , (float)startAngle , (float)arcAngle , Arc2D.OPEN ) );
 	}
 
 	@Override
-	public void fillArc( final int x , final int y , final int width , final int height , final int startAngle , final int arcAngle )
+	public void fillArc( int x , int y , int width , int height , int startAngle , int arcAngle )
 	{
 		fill( new Arc2D.Float( (float)x , (float)y , (float)width , (float)height , (float)startAngle , (float)arcAngle , Arc2D.OPEN ) );
 	}
 
 	@Override
-	public void drawGlyphVector( final GlyphVector glyphVector , final float x , final float y )
+	public void drawGlyphVector( GlyphVector glyphVector , float x , float y )
 	{
 		fill( glyphVector.getOutline( x , y ) );
 	}
 
 	@Override
-	public void drawImage( final BufferedImage image , final BufferedImageOp op , final int x , final int y )
+	public void drawImage( BufferedImage image , BufferedImageOp op , int x , int y )
 	{
 		BufferedImage result = op.createCompatibleDestImage( image , image.getColorModel() );
 		result = op.filter( image , result );
@@ -717,98 +628,85 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int x , final int y , final ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , @Nullable ImageObserver observer )
 	{
 		return drawImage( image , x , y , null , observer );
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int x , final int y , final int width , final int height , final ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , int width , int height , ImageObserver observer )
 	{
 		return drawImage( image , x , y , width , height , null , observer );
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int x , final int y , final Color bgcolor , final ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , @Nullable Color bgcolor , ImageObserver observer )
 	{
 		return drawImage( image , x , y , image.getWidth( observer ) , image.getHeight( observer ) , bgcolor , observer );
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int x , final int y , final int width , final int height , final Color bgcolor , final ImageObserver observer )
+	public boolean drawImage( Image image , int x , int y , int width , int height , @Nullable Color bgcolor , ImageObserver observer )
 	{
-		final boolean result;
 		if ( ( width > 0 ) && ( height > 0 ) )
 		{
-			final Paint oldPaint = getPaint();
+			Paint oldPaint = getPaint();
 			setPaint( bgcolor );
 			fillRect( x, y, x + width - 1 - x + 1, y + height - 1 - y + 1 );
 			setPaint( oldPaint );
 
-			final AffineTransform transform = AffineTransform.getTranslateInstance( (double)x , (double)y );
+			AffineTransform transform = AffineTransform.getTranslateInstance( (double)x , (double)y );
 			transform.scale( (double)width / (double)image.getWidth( observer ) , (double)height / (double)image.getHeight( observer ) );
-			result = drawImage( image, transform , observer );
+			return drawImage( image, transform , observer );
 		}
-		else
-		{
-			result = true;
-		}
-
-		return result;
+		return true;
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int dx1 , final int dy1 , final int dx2 , final int dy2 , final int sx1 , final int sy1 , final int sx2 , final int sy2 , final ImageObserver observer )
+	public boolean drawImage( Image image , int dx1 , int dy1 , int dx2 , int dy2 , int sx1 , int sy1 , int sx2 , int sy2 , ImageObserver observer )
 	{
 		return drawImage( image , dx1 , dy1 , dx2 , dy2 , sx1 , sy1 , sx2 , sy2 , null , observer );
 	}
 
 	@Override
-	public boolean drawImage( final Image image , final int dx1 , final int dy1 , final int dx2 , final int dy2 , final int sx1 , final int sy1 , final int sx2 , final int sy2 , final Color bgcolor , final ImageObserver observer )
+	public boolean drawImage( Image image , int dx1 , int dy1 , int dx2 , int dy2 , int sx1 , int sy1 , int sx2 , int sy2 , @Nullable Color bgcolor , ImageObserver observer )
 	{
-		final boolean result;
-
 		if ( ( dx2 >= dx1 ) && ( dy2 >= dy1 ) && ( sx2 >= sx1 ) && ( sy2 >= sy1 ) )
 		{
-			final Paint oldPaint = getPaint();
+			Paint oldPaint = getPaint();
 			setPaint( bgcolor );
 			fillRect( dx1, dy1, dx2 - dx1 + 1, dy2 - dy1 + 1 );
 			setPaint( oldPaint );
 
-			final double dwidth  = (double)( dx2 - dx1 + 1 );
-			final double dheight = (double)( dy2 - dy1 + 1 );
-			final double swidth  = (double)( sx2 - sx1 + 1 );
-			final double sheight = (double)( sy2 - sy1 + 1 );
+			double dwidth  = (double)( dx2 - dx1 + 1 );
+			double dheight = (double)( dy2 - dy1 + 1 );
+			double swidth  = (double)( sx2 - sx1 + 1 );
+			double sheight = (double)( sy2 - sy1 + 1 );
 
-			final double scalex = dwidth / swidth;
-			final double scaley = dheight / sheight;
-			final double transx = (double)dx1 - (double)sx1 * scalex;
-			final double transy = (double)dy1 - (double)sy1 * scaley;
+			double scalex = dwidth / swidth;
+			double scaley = dheight / sheight;
+			double transx = (double)dx1 - (double)sx1 * scalex;
+			double transy = (double)dy1 - (double)sy1 * scaley;
 
-			final AffineTransform transform = AffineTransform.getTranslateInstance( transx , transy );
+			AffineTransform transform = AffineTransform.getTranslateInstance( transx , transy );
 			transform.scale( scalex , scaley );
-			result = drawImage( image , transform , observer );
+			return drawImage( image , transform , observer );
 		}
-		else
-		{
-			result = true;
-		}
-
-		return result;
+		return true;
 	}
 
 	@Override
-	public boolean drawImage( final Image img , final AffineTransform xform , final ImageObserver obs )
+	public boolean drawImage( Image img , AffineTransform xform , ImageObserver obs )
 	{
 		notImplemented();
 		return false;
 	}
 
 	@Override
-	public void drawLine( final int x1 , final int y1 , final int x2 , final int y2 )
+	public void drawLine( int x1 , int y1 , int x2 , int y2 )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 		glBegin2D();
 		gl2.glBegin( GL.GL_LINES );
 		gl2.glVertex2f( normalize( (float)x1 ), normalize( (float)y1 ) );
@@ -818,22 +716,22 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void drawOval( final int x, final int y, final int width, final int height )
+	public void drawOval( int x, int y, int width, int height )
 	{
 		draw( new Ellipse2D.Float( (float)x , (float)y , (float)width , (float)height ) );
 	}
 
 	@Override
-	public void fillOval( final int x , final int y , final int width , final int height )
+	public void fillOval( int x , int y , int width , int height )
 	{
 		fill( new Ellipse2D.Float( (float)x , (float)y , (float)width , (float)height ) );
 	}
 
 	@Override
-	public void drawPolyline( final int[] xPoints , final int[] yPoints , final int nPoints )
+	public void drawPolyline( int[] xPoints , int[] yPoints , int nPoints )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 		gl2.glBegin( GL.GL_LINE_STRIP );
@@ -848,10 +746,10 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void drawPolygon( final int[] xPoints , final int[] yPoints , final int nPoints )
+	public void drawPolygon( int[] xPoints , int[] yPoints , int nPoints )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 		gl2.glBegin( GL.GL_LINE_LOOP );
@@ -866,10 +764,10 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void fillPolygon( final int[] xPoints , final int[] yPoints , final int nPoints )
+	public void fillPolygon( int[] xPoints , int[] yPoints , int nPoints )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 		gl2.glBegin( GL2.GL_POLYGON );
@@ -884,10 +782,10 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void drawRect( final int x , final int y , final int width , final int height )
+	public void drawRect( int x , int y , int width , int height )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 		gl2.glBegin( GL.GL_LINE_LOOP );
@@ -900,10 +798,10 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void fillRect( final int x , final int y , final int width , final int height )
+	public void fillRect( int x , int y , int width , int height )
 	{
-		final GL gl = _gla.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = gla.getGL();
+		GL2 gl2 = gl.getGL2();
 
 		glBegin2D();
 		gl2.glBegin( GL2.GL_QUADS );
@@ -916,45 +814,45 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public void clearRect( final int x , final int y , final int width , final int height )
+	public void clearRect( int x , int y , int width , int height )
 	{
-		final Paint oldPaint = getPaint();
+		Paint oldPaint = getPaint();
 		setPaint( getBackground() );
 		fillRect( x , y , width , height );
 		setPaint( oldPaint );
 	}
 
 	@Override
-	public void drawRenderableImage( final RenderableImage image , final AffineTransform transform )
+	public void drawRenderableImage( RenderableImage image , AffineTransform transform )
 	{
 		drawRenderedImage( image.createDefaultRendering() , transform );
 	}
 
 	@Override
-	public void drawRenderedImage( final RenderedImage img , final AffineTransform xform )
+	public void drawRenderedImage( RenderedImage img , AffineTransform xform )
 	{
 		notImplemented();
 	}
 
 	@Override
-	public void drawRoundRect( final int x , final int y , final int width , final int height , final int arcWidth , final int arcHeight )
+	public void drawRoundRect( int x , int y , int width , int height , int arcWidth , int arcHeight )
 	{
 		draw( new RoundRectangle2D.Float( (float)x , (float)y , (float)width , (float)height , (float)arcWidth , (float)arcHeight ) );
 	}
 
 	@Override
-	public void fillRoundRect( final int x , final int y , final int width , final int height , final int arcWidth , final int arcHeight )
+	public void fillRoundRect( int x , int y , int width , int height , int arcWidth , int arcHeight )
 	{
 		fill( new RoundRectangle2D.Float( (float)x , (float)y , (float)width , (float)height , (float)arcWidth , (float)arcHeight ) );
 	}
 
 	@Override
-	public void drawString( final String str , final int x , final int y )
+	public void drawString( String str , int x , int y )
 	{
-		final GLAutoDrawable gla = _gla;
+		GLAutoDrawable gla = this.gla;
 
 		//create renderer if renderer has not been created already.
-		final TextRenderer renderer = getTextRenderer();
+		TextRenderer renderer = getTextRenderer();
 
 		renderer.setColor( getColor() );
 		renderer.beginRendering( gla.getSurfaceWidth() , gla.getSurfaceHeight() );
@@ -971,8 +869,8 @@ public class JOGLGraphics2D
 	 */
 	private TextRenderer getTextRenderer()
 	{
-		TextRenderer renderer = _renderer;
-		final Font font = getFont();
+		TextRenderer renderer = this.renderer;
+		Font font = getFont();
 		if ( ( renderer == null ) || !font.equals( renderer.getFont() ) )
 		{
 			if ( renderer != null )
@@ -980,27 +878,27 @@ public class JOGLGraphics2D
 				renderer.dispose();
 			}
 			renderer = new TextRenderer( getFont() );
-			_renderer = renderer;
+			this.renderer = renderer;
 		}
 		return renderer;
 	}
 
 	@Override
-	public void drawString( final String str , final float x , final float y )
+	public void drawString( String str , float x , float y )
 	{
 		drawString( str , (int) x , (int) y );
 	}
 
 	@Override
-	public void drawString( final AttributedCharacterIterator iterator , final int x , final int y )
+	public void drawString( AttributedCharacterIterator iterator , int x , int y )
 	{
 		drawString( iterator , (float)x , (float)y );
 	}
 
 	@Override
-	public void drawString( final AttributedCharacterIterator iterator , final float x , final float y )
+	public void drawString( AttributedCharacterIterator iterator , float x , float y )
 	{
-		final StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 
 		for ( char c = iterator.first() ; c != AttributedCharacterIterator.DONE ; c = iterator.next() )
 		{
@@ -1011,22 +909,22 @@ public class JOGLGraphics2D
 	}
 
 	@Override
-	public boolean hit( final Rectangle rectangle , final Shape shape , final boolean onStroke )
+	public boolean hit( Rectangle rectangle , Shape shape , boolean onStroke )
 	{
 		Shape testedShape = shape;
 
 		if ( onStroke )
 		{
-			final Stroke stroke = getStroke();
+			Stroke stroke = getStroke();
 			testedShape = stroke.createStrokedShape( testedShape );
 		}
 
-		final AffineTransform transform = getTransform();
+		AffineTransform transform = getTransform();
 		testedShape = transform.createTransformedShape( testedShape );
 
-		final Area area = new Area( testedShape );
+		var area = new Area( testedShape );
 
-		final Shape clip = getClip();
+		Shape clip = getClip();
 		if ( clip != null )
 		{
 			area.intersect( new Area( clip ) );

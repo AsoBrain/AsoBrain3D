@@ -21,8 +21,8 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Specifies the properties of a grid for use in a 3D view.
@@ -35,92 +35,65 @@ public class Grid
 	/**
 	 * Grid enabled/disabled flag.
 	 */
-	private boolean _enabled = false;
+	@Getter
+	@Setter
+	private boolean enabled = false;
 
 	/**
 	 * Transforms grid to world coordinates.
 	 */
-	@NotNull
-	private Matrix3D _grid2wcs = Matrix3D.IDENTITY;
-
+	@Getter
+	@Setter
+	private Matrix3D grid2wcs = Matrix3D.IDENTITY;
 
 	/**
 	 * Minimum X coordinate of grid in cell units.
 	 */
-	private int _minimumX = -100;
+	@Getter
+	@Setter
+	private int minimumX = -100;
 
 	/**
 	 * Minimum Y coordinate of grid in cell units.
 	 */
-	private int _minimumY = -100;
+	@Getter
+	@Setter
+	private int minimumY = -100;
 
 	/**
 	 * Maximum X coordinate of grid in cell units.
 	 */
-	private int _maximumX = 100;
+	@Getter
+	@Setter
+	private int maximumX = 100;
 
 	/**
 	 * Maximum Y coordinate of grid in cell units.
 	 */
-	private int _maximumY = 100;
+	@Getter
+	@Setter
+	private int maximumY = 100;
 
 	/**
 	 * Size of each grid cell in world units.
 	 */
-	private int _cellSize = 1;
+	@Getter
+	private int cellSize = 1;
 
 	/**
 	 * If set, highlight X/Y grid axes.
 	 */
-	private boolean _highlightAxes = true;
+	@Getter
+	@Setter
+	private boolean highlightAxes = true;
 
 	/**
 	 * Interval for highlighted grid lines. Less or equal to zero if
 	 * highlighting is disabled.
 	 */
-	private int _highlightInterval = 10;
-
-	/**
-	 * Get grid enabled option.
-	 *
-	 * @return  <code>true</code> if grid is enabled;
-	 *          <code>false</code> if grid is disabled.
-	 */
-	public boolean isEnabled()
-	{
-		return _enabled;
-	}
-
-	/**
-	 * Get grid enabled option.
-	 *
-	 * @param   enabled     Grid enabled.
-	 */
-	public void setEnabled( final boolean enabled )
-	{
-		_enabled = enabled;
-	}
-
-	/**
-	 * Get transform from grid to world coordinates.
-	 *
-	 * @return  Transform from grid to world coordinates.
-	 */
-	@NotNull
-	public Matrix3D getGrid2wcs()
-	{
-		return _grid2wcs;
-	}
-
-	/**
-	 * Set transform from grid to world coordinates.
-	 *
-	 * @param   grid2wcs    Transforms grid to world coordinates.
-	 */
-	public void setGrid2wcs( @NotNull final Matrix3D grid2wcs )
-	{
-		_grid2wcs = grid2wcs;
-	}
+	@Getter
+	@Setter
+	private int highlightInterval = 10;
 
 	/**
 	 * Set bounds of grid in cell units.
@@ -133,22 +106,12 @@ public class Grid
 	 * @throws  IllegalArgumentException if the width or height of the given
 	 *          bounds is negative or zero.
 	 */
-	public void setBounds( final int minimumX, final int minimumY, final int maximumX, final int maximumY )
+	public void setBounds( int minimumX, int minimumY, int maximumX, int maximumY )
 	{
-		_minimumX = minimumX;
-		_minimumY = minimumY;
-		_maximumX = maximumX;
-		_maximumY = maximumY;
-	}
-
-	/**
-	 * Get size of each grid cell in world units.
-	 *
-	 * @return  Size of each grid cell in world units.
-	 */
-	public int getCellSize()
-	{
-		return _cellSize;
+		this.minimumX = minimumX;
+		this.minimumY = minimumY;
+		this.maximumX = maximumX;
+		this.maximumY = maximumY;
 	}
 
 	/**
@@ -159,136 +122,13 @@ public class Grid
 	 * @throws  IllegalArgumentException if the specified cell size is negative
 	 *          or zero.
 	 */
-	public void setCellSize( final int cellSize )
+	public void setCellSize( int cellSize )
 	{
 		if ( cellSize <= 0 )
 		{
 			throw new IllegalArgumentException( "cellSize: " + cellSize );
 		}
 
-		_cellSize = cellSize;
-	}
-
-	/**
-	 * Get X/Y grid axes highlight option.
-	 *
-	 * @return  <code>true</code> if X/Y grid axes are highlighted;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isHighlightAxes()
-	{
-		return _highlightAxes;
-	}
-
-	/**
-	 * Set X/Y grid axes highlight option.
-	 *
-	 * @param   highlightAxes   If set, highlight X/Y grid axes.
-	 */
-	public void setHighlightAxes( final boolean highlightAxes )
-	{
-		_highlightAxes = highlightAxes;
-	}
-
-	/**
-	 * Get interval for highlighted grid lines.
-	 *
-	 * @return  Interval for highlighted grid lines;
-	 *          <= 0 if disabled.
-	 */
-	public int getHighlightInterval()
-	{
-		return _highlightInterval;
-	}
-
-	/**
-	 * Set interval for highlighted grid lines.
-	 *
-	 * @param   highlightInterval   Interval for highlighted grid lines
-	 *                              (<= 0 to disable).
-	 */
-	public void setHighlightInterval( final int highlightInterval )
-	{
-		_highlightInterval = highlightInterval;
-	}
-
-	/**
-	 * Get minimum X coordinate of grid in cell units.
-	 *
-	 * @return  Minimum X coordinate of grid in cell units.
-	 */
-	public int getMinimumX()
-	{
-		return _minimumX;
-	}
-
-	/**
-	 * Set minimum X coordinate of grid in cell units.
-	 *
-	 * @param   minimumX    Minimum X coordinate of grid in cell units.
-	 */
-	public void setMinimumX( final int minimumX )
-	{
-		_minimumX = minimumX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of grid in cell units.
-	 *
-	 * @return  Minimum Y coordinate of grid in cell units.
-	 */
-	public int getMinimumY()
-	{
-		return _minimumY;
-	}
-
-	/**
-	 * Set minimum Y coordinate of grid in cell units.
-	 *
-	 * @param   minimumY    Minimum Y coordinate of grid in cell units.
-	 */
-	public void setMinimumY( final int minimumY )
-	{
-		_minimumY = minimumY;
-	}
-
-	/**
-	 * Get maximum X coordinate of grid in cell units.
-	 *
-	 * @return  Maximum X coordinate of grid in cell units.
-	 */
-	public int getMaximumX()
-	{
-		return _maximumX;
-	}
-
-	/**
-	 * Set maximum X coordinate of grid in cell units.
-	 *
-	 * @param   maximumX    Maximum X coordinate of grid in cell units.
-	 */
-	public void setMaximumX( final int maximumX )
-	{
-		_maximumX = maximumX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of grid in cell units.
-	 *
-	 * @return  Maximum Y coordinate of grid in cell units.
-	 */
-	public int getMaximumY()
-	{
-		return _maximumY;
-	}
-
-	/**
-	 * Set maximum Y coordinate of grid in cell units.
-	 *
-	 * @param   maximumY    Maximum Y coordinate of grid in cell units.
-	 */
-	public void setMaximumY( final int maximumY )
-	{
-		_maximumY = maximumY;
+		this.cellSize = cellSize;
 	}
 }

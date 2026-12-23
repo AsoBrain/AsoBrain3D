@@ -21,7 +21,7 @@ package ab.j3d.appearance;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This interface describes the appearance of an object.
@@ -35,8 +35,7 @@ public interface Appearance
 	 *
 	 * @return Name of the appearance.
 	 */
-	@Nullable
-	String getName();
+	@Nullable String getName();
 
 	/**
 	 * Get ambient reflection color.
@@ -102,8 +101,7 @@ public interface Appearance
 	 * @return Color map;
 	 * <code>null</code> if no color map is available.
 	 */
-	@Nullable
-	TextureMap getColorMap();
+	@Nullable TextureMap getColorMap();
 
 	/**
 	 * Name of bump map to use. This map specifies a height offset at each
@@ -115,8 +113,7 @@ public interface Appearance
 	 * @return Bump map;
 	 * <code>null</code> if no bump map is available.
 	 */
-	@Nullable
-	TextureMap getBumpMap();
+	@Nullable TextureMap getBumpMap();
 
 	/**
 	 * Reflection map to use for real-time reflections. A renderer may use the
@@ -125,8 +122,7 @@ public interface Appearance
 	 * @return Reflection map;
 	 * <code>null</code> if no reflection map is available.
 	 */
-	@Nullable
-	CubeMap getReflectionMap();
+	@Nullable CubeMap getReflectionMap();
 
 	/**
 	 * Get reflection intensity of the material when viewed parallel to its
@@ -160,7 +156,6 @@ public interface Appearance
 	 *
 	 * @return Custom properties.
 	 */
-	@NotNull
 	Map<String, Object> getProperties();
 
 	/**
@@ -170,5 +165,5 @@ public interface Appearance
 	 * @param key   Property key.
 	 * @param value Property value.
 	 */
-	void setProperty( @NotNull final String key, @Nullable final Object value );
+	void setProperty( String key, @Nullable Object value );
 }

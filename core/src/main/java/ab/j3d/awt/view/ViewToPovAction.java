@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
@@ -39,32 +41,30 @@ import ab.j3d.view.*;
  *
  * @author Rob Veneberg
  */
+@Slf4j
 public class ViewToPovAction
 extends AbstractAction
 {
 	/**
 	 * Resource bundle for this class.
 	 */
-	private final ResourceBundle _bundle;
+	private final ResourceBundle bundle;
 
 	/**
 	 * The {@link View3D} this action belongs to.
 	 */
-	private final View3D _view;
+	private final View3D view;
 
 	/**
 	 * Texture library used to resolve textures to files for POV-Ray.
 	 */
-	private TextureLibrary _textureLibrary;
+	private TextureLibrary textureLibrary;
 
 	/**
 	 * The {@link ImagePanel} used to draw the rendered POV-Ray image.
 	 */
-	private final ImagePanel _imagePanel;
+	private final ImagePanel imagePanel;
 
-	/**
-	 * SerialVersionUID.
-	 */
 	private static final long serialVersionUID = 3750555513179329632L;
 
 	/**
@@ -82,36 +82,36 @@ extends AbstractAction
 	 * @param constraints    Layout constraints for the image panel.
 	 * @param textureLibrary Texture library used to resolve textures to files.
 	 */
-	public ViewToPovAction( final Locale locale, final View3D view, final JPanel viewContainer, final Object constraints, final TextureLibrary textureLibrary )
+	public ViewToPovAction( Locale locale, View3D view, JPanel viewContainer, Object constraints, TextureLibrary textureLibrary )
 	{
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
-		_bundle = bundle;
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		this.bundle = bundle;
 
-		final String name = "pov";
+		String name = "pov";
 		putValue( ACTION_COMMAND_KEY, name );
 		putValue( NAME, bundle.getString( name ) );
 		putValue( SHORT_DESCRIPTION, bundle.getString( name + "Tip" ) );
 
-		final KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "Mnemonic" ) );
+		KeyStroke keyStroke = KeyStroke.getKeyStroke( bundle.getString( name + "Mnemonic" ) );
 		if ( keyStroke != null )
 		{
 			putValue( MNEMONIC_KEY, Integer.valueOf( keyStroke.getKeyCode() ) );
 		}
 
-		final URL iconUrl = ViewToPovAction.class.getResource( "/ab3d/povray-16x16.png" );
+		URL iconUrl = ViewToPovAction.class.getResource( "/ab3d/povray-16x16.png" );
 		if ( iconUrl != null )
 		{
 			putValue( SMALL_ICON, new ImageIcon( iconUrl ) );
 		}
 
-		final Component viewComponent = view.getComponent();
+		Component viewComponent = view.getComponent();
 
-		final ImagePanel imagePanel = new ImagePanel();
+		var imagePanel = new ImagePanel();
 		imagePanel.setVisible( false );
 		imagePanel.addMouseListener( new MouseAdapter()
 		{
 			@Override
-			public void mousePressed( final MouseEvent e )
+			public void mousePressed( MouseEvent e )
 			{
 				imagePanel.setVisible( false );
 				viewComponent.setVisible( true );
@@ -120,17 +120,17 @@ extends AbstractAction
 
 		viewContainer.add( imagePanel, constraints );
 
-		_view = view;
-		_textureLibrary = textureLibrary;
-		_imagePanel = imagePanel;
+		this.view = view;
+		this.textureLibrary = textureLibrary;
+		this.imagePanel = imagePanel;
 	}
 
 	/**
 	 * Create a thread for rendering the image.
 	 */
-	public void actionPerformed( final ActionEvent e )
+	public void actionPerformed( ActionEvent e )
 	{
-		final Thread thread = new Thread( new Runnable()
+		var thread = new Thread( new Runnable()
 		{
 			public void run()
 			{
@@ -148,13 +148,12 @@ extends AbstractAction
 	 */
 	private void render()
 	{
-		final ResourceBundle res = _bundle;
+		ResourceBundle res = bundle;
 
 		/*
 		 * Get view properties.
 		 */
-		final View3D view = _view;
-		final Component viewComponent = view.getComponent();
+		Component viewComponent = view.getComponent();
 		if ( viewComponent == null )
 		{
 			throw new IllegalStateException( "No view component!" );
@@ -163,9 +162,9 @@ extends AbstractAction
 		Window viewWindow = null;
 		for ( Component c = viewComponent; c != null; c = c.getParent() )
 		{
-			if ( c instanceof Window )
+			if ( c instanceof Window window )
 			{
-				viewWindow = (Window)c;
+				viewWindow = window;
 				break;
 			}
 		}
@@ -178,9 +177,9 @@ extends AbstractAction
 		int viewWidth = viewComponent.getWidth();
 		int viewHeight = viewComponent.getHeight();
 
-		if ( viewComponent instanceof Container )
+		if ( viewComponent instanceof Container container )
 		{
-			final Insets insets = ( (Container)viewComponent ).getInsets();
+			Insets insets = container.getInsets();
 			viewWidth -= insets.left + insets.right;
 			viewHeight -= insets.top + insets.bottom;
 		}
@@ -188,31 +187,31 @@ extends AbstractAction
 		/*
 		 * Show progress bar.
 		 */
-		final String progressTitle = res.getString( "progressTitle" );
-		final JProgressBar progressBar = new JProgressBar();
-		final JPanel progressContent = new JPanel( new BorderLayout() );
+		String progressTitle = res.getString( "progressTitle" );
+		var progressBar = new JProgressBar();
+		var progressContent = new JPanel( new BorderLayout() );
 		progressContent.setBorder( BorderFactory.createEmptyBorder( 16, 16, 16, 16 ) );
 		progressContent.add( new JLabel( res.getString( "progressMessage" ), JLabel.CENTER ), BorderLayout.CENTER );
 		progressContent.add( progressBar, BorderLayout.SOUTH );
 
-		final JDialog progressDialog = new JDialog( viewWindow, progressTitle );
+		var progressDialog = new JDialog( viewWindow, progressTitle );
 		progressDialog.setContentPane( progressContent );
 		progressDialog.setResizable( false );
 		progressDialog.pack();
 
-		final Toolkit toolkit = progressDialog.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = progressDialog.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
-		final int windowWidth = Math.min( screenBounds.width, progressDialog.getWidth() );
-		final int windowHeight = Math.min( screenBounds.height, progressDialog.getHeight() );
+		Toolkit toolkit = progressDialog.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = progressDialog.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		int windowWidth = Math.min( screenBounds.width, progressDialog.getWidth() );
+		int windowHeight = Math.min( screenBounds.height, progressDialog.getHeight() );
 		progressDialog.setBounds( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - windowWidth ) / 2, screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - windowHeight ) / 2, windowWidth, windowHeight );
 
 		progressDialog.setVisible( true );
 
 		if ( SwingUtilities.isEventDispatchThread() )
 		{
-			final RepaintManager repaintManager = RepaintManager.currentManager( progressDialog );
+			RepaintManager repaintManager = RepaintManager.currentManager( progressDialog );
 			repaintManager.addDirtyRegion( progressDialog, 0, 0, progressDialog.getWidth(), progressDialog.getHeight() );
 			repaintManager.paintDirtyRegions();
 		}
@@ -220,8 +219,8 @@ extends AbstractAction
 		/*
 		 * Perform conversion
 		 */
-		final StringWriter logBuffer = new StringWriter();
-		final PrintWriter logWriter = new PrintWriter( logBuffer );
+		var logBuffer = new StringWriter();
+		var logWriter = new PrintWriter( logBuffer );
 
 		BufferedImage image = null;
 		try
@@ -229,14 +228,14 @@ extends AbstractAction
 			/*
 			 * Convert view properties to camera properties.
 			 */
-			final Scene scene = view.getScene();
-			final double aspectRatio = (double)viewWidth / (double)viewHeight;
+			Scene scene = view.getScene();
+			double aspectRatio = (double)viewWidth / (double)viewHeight;
 
 			/*
 			 * Convert scene to POV-Ray.
 			 */
-			final AbToPovConverter converter = new AbToPovConverter();
-			final PovScene povScene = converter.convert( scene );
+			var converter = new AbToPovConverter();
+			PovScene povScene = converter.convert( scene );
 			povScene.add( new PovCamera( view.getLabel(), view.getView2Scene(), Math.toDegrees( view.getFieldOfView() ), aspectRatio ) );
 
 			/*
@@ -244,11 +243,11 @@ extends AbstractAction
 			 */
 			try
 			{
-				image = PovRenderer.render( povScene, null, null, viewWidth, viewHeight, progressBar.getModel(), logWriter, false, _textureLibrary );
+				image = PovRenderer.render( povScene, null, null, viewWidth, viewHeight, progressBar.getModel(), logWriter, false, textureLibrary );
 			}
 			catch ( IOException e )
 			{
-				System.err.println( e );
+				log.warn( "Failed to render POV-Ray image", e );
 			}
 		}
 		finally
@@ -281,21 +280,20 @@ extends AbstractAction
 		{
 			viewComponent.setVisible( false );
 
-			final ImagePanel imagePanel = _imagePanel;
 			imagePanel.setImage( image );
 			imagePanel.setVisible( true );
 		}
 		else
 		{
-			final String logText = logBuffer.toString();
+			String logText = logBuffer.toString();
 			int pos = logText.length();
 			for ( int i = 0; ( pos > 0 ) && ( i < 25 ); i++ )
 			{
 				pos = logText.lastIndexOf( (int)'\n', pos - 1 );
 			}
 
-			final String message = MessageFormat.format( res.getString( "errorMessage" ), ( ( pos < 0 ) ? logText : logText.substring( pos ) ) );
-			final String title = res.getString( "errorTitle" );
+			String message = MessageFormat.format( res.getString( "errorMessage" ), ( ( pos < 0 ) ? logText : logText.substring( pos ) ) );
+			String title = res.getString( "errorTitle" );
 			JOptionPane.showMessageDialog( viewWindow, message, title, JOptionPane.ERROR_MESSAGE );
 		}
 	}
@@ -309,14 +307,11 @@ extends AbstractAction
 		/**
 		 * Image displayed by this panel.
 		 */
-		private BufferedImage _image;
+		private @Nullable BufferedImage image;
 
-		/**
-		 * Construct border-less image panel without an image.
-		 */
 		ImagePanel()
 		{
-			_image = null;
+			image = null;
 		}
 
 		/**
@@ -324,39 +319,32 @@ extends AbstractAction
 		 *
 		 * @param image Image to display (<code>null</code> = none).
 		 */
-		public void setImage( final BufferedImage image )
+		public void setImage( BufferedImage image )
 		{
-			_image = image;
+			this.image = image;
 			invalidate();
 		}
 
 		@Override
 		public Dimension getPreferredSize()
 		{
-			final Dimension result;
-
-			if ( !isPreferredSizeSet() && ( _image != null ) )
+			if ( !isPreferredSizeSet() && ( image != null ) )
 			{
-				final Insets i = getInsets();
-				result = new Dimension( _image.getWidth( this ) + i.left + i.right, _image.getHeight( this ) + i.top + i.bottom );
+				Insets i = getInsets();
+				return new Dimension( image.getWidth( this ) + i.left + i.right, image.getHeight( this ) + i.top + i.bottom );
 			}
-			else
-			{
-				result = super.getPreferredSize();
-			}
-
-			return result;
+			return super.getPreferredSize();
 		}
 
 		@Override
-		protected void paintComponent( final Graphics g )
+		protected void paintComponent( Graphics g )
 		{
 			super.paintComponent( g );
 
-			if ( _image != null )
+			if ( image != null )
 			{
-				final Insets i = getInsets();
-				g.drawImage( _image, i.left, i.top, getWidth() - i.left - i.right, getHeight() - i.top - i.bottom, this );
+				Insets i = getInsets();
+				g.drawImage( image, i.left, i.top, getWidth() - i.left - i.right, getHeight() - i.top - i.bottom, this );
 			}
 		}
 	}

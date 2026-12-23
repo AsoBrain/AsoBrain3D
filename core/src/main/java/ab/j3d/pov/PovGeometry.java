@@ -20,6 +20,8 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.io.*;
 
 /**
@@ -39,7 +41,7 @@ public abstract class PovGeometry
 	 * The name of the geometry object. Has no use in the Pov language, is only
 	 * used to make the Pov source human-readable so objects can be identified.
 	 */
-	private String _name;
+	private String name;
 
 	/**
 	 * Flat to indicate that an object is hollow.
@@ -70,7 +72,9 @@ public abstract class PovGeometry
 	 * }
 	 * </pre>
 	 */
-	private boolean _hollow;
+	@Getter
+	@Setter
+	private boolean hollow;
 
 	/**
 	 * Flag to indicate that an object is inside-out.
@@ -89,7 +93,9 @@ public abstract class PovGeometry
 	 * <code>internal_highlights</code> keywords depend upon the inside/outside
 	 * status of an object.
 	 */
-	private boolean _inverse;
+	@Getter
+	@Setter
+	private boolean inverse;
 
 	/**
 	 * Flag to indicate that an object casts no shadow.
@@ -99,13 +105,15 @@ public abstract class PovGeometry
 	 * laser beams or other unreal effects. During test rendering it speeds
 	 * things up if no_shadow is applied.
 	 */
-	private boolean _noShadow;
+	@Getter
+	@Setter
+	private boolean noShadow;
 
 	/**
 	 * The texture applied to this geometry object (<code>null</code> if no
 	 * texture is applied).
 	 */
-	private PovTexture _texture;
+	private PovTexture texture;
 
 	/**
 	 * Transformation matrix applied to this geometry object. Set to
@@ -113,48 +121,42 @@ public abstract class PovGeometry
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovMatrix _transform;
+	private @Nullable PovMatrix transform;
 
 	/**
 	 * Rotation of the geometry (vector with decimal degrees for each axis).
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovVector _rotation;
+	private @Nullable PovVector rotation;
 
 	/**
 	 * Translation of the geometry.
 	 * <p>
 	 * NOTE: Either rotation/translation or transform should be used, not both.
 	 */
-	private PovVector _translation;
+	private @Nullable PovVector translation;
 
 	/**
 	 * Construct geometry object with the specified name and no texture.
 	 *
 	 * @param   name    Name of object.
 	 */
-	protected PovGeometry( final String name )
+	protected PovGeometry( String name )
 	{
 		this( name , null );
 	}
 
-	/**
-	 * Construct geometry object with the specified name and texture.
-	 *
-	 * @param   name        Name of object.
-	 * @param   texture     Optional texture to apply to object.
-	 */
-	protected PovGeometry( final String name , final PovTexture texture )
+	protected PovGeometry( String name , @Nullable PovTexture texture )
 	{
-		_name        = name;
-		_hollow      = false;
-		_inverse     = false;
-		_noShadow    = false;
-		_texture     = texture;
-		_transform   = null;
-		_rotation    = null;
-		_translation = null;
+		this.name        = name;
+		hollow      = false;
+		inverse     = false;
+		noShadow    = false;
+		this.texture     = texture;
+		transform   = null;
+		rotation    = null;
+		translation = null;
 	}
 
 	/**
@@ -166,7 +168,7 @@ public abstract class PovGeometry
 	 */
 	public final String getName()
 	{
-		return _name;
+		return name;
 	}
 
 	/**
@@ -175,107 +177,9 @@ public abstract class PovGeometry
 	 *
 	 * @param   name    Optional name of the object.
 	 */
-	public final void setName( final String name )
+	public final void setName( String name )
 	{
-		_name = name;
-	}
-
-	/**
-	 * Test if object is hollow. POV-Ray by default assumes that objects are
-	 * made of a solid material that completely fills the interior of an object.
-	 *
-	 * @return  <code>true</code> if this object is explicitly hollow;
-	 *          <code>false</code> otherwise (may be hollow due to hollow parent).
-	 */
-	public boolean isHollow()
-	{
-		return _hollow;
-	}
-
-	/**
-	 * Set object explicitly to hollow. POV-Ray by default assumes that objects
-	 * are made of a solid material that completely fills the interior of an
-	 * object. Hollow objects are very useful if you want atmospheric effects to
-	 * exist inside an object. It is even required for objects containing an
-	 * interior media.
-	 * <p>
-	 * In order to get a hollow CSG object you just have to make the top level
-	 * object hollow. All children will assume the same hollow state except
-	 * their state is explicitly set.
-	 *
-	 * @param   hollow      If <code>true</code>, the object is explicitly set
-	 *                      to hollow (may still be implicitly hollow due to
-	 *                      hollow parent).
-	 */
-	public void setHollow( final boolean hollow )
-	{
-		_hollow = hollow;
-	}
-
-	/**
-	 * Test if object is inside-out. The appearance of the object is not
-	 * changed, just the way that POV-Ray perceives it. If set to inverse, the
-	 * inside of the shape is flipped to become the outside and vice versa.
-	 *
-	 * @return  <code>true</code> if the object is inside-out;
-	 *          <code>false</code> if the object is outside-out.
-	 */
-	public boolean isInverse()
-	{
-		return _inverse;
-	}
-
-	/**
-	 * Set object to be inside-out. When using CSG it is often useful to invert
-	 * an object so that it'll be inside-out. The appearance of the object is
-	 * not changed, just the way that POV-Ray perceives it. If set to inverse,
-	 * the inside of the shape is flipped to become the outside and vice versa.
-	 * <p>
-	 * The inside/outside distinction is also important when attaching interior
-	 * to an object especially if media is also used. Atmospheric media and fog
-	 * also do not work as expected if your camera is inside an object. Using
-	 * inverse is useful to correct that problem.
-	 * <p>
-	 * Finally the <code>internal_reflections</code> and
-	 * <code>internal_highlights</code> keywords depend upon the inside/outside
-	 * status of an object.
-	 *
-	 * @param   inverse     If <code>true</code>, the object is inside-out.
-	 */
-	public void setInverse( final boolean inverse )
-	{
-		_inverse = inverse;
-	}
-
-	/**
-	 * Test if object casts no shadow. This is useful for special effects and for
-	 * creating the illusion that a light source actually is visible. It is
-	 * useful for creating things like laser beams or other unreal effects.
-	 * During test rendering it speeds things up if no_shadow is applied.
-	 * Flag to indicate that an object casts no shadow.
-	 * <pre>
-	 * This is useful for special effects and for creating the illusion that a
-	 * light source actually is visible. It is useful for creating things like
-	 * laser beams or other unreal effects. During test rendering it speeds
-	 * things up if no_shadow is applied.
-	 */
-	public boolean isNoShadow()
-	{
-		return _noShadow;
-	}
-
-	/**
-	 * Set object to cast no shadow. This is useful for special effects and for
-	 * creating the illusion that a light source actually is visible. It is
-	 * useful for creating things like laser beams or other unreal effects.
-	 * During test rendering it speeds things up if no_shadow is applied.
-	 *
-	 * @param   noShadow        If <code>true</code>, the object casts no
-	 *                          shadow.
-	 */
-	public void setNoShadow( final boolean noShadow )
-	{
-		_noShadow = noShadow;
+		this.name = name;
 	}
 
 	/**
@@ -284,9 +188,9 @@ public abstract class PovGeometry
 	 * @return  Texture that is applied to this geometry object;
 	 *          <code>null</code> if no texture is applied.
 	 */
-	public final PovTexture getTexture()
+	public final @Nullable PovTexture getTexture()
 	{
-		return _texture;
+		return texture;
 	}
 
 	/**
@@ -295,9 +199,9 @@ public abstract class PovGeometry
 	 * @param   texture     Texture to apply to this geometry object
 	 *                      (<code>null</code> to apply no texture).
 	 */
-	public final void setTexture( final PovTexture texture )
+	public final void setTexture( PovTexture texture )
 	{
-		_texture = texture;
+		this.texture = texture;
 	}
 
 	/**
@@ -319,9 +223,9 @@ public abstract class PovGeometry
 	 * @return  Transformation matrix;
 	 *          <code>null</code> if no transformation matrix is used.
 	 */
-	public final PovMatrix getTransform()
+	public final @Nullable PovMatrix getTransform()
 	{
-		return _transform;
+		return transform;
 	}
 
 	/**
@@ -332,9 +236,9 @@ public abstract class PovGeometry
 	 * @param   transform   Transformation matrix (<code>null</code> to
 	 *                      clear transformation matrix).
 	 */
-	public final void setTransform( final PovMatrix transform )
+	public final void setTransform( PovMatrix transform )
 	{
-		_transform = transform;
+		this.transform = transform;
 	}
 
 	/**
@@ -345,9 +249,9 @@ public abstract class PovGeometry
 	 * @return  Rotation (vector with decimal degrees for each axis);
 	 *          <code>null</code> if geometry is not rotated.
 	 */
-	public final PovVector getRotation()
+	public final @Nullable PovVector getRotation()
 	{
-		return _rotation;
+		return rotation;
 	}
 
 	/**
@@ -358,9 +262,9 @@ public abstract class PovGeometry
 	 * @param   rotation    Rotation (vector with decimal degrees for each axis;
 	 *                      <code>null</code> to clear rotation).
 	 */
-	public final void setRotation( final PovVector rotation )
+	public final void setRotation( PovVector rotation )
 	{
-		_rotation = rotation;
+		this.rotation = rotation;
 	}
 
 	/**
@@ -371,9 +275,9 @@ public abstract class PovGeometry
 	 * @return  Translation (vector);
 	 *          <code>null</code> if geometry is not translated.
 	 */
-	public final PovVector getTranslation()
+	public final @Nullable PovVector getTranslation()
 	{
-		return _translation;
+		return translation;
 	}
 
 	/**
@@ -384,9 +288,9 @@ public abstract class PovGeometry
 	 * @param   translation     Translation (vector; <code>null</code> to clear
 	 *                          translation).
 	 */
-	public final void setTranslation( final PovVector translation )
+	public final void setTranslation( PovVector translation )
 	{
-		_translation = translation;
+		this.translation = translation;
 	}
 
 	/**
@@ -396,24 +300,24 @@ public abstract class PovGeometry
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected final void writeShortTransformation( final PovWriter out )
+	protected final void writeShortTransformation( PovWriter out )
 		throws IOException
 	{
-		final PovMatrix transform = getTransform();
+		PovMatrix transform = getTransform();
 		if ( transform != null )
 		{
 			out.write( " matrix " );
 			transform.writeShort( out );
 		}
 
-		final PovVector rotation = getRotation();
+		PovVector rotation = getRotation();
 		if ( rotation != null )
 		{
 			out.write( "rotate " );
 			rotation.write( out );
 		}
 
-		final PovVector translation = getTranslation();
+		PovVector translation = getTranslation();
 		if ( translation != null )
 		{
 			out.write( "translate " );
@@ -446,7 +350,7 @@ public abstract class PovGeometry
 	 *
 	 * @throws  IOException when writing failed.
 	 */
-	protected final void writeModifiers( final PovWriter out )
+	protected final void writeModifiers( PovWriter out )
 		throws IOException
 	{
 		/* inverse/hollow/no_shadow */
@@ -466,20 +370,20 @@ public abstract class PovGeometry
 		}
 
 		/* texture/pigment/finish */
-		final PovTexture texture = getTexture();
+		PovTexture texture = getTexture();
 		if ( texture != null )
 		{
 			texture.write( out );
 		}
 
 		/* TRANSFORMATION */
-		final PovMatrix transform = getTransform();
+		PovMatrix transform = getTransform();
 		if ( transform != null )
 		{
 			transform.write( out );
 		}
 
-		final PovVector rotation = getRotation();
+		PovVector rotation = getRotation();
 		if ( rotation != null )
 		{
 			out.write( "rotate " );
@@ -487,7 +391,7 @@ public abstract class PovGeometry
 			out.newLine();
 		}
 
-		final PovVector translation = getTranslation();
+		PovVector translation = getTranslation();
 		if ( translation != null )
 		{
 			out.write( "translate " );
@@ -506,25 +410,18 @@ public abstract class PovGeometry
 	 *          0  if other object is equal;
 	 *          >1 if other object is smaller.
 	 */
-	public int compareTo( final PovGeometry other )
+	public int compareTo( PovGeometry other )
 	{
-		final int result;
-
-		final boolean thisIsCamera  = ( this  instanceof PovCamera );
-		final boolean otherIsCamera = ( other instanceof PovCamera );
+		boolean thisIsCamera  = ( this  instanceof PovCamera );
+		boolean otherIsCamera = ( other instanceof PovCamera );
 
 		if ( thisIsCamera != otherIsCamera )
 		{
-			result = thisIsCamera ? -1 : 1;
+			return thisIsCamera ? -1 : 1;
 		}
-		else
-		{
-			final String thisName = getName();
-			final String otherName = other.getName();
-			result = ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
-		}
-
-		return result;
+		String thisName = getName();
+		String otherName = other.getName();
+		return ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
 	}
 
 	/**

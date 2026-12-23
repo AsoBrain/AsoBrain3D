@@ -18,6 +18,7 @@
  */
 package ab.j3d.pov;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.net.*;
@@ -44,24 +45,24 @@ import ab.j3d.view.*;
 public class AbPovTestModel
 {
 	/**
-	 * The used scene.
+	 * Get a reference to the used scene.
+	 *
 	 */
-	private final Scene _scene = new Scene( Scene.MM );
+	@Getter
+	private final Scene scene = new Scene( Scene.MM );
 
 	/**
-	 * The used model.
+	 * Get a reference to the used model.
+	 *
 	 */
-	private final View3D _view;
+	@Getter
+	private final View3D view;
 
-	/**
-	 * Construct new {@link AbPovTestModel}.
-	 */
 	public AbPovTestModel()
 	{
 		/*
 		 * Fill scene with objects from the test model.
 		 */
-		final Scene scene = _scene;
 		scene.addContentNode( "redbox"           , Matrix3D.getTransform( 10.0,  0.0,  0.0, -200.0,   0.0, -250.0 ), getRedXRotatedBox3D() );
 		scene.addContentNode( "greenbox"         , Matrix3D.getTransform(  0.0, 10.0,  0.0,  -50.0,   0.0, -250.0 ), getGreenYRotatedBox3D() );
 		scene.addContentNode( "bluebox"          , Matrix3D.getTransform(  0.0,  0.0, 10.0,  200.0,   0.0, -250.0 ), getBlueZRotatedBox3D() );
@@ -77,32 +78,12 @@ public class AbPovTestModel
 		/*
 		 * Create view.
 		 */
-		final Vector3D viewFrom = new Vector3D( 0.0, -1000.0, 0.0 );
-		final Vector3D viewAt   = Vector3D.ZERO;
+		var viewFrom = new Vector3D( 0.0, -1000.0, 0.0 );
+		Vector3D viewAt   = Vector3D.ZERO;
 
-		final View3D view = new Java2dView( scene, null );
+		View3D view = new Java2dView( scene, null );
 		view.setCameraControl( new FromToCameraControl( view, viewFrom, viewAt ) );
-		_view = view;
-	}
-
-	/**
-	 * Get a reference to the used scene.
-	 *
-	 * @return The test scene.
-	 */
-	public Scene getScene()
-	{
-		return _scene;
-	}
-
-	/**
-	 * Get a reference to the used model.
-	 *
-	 * @return The test model.
-	 */
-	public View3D getView()
-	{
-		return _view;
+		this.view = view;
 	}
 
 	/**
@@ -115,21 +96,14 @@ public class AbPovTestModel
 	 */
 	public Box3D getRedXRotatedBox3D()
 	{
-		final Box3D result;
-
-		final ContentNode node = _scene.getContentNode( "redbox" );
+		ContentNode node = scene.getContentNode( "redbox" );
 		if ( node == null )
 		{
-			final Color4 color = Color4.RED;
-			final Appearance appearance  = createAppearanceWithColor( color );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			Color4 color = Color4.RED;
+			Appearance appearance  = createAppearanceWithColor( color );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
-		else
-		{
-			result = (Box3D)node.getNode3D();
-		}
-
-		return result;
+		return (Box3D)node.getNode3D();
 	}
 
 	/**
@@ -142,20 +116,13 @@ public class AbPovTestModel
 	 */
 	public Box3D getGreenYRotatedBox3D()
 	{
-		final Box3D result;
-
-		final ContentNode node = _scene.getContentNode( "greenbox" );
+		ContentNode node = scene.getContentNode( "greenbox" );
 		if ( node == null )
 		{
-			final Appearance appearance = createAppearanceWithColor( new Color4f( 0.0f, 1.0f, 0.0f, 0.2f ) );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			Appearance appearance = createAppearanceWithColor( new Color4f( 0.0f, 1.0f, 0.0f, 0.2f ) );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
-		else
-		{
-			result = (Box3D)node.getNode3D();
-		}
-
-		return result;
+		return (Box3D)node.getNode3D();
 	}
 
 	/**
@@ -168,20 +135,13 @@ public class AbPovTestModel
 	 */
 	public Box3D getBlueZRotatedBox3D()
 	{
-		final Box3D result;
-
-		final ContentNode node = _scene.getContentNode( "bluebox" );
+		ContentNode node = scene.getContentNode( "bluebox" );
 		if ( node == null )
 		{
-			final Appearance appearance  = createAppearanceWithColor( Color4.BLUE );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			Appearance appearance  = createAppearanceWithColor( Color4.BLUE );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
-		else
-		{
-			result = (Box3D)node.getNode3D();
-		}
-
-		return result;
+		return (Box3D)node.getNode3D();
 	}
 
 	/**
@@ -195,22 +155,15 @@ public class AbPovTestModel
 	 */
 	public Box3D getTexturedBox3D()
 	{
-		final Box3D result;
-
-		final ContentNode node = _scene.getContentNode( "texturedbox" );
+		ContentNode node = scene.getContentNode( "texturedbox" );
 		if ( node == null )
 		{
-			final Appearance mainAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MPXs.jpg", 0.2f, 0.2f );
-			final Appearance sideAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MFCs.jpg", 0.2f, 0.2f );
+			Appearance mainAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MPXs.jpg", 0.2f, 0.2f );
+			Appearance sideAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MFCs.jpg", 0.2f, 0.2f );
 
-			result = new Box3D( 200.0, 10.0, 200.0, new BoxUVMap( Scene.MM ), mainAppearance, mainAppearance, sideAppearance, sideAppearance, sideAppearance, sideAppearance );
+			return new Box3D( 200.0, 10.0, 200.0, new BoxUVMap( Scene.MM ), mainAppearance, mainAppearance, sideAppearance, sideAppearance, sideAppearance, sideAppearance );
 		}
-		else
-		{
-			result = (Box3D)node.getNode3D();
-		}
-
-		return result;
+		return (Box3D)node.getNode3D();
 	}
 
 	/**
@@ -223,20 +176,13 @@ public class AbPovTestModel
 	 */
 	public Sphere3D getSphere3D()
 	{
-		final Sphere3D result;
-
-		final ContentNode node = _scene.getContentNode( "sphere" );
+		ContentNode node = scene.getContentNode( "sphere" );
 		if ( node == null )
 		{
-			final Appearance appearance  = createAppearanceWithColor( Color4.CYAN );
-			result = new Sphere3D( 50.0, 20, 20, appearance );
+			Appearance appearance  = createAppearanceWithColor( Color4.CYAN );
+			return new Sphere3D( 50.0, 20, 20, appearance );
 		}
-		else
-		{
-			result = (Sphere3D)node.getNode3D();
-		}
-
-		return result;
+		return (Sphere3D)node.getNode3D();
 	}
 
 	/**
@@ -250,21 +196,14 @@ public class AbPovTestModel
 	 */
 	public Cylinder3D getCylinder3D()
 	{
-		final Cylinder3D cylinder;
-
-		final ContentNode node = _scene.getContentNode( "cylinder" );
+		ContentNode node = scene.getContentNode( "cylinder" );
 		if ( node == null )
 		{
-			final Appearance appearance = createAppearanceWithColor( Color4.MAGENTA );
-			final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
-			cylinder = new Cylinder3D( 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
+			Appearance appearance = createAppearanceWithColor( Color4.MAGENTA );
+			var uvMap = new BoxUVMap( Scene.MM );
+			return new Cylinder3D( 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
 		}
-		else
-		{
-			cylinder = (Cylinder3D)node.getNode3D();
-		}
-
-		return cylinder;
+		return (Cylinder3D)node.getNode3D();
 	}
 
 	/**
@@ -278,21 +217,14 @@ public class AbPovTestModel
 	 */
 	public Cone3D getCone3D()
 	{
-		final Cone3D result;
-
-		final ContentNode node = _scene.getContentNode( "cone" );
+		ContentNode node = scene.getContentNode( "cone" );
 		if ( node == null )
 		{
-			final Appearance appearance = createAppearanceWithColor( Color4.WHITE );
-			final BoxUVMap uvMap = new BoxUVMap( Scene.MM );
-			result = new Cone3D( 200.0, 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
+			Appearance appearance = createAppearanceWithColor( Color4.WHITE );
+			var uvMap = new BoxUVMap( Scene.MM );
+			return new Cone3D( 200.0, 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
 		}
-		else
-		{
-			result = (Cone3D)node.getNode3D();
-		}
-
-		return result;
+		return (Cone3D)node.getNode3D();
 	}
 
 	/**
@@ -305,44 +237,37 @@ public class AbPovTestModel
 	 */
 	public Object3D getColorCube()
 	{
-		final Object3D cube;
-
-		final ContentNode node = _scene.getContentNode( "colorcube" );
+		ContentNode node = scene.getContentNode( "colorcube" );
 		if ( node == null )
 		{
-			final Vector3D lfb = new Vector3D( -100.0, -100.0, -100.0 );
-			final Vector3D rfb = new Vector3D(  100.0, -100.0, -100.0 );
-			final Vector3D rbb = new Vector3D(  100.0,  100.0, -100.0 );
-			final Vector3D lbb = new Vector3D( -100.0,  100.0, -100.0 );
-			final Vector3D lft = new Vector3D( -100.0, -100.0,  100.0 );
-			final Vector3D rft = new Vector3D(  100.0, -100.0,  100.0 );
-			final Vector3D rbt = new Vector3D(  100.0,  100.0,  100.0 );
-			final Vector3D lbt = new Vector3D( -100.0,  100.0,  100.0 );
+			var lfb = new Vector3D( -100.0, -100.0, -100.0 );
+			var rfb = new Vector3D(  100.0, -100.0, -100.0 );
+			var rbb = new Vector3D(  100.0,  100.0, -100.0 );
+			var lbb = new Vector3D( -100.0,  100.0, -100.0 );
+			var lft = new Vector3D( -100.0, -100.0,  100.0 );
+			var rft = new Vector3D(  100.0, -100.0,  100.0 );
+			var rbt = new Vector3D(  100.0,  100.0,  100.0 );
+			var lbt = new Vector3D( -100.0,  100.0,  100.0 );
 
-			final Appearance topAppearance    = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_TOP.jpg", 0.0f, 0.0f );
-			final Appearance bottomAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BOTTOM.jpg", 0.0f, 0.0f );
-			final Appearance frontAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_FRONT.jpg", 0.0f, 0.0f );
-			final Appearance backAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BACK.jpg", 0.0f, 0.0f );
-			final Appearance leftAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_LEFT.jpg", 0.0f, 0.0f );
-			final Appearance rightAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_RIGHT.jpg", 0.0f, 0.0f );
+			Appearance topAppearance    = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_TOP.jpg", 0.0f, 0.0f );
+			Appearance bottomAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BOTTOM.jpg", 0.0f, 0.0f );
+			Appearance frontAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_FRONT.jpg", 0.0f, 0.0f );
+			Appearance backAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BACK.jpg", 0.0f, 0.0f );
+			Appearance leftAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_LEFT.jpg", 0.0f, 0.0f );
+			Appearance rightAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_RIGHT.jpg", 0.0f, 0.0f );
 
-			final float[] texturePoints = { 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f };
+			float[] texturePoints = { 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f };
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			builder.addFace( new Vector3D[] { lft, lbt, rbt, rft }, topAppearance   , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lfb, rfb, rbb }, bottomAppearance, texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lfb, lft, rft, rfb }, frontAppearance , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rbb, rbt, lbt, lbb }, backAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lbt, lft, lfb }, leftAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rfb, rft, rbt, rbb }, rightAppearance , texturePoints, null, false, false );
-			cube = builder.getObject3D();
+			return builder.getObject3D();
 		}
-		else
-		{
-			cube = (Object3D)node.getNode3D();
-		}
-
-		return cube;
+		return (Object3D)node.getNode3D();
 	}
 
 	/**
@@ -355,44 +280,37 @@ public class AbPovTestModel
 	 */
 	public Object3D getTexturedColorCube()
 	{
-		final Object3D result;
-
-		final ContentNode node = _scene.getContentNode( "texturedcolorcube" );
+		ContentNode node = scene.getContentNode( "texturedcolorcube" );
 		if ( node == null )
 		{
-			final Vector3D lfb = new Vector3D( -100.0, -100.0, -100.0 );
-			final Vector3D rfb = new Vector3D(  100.0, -100.0, -100.0 );
-			final Vector3D rbb = new Vector3D(  100.0,  100.0, -100.0 );
-			final Vector3D lbb = new Vector3D( -100.0,  100.0, -100.0 );
-			final Vector3D lft = new Vector3D( -100.0, -100.0,  100.0 );
-			final Vector3D rft = new Vector3D(  100.0, -100.0,  100.0 );
-			final Vector3D rbt = new Vector3D(  100.0,  100.0,  100.0 );
-			final Vector3D lbt = new Vector3D( -100.0,  100.0,  100.0 );
+			var lfb = new Vector3D( -100.0, -100.0, -100.0 );
+			var rfb = new Vector3D(  100.0, -100.0, -100.0 );
+			var rbb = new Vector3D(  100.0,  100.0, -100.0 );
+			var lbb = new Vector3D( -100.0,  100.0, -100.0 );
+			var lft = new Vector3D( -100.0, -100.0,  100.0 );
+			var rft = new Vector3D(  100.0, -100.0,  100.0 );
+			var rbt = new Vector3D(  100.0,  100.0,  100.0 );
+			var lbt = new Vector3D( -100.0,  100.0,  100.0 );
 
-			final BasicAppearance topAppearance    = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_TOP.jpg", 0.0f, 0.0f );    topAppearance   .setDiffuseColor( Color4.RED );
-			final BasicAppearance bottomAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BOTTOM.jpg", 0.0f, 0.0f ); bottomAppearance.setDiffuseColor( Color4.GREEN );
-			final BasicAppearance frontAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_FRONT.jpg", 0.0f, 0.0f );  frontAppearance .setDiffuseColor( Color4.BLUE );
-			final BasicAppearance backAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BACK.jpg", 0.0f, 0.0f );   backAppearance  .setDiffuseColor( Color4.YELLOW );
-			final BasicAppearance leftAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_LEFT.jpg", 0.0f, 0.0f );   leftAppearance  .setDiffuseColor( Color4.CYAN );
-			final BasicAppearance rightAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_RIGHT.jpg", 0.0f, 0.0f );  rightAppearance .setDiffuseColor( Color4.MAGENTA );
+			BasicAppearance topAppearance    = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_TOP.jpg", 0.0f, 0.0f );    topAppearance   .setDiffuseColor( Color4.RED );
+			BasicAppearance bottomAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BOTTOM.jpg", 0.0f, 0.0f ); bottomAppearance.setDiffuseColor( Color4.GREEN );
+			BasicAppearance frontAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_FRONT.jpg", 0.0f, 0.0f );  frontAppearance .setDiffuseColor( Color4.BLUE );
+			BasicAppearance backAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_BACK.jpg", 0.0f, 0.0f );   backAppearance  .setDiffuseColor( Color4.YELLOW );
+			BasicAppearance leftAppearance   = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_LEFT.jpg", 0.0f, 0.0f );   leftAppearance  .setDiffuseColor( Color4.CYAN );
+			BasicAppearance rightAppearance  = createAppearanceWithColorMap( "/ab/j3d/pov/textures/CUBE_RIGHT.jpg", 0.0f, 0.0f );  rightAppearance .setDiffuseColor( Color4.MAGENTA );
 
-			final float[] texturePoints = { 0.5f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.0f, 0.0f};
+			float[] texturePoints = { 0.5f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.0f, 0.0f};
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			builder.addFace( new Vector3D[] { lft, lbt, rbt, rft }, topAppearance   , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lfb, rfb, rbb }, bottomAppearance, texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lfb, lft, rft, rfb }, frontAppearance , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rbb, rbt, lbt, lbb }, backAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lbt, lft, lfb }, leftAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rfb, rft, rbt, rbb }, rightAppearance , texturePoints, null, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
-		else
-		{
-			result = (Object3D)node.getNode3D();
-		}
-
-		return result;
+		return (Object3D)node.getNode3D();
 	}
 
 	/**
@@ -404,26 +322,19 @@ public class AbPovTestModel
 	 */
 	public Object3D getExtrudedObject2DA()
 	{
-		final Object3D result;
-
-		final ContentNode node = _scene.getContentNode( "extrudedA" );
+		ContentNode node = scene.getContentNode( "extrudedA" );
 		if ( node == null )
 		{
-			final Appearance appearance  = createAppearanceWithColor( Color4.PINK );
-			final Shape    shape     = new Rectangle2D.Double( 0.0, 0.0, 100.0, 100.0 );
-			final Vector3D extrusion = new Vector3D( 0.0, 100.0, 100.0 );
-			final Matrix3D transform = Matrix3D.getTranslation( -400.0, 0.0, -250.0 );
+			Appearance appearance  = createAppearanceWithColor( Color4.PINK );
+			Shape    shape     = new Rectangle2D.Double( 0.0, 0.0, 100.0, 100.0 );
+			var extrusion = new Vector3D( 0.0, 100.0, 100.0 );
+			Matrix3D transform = Matrix3D.getTranslation( -400.0, 0.0, -250.0 );
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			ShapeTools.addExtrudedShape( builder, shape, 1.0, extrusion, transform, appearance, new BoxUVMap( Scene.MM, Matrix3D.IDENTITY ), false, true, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
-		else
-		{
-			result = (Object3D)node.getNode3D();
-		}
-
-		return result;
+		return (Object3D)node.getNode3D();
 	}
 
 	/**
@@ -435,27 +346,20 @@ public class AbPovTestModel
 	 */
 	public Object3D getExtrudedObject2DB()
 	{
-		final Object3D result;
-
-		final ContentNode node = _scene.getContentNode( "extrudedB" );
+		ContentNode node = scene.getContentNode( "extrudedB" );
 		if ( node == null )
 		{
-			final Appearance appearance = BasicAppearances.ORANGE;
-			final BoxUVMap uvMap = new BoxUVMap( Scene.MM, Matrix3D.IDENTITY );
-			final Shape shape = new Rectangle2D.Double( 0.0, 0.0, 100.0, 100.0 );
-			final Vector3D extrusion = new Vector3D( 0.0, 0.0, -50.0 );
-			final Matrix3D transform = Matrix3D.getTranslation( -400.0, 0.0, -250.0 );
+			Appearance appearance = BasicAppearances.ORANGE;
+			var uvMap = new BoxUVMap( Scene.MM, Matrix3D.IDENTITY );
+			Shape shape = new Rectangle2D.Double( 0.0, 0.0, 100.0, 100.0 );
+			var extrusion = new Vector3D( 0.0, 0.0, -50.0 );
+			Matrix3D transform = Matrix3D.getTranslation( -400.0, 0.0, -250.0 );
 
-			final Object3DBuilder builder = new Object3DBuilder();
+			var builder = new Object3DBuilder();
 			builder.addExtrudedShape( ShapeTools.createTessellator( shape, 1.0 ), extrusion, true, transform, true, appearance, uvMap, false, false, null, null, false, true, appearance, uvMap, false, true, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
-		else
-		{
-			result = (Object3D)node.getNode3D();
-		}
-
-		return result;
+		return (Object3D)node.getNode3D();
 	}
 
 	/**
@@ -468,13 +372,13 @@ public class AbPovTestModel
 	 */
 	public Light3D getLight3D()
 	{
-		final Light3D result;
+		Light3D result;
 
-		final ContentNode node = _scene.getContentNode( "light" );
+		ContentNode node = scene.getContentNode( "light" );
 		if ( node == null )
 		{
 			result = new Light3D();
-			final float fallOffDistance = 100.0f;
+			float fallOffDistance = 100.0f;
 			result.setAttenuation( 0.0f, 0.0f, 1.0f / ( fallOffDistance * fallOffDistance ) );
 		}
 		else
@@ -492,9 +396,9 @@ public class AbPovTestModel
 	 *
 	 * @return  {@link BasicAppearance}.
 	 */
-	private static BasicAppearance createAppearanceWithColor( final Color4 color )
+	private static BasicAppearance createAppearanceWithColor( Color4 color )
 	{
-		final BasicAppearance result = new BasicAppearance();
+		var result = new BasicAppearance();
 		result.setAmbientColor( color );
 		result.setDiffuseColor( color );
 		result.setSpecularColor( Color4.WHITE );
@@ -502,18 +406,9 @@ public class AbPovTestModel
 		return result;
 	}
 
-	/**
-	 * Create appearance with color map.
-	 *
-	 * @param   colorMap        Color map.
-	 * @param   physicalWidth   Physical width of color map.
-	 * @param   physicalHeight  Physical height of color map.
-	 *
-	 * @return  {@link BasicAppearance}.
-	 */
-	private static BasicAppearance createAppearanceWithColorMap( final String colorMap, final float physicalWidth, final float physicalHeight )
+	private static BasicAppearance createAppearanceWithColorMap( String colorMap, float physicalWidth, float physicalHeight )
 	{
-		final BasicAppearance result = new BasicAppearance();
+		var result = new BasicAppearance();
 		result.setAmbientColor( Color4.WHITE );
 		result.setDiffuseColor( Color4.WHITE );
 		result.setSpecularColor( Color4.WHITE );

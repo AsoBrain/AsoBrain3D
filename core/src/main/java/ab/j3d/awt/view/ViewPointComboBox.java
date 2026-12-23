@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -28,7 +29,7 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.view.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This action switches the projection policy of a {@link View3D}.
@@ -136,12 +137,12 @@ extends JComboBox
 	/**
 	 * The {@link View3D} this action belongs to.
 	 */
-	protected final View3D _view;
+	protected final View3D view;
 
 	/**
 	 * Currently selected view point.
 	 */
-	private ViewPoint _selectedViewPoint;
+	private @Nullable ViewPoint selectedViewPoint;
 
 	/**
 	 * Construct combo box.
@@ -150,7 +151,7 @@ extends JComboBox
 	 * @param view             The view this action belongs to.
 	 * @param defaultViewPoint Default view point.
 	 */
-	public ViewPointComboBox( final Locale locale, final View3D view, final ViewPoint defaultViewPoint )
+	public ViewPointComboBox( Locale locale, View3D view, ViewPoint defaultViewPoint )
 	{
 		this( locale, view, ( view.getProjectionPolicy() == ProjectionPolicy.PERSPECTIVE ) ? STANDARD_PERSPECTIVE_VIEW_POINTS : STANDARD_PARALLEL_VIEW_POINTS, defaultViewPoint );
 	}
@@ -163,7 +164,7 @@ extends JComboBox
 	 * @param viewPoints       View points to choose from.
 	 * @param defaultViewPoint Default view point.
 	 */
-	public ViewPointComboBox( final Locale locale, final View3D view, final List<ViewPoint> viewPoints, final ViewPoint defaultViewPoint )
+	public ViewPointComboBox( Locale locale, View3D view, List<ViewPoint> viewPoints, ViewPoint defaultViewPoint )
 	{
 		super( viewPoints.toArray() );
 
@@ -173,13 +174,13 @@ extends JComboBox
 		}
 
 		_locale = locale;
-		_view = view;
-		_selectedViewPoint = null;
+		this.view = view;
+		selectedViewPoint = null;
 
-		final ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
+		ResourceBundle bundle = ResourceBundle.getBundle( BUNDLE_NAME, locale );
 
-		final Map<ViewPoint, String> labels = new HashMap<ViewPoint, String>();
-		for ( final ViewPoint viewPoint : viewPoints )
+		Map<ViewPoint, String> labels = new HashMap<>();
+		for ( ViewPoint viewPoint : viewPoints )
 		{
 			String label = viewPoint.getName();
 			try
@@ -199,11 +200,11 @@ extends JComboBox
 		setRequestFocusEnabled( false );
 		setMaximumSize( getPreferredSize() );
 
-		final ListCellRenderer originalRenderer = getRenderer();
+		ListCellRenderer originalRenderer = getRenderer();
 		setRenderer( new ListCellRenderer()
 		{
 			@Override
-			public Component getListCellRendererComponent( final JList list, final Object value, final int index, final boolean isSelected, final boolean cellHasFocus )
+			public Component getListCellRendererComponent( JList list, Object value, int index, boolean isSelected, boolean cellHasFocus )
 			{
 				return originalRenderer.getListCellRendererComponent( list, labels.get( value ), index, isSelected, cellHasFocus );
 			}
@@ -212,11 +213,11 @@ extends JComboBox
 		addItemListener( new ItemListener()
 		{
 			@Override
-			public void itemStateChanged( final ItemEvent e )
+			public void itemStateChanged( ItemEvent e )
 			{
 				if ( e.getStateChange() == ItemEvent.SELECTED )
 				{
-					final ViewPoint viewPoint = (ViewPoint)e.getItem();
+					ViewPoint viewPoint = (ViewPoint)e.getItem();
 					setViewPoint( viewPoint );
 				}
 			}
@@ -230,25 +231,19 @@ extends JComboBox
 	 */
 	public ViewPoint getViewPoint()
 	{
-		return _selectedViewPoint;
+		return selectedViewPoint;
 	}
 
-	/**
-	 * Set view point.
-	 *
-	 * @param viewPoint View point to set.
-	 */
-	public void setViewPoint( final ViewPoint viewPoint )
+	public void setViewPoint( ViewPoint viewPoint )
 	{
-		final ViewPoint oldViewPoint = getViewPoint();
+		ViewPoint oldViewPoint = getViewPoint();
 		if ( viewPoint != oldViewPoint )
 		{
-			_selectedViewPoint = viewPoint;
+			selectedViewPoint = viewPoint;
 			setSelectedItem( viewPoint );
 
-			final View3D view = _view;
-			final Matrix3D oldScene2View = view.getScene2View();
-			final Matrix3D newOrientation = viewPoint.getScene2view();
+			Matrix3D oldScene2View = view.getScene2View();
+			Matrix3D newOrientation = viewPoint.getScene2view();
 
 			if ( !GeometryTools.almostEqual( oldScene2View.xz, newOrientation.xz ) ||
 			     !GeometryTools.almostEqual( oldScene2View.yz, newOrientation.yz ) ||
@@ -265,7 +260,7 @@ extends JComboBox
 
 				if ( view.getComponent().isVisible() )
 				{
-					final CameraControl cameraControl = view.getCameraControl();
+					CameraControl cameraControl = view.getCameraControl();
 					if ( cameraControl != null )
 					{
 						cameraControl.zoomToFit();
@@ -284,22 +279,20 @@ extends JComboBox
 	 */
 	public static class ViewPoint
 	{
-		/**
-		 * Name of view point.
-		 */
-		@NotNull
-		final String _name;
+		@Getter
+		final String name;
 
 		/**
 		 * Transform for view point.
 		 */
-		@NotNull
-		final Matrix3D _scene2view;
+		@Getter
+		final Matrix3D scene2view;
 
 		/**
 		 * View point is for perspective projection.
 		 */
-		final boolean _perspective;
+		@Getter
+		final boolean perspective;
 
 		/**
 		 * Create view point.
@@ -308,56 +301,22 @@ extends JComboBox
 		 * @param scene2view  Transform for view point.
 		 * @param perspective View point is for perspective projection.
 		 */
-		public ViewPoint( @NotNull final String name, @NotNull final Matrix3D scene2view, final boolean perspective )
+		public ViewPoint( String name, Matrix3D scene2view, boolean perspective )
 		{
 			if ( !scene2view.isRighthanded() || !Vector3D.ZERO.equals( scene2view.getTranslation() ) )
 			{
 				throw new IllegalArgumentException( "Invalid transform: " + scene2view.toFriendlyString() );
 			}
 
-			_name = name;
-			_scene2view = scene2view;
-			_perspective = perspective;
+			this.name = name;
+			this.scene2view = scene2view;
+			this.perspective = perspective;
 		}
 
-		/**
-		 * Get name of view point.
-		 *
-		 * @return Name of view point.
-		 */
-		@NotNull
-		public String getName()
-		{
-			return _name;
-		}
-
-		/**
-		 * Get transform for view point.
-		 *
-		 * @return Transform for view point.
-		 */
-		@NotNull
-		public Matrix3D getScene2view()
-		{
-			return _scene2view;
-		}
-
-		/**
-		 * Get whether the view point is for perspective projection.
-		 *
-		 * @return {@code false} if view point is for perspective projection;
-		 * {@code false} if view point is for parallel projection.
-		 */
-		public boolean isPerspective()
-		{
-			return _perspective;
-		}
-
-		@NotNull
 		@Override
 		public String toString()
 		{
-			return _name;
+			return name;
 		}
 	}
 }

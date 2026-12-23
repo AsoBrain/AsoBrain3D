@@ -40,7 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 class HalfEdge
 {
@@ -57,29 +57,26 @@ class HalfEdge
 	/**
 	 * next edge CCW around origin
 	 */
-	public HalfEdge ccwAroundOrigin;
+	public @Nullable HalfEdge ccwAroundOrigin;
 
 	/**
 	 * next edge CCW around left face
 	 */
-	public HalfEdge ccwAroundLeftFace;
+	public @Nullable HalfEdge ccwAroundLeftFace;
 
 	/**
 	 * Origin vertex (Overtex too long)
 	 */
-	public Vertex origin;
+	public @Nullable Vertex origin;
 
-	/**
-	 * left face
-	 */
-	public Face leftFace;
+	public @Nullable Face leftFace;
 
 	/* Internal data (keep hidden) */
 
 	/**
 	 * a region with this upper edge (sweep.c)
 	 */
-	public Region activeRegion;
+	public @Nullable Region activeRegion;
 
 	/**
 	 * change in winding number when crossing
@@ -88,7 +85,7 @@ class HalfEdge
 
 	public boolean first;
 
-	HalfEdge( final boolean first )
+	HalfEdge( boolean first )
 	{
 		this.first = first;
 	}
@@ -108,11 +105,10 @@ class HalfEdge
 	 * {@link HalfEdge} == this.{@link #eOrg.Lnext.  The new vertex is eOrg.Sym.Org == eNew.Org.
 	 * eOrg and eNew will have the same left face.
 	 */
-	@NotNull
 	HalfEdge split()
 	{
-		final HalfEdge tempHalfEdge = makeEdge( this );
-		final HalfEdge eNewSym = tempHalfEdge.symmetric;
+		HalfEdge tempHalfEdge = makeEdge( this );
+		HalfEdge eNewSym = tempHalfEdge.symmetric;
 
 		/* Connect the new edge appropriately */
 		spliceEdge( tempHalfEdge, ccwAroundLeftFace );
@@ -123,7 +119,7 @@ class HalfEdge
 		tempHalfEdge.leftFace = leftFace;
 		eNewSym.leftFace = leftFace;
 
-		final HalfEdge result = tempHalfEdge.symmetric;
+		HalfEdge result = tempHalfEdge.symmetric;
 
 		/* Disconnect eOrg from eOrg.Sym.Org and connect it to eNew.Org */
 		spliceEdge( symmetric, symmetric.symmetric.ccwAroundLeftFace );
@@ -144,12 +140,11 @@ class HalfEdge
 	 * No vertex or face structures are allocated, but these must be assigned
 	 * before the current edge operation is completed.
 	 */
-	@NotNull
 	static HalfEdge makeEdge( HalfEdge eNext )
 	{
-		final HalfEdge e;
-		final HalfEdge eSym;
-		final HalfEdge ePrev;
+		HalfEdge e;
+		HalfEdge eSym;
+		HalfEdge ePrev;
 
 		e = new HalfEdge( true );
 		eSym = new HalfEdge( false );
@@ -198,7 +193,7 @@ class HalfEdge
 	 */
 	void delete()
 	{
-		final HalfEdge eDelSym = symmetric;
+		HalfEdge eDelSym = symmetric;
 		boolean joiningLoops = false;
 
 		/* First step: disconnect the origin vertex eDel.Org.  We make all
@@ -224,7 +219,6 @@ class HalfEdge
 			spliceEdge( this, symmetric.ccwAroundLeftFace );
 			if ( !joiningLoops )
 			{
-
 				/* We are splitting one loop into two -- create a new loop for eDel. */
 				makeFace( this, leftFace );
 			}
@@ -250,9 +244,9 @@ class HalfEdge
 		 * Any isolated vertices or faces have already been freed, so we can now
 		 * remove this edge from the circular double-linked list
 		 */
-		final HalfEdge firstEdge = first ? this : symmetric;
-		final HalfEdge eNext = firstEdge.next;
-		final HalfEdge ePrev = firstEdge.symmetric.next;
+		HalfEdge firstEdge = first ? this : symmetric;
+		HalfEdge eNext = firstEdge.next;
+		HalfEdge ePrev = firstEdge.symmetric.next;
 		eNext.symmetric.next = ePrev;
 		ePrev.symmetric.next = eNext;
 	}
@@ -264,11 +258,11 @@ class HalfEdge
 	 * that algorithms which walk the face list will not see the newly created
 	 * faces.
 	 */
-	static void makeFace( final HalfEdge eOrig, final Face fNext )
+	static void makeFace( HalfEdge eOrig, Face fNext )
 	{
-		final Face result = new Face();
+		var result = new Face();
 		HalfEdge e;
-		final Face fPrev;
+		Face fPrev;
 
 		/* insert in circular doubly-linked list before fNext */
 		fPrev = fNext.prev;
@@ -306,10 +300,10 @@ class HalfEdge
 	 * @param   a   First edge.
 	 * @param   b   Second edge.
 	 */
-	static void spliceEdge( final HalfEdge a, final HalfEdge b )
+	static void spliceEdge( HalfEdge a, HalfEdge b )
 	{
-		final HalfEdge aOnext = a.ccwAroundOrigin;
-		final HalfEdge bOnext = b.ccwAroundOrigin;
+		HalfEdge aOnext = a.ccwAroundOrigin;
+		HalfEdge bOnext = b.ccwAroundOrigin;
 
 		aOnext.symmetric.ccwAroundLeftFace = b;
 		bOnext.symmetric.ccwAroundLeftFace = a;
@@ -328,12 +322,11 @@ class HalfEdge
 	 * If (eOrg.Lnext == eDst), the old face is reduced to a single edge.
 	 * If (eOrg.Lnext.Lnext == eDst), the old face is reduced to two edges.
 	 */
-	@NotNull
-	static HalfEdge connectEdges( final HalfEdge eOrg, final HalfEdge eDst )
+	static HalfEdge connectEdges( HalfEdge eOrg, HalfEdge eDst )
 	{
-		final HalfEdge eNewSym;
+		HalfEdge eNewSym;
 		boolean joiningLoops = false;
-		final HalfEdge result = makeEdge( eOrg );
+		HalfEdge result = makeEdge( eOrg );
 
 		eNewSym = result.symmetric;
 
@@ -358,7 +351,6 @@ class HalfEdge
 
 		if ( !joiningLoops )
 		{
-
 			/* We split one loop into two -- the new loop is eNew.Lface */
 			makeFace( result, eOrg.leftFace );
 		}

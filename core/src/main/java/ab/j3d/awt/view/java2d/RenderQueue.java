@@ -20,6 +20,7 @@
  */
 package ab.j3d.awt.view.java2d;
 
+import lombok.extern.slf4j.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -53,6 +54,7 @@ import ab.j3d.view.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
+@Slf4j
 public class RenderQueue
 {
 	/**
@@ -87,22 +89,19 @@ public class RenderQueue
 	 * List of queued polygons. If sorted, they shall be sorted in rear-to-front
 	 * ordering.
 	 */
-	final List<RenderedPolygon> _queue;
+	final List<RenderedPolygon> queue;
 
 	/**
 	 * List of {@link List} instances containing freed objects. The index in the
 	 * list is the number of vertices in the freed polygon Index minus 1.
 	 * Elements are created on-demand (inialized to <code>null</code>).
 	 */
-	final List<List<RenderedPolygon>> _freeLists;
+	final List<List<RenderedPolygon>> freeLists;
 
-	/**
-	 * Construct new render queue.
-	 */
 	public RenderQueue()
 	{
-		_queue = new ArrayList<RenderedPolygon>( 64 );
-		_freeLists = new ArrayList<List<RenderedPolygon>>( 4 );
+		queue = new ArrayList<>( 64 );
+		freeLists = new ArrayList<>( 4 );
 	}
 
 	/**
@@ -110,8 +109,6 @@ public class RenderQueue
 	 */
 	public void clearQueue()
 	{
-		final List<RenderedPolygon> queue = _queue;
-
 		for ( int i = queue.size() ; --i >= 0 ; )
 		{
 			releasePolygon( queue.get( i ) );
@@ -128,23 +125,23 @@ public class RenderQueue
 	 * @param   object2view         Transformation from object to view space.
 	 * @param   object              Object to add to queue.
 	 */
-	public void enqueueObject( final Projector projector, final boolean backfaceCulling, final Matrix3D object2view, final Object3D object )
+	public void enqueueObject( Projector projector, boolean backfaceCulling, Matrix3D object2view, Object3D object )
 	{
-		final int imageWidth  = projector.getImageWidth();
-		final int imageHeight = projector.getImageHeight();
+		int imageWidth  = projector.getImageWidth();
+		int imageHeight = projector.getImageHeight();
 
-		for ( final FaceGroup faceGroup : object.getFaceGroups() )
+		for ( FaceGroup faceGroup : object.getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Tessellation tessellation = face.getTessellation();
+				Tessellation tessellation = face.getTessellation();
 
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
-					final int[] triangles = primitive.getTriangles();
+					int[] triangles = primitive.getTriangles();
 					for ( int i = 0; i < triangles.length; i += 3 )
 					{
-						final RenderedPolygon polygon = allocatePolygon( 3 );
+						RenderedPolygon polygon = allocatePolygon( 3 );
 						polygon.initialize( object2view, projector, object, faceGroup, face, new int[] { triangles[ i ], triangles[ i + 1], triangles[ i + 2 ] } );
 
 						if ( polygon.inViewVolume( imageWidth, imageHeight ) && // View volume culling
@@ -167,32 +164,32 @@ public class RenderQueue
 	 *
 	 * @param   polygon     Polygon to enqueue.
 	 */
-	public void enqueuePolygon( final RenderedPolygon polygon )
+	public void enqueuePolygon( RenderedPolygon polygon )
 	{
 		boolean stop = false;
 
-		if ( _queue.isEmpty() )
+		if ( queue.isEmpty() )
 		{
-			_queue.add( polygon );
+			queue.add( polygon );
 			stop = true;
 		}
 
-		final double z = polygon._minViewZ;
-		for ( int pointer = 0 ; pointer < _queue.size() && !stop ; pointer++ )
+		double z = polygon.minViewZ;
+		for ( int pointer = 0 ; pointer < queue.size() && !stop ; pointer++ )
 		{
-			final RenderedPolygon other = _queue.get( pointer );
-			final double otherZ = other._minViewZ;
+			RenderedPolygon other = queue.get( pointer );
+			double otherZ = other.minViewZ;
 
 			if ( otherZ > z )
 			{
-				_queue.add( pointer, polygon );
+				queue.add( pointer, polygon );
 				stop = true;
 			}
 		}
 
 		if ( !stop )
 		{
-			_queue.add( _queue.size(), polygon);
+			queue.add( queue.size(), polygon);
 		}
 	}
 
@@ -205,11 +202,11 @@ public class RenderQueue
 	 *
 	 * @return  Sorted version of the {@link List}.
 	 */
-	public static List<RenderedPolygon> sortPolygonList( final List<RenderedPolygon> tempQueue )
+	public static List<RenderedPolygon> sortPolygonList( List<RenderedPolygon> tempQueue )
 	{
-		final List<RenderedPolygon> result = new ArrayList<RenderedPolygon>( tempQueue.size() );
+		List<RenderedPolygon> result = new ArrayList<>( tempQueue.size() );
 
-		for ( final RenderedPolygon polygon : tempQueue )
+		for ( RenderedPolygon polygon : tempQueue )
 		{
 			boolean stop = false;
 
@@ -219,11 +216,11 @@ public class RenderQueue
 				stop = true;
 			}
 
-			final double z = polygon._minViewZ;
+			double z = polygon.minViewZ;
 			for ( int pointer = 0 ; pointer < result.size() && !stop ; pointer++ )
 			{
-				final RenderedPolygon other = result.get( pointer );
-				final double otherZ = other._minViewZ;
+				RenderedPolygon other = result.get( pointer );
+				double otherZ = other.minViewZ;
 
 				if ( otherZ > z )
 				{
@@ -248,7 +245,7 @@ public class RenderQueue
 	 */
 	public RenderedPolygon[] getUnsortedQueue()
 	{
-		return _queue.toArray( new RenderedPolygon[ _queue.size() ] );
+		return queue.toArray( new RenderedPolygon[ queue.size() ] );
 	}
 
 	/**
@@ -258,7 +255,7 @@ public class RenderQueue
 	 */
 	public RenderedPolygon[] getQueuedPolygons()
 	{
-		List<RenderedPolygon> queue = _queue;
+		List<RenderedPolygon> queue = this.queue;
 
 //		System.out.print( "Temp queue order: " );
 //		for( int i = 0 ; i < queue.size() ; i++ )
@@ -296,23 +293,23 @@ public class RenderQueue
 	 *
 	 * @see     #order
 	 */
-	public List<RenderedPolygon> sortQueue( final List<RenderedPolygon> queue )
+	public List<RenderedPolygon> sortQueue( List<RenderedPolygon> queue )
 	{
-		final List<RenderedPolygon> result = new ArrayList<RenderedPolygon>( queue.size() + ( queue.size() / 3 ) );
-		final ArrayList<RenderedPolygon> tempQueue = new ArrayList<RenderedPolygon>( queue );
+		List<RenderedPolygon> result = new ArrayList<>( queue.size() + ( queue.size() / 3 ) );
+		var tempQueue = new ArrayList<RenderedPolygon>( queue );
 
 		int i = 0;
 		while ( i < tempQueue.size() )
 		{
 			for ( i = 0 ; i < tempQueue.size() ; i++ )
 			{
-				final RenderedPolygon p = tempQueue.get( i );
+				RenderedPolygon p = tempQueue.get( i );
 				if ( p != null )
 				{
 //					out.writeln( "Ordering polygon " + p._name );
 //					out.writeln( "{" );
 //					out.indentIn();
-					order( p, tempQueue, result, new ArrayList<RenderedPolygon>( 5 ) );
+					order( p, tempQueue, result, new ArrayList<>( 5 ) );
 //					out.indentOut();
 //					out.writeln( "}" );
 					break;
@@ -359,10 +356,10 @@ public class RenderQueue
 	 *                          method because another polygon lay behind them.
 	 *                          Used for cycle detection.
 	 */
-	private void order( final RenderedPolygon poly, final List<RenderedPolygon> tempQueue, final List<RenderedPolygon> finalQueue, final List<RenderedPolygon> polygonStack )
+	private void order( RenderedPolygon poly, List<RenderedPolygon> tempQueue, List<RenderedPolygon> finalQueue, List<RenderedPolygon> polygonStack )
 	{
 		RenderedPolygon polygon = poly;
-		final int queueIndex = tempQueue.indexOf( polygon );
+		int queueIndex = tempQueue.indexOf( polygon );
 
 		/**
 		 * Walk through the temporary queue to test this polygon with all others
@@ -375,10 +372,10 @@ public class RenderQueue
 			 * is only null the polygon at that location has already been sorted
 			 * into the final queue.
 			 */
-			final Object object = tempQueue.get( i );
+			Object object = tempQueue.get( i );
 			if ( ( object != null ) && ( object != polygon ) )
 			{
-				final RenderedPolygon other = (RenderedPolygon)object;
+				RenderedPolygon other = (RenderedPolygon)object;
 
 //				out.write( "Comparing with polygon " + other._name + " --- " );
 				/**
@@ -386,11 +383,11 @@ public class RenderQueue
 				 * direction or y direction. If there is no overlap, there is no
 				 * need for any sorting and the next polygon can be tested.
 				 */
-				if ( other._minViewZ < polygon._maxViewZ )
+				if ( other.minViewZ < polygon.maxViewZ )
 				{
-					if ( other._minImageX < polygon._maxImageX && other._maxImageX > polygon._minImageX )
+					if ( other.minImageX < polygon.maxImageX && other.maxImageX > polygon.minImageX )
 					{
-						if ( other._minImageY < polygon._maxImageY && other._maxImageY > polygon._minImageY )
+						if ( other.minImageY < polygon.maxImageY && other.maxImageY > polygon.minImageY )
 						{
 							/**
 							 * If there is an overlap, the two polygons are
@@ -422,7 +419,6 @@ public class RenderQueue
 									relation = INTERSECTING;
 								}
 							}
-
 
 							if ( relation == IN_FRONT )
 							{
@@ -457,10 +453,10 @@ public class RenderQueue
 							 */
 							if ( relation == INTERSECTING )
 							{
-								final RenderedPolygon[] clipped = clip( polygon, other );
-								final RenderedPolygon clip;
+								RenderedPolygon[] clipped = clip( polygon, other );
+								RenderedPolygon clip;
 
-								if ( clipped[ 0 ]._minViewZ == polygon._minViewZ )
+								if ( clipped[ 0 ].minViewZ == polygon.minViewZ )
 								{
 									polygon = clipped[ 0 ];
 									clip = clipped[ 1 ];
@@ -471,14 +467,14 @@ public class RenderQueue
 									clip = clipped[ 0 ];
 								}
 
-								final double z = clip._minViewZ;
+								double z = clip.minViewZ;
 								boolean stop = false;
 								for ( int pointer = 0; pointer < tempQueue.size() && !stop ; pointer++ )
 								{
 									if ( tempQueue.get( pointer ) != null )
 									{
-										final RenderedPolygon rp = tempQueue.get( pointer );
-										if ( rp._minViewZ > z )
+										RenderedPolygon rp = tempQueue.get( pointer );
+										if ( rp.minViewZ > z )
 										{
 											tempQueue.add( pointer, clip );
 											stop = true;
@@ -497,7 +493,6 @@ public class RenderQueue
 							{
 //								out.writeln( "this polygon is behind or parallel to the other, continuing sorting" );
 							}
-
 						}
 						else
 						{
@@ -514,7 +509,6 @@ public class RenderQueue
 //					out.writeln( "no overlap in z. ( Polygon minZ " + polygon._minZ + ", maxZ " + polygon._maxZ+ " ) ( Other minZ " + other._minZ+ ", maxZ " + other._maxZ+ " )" );
 				}
 			}
-
 		}
 		/**
 		 * Finally, after the polygon has been tested against all other polygons
@@ -548,25 +542,25 @@ public class RenderQueue
 	 * @see     #INTERSECTING
 	 * @see     #COPLANAR
 	 */
-	public static int compare( final RenderedPolygon polygon, final RenderedPolygon other )
+	public static int compare( RenderedPolygon polygon, RenderedPolygon other )
 	{
 		boolean  behind      = false;
 		boolean  inFront     = false;
 
-		final int      vertexCount = polygon._vertexCount;
-		final double[] xCoords     = polygon._viewX;
-		final double[] yCoords     = polygon._viewY;
-		final double[] zCoords     = polygon._viewZ;
+		int      vertexCount = polygon.vertexCount;
+		double[] xCoords     = polygon.viewX;
+		double[] yCoords     = polygon.viewY;
+		double[] zCoords     = polygon.viewZ;
 
-		final double  planeNormalX  = other._planeNormalX;
-		final double  planeNormalY  = other._planeNormalY;
-		final double  planeNormalZ  = other._planeNormalZ;
-		final double  planeDistance = other._planeConstant;
-		final boolean backface      = other._backface;
+		double  planeNormalX  = other.planeNormalX;
+		double  planeNormalY  = other.planeNormalY;
+		double  planeNormalZ  = other.planeNormalZ;
+		double  planeDistance = other.planeConstant;
+		boolean backface      = other.backface;
 
 		for ( int vertex = 0 ; vertex < vertexCount ; vertex++ )
 		{
-			final double distanceToPlane = Vector3D.dot( planeNormalX, planeNormalY, planeNormalZ, xCoords[ vertex ], yCoords[ vertex ], zCoords[ vertex ] ) - planeDistance;
+			double distanceToPlane = Vector3D.dot( planeNormalX, planeNormalY, planeNormalZ, xCoords[ vertex ], yCoords[ vertex ], zCoords[ vertex ] ) - planeDistance;
 			behind  = behind  || ( distanceToPlane < -0.001 );
 			inFront = inFront || ( distanceToPlane >  0.001 );
 
@@ -589,9 +583,9 @@ public class RenderQueue
 	 * @return  Relation of point to plane ({@link #IN_FRONT}, {@link #BEHIND},
 	 *          or {@link #COPLANAR} ).
 	 */
-	public static int compare( final RenderedPolygon plane, final Vector3D point )
+	public static int compare( RenderedPolygon plane, Vector3D point )
 	{
-		final double distanceToPlane = Vector3D.dot( plane._planeNormalX, plane._planeNormalY, plane._planeNormalZ, point.x, point.y, point.z ) - plane._planeConstant;
+		double distanceToPlane = Vector3D.dot( plane.planeNormalX, plane.planeNormalY, plane.planeNormalZ, point.x, point.y, point.z ) - plane.planeConstant;
 		return ( distanceToPlane >  0.001 ) ? BEHIND :
 		       ( distanceToPlane < -0.001 ) ? IN_FRONT : COPLANAR;
 	}
@@ -606,38 +600,38 @@ public class RenderQueue
 	 *
 	 * @return  An array containing the two new {@link RenderedPolygon}s.
 	 */
-	public RenderedPolygon[] clip( final RenderedPolygon polygon, final RenderedPolygon cuttingPlane )
+	public RenderedPolygon[] clip( RenderedPolygon polygon, RenderedPolygon cuttingPlane )
 	{
 		/**
 		 * Setup variables to be used.
 		 */
-		final double   cuttingD    = cuttingPlane._planeConstant;
-		final int      vertexCount = polygon._vertexCount;
-		final double[] xCoords     = polygon._viewX;
-		final double[] yCoords     = polygon._viewY;
-		final double[] zCoords     = polygon._viewZ;
-		final int[]    projectedX  = polygon._projectedX;
-		final int[]    projectedY  = polygon._projectedY;
+		double   cuttingD    = cuttingPlane.planeConstant;
+		int      vertexCount = polygon.vertexCount;
+		double[] xCoords     = polygon.viewX;
+		double[] yCoords     = polygon.viewY;
+		double[] zCoords     = polygon.viewZ;
+		int[]    projectedX  = polygon.projectedX;
+		int[]    projectedY  = polygon.projectedY;
 
 		int frontCount = 0;
 		int backCount = 0;
-		final double[] frontX = new double[ vertexCount + 2 ];
-		final double[] frontY = new double[ vertexCount + 2 ];
-		final double[] frontZ = new double[ vertexCount + 2 ];
-		final double[]  backX = new double[ vertexCount + 2 ];
-		final double[]  backY = new double[ vertexCount + 2 ];
-		final double[]  backZ = new double[ vertexCount + 2 ];
+		double[] frontX = new double[ vertexCount + 2 ];
+		double[] frontY = new double[ vertexCount + 2 ];
+		double[] frontZ = new double[ vertexCount + 2 ];
+		double[]  backX = new double[ vertexCount + 2 ];
+		double[]  backY = new double[ vertexCount + 2 ];
+		double[]  backZ = new double[ vertexCount + 2 ];
 
-		final int[] frontProjX = new int[ vertexCount + 2 ];
-		final int[] frontProjY = new int[ vertexCount + 2 ];
-		final int[]  backProjX = new int[ vertexCount + 2 ];
-		final int[]  backProjY = new int[ vertexCount + 2 ];
+		int[] frontProjX = new int[ vertexCount + 2 ];
+		int[] frontProjY = new int[ vertexCount + 2 ];
+		int[]  backProjX = new int[ vertexCount + 2 ];
+		int[]  backProjY = new int[ vertexCount + 2 ];
 
-		final double cuttingNX = cuttingPlane._planeNormalX;
-		final double cuttingNY = cuttingPlane._planeNormalY;
-		final double cuttingNZ = cuttingPlane._planeNormalZ;
+		double cuttingNX = cuttingPlane.planeNormalX;
+		double cuttingNY = cuttingPlane.planeNormalY;
+		double cuttingNZ = cuttingPlane.planeNormalZ;
 
-		final int lastIndex = vertexCount - 1;
+		int lastIndex = vertexCount - 1;
 		double lastX     =    xCoords[ lastIndex ];
 		double lastY     =    yCoords[ lastIndex ];
 		double lastZ     =    zCoords[ lastIndex ];
@@ -658,12 +652,12 @@ public class RenderQueue
 			 * vertex is in front ( x < constant) or behind ( x > constant) the
 			 * plane.
 			 */
-			final double x     =    xCoords[ vertex ];
-			final double y     =    yCoords[ vertex ];
-			final double z     =    zCoords[ vertex ];
-			final int    projX = projectedX[ vertex ];
-			final int    projY = projectedY[ vertex ];
-			final double dot   = Vector3D.dot( cuttingNX, cuttingNY, cuttingNZ, x, y, z );
+			double x     =    xCoords[ vertex ];
+			double y     =    yCoords[ vertex ];
+			double z     =    zCoords[ vertex ];
+			int    projX = projectedX[ vertex ];
+			int    projY = projectedY[ vertex ];
+			double dot   = Vector3D.dot( cuttingNX, cuttingNY, cuttingNZ, x, y, z );
 
 			/**
 			 * If this vertex is on one side of the plane and the previous
@@ -676,24 +670,24 @@ public class RenderQueue
 				/**
 				 * For an explanation of this piece of math, read: http://astronomy.swin.edu.au/~pbourke/geometry/planeline/
 				 */
-				final double u = ( ( cuttingNX *   lastX )     + ( cuttingNY *   lastY )     + ( cuttingNZ *   lastZ )     - cuttingD )
+				double u = ( ( cuttingNX *   lastX )     + ( cuttingNY *   lastY )     + ( cuttingNZ *   lastZ )     - cuttingD )
 				                                                        /
 				                   ( cuttingNX * ( lastX - x ) +   cuttingNY * ( lastY - y ) +   cuttingNZ * ( lastZ - z ) );
 
 				if ( u < -0.001 || u > 1.001 )
 				{
-					System.err.println( "cuttingNormal: " + Vector3D.toFriendlyString( new Vector3D( cuttingNX, cuttingNY, cuttingNZ ) ) + " - cuttingD: " + cuttingD );
-					System.err.println( "Last: coordinates: (" + (int)lastX + ',' + (int)lastY + ',' + (int)lastZ + ") - dot: " + lastDot );
-					System.err.println( "Current: coordinates: (" + (int)x + ',' + (int)y + ',' + (int)z + ")  - dot: " + dot );
+					log.warn( "cuttingNormal: {} - cuttingD: {}", Vector3D.toFriendlyString( new Vector3D( cuttingNX, cuttingNY, cuttingNZ ) ), cuttingD );
+					log.warn( "Last: coordinates: ({},{},{}) - dot: {}", (int)lastX, (int)lastY, (int)lastZ, lastDot );
+					log.warn( "Current: coordinates: ({},{},{})  - dot: {}", (int)x, (int)y, (int)z, dot );
 
 					throw new IllegalStateException( "Error! Trying to cut a line that does not intersect the cutting plane (u=" + u ); //+ ", u1=" + u1 + ')' );
 				}
 
-				final double cutX     = lastX + u * ( x - lastX );
-				final double cutY     = lastY + u * ( y - lastY );
-				final double cutZ     = lastZ + u * ( z - lastZ );
-				final int    cutProjX = (int)( (double)lastProjX + u * (double)( projX - lastProjX ) );
-				final int    cutProjY = (int)( (double)lastProjY + u * (double)( projY - lastProjY ) );
+				double cutX     = lastX + u * ( x - lastX );
+				double cutY     = lastY + u * ( y - lastY );
+				double cutZ     = lastZ + u * ( z - lastZ );
+				int    cutProjX = (int)( (double)lastProjX + u * (double)( projX - lastProjX ) );
+				int    cutProjY = (int)( (double)lastProjY + u * (double)( projY - lastProjY ) );
 
 				frontX[ frontCount ]     = cutX;
 				frontY[ frontCount ]     = cutY;
@@ -746,7 +740,7 @@ public class RenderQueue
 		 * Finally create the two new polygons.
 		 */
 //		System.out.println( "Frontcount: " + frontVertexCount + "  - backcount: " + backVertexCount );
-		final RenderedPolygon front = new RenderedPolygon( frontCount );
+		var front = new RenderedPolygon( frontCount );
 		double minZ = Double.MAX_VALUE;
 		double maxZ = Double.MIN_VALUE;
 		int    minX = Integer.MAX_VALUE;
@@ -755,16 +749,16 @@ public class RenderQueue
 		int    maxY = Integer.MIN_VALUE;
 		for ( int i = 0 ; i < frontCount ; i++ )
 		{
-			front._viewX[ i ] = frontX[ i ];
-			front._viewY[ i ] = frontY[ i ];
-			front._viewZ[ i ] = frontZ[ i ];
+			front.viewX[ i ] = frontX[ i ];
+			front.viewY[ i ] = frontY[ i ];
+			front.viewZ[ i ] = frontZ[ i ];
 
-			final int projX = frontProjX[ i ];
-			final int projY = frontProjY[ i ];
-			front._projectedX[ i ] = projX;
-			front._projectedY[ i ] = projY;
+			int projX = frontProjX[ i ];
+			int projY = frontProjY[ i ];
+			front.projectedX[ i ] = projX;
+			front.projectedY[ i ] = projY;
 
-			final double vertexZ = frontZ[ i ];
+			double vertexZ = frontZ[ i ];
 			minZ = vertexZ < minZ ? vertexZ : minZ;
 			maxZ = vertexZ > maxZ ? vertexZ : maxZ;
 			minX = projX   < minX ? projX   : minX;
@@ -772,22 +766,22 @@ public class RenderQueue
 			minY = projY   < minY ? projY   : minY;
 			maxY = projY   > maxY ? projY   : maxY;
 		}
-		front._minViewZ = minZ;
-		front._maxViewZ = maxZ;
-		front._minImageX = minX;
-		front._maxImageX = maxX;
-		front._minImageY = minY;
-		front._maxImageY = maxY;
-		front._object              = polygon._object;
-		front._planeConstant       = polygon._planeConstant;
-		front._planeNormalX        = polygon._planeNormalX;
-		front._planeNormalY        = polygon._planeNormalY;
-		front._planeNormalZ        = polygon._planeNormalZ;
-		front._backface            = polygon._backface;
-		front._appearance = polygon._appearance;
-		front._name                = polygon._name + "_front";
+		front.minViewZ = minZ;
+		front.maxViewZ = maxZ;
+		front.minImageX = minX;
+		front.maxImageX = maxX;
+		front.minImageY = minY;
+		front.maxImageY = maxY;
+		front.object              = polygon.object;
+		front.planeConstant       = polygon.planeConstant;
+		front.planeNormalX        = polygon.planeNormalX;
+		front.planeNormalY        = polygon.planeNormalY;
+		front.planeNormalZ        = polygon.planeNormalZ;
+		front.backface            = polygon.backface;
+		front.appearance = polygon.appearance;
+		front.name                = polygon.name + "_front";
 
-		final RenderedPolygon back = new RenderedPolygon( backCount );
+		var back = new RenderedPolygon( backCount );
 		minZ = Double.MAX_VALUE;
 		maxZ = Double.MIN_VALUE;
 		minX = Integer.MAX_VALUE;
@@ -796,16 +790,16 @@ public class RenderQueue
 		maxY = Integer.MIN_VALUE;
 		for ( int i = 0 ; i < backCount ; i++ )
 		{
-			back._viewX[ i ] = backX[ i ];
-			back._viewY[ i ] = backY[ i ];
-			back._viewZ[ i ] = backZ[ i ];
+			back.viewX[ i ] = backX[ i ];
+			back.viewY[ i ] = backY[ i ];
+			back.viewZ[ i ] = backZ[ i ];
 
-			final int projX = backProjX[ i ];
-			final int projY = backProjY[ i ];
-			back._projectedX[ i ] = projX;
-			back._projectedY[ i ] = projY;
+			int projX = backProjX[ i ];
+			int projY = backProjY[ i ];
+			back.projectedX[ i ] = projX;
+			back.projectedY[ i ] = projY;
 
-			final double vertexZ = backZ[ i ];
+			double vertexZ = backZ[ i ];
 			minZ = vertexZ < minZ ? vertexZ : minZ;
 			maxZ = vertexZ > maxZ ? vertexZ : maxZ;
 			minX = projX   < minX ? projX   : minX;
@@ -813,20 +807,20 @@ public class RenderQueue
 			minY = projY   < minY ? projY   : minY;
 			maxY = projY   > maxY ? projY   : maxY;
 		}
-		back._minViewZ = minZ;
-		back._maxViewZ = maxZ;
-		back._minImageX = minX;
-		back._maxImageX = maxX;
-		back._minImageY = minY;
-		back._maxImageY = maxY;
-		back._object = polygon._object;
-		back._planeConstant = polygon._planeConstant;
-		back._planeNormalX = polygon._planeNormalX;
-		back._planeNormalY = polygon._planeNormalY;
-		back._planeNormalZ = polygon._planeNormalZ;
-		back._backface = polygon._backface;
-		back._appearance = polygon._appearance;
-		back._name = polygon._name + "_back";
+		back.minViewZ = minZ;
+		back.maxViewZ = maxZ;
+		back.minImageX = minX;
+		back.maxImageX = maxX;
+		back.minImageY = minY;
+		back.maxImageY = maxY;
+		back.object = polygon.object;
+		back.planeConstant = polygon.planeConstant;
+		back.planeNormalX = polygon.planeNormalX;
+		back.planeNormalY = polygon.planeNormalY;
+		back.planeNormalZ = polygon.planeNormalZ;
+		back.backface = polygon.backface;
+		back.appearance = polygon.appearance;
+		back.name = polygon.name + "_back";
 
 		return new RenderedPolygon[] { back, front };
 	}
@@ -840,31 +834,21 @@ public class RenderQueue
 	 *
 	 * @see     #releasePolygon
 	 */
-	public RenderedPolygon allocatePolygon( final int vertexCount )
+	public RenderedPolygon allocatePolygon( int vertexCount )
 	{
-		final RenderedPolygon result;
-
-		final List<List<RenderedPolygon>> lists = _freeLists;
-		final int  listIndex = vertexCount - 1;
+		List<List<RenderedPolygon>> lists = freeLists;
+		int  listIndex = vertexCount - 1;
 
 		if ( listIndex >= lists.size() )
 		{
-			result = new RenderedPolygon( vertexCount );
+			return new RenderedPolygon( vertexCount );
 		}
-		else
+		List<RenderedPolygon> list = lists.get( listIndex );
+		if ( ( list == null ) || list.isEmpty() )
 		{
-			final List<RenderedPolygon> list = lists.get( listIndex );
-			if ( ( list == null ) || list.isEmpty() )
-			{
-				result = new RenderedPolygon( vertexCount );
-			}
-			else
-			{
-				result = list.remove( list.size() - 1 );
-			}
+			return new RenderedPolygon( vertexCount );
 		}
-
-		return result;
+		return list.removeLast();
 	}
 
 	/**
@@ -882,12 +866,12 @@ public class RenderQueue
 	 *
 	 * @see     #allocatePolygon
 	 */
-	public void releasePolygon( final RenderedPolygon polygon )
+	public void releasePolygon( RenderedPolygon polygon )
 	{
-		final int vertexCount = polygon._vertexCount;
-		final int listIndex   = vertexCount - 1;
+		int vertexCount = polygon.vertexCount;
+		int listIndex   = vertexCount - 1;
 
-		final List<List<RenderedPolygon>> lists = _freeLists;
+		List<List<RenderedPolygon>> lists = freeLists;
 		for ( int tail = lists.size(); --tail > listIndex; )
 		{
 			lists.remove( tail );
@@ -896,7 +880,7 @@ public class RenderQueue
 		List<RenderedPolygon> list = lists.get( listIndex );
 		if ( list == null )
 		{
-			list = new ArrayList<RenderedPolygon>( 16 );
+			list = new ArrayList<>( 16 );
 			lists.set( listIndex, list );
 		}
 

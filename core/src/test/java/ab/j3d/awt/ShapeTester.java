@@ -20,10 +20,9 @@
  */
 package ab.j3d.awt;
 
+import org.junit.jupiter.api.*;
 import java.awt.*;
 import java.awt.geom.*;
-
-import junit.framework.*;
 
 /**
  * Provides methods for testing classes that use {@link Shape}.
@@ -40,10 +39,10 @@ public class ShapeTester
 	 * @param   expected    Expected shape.
 	 * @param   actual      Actual shape.
 	 */
-	public static void assertEquals( final String message, final Shape expected, final Shape actual )
+	public static void assertEquals( String message, Shape expected, Shape actual )
 	{
-		final PathIterator expectedIterator = expected.getPathIterator( null );
-		final PathIterator actualIterator = actual.getPathIterator( null );
+		PathIterator expectedIterator = expected.getPathIterator( null );
+		PathIterator actualIterator = actual.getPathIterator( null );
 
 		assertEquals( message, expectedIterator, actualIterator );
 	}
@@ -55,24 +54,23 @@ public class ShapeTester
 	 * @param   expected    Expected path iterator.
 	 * @param   actual      Actual path iterator.
 	 */
-	public static void assertEquals( final String message, final PathIterator expected, final PathIterator actual )
+	public static void assertEquals( String message, PathIterator expected, PathIterator actual )
 	{
-		Assert.assertEquals( message + ": winding rule", expected.getWindingRule(), actual.getWindingRule() );
+		Assertions.assertEquals( expected.getWindingRule(), actual.getWindingRule(), message + ": winding rule" );
 
 		int segmentIndex = 0;
 
 		while ( !expected.isDone() && !actual.isDone() )
 		{
-			final double[] expectedCoords = new double[ 6 ];
-			final int expectedType = expected.currentSegment( expectedCoords );
-			final double[] actualCoords = new double[ 6 ];
-			final int actualType = actual.currentSegment( actualCoords );
+			double[] expectedCoords = new double[ 6 ];
+			int expectedType = expected.currentSegment( expectedCoords );
+			double[] actualCoords = new double[ 6 ];
+			int actualType = actual.currentSegment( actualCoords );
 
-			Assert.assertEquals( message + ": segments[" + segmentIndex + "].type", expectedType, actualType );
+			Assertions.assertEquals( expectedType, actualType, message + ": segments[" + segmentIndex + "].type" );
 			for ( int i = 0; i < 6; i++ )
 			{
-				Assert.assertEquals( message + ": segments[" + segmentIndex + "].coords[ " + i + " ]", expectedCoords[ i ], actualCoords[ i ], 0.001 );
-
+				Assertions.assertEquals( expectedCoords[ i ], actualCoords[ i ], 0.001, message + ": segments[" + segmentIndex + "].coords[ " + i + " ]" );
 			}
 
 			segmentIndex++;
@@ -80,12 +78,9 @@ public class ShapeTester
 			actual.next();
 		}
 
-		Assert.assertEquals( message + ": different length", expected.isDone(), actual.isDone() );
+		Assertions.assertEquals( expected.isDone(), actual.isDone(), message + ": different length" );
 	}
 
-	/**
-	 * Utility class should not be instantiated.
-	 */
 	private ShapeTester()
 	{
 	}

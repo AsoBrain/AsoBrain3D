@@ -35,18 +35,15 @@ public class Framebuffer
 	/**
 	 * Identifies the framebuffer object in OpenGL.
 	 */
-	private final int _framebuffer;
+	private final int framebuffer;
 
-	/**
-	 * Construct new Framebuffer.
-	 */
 	public Framebuffer()
 	{
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 
-		final int[] framebuffers = new int[ 1 ];
+		int[] framebuffers = new int[ 1 ];
 		gl.glGenFramebuffers( framebuffers.length, framebuffers, 0 );
-		_framebuffer = framebuffers[ 0 ];
+		framebuffer = framebuffers[ 0 ];
 	}
 
 	/**
@@ -55,8 +52,8 @@ public class Framebuffer
 	 */
 	public void bind()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindFramebuffer( GL.GL_FRAMEBUFFER, _framebuffer );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindFramebuffer( GL.GL_FRAMEBUFFER, framebuffer );
 	}
 
 	/**
@@ -65,8 +62,8 @@ public class Framebuffer
 	 */
 	public void bindReadOnly()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindFramebuffer( GL2GL3.GL_READ_FRAMEBUFFER, _framebuffer );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindFramebuffer( GL2GL3.GL_READ_FRAMEBUFFER, framebuffer );
 	}
 
 	/**
@@ -75,8 +72,8 @@ public class Framebuffer
 	 */
 	public void bindDrawOnly()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glBindFramebuffer( GL2GL3.GL_DRAW_FRAMEBUFFER, _framebuffer );
+		GL gl = GLU.getCurrentGL();
+		gl.glBindFramebuffer( GL2GL3.GL_DRAW_FRAMEBUFFER, framebuffer );
 	}
 
 	/**
@@ -85,28 +82,22 @@ public class Framebuffer
 	 */
 	public static void unbind()
 	{
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 		gl.glBindFramebuffer( GL.GL_FRAMEBUFFER, 0 );
 	}
 
-	/**
-	 * Disables color attachments for the framebuffer.
-	 */
 	public void disableColorAttachments()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 		gl2.glDrawBuffer( GL.GL_NONE );
 		gl2.glReadBuffer( GL.GL_NONE );
 	}
 
-	/**
-	 * Deletes the framebuffer object.
-	 */
 	public void delete()
 	{
-		final GL gl = GLU.getCurrentGL();
-		gl.glDeleteFramebuffers( 1, new int[] { _framebuffer }, 0 );
+		GL gl = GLU.getCurrentGL();
+		gl.glDeleteFramebuffers( 1, new int[] { framebuffer }, 0 );
 	}
 
 	/**
@@ -116,35 +107,28 @@ public class Framebuffer
 	 */
 	public void check()
 	{
-		final GL gl = GLU.getCurrentGL();
+		GL gl = GLU.getCurrentGL();
 
-		final int status = gl.glCheckFramebufferStatus( GL.GL_FRAMEBUFFER );
+		int status = gl.glCheckFramebufferStatus( GL.GL_FRAMEBUFFER );
 		switch ( status )
 		{
-			case GL.GL_FRAMEBUFFER_COMPLETE:
-				break;
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT:
-				throw new GLException( "Framebuffer incomplete: attachment" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT:
-				throw new GLException( "Framebuffer incomplete: missing attachment" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS:
-				throw new GLException( "Framebuffer incomplete: dimensions" );
-			case GL.GL_FRAMEBUFFER_INCOMPLETE_FORMATS:
-				throw new GLException( "Framebuffer incomplete: formats" );
-			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER:
-				throw new GLException( "Framebuffer incomplete: draw buffer" );
-			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER:
-				throw new GLException( "Framebuffer incomplete: read buffer" );
-			case GL.GL_FRAMEBUFFER_UNSUPPORTED:
-				throw new GLException( "Framebuffer unsupported" );
-			default:
-				throw new GLException( "Unknown framebuffer status: " + status );
+			case GL.GL_FRAMEBUFFER_COMPLETE ->
+			{
+			}
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT -> throw new GLException( "Framebuffer incomplete: attachment" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT -> throw new GLException( "Framebuffer incomplete: missing attachment" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS -> throw new GLException( "Framebuffer incomplete: dimensions" );
+			case GL.GL_FRAMEBUFFER_INCOMPLETE_FORMATS -> throw new GLException( "Framebuffer incomplete: formats" );
+			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER -> throw new GLException( "Framebuffer incomplete: draw buffer" );
+			case GL2GL3.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER -> throw new GLException( "Framebuffer incomplete: read buffer" );
+			case GL.GL_FRAMEBUFFER_UNSUPPORTED -> throw new GLException( "Framebuffer unsupported" );
+			default -> throw new GLException( "Unknown framebuffer status: " + status );
 		}
 	}
 
 	@Override
 	public String toString()
 	{
-		return "framebuffer " + _framebuffer;
+		return "framebuffer " + framebuffer;
 	}
 }

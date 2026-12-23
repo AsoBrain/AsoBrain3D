@@ -20,13 +20,14 @@
  */
 package ab.j3d.control;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import junit.framework.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class tests the {@link FromToCameraControl} class.
@@ -36,8 +37,7 @@ import org.jetbrains.annotations.*;
  * @author  G.B.M. Rupert
  * @version $Revision$ $Date$
  */
-public class TestFromToCameraControl
-	extends TestCase
+class TestFromToCameraControl
 {
 	/**
 	 * Name of this class.
@@ -49,16 +49,16 @@ public class TestFromToCameraControl
 	 *
 	 * @throws  Exception if the test fails.
 	 */
-	public void testFromToCameraControl()
+	@Test
+	void testFromToCameraControl()
 		throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testConstructor()" );
 
-		final FromToCameraControl fromToCameraControl = new FromToCameraControl( new View3D( new Scene( Scene.MM ) )
+		var fromToCameraControl = new FromToCameraControl( new View3D( new Scene( Scene.MM ) )
 			{
-				@Nullable
 				@Override
-				public Component getComponent()
+				public @Nullable Component getComponent()
 				{
 					return null;
 				}
@@ -68,16 +68,14 @@ public class TestFromToCameraControl
 				{
 				}
 
-				@Nullable
 				@Override
-				public Projector getProjector()
+				public @Nullable Projector getProjector()
 				{
 					return null;
 				}
 
-				@Nullable
 				@Override
-				public ViewControlInput getControlInput()
+				public @Nullable ViewControlInput getControlInput()
 				{
 					return null;
 				}
@@ -89,7 +87,7 @@ public class TestFromToCameraControl
 				}
 
 				@Override
-				public void setFrontClipDistance( final double front )
+				public void setFrontClipDistance( double front )
 				{
 				}
 
@@ -100,18 +98,18 @@ public class TestFromToCameraControl
 				}
 
 				@Override
-				public void setBackClipDistance( final double back )
+				public void setBackClipDistance( double back )
 				{
 				}
 			} );
 
-		final Matrix3D expected = new Matrix3D(
+		var expected = new Matrix3D(
 			  1.0,  0.0,  0.0,  0.0,
 			  0.0,  0.0,  1.0,  0.0,
 			  0.0, -1.0,  0.0, -1000.0 );
 
-		final Matrix3D actual = fromToCameraControl.getScene2View();
+		Matrix3D actual = fromToCameraControl.getScene2View();
 
-		assertTrue( "Initial transform failed!\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString(), expected.almostEquals( actual ) );
+		assertTrue( expected.almostEquals( actual ), "Initial transform failed!\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() );
 	}
 }

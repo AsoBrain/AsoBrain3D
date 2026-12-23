@@ -33,50 +33,52 @@ import ab.j3d.*;
 class CameraChunk
 	extends Chunk
 {
-	Vector3f _position;
+	Vector3f position;
 
-	Vector3f _targetLocation;
+	Vector3f targetLocation;
 
-	float _bankAngle;
+	float bankAngle;
 
-	float _focus;
+	float focus;
 
-	float _near;
+	float near;
 
-	float _far;
+	float far;
 
-
-	CameraChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	CameraChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_position = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-		_targetLocation = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-		_bankAngle = readFloat( in );
-		_focus = readFloat( in );
+		position = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+		targetLocation = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+		bankAngle = readFloat( in );
+		focus = readFloat( in );
 
 		super.processChunk( in, chunkType, remainingChunkBytes - 8 * 4 );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
-			case CAMERA_RANGES:
-				_near = readFloat( in );
-				_far = readFloat( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case CAMERA_RANGES ->
+			{
+				near = readFloat( in );
+				far = readFloat( in );
+			}
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

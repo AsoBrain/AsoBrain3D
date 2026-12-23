@@ -33,16 +33,16 @@ class NamedObjectChunk
 {
 	String name;
 
-	Chunk _content;
+	Chunk content;
 
-	NamedObjectChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	NamedObjectChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		name = readCString( in );
@@ -50,44 +50,47 @@ class NamedObjectChunk
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		Chunk content = _content;
+		Chunk content = this.content;
 
 		switch ( chunkType )
 		{
-			case OBJ_TRIMESH:
+			case OBJ_TRIMESH ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new TriangleMeshChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case CAMERA_FLAG:
+			}
+			case CAMERA_FLAG ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new CameraChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case LIGHT_OBJ:
+			}
+			case LIGHT_OBJ ->
+			{
 				if ( content != null )
 				{
 					throw new IOException( "Already have content!" );
 				}
 
 				content = new LightChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 
-		_content = content;
+		this.content = content;
 	}
 }

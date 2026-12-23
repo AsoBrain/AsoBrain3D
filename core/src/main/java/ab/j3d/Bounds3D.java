@@ -18,6 +18,7 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 /**
@@ -52,7 +53,7 @@ public class Bounds3D
 	 * @param   v1  First vector of box.
 	 * @param   v2  Second vector of box.
 	 */
-	public Bounds3D( final Vector3D v1, final Vector3D v2 )
+	public Bounds3D( @Nullable Vector3D v1, @Nullable Vector3D v2 )
 	{
 		this.v1 = ( v1 == null ) ? Vector3D.ZERO : v1;
 		this.v2 = ( v2 == null ) ? Vector3D.ZERO : v2;
@@ -68,7 +69,7 @@ public class Bounds3D
 	 * @param   y2  Y coordinate of second vector.
 	 * @param   z2  Z coordinate of second vector.
 	 */
-	public Bounds3D( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public Bounds3D( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
 		v1 = new Vector3D( x1, y1, z1 );
 		v2 = new Vector3D( x2, y2, z2 );
@@ -84,7 +85,7 @@ public class Bounds3D
 	 * @return  <code>Bounds3D</code> object;
 	 *          <code>null</code> if property value is absent/invalid.
 	 */
-	public static Bounds3D getProperty( final Properties properties, final String name )
+	public static Bounds3D getProperty( Properties properties, String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -100,13 +101,13 @@ public class Bounds3D
 	 * @return  <code>Bounds3D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Bounds3D getProperty( final Properties properties, final String name, final Bounds3D defaultValue )
+	public static Bounds3D getProperty( @Nullable Properties properties, String name, @Nullable Bounds3D defaultValue )
 	{
 		Bounds3D result = defaultValue;
 
 		if ( properties != null )
 		{
-			final String stringValue = properties.getProperty( name, null );
+			String stringValue = properties.getProperty( name, null );
 			if ( stringValue != null )
 			{
 				try
@@ -237,7 +238,7 @@ public class Bounds3D
 	 * @return  <code>true</code> if this bounds contains the specified point;
 	 *          <code>false</code> if the point is outside these bounds.
 	 */
-	public boolean contains( final Vector3D point )
+	public boolean contains( Vector3D point )
 	{
 		return contains( point.x, point.y, point.z );
 	}
@@ -252,7 +253,7 @@ public class Bounds3D
 	 * @return  <code>true</code> if this bounds contains the specified point;
 	 *          <code>false</code> if the point is outside these bounds.
 	 */
-	public boolean contains( final double x, final double y, final double z )
+	public boolean contains( double x, double y, double z )
 	{
 		return ( x >= Math.min( v1.x, v2.x ) ) && ( x <= Math.max( v1.x, v2.x ) ) &&
 		       ( y >= Math.min( v1.y, v2.y ) ) && ( y <= Math.max( v1.y, v2.y ) ) &&
@@ -268,31 +269,25 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds are equal,
 	 *          <code>false</code> if not.
 	 */
-	public boolean equals( final Vector3D otherV1, final Vector3D otherV2 )
+	public boolean equals( @Nullable Vector3D otherV1, @Nullable Vector3D otherV2 )
 	{
 		return( ( ( otherV1 == null ) || v1.equals( otherV1 ) ) &&
 				( ( otherV2 == null ) || v2.equals( otherV2 ) ) );
 	}
 
 	@Override
-	public boolean equals( final Object other )
+	public boolean equals( @Nullable Object other )
 	{
-		final boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( !( other instanceof Bounds3D ) )
+		if ( !( other instanceof Bounds3D ) )
 		{
-			result = false;
+			return false;
 		}
-		else
-		{
-			final Bounds3D b = (Bounds3D)other;
-			result = ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
-		}
-		return result;
+		Bounds3D b = (Bounds3D)other;
+		return ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
 	}
 
 	@Override
@@ -315,21 +310,21 @@ public class Bounds3D
 	 *
 	 * @see     #toString()
 	 */
-	public static Bounds3D fromString( final String value )
+	public static Bounds3D fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
 			throw new NullPointerException( "value" );
 		}
 
-		final int semi = value.indexOf( (int)';' );
+		int semi = value.indexOf( (int)';' );
 		if ( semi < 1 )
 		{
 			throw new IllegalArgumentException( "semi" );
 		}
 
-		final Vector3D v1 = Vector3D.fromString( value.substring( 0, semi ) );
-		final Vector3D v2 = Vector3D.fromString( value.substring( semi + 1 ) );
+		Vector3D v1 = Vector3D.fromString( value.substring( 0, semi ) );
+		Vector3D v2 = Vector3D.fromString( value.substring( semi + 1 ) );
 
 		return EMPTY.set( v1, v2 );
 	}
@@ -344,7 +339,7 @@ public class Bounds3D
 	 *
 	 * @return  Bounds of intersection.
 	 */
-	public static Bounds3D intersect( final Bounds3D bounds1, final Bounds3D bounds2 )
+	public static Bounds3D intersect( Bounds3D bounds1, Bounds3D bounds2 )
 	{
 		return rebuild( bounds1, bounds2,
 			Math.max( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.min( bounds2.v1.x, bounds2.v2.x ) ),
@@ -364,7 +359,7 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds intersect;
 	 *          <code>false</code> if the bounds are disjunct.
 	 */
-	public static boolean intersects( final Bounds3D bounds1, final Bounds3D bounds2 )
+	public static boolean intersects( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2 )
 	{
 		return ( bounds1 != null )
 		    && ( bounds2 != null )
@@ -388,25 +383,18 @@ public class Bounds3D
 	 * @return  <code>true</code> if the bounds intersect;
 	 *          <code>false</code> if the bounds are disjunct.
 	 */
-	public static boolean intersects( final Bounds3D bounds1, final Bounds3D bounds2, final double epsilon )
+	public static boolean intersects( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2, double epsilon )
 	{
-		final boolean result;
-
 		if ( ( bounds1 != null ) && ( bounds2 != null ) )
 		{
-			result = MathTools.significantlyLessThan( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.max( bounds2.v1.x, bounds2.v2.x ), epsilon )
+			return MathTools.significantlyLessThan( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.max( bounds2.v1.x, bounds2.v2.x ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.x, bounds2.v2.x ), Math.max( bounds1.v1.x, bounds1.v2.x ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds1.v1.y, bounds1.v2.y ), Math.max( bounds2.v1.y, bounds2.v2.y ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.y, bounds2.v2.y ), Math.max( bounds1.v1.y, bounds1.v2.y ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds1.v1.z, bounds1.v2.z ), Math.max( bounds2.v1.z, bounds2.v2.z ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.z, bounds2.v2.z ), Math.max( bounds1.v1.z, bounds1.v2.z ), epsilon );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -416,7 +404,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public Bounds3D join( final Vector3D point )
+	public Bounds3D join( Vector3D point )
 	{
 		return join( this, point.x, point.y, point.z );
 	}
@@ -430,7 +418,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public Bounds3D join( final double x, final double y, final double z )
+	public Bounds3D join( double x, double y, double z )
 	{
 		return join( this, x, y, z );
 	}
@@ -443,7 +431,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public static Bounds3D join( final Bounds3D bounds, final Vector3D point )
+	public static Bounds3D join( Bounds3D bounds, Vector3D point )
 	{
 		return join( bounds, point.x, point.y, point.z );
 	}
@@ -458,10 +446,10 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public static Bounds3D join( final Bounds3D bounds, final double x, final double y, final double z )
+	public static Bounds3D join( Bounds3D bounds, double x, double y, double z )
 	{
-		final Vector3D v1 = bounds.v1;
-		final Vector3D v2 = bounds.v2;
+		Vector3D v1 = bounds.v1;
+		Vector3D v2 = bounds.v2;
 
 		return bounds.set( Math.min( x, Math.min( v1.x, v2.x ) ),
 		                   Math.min( y, Math.min( v1.y, v2.y ) ),
@@ -478,7 +466,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public Bounds3D join( final Bounds3D other )
+	public Bounds3D join( Bounds3D other )
 	{
 		return join ( this, other );
 	}
@@ -491,7 +479,7 @@ public class Bounds3D
 	 *
 	 * @return  Joined bounds.
 	 */
-	public static Bounds3D join( final Bounds3D bounds1, final Bounds3D bounds2 )
+	public static Bounds3D join( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2 )
 	{
 		return ( bounds1 == null ) ? bounds2 : ( bounds2 == null ) ? bounds1 : rebuild( bounds1, bounds2,
 			Math.min( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.min( bounds2.v1.x, bounds2.v2.x ) ),
@@ -549,28 +537,21 @@ public class Bounds3D
 	 *
 	 * @return  Resulting vector.
 	 */
-	public static Vector3D max( final Bounds3D box )
+	public static Vector3D max( Bounds3D box )
 	{
-		final Vector3D result;
-
-		final double x = Math.max( box.v1.x, box.v2.x );
-		final double y = Math.max( box.v1.y, box.v2.y );
-		final double z = Math.max( box.v1.z, box.v2.z );
+		double x = Math.max( box.v1.x, box.v2.x );
+		double y = Math.max( box.v1.y, box.v2.y );
+		double z = Math.max( box.v1.z, box.v2.z );
 
 		if ( box.v1.equals( x, y, z ) )
 		{
-			result = box.v1;
+			return box.v1;
 		}
-		else if ( box.v2.equals( x, y, z ) )
+		if ( box.v2.equals( x, y, z ) )
 		{
-			result = box.v2;
+			return box.v2;
 		}
-		else
-		{
-			result = new Vector3D( x, y, z );
-		}
-
-		return result;
+		return new Vector3D( x, y, z );
 	}
 
 	/**
@@ -620,28 +601,21 @@ public class Bounds3D
 	 *
 	 * @return  Resulting vector.
 	 */
-	public static Vector3D min( final Bounds3D bounds )
+	public static Vector3D min( Bounds3D bounds )
 	{
-		final Vector3D result;
-
-		final double x = Math.min( bounds.v1.x, bounds.v2.x );
-		final double y = Math.min( bounds.v1.y, bounds.v2.y );
-		final double z = Math.min( bounds.v1.z, bounds.v2.z );
+		double x = Math.min( bounds.v1.x, bounds.v2.x );
+		double y = Math.min( bounds.v1.y, bounds.v2.y );
+		double z = Math.min( bounds.v1.z, bounds.v2.z );
 
 		if ( bounds.v1.equals( x, y, z ) )
 		{
-			result = bounds.v1;
+			return bounds.v1;
 		}
-		else if ( bounds.v2.equals( x, y, z ) )
+		if ( bounds.v2.equals( x, y, z ) )
 		{
-			result = bounds.v2;
+			return bounds.v2;
 		}
-		else
-		{
-			result = new Vector3D( x, y, z );
-		}
-
-		return result;
+		return new Vector3D( x, y, z );
 	}
 
 	/**
@@ -651,7 +625,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D minus( final Vector3D vector )
+	public Bounds3D minus( Vector3D vector )
 	{
 		return minus( vector.x, vector.y, vector.z );
 	}
@@ -665,7 +639,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D minus( final double x, final double y, final double z )
+	public Bounds3D minus( double x, double y, double z )
 	{
 		return ( ( x == 0.0 ) && ( y == 0.0 ) && ( z == 0.0 ) ) ? this
 		     : set( v1.minus( x, y, z ), v2.minus( x, y, z ) );
@@ -678,7 +652,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting box.
 	 */
-	public Bounds3D multiply( final double factor )
+	public Bounds3D multiply( double factor )
 	{
 		return set( v1.multiply( factor ), v2.multiply( factor ) );
 	}
@@ -690,7 +664,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D plus( final Vector3D vector )
+	public Bounds3D plus( Vector3D vector )
 	{
 		return plus( vector.x, vector.y, vector.z );
 	}
@@ -704,7 +678,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D plus( final double x, final double y, final double z )
+	public Bounds3D plus( double x, double y, double z )
 	{
 		return ( ( x == 0.0 ) && ( y == 0.0 ) && ( z == 0.0 ) ) ? this
 		     : set( v1.plus( x, y, z ), v2.plus( x, y, z ) );
@@ -726,17 +700,15 @@ public class Bounds3D
 	 * @return  Bounds3D object based on the desired coordinates.
 	 */
 	private static Bounds3D rebuild(
-		final Bounds3D box1, final Bounds3D box2,
-		final double x1, final double y1, final double z1,
-		final double x2, final double y2, final double z2 )
+		Bounds3D box1, Bounds3D box2,
+		double x1, double y1, double z1,
+		double x2, double y2, double z2 )
 	{
-		final Bounds3D result;
-
 		/*
 		 * Try to reuse the existing vectors. If not possible, create
 		 * new ones.
 		 */
-		final Vector3D v1;
+		Vector3D v1;
 
 		if ( box1.v1.equals( x1, y1, z1 ) )
 		{
@@ -759,7 +731,7 @@ public class Bounds3D
 			v1 = new Vector3D( x1, y1, z1 );
 		}
 
-		final Vector3D v2;
+		Vector3D v2;
 
 		if ( box1.v1.equals( x2, y2, z2 ) )
 		{
@@ -792,18 +764,13 @@ public class Bounds3D
 		 */
 		if ( ( box1.v1 == v1 ) && ( box1.v2 == v2 ) )
 		{
-			result = box1;
+			return box1;
 		}
-		else if ( ( box2.v1 == v1 ) && ( box2.v2 == v2 ) )
+		if ( ( box2.v1 == v1 ) && ( box2.v2 == v2 ) )
 		{
-			result = box2;
+			return box2;
 		}
-		else
-		{
-			result = new Bounds3D( v1, v2 );
-		}
-
-		return result;
+		return new Bounds3D( v1, v2 );
 	}
 
 	/**
@@ -818,13 +785,13 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D set( final double x1, final double y1, final double z1, final double x2, final double y2, final double z2 )
+	public Bounds3D set( double x1, double y1, double z1, double x2, double y2, double z2 )
 	{
-		final Vector3D v0    = Vector3D.ZERO;
-		final Vector3D oldV1 = v1;
-		final Vector3D oldV2 = v2;
-		final Vector3D newV1 = oldV1.set( x1, y1, z1 );
-		final Vector3D newV2 = oldV2.set( x2, y2, z2 );
+		Vector3D v0    = Vector3D.ZERO;
+		Vector3D oldV1 = v1;
+		Vector3D oldV2 = v2;
+		Vector3D newV1 = oldV1.set( x1, y1, z1 );
+		Vector3D newV2 = oldV2.set( x2, y2, z2 );
 
 		return ( ( newV1 == oldV1 ) && ( newV2 == oldV2 ) ) ? this :
 		       ( ( newV1 == v0    ) && ( newV2 == v0    ) ) ? EMPTY :
@@ -839,7 +806,7 @@ public class Bounds3D
 	 *
 	 * @return  Resulting bounds.
 	 */
-	public Bounds3D set( final Vector3D newV1, final Vector3D newV2 )
+	public Bounds3D set( @Nullable Vector3D newV1, @Nullable Vector3D newV2 )
 	{
 		return ( ( ( newV1 == null ) || newV1.equals( v1 ) )
 		      && ( ( newV2 == null ) || newV2.equals( v2 ) ) ) ? this
@@ -905,7 +872,7 @@ public class Bounds3D
 	 *
 	 * @return  Sorted bounds.
 	 */
-	public static Bounds3D sort( final Bounds3D bounds )
+	public static Bounds3D sort( Bounds3D bounds )
 	{
 		return bounds.set( min( bounds ), max( bounds ) );
 	}
@@ -940,7 +907,7 @@ public class Bounds3D
 	 *
 	 * @return  Human-readable representation of {@link Bounds3D} object.
 	 */
-	public static String toFriendlyString( final Bounds3D bounds )
+	public static String toFriendlyString( @Nullable Bounds3D bounds )
 	{
 		return ( bounds == null ) ? "null" : "[ " + bounds.v1.toFriendlyString() + ", " + bounds.v2.toFriendlyString() + " ]";
 	}

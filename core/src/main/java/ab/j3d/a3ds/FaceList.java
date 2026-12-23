@@ -20,6 +20,8 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.io.IOException;
 
 /**
@@ -28,15 +30,16 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class FaceList
+@Slf4j
+public class FaceList
 	extends HierarchyChunk
 {
 	/**
 	 * Array of faces in list.
 	 */
-	private Triangle[] _faces = null;
+	private Triangle @Nullable [] faces = null;
 
-	public static final class FaceMaterial
+	public static class FaceMaterial
 		extends DataChunk
 	{
 		public String name;
@@ -48,13 +51,13 @@ public final class FaceList
 		 *
 		 * @param id ID of the chunk.
 		 */
-		public FaceMaterial( final int id )
+		public FaceMaterial( int id )
 		{
 			super( id );
-			if ( Ab3dsFile.DEBUG ) System.out.println( "  - Reading face materials" );
+			if ( Ab3dsFile.DEBUG ) log.debug( "  - Reading face materials" );
 		}
 
-		public FaceMaterial( final String name )
+		public FaceMaterial( String name )
 		{
 			this( TRI_MATERIAL );
 			this.name = name;
@@ -65,21 +68,21 @@ public final class FaceList
 			return HEADER_SIZE + STRING_SIZE( name ) + INT_SIZE + faces.length * INT_SIZE;
 		}
 
-		public void read( final Ab3dsInputStream is )
+		public void read( Ab3dsInputStream is )
 			throws IOException
 		{
 			readHeader( is );
 
 			name = is.readString();
 			if ( Ab3dsFile.DEBUG )
-				System.out.println( "  Material = " + name );
+				log.debug( "  Material = {}", name );
 
 			faces = new int[ is.readInt() ];
 			for ( int i = 0; i < faces.length; i++ )
 				faces[ i ] = is.readInt();
 		}
 
-		public void write( final Ab3dsOutputStream os )
+		public void write( Ab3dsOutputStream os )
 			throws IOException
 		{
 			writeHeader( os );
@@ -91,7 +94,7 @@ public final class FaceList
 				os.writeInt( faces[ i ] );
 		}
 
-		public void set( final int[] faces )
+		public void set( int[] faces )
 		{
 			this.faces = faces;
 		}
@@ -100,7 +103,7 @@ public final class FaceList
 	/**
 	 * This class defines a tringular face.
 	 */
-	public static final class Triangle
+	public static class Triangle
 	{
 		/**
 		 * Vertex index for first corner of triangle.
@@ -119,7 +122,7 @@ public final class FaceList
 
 		private final int info;
 
-		public Triangle( final int v1 , final int v2 , final int v3 , final int info )
+		public Triangle( int v1 , int v2 , int v3 , int info )
 		{
 			this.v1 = v1;
 			this.v2 = v2;
@@ -127,13 +130,22 @@ public final class FaceList
 			this.info = info;
 		}
 
-		public int getVertex( final int index )
+		public int getVertex( int index )
 		{
 			switch( index )
 			{
-				case 1 : return v1;
-				case 2 : return v2;
-				case 3 : return v3;
+				case 1 ->
+				{
+					return v1;
+				}
+				case 2 ->
+				{
+					return v2;
+				}
+				case 3 ->
+				{
+					return v3;
+				}
 			}
 			throw new RuntimeException( "Face always has 3 vertices (index 1..3)" );
 		}
@@ -153,12 +165,12 @@ public final class FaceList
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public FaceList( final int id )
+	public FaceList( int id )
 	{
 		super( id );
 
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Reading face list" );
+			log.debug( "  - Reading face list" );
 	}
 
 	/**
@@ -168,9 +180,9 @@ public final class FaceList
 	 *
 	 * @return  Face at specified index.
 	 */
-	public Triangle getFace( final int index )
+	public Triangle getFace( int index )
 	{
-		return _faces[index];
+		return faces[index];
 	}
 
 	/**
@@ -180,7 +192,7 @@ public final class FaceList
 	 */
 	public int getFaceCount()
 	{
-		return _faces.length;
+		return faces.length;
 	}
 
 	/**
@@ -188,57 +200,56 @@ public final class FaceList
 	 *
 	 * @param   faces   Array of new faces.
 	 */
-	public void set( final Triangle[] faces )
+	public void set( Triangle[] faces )
 	{
-		_faces = faces;
+		this.faces = faces;
 	}
 
 	public long getSize()
 	{
-		return super.getSize() + INT_SIZE + _faces.length * 4 * INT_SIZE;
+		return super.getSize() + INT_SIZE + faces.length * 4 * INT_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		final int faceCount = is.readInt();
+		int faceCount = is.readInt();
 
-		_faces = new Triangle[ faceCount ];
+		faces = new Triangle[ faceCount ];
 
 		for ( int i = 0 ; i < faceCount ; i++ )
 		{
-			final int v1   = is.readInt();
-			final int v2   = is.readInt();
-			final int v3   = is.readInt();
-			final int info = is.readInt();
+			int v1   = is.readInt();
+			int v2   = is.readInt();
+			int v3   = is.readInt();
+			int info = is.readInt();
 
-			_faces[ i ] = new Triangle( v1 , v2 , v3 , info );
+			faces[ i ] = new Triangle( v1 , v2 , v3 , info );
 		}
 
 		readSubChunks( is );
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "  - Writing face list" );
+			log.debug( "  - Writing face list" );
 
 		writeHeader( os );
 
-		os.writeInt( _faces.length );
+		os.writeInt( faces.length );
 
-		for ( int i = 0 ; i < _faces.length ; i++ )
+		for ( int i = 0 ; i < faces.length ; i++ )
 		{
-			os.writeInt( _faces[i].v1 );
-			os.writeInt( _faces[i].v2 );
-			os.writeInt( _faces[i].v3 );
-			os.writeInt( _faces[i].info );
+			os.writeInt( faces[i].v1 );
+			os.writeInt( faces[i].v2 );
+			os.writeInt( faces[i].v3 );
+			os.writeInt( faces[i].info );
 		}
 
 		writeSubChunks( os );
 	}
-
 }

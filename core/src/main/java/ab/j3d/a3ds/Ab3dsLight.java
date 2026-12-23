@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -46,22 +47,17 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsLight
+@Slf4j
+public class Ab3dsLight
 	extends HierarchyChunk
 {
 	/*
 	 * When present, indicates that the light source is turned off.
 	 */
-	public static final class Off
+	public static class Off
 		extends DataChunk
 	{
-		/**
-		 * Constructor of Chunk with ChunkID to be used
-		 * when the Chunk is read from inputstream.
-		 *
-		 * @param   id      ID of the chunk.
-		 */
-		public Off( final int id )
+		public Off( int id )
 		{
 			super( id );
 		}
@@ -71,13 +67,13 @@ public final class Ab3dsLight
 			return HEADER_SIZE;
 		}
 
-		public void read( final Ab3dsInputStream is )
+		public void read( Ab3dsInputStream is )
 			throws IOException
 		{
 			readHeader( is );
 		}
 
-		public void write( final Ab3dsOutputStream os )
+		public void write( Ab3dsOutputStream os )
 			throws IOException
 		{
 			writeHeader( os );
@@ -87,30 +83,30 @@ public final class Ab3dsLight
 	/**
 	 * This class defines a spot light.
 	 */
-	public static final class SpotLight
+	public static class SpotLight
 		extends DataChunk
 	{
 		/**
 		 * X-position of spot light target.
 		 */
-		public float _targetX;
+		public float targetX;
 
 		/**
 		 * Y-position of spot light target.
 		 */
-		public float _targetY;
+		public float targetY;
 
 		/**
 		 * Z-position of spot light target.
 		 */
-		public float _targetZ;
+		public float targetZ;
 
 		/**
 		 * Hot spot. Defines the light beam frustum.
 		 *
 		 * @FIXME need description here, don't know the values that go here.
 		 */
-		public float _hotspot;
+		public float hotspot;
 
 		/**
 		 * Fall-off. Defines the light strength relative to the distance
@@ -118,25 +114,25 @@ public final class Ab3dsLight
 		 *
 		 * @FIXME need description here, don't know the values that go here.
 		 */
-		public float _falloff;
+		public float falloff;
 
 		/**
 		 * Constructor with chunk ID to use reading from an input stream.
 		 *
 		 * @param   id      ID of the chunk.
 		 */
-		public SpotLight( final int id )
+		public SpotLight( int id )
 		{
 			super( id );
 
-			_targetX = 0;
-			_targetY = 0;
-			_targetZ = 0;
-			_hotspot = 0;
-			_falloff = 0;
+			targetX = 0;
+			targetY = 0;
+			targetZ = 0;
+			hotspot = 0;
+			falloff = 0;
 
 			if ( Ab3dsFile.DEBUG )
-				System.out.println( "  - Spotlight" );
+				log.debug( "  - Spotlight" );
 		}
 
 		/**
@@ -152,76 +148,67 @@ public final class Ab3dsLight
 			return HEADER_SIZE + 5 * FLOAT_SIZE;
 		}
 
-		public void read( final Ab3dsInputStream is )
+		public void read( Ab3dsInputStream is )
 			throws IOException
 		{
 			readHeader( is );
 
-			_targetX = is.readFloat();
-			_targetY = is.readFloat();
-			_targetZ = is.readFloat();
-			_hotspot = is.readFloat();
-			_falloff = is.readFloat();
+			targetX = is.readFloat();
+			targetY = is.readFloat();
+			targetZ = is.readFloat();
+			hotspot = is.readFloat();
+			falloff = is.readFloat();
 		}
 
-		public void write( final Ab3dsOutputStream os )
+		public void write( Ab3dsOutputStream os )
 			throws IOException
 		{
 			writeHeader( os );
 
-			os.writeFloat( _targetX );
-			os.writeFloat( _targetY );
-			os.writeFloat( _targetZ );
-			os.writeFloat( _hotspot );
-			os.writeFloat( _falloff );
+			os.writeFloat( targetX );
+			os.writeFloat( targetY );
+			os.writeFloat( targetZ );
+			os.writeFloat( hotspot );
+			os.writeFloat( falloff );
 		}
 
-		public void set( final float x , final float y , final float z , final float hotspot , final float falloff )
+		public void set( float x , float y , float z , float hotspot , float falloff )
 		{
-			_targetX = x;
-			_targetY = y;
-			_targetZ = z;
-			_hotspot = hotspot;
-			_falloff = falloff;
+			targetX = x;
+			targetY = y;
+			targetZ = z;
+			this.hotspot = hotspot;
+			this.falloff = falloff;
 		}
 	}
 
 	/**
 	 * X-position of light.
 	 */
-	private float _sourceX;
+	private float sourceX;
 
 	/**
 	 * Y-position of light.
 	 */
-	private float _sourceY;
+	private float sourceY;
 
 	/**
 	 * Z-position of light.
 	 */
-	private float _sourceZ;
+	private float sourceZ;
 
-	/**
-	 * Default constructor.
-	 */
 	public Ab3dsLight()
 	{
 		this( OBJ_LIGHT );
 	}
 
-	/**
-	 * Constructor of Chunk with ChunkID to be used
-	 * when the Chunk is read from inputstream.
-	 *
-	 * @param   id      ID of the chunk.
-	 */
-	public Ab3dsLight( final int id )
+	public Ab3dsLight( int id )
 	{
 		super(id);
 
-		_sourceX = 0;
-		_sourceY = 0;
-		_sourceZ = 0;
+		sourceX = 0;
+		sourceY = 0;
+		sourceZ = 0;
 	}
 
 	/**
@@ -231,11 +218,11 @@ public final class Ab3dsLight
 	 * @param   y   Y-position of light source.
 	 * @param   z   Z-position of light source.
 	 */
-	public void set( final float x , final float y , final float z )
+	public void set( float x , float y , float z )
 	{
-		_sourceX = x;
-		_sourceY = y;
-		_sourceZ = z;
+		sourceX = x;
+		sourceY = y;
+		sourceZ = z;
 	}
 
 	public long getSize()
@@ -243,26 +230,26 @@ public final class Ab3dsLight
 		return super.getSize() + 3 * FLOAT_SIZE;
 	}
 
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
-		_sourceX = is.readFloat();
-		_sourceY = is.readFloat();
-		_sourceZ = is.readFloat();
+		sourceX = is.readFloat();
+		sourceY = is.readFloat();
+		sourceZ = is.readFloat();
 
 		readSubChunks( is );
 	}
 
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		writeHeader( os );
 
-		os.writeFloat( _sourceX );
-		os.writeFloat( _sourceY );
-		os.writeFloat( _sourceZ );
+		os.writeFloat( sourceX );
+		os.writeFloat( sourceY );
+		os.writeFloat( sourceZ );
 
 		writeSubChunks( os );
 	}

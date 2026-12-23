@@ -20,6 +20,7 @@
  */
 package ab.j3d;
 
+import lombok.*;
 /**
  * This is an implementation of {@link Bounds2D} with constant properties.
  *
@@ -32,47 +33,43 @@ public class ConstBounds2D
 	/**
 	 * Minimum X coordinate of these bounds.
 	 */
-	private final double _minX;
+	@Getter
+	private final double minX;
 
 	/**
 	 * Minimum Y coordinate of these bounds.
 	 */
-	private final double _minY;
+	@Getter
+	private final double minY;
 
 	/**
 	 * Maximum X coordinate of these bounds.
 	 */
-	private final double _maxX;
+	@Getter
+	private final double maxX;
 
 	/**
 	 * Maximum Y coordinate of these bounds.
 	 */
-	private final double _maxY;
+	@Getter
+	private final double maxY;
 
 	/**
 	 * Constructs bounds from other bounds.
 	 *
 	 * @param   bounds  Bounds whose properties to copy.
 	 */
-	public ConstBounds2D( final Bounds2D bounds )
+	public ConstBounds2D( Bounds2D bounds )
 	{
 		this( bounds.getMinX(), bounds.getMinY(), bounds.getMaxX(), bounds.getMaxY() );
 	}
 
-	/**
-	 * Construct bounds.
-	 *
-	 * @param   minX    Minimum X coordinate of bounds.
-	 * @param   minY    Minimum Y coordinate of bounds.
-	 * @param   maxX    Maximum X coordinate of bounds.
-	 * @param   maxY    Maximum Y coordinate of bounds.
-	 */
-	public ConstBounds2D( final double minX, final double minY, final double maxX, final double maxY )
+	public ConstBounds2D( double minX, double minY, double maxX, double maxY )
 	{
-		_minX = minX;
-		_minY = minY;
-		_maxX = maxX;
-		_maxY = maxY;
+		this.minX = minX;
+		this.minY = minY;
+		this.maxX = maxX;
+		this.maxY = maxY;
 	}
 
 	@Override
@@ -85,49 +82,5 @@ public class ConstBounds2D
 	public VarBounds2D toVar()
 	{
 		return new VarBounds2D( this );
-	}
-
-	/**
-	 * Get minimum X coordinate of bounds.
-	 *
-	 * @return  Minimum X coordinate of bounds.
-	 */
-	@Override
-	public double getMinX()
-	{
-		return _minX;
-	}
-
-	/**
-	 * Get minimum Y coordinate of bounds.
-	 *
-	 * @return  Minimum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMinY()
-	{
-		return _minY;
-	}
-
-	/**
-	 * Get maximum X coordinate of bounds.
-	 *
-	 * @return  Maximum X coordinate of bounds.
-	 */
-	@Override
-	public double getMaxX()
-	{
-		return _maxX;
-	}
-
-	/**
-	 * Get maximum Y coordinate of bounds.
-	 *
-	 * @return  Maximum Y coordinate of bounds.
-	 */
-	@Override
-	public double getMaxY()
-	{
-		return _maxY;
 	}
 }

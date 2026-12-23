@@ -20,6 +20,7 @@
  */
 package ab.j3d.loader.max3ds;
 
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.io.*;
 import java.util.*;
@@ -42,201 +43,192 @@ import ab.j3d.*;
 class KeyFrameChunk
 	extends Chunk
 {
-	String _name;
+	String name;
 
-	short _parent;
+	short parent;
 
-	short _id;
+	short id;
 
-	Vector3f _pivot;
+	Vector3f pivot;
 
-	ArrayList<Frame> _track;
+	ArrayList<Frame> track;
 
-	float _morphSmoothAngle;
+	float morphSmoothAngle;
 
-	Vector3f _boundingBoxMin;
+	Vector3f boundingBoxMin;
 
-	Vector3f _boundingBoxMax;
+	Vector3f boundingBoxMax;
 
-	KeyFrameChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	KeyFrameChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_track = new ArrayList<Frame>();
+		track = new ArrayList<>();
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
-			case NODE_ID :
-				_id = readShort( in );
-				break;
-
-			case TRACK_HEADER :
-				_name = readCString( in );
+			case NODE_ID -> id = readShort( in );
+			case TRACK_HEADER ->
+			{
+				name = readCString( in );
 				 readShort( in ); /* flag1 */
 				readShort( in ); /* flag2 */
-				_parent = readShort( in );
-				break;
-
-			case TRACK_PIVOT :
-				_pivot = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case TRACK_POS_TAG :
+				parent = readShort( in );
+			}
+			case TRACK_PIVOT -> pivot = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			case TRACK_POS_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._position = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+					frame.position = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				}
-				break;
-
-			case TRACK_ROT_TAG :
+			}
+			case TRACK_ROT_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					final float angle = readFloat( in );
-					final float axisX = readFloat( in );
-					final float axisY = readFloat( in );
-					final float axisZ = readFloat( in );
+					float angle = readFloat( in );
+					float axisX = readFloat( in );
+					float axisY = readFloat( in );
+					float axisZ = readFloat( in );
 
-					frame._rotation = Matrix3D.getRotationTransform( 0.0, 0.0, 0.0, (double)axisX, (double)axisY, (double)axisZ, (double)angle );
+					frame.rotation = Matrix3D.getRotationTransform( 0.0, 0.0, 0.0, (double)axisX, (double)axisY, (double)axisZ, (double)angle );
 				}
-				break;
-
-			case TRACK_SCL_TAG :
+			}
+			case TRACK_SCL_TAG ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._scale = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+					frame.scale = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
 				}
-				break;
-
-			case MORPH_SMOOTH :
-				_morphSmoothAngle = readFloat( in );
-				break;
-
-			case KEY_FOV_TRACK :
+			}
+			case MORPH_SMOOTH -> morphSmoothAngle = readFloat( in );
+			case KEY_FOV_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._fieldOfView = readFloat( in );
+					frame.fieldOfView = readFloat( in );
 				}
-				break;
-
-			case KEY_ROLL_TRACK :
+			}
+			case KEY_ROLL_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._roll = readFloat( in );
+					frame.roll = readFloat( in );
 				}
-				break;
-
-			case KEY_COLOR_TRACK :
+			}
+			case KEY_COLOR_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._color = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
+					frame.color = new Color( readFloat( in ), readFloat( in ), readFloat( in ), 1.0f );
 				}
-				break;
-
-			case KEY_HOTSPOT_TRACK :
+			}
+			case KEY_HOTSPOT_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._hotSpot = readFloat( in );
+					frame.hotSpot = readFloat( in );
 				}
-				break;
-
-			case KEY_FALLOFF_TRACK :
+			}
+			case KEY_FALLOFF_TRACK ->
+			{
 				readShort( in ); /* flags */
 				readLong( in ); /* unknown */
 
 				for ( int frameCount = readInt( in ); --frameCount >= 0; )
 				{
-					final Frame frame = getFrame( readInt( in ) ); /* frame number */
+					Frame frame = getFrame( readInt( in ) ); /* frame number */
 					readShort( in ); /* acceleration data */
 
-					frame._fallOff = readFloat( in );
+					frame.fallOff = readFloat( in );
 				}
-				break;
-
-			case BOUNDING_BOX :
-				_boundingBoxMin = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				_boundingBoxMax = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
-				break;
-
-			case INSTANCE_NAME :
-				_name = readCString( in );
-				break;
-
-			default : // Ignore unknown chunks
+			}
+			case BOUNDING_BOX ->
+			{
+				boundingBoxMin = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+				boundingBoxMax = new Vector3f( readFloat( in ), readFloat( in ), readFloat( in ) );
+			}
+			case INSTANCE_NAME -> name = readCString( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 
-	private Frame getFrame( final int number )
+	private Frame getFrame( int number )
 	{
 		Frame result = null;
 
-		final ArrayList<Frame> track = _track;
+		ArrayList<Frame> track = this.track;
 
 		int i;
 		for ( i = 0; i < track.size(); i++ )
 		{
-			final Frame frame = track.get( i );
+			Frame frame = track.get( i );
 
-			if ( number > frame._number )
+			if ( number > frame.number )
 			{
 				break;
 			}
 
-			if ( number == frame._number )
+			if ( number == frame.number )
 			{
 				result = frame;
 				break;
@@ -246,7 +238,7 @@ class KeyFrameChunk
 		if ( result == null )
 		{
 			result = new Frame();
-			result._number = number;
+			result.number = number;
 			track.add( i, result );
 		}
 
@@ -255,24 +247,24 @@ class KeyFrameChunk
 
 	public static class Frame
 	{
-		public int _number = 0;
+		public int number = 0;
 
-		public Vector3f _position = null;
+		public @Nullable Vector3f position = null;
 
-		public Matrix3D _rotation = null;
+		public @Nullable Matrix3D rotation = null;
 
-		public Vector3f _scale = null;
+		public @Nullable Vector3f scale = null;
 
-		public float _fieldOfView = 0.0f;
+		public float fieldOfView = 0.0f;
 
-		public float _roll = 0.0f;
+		public float roll = 0.0f;
 
-		public String _morphName = null;
+		public @Nullable String morphName = null;
 
-		public float _hotSpot = 0.0f;
+		public float hotSpot = 0.0f;
 
-		public float _fallOff = 0.0f;
+		public float fallOff = 0.0f;
 
-		public Color _color = null;
+		public @Nullable Color color = null;
 	}
 }

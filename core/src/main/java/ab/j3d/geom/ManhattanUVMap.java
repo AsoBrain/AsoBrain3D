@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a UV-mapping that derives the u-coordinate from the Manhattan
@@ -43,8 +43,7 @@ public class ManhattanUVMap
 	/**
 	 * Transforms model units to UV coordinates.
 	 */
-	@NotNull
-	private final Matrix3D _transform;
+	private final Matrix3D transform;
 
 	/**
 	 * Constructs a new UV-map based on the Manhattan-distance from each mapped
@@ -53,24 +52,22 @@ public class ManhattanUVMap
 	 * @param   modelUnits  Size of a model unit in meters.
 	 * @param   origin      Starting point for distance calculations.
 	 */
-	public ManhattanUVMap( final double modelUnits, final Vector3D origin )
+	public ManhattanUVMap( double modelUnits, Vector3D origin )
 	{
-		_transform = new Matrix3D(
+		transform = new Matrix3D(
 			modelUnits, modelUnits, 0.0       , -modelUnits * ( origin.x + origin.y ),
 			0.0       , 0.0       , modelUnits, -modelUnits * origin.y,
 			0.0       , 0.0       , 1.0       , 0.0 );
 	}
 
-	public float[] generate( @Nullable final TextureMap textureMap, @NotNull final List<? extends Vector3D> vertexCoordinates, @Nullable final int[] vertexIndices, final boolean flipTexture )
+	public float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture )
 	{
-		final int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
+		int vertexCount = ( vertexIndices != null ) ? vertexIndices.length : vertexCoordinates.size();
 
-		final float[] result = new float[ vertexCount * 2 ];
+		float[] result = new float[ vertexCount * 2 ];
 
-		final Matrix3D transform = _transform;
-
-		final float scaleU;
-		final float scaleV;
+		float scaleU;
+		float scaleV;
 
 		if ( ( textureMap != null ) && ( textureMap.getPhysicalWidth() > 0.0f ) && ( textureMap.getPhysicalHeight() > 0.0f ) )
 		{
@@ -86,10 +83,10 @@ public class ManhattanUVMap
 		int j = 0;
 		for ( int i = 0; i < vertexCount; i++ )
 		{
-			final Vector3D vertex = vertexCoordinates.get( ( vertexIndices != null ) ? vertexIndices[ i ] : i );
+			Vector3D vertex = vertexCoordinates.get( ( vertexIndices != null ) ? vertexIndices[ i ] : i );
 
-			final float tx = (float)transform.transformX( vertex );
-			final float ty = (float)transform.transformY( vertex );
+			float tx = (float)transform.transformX( vertex );
+			float ty = (float)transform.transformY( vertex );
 
 			result[ j++ ] = flipTexture ? ty * scaleU : tx * scaleU;
 			result[ j++ ] = flipTexture ? tx * scaleV : ty * scaleV;
@@ -98,12 +95,10 @@ public class ManhattanUVMap
 		return result;
 	}
 
-	public void generate( @NotNull final Vector2f result, @Nullable final TextureMap textureMap, @NotNull final Vector3D point, @NotNull final Vector3D normal, final boolean flipTexture )
+	public void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D point, Vector3D normal, boolean flipTexture )
 	{
-		final Matrix3D transform = _transform;
-
-		final float scaleU;
-		final float scaleV;
+		float scaleU;
+		float scaleV;
 
 		if ( ( textureMap != null ) && ( textureMap.getPhysicalWidth() > 0.0f ) && ( textureMap.getPhysicalHeight() > 0.0f ) )
 		{
@@ -116,23 +111,23 @@ public class ManhattanUVMap
 			scaleV = 1.0f;
 		}
 
-		final float tx = (float)transform.transformX( point );
-		final float ty = (float)transform.transformY( point );
+		float tx = (float)transform.transformX( point );
+		float ty = (float)transform.transformY( point );
 
 		result.set( scaleU * ( flipTexture ? ty : tx ), scaleV * ( flipTexture ? tx : ty ) );
 	}
 
-	public UVGenerator getGenerator( @Nullable final TextureMap textureMap, @NotNull final Vector3D normal, final boolean flipTexture )
+	public UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture )
 	{
-		final Matrix3D uvTransform;
+		Matrix3D uvTransform;
 
 		double scaleU = 1.0;
 		double scaleV = 1.0;
 
 		if ( textureMap != null )
 		{
-			final float physicalWidth = textureMap.getPhysicalWidth();
-			final float physicalHeight = textureMap.getPhysicalHeight();
+			float physicalWidth = textureMap.getPhysicalWidth();
+			float physicalHeight = textureMap.getPhysicalHeight();
 
 			if ( ( physicalWidth > 0.0f ) && ( physicalHeight > 0.0f ) )
 			{
@@ -140,8 +135,6 @@ public class ManhattanUVMap
 				scaleV = 1.0 / physicalHeight;
 			}
 		}
-
-		final Matrix3D transform = _transform;
 
 		if ( flipTexture )
 		{
@@ -158,31 +151,22 @@ public class ManhattanUVMap
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
-		final boolean result;
-
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( obj instanceof ManhattanUVMap )
+		if ( obj instanceof ManhattanUVMap other )
 		{
-			final ManhattanUVMap other = (ManhattanUVMap)obj;
-			result = _transform.equals( other._transform );
+			return transform.equals( other.transform );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _transform.hashCode();
+		return transform.hashCode();
 	}
-
 }

@@ -56,7 +56,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * The {@link Mesh} class defines a mesh during the tessellation process.
@@ -100,91 +100,62 @@ public class Mesh
 		 * @return  <code>true</code> if region is "inside";
 		 *          <code>false</code> if region is "outside".
 		 */
-		boolean isInside( final int windingNumber )
+		boolean isInside( int windingNumber )
 		{
-			final boolean result;
+			boolean result;
 
 			switch ( this )
 			{
-				case ODD:
-					result = ( ( windingNumber & 1 ) != 0 );
-					break;
-
-				case NONZERO:
-					result = ( windingNumber != 0 );
-					break;
-
-				case POSITIVE:
-					result = ( windingNumber > 0 );
-					break;
-
-				case NEGATIVE:
-					result = ( windingNumber < 0 );
-					break;
-
-				case ABS_GEQ_TWO:
-					result = ( windingNumber >= 2 ) || ( windingNumber <= -2 );
-					break;
-
-				default:
-					throw new AssertionError( this );
+				case ODD -> result = ( ( windingNumber & 1 ) != 0 );
+				case NONZERO -> result = ( windingNumber != 0 );
+				case POSITIVE -> result = ( windingNumber > 0 );
+				case NEGATIVE -> result = ( windingNumber < 0 );
+				case ABS_GEQ_TWO -> result = ( windingNumber >= 2 ) || ( windingNumber <= -2 );
+				default -> throw new AssertionError( this );
 			}
 
 			return result;
 		}
-
 	}
 
-	/**
-	 * Winding rule of mesh.
-	 */
 	final WindingRule windingRule;
 
-	/**
-	 * head of vertex list
-	 */
-	Vertex _vertexListHead;
+	Vertex vertexListHead;
 
-	/**
-	 * head of face list
-	 */
-	Face _faceListHead;
+	Face faceListHead;
 
-	/**
-	 * head of edge list
-	 */
-	HalfEdge _edgeListHead;
+	HalfEdge edgeListHead;
 
 	/**
 	 * symmetric counterpart of head of edge list
 	 */
-	HalfEdge _edgeListHeadSymmetric;
+	HalfEdge edgeListHeadSymmetric;
 
 	/**
 	 * Most recently added edge of contour that is being build. This is
 	 * <code>null</code> if no contour is started yet or the contour is
 	 * finished.
 	 */
-	private HalfEdge _lastContourEdge;
+	private @Nullable HalfEdge lastContourEdge;
 
 	/**
 	 * Flag to indicate that {@link #finish} was called.
 	 */
-	private boolean _finished;
+	private boolean finished;
 
 	/**
 	 * Flag to indicate that the mesh was tessellated.
 	 *
 	 * @see     #constructPrimitives
 	 */
-	private boolean _tessellated;
+	private boolean tessellated;
 
 	/**
 	 * Flag to indicate that the mesh was outlined.
 	 *
 	 * @see     #constructOutlines
 	 */
-	private boolean _outlined;
+	private boolean outlined;
 
 	/**
 	 * Creates a new mesh with no edges, no vertices, and no loops (what we
@@ -192,17 +163,17 @@ public class Mesh
 	 *
 	 * @param   windingRule     Winding rule of mesh.
 	 */
-	public Mesh( final WindingRule windingRule )
+	public Mesh( WindingRule windingRule )
 	{
 		this.windingRule = windingRule;
 
-		final Vertex vertexListHead = new Vertex();
+		var vertexListHead = new Vertex();
 		vertexListHead.prev = vertexListHead;
 		vertexListHead.next = vertexListHead;
 		vertexListHead.anEdge = null;
 		vertexListHead.vertexIndex = -1;
 
-		final Face faceListHead = new Face();
+		var faceListHead = new Face();
 		faceListHead.prev = faceListHead;
 		faceListHead.next = faceListHead;
 		faceListHead.anEdge = null;
@@ -210,7 +181,7 @@ public class Mesh
 		faceListHead.rendered = false;
 		faceListHead.inside = false;
 
-		final HalfEdge edgeListHead  = new HalfEdge( true );
+		var edgeListHead  = new HalfEdge( true );
 		edgeListHead.next = edgeListHead;
 		edgeListHead.ccwAroundOrigin = null;
 		edgeListHead.ccwAroundLeftFace = null;
@@ -219,7 +190,7 @@ public class Mesh
 		edgeListHead.winding = 0;
 		edgeListHead.activeRegion = null;
 
-		final HalfEdge edgeListHeadSymmetric = new HalfEdge( false );
+		var edgeListHeadSymmetric = new HalfEdge( false );
 		edgeListHeadSymmetric.next = edgeListHeadSymmetric;
 		edgeListHeadSymmetric.ccwAroundOrigin = null;
 		edgeListHeadSymmetric.ccwAroundLeftFace = null;
@@ -231,15 +202,15 @@ public class Mesh
 		edgeListHead.symmetric = edgeListHeadSymmetric;
 		edgeListHeadSymmetric.symmetric = edgeListHead;
 
-		_vertexListHead = vertexListHead;
-		_faceListHead = faceListHead;
-		_edgeListHead = edgeListHead;
-		_edgeListHeadSymmetric = edgeListHeadSymmetric;
+		this.vertexListHead = vertexListHead;
+		this.faceListHead = faceListHead;
+		this.edgeListHead = edgeListHead;
+		this.edgeListHeadSymmetric = edgeListHeadSymmetric;
 
-		_lastContourEdge = null;
-		_finished = false;
-		_tessellated = false;
-		_outlined = false;
+		lastContourEdge = null;
+		finished = false;
+		tessellated = false;
+		outlined = false;
 	}
 
 	/**
@@ -248,7 +219,7 @@ public class Mesh
 	 */
 	public void beginContour()
 	{
-		_lastContourEdge = null;
+		lastContourEdge = null;
 	}
 
 	/**
@@ -258,7 +229,7 @@ public class Mesh
 	 * @param   x   X coordinate of vertex.
 	 * @param   y   Y coordinate of vertex.
 	 */
-	public void addVertex( final double x, final double y )
+	public void addVertex( double x, double y )
 	{
 		addVertex( new Vector2D( x, y ) );
 	}
@@ -269,14 +240,14 @@ public class Mesh
 	 *
 	 * @param   location    Location of vertex.
 	 */
-	public void addVertex( final Vector2D location )
+	public void addVertex( Vector2D location )
 	{
-		if ( _finished )
+		if ( finished )
 		{
 			throw new IllegalStateException( "finish() called" );
 		}
 
-		HalfEdge edge = _lastContourEdge;
+		HalfEdge edge = lastContourEdge;
 		if ( edge == null )
 		{
 			/* Make a self-loop (one vertex, one edge). */
@@ -305,7 +276,7 @@ public class Mesh
 		edge.winding = 1;
 		edge.symmetric.winding = -1;
 
-		_lastContourEdge = edge;
+		lastContourEdge = edge;
 	}
 
 	/**
@@ -313,7 +284,7 @@ public class Mesh
 	 */
 	public void endContour()
 	{
-		_lastContourEdge = null;
+		lastContourEdge = null;
 	}
 
 	/**
@@ -323,19 +294,19 @@ public class Mesh
 	 */
 	public void finish()
 	{
-		if ( _finished )
+		if ( finished )
 		{
 			throw new IllegalStateException( "finish() called" );
 		}
 
-		_lastContourEdge = null;
+		lastContourEdge = null;
 
-		final Sweep sweep = new Sweep( this );
+		var sweep = new Sweep( this );
 		sweep.computeInterior();
 
-		_finished = true;
-		_tessellated = false;
-		_outlined = false;
+		finished = true;
+		tessellated = false;
+		outlined = false;
 	}
 
 	/**
@@ -346,14 +317,14 @@ public class Mesh
 	 *
 	 * @return  All triangles in the mesh.
 	 */
-	public int[] constructTriangles( final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	public int[] constructTriangles( HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		if ( !_finished )
+		if ( !finished )
 		{
 			throw new IllegalStateException( "need finish()" );
 		}
 
-		if ( _outlined )
+		if ( outlined )
 		{
 			throw new IllegalStateException( "not possible after outline()" );
 		}
@@ -370,23 +341,22 @@ public class Mesh
 	 *
 	 * @return  List of primitives that form the tessellation.
 	 */
-	@NotNull
-	public List<TessellationPrimitive> constructPrimitives( final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	public List<TessellationPrimitive> constructPrimitives( HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		if ( !_finished )
+		if ( !finished )
 		{
 			throw new IllegalStateException( "need finish()" );
 		}
 
-		if ( _outlined )
+		if ( outlined )
 		{
 			throw new IllegalStateException( "not possible after outline()" );
 		}
 
-		if ( !_tessellated )
+		if ( !tessellated )
 		{
 			MonotoneTessellator.tessellateInterior( this );
-			_tessellated = true;
+			tessellated = true;
 		}
 
 		return TesselationConstructor.constructPrimitives( this, vertexList, counterClockwise );
@@ -401,14 +371,14 @@ public class Mesh
 	 *
 	 * @return  Outlines of shape.
 	 */
-	public List<int[]> constructOutlines( final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	public List<int[]> constructOutlines( HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		if ( !_finished )
+		if ( !finished )
 		{
 			throw new IllegalStateException( "need finish()" );
 		}
 
-		if ( !_outlined )
+		if ( !outlined )
 		{
 			/*
 			 * If the user wants only the boundary contours, we throw away all edges
@@ -416,7 +386,7 @@ public class Mesh
 			 * Otherwise we tessellate all the regions marked "inside".
 			 */
 			setWindingNumber( 1, true );
-			_outlined = true;
+			outlined = true;
 		}
 
 		return TesselationConstructor.constructOutlines( this, vertexList, counterClockwise );
@@ -430,13 +400,12 @@ public class Mesh
 	 *
 	 * @return  Edge of loop.
 	 */
-	@NotNull
 	HalfEdge createSelfLoopEdge()
 	{
-		final HalfEdge result = HalfEdge.makeEdge( _edgeListHead );
-		makeVertex( result, _vertexListHead );
-		makeVertex( result.symmetric, _vertexListHead );
-		HalfEdge.makeFace( result, _faceListHead );
+		HalfEdge result = HalfEdge.makeEdge( edgeListHead );
+		makeVertex( result, vertexListHead );
+		makeVertex( result.symmetric, vertexListHead );
+		HalfEdge.makeFace( result, faceListHead );
 		return result;
 	}
 
@@ -449,11 +418,11 @@ public class Mesh
 	 * @param   keepOutlineOnly     Delete edges which do not separate interior
 	 *                              from exterior regions.
 	 */
-	void setWindingNumber( final int windingNumber, final boolean keepOutlineOnly )
+	void setWindingNumber( int windingNumber, boolean keepOutlineOnly )
 	{
 		HalfEdge eNext;
 
-		for ( HalfEdge e = _edgeListHead.next; e != _edgeListHead; e = eNext )
+		for ( HalfEdge e = edgeListHead.next; e != edgeListHead; e = eNext )
 		{
 			eNext = e.next;
 			if ( e.symmetric.leftFace.inside != e.leftFace.inside )
@@ -483,11 +452,11 @@ public class Mesh
 	 * the new vertex *before* vNext so that algorithms which walk the vertex
 	 * list will not see the newly created vertices.
 	 */
-	static Vertex makeVertex( final HalfEdge eOrig, final Vertex vNext )
+	static Vertex makeVertex( HalfEdge eOrig, Vertex vNext )
 	{
-		final Vertex result = new Vertex();
+		var result = new Vertex();
 
-		final Vertex vPrev;
+		Vertex vPrev;
 
 		/* insert in circular doubly-linked list before vNext */
 		vPrev = vNext.prev;
@@ -519,10 +488,10 @@ public class Mesh
 	 * @param   vertex      Vertex to delete.
 	 * @param   newOrigin   New origin of affected edges.
 	 */
-	static void killVertex( final Vertex vertex, final Vertex newOrigin )
+	static void killVertex( Vertex vertex, @Nullable Vertex newOrigin )
 	{
 		/* change the origin of all affected edges */
-		final HalfEdge startEdge = vertex.anEdge;
+		HalfEdge startEdge = vertex.anEdge;
 		HalfEdge edge = startEdge;
 		do
 		{
@@ -532,8 +501,8 @@ public class Mesh
 		while ( edge != startEdge );
 
 		/* delete from circular double-linked list */
-		final Vertex previous = vertex.prev;
-		final Vertex next = vertex.next;
+		Vertex previous = vertex.prev;
+		Vertex next = vertex.next;
 		next.prev = previous;
 		previous.next = next;
 	}
@@ -545,10 +514,10 @@ public class Mesh
 	 * @param   face            Face to remove.
 	 * @param   newLeftFace     New left face of affected edges.
 	 */
-	static void killFace( final Face face, final Face newLeftFace )
+	static void killFace( Face face, @Nullable Face newLeftFace )
 	{
 		/* change the left face of all affected edges */
-		final HalfEdge startEdge = face.anEdge;
+		HalfEdge startEdge = face.anEdge;
 		HalfEdge edge = startEdge;
 		do
 		{
@@ -558,8 +527,8 @@ public class Mesh
 		while ( edge != startEdge );
 
 		/* delete from circular doubly-linked list */
-		final Face previous = face.prev;
-		final Face next = face.next;
+		Face previous = face.prev;
+		Face next = face.next;
 		next.prev = previous;
 		previous.next = next;
 	}
@@ -594,7 +563,7 @@ public class Mesh
 	 *  <li>If eDst == eOrg->Oprev, the old vertex will have a single edge.</li>
 	 * </ul>
 	 */
-	static void spliceMesh( final HalfEdge eOrg, final HalfEdge eDst )
+	static void spliceMesh( HalfEdge eOrg, HalfEdge eDst )
 	{
 		boolean joiningLoops = false;
 		boolean joiningVertices = false;
@@ -627,7 +596,6 @@ public class Mesh
 			}
 			if ( !joiningLoops )
 			{
-
 				/* We split one loop into two -- the new loop is eDst.Lface.
 				 * Make sure the old face points to a valid half-edge.
 				 */

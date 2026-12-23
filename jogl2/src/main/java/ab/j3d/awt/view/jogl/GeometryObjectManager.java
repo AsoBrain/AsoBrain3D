@@ -21,7 +21,7 @@ package ab.j3d.awt.view.jogl;
 import java.util.*;
 
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides geometry objects, which are automatically created when first
@@ -32,37 +32,26 @@ import org.jetbrains.annotations.*;
  */
 public class GeometryObjectManager
 {
-	/**
-	 * Factory used to create geometry objects.
-	 */
-	private final GeometryObjectFactory _geometryObjectFactory;
+	private final GeometryObjectFactory geometryObjectFactory;
 
 	/**
 	 * Geometry objects being managed.
 	 */
-	private final Map<Key, GeometryObject> _geometryObjects = new HashMap<Key, GeometryObject>();
+	private final Map<Key, GeometryObject> geometryObjects = new HashMap<>();
 
 	/**
 	 * Geometry objects that were not used during the last frame.
 	 */
-	private final Set<Key> _usedGeometryObjects = new HashSet<Key>();
+	private final Set<Key> usedGeometryObjects = new HashSet<>();
 
-	/**
-	 * Constructs a new manager for geometry objects.
-	 */
 	public GeometryObjectManager()
 	{
 		this( new GeometryObjectFactory() );
 	}
 
-	/**
-	 * Constructs a new manager for geometry objects.
-	 *
-	 * @param geometryObjectFactory Creates the managed geometry objects.
-	 */
-	public GeometryObjectManager( final GeometryObjectFactory geometryObjectFactory )
+	public GeometryObjectManager( GeometryObjectFactory geometryObjectFactory )
 	{
-		_geometryObjectFactory = geometryObjectFactory;
+		this.geometryObjectFactory = geometryObjectFactory;
 	}
 
 	/**
@@ -73,11 +62,8 @@ public class GeometryObjectManager
 	 *
 	 * @return Geometry object.
 	 */
-	@NotNull
-	public GeometryObject getGeometryObject( @NotNull final FaceGroup faceGroup, @NotNull final GeometryType type )
+	public GeometryObject getGeometryObject( FaceGroup faceGroup, GeometryType type )
 	{
-		final Map<Key, GeometryObject> geometryObjects = _geometryObjects;
-
 		// Ensure that all vertex normals are generated. Otherwise Key.hashCode/equals are likely to change!
 		for ( Face3D face : faceGroup.getFaces() )
 		{
@@ -87,16 +73,16 @@ public class GeometryObjectManager
 			}
 		}
 
-		final Key key = new Key( faceGroup, type );
+		var key = new Key( faceGroup, type );
 		GeometryObject result = geometryObjects.get( key );
 
 		if ( result == null )
 		{
-			result = _geometryObjectFactory.newGeometryObject( Collections.singletonList( faceGroup ), type );
+			result = geometryObjectFactory.newGeometryObject( Collections.singletonList( faceGroup ), type );
 			geometryObjects.put( key, result );
 		}
 
-		_usedGeometryObjects.add( key );
+		usedGeometryObjects.add( key );
 
 		return result;
 	}
@@ -106,8 +92,7 @@ public class GeometryObjectManager
 	 */
 	public void frameRendered()
 	{
-		Map<Key, GeometryObject> geometryObjects = _geometryObjects;
-		Set<Key> usedKeys = _usedGeometryObjects;
+		Set<Key> usedKeys = usedGeometryObjects;
 
 		/*
 		 * Copy all used entries to a new cache.
@@ -138,13 +123,13 @@ public class GeometryObjectManager
 	 */
 	public void dispose()
 	{
-		for ( final GeometryObject geometryObject : _geometryObjects.values() )
+		for ( GeometryObject geometryObject : geometryObjects.values() )
 		{
 			geometryObject.delete();
 		}
-		_geometryObjects.clear();
+		geometryObjects.clear();
 
-		_usedGeometryObjects.clear();
+		usedGeometryObjects.clear();
 	}
 
 	/**
@@ -155,47 +140,29 @@ public class GeometryObjectManager
 		/**
 		 * Faces to be included in the geometry.
 		 */
-		private final FaceGroup _faceGroup;
+		private final @Nullable FaceGroup faceGroup;
 
-		/**
-		 * Type of geometry.
-		 */
-		private final GeometryType _type;
+		private final @Nullable GeometryType type;
 
-		/**
-		 * Construct key.
-		 *
-		 * @param   faceGroup   Faces to be included in the geometry.
-		 * @param   type        Type of geometry.
-		 */
-		private Key( final FaceGroup faceGroup, final GeometryType type )
+		private Key( FaceGroup faceGroup, GeometryType type )
 		{
-			_faceGroup = faceGroup;
-			_type = type;
+			this.faceGroup = faceGroup;
+			this.type = type;
 		}
 
-		public boolean equals( final Object obj )
+		public boolean equals( @Nullable Object obj )
 		{
-			final boolean result;
-
-			if ( obj instanceof Key )
+			if ( obj instanceof Key other )
 			{
-				final Key other = (Key)obj;
-				result = ( _type == other._type ) && _faceGroup.equals( other._faceGroup );
+				return ( type == other.type ) && faceGroup.equals( other.faceGroup );
 			}
-			else
-			{
-				result = false;
-			}
-
-			return result;
+			return false;
 		}
 
 		public int hashCode()
 		{
-			return ( ( _faceGroup != null ) ? _faceGroup.hashCode() : 0 ) ^
-			       ( ( _type != null ) ? _type.hashCode() : 0 );
+			return ( ( faceGroup != null ) ? faceGroup.hashCode() : 0 ) ^
+			       ( ( type != null ) ? type.hashCode() : 0 );
 		}
-
 	}
 }

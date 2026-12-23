@@ -34,115 +34,96 @@ import ab.j3d.appearance.*;
 class MaterialChunk
 	extends Chunk
 {
-	String _name;
+	String name;
 
-	BasicAppearance _appearance;
+	BasicAppearance appearance;
 
-	TextureMapChunk _textureMapOne;
+	TextureMapChunk textureMapOne;
 
-	TextureMapChunk _textureMapTwo;
+	TextureMapChunk textureMapTwo;
 
-	TextureMapChunk _reflectionMap;
+	TextureMapChunk reflectionMap;
 
-	TextureMapChunk _bumpMap;
+	TextureMapChunk bumpMap;
 
-	MaterialChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	MaterialChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		_appearance = new BasicAppearance();
+		appearance = new BasicAppearance();
 
 		super.processChunk( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
-		final BasicAppearance appearance = _appearance;
+		BasicAppearance appearance = this.appearance;
 
-		final ColorChunk colorChunk;
+		ColorChunk colorChunk;
 
 		switch ( chunkType )
 		{
-			case MAT_NAME:
-				_name = readCString( in );
-				break;
-
-			case MAT_AMB_COLOR:
+			case MAT_NAME -> name = readCString( in );
+			case MAT_AMB_COLOR ->
+			{
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
 				appearance.setAmbientColor( colorChunk.getColor() );
-				break;
-
-			case MAT_DIF_COLOR:
+			}
+			case MAT_DIF_COLOR ->
+			{
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
 				appearance.setDiffuseColor( colorChunk.getColor() );
-				break;
-
-			case MAT_SPEC_CLR:
+			}
+			case MAT_SPEC_CLR ->
+			{
 				colorChunk = new ColorChunk( in, chunkType, remainingChunkBytes );
 				appearance.setSpecularColor( colorChunk.getColor() );
-				break;
-
-			case MAT_SHINE:
-				appearance.setShininess( (int)( 128.0f * new PercentageChunk( in, chunkType, remainingChunkBytes )._percentage ) );
-				break;
-
-			case MAT_ALPHA:
-				final Color4 oldDiffuseColor = appearance.getDiffuseColor();
-				final float newAlpha = 1.0f - new PercentageChunk( in, chunkType, remainingChunkBytes )._percentage;
+			}
+			case MAT_SHINE -> appearance.setShininess( (int)( 128.0f * new PercentageChunk( in, chunkType, remainingChunkBytes ).percentage ) );
+			case MAT_ALPHA ->
+			{
+				Color4 oldDiffuseColor = appearance.getDiffuseColor();
+				float newAlpha = 1.0f - new PercentageChunk( in, chunkType, remainingChunkBytes ).percentage;
 				if ( newAlpha != oldDiffuseColor.getAlphaFloat() )
 				{
 					appearance.setDiffuseColor( new Color4f( oldDiffuseColor.getRedFloat(), oldDiffuseColor.getGreenFloat(), oldDiffuseColor.getBlueFloat(), newAlpha ) );
 				}
-				break;
-
-			case IN_TRANC_FLAG:
-				break;
-
-			case TEXMAP_ONE:
-				_textureMapOne = new TextureMapChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case MAT_TEX_BUMPMAP:
-				_bumpMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case MAT_SOFTEN:
-				break;
-
-			case MAT_REFL_BLUR:
-				break;
-
-			case MAT_WIRE_ABS:
-				break;
-
-			case MAT_REFLECT_MAP:
-				_reflectionMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			case MAT_TWO_SIDED:
+			}
+			case IN_TRANC_FLAG ->
+			{
+			}
+			case TEXMAP_ONE -> textureMapOne = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+			case MAT_TEX_BUMPMAP -> bumpMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+			case MAT_SOFTEN ->
+			{
+			}
+			case MAT_REFL_BLUR ->
+			{
+			}
+			case MAT_WIRE_ABS ->
+			{
+			}
+			case MAT_REFLECT_MAP -> reflectionMap = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+			case MAT_TWO_SIDED ->
+			{
 				/* how can we set this in the material? */
-				break;
-
-			case MAT_FALLOFF:
-				break;
-
-			case MAT_WIREFRAME_ON:
-				break;
-
-			case MAT_TEX2MAP:
-				_textureMapTwo = new TextureMapChunk( in, chunkType, remainingChunkBytes );
-				break;
-
-			default:
-				skipFully( in, remainingChunkBytes );
+			}
+			case MAT_FALLOFF ->
+			{
+			}
+			case MAT_WIREFRAME_ON ->
+			{
+			}
+			case MAT_TEX2MAP -> textureMapTwo = new TextureMapChunk( in, chunkType, remainingChunkBytes );
+			default -> skipFully( in, remainingChunkBytes );
 		}
 	}
 }

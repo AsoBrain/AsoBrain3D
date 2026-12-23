@@ -18,8 +18,9 @@
  */
 package ab.j3d.appearance;
 
+import lombok.*;
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Abstract implementation of the {@link TextureMap} interface.
@@ -29,125 +30,59 @@ import org.jetbrains.annotations.*;
 public abstract class AbstractTextureMap
 	implements TextureMap
 {
-	/**
-	 * Name of the texture.
-	 */
-	private String _name = null;
+	@Getter
+	@Setter
+	private @Nullable String name = null;
 
 	/**
 	 * Physical width of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
-	private float _physicalWidth;
+	@Getter
+	@Setter
+	private float physicalWidth;
 
 	/**
 	 * Physical height of map in meters (<code>0.0</code>0 if indeterminate).
 	 */
-	private float _physicalHeight;
+	@Getter
+	@Setter
+	private float physicalHeight;
 
-	/**
-	 * Construct map with indeterminate physical dimensions.
-	 */
 	protected AbstractTextureMap()
 	{
-		_name = null;
-		_physicalWidth = 0.0f;
-		_physicalHeight = 0.0f;
+		name = null;
+		physicalWidth = 0.0f;
+		physicalHeight = 0.0f;
 	}
 
-	/**
-	 * Construct map.
-	 *
-	 * @param name           Name of the texture.
-	 * @param physicalWidth  Physical width in meters (<code>0.0</code> if unknown).
-	 * @param physicalHeight Physical height in meters (<code>0.0</code> if unknown).
-	 */
-	protected AbstractTextureMap( final String name, final float physicalWidth, final float physicalHeight )
+	protected AbstractTextureMap( String name, float physicalWidth, float physicalHeight )
 	{
-		_name = name;
-		_physicalWidth = physicalWidth;
-		_physicalHeight = physicalHeight;
+		this.name = name;
+		this.physicalWidth = physicalWidth;
+		this.physicalHeight = physicalHeight;
 	}
 
 	@Override
-	@NotNull
-	public String getName()
+	public boolean equals( @Nullable Object other )
 	{
-		return _name;
-	}
-
-	/**
-	 * Sets the name of the texture.
-	 *
-	 * @param name Texture name.
-	 */
-	public void setName( @NotNull final String name )
-	{
-		_name = name;
-	}
-
-	@Override
-	public float getPhysicalWidth()
-	{
-		return _physicalWidth;
-	}
-
-	/**
-	 * Set physical width of map in meters. If available, this can be used to
-	 * correctly scale the map in a virtual environment.
-	 *
-	 * @param   physicalWidth   Physical width of map in meters;
-	 *                          <code>0.0</code> if indeterminate.
-	 */
-	public void setPhysicalWidth( final float physicalWidth )
-	{
-		_physicalWidth = physicalWidth;
-	}
-
-	@Override
-	public float getPhysicalHeight()
-	{
-		return _physicalHeight;
-	}
-
-	/**
-	 * Set physical height of map in meters. If available, this can be used to
-	 * correctly scale the map in a virtual environment.
-	 *
-	 * @param   physicalHeight  Physical height of map in meters;
-	 *                          <code>0.0</code> if indeterminate.
-	 */
-	public void setPhysicalHeight( final float physicalHeight )
-	{
-		_physicalHeight = physicalHeight;
-	}
-
-	@Override
-	public boolean equals( final Object other )
-	{
-		final boolean result;
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( other instanceof TextureMap )
+		if ( other instanceof TextureMap map )
 		{
-			final TextureMap map = (TextureMap)other;
-			result = MathTools.equals( _name, map.getName() ) &&
-			         ( _physicalWidth == map.getPhysicalWidth() ) &&
-			         ( _physicalHeight == map.getPhysicalHeight() );
+			return MathTools.equals( name, map.getName() ) &&
+			         ( physicalWidth == map.getPhysicalWidth() ) &&
+			         ( physicalHeight == map.getPhysicalHeight() );
 		}
-		else
-		{
-			result = false;
-		}
-		return result;
+		return false;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _name.hashCode() ^
-		       Float.floatToRawIntBits( _physicalWidth ) ^
-		       Float.floatToRawIntBits( _physicalHeight );
+		return name.hashCode() ^
+		       Float.floatToRawIntBits( physicalWidth ) ^
+		       Float.floatToRawIntBits( physicalHeight );
 	}
 }

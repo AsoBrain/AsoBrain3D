@@ -35,22 +35,17 @@ public class TransformUVGenerator
 	/**
 	 * Transform from 3D model to 2D U/V-coordinates.
 	 */
-	private final Matrix3D _uvTransform;
+	private final Matrix3D uvTransform;
 
-	/**
-	 * Construct generator.
-	 *
-	 * @param   uvTransform     Transform from 3D model to 2D U/V-coordinates.
-	 */
-	TransformUVGenerator( final Matrix3D uvTransform )
+	TransformUVGenerator( Matrix3D uvTransform )
 	{
-		_uvTransform = uvTransform;
+		this.uvTransform = uvTransform;
 	}
 
 	@Override
-	public void generate( final double x, final double y, final double z )
+	public void generate( double x, double y, double z )
 	{
-		final Matrix3D transform = _uvTransform;
+		Matrix3D transform = uvTransform;
 		setU( (float)transform.transformX( x, y, z ) );
 		setV( (float)transform.transformY( x, y, z ) );
 	}

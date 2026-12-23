@@ -24,7 +24,7 @@ import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines a mapping from spatial coordinates to texture coordinates.
@@ -44,7 +44,7 @@ public interface UVMap
 	 *
 	 * @return  Texture coordinates for each vertex.
 	 */
-	float[] generate( @Nullable TextureMap textureMap, @NotNull List<? extends Vector3D> vertexCoordinates, @Nullable int[] vertexIndices, boolean flipTexture );
+	float[] generate( @Nullable TextureMap textureMap, List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices, boolean flipTexture );
 
 	/**
 	 * Generate 2D point on texture for the given 3D point.
@@ -55,7 +55,7 @@ public interface UVMap
 	 * @param   normal          Normal of face to map texture on.
 	 * @param   flipTexture     Flip texture direction.
 	 */
-	void generate( @NotNull Vector2f result, @Nullable TextureMap textureMap, @NotNull Vector3D point, @NotNull Vector3D normal, boolean flipTexture );
+	void generate( Vector2f result, @Nullable TextureMap textureMap, Vector3D point, Vector3D normal, boolean flipTexture );
 
 	/**
 	 * Get generator for 2D points on texture for the given 3D plane.
@@ -66,5 +66,5 @@ public interface UVMap
 	 *
 	 * @return  Generator for U/V-coordinates.
 	 */
-	UVGenerator getGenerator( @Nullable TextureMap textureMap, @NotNull Vector3D normal, boolean flipTexture );
+	UVGenerator getGenerator( @Nullable TextureMap textureMap, Vector3D normal, boolean flipTexture );
 }

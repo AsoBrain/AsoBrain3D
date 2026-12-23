@@ -20,6 +20,8 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -68,79 +70,70 @@ public class ControlInputEvent
 	 * Scene input translator that caused this event. The translator may be
 	 * used to request additional information on-demand.
 	 */
-	private final ViewControlInput _controlInput;
+	private final ViewControlInput controlInput;
 
 	/**
 	 * The original mouse event.
 	 */
-	private final InputEvent _inputEvent;
+	@Getter
+	private final InputEvent inputEvent;
 
 	/**
 	 * The event sequence number. After each {@link MouseEvent#MOUSE_RELEASED}
 	 * event, this number is increased. This makes it easy to see if for example
 	 * a mouse press and a mouse release event are from the same mouse click.
 	 */
-	private final int _sequenceNumber;
+	@Getter
+	private final int sequenceNumber;
 
 	/**
 	 * Whether the mouse has been dragged since the button was pressed.
 	 */
-	private final boolean _wasDragged;
+	private final boolean wasDragged;
 
 	/**
 	 * X coordinate of pointer when drag operation was started.
 	 */
-	private final int _dragStartX;
+	@Getter
+	private final int dragStartX;
 
 	/**
 	 * X coordinate of pointer when drag operation was started.
 	 */
-	private final int _dragStartY;
+	@Getter
+	private final int dragStartY;
 
 	/**
 	 * A list of {@link Face3DIntersection}s of all objects beneath the mouse pointer
 	 * in the 3D world.
 	 */
-	private List<Face3DIntersection> _intersections;
+	private @Nullable List<Face3DIntersection> intersections;
 
 	/**
 	 * Ray from pointer into view volume (WCS). Calculated on-demand.
 	 *
 	 * @see     #getPointerRay
 	 */
-	private Ray3D _pointerRay;
+	private @Nullable Ray3D pointerRay;
 
 	/**
 	 * Serialized data version.
 	 */
 	private static final long serialVersionUID = 2165278808002714887L;
 
-	/**
-	 * Creates a new mouse control event.
-	 *
-	 * @param   controlInput    The control input on which this event occurred.
-	 * @param   inputEvent      The original {@link InputEvent}.
-	 * @param   sequenceNumber  The sequence number of this event.
-	 * @param   wasDragged      Whether or not the mouse has been dragged
-	 *                          since it was pressed.
-	 * @param   dragStartX      X coordinate where drag started (pixel).
-	 * @param   dragStartY      Y coordinate where drag started (pixel).
-	 *
-	 * @throws  NullPointerException if <code>event</code> is <code>null</code>.
-	 */
-	public ControlInputEvent( final ViewControlInput controlInput, final InputEvent inputEvent, final int sequenceNumber, final boolean wasDragged, final int dragStartX, final int dragStartY )
+	public ControlInputEvent( ViewControlInput controlInput, InputEvent inputEvent, int sequenceNumber, boolean wasDragged, int dragStartX, int dragStartY )
 	{
 		super( controlInput );
 
-		_controlInput   = controlInput;
-		_inputEvent     = inputEvent;
-		_sequenceNumber = sequenceNumber;
-		_wasDragged     = wasDragged;
-		_dragStartX     = dragStartX;
-		_dragStartY     = dragStartY;
+		this.controlInput   = controlInput;
+		this.inputEvent     = inputEvent;
+		this.sequenceNumber = sequenceNumber;
+		this.wasDragged     = wasDragged;
+		this.dragStartX     = dragStartX;
+		this.dragStartY     = dragStartY;
 
-		_pointerRay    = null;
-		_intersections = null;
+		pointerRay    = null;
+		intersections = null;
 	}
 
 	/**
@@ -161,7 +154,7 @@ public class ControlInputEvent
 	 */
 	public Component getSourceComponent()
 	{
-		return (Component)_inputEvent.getSource();
+		return (Component)inputEvent.getSource();
 	}
 
 	/**
@@ -171,7 +164,7 @@ public class ControlInputEvent
 	 */
 	public int getDragDeltaX()
 	{
-		return getX() - _dragStartX;
+		return getX() - dragStartX;
 	}
 
 	/**
@@ -181,27 +174,7 @@ public class ControlInputEvent
 	 */
 	public int getDragDeltaY()
 	{
-		return getY() - _dragStartY;
-	}
-
-	/**
-	 * Get start X coordinate of drag operation (pixels).
-	 *
-	 * @return  Start X coordinate of drag operation (pixels).
-	 */
-	public int getDragStartX()
-	{
-		return _dragStartX;
-	}
-
-	/**
-	 * Get start Y coordinate of drag operation (pixels).
-	 *
-	 * @return  Start Y coordinate of drag operation (pixels).
-	 */
-	public int getDragStartY()
-	{
-		return _dragStartY;
+		return getY() - dragStartY;
 	}
 
 	/**
@@ -212,7 +185,7 @@ public class ControlInputEvent
 	 */
 	public int getID()
 	{
-		return _inputEvent.getID();
+		return inputEvent.getID();
 	}
 
 	/**
@@ -223,24 +196,14 @@ public class ControlInputEvent
 	 */
 	public List<Face3DIntersection> getIntersections()
 	{
-		List<Face3DIntersection> result = _intersections;
+		List<Face3DIntersection> result = intersections;
 		if ( result == null )
 		{
-			result = _controlInput.getIntersections( getPointerRay() );
-			_intersections = result;
+			result = controlInput.getIntersections( getPointerRay() );
+			intersections = result;
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get input event.
-	 *
-	 * @return  {@link InputEvent} (never <code>null</code>).
-	 */
-	public InputEvent getInputEvent()
-	{
-		return _inputEvent;
 	}
 
 	/**
@@ -252,7 +215,7 @@ public class ControlInputEvent
 	 */
 	public int getSupportedModifiers()
 	{
-		return ( _inputEvent.getModifiersEx() & SUPPORTED_MODIFIERS );
+		return ( inputEvent.getModifiersEx() & SUPPORTED_MODIFIERS );
 	}
 
 	/**
@@ -261,9 +224,9 @@ public class ControlInputEvent
 	 * @return  {@link MouseEvent};
 	 *          <code>null</code> if no {@link MouseEvent} is available.
 	 */
-	public MouseEvent getMouseEvent()
+	public @Nullable MouseEvent getMouseEvent()
 	{
-		return ( _inputEvent instanceof MouseEvent ) ? (MouseEvent)_inputEvent : null;
+		return ( inputEvent instanceof MouseEvent me ) ? me : null;
 	}
 
 	/**
@@ -275,7 +238,7 @@ public class ControlInputEvent
 	 */
 	public int getMouseButtonDown()
 	{
-		final int modifiers = _inputEvent.getModifiersEx();
+		int modifiers = inputEvent.getModifiersEx();
 
 		return ( ( modifiers & InputEvent.BUTTON1_DOWN_MASK ) != 0 ) ? 1 :
 		       ( ( modifiers & InputEvent.BUTTON2_DOWN_MASK ) != 0 ) ? 2 :
@@ -291,19 +254,17 @@ public class ControlInputEvent
 	 */
 	public Ray3D getPointerRay()
 	{
-		Ray3D result = _pointerRay;
+		Ray3D result = pointerRay;
 		if ( result == null )
 		{
-			if ( _inputEvent instanceof MouseEvent )
+			if ( inputEvent instanceof MouseEvent mouseEvent )
 			{
-				final MouseEvent mouseEvent = (MouseEvent)_inputEvent;
-
-				final Projector    projector    = getProjector();
-				final Matrix3D     world2view   = getScene2View();
-				final Matrix3D     view2world   = world2view.inverse();
+				Projector    projector    = getProjector();
+				Matrix3D     world2view   = getScene2View();
+				Matrix3D     view2world   = world2view.inverse();
 
 				result = projector.getPointerRay( view2world, (double)mouseEvent.getX(), (double)mouseEvent.getY() );
-				_pointerRay = result;
+				pointerRay = result;
 			}
 		}
 
@@ -318,19 +279,7 @@ public class ControlInputEvent
 	 */
 	public Projector getProjector()
 	{
-		return _controlInput.getProjector();
-	}
-
-	/**
-	 * Get sequence number of this event. After each MOUSE_RELEASED event, this
-	 * number is increased. This makes it easy to see if for example a mouse
-	 * press and a mouse release event are from the same mouse click.
-	 *
-	 * @return  The number of this event.
-	 */
-	public int getSequenceNumber()
-	{
-		return _sequenceNumber;
+		return controlInput.getProjector();
 	}
 
 	/**
@@ -340,7 +289,7 @@ public class ControlInputEvent
 	 */
 	public Matrix3D getScene2View()
 	{
-		return _controlInput.getScene2View();
+		return controlInput.getScene2View();
 	}
 
 	/**
@@ -350,7 +299,7 @@ public class ControlInputEvent
 	 */
 	public Matrix3D getView2Scene()
 	{
-		return _controlInput.getView2Scene();
+		return controlInput.getView2Scene();
 	}
 
 	/**
@@ -361,7 +310,7 @@ public class ControlInputEvent
 	 */
 	public int getX()
 	{
-		final MouseEvent mouseEvent = getMouseEvent();
+		MouseEvent mouseEvent = getMouseEvent();
 		return ( mouseEvent != null ) ? mouseEvent.getX() : -1;
 	}
 
@@ -373,7 +322,7 @@ public class ControlInputEvent
 	 */
 	public int getY()
 	{
-		final MouseEvent mouseEvent = getMouseEvent();
+		MouseEvent mouseEvent = getMouseEvent();
 		return ( mouseEvent != null ) ? mouseEvent.getY() : -1;
 	}
 
@@ -384,7 +333,7 @@ public class ControlInputEvent
 	 */
 	public boolean isAltDown()
 	{
-		return _inputEvent.isAltDown() || _inputEvent.isMetaDown();
+		return inputEvent.isAltDown() || inputEvent.isMetaDown();
 	}
 
 	/**
@@ -394,7 +343,7 @@ public class ControlInputEvent
 	 */
 	public boolean isControlDown()
 	{
-		return _inputEvent.isControlDown();
+		return inputEvent.isControlDown();
 	}
 
 	/**
@@ -405,7 +354,7 @@ public class ControlInputEvent
 	 */
 	public boolean isMouseButton1Down()
 	{
-		return ( ( _inputEvent.getModifiersEx() & MouseEvent.BUTTON1_DOWN_MASK ) != 0 );
+		return ( ( inputEvent.getModifiersEx() & MouseEvent.BUTTON1_DOWN_MASK ) != 0 );
 	}
 
 	/**
@@ -416,7 +365,7 @@ public class ControlInputEvent
 	 */
 	public boolean isMouseButton2Down()
 	{
-		return ( ( _inputEvent.getModifiersEx() & MouseEvent.BUTTON2_DOWN_MASK ) != 0 );
+		return ( ( inputEvent.getModifiersEx() & MouseEvent.BUTTON2_DOWN_MASK ) != 0 );
 	}
 
 	/**
@@ -427,7 +376,7 @@ public class ControlInputEvent
 	 */
 	public boolean isMouseButton3Down()
 	{
-		return ( ( _inputEvent.getModifiersEx() & MouseEvent.BUTTON3_DOWN_MASK ) != 0 );
+		return ( ( inputEvent.getModifiersEx() & MouseEvent.BUTTON3_DOWN_MASK ) != 0 );
 	}
 
 	/**
@@ -438,8 +387,8 @@ public class ControlInputEvent
 	 */
 	public boolean isMouseButtonDown()
 	{
-		final int modifiers  = _inputEvent.getModifiersEx();
-		final int buttonMask = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.BUTTON2_DOWN_MASK | MouseEvent.BUTTON3_DOWN_MASK;
+		int modifiers  = inputEvent.getModifiersEx();
+		int buttonMask = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.BUTTON2_DOWN_MASK | MouseEvent.BUTTON3_DOWN_MASK;
 
 		return ( ( modifiers & buttonMask ) != 0 );
 	}
@@ -451,7 +400,7 @@ public class ControlInputEvent
 	 */
 	public boolean isShiftDown()
 	{
-		return _inputEvent.isShiftDown();
+		return inputEvent.isShiftDown();
 	}
 
 	/**
@@ -462,12 +411,12 @@ public class ControlInputEvent
 	 */
 	public boolean wasDragged()
 	{
-		return _wasDragged;
+		return wasDragged;
 	}
 
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[inputEvent=" + _inputEvent + "]";
+		return super.toString() + "[inputEvent=" + inputEvent + "]";
 	}
 }

@@ -18,7 +18,7 @@
  */
 package ab.j3d.view;
 
-import org.jetbrains.annotations.*;
+import lombok.*;
 
 /**
  * Specifies which rendering features should be enabled, provided that the
@@ -29,39 +29,54 @@ import org.jetbrains.annotations.*;
 public class JOGLConfiguration
 {
 	/**
-	 * Whether per-pixel lighting should be enabled.
+	 * Returns whether per-pixel lighting should be enabled.
+	 *
 	 */
-	private boolean _perPixelLightingEnabled = true;
+	@Getter
+	@Setter
+	private boolean perPixelLightingEnabled = true;
 
 	/**
 	 * Maximum number of OpenGL lights to use in a single rendering pass.
 	 */
-	private int _maximumNumberOfLights = 3;
+	@Getter
+	@Setter
+	private int maximumNumberOfLights = 3;
 
 	/**
-	 * Whether reflection maps should be enabled.
+	 * Returns whether reflection maps should be enabled.
+	 *
 	 */
-	private boolean _reflectionMapsEnabled = true;
+	@Getter
+	@Setter
+	private boolean reflectionMapsEnabled = true;
 
 	/**
 	 * Whether full scene anti-aliasing should be enabled.
 	 */
-	private boolean _fsaaEnabled = true;
+	private boolean fsaaEnabled = true;
 
 	/**
 	 * Whether shadow mapping should be enabled.
 	 */
-	private boolean _shadowEnabled = false;
+	@Getter
+	@Setter
+	private boolean shadowEnabled = false;
 
 	/**
 	 * Whether multisample (soft) shadows should be enabled.
 	 */
-	private boolean _shadowMultisampleEnabled = false;
+	@Getter
+	@Setter
+	private boolean shadowMultisampleEnabled = false;
 
 	/**
-	 * Whether vertex buffer objects should be enabled.
+	 * Returns whether vertex buffer objects should be enabled.
+	 *
 	 */
-	private boolean _vertexBufferObjectsEnabled = true;
+	@Getter
+	@Setter
+	private boolean vertexBufferObjectsEnabled = true;
 
 	/**
 	 * Constructs a new JOGL configuration with default settings.
@@ -76,10 +91,9 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createDefaultInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setDefaultOptions();
 		return result;
 	}
@@ -104,10 +118,9 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createSafeInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setSafeOptions();
 		return result;
 	}
@@ -132,10 +145,9 @@ public class JOGLConfiguration
 	 *
 	 * @return  {@link JOGLConfiguration} instance.
 	 */
-	@NotNull
 	public static JOGLConfiguration createLusciousInstance()
 	{
-		final JOGLConfiguration result = new JOGLConfiguration();
+		var result = new JOGLConfiguration();
 		result.setLusciousOptions();
 		return result;
 	}
@@ -155,77 +167,13 @@ public class JOGLConfiguration
 	}
 
 	/**
-	 * Returns whether per-pixel lighting should be enabled.
-	 *
-	 * @return  <code>true</code> if per-pixel lighting should be used.
-	 */
-	public boolean isPerPixelLightingEnabled()
-	{
-		return _perPixelLightingEnabled;
-	}
-
-	/**
-	 * Sets whether per-pixel lighting should be enabled.
-	 *
-	 * @param   perPixelLightingEnabled     <code>true</code> if per-pixel
-	 *                                      lighting should be used.
-	 */
-	public void setPerPixelLightingEnabled( final boolean perPixelLightingEnabled )
-	{
-		_perPixelLightingEnabled = perPixelLightingEnabled;
-	}
-
-	/**
-	 * Returns the maximum number of OpenGL lights to use in a single
-	 * rendering pass.
-	 *
-	 * @return  Maximum number of lights per rendering pass.
-	 */
-	public int getMaximumNumberOfLights()
-	{
-		return _maximumNumberOfLights;
-	}
-
-	/**
-	 * Sets the maximum number of OpenGL lights to use in a single
-	 * rendering pass.
-	 *
-	 * @param   lights  Maximum number of lights per rendering pass.
-	 */
-	public void setMaximumNumberOfLights( final int lights )
-	{
-		_maximumNumberOfLights = lights;
-	}
-
-	/**
-	 * Returns whether reflection maps should be enabled.
-	 *
-	 * @return  <code>true</code> if reflection maps should be enabled.
-	 */
-	public boolean isReflectionMapsEnabled()
-	{
-		return _reflectionMapsEnabled;
-	}
-
-	/**
-	 * Sets whether reflection maps should be enabled.
-	 *
-	 * @param   reflectionMapsEnabled   <code>true</code> if reflection maps
-	 *                                  should be enabled.
-	 */
-	public void setReflectionMapsEnabled( final boolean reflectionMapsEnabled )
-	{
-		_reflectionMapsEnabled = reflectionMapsEnabled;
-	}
-
-	/**
 	 * Returns whether full scene anti-aliasing (FSAA) should be used.
 	 *
 	 * @return  <code>true</code> if full scene anti-aliasing should be used.
 	 */
 	public boolean isFSAAEnabled()
 	{
-		return _fsaaEnabled;
+		return fsaaEnabled;
 	}
 
 	/**
@@ -234,70 +182,8 @@ public class JOGLConfiguration
 	 * @param   fsaaEnabled     <code>true</code> to use full scene
 	 *                          anti-aliasing.
 	 */
-	public void setFSAAEnabled( final boolean fsaaEnabled )
+	public void setFSAAEnabled( boolean fsaaEnabled )
 	{
-		_fsaaEnabled = fsaaEnabled;
-	}
-
-	/**
-	 * Returns whether shadows should be enabled.
-	 *
-	 * @return  <code>true</code> if shadows should be enabled.
-	 */
-	public boolean isShadowEnabled()
-	{
-		return _shadowEnabled;
-	}
-
-	/**
-	 * Sets whether shadows should be enabled.
-	 *
-	 * @param   shadowEnabled   <code>true</code> if shadows should be enabled.
-	 */
-	public void setShadowEnabled( final boolean shadowEnabled )
-	{
-		_shadowEnabled = shadowEnabled;
-	}
-
-	/**
-	 * Returns whether multisample (soft) shadows should be enabled.
-	 *
-	 * @return  <code>true</code> if multisample (soft) shadows should be enabled.
-	 */
-	public boolean isShadowMultisampleEnabled()
-	{
-		return _shadowMultisampleEnabled;
-	}
-
-	/**
-	 * Sets whether multisample (soft) shadows should be enabled.
-	 *
-	 * @param   shadowMultisampleEnabled    <code>true</code> if multisample
-	 *                                      (soft) shadows should be enabled.
-	 */
-	public void setShadowMultisampleEnabled( final boolean shadowMultisampleEnabled )
-	{
-		_shadowMultisampleEnabled = shadowMultisampleEnabled;
-	}
-
-	/**
-	 * Returns whether vertex buffer objects should be enabled.
-	 *
-	 * @return  <code>true</code> if vertex buffer objects should be enabled.
-	 */
-	public boolean isVertexBufferObjectsEnabled()
-	{
-		return _vertexBufferObjectsEnabled;
-	}
-
-	/**
-	 * Sets whether vertex buffer objects should be enabled.
-	 *
-	 * @param   vertexBufferObjects     <code>true</code> if vertex buffer
-	 *                                  objects should be enabled.
-	 */
-	public void setVertexBufferObjectsEnabled( final boolean vertexBufferObjects )
-	{
-		_vertexBufferObjectsEnabled = vertexBufferObjects;
+		this.fsaaEnabled = fsaaEnabled;
 	}
 }

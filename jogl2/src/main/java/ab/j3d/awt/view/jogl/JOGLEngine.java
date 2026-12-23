@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
@@ -32,26 +34,29 @@ public class JOGLEngine
 	implements RenderEngine
 {
 	/**
-	 * Texture cache.
+	 * Returns the model's texture cache.
+	 *
 	 */
-	private final TextureCache _textureCache;
+	@Getter( AccessLevel.PACKAGE )
+	private final TextureCache textureCache;
 
 	/**
 	 * Configuration settings.
 	 */
-	private JOGLConfiguration _configuration;
+	@Getter
+	private JOGLConfiguration configuration;
 
 	/**
 	 * Provides a shared off-screen GL context.
 	 */
-	private GLAutoDrawable _sharedDrawable;
+	private @Nullable GLAutoDrawable sharedDrawable;
 
 	/**
 	 * Construct new JOGL render engine.
 	 *
 	 * @param textureLibrary Texture library to use.
 	 */
-	public JOGLEngine( final TextureLibrary textureLibrary )
+	public JOGLEngine( TextureLibrary textureLibrary )
 	{
 		this( textureLibrary, new JOGLConfiguration() );
 	}
@@ -62,34 +67,24 @@ public class JOGLEngine
 	 * @param textureLibrary Texture library to use.
 	 * @param configuration  Configuration settings.
 	 */
-	public JOGLEngine( final TextureLibrary textureLibrary, final JOGLConfiguration configuration )
+	public JOGLEngine( TextureLibrary textureLibrary, JOGLConfiguration configuration )
 	{
-		_configuration = configuration;
-		_textureCache = new TextureCache( textureLibrary );
+		this.configuration = configuration;
+		textureCache = new TextureCache( textureLibrary );
 	}
 
 	@Override
 	public void dispose()
 	{
-		_textureCache.dispose();
-		if ( _sharedDrawable != null )
+		textureCache.dispose();
+		if ( sharedDrawable != null )
 		{
-			_sharedDrawable.destroy();
+			sharedDrawable.destroy();
 		}
 	}
 
-	/**
-	 * Returns the configuration settings to be used.
-	 *
-	 * @return  Configuration.
-	 */
-	public JOGLConfiguration getConfiguration()
-	{
-		return _configuration;
-	}
-
 	@Override
-	public View3D createView( final Scene scene )
+	public View3D createView( Scene scene )
 	{
 		synchronized ( this )
 		{
@@ -98,7 +93,7 @@ public class JOGLEngine
 	}
 
 	@Override
-	public OffscreenView3D createOffscreenView( final Scene scene )
+	public OffscreenView3D createOffscreenView( Scene scene )
 	{
 		synchronized ( this )
 		{
@@ -119,30 +114,20 @@ public class JOGLEngine
 	 *
 	 * @return Shared drawable.
 	 */
-	GLAutoDrawable getSharedAutoDrawable( final GLProfile profile, final GLCapabilities capabilities )
+	GLAutoDrawable getSharedAutoDrawable( GLProfile profile, GLCapabilities capabilities )
 	{
-		GLAutoDrawable sharedDrawable = _sharedDrawable;
+		GLAutoDrawable sharedDrawable = this.sharedDrawable;
 
 		if ( sharedDrawable == null )
 		{
 			// GLProfile and GLCapabilities should be equal across all shared GL drawable/context.
-			final boolean createNewDevice = true; // use 'own' display device!
+			boolean createNewDevice = true; // use 'own' display device!
 			sharedDrawable = GLDrawableFactory.getFactory( profile ).createDummyAutoDrawable( null, createNewDevice, capabilities, null );
 			sharedDrawable.display(); // triggers GLContext object creation and native realization.
 
-			_sharedDrawable = sharedDrawable;
+			this.sharedDrawable = sharedDrawable;
 		}
 
 		return sharedDrawable;
-	}
-
-	/**
-	 * Returns the model's texture cache.
-	 *
-	 * @return  Texture cache.
-	 */
-	TextureCache getTextureCache()
-	{
-		return _textureCache;
 	}
 }

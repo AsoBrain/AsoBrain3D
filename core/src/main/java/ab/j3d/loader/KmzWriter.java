@@ -43,22 +43,14 @@ public class KmzWriter
 	/**
 	 * Scene to be written.
 	 */
-	private final Scene _scene;
+	private final Scene scene;
 
-	/**
-	 * Texture library.
-	 */
-	private final TextureLibrary _textureLibrary;
+	private final TextureLibrary textureLibrary;
 
-	/**
-	 * Constructs a new instance.
-	 *
-	 * @param   scene   Scene to be written.
-	 */
-	public KmzWriter( final Scene scene, final TextureLibrary textureLibrary )
+	public KmzWriter( Scene scene, TextureLibrary textureLibrary )
 	{
-		_scene = scene;
-		_textureLibrary = textureLibrary;
+		this.scene = scene;
+		this.textureLibrary = textureLibrary;
 	}
 
 	/**
@@ -68,15 +60,15 @@ public class KmzWriter
 	 *
 	 * @throws  IOException if an I/O error occurs.
 	 */
-	public void write( final OutputStream out )
+	public void write( OutputStream out )
 		throws IOException
 	{
-		final ZipOutputStream zipOut = new ZipOutputStream( out );
+		var zipOut = new ZipOutputStream( out );
 		zipOut.putNextEntry( new ZipEntry( "doc.kml" ) );
 
-		final String colladaFileName = "model.dae";
+		String colladaFileName = "model.dae";
 
-		final KmlWriter kmlWriter = new KmlWriter();
+		var kmlWriter = new KmlWriter();
 		kmlWriter.addModelHref( colladaFileName );
 		try
 		{
@@ -89,7 +81,7 @@ public class KmzWriter
 
 		zipOut.putNextEntry( new ZipEntry( colladaFileName ) );
 
-		final ColladaWriter colladaWriter = new ColladaWriter( _scene );
+		var colladaWriter = new ColladaWriter( scene );
 
 		try
 		{
@@ -102,16 +94,16 @@ public class KmzWriter
 
 		zipOut.closeEntry();
 
-		for ( final TextureMap textureMap : colladaWriter.getImages() )
+		for ( TextureMap textureMap : colladaWriter.getImages() )
 		{
-			final InputStream imageIn = _textureLibrary.openImageStream( textureMap );
+			InputStream imageIn = textureLibrary.openImageStream( textureMap );
 			if ( imageIn != null )
 			{
 				try
 				{
 					zipOut.putNextEntry( new ZipEntry( textureMap.getName() ) );
 
-					final byte[] buffer = new byte[ 65536 ];
+					byte[] buffer = new byte[ 65536 ];
 
 					int read;
 					while ( ( read = imageIn.read( buffer ) ) >= 0 )

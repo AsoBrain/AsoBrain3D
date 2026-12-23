@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
+import lombok.extern.slf4j.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -32,13 +34,14 @@ import com.jogamp.opengl.*;
 import com.jogamp.opengl.awt.*;
 import com.jogamp.opengl.fixedfunc.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * JOGL view implementation.
  *
  * @author G.B.M. Rupert
  */
+@Slf4j
 public class JOGLView
 extends View3D
 implements GLEventListener
@@ -46,62 +49,61 @@ implements GLEventListener
 	/**
 	 * Engine that created this view.
 	 */
-	private final JOGLEngine _joglEngine;
+	private final JOGLEngine joglEngine;
 
 	/**
 	 * Component through which a rendering of the view is shown.
 	 */
-	private final GLCanvas _glCanvas;
+	private final GLCanvas glCanvas;
 
 	/**
 	 * Specifies which OpenGL capabilities should be used, if available.
 	 */
-	private final JOGLConfiguration _configuration;
+	@Getter
+	private final JOGLConfiguration configuration;
 
 	/**
 	 * Provides information about OpenGL capabilities.
 	 */
-	private JOGLCapabilities _capabilities;
+	@Getter
+	private @Nullable JOGLCapabilities capabilities;
 
 	/**
 	 * Scene input translator for this View.
 	 */
-	private final ViewControlInput _controlInput;
+	@Getter
+	private final ViewControlInput controlInput;
 
 	/**
 	 * Front clipping plane distance in view units.
 	 */
-	private double _frontClipDistance;
+	@Getter
+	private double frontClipDistance;
 
 	/**
 	 * Back clipping plane distance in view units.
 	 */
-	private double _backClipDistance;
+	@Getter
+	private double backClipDistance;
 
-	/**
-	 * Render thread.
-	 */
-	private RenderThread _renderThread;
+	private @Nullable RenderThread renderThread;
 
 	/**
 	 * JOGL renderer.
 	 */
-	private JOGLRenderer _renderer;
+	private @Nullable JOGLRenderer renderer;
 
-	/**
-	 * Texture cache listener.
-	 */
-	private final TextureCacheListener _textureCacheListener;
+	private final TextureCacheListener textureCacheListener;
 
 	/**
 	 * Graphics context for painting 2D graphics to the GL.
 	 */
-	private JOGLGraphics2D _graphics2D;
+	private @Nullable JOGLGraphics2D graphics2D;
 
 	/**
 	 * Prevents the view from being disposed multiple times.
 	 */
-	private boolean _disposed = false;
+	private boolean disposed = false;
 
 	/**
 	 * Construct new view.
@@ -109,30 +111,30 @@ implements GLEventListener
 	 * @param joglEngine Engine that created this view.
 	 * @param scene      Scene to view.
 	 */
-	public JOGLView( final JOGLEngine joglEngine, final Scene scene )
+	public JOGLView( JOGLEngine joglEngine, Scene scene )
 	{
 		super( scene );
 
-		_joglEngine = joglEngine;
-		_frontClipDistance = 0.1 / scene.getUnit();
-		_backClipDistance = 100.0 / scene.getUnit();
-		_renderThread = null;
-		_renderer = null;
-		_graphics2D = null;
+		this.joglEngine = joglEngine;
+		frontClipDistance = 0.1 / scene.getUnit();
+		backClipDistance = 100.0 / scene.getUnit();
+		renderThread = null;
+		renderer = null;
+		graphics2D = null;
 
 		/* Use heavyweight popups, since we use a heavyweight canvas */
 		JPopupMenu.setDefaultLightWeightPopupEnabled( false );
 
-		final GLProfile profile = GLProfile.get( GLProfile.GL2 );
+		GLProfile profile = GLProfile.get( GLProfile.GL2 );
 
-		final GLCapabilities capabilities = new GLCapabilities( profile );
+		var capabilities = new GLCapabilities( profile );
 		capabilities.setRedBits( 8 );
 		capabilities.setGreenBits( 8 );
 		capabilities.setBlueBits( 8 );
 		capabilities.setDepthBits( 24 );
 
-		final JOGLConfiguration configuration = joglEngine.getConfiguration();
-		_configuration = configuration;
+		JOGLConfiguration configuration = joglEngine.getConfiguration();
+		this.configuration = configuration;
 		if ( configuration.isFSAAEnabled() )
 		{
 			capabilities.setSampleBuffers( true );
@@ -140,33 +142,33 @@ implements GLEventListener
 			capabilities.setNumSamples( 4 );
 		}
 
-		final GLCanvas glCanvas = new GLCanvas( capabilities, new CapabilitiesChooser(), null );
+		var glCanvas = new GLCanvas( capabilities, new CapabilitiesChooser(), null );
 		glCanvas.setSharedAutoDrawable( joglEngine.getSharedAutoDrawable( profile, capabilities ) );
 		glCanvas.setMinimumSize( new Dimension( 0, 0 ) ); //resize workaround
 		glCanvas.addGLEventListener( this );
 		glCanvas.addHierarchyListener( new DisposeListener() );
-		_glCanvas = glCanvas;
+		this.glCanvas = glCanvas;
 
-		final ViewControlInput controlInput = new ViewControlInput( this );
-		_controlInput = controlInput;
+		var controlInput = new ViewControlInput( this );
+		this.controlInput = controlInput;
 
-		final DefaultViewControl defaultViewControl = new DefaultViewControl();
+		var defaultViewControl = new DefaultViewControl();
 		controlInput.addControlInputListener( defaultViewControl );
 		addOverlay( defaultViewControl );
 
 		update();
 
-		final TextureCacheListener textureCacheListener = new TextureCacheListener()
+		TextureCacheListener textureCacheListener = new TextureCacheListener()
 		{
 			@Override
-			public void textureChanged( @NotNull final TextureCache textureCache, @NotNull final TextureProxy textureProxy )
+			public void textureChanged( TextureCache textureCache, TextureProxy textureProxy )
 			{
 				startRenderer();
 			}
 		};
-		final TextureCache textureCache = joglEngine.getTextureCache();
+		TextureCache textureCache = joglEngine.getTextureCache();
 		textureCache.addListener( textureCacheListener );
-		_textureCacheListener = textureCacheListener;
+		this.textureCacheListener = textureCacheListener;
 	}
 
 	/**
@@ -177,72 +179,40 @@ implements GLEventListener
 		addOverlay( new RenderStatisticsOverlay() );
 	}
 
-	/**
-	 * Returns the view's rendering configuration.
-	 *
-	 * @return Rendering configuration.
-	 */
-	public JOGLConfiguration getConfiguration()
-	{
-		return _configuration;
-	}
-
-	/**
-	 * Returns the view's rendering capabilities.
-	 *
-	 * @return Rendering capabilities.
-	 */
-	public JOGLCapabilities getCapabilities()
-	{
-		return _capabilities;
-	}
-
 	@Override
-	public double getFrontClipDistance()
+	public void setFrontClipDistance( double frontClipDistance )
 	{
-		return _frontClipDistance;
-	}
-
-	@Override
-	public void setFrontClipDistance( final double frontClipDistance )
-	{
-		_frontClipDistance = frontClipDistance;
+		this.frontClipDistance = frontClipDistance;
 		update();
 	}
 
 	@Override
-	public double getBackClipDistance()
+	public void setBackClipDistance( double backClipDistance )
 	{
-		return _backClipDistance;
-	}
-
-	@Override
-	public void setBackClipDistance( final double backClipDistance )
-	{
-		_backClipDistance = backClipDistance;
+		this.backClipDistance = backClipDistance;
 		update();
 	}
 
 	@Override
 	public void dispose()
 	{
-		if ( !_disposed )
+		if ( !disposed )
 		{
-			_disposed = true;
+			disposed = true;
 
 			try
 			{
 				disposeContext();
-				_glCanvas.destroy();
+				glCanvas.destroy();
 
-				final TextureCache textureCache = _joglEngine.getTextureCache();
-				textureCache.removeListener( _textureCacheListener );
+				TextureCache textureCache = joglEngine.getTextureCache();
+				textureCache.removeListener( textureCacheListener );
 
 				super.dispose();
 			}
 			catch ( Exception e )
 			{
-				e.printStackTrace();
+				log.error( "Failed to dispose view", e );
 			}
 		}
 	}
@@ -253,7 +223,7 @@ implements GLEventListener
 	 */
 	private void disposeContext()
 	{
-		final GLContext context = _glCanvas.getContext();
+		GLContext context = glCanvas.getContext();
 		if ( context != null )
 		{
 			try
@@ -270,21 +240,21 @@ implements GLEventListener
 			}
 		}
 
-		_renderer = null;
-		_capabilities = null;
+		renderer = null;
+		capabilities = null;
 
-		final JOGLGraphics2D graphics2D = _graphics2D;
+		JOGLGraphics2D graphics2D = this.graphics2D;
 		if ( graphics2D != null )
 		{
 			graphics2D.dispose();
-			_graphics2D = null;
+			this.graphics2D = null;
 		}
 	}
 
 	@Override
 	public Component getComponent()
 	{
-		return _glCanvas;
+		return glCanvas;
 	}
 
 	@Override
@@ -296,26 +266,20 @@ implements GLEventListener
 	@Override
 	public Projector getProjector()
 	{
-		final GLCanvas viewComponent = _glCanvas;
-		final int imageWidth = viewComponent.getWidth();
-		final int imageHeight = viewComponent.getHeight();
-		final double imageResolution = getResolution();
+		GLCanvas viewComponent = glCanvas;
+		int imageWidth = viewComponent.getWidth();
+		int imageHeight = viewComponent.getHeight();
+		double imageResolution = getResolution();
 
-		final Scene scene = getScene();
-		final double viewUnit = scene.getUnit();
+		Scene scene = getScene();
+		double viewUnit = scene.getUnit();
 
-		final double fieldOfView = getFieldOfView();
-		final double zoomFactor = getZoomFactor();
-		final double frontClipDistance = _frontClipDistance;
-		final double backClipDistance = _backClipDistance;
+		double fieldOfView = getFieldOfView();
+		double zoomFactor = getZoomFactor();
+		double frontClipDistance = this.frontClipDistance;
+		double backClipDistance = this.backClipDistance;
 
 		return Projector.createInstance( getProjectionPolicy(), imageWidth, imageHeight, imageResolution, viewUnit, frontClipDistance, backClipDistance, fieldOfView, zoomFactor );
-	}
-
-	@Override
-	public ViewControlInput getControlInput()
-	{
-		return _controlInput;
 	}
 
 	/**
@@ -323,13 +287,13 @@ implements GLEventListener
 	 */
 	private void startRenderer()
 	{
-		RenderThread renderThread = _renderThread;
+		RenderThread renderThread = this.renderThread;
 		if ( renderThread == null || !renderThread.isAlive() )
 		{
-			if ( _glCanvas.isShowing() )
+			if ( glCanvas.isShowing() )
 			{
 				renderThread = new RenderThread();
-				_renderThread = renderThread;
+				this.renderThread = renderThread;
 				renderThread.start();
 			}
 		}
@@ -345,12 +309,12 @@ implements GLEventListener
 	 */
 	public void disposeRenderer()
 	{
-		JOGLRenderer renderer = _renderer;
+		JOGLRenderer renderer = this.renderer;
 
 		if ( renderer != null )
 		{
-			final GLContext current = GLContext.getCurrent();
-			final GLContext context = _glCanvas.getContext();
+			GLContext current = GLContext.getCurrent();
+			GLContext context = glCanvas.getContext();
 
 			if ( current == context )
 			{
@@ -373,14 +337,14 @@ implements GLEventListener
 						{
 							if ( current.makeCurrent() == GLContext.CONTEXT_NOT_CURRENT )
 							{
-								System.out.println( "Failed to make original GL context current after 'disposeRenderer'." );
+								log.debug( "Failed to make original GL context current after 'disposeRenderer'." );
 							}
 						}
 					}
 				}
 			}
 
-			_renderer = renderer;
+			this.renderer = renderer;
 		}
 	}
 
@@ -399,44 +363,40 @@ implements GLEventListener
 		 *
 		 * @see #requestUpdate()
 		 */
-		protected boolean _updateRequested;
+		protected boolean updateRequested;
 
-		/**
-		 * Construct render thread.
-		 */
 		private RenderThread()
 		{
 			super( "JOGLView.renderThread:" );
 			setDaemon( true );
 			setPriority( NORM_PRIORITY );
-			_updateRequested = true;
+			updateRequested = true;
 		}
 
 		@Override
 		public void run()
 		{
-			final GLCanvas viewComponent = _glCanvas;
-			while ( !_disposed && viewComponent.isShowing() )
+			GLCanvas viewComponent = glCanvas;
+			while ( !disposed && viewComponent.isShowing() )
 			{
 				boolean exceptionOccurred = false;
 
 				try
 				{
-					if ( isAnimationRunning() || _updateRequested )
+					if ( isAnimationRunning() || updateRequested )
 					{
 						if ( viewComponent.isShowing() && ( viewComponent.getWidth() > 0 ) && ( viewComponent.getHeight() > 0 ) )
 						{
-							_updateRequested = false;
+							updateRequested = false;
 							viewComponent.display();
 						}
 					}
 				}
 				catch ( Throwable t )
 				{
-					System.err.println( "Render exception: " + t );
-					t.printStackTrace( System.err );
+					log.error( "Render exception", t );
 
-					final GLContext context = GLContext.getCurrent();
+					GLContext context = GLContext.getCurrent();
 					if ( context != null )
 					{
 						try
@@ -445,14 +405,14 @@ implements GLEventListener
 						}
 						catch ( GLException e )
 						{
-							e.printStackTrace();
+							log.error( "Failed to release GL context", e );
 						}
 					}
 
 					exceptionOccurred = true;
 				}
 
-				if ( exceptionOccurred || !( isAnimationRunning() || _updateRequested ) )
+				if ( exceptionOccurred || !( isAnimationRunning() || updateRequested ) )
 				{
 					/*
 					 * No update needed or an exception occured.
@@ -477,7 +437,7 @@ implements GLEventListener
 		 */
 		public void requestUpdate()
 		{
-			_updateRequested = true;
+			updateRequested = true;
 
 			synchronized ( this )
 			{
@@ -492,47 +452,47 @@ implements GLEventListener
 	 * @param glAutoDrawable Target for performing OpenGL rendering.
 	 */
 	@Override
-	public void init( final GLAutoDrawable glAutoDrawable )
+	public void init( GLAutoDrawable glAutoDrawable )
 	{
-		_capabilities = new JOGLCapabilities( _glCanvas.getContext() );
+		capabilities = new JOGLCapabilities( glCanvas.getContext() );
 
 		try
 		{
-			final GL gl = new DebugGL2( glAutoDrawable.getGL().getGL2() );
+			GL gl = new DebugGL2( glAutoDrawable.getGL().getGL2() );
 			glAutoDrawable.setGL( gl );
 
 			getOrCreateRenderer( gl, true );
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to initialize renderer", t );
 		}
 	}
 
 	@Override
-	public void dispose( final GLAutoDrawable glAutoDrawable )
+	public void dispose( GLAutoDrawable glAutoDrawable )
 	{
 		disposeContext();
 	}
 
 	@Override
-	public void reshape( final GLAutoDrawable glAutoDrawable, final int x, final int y, final int width, final int height )
+	public void reshape( GLAutoDrawable glAutoDrawable, int x, int y, int width, int height )
 	{
 		try
 		{
-			if ( _renderThread != null )
+			if ( renderThread != null )
 			{
-				_renderThread.requestUpdate();
+				renderThread.requestUpdate();
 			}
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Failed to request render update", t );
 		}
 	}
 
 	@Override
-	public final void display( final GLAutoDrawable glAutoDrawable )
+	public final void display( GLAutoDrawable glAutoDrawable )
 	{
 		fireBeforeFrameEvent();
 
@@ -542,7 +502,7 @@ implements GLEventListener
 		}
 		catch ( Throwable t )
 		{
-			t.printStackTrace();
+			log.error( "Rendering failed", t );
 		}
 
 		fireAfterFrameEvent();
@@ -553,29 +513,29 @@ implements GLEventListener
 	 *
 	 * @param glAutoDrawable Component to render to.
 	 */
-	protected void displayImpl( final GLAutoDrawable glAutoDrawable )
+	protected void displayImpl( GLAutoDrawable glAutoDrawable )
 	{
-		final GL gl = glAutoDrawable.getGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = glAutoDrawable.getGL();
+		GL2 gl2 = gl.getGL2();
 
-		final int width = glAutoDrawable.getSurfaceWidth();
-		final int height = glAutoDrawable.getSurfaceHeight();
+		int width = glAutoDrawable.getSurfaceWidth();
+		int height = glAutoDrawable.getSurfaceHeight();
 
 		if ( ( width > 0 ) && ( height > 0 ) )
 		{
-			final double aspect = (double)width / (double)height;
+			double aspect = (double)width / (double)height;
 
-			final ProjectionPolicy projectionPolicy = getProjectionPolicy();
+			ProjectionPolicy projectionPolicy = getProjectionPolicy();
 			if ( projectionPolicy == ProjectionPolicy.PARALLEL )
 			{
-				final Scene scene = getScene();
-				final double left = -0.5 * (double)width;
-				final double right = 0.5 * (double)width;
-				final double bottom = -0.5 * (double)height;
-				final double top = 0.5 * (double)height;
-				final double scale = getZoomFactor() * scene.getUnit() / getResolution();
-				final double near = _frontClipDistance * scale;
-				final double far = _backClipDistance * scale;
+				Scene scene = getScene();
+				double left = -0.5 * (double)width;
+				double right = 0.5 * (double)width;
+				double bottom = -0.5 * (double)height;
+				double top = 0.5 * (double)height;
+				double scale = getZoomFactor() * scene.getUnit() / getResolution();
+				double near = frontClipDistance * scale;
+				double far = backClipDistance * scale;
 
 				gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 				gl2.glLoadIdentity();
@@ -584,15 +544,15 @@ implements GLEventListener
 			}
 			else if ( projectionPolicy == ProjectionPolicy.PERSPECTIVE )
 			{
-				final double fov = Math.toDegrees( getFieldOfView() );
-				final double near = _frontClipDistance;
-				final double far = _backClipDistance;
+				double fov = Math.toDegrees( getFieldOfView() );
+				double near = frontClipDistance;
+				double far = backClipDistance;
 
 				/* Setup the projection matrix. */
 				gl2.glMatrixMode( GLMatrixFunc.GL_PROJECTION );
 				gl2.glLoadIdentity();
 
-				final GLU glu = new GLU();
+				var glu = new GLU();
 				glu.gluPerspective( fov, 1.0, near, far );
 				gl.glHint( GL2ES1.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST );
 
@@ -607,11 +567,11 @@ implements GLEventListener
 
 			if ( hasOverlay() )
 			{
-				JOGLGraphics2D joglGraphics2D = _graphics2D;
+				JOGLGraphics2D joglGraphics2D = graphics2D;
 				if ( joglGraphics2D == null )
 				{
 					joglGraphics2D = new JOGLGraphics2D( glAutoDrawable );
-					_graphics2D = joglGraphics2D;
+					graphics2D = joglGraphics2D;
 				}
 				else
 				{
@@ -633,22 +593,22 @@ implements GLEventListener
 	 *
 	 * @param gl OpenGL pipeline.
 	 */
-	private void renderScene( final GL gl )
+	private void renderScene( GL gl )
 	{
-		final Scene scene = getScene();
+		Scene scene = getScene();
 
 		/* Setup initial style and apply style filters to this view. */
-		final RenderStyle defaultStyle = new RenderStyle();
-		final Collection<RenderStyleFilter> styleFilters = getRenderStyleFilters();
-		final RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters, this );
+		var defaultStyle = new RenderStyle();
+		Collection<RenderStyleFilter> styleFilters = getRenderStyleFilters();
+		RenderStyle viewStyle = defaultStyle.applyFilters( styleFilters, this );
 
 		/* Apply view transform. */
-		final GL2 gl2 = gl.getGL2();
+		GL2 gl2 = gl.getGL2();
 		gl2.glMatrixMode( GLMatrixFunc.GL_MODELVIEW );
 		gl2.glLoadIdentity();
 		JOGLTools.glMultMatrixd( gl, getScene2View() );
 
-		final JOGLRenderer renderer = getOrCreateRenderer( gl, false );
+		JOGLRenderer renderer = getOrCreateRenderer( gl, false );
 		renderer.setSceneToViewTransform( getScene2View() );
 		renderer.renderScene( scene, styleFilters, viewStyle, getBackground(), getGrid() );
 	}
@@ -663,15 +623,15 @@ implements GLEventListener
 	 *
 	 * @return New or existing renderer.
 	 */
-	private JOGLRenderer getOrCreateRenderer( final GL gl, final boolean alwaysInit )
+	private JOGLRenderer getOrCreateRenderer( GL gl, boolean alwaysInit )
 	{
-		JOGLRenderer renderer = _renderer;
+		JOGLRenderer renderer = this.renderer;
 		if ( renderer == null )
 		{
-			final TextureCache textureCache = _joglEngine.getTextureCache();
-			renderer = new JOGLRenderer( gl, _configuration, textureCache, this );
+			TextureCache textureCache = joglEngine.getTextureCache();
+			renderer = new JOGLRenderer( gl, configuration, textureCache, this );
 			renderer.init();
-			_renderer = renderer;
+			this.renderer = renderer;
 		}
 		else if ( alwaysInit )
 		{
@@ -688,37 +648,34 @@ implements GLEventListener
 	extends WindowAdapter
 	implements HierarchyListener
 	{
-		/**
-		 * Root component.
-		 */
-		private Component _root = null;
+		private @Nullable Component root = null;
 
 		@Override
-		public void hierarchyChanged( final HierarchyEvent e )
+		public void hierarchyChanged( HierarchyEvent e )
 		{
 			if ( ( e.getChangeFlags() & (long)HierarchyEvent.PARENT_CHANGED ) == (long)HierarchyEvent.PARENT_CHANGED )
 			{
-				final Component root = SwingUtilities.getRoot( e.getChanged() );
-				final Component oldRoot = _root;
+				Component root = SwingUtilities.getRoot( e.getChanged() );
+				Component oldRoot = this.root;
 				if ( oldRoot != root )
 				{
-					if ( oldRoot instanceof Window )
+					if ( oldRoot instanceof Window window )
 					{
-						( (Window)oldRoot ).removeWindowListener( this );
+						window.removeWindowListener( this );
 					}
 
-					if ( root instanceof Window )
+					if ( root instanceof Window window1 )
 					{
-						( (Window)root ).addWindowListener( this );
+						window1.addWindowListener( this );
 					}
 
-					_root = root;
+					this.root = root;
 				}
 			}
 		}
 
 		@Override
-		public void windowClosed( final WindowEvent e )
+		public void windowClosed( WindowEvent e )
 		{
 			dispose();
 		}
@@ -732,7 +689,7 @@ implements GLEventListener
 	extends DefaultGLCapabilitiesChooser
 	{
 		@Override
-		public int chooseCapabilities( final CapabilitiesImmutable desired, final List<? extends CapabilitiesImmutable> available, final int windowSystemRecommendedChoice )
+		public int chooseCapabilities( CapabilitiesImmutable desired, List<? extends CapabilitiesImmutable> available, int windowSystemRecommendedChoice )
 		{
 /*
 			System.out.println( " - desired = " + desired );
@@ -756,25 +713,25 @@ implements GLEventListener
 	implements ViewOverlay
 	{
 		@Override
-		public void addView( final View3D view )
+		public void addView( View3D view )
 		{
 		}
 
 		@Override
-		public void removeView( final View3D view )
+		public void removeView( View3D view )
 		{
 		}
 
 		@Override
-		public void paintOverlay( final View3D view, final Graphics2D g )
+		public void paintOverlay( View3D view, Graphics2D g )
 		{
-			final JOGLRenderer renderer = _renderer;
+			JOGLRenderer renderer = JOGLView.this.renderer;
 			if ( renderer != null )
 			{
-				final JOGLRenderer.RenderStatistics statistics = renderer.getStatistics();
+				JOGLRenderer.RenderStatistics statistics = renderer.getStatistics();
 				if ( statistics != null )
 				{
-					final Font font = g.getFont();
+					Font font = g.getFont();
 					g.setFont( font.deriveFont( 10.0f ) );
 					g.setColor( new Color( 0xa0ffffff, true ) );
 					g.fillRect( 0, 0, 150, 50 );

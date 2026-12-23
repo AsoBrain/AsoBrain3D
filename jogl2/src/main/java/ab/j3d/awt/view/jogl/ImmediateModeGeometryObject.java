@@ -26,7 +26,6 @@ import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
-import org.jetbrains.annotations.*;
 
 /**
  * A geometry object that uses OpenGL immediate mode rendering. This
@@ -41,40 +40,26 @@ public class ImmediateModeGeometryObject
 	/**
 	 * Face groups to be drawn.
 	 */
-	@NotNull
-	private final List<FaceGroup> _faceGroups;
+	private final List<FaceGroup> faceGroups;
 
 	/**
 	 * Type of geometry to be drawn.
 	 */
-	@NotNull
-	private final GeometryType _type;
+	private final GeometryType type;
 
-	/**
-	 * Constructs a geometry object for the geometry of the given face groups.
-	 *
-	 * @param   faceGroups  Face groups.
-	 * @param   type        Type of geometry to be created.
-	 */
-	public ImmediateModeGeometryObject( @NotNull final List<FaceGroup> faceGroups, @NotNull final GeometryType type )
+	public ImmediateModeGeometryObject( List<FaceGroup> faceGroups, GeometryType type )
 	{
-		_faceGroups = faceGroups;
-		_type = type;
+		this.faceGroups = faceGroups;
+		this.type = type;
 	}
 
 	public void draw()
 	{
-		switch ( _type )
+		switch ( type )
 		{
-			case FACES:
-				drawFaces();
-				break;
-			case OUTLINES:
-				drawOutlines();
-				break;
-			case VERTICES:
-				drawVertices();
-				break;
+			case FACES -> drawFaces();
+			case OUTLINES -> drawOutlines();
+			case VERTICES -> drawVertices();
 		}
 	}
 
@@ -83,31 +68,31 @@ public class ImmediateModeGeometryObject
 	 */
 	private void drawFaces()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		for ( final FaceGroup faceGroup : _faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			final boolean setVertexNormals = faceGroup.isSmooth();
+			boolean setVertexNormals = faceGroup.isSmooth();
 
-			final Appearance appearance = faceGroup.getAppearance();
-			final TextureMap colorMap = ( appearance == null ) ? null : appearance.getColorMap();
+			Appearance appearance = faceGroup.getAppearance();
+			TextureMap colorMap = ( appearance == null ) ? null : appearance.getColorMap();
 
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<Vertex3D> vertices = face.getVertices();
-				final Tessellation tessellation = face.getTessellation();
-				final Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
+				List<Vertex3D> vertices = face.getVertices();
+				Tessellation tessellation = face.getTessellation();
+				Collection<TessellationPrimitive> primitives = tessellation.getPrimitives();
 
 				if ( !primitives.isEmpty() )
 				{
 					if ( !setVertexNormals )
 					{
-						final Vector3D normal = face.getNormal();
+						Vector3D normal = face.getNormal();
 						gl2.glNormal3d( normal.x, normal.y, normal.z );
 					}
 
-					for ( final TessellationPrimitive primitive : primitives )
+					for ( TessellationPrimitive primitive : primitives )
 					{
 						if ( primitive instanceof TriangleList )
 						{
@@ -134,9 +119,9 @@ public class ImmediateModeGeometryObject
 							continue;
 						}
 
-						for ( final int vertexIndex : primitive.getVertices() )
+						for ( int vertexIndex : primitive.getVertices() )
 						{
-							final Vertex3D vertex = vertices.get( vertexIndex );
+							Vertex3D vertex = vertices.get( vertexIndex );
 
 							if ( colorMap != null )
 							{
@@ -145,11 +130,11 @@ public class ImmediateModeGeometryObject
 
 							if ( setVertexNormals )
 							{
-								final Vector3D normal = face.getVertexNormal( vertexIndex );
+								Vector3D normal = face.getVertexNormal( vertexIndex );
 								gl2.glNormal3d( normal.x, normal.y, normal.z );
 							}
 
-							final Vector3D point = vertex.point;
+							Vector3D point = vertex.point;
 							gl2.glVertex3d( point.x, point.y, point.z );
 						}
 
@@ -165,39 +150,39 @@ public class ImmediateModeGeometryObject
 	 */
 	private void drawOutlines()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		for ( final FaceGroup faceGroup : _faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			final boolean setVertexNormals = faceGroup.isSmooth();
+			boolean setVertexNormals = faceGroup.isSmooth();
 
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<Vertex3D> vertices = face.getVertices();
-				final int vertexCount = vertices.size();
+				List<Vertex3D> vertices = face.getVertices();
+				int vertexCount = vertices.size();
 
 				if ( vertexCount >= 2 )
 				{
 					if ( !setVertexNormals )
 					{
-						final Vector3D normal = face.getNormal();
+						Vector3D normal = face.getNormal();
 						gl2.glNormal3d( normal.x, normal.y, normal.z );
 					}
 
-					final Tessellation tessellation = face.getTessellation();
-					for ( final int[] outline : tessellation.getOutlines() )
+					Tessellation tessellation = face.getTessellation();
+					for ( int[] outline : tessellation.getOutlines() )
 					{
 						gl2.glBegin( GL.GL_LINE_STRIP );
 
-						for ( final int vertexIndex : outline )
+						for ( int vertexIndex : outline )
 						{
-							final Vertex3D vertex = vertices.get( vertexIndex );
-							final Vector3D point = vertex.point;
+							Vertex3D vertex = vertices.get( vertexIndex );
+							Vector3D point = vertex.point;
 
 							if ( setVertexNormals )
 							{
-								final Vector3D normal = face.getVertexNormal( vertexIndex );
+								Vector3D normal = face.getVertexNormal( vertexIndex );
 								gl2.glNormal3d( normal.x, normal.y, normal.z );
 							}
 
@@ -216,23 +201,23 @@ public class ImmediateModeGeometryObject
 	 */
 	private void drawVertices()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2 gl2 = gl.getGL2();
+		GL gl = GLU.getCurrentGL();
+		GL2 gl2 = gl.getGL2();
 
-		for ( final FaceGroup faceGroup : _faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			final boolean setVertexNormals = faceGroup.isSmooth();
+			boolean setVertexNormals = faceGroup.isSmooth();
 
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<Vertex3D> vertices = face.getVertices();
-				final int vertexCount = vertices.size();
+				List<Vertex3D> vertices = face.getVertices();
+				int vertexCount = vertices.size();
 
 				if ( vertexCount >= 1 )
 				{
 					if ( !setVertexNormals )
 					{
-						final Vector3D normal = face.getNormal();
+						Vector3D normal = face.getNormal();
 						gl2.glNormal3d( normal.x, normal.y, normal.z );
 					}
 
@@ -240,12 +225,12 @@ public class ImmediateModeGeometryObject
 
 					for ( int vertexIndex = 0; vertexIndex < vertexCount; vertexIndex++ )
 					{
-						final Vertex3D vertex = vertices.get( vertexIndex );
-						final Vector3D point = vertex.point;
+						Vertex3D vertex = vertices.get( vertexIndex );
+						Vector3D point = vertex.point;
 
 						if ( setVertexNormals )
 						{
-							final Vector3D normal = face.getVertexNormal( vertexIndex );
+							Vector3D normal = face.getVertexNormal( vertexIndex );
 							gl2.glNormal3d( normal.x, normal.y, normal.z );
 						}
 

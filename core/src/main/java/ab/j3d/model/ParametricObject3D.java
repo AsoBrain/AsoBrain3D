@@ -18,11 +18,11 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Object with parametric geometry. The entire object shares a single 3D vector
@@ -34,15 +34,13 @@ import org.jetbrains.annotations.*;
 public class ParametricObject3D
 extends Object3D
 {
-	/**
-	 * Parametric coordinates.
-	 */
-	private final List<LinearFunction3D> _parametricCoordinates;
+	private final List<LinearFunction3D> parametricCoordinates;
 
 	/**
 	 * Parameter value matching the current vertex coordinates.
 	 */
-	private Vector3D _parameter;
+	@Getter
+	private Vector3D parameter;
 
 	/**
 	 * Constructs a new parametric 3D object from two given variations, using
@@ -50,8 +48,8 @@ extends Object3D
 	 */
 	public ParametricObject3D()
 	{
-		_parametricCoordinates = new ArrayList<>();
-		_parameter = Vector3D.ZERO;
+		parametricCoordinates = new ArrayList<>();
+		parameter = Vector3D.ZERO;
 	}
 
 	/**
@@ -63,15 +61,15 @@ extends Object3D
 	 * @param initialParameter      Initial parameter value, corresponding
 	 *                              with the current state of the geometry.
 	 */
-	public ParametricObject3D( final Object3D geometry, final List<LinearFunction3D> parametricCoordinates, final Vector3D initialParameter )
+	public ParametricObject3D( Object3D geometry, List<LinearFunction3D> parametricCoordinates, Vector3D initialParameter )
 	{
-		for ( final FaceGroup faceGroup : geometry.getFaceGroups() )
+		for ( FaceGroup faceGroup : geometry.getFaceGroups() )
 		{
 			addFaceGroup( faceGroup );
 		}
 
-		_parametricCoordinates = parametricCoordinates;
-		_parameter = initialParameter;
+		this.parametricCoordinates = parametricCoordinates;
+		parameter = initialParameter;
 
 		updateVertexCoordinates();
 	}
@@ -92,10 +90,10 @@ extends Object3D
 	 * @throws NullPointerException if {@link Object3D#getOrientedBoundingBox()}
 	 * returns {@code null} for either object.
 	 */
-	public static @NotNull ParametricObject3D fromObjectsBySize( final @NotNull Object3D a, final @NotNull Object3D b )
+	public static ParametricObject3D fromObjectsBySize( Object3D a, Object3D b )
 	{
-		final Bounds3D boundsA = Objects.requireNonNull( a.getOrientedBoundingBox(), "first object is empty" );
-		final Bounds3D boundsB = Objects.requireNonNull( b.getOrientedBoundingBox(), "second object is empty" );
+		Bounds3D boundsA = Objects.requireNonNull( a.getOrientedBoundingBox(), "first object is empty" );
+		Bounds3D boundsB = Objects.requireNonNull( b.getOrientedBoundingBox(), "second object is empty" );
 		return fromObjects( a, boundsA, b, boundsB );
 	}
 
@@ -115,25 +113,25 @@ extends Object3D
 	 *
 	 * @return Parametric object.
 	 */
-	public static ParametricObject3D fromObjects( final Object3D objectA, final Bounds3D boundsA, final Object3D objectB, final Bounds3D boundsB )
+	public static ParametricObject3D fromObjects( Object3D objectA, Bounds3D boundsA, Object3D objectB, Bounds3D boundsB )
 	{
-		final Vector3D minA = boundsA.min();
-		final Vector3D minB = boundsB.min();
+		Vector3D minA = boundsA.min();
+		Vector3D minB = boundsB.min();
 
-		final Vector3D sizeA = boundsA.size();
-		final Vector3D sizeB = boundsB.size();
+		Vector3D sizeA = boundsA.size();
+		Vector3D sizeB = boundsB.size();
 
-		final List<LinearFunction3D> parametricCoordinates = new ArrayList<>( objectA.getVertexCount() );
+		List<LinearFunction3D> parametricCoordinates = new ArrayList<>( objectA.getVertexCount() );
 		{
-			final List<Vector3D> coordinatesA = objectA.getVertexCoordinates();
-			final List<Vector3D> coordinatesB = objectB.getVertexCoordinates();
+			List<Vector3D> coordinatesA = objectA.getVertexCoordinates();
+			List<Vector3D> coordinatesB = objectB.getVertexCoordinates();
 
 			for ( int i = 0; i < coordinatesA.size(); i++ )
 			{
-				final Vector3D pointA = coordinatesA.get( i );
-				final Vector3D pointB = coordinatesB.get( i );
+				Vector3D pointA = coordinatesA.get( i );
+				Vector3D pointB = coordinatesB.get( i );
 
-				final LinearFunction3D point = LinearFunction3D.fromPoints( sizeA, pointA.minus( minA ), sizeB, pointB.minus( minB ) );
+				LinearFunction3D point = LinearFunction3D.fromPoints( sizeA, pointA.minus( minA ), sizeB, pointB.minus( minB ) );
 				parametricCoordinates.add( point );
 			}
 		}
@@ -142,54 +140,43 @@ extends Object3D
 	}
 
 	/**
-	 * Returns the parameter value for the current geometry.
-	 *
-	 * @return Parameter value.
-	 */
-	public Vector3D getParameter()
-	{
-		return _parameter;
-	}
-
-	/**
 	 * Sets the parameter value and updates the geometry accordingly.
 	 *
 	 * @param parameter Parameter value.
 	 */
-	public void setParameter( final Vector3D parameter )
+	public void setParameter( Vector3D parameter )
 	{
-		if ( !_parameter.equals( parameter ) )
+		if ( !this.parameter.equals( parameter ) )
 		{
-			_parameter = parameter;
+			this.parameter = parameter;
 			updateVertexCoordinates();
 		}
 	}
 
 	/**
 	 * Updates vertex coordinates (including {@link Vertex3D#point}) based on
-	 * the current parameter value, {@link #_parameter}.
+	 * the current parameter value, {@link #parameter}.
 	 */
 	private void updateVertexCoordinates()
 	{
-		final Vector3D parameter = _parameter;
-		final List<LinearFunction3D> parametricCoordinates = _parametricCoordinates;
+		Vector3D parameter = this.parameter;
 
-		final List<Vector3D> coordinates = new ArrayList<>( parametricCoordinates.size() );
-		for ( final LinearFunction3D parametricCoordinate : parametricCoordinates )
+		List<Vector3D> coordinates = new ArrayList<>( parametricCoordinates.size() );
+		for ( LinearFunction3D parametricCoordinate : parametricCoordinates )
 		{
 			coordinates.add( parametricCoordinate.get( parameter ) );
 		}
 		setVertexCoordinates( coordinates );
 
-		final List<FaceGroup> original = getFaceGroups();
-		final List<FaceGroup> updated = new ArrayList<>( original.size() );
-		for ( final FaceGroup originalGroup : original )
+		List<FaceGroup> original = getFaceGroups();
+		List<FaceGroup> updated = new ArrayList<>( original.size() );
+		for ( FaceGroup originalGroup : original )
 		{
-			final FaceGroup updatedGroup = new FaceGroup( originalGroup.getAppearance(), originalGroup.isSmooth(), originalGroup.isSmooth() );
-			for ( final Face3D face : originalGroup.getFaces() )
+			var updatedGroup = new FaceGroup( originalGroup.getAppearance(), originalGroup.isSmooth(), originalGroup.isSmooth() );
+			for ( Face3D face : originalGroup.getFaces() )
 			{
 				updatedGroup.addFace( face );
-				for ( final Vertex3D vertex : face.getVertices() )
+				for ( Vertex3D vertex : face.getVertices() )
 				{
 					vertex.point = coordinates.get( vertex.vertexCoordinateIndex );
 				}
@@ -208,7 +195,7 @@ extends Object3D
 	 */
 	public List<LinearFunction3D> getParametricCoordinates()
 	{
-		return Collections.unmodifiableList( _parametricCoordinates );
+		return Collections.unmodifiableList( parametricCoordinates );
 	}
 
 	/**
@@ -216,9 +203,9 @@ extends Object3D
 	 *
 	 * @param parametricCoordinates Parametric vertex coordinates.
 	 */
-	public void setParametricCoordinates( final List<LinearFunction3D> parametricCoordinates )
+	public void setParametricCoordinates( List<LinearFunction3D> parametricCoordinates )
 	{
-		_parametricCoordinates.clear();
-		_parametricCoordinates.addAll( parametricCoordinates );
+		this.parametricCoordinates.clear();
+		this.parametricCoordinates.addAll( parametricCoordinates );
 	}
 }

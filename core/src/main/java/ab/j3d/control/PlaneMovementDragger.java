@@ -20,6 +20,8 @@
  */
 package ab.j3d.control;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
@@ -41,7 +43,7 @@ public class PlaneMovementDragger
 	/**
 	 * Transforms model to world coordinates.
 	 */
-	private final Matrix3D _model2world;
+	private final Matrix3D model2world;
 
 	/**
 	 * Plane across which dragging takes place. Note that this is not the same
@@ -49,30 +51,31 @@ public class PlaneMovementDragger
 	 * orientation of the original drag plane, but is translated to the
 	 * intersection point that was passed to the constructor.
 	 */
-	private final Plane3D _wcsDragPlane;
+	private final Plane3D wcsDragPlane;
 
 	/**
 	 * Transforms view to world coordinates.
 	 */
-	private final Matrix3D _view2world;
+	private final Matrix3D view2world;
 
 	/**
 	 * Projector used to project 3D points on 2D image.
 	 */
-	private final Projector _projector;
+	private final Projector projector;
 
 	/**
 	 * Translation from intersection point within object to object origin in
 	 * world coordinates (WCS).
 	 */
-	private final Vector3D _wcsTranslation;
+	private final Vector3D wcsTranslation;
 
 	/**
 	 * End location of dragged object in the world coordinates (WCS).
 	 *
 	 * @see     #getWcsEnd
 	 */
-	private Vector3D _wcsEnd;
+	@Getter
+	private Vector3D wcsEnd;
 
 	/**
 	 * Object drag movement relative the its original location in world
@@ -80,35 +83,36 @@ public class PlaneMovementDragger
 	 *
 	 * @see     #getWcsMovement
 	 */
-	private Vector3D _wcsMovement;
+	private @Nullable Vector3D wcsMovement;
 
 	/**
 	 * Start location of dragged object in the world coordinates (WCS).
 	 *
 	 * @see     #getWcsStart
 	 */
-	private final Vector3D _wcsStart;
+	@Getter
+	private final Vector3D wcsStart;
 
 	/**
 	 * End location of dragged object in model.
 	 *
 	 * @see     #getModelEnd
 	 */
-	private Vector3D _modelEnd;
+	private @Nullable Vector3D modelEnd;
 
 	/**
 	 * Object drag movement relative the its original location in the model.
 	 *
 	 * @see     #getModelMovement
 	 */
-	private Vector3D _modelMovement;
+	private @Nullable Vector3D modelMovement;
 
 	/**
 	 * Start location of dragged object in model.
 	 *
 	 * @see     #getModelStart
 	 */
-	private Vector3D _modelStart;
+	private @Nullable Vector3D modelStart;
 
 	/**
 	 * Start drag operation based on the specified parameters.
@@ -121,26 +125,26 @@ public class PlaneMovementDragger
 	 *
 	 * @throws  NullPointerException if any argument is <code>null</code>.
 	 */
-	public PlaneMovementDragger( final Matrix3D model2world , final Plane3D wcsDragPlane , final Matrix3D world2view , final Projector projector , final Face3DIntersection intersection )
+	public PlaneMovementDragger( Matrix3D model2world , Plane3D wcsDragPlane , Matrix3D world2view , Projector projector , Face3DIntersection intersection )
 	{
-		final Matrix3D object2world         = intersection.getObject2world();
-		final Matrix3D view2world           = world2view.inverse();
+		Matrix3D object2world         = intersection.getObject2world();
+		Matrix3D view2world           = world2view.inverse();
 
-		final Vector3D wcsObjectOrigin      = object2world.getTranslation();
-		final Vector3D wcsIntersectionPoint = intersection.getIntersectionPoint();
+		Vector3D wcsObjectOrigin      = object2world.getTranslation();
+		Vector3D wcsIntersectionPoint = intersection.getIntersectionPoint();
 
-		_view2world     = view2world;
-		_projector      = projector;
-		_wcsTranslation = wcsObjectOrigin.minus( wcsIntersectionPoint );
-		_wcsDragPlane   = new BasicPlane3D( wcsDragPlane , wcsIntersectionPoint );
-		_wcsStart       = wcsObjectOrigin;
-		_wcsEnd         = wcsObjectOrigin;
-		_model2world    = model2world;
+		this.view2world     = view2world;
+		this.projector      = projector;
+		wcsTranslation = wcsObjectOrigin.minus( wcsIntersectionPoint );
+		this.wcsDragPlane   = new BasicPlane3D( wcsDragPlane , wcsIntersectionPoint );
+		wcsStart       = wcsObjectOrigin;
+		wcsEnd         = wcsObjectOrigin;
+		this.model2world    = model2world;
 
-		_wcsMovement   = null;
-		_modelMovement = null;
-		_modelEnd      = null;
-		_modelStart    = null;
+		wcsMovement   = null;
+		modelMovement = null;
+		modelEnd      = null;
+		modelStart    = null;
 	}
 
 	/**
@@ -149,20 +153,20 @@ public class PlaneMovementDragger
 	 * @param   x   X coordinate of mouse pointer.
 	 * @param   y   Y coordinate of mouse pointer.
 	 */
-	public void dragTo( final int x , final int y )
+	public void dragTo( int x , int y )
 	{
-		final Ray3D pointerRay = _projector.getPointerRay( _view2world , (double)x , (double)y );
+		Ray3D pointerRay = projector.getPointerRay( view2world , (double)x , (double)y );
 
-		final Vector3D wcsIntersection = GeometryTools.getIntersectionBetweenRayAndPlane( _wcsDragPlane , pointerRay );
+		Vector3D wcsIntersection = GeometryTools.getIntersectionBetweenRayAndPlane( wcsDragPlane , pointerRay );
 		if ( wcsIntersection != null )
 		{
-			final Vector3D wcsEnd = wcsIntersection.plus( _wcsTranslation );
-			if ( !wcsEnd.equals( _wcsEnd ) )
+			Vector3D wcsEnd = wcsIntersection.plus( wcsTranslation );
+			if ( !wcsEnd.equals( this.wcsEnd ) )
 			{
-				_wcsEnd        = wcsEnd;
-				_wcsMovement   = null;
-				_modelEnd      = null;
-				_modelMovement = null;
+				this.wcsEnd        = wcsEnd;
+				wcsMovement   = null;
+				modelEnd      = null;
+				modelMovement = null;
 			}
 		}
 	}
@@ -174,11 +178,11 @@ public class PlaneMovementDragger
 	 */
 	public Vector3D getModelEnd()
 	{
-		Vector3D result = _modelEnd;
+		Vector3D result = modelEnd;
 		if ( result == null )
 		{
-			result = _model2world.inverseTransform( _wcsEnd );
-			_modelEnd = result;
+			result = model2world.inverseTransform( wcsEnd );
+			modelEnd = result;
 		}
 
 		return result;
@@ -192,14 +196,14 @@ public class PlaneMovementDragger
 	 */
 	public Vector3D getModelMovement()
 	{
-		Vector3D result = _modelMovement;
+		Vector3D result = modelMovement;
 		if ( result == null )
 		{
-			final Vector3D start = _wcsStart;
-			final Vector3D end   = _wcsEnd;
+			Vector3D start = wcsStart;
+			Vector3D end   = wcsEnd;
 
-			result = _model2world.inverseRotate( end.x - start.x, end.y - start.y, end.z - start.z );
-			_modelMovement = result;
+			result = model2world.inverseRotate( end.x - start.x, end.y - start.y, end.z - start.z );
+			modelMovement = result;
 		}
 
 		return result;
@@ -212,25 +216,14 @@ public class PlaneMovementDragger
 	 */
 	public Vector3D getModelStart()
 	{
-		Vector3D result = _modelStart;
+		Vector3D result = modelStart;
 		if ( result == null )
 		{
-			result = _model2world.inverseTransform( _wcsStart );
-			_modelStart = result;
+			result = model2world.inverseTransform( wcsStart );
+			modelStart = result;
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get end location of dragged object in the world coordinate system
-	 * (WCS).
-	 *
-	 * @return  End location of object in WCS.
-	 */
-	public Vector3D getWcsEnd()
-	{
-		return _wcsEnd;
 	}
 
 	/**
@@ -241,24 +234,13 @@ public class PlaneMovementDragger
 	 */
 	public Vector3D getWcsMovement()
 	{
-		Vector3D result = _wcsMovement;
+		Vector3D result = wcsMovement;
 		if ( result == null )
 		{
-			result = _wcsEnd.minus( _wcsStart );
-			_wcsMovement = result;
+			result = wcsEnd.minus( wcsStart );
+			wcsMovement = result;
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get start location of dragged object in the world coordinate system
-	 * (WCS).
-	 *
-	 * @return  Start location of object in WCS.
-	 */
-	public Vector3D getWcsStart()
-	{
-		return _wcsStart;
 	}
 }

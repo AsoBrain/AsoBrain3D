@@ -34,13 +34,7 @@ import com.jogamp.opengl.util.texture.awt.*;
 public class BumpTextureProxy
 	extends TextureProxy
 {
-	/**
-	 * Construct new texture proxy for a bump map.
-	 *
-	 * @param   textureMap      Texture map.
-	 * @param   textureCache    Texture cache.
-	 */
-	public BumpTextureProxy( final TextureMap textureMap, final TextureCache textureCache )
+	public BumpTextureProxy( TextureMap textureMap, TextureCache textureCache )
 	{
 		super( textureMap, textureCache );
 	}
@@ -49,17 +43,15 @@ public class BumpTextureProxy
 	public TextureData call()
 		throws IOException
 	{
-		TextureData result = null;
-
-		final BufferedImage image = _textureCache.loadImage( _textureMap );
+		BufferedImage image = textureCache.loadImage( textureMap );
 		if ( image != null )
 		{
-			final BufferedImage normalMap = JOGLTools.createNormalMapFromBumpMap( image );
-			final BufferedImage compatibleImage = createCompatibleTextureImage( normalMap );
+			BufferedImage normalMap = JOGLTools.createNormalMapFromBumpMap( image );
+			BufferedImage compatibleImage = createCompatibleTextureImage( normalMap );
 
-			result = AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
+			return AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
 		}
 
-		return result;
+		return null;
 	}
 }

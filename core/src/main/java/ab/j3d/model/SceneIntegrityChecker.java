@@ -18,12 +18,13 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.text.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class can be used to check the integrity of a 3D scene.
@@ -35,25 +36,27 @@ public class SceneIntegrityChecker
 	/**
 	 * Number format with two fraction digits.
 	 */
-	private final NumberFormat _twoDecimalFormat;
+	private final NumberFormat twoDecimalFormat;
 
 	{
-		final NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
+		NumberFormat twoDecimals = NumberFormat.getNumberInstance( Locale.US );
 		twoDecimals.setMinimumFractionDigits( 2 );
 		twoDecimals.setMaximumFractionDigits( 2 );
 		twoDecimals.setGroupingUsed( false );
-		_twoDecimalFormat = twoDecimals;
+		twoDecimalFormat = twoDecimals;
 	}
 
 	/**
 	 * Whether to fix problems when possible.
 	 */
-	private boolean _fixErrors = true;
+	@Getter
+	@Setter
+	private boolean fixErrors = true;
 
 	/**
 	 * Errors that were found.
 	 */
-	private final List<String> _errors = new ArrayList<String>();
+	private final List<String> errors = new ArrayList<>();
 
 	/**
 	 * Convenience method that throws a {@link RuntimeException} when the given
@@ -61,7 +64,7 @@ public class SceneIntegrityChecker
 	 *
 	 * @param node Node whose integrity to check.
 	 */
-	public static void ensureIntegrity( final Node3D node )
+	public static void ensureIntegrity( Node3D node )
 	{
 		ensureIntegrity( node, null );
 	}
@@ -73,9 +76,9 @@ public class SceneIntegrityChecker
 	 * @param node    Node whose integrity to check.
 	 * @param message Optional message to prepend to exception message.
 	 */
-	public static void ensureIntegrity( final Node3D node, final String message )
+	public static void ensureIntegrity( Node3D node, @Nullable String message )
 	{
-		final SceneIntegrityChecker checker = new SceneIntegrityChecker();
+		var checker = new SceneIntegrityChecker();
 		checker.checkRecursively( node );
 		if ( checker.isFailed() )
 		{
@@ -88,14 +91,14 @@ public class SceneIntegrityChecker
 	 *
 	 * @param node Root node whose integrity to check.
 	 */
-	public void checkRecursively( @NotNull final Node3D node )
+	public void checkRecursively( Node3D node )
 	{
 		Node3DTreeWalker.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
-				final Matrix3D transform = path.getTransform();
-				final Node3D node = path.getNode();
+				Matrix3D transform = path.getTransform();
+				Node3D node = path.getNode();
 
 				checkTransform( transform );
 				checkNode( node );
@@ -110,11 +113,11 @@ public class SceneIntegrityChecker
 	 *
 	 * @param node Node whose integrity to check.
 	 */
-	public void checkNode( @NotNull final Node3D node )
+	public void checkNode( Node3D node )
 	{
-		if ( node instanceof Object3D )
+		if ( node instanceof Object3D object3D )
 		{
-			checkObject3D( (Object3D)node );
+			checkObject3D( object3D );
 		}
 	}
 
@@ -123,7 +126,7 @@ public class SceneIntegrityChecker
 	 *
 	 * @param transform Transformation matrix whose integrity to check.
 	 */
-	public void checkTransform( @NotNull final Matrix3D transform )
+	public void checkTransform( Matrix3D transform )
 	{
 		if ( Double.isNaN( transform.xx ) || Double.isNaN( transform.xy ) || Double.isNaN( transform.xz ) || Double.isNaN( transform.xo ) ||
 		     Double.isNaN( transform.yx ) || Double.isNaN( transform.yy ) || Double.isNaN( transform.yz ) || Double.isNaN( transform.yo ) ||
@@ -138,24 +141,24 @@ public class SceneIntegrityChecker
 	 *
 	 * @param object 3D object whose integrity to check.
 	 */
-	public void checkObject3D( @NotNull final Object3D object )
+	public void checkObject3D( Object3D object )
 	{
-		final List<FaceGroup> faceGroups = new ArrayList<FaceGroup>( object.getFaceGroups() );
-		final List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
+		List<FaceGroup> faceGroups = new ArrayList<>( object.getFaceGroups() );
+		List<Vector3D> vertexCoordinates = object.getVertexCoordinates();
 
-		final Collection<Face3D> facesToRemove = new ArrayList<Face3D>();
+		Collection<Face3D> facesToRemove = new ArrayList<>();
 
 		for ( int faceGroupIndex = 0; faceGroupIndex < faceGroups.size(); faceGroupIndex++ )
 		{
-			final FaceGroup faceGroup = faceGroups.get( faceGroupIndex );
+			FaceGroup faceGroup = faceGroups.get( faceGroupIndex );
 
-			final List<Face3D> faces = faceGroup.getFaces();
+			List<Face3D> faces = faceGroup.getFaces();
 
 			for ( int faceIndex = 0; faceIndex < faces.size(); faceIndex++ )
 			{
-				final Face3D face = faces.get( faceIndex );
+				Face3D face = faces.get( faceIndex );
 
-				final String error = checkFace( vertexCoordinates, face );
+				String error = checkFace( vertexCoordinates, face );
 				if ( error != null )
 				{
 					if ( isFixErrors() )
@@ -175,7 +178,7 @@ public class SceneIntegrityChecker
 			}
 			else if ( !facesToRemove.isEmpty() )
 			{
-				for ( final Face3D face : facesToRemove )
+				for ( Face3D face : facesToRemove )
 				{
 					faceGroup.removeFace( face );
 				}
@@ -194,15 +197,14 @@ public class SceneIntegrityChecker
 	 * @return Message describing a problem with the face; {@code null} if no
 	 * error was found.
 	 */
-	@Nullable
-	protected String checkFace( @NotNull final Collection<Vector3D> vertexCoordinates, @NotNull final Face3D face )
+	protected @Nullable String checkFace( Collection<Vector3D> vertexCoordinates, Face3D face )
 	{
-		final List<Vertex3D> faceVertices = face.getVertices();
-		final Tessellation tessellation = face.getTessellation();
-		final List<TessellationPrimitive> primitives = tessellation.getPrimitives();
-		final List<int[]> outlines = tessellation.getOutlines();
+		List<Vertex3D> faceVertices = face.getVertices();
+		Tessellation tessellation = face.getTessellation();
+		List<TessellationPrimitive> primitives = tessellation.getPrimitives();
+		List<int[]> outlines = tessellation.getOutlines();
 
-		final StringBuilder error = new StringBuilder();
+		var error = new StringBuilder();
 
 		if ( faceVertices.isEmpty() )
 		{
@@ -214,7 +216,7 @@ public class SceneIntegrityChecker
 		{
 			faceCross = face.getCross();
 		}
-		catch ( final Exception e )
+		catch ( Exception e )
 		{
 			error.append( "\n\tFailed to determine face cross-product: " );
 			error.append( e );
@@ -245,7 +247,7 @@ public class SceneIntegrityChecker
 //						}
 //					}
 		}
-		catch ( final Exception e )
+		catch ( Exception e )
 		{
 			error.append( "\n\tFailed to determine face normal: " );
 			error.append( e );
@@ -253,8 +255,8 @@ public class SceneIntegrityChecker
 
 		for ( int vertexIndex = 0; vertexIndex < faceVertices.size(); vertexIndex++ )
 		{
-			final Vertex3D vertex = faceVertices.get( vertexIndex );
-			final Vector3D point = vertex.point;
+			Vertex3D vertex = faceVertices.get( vertexIndex );
+			Vector3D point = vertex.point;
 
 			if ( Double.isNaN( point.x ) || Double.isNaN( point.y ) || Double.isNaN( point.z ) )
 			{
@@ -276,7 +278,7 @@ public class SceneIntegrityChecker
 
 			if ( !badFaceNormal )
 			{
-				final Vector3D vertexNormal = face.getVertexNormal( vertexIndex );
+				Vector3D vertexNormal = face.getVertexNormal( vertexIndex );
 				if ( !vertexNormal.isNonZero() )
 				{
 					error.append( "\n\tvertices[" );
@@ -289,12 +291,12 @@ public class SceneIntegrityChecker
 
 		for ( int primitiveIndex = 0; primitiveIndex < primitives.size(); primitiveIndex++ )
 		{
-			final TessellationPrimitive primitive = primitives.get( primitiveIndex );
+			TessellationPrimitive primitive = primitives.get( primitiveIndex );
 
-			final int[] primitiveVertices = primitive.getVertices();
+			int[] primitiveVertices = primitive.getVertices();
 			for ( int vertexIndex = 0; vertexIndex < primitiveVertices.length; vertexIndex++ )
 			{
-				final int faceVertexIndex = primitiveVertices[ vertexIndex ];
+				int faceVertexIndex = primitiveVertices[ vertexIndex ];
 				if ( ( faceVertexIndex < 0 ) || ( faceVertexIndex >= faceVertices.size() ) )
 				{
 					error.append( "\n\ttesselation.primitives[" );
@@ -309,7 +311,7 @@ public class SceneIntegrityChecker
 				}
 			}
 
-			final int[] triangles = primitive.getTriangles();
+			int[] triangles = primitive.getTriangles();
 			if ( ( triangles.length == 0 ) || ( ( triangles.length % 3 ) != 0 ) )
 			{
 				error.append( "\n\ttesselation.primitives[" );
@@ -322,7 +324,7 @@ public class SceneIntegrityChecker
 
 			for ( int triangleIndex = 0; triangleIndex < triangles.length; triangleIndex++ )
 			{
-				final int faceVertexIndex = triangles[ triangleIndex ];
+				int faceVertexIndex = triangles[ triangleIndex ];
 				if ( ( faceVertexIndex < 0 ) || ( faceVertexIndex >= faceVertices.size() ) )
 				{
 					error.append( "\n\ttesselation.primitives[" );
@@ -337,8 +339,6 @@ public class SceneIntegrityChecker
 				}
 			}
 		}
-
-		final String result;
 
 		if ( error.length() > 0 )
 		{
@@ -360,7 +360,7 @@ public class SceneIntegrityChecker
 			{
 				error.append( face.getDistance() );
 			}
-			catch ( final Exception e )
+			catch ( Exception e )
 			{
 				error.append( e );
 			}
@@ -368,29 +368,27 @@ public class SceneIntegrityChecker
 			error.append( "\n\tPrimitives:" );
 			for ( int i = 0; i < primitives.size(); i++ )
 			{
-				final TessellationPrimitive primitive = primitives.get( i );
+				TessellationPrimitive primitive = primitives.get( i );
 				error.append( "\n\t\t[" );
 				error.append( i );
 				error.append( "]: " );
 				error.append( primitive );
-
 			}
 
 			error.append( "\n\tOutlines:" );
 			for ( int i = 0; i < outlines.size(); i++ )
 			{
-				final int[] outline = outlines.get( i );
+				int[] outline = outlines.get( i );
 				error.append( "\n\t\t[" );
 				error.append( i );
 				error.append( "]: " );
 				error.append( Arrays.toString( outline ) );
-
 			}
 
 			error.append( "\n\tVertices:" );
 			for ( int i = 0; i < faceVertices.size(); i++ )
 			{
-				final Vertex3D vertex = faceVertices.get( i );
+				Vertex3D vertex = faceVertices.get( i );
 				error.append( "\n\t\t[" );
 				error.append( i );
 				error.append( "]: point=" );
@@ -398,21 +396,15 @@ public class SceneIntegrityChecker
 				error.append( ", vertexCoordinateIndex=" );
 				error.append( vertex.vertexCoordinateIndex );
 				error.append( ", colorMapU,V=[" );
-				error.append( _twoDecimalFormat.format( vertex.colorMapU ) );
+				error.append( twoDecimalFormat.format( vertex.colorMapU ) );
 				error.append( ',' );
-				error.append( _twoDecimalFormat.format( vertex.colorMapV ) );
+				error.append( twoDecimalFormat.format( vertex.colorMapV ) );
 				error.append( ']' );
-
 			}
 
-			result = error.toString();
+			return error.toString();
 		}
-		else
-		{
-			result = null;
-		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -422,7 +414,7 @@ public class SceneIntegrityChecker
 	 */
 	public boolean isSuccessful()
 	{
-		return !_errors.isEmpty();
+		return !errors.isEmpty();
 	}
 
 	/**
@@ -432,27 +424,7 @@ public class SceneIntegrityChecker
 	 */
 	public boolean isFailed()
 	{
-		return !_errors.isEmpty();
-	}
-
-	/**
-	 * Get whether to fix problems when possible.
-	 *
-	 * @return Whether to fix problems when possible.
-	 */
-	public boolean isFixErrors()
-	{
-		return _fixErrors;
-	}
-
-	/**
-	 * Set whether to fix problems when possible.
-	 *
-	 * @param fixErrors Whether to fix problems when possible.
-	 */
-	public void setFixErrors( final boolean fixErrors )
-	{
-		_fixErrors = fixErrors;
+		return !errors.isEmpty();
 	}
 
 	/**
@@ -462,7 +434,7 @@ public class SceneIntegrityChecker
 	 */
 	public Collection<String> getErrors()
 	{
-		return Collections.unmodifiableCollection( _errors );
+		return Collections.unmodifiableCollection( errors );
 	}
 
 	/**
@@ -474,34 +446,26 @@ public class SceneIntegrityChecker
 	 */
 	public String getErrorText()
 	{
-		final String result;
-
-		final List<String> errors = _errors;
 		if ( errors.isEmpty() )
 		{
-			result = "";
+			return "";
 		}
-		else if ( errors.size() == 1 )
+		if ( errors.size() == 1 )
 		{
-			result = errors.get( 0 );
+			return errors.getFirst();
 		}
-		else
+		var sb = new StringBuilder();
+		for ( String error : errors )
 		{
-			final StringBuilder sb = new StringBuilder();
-			for ( final String error : errors )
+			if ( sb.length() > 0 )
 			{
-				if ( sb.length() > 0 )
-				{
-					sb.append( '\n' );
-				}
-
-				sb.append( error );
+				sb.append( '\n' );
 			}
 
-			result = sb.toString();
+			sb.append( error );
 		}
 
-		return result;
+		return sb.toString();
 	}
 
 	/**
@@ -509,7 +473,7 @@ public class SceneIntegrityChecker
 	 */
 	public void reset()
 	{
-		_errors.clear();
+		errors.clear();
 	}
 
 	/**
@@ -517,8 +481,8 @@ public class SceneIntegrityChecker
 	 *
 	 * @param message Error message.
 	 */
-	protected void reportError( final String message )
+	protected void reportError( String message )
 	{
-		_errors.add( message );
+		errors.add( message );
 	}
 }

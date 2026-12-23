@@ -18,6 +18,8 @@
  */
 package ab.j3d.pov;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.io.*;
 import java.net.*;
@@ -29,8 +31,6 @@ import ab.j3d.appearance.*;
 import ab.j3d.awt.view.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import static org.junit.Assert.*;
-import org.junit.*;
 
 /**
  * This class tests the conversion of a {@link AbPovTestModel test model} to
@@ -38,7 +38,7 @@ import org.junit.*;
  *
  * @author Rob Veneberg
  */
-public class TestAbToPovConverter
+class TestAbToPovConverter
 {
 	/**
 	 * This method tests if the needed texture declarations are generated. All
@@ -47,33 +47,33 @@ public class TestAbToPovConverter
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testDeclarations()
+	void testDeclarations()
 	throws Exception
 	{
-		final String texturesDirectory = getTexturesDirectory();
+		String texturesDirectory = getTexturesDirectory();
 
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final Scene scene = testModel.getScene();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final PovScene povScene = converter.convert( scene );
+		var testModel = new AbPovTestModel();
+		Scene scene = testModel.getScene();
+		var converter = new AbToPovConverter();
+		PovScene povScene = converter.convert( scene );
 
-		final StringWriter stringWriter = new StringWriter();
-		final PovWriter povWriter = PovScene.getPovWriter( stringWriter, new ClassLoaderTextureLibrary( ClassLoader.getSystemClassLoader(), "." ) );
+		var stringWriter = new StringWriter();
+		PovWriter povWriter = PovScene.getPovWriter( stringWriter, new ClassLoaderTextureLibrary( ClassLoader.getSystemClassLoader(), "." ) );
 		povScene.write( povWriter );
-		final String povScript = stringWriter.toString();
+		String povScript = stringWriter.toString();
 
-		final Set<String> expectedTextures = povScene.getTextureCodes();
-		final Iterator<String> textureIterator = expectedTextures.iterator();
+		Set<String> expectedTextures = povScene.getTextureCodes();
+		Iterator<String> textureIterator = expectedTextures.iterator();
 
 		/*
 		 * The whole scene needs to be converted, but only the texture
 		 * definition part is needed.
 		 */
-		final int texturesStart = povScript.indexOf( " * Texture definitions" ) - 3;
-		final int declaredGeometryStart = povScript.indexOf( " * Declared geometry" ) - 3;
-		final String actual = povScript.substring( texturesStart, declaredGeometryStart );
+		int texturesStart = povScript.indexOf( " * Texture definitions" ) - 3;
+		int declaredGeometryStart = povScript.indexOf( " * Declared geometry" ) - 3;
+		String actual = povScript.substring( texturesStart, declaredGeometryStart );
 
-		final String expected =
+		String expected =
 		"/*\n" +
 		" * Texture definitions\n" +
 		" */\n" +
@@ -532,7 +532,7 @@ public class TestAbToPovConverter
 		"\t\t}\n" +
 		"\t}\n\n";
 
-		assertEquals( "Declaration generation error", expected, actual );
+		assertEquals( expected, actual, "Declaration generation error" );
 	}
 
 	/**
@@ -543,23 +543,23 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testView3DToPovCamera()
+	void testView3DToPovCamera()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
+		var testModel = new AbPovTestModel();
 
-		final View3D view = testModel.getView();
-		final String name = view.getLabel();
-		final Matrix3D view2scene = view.getView2Scene();
-		final double angle = Math.toDegrees( view.getFieldOfView() );
-		final Component viewComponent = view.getComponent();
-		final double aspectRatio = (double)viewComponent.getWidth() / (double)viewComponent.getHeight();
+		View3D view = testModel.getView();
+		String name = view.getLabel();
+		Matrix3D view2scene = view.getView2Scene();
+		double angle = Math.toDegrees( view.getFieldOfView() );
+		Component viewComponent = view.getComponent();
+		double aspectRatio = (double)viewComponent.getWidth() / (double)viewComponent.getHeight();
 
-		final PovCamera povObject = new PovCamera( name, view2scene, angle, aspectRatio );
+		var povObject = new PovCamera( name, view2scene, angle, aspectRatio );
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		final String expected =
+		String expected =
 		"camera\n" +
 		"{\n" +
 		"\tright  <1.33,0.0,0.0>\n" +
@@ -570,7 +570,7 @@ public class TestAbToPovConverter
 		"\t         0.0, -1000.0, 0.0 >\n" +
 		"}\n";
 
-		assertEquals( "Camera to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Camera to pov conversion error" );
 	}
 
 	/**
@@ -581,21 +581,21 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testRedXRotatedBox3DToPov()
+	void testRedXRotatedBox3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Box3D abObject = testModel.getRedXRotatedBox3D();
-		final PovGeometry povObject = converter.convertBox3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Box3D abObject = testModel.getRedXRotatedBox3D();
+		PovGeometry povObject = converter.convertBox3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTransform( -10.0, 0.0, 0.0, -200.0, 0.0, -250.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"box\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>,\n" +
@@ -607,9 +607,9 @@ public class TestAbToPovConverter
 		"\t         -200.0, 0.0, -250.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "RedBox3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "RedBox3D to pov conversion error" );
 	}
 
 	/**
@@ -622,22 +622,22 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testGreenYRotatedBox3DToPov()
+	void testGreenYRotatedBox3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Box3D abObject = testModel.getGreenYRotatedBox3D();
-		final PovGeometry povObject = converter.convertBox3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Box3D abObject = testModel.getGreenYRotatedBox3D();
+		PovGeometry povObject = converter.convertBox3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTransform( 0.0, 10.0, 0.0, -50.0, 0.0, -250.0 ) ) );
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"box\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>,\n" +
@@ -649,7 +649,7 @@ public class TestAbToPovConverter
 		"\t         -50.0, 0.0, -250.0 >\n" +
 		"}\n";
 
-		assertEquals( "GreenBox3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "GreenBox3D to pov conversion error" );
 	}
 
 	/**
@@ -660,21 +660,21 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testBlueZRotatedBox3DToPov()
+	void testBlueZRotatedBox3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Box3D abObject = testModel.getBlueZRotatedBox3D();
-		final PovGeometry povObject = converter.convertBox3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Box3D abObject = testModel.getBlueZRotatedBox3D();
+		PovGeometry povObject = converter.convertBox3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTransform( 0.0, 0.0, 10.0, 200.0, 0.0, -250.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"box\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>,\n" +
@@ -686,9 +686,9 @@ public class TestAbToPovConverter
 		"\t         200.0, 0.0, -250.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "BlueBox3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "BlueBox3D to pov conversion error" );
 	}
 
 	/**
@@ -699,22 +699,22 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testTexturedBox3DToPov()
+	void testTexturedBox3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Box3D abObject = testModel.getTexturedBox3D();
-		final PovMesh2 povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Box3D abObject = testModel.getTexturedBox3D();
+		PovMesh2 povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTransform( 0.0, 0.0, 45.0, -350.0, 0.0, 0.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 2, expectedTextures.size() );
-		final String texture1 = expectedTextures.get( 0 );
-		final String texture2 = expectedTextures.get( 1 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 2, expectedTextures.size(), "Unexpected number of textures" );
+		String texture1 = expectedTextures.getFirst();
+		String texture2 = expectedTextures.get( 1 );
 
-		final String expected =
+		String expected =
 		"mesh2\n" +
 		"{\n" +
 		"\tvertex_vectors\n" +
@@ -758,9 +758,9 @@ public class TestAbToPovConverter
 		"\t         -350.0, 0.0, 0.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "Textured Box3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Textured Box3D to pov conversion error" );
 	}
 
 	/**
@@ -771,21 +771,21 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testSphere3DToPov()
+	void testSphere3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Sphere3D abObject = testModel.getSphere3D();
-		final PovGeometry povObject = converter.convertSphere3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Sphere3D abObject = testModel.getSphere3D();
+		PovGeometry povObject = converter.convertSphere3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTranslation( 0.0, 300.0, -200.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"sphere\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>, 50.0\n" +
@@ -796,9 +796,9 @@ public class TestAbToPovConverter
 		"\t         0.0, 300.0, -200.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "Sphere3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Sphere3D to pov conversion error" );
 	}
 
 	/**
@@ -809,21 +809,21 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testCylinder3DToPov()
+	void testCylinder3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Cylinder3D abObject = testModel.getCylinder3D();
-		final PovGeometry povObject = converter.convertCylinder3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Cylinder3D abObject = testModel.getCylinder3D();
+		PovGeometry povObject = converter.convertCylinder3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTranslation( 0.0, 0.0, 150.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"cone\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>,50.0\n" +
@@ -835,9 +835,9 @@ public class TestAbToPovConverter
 		"\t         0.0, 0.0, 150.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "Cylinder3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Cylinder3D to pov conversion error" );
 	}
 
 	/**
@@ -848,21 +848,21 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testCone3DToPov()
+	void testCone3DToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Cone3D abObject = testModel.getCone3D();
-		final PovGeometry povObject = converter.convertCone3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Cone3D abObject = testModel.getCone3D();
+		PovGeometry povObject = converter.convertCone3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 		povObject.setTransform( new PovMatrix( Matrix3D.getTransform( -45.0, 0.0, 0.0, 250.0, 0.0, 0.0 ) ) );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 1, expectedTextures.size() );
-		final String textureName = expectedTextures.get( 0 );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 1, expectedTextures.size(), "Unexpected number of textures" );
+		String textureName = expectedTextures.getFirst();
 
-		final String expected =
+		String expected =
 		"cone\n" +
 		"{\n" +
 		"\t<0.0,0.0,0.0>,100.0\n" +
@@ -874,9 +874,9 @@ public class TestAbToPovConverter
 		"\t         250.0, 0.0, 0.0 >\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "Cone3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Cone3D to pov conversion error" );
 	}
 
 	/**
@@ -887,19 +887,19 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testColorCubeToPov()
+	void testColorCubeToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Object3D abObject = testModel.getColorCube();
-		final PovGeometry povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Object3D abObject = testModel.getColorCube();
+		PovGeometry povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 6, expectedTextures.size() );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 6, expectedTextures.size(), "Unexpected number of textures" );
 
-		final String expected =
+		String expected =
 		"mesh2\n"
 		+ "{\n"
 		+ "\tvertex_vectors\n"
@@ -918,7 +918,7 @@ public class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"
@@ -940,9 +940,9 @@ public class TestAbToPovConverter
 		+ "\tuv_mapping\n"
 		+ "}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "ColorCube3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "ColorCube3D to pov conversion error" );
 	}
 
 	/**
@@ -953,20 +953,20 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testSmoothColorCubeToPov()
+	void testSmoothColorCubeToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Object3D abObject = testModel.getColorCube();
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Object3D abObject = testModel.getColorCube();
 		abObject.smooth( 180, 180, false );
-		final PovGeometry povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		PovGeometry povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 6, expectedTextures.size() );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 6, expectedTextures.size(), "Unexpected number of textures" );
 
-		final String expected =
+		String expected =
 		"mesh2\n"
 		+ "{\n"
 		+ "\tvertex_vectors\n"
@@ -992,7 +992,7 @@ public class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"
@@ -1022,9 +1022,9 @@ public class TestAbToPovConverter
 		+ "\tuv_mapping\n"
 		+ "}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "ColorCube3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "ColorCube3D to pov conversion error" );
 	}
 
 	/**
@@ -1035,19 +1035,19 @@ public class TestAbToPovConverter
 	 * PovWriter}.
 	 */
 	@Test
-	public void testTexturedColorCubeToPov()
+	void testTexturedColorCubeToPov()
 	throws IOException
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Object3D abObject = testModel.getTexturedColorCube();
-		final PovGeometry povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Object3D abObject = testModel.getTexturedColorCube();
+		PovGeometry povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		assertEquals( "Unexpected number of textures", 6, expectedTextures.size() );
+		List<String> expectedTextures = getTextureNames( abObject );
+		assertEquals( 6, expectedTextures.size(), "Unexpected number of textures" );
 
-		final String expected =
+		String expected =
 		"mesh2\n"
 		+ "{\n"
 		+ "\tvertex_vectors\n"
@@ -1066,7 +1066,7 @@ public class TestAbToPovConverter
 		+ "\ttexture_list\n"
 		+ "\t{\n"
 		+ "\t\t6,\n"
-		+ "\t\ttexture { TEX_" + expectedTextures.get( 0 ) + " }\n"
+		+ "\t\ttexture { TEX_" + expectedTextures.getFirst() + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 1 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 2 ) + " }\n"
 		+ "\t\ttexture { TEX_" + expectedTextures.get( 3 ) + " }\n"
@@ -1088,9 +1088,9 @@ public class TestAbToPovConverter
 		+ "\tuv_mapping\n"
 		+ "}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "ColorCube3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "ColorCube3D to pov conversion error" );
 	}
 
 	/**
@@ -1098,15 +1098,15 @@ public class TestAbToPovConverter
 	 * {@link PovMesh2}.
 	 */
 	@Test
-	public void testExtrudedObject2DAToPov()
+	void testExtrudedObject2DAToPov()
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
-		final Object3D abObject = testModel.getExtrudedObject2DA();
-		final PovMesh2 povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
+		Object3D abObject = testModel.getExtrudedObject2DA();
+		PovMesh2 povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 
-		final List<Vector3D[]> expectedTriangles = new ArrayList<>( Arrays.asList(
+		List<Vector3D[]> expectedTriangles = new ArrayList<>( Arrays.asList(
 		new Vector3D[] { new Vector3D( -300.0, 0.0, -250.0 ), new Vector3D( -300.0, 100.0, -150.0 ), new Vector3D( -400.0, 100.0, -150.0 ) },
 		new Vector3D[] { new Vector3D( -300.0, 0.0, -250.0 ), new Vector3D( -400.0, 100.0, -150.0 ), new Vector3D( -400.0, 0.0, -250.0 ) },
 		new Vector3D[] { new Vector3D( -300.0, 100.0, -250.0 ), new Vector3D( -300.0, 200.0, -150.0 ), new Vector3D( -300.0, 100.0, -150.0 ) },
@@ -1118,13 +1118,13 @@ public class TestAbToPovConverter
 		) );
 		assertSameMesh( expectedTriangles, povObject );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		final List<PovTexture> actualTextures = povObject.getTextureList();
-		assertEquals( "Unexpected number of textures.", expectedTextures.size(), actualTextures.size() );
+		List<String> expectedTextures = getTextureNames( abObject );
+		List<PovTexture> actualTextures = povObject.getTextureList();
+		assertEquals( expectedTextures.size(), actualTextures.size(), "Unexpected number of textures." );
 		for ( int i = 0; i < expectedTextures.size(); i++ )
 		{
-			final PovTexture actualTexture = actualTextures.get( i );
-			assertEquals( "Unexpected texture[ " + i + " ]", expectedTextures.get( i ), actualTexture.getName() );
+			PovTexture actualTexture = actualTextures.get( i );
+			assertEquals( expectedTextures.get( i ), actualTexture.getName(), "Unexpected texture[ " + i + " ]" );
 		}
 	}
 
@@ -1133,16 +1133,16 @@ public class TestAbToPovConverter
 	 * {@link PovMesh2}.
 	 */
 	@Test
-	public void testExtrudedObject2DBToPov()
+	void testExtrudedObject2DBToPov()
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final AbToPovConverter converter = new AbToPovConverter();
+		var testModel = new AbPovTestModel();
+		var converter = new AbToPovConverter();
 
-		final Object3D abObject = testModel.getExtrudedObject2DB();
-		final PovMesh2 povObject = converter.convertObject3D( abObject );
-		assertNotNull( "Missing geometry", povObject );
+		Object3D abObject = testModel.getExtrudedObject2DB();
+		PovMesh2 povObject = converter.convertObject3D( abObject );
+		assertNotNull( povObject, "Missing geometry" );
 
-		final List<Vector3D[]> expectedTriangles = new ArrayList<>( Arrays.asList(
+		List<Vector3D[]> expectedTriangles = new ArrayList<>( Arrays.asList(
 		new Vector3D[] { new Vector3D( -400.0, 100.0, -300.0 ), new Vector3D( -300.0, 100.0, -300.0 ), new Vector3D( -300.0, 0.0, -300.0 ) },
 		new Vector3D[] { new Vector3D( -400.0, 100.0, -300.0 ), new Vector3D( -300.0, 0.0, -300.0 ), new Vector3D( -400.0, 0.0, -300.0 ) },
 		new Vector3D[] { new Vector3D( -400.0, 0.0, -250.0 ), new Vector3D( -400.0, 0.0, -300.0 ), new Vector3D( -300.0, 0.0, -300.0 ) },
@@ -1156,13 +1156,13 @@ public class TestAbToPovConverter
 		) );
 		assertSameMesh( expectedTriangles, povObject );
 
-		final List<String> expectedTextures = getTextureNames( abObject );
-		final List<PovTexture> actualTextures = povObject.getTextureList();
-		assertEquals( "Unexpected number of textures.", expectedTextures.size(), actualTextures.size() );
+		List<String> expectedTextures = getTextureNames( abObject );
+		List<PovTexture> actualTextures = povObject.getTextureList();
+		assertEquals( expectedTextures.size(), actualTextures.size(), "Unexpected number of textures." );
 		for ( int i = 0; i < expectedTextures.size(); i++ )
 		{
-			final PovTexture actualTexture = actualTextures.get( i );
-			assertEquals( "Unexpected texture[ " + i + " ]", expectedTextures.get( i ), actualTexture.getName() );
+			PovTexture actualTexture = actualTextures.get( i );
+			assertEquals( expectedTextures.get( i ), actualTexture.getName(), "Unexpected texture[ " + i + " ]" );
 		}
 	}
 
@@ -1172,14 +1172,14 @@ public class TestAbToPovConverter
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testLight3DToPov()
+	void testLight3DToPov()
 	throws Exception
 	{
-		final AbPovTestModel testModel = new AbPovTestModel();
-		final Light3D abObject = testModel.getLight3D();
-		final PovLight povObject = AbToPovConverter.convertLight3D( Matrix3D.getTranslation( 500.0, -500.0, 500.0 ), abObject );
+		var testModel = new AbPovTestModel();
+		Light3D abObject = testModel.getLight3D();
+		PovLight povObject = AbToPovConverter.convertLight3D( Matrix3D.getTranslation( 500.0, -500.0, 500.0 ), abObject );
 
-		final String expected =
+		String expected =
 		"light_source\n" +
 		"{\n" +
 		"\t<500.0,-500.0,500.0>\n" +
@@ -1188,9 +1188,9 @@ public class TestAbToPovConverter
 		"\tfade_power 2\n" +
 		"}\n";
 
-		final String actual = getWrittenOutput( povObject );
+		String actual = getWrittenOutput( povObject );
 
-		assertEquals( "Light3D to pov conversion error", expected, actual );
+		assertEquals( expected, actual, "Light3D to pov conversion error" );
 	}
 
 	/**
@@ -1200,12 +1200,12 @@ public class TestAbToPovConverter
 	 */
 	private static URL getTestDirectory()
 	{
-		final Class<?> thisClass = TestAbToPovConverter.class;
-		final ClassLoader classLoader = thisClass.getClassLoader();
-		final Package thisPackage = thisClass.getPackage();
-		final String packageName = thisPackage.getName();
-		final String packageDirection = packageName.replace( '.', '/' ) + '/';
-		final URL result = classLoader.getResource( packageDirection );
+		Class<?> thisClass = TestAbToPovConverter.class;
+		ClassLoader classLoader = thisClass.getClassLoader();
+		Package thisPackage = thisClass.getPackage();
+		String packageName = thisPackage.getName();
+		String packageDirection = packageName.replace( '.', '/' ) + '/';
+		URL result = classLoader.getResource( packageDirection );
 		if ( result == null )
 		{
 			throw new AssertionError( "Can't find my own package directory: " + packageDirection );
@@ -1222,12 +1222,12 @@ public class TestAbToPovConverter
 	{
 		try
 		{
-			final URL url = new URL( getTestDirectory(), "textures/" );
-			assertEquals( "Should be file URL: " + url, "file", url.getProtocol() );
-			final File file = new File( url.toURI() );
+			var url = new URL( getTestDirectory(), "textures/" );
+			assertEquals( "file", url.getProtocol(), "Should be file URL: " + url );
+			var file = new File( url.toURI() );
 			return file.getPath() + File.separator;
 		}
-		catch ( final MalformedURLException | URISyntaxException e )
+		catch ( MalformedURLException | URISyntaxException e )
 		{
 			/* should not happen */
 			throw new AssertionError( e );
@@ -1240,23 +1240,23 @@ public class TestAbToPovConverter
 	 * @param expected Vertex coordinates of the expected triangles.
 	 * @param actual   Actual mesh.
 	 */
-	private static void assertSameMesh( final List<Vector3D[]> expected, final PovMesh2 actual )
+	private static void assertSameMesh( List<Vector3D[]> expected, PovMesh2 actual )
 	{
-		final List<PovVector> vertices = actual.getVertexVectors();
+		List<PovVector> vertices = actual.getVertexVectors();
 
-		final List<PovMesh2.Triangle> unexpected = new ArrayList<>();
-		final List<Vector3D[]> missing = new ArrayList<>( expected );
+		List<PovMesh2.Triangle> unexpected = new ArrayList<>();
+		List<Vector3D[]> missing = new ArrayList<>( expected );
 
-		for ( final PovMesh2.Triangle actualTriangle : actual.getTriangles() )
+		for ( PovMesh2.Triangle actualTriangle : actual.getTriangles() )
 		{
-			final PovVector actualVertex1 = vertices.get( actualTriangle._vertexIndex1 );
-			final PovVector actualVertex2 = vertices.get( actualTriangle._vertexIndex2 );
-			final PovVector actualVertex3 = vertices.get( actualTriangle._vertexIndex3 );
+			PovVector actualVertex1 = vertices.get( actualTriangle.vertexIndex1 );
+			PovVector actualVertex2 = vertices.get( actualTriangle.vertexIndex2 );
+			PovVector actualVertex3 = vertices.get( actualTriangle.vertexIndex3 );
 
 			boolean found = false;
-			for ( final Iterator<Vector3D[]> iterator = missing.iterator(); iterator.hasNext(); )
+			for ( Iterator<Vector3D[]> iterator = missing.iterator(); iterator.hasNext(); )
 			{
-				final Vector3D[] expectedTriangle = iterator.next();
+				Vector3D[] expectedTriangle = iterator.next();
 				if ( isSameTriangle( expectedTriangle, actualVertex1, actualVertex2, actualVertex3 ) )
 				{
 					found = true;
@@ -1273,11 +1273,11 @@ public class TestAbToPovConverter
 
 		if ( !missing.isEmpty() || !unexpected.isEmpty() )
 		{
-			final StringBuilder message = new StringBuilder();
+			var message = new StringBuilder();
 			message.append( "Meshes differ:\n" );
 
 			message.append( "\tMissing triangles:\n" );
-			for ( final Vector3D[] triangle : missing )
+			for ( Vector3D[] triangle : missing )
 			{
 				message.append( "\t\t" );
 				message.append( triangle[ 0 ].toFriendlyString() );
@@ -1289,14 +1289,14 @@ public class TestAbToPovConverter
 			}
 
 			message.append( "\tUnexpected  triangles:\n" );
-			for ( final PovMesh2.Triangle triangle : unexpected )
+			for ( PovMesh2.Triangle triangle : unexpected )
 			{
 				message.append( "\t\t" );
-				message.append( vertices.get( triangle._vertexIndex1 ) );
+				message.append( vertices.get( triangle.vertexIndex1 ) );
 				message.append( ", " );
-				message.append( vertices.get( triangle._vertexIndex2 ) );
+				message.append( vertices.get( triangle.vertexIndex2 ) );
 				message.append( ", " );
-				message.append( vertices.get( triangle._vertexIndex3 ) );
+				message.append( vertices.get( triangle.vertexIndex3 ) );
 				message.append( '\n' );
 			}
 
@@ -1316,7 +1316,7 @@ public class TestAbToPovConverter
 	 *
 	 * @return {@code true} if the triangles are the same.
 	 */
-	private static boolean isSameTriangle( final Vector3D[] expectedTriangle, final PovVector actualVertex1, final PovVector actualVertex2, final PovVector actualVertex3 )
+	private static boolean isSameTriangle( Vector3D[] expectedTriangle, PovVector actualVertex1, PovVector actualVertex2, PovVector actualVertex3 )
 	{
 		return ( expectedTriangle[ 0 ].equals( actualVertex1.getX(), actualVertex1.getY(), actualVertex1.getZ() ) &&
 		         expectedTriangle[ 1 ].equals( actualVertex2.getX(), actualVertex2.getY(), actualVertex2.getZ() ) &&
@@ -1331,24 +1331,22 @@ public class TestAbToPovConverter
 		         expectedTriangle[ 1 ].equals( actualVertex3.getX(), actualVertex3.getY(), actualVertex3.getZ() ) );
 	}
 
-	private static String getWrittenOutput( final PovObject povObject )
+	private static String getWrittenOutput( PovObject povObject )
 	throws IOException
 	{
-		final String actual;
-		final StringWriter stringWriter = new StringWriter();
-		final PovWriter povWriter = PovScene.getPovWriter( stringWriter, new ClassLoaderTextureLibrary( ClassLoader.getSystemClassLoader(), "." ) );
+		var stringWriter = new StringWriter();
+		PovWriter povWriter = PovScene.getPovWriter( stringWriter, new ClassLoaderTextureLibrary( ClassLoader.getSystemClassLoader(), "." ) );
 		povObject.write( povWriter );
-		actual = stringWriter.toString();
-		return actual;
+		return stringWriter.toString();
 	}
 
-	private static List<String> getTextureNames( final Object3D abObject )
+	private static List<String> getTextureNames( Object3D abObject )
 	{
-		final List<String> expectedTextures = new ArrayList<>();
-		for ( final FaceGroup faceGroup : abObject.getFaceGroups() )
+		List<String> expectedTextures = new ArrayList<>();
+		for ( FaceGroup faceGroup : abObject.getFaceGroups() )
 		{
-			final Appearance appearance = faceGroup.getAppearance();
-			final String name = getTextureName( appearance );
+			Appearance appearance = faceGroup.getAppearance();
+			String name = getTextureName( appearance );
 			if ( !expectedTextures.contains( name ) )
 			{
 				expectedTextures.add( name );
@@ -1357,7 +1355,7 @@ public class TestAbToPovConverter
 		return expectedTextures;
 	}
 
-	private static String getTextureName( final Appearance appearance )
+	private static String getTextureName( Appearance appearance )
 	{
 		return "APPEARANCE_" + Integer.toHexString( System.identityHashCode( appearance ) );
 	}

@@ -20,11 +20,11 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class provides information about the intersection between a ray and a
@@ -40,50 +40,50 @@ import org.jetbrains.annotations.*;
  * @author  Mart Slot
  * @version $Revision$ $Date$
  */
-public final class Face3DIntersection
+public class Face3DIntersection
 	implements Comparable<Face3DIntersection>
 {
 	/**
 	 * ID of intersected object.
 	 */
-	@NotNull
-	private final Object _objectID;
+	@Getter
+	private final Object objectID;
 
 	/**
 	 * Transforms {@link Object3D} to world coordinates.
 	 */
-	@NotNull
-	private final Matrix3D _object2world;
+	@Getter
+	private final Matrix3D object2world;
 
 	/**
 	 * Object that was tested.
 	 */
-	@NotNull
-	private final Object3D _object;
+	@Getter
+	private final Object3D object;
 
 	/**
 	 * Path in scene graph to <code>object</code>.
 	 */
-	@NotNull
-	private final Node3DPath _path;
+	@Getter
+	private final Node3DPath path;
 
 	/**
 	 * Intersected face.
 	 */
-	@NotNull
-	private final Face3D _face;
+	@Getter
+	private final Face3D face;
 
 	/**
 	 * Intersection point in world coordinates.
 	 */
-	@NotNull
-	private final Vector3D _intersectionPoint;
+	@Getter
+	private final Vector3D intersectionPoint;
 
 	/**
 	 * Ray that intersected the face.
 	 */
-	@NotNull
-	private final Ray3D _ray;
+	@Getter
+	private final Ray3D ray;
 
 	/**
 	 * Distance between reference and intersection point. This value is
@@ -91,7 +91,7 @@ public final class Face3DIntersection
 	 *
 	 * @see     #getDistance
 	 */
-	private double _distance;
+	private double distance;
 
 	/**
 	 * Construct new intersection information object. All geometry is expressed
@@ -105,16 +105,16 @@ public final class Face3DIntersection
 	 * @param   ray                 {@link Ray3D} that intersected the face.
 	 * @param   intersectionPoint   Intersection point.
 	 */
-	public Face3DIntersection( @NotNull final Object objectID , @NotNull final Matrix3D object2world , @NotNull final Object3D object , @NotNull final Node3DPath path, @NotNull final Face3D face , @NotNull final Ray3D ray , @NotNull final Vector3D intersectionPoint )
+	public Face3DIntersection( Object objectID , Matrix3D object2world , Object3D object , Node3DPath path, Face3D face , Ray3D ray , Vector3D intersectionPoint )
 	{
-		_objectID = objectID;
-		_object2world = object2world;
-		_object = object;
-		_path = path;
-		_face = face;
-		_ray = ray;
-		_intersectionPoint = intersectionPoint;
-		_distance = Double.NaN;
+		this.objectID = objectID;
+		this.object2world = object2world;
+		this.object = object;
+		this.path = path;
+		this.face = face;
+		this.ray = ray;
+		this.intersectionPoint = intersectionPoint;
+		distance = Double.NaN;
 	}
 
 	/**
@@ -123,13 +123,13 @@ public final class Face3DIntersection
 	 * @param   result          Sorted list of {@link Face3DIntersection}'s.
 	 * @param   intersection    {@link Face3DIntersection} that needs to be added to the list.
 	 */
-	public static void addSortedByDistance( final List<Face3DIntersection> result , final Face3DIntersection intersection )
+	public static void addSortedByDistance( List<Face3DIntersection> result , Face3DIntersection intersection )
 	{
-		final double distance = intersection.getDistance();
+		double distance = intersection.getDistance();
 
 		int insertionIndex = 0;
 
-		final int resultSize = result.size();
+		int resultSize = result.size();
 		if ( resultSize > 0 )
 		{
 			int min = 0;
@@ -139,7 +139,7 @@ public final class Face3DIntersection
 			{
 				insertionIndex = ( max + min ) / 2;
 
-				final Face3DIntersection other = result.get( insertionIndex );
+				Face3DIntersection other = result.get( insertionIndex );
 
 				if ( distance <= other.getDistance() )
 				{
@@ -156,9 +156,9 @@ public final class Face3DIntersection
 	}
 
 	@Override
-	public int compareTo( final Face3DIntersection face3DIntersection )
+	public int compareTo( Face3DIntersection face3DIntersection )
 	{
-		final double delta = getDistance() - face3DIntersection.getDistance();
+		double delta = getDistance() - face3DIntersection.getDistance();
 		return ( delta < 0.0 ) ? -1 : ( delta == 0.0 ) ? 0 : 1;
 	}
 
@@ -169,91 +169,13 @@ public final class Face3DIntersection
 	 */
 	public double getDistance()
 	{
-		double result = _distance;
+		double result = distance;
 		if ( Double.isNaN( result ) )
 		{
-			result = _intersectionPoint.distanceTo( _ray.getOrigin() );
-			_distance = result;
+			result = intersectionPoint.distanceTo( ray.getOrigin() );
+			distance = result;
 		}
 
 		return result;
-	}
-
-	/**
-	 * Get path in scene graph to <code>object</code>.
-	 *
-	 * @return  Path in scene graph to <code>object</code>.
-	 */
-	@NotNull
-	public Node3DPath getPath()
-	{
-		return _path;
-	}
-
-	/**
-	 * Get the face that was intersected.
-	 *
-	 * @return  Face that was intersected.
-	 */
-	@NotNull
-	public Face3D getFace()
-	{
-		return _face;
-	}
-
-	/**
-	 * Get intersection point in world coordinates.
-	 *
-	 * @return  Intersection point in world coordinates.
-	 */
-	@NotNull
-	public Vector3D getIntersectionPoint()
-	{
-		return _intersectionPoint;
-	}
-
-	/**
-	 * Get the {@link Object3D} that was intersected.
-	 *
-	 * @return  {@link Object3D} that was intersected.
-	 */
-	@NotNull
-	public Object3D getObject()
-	{
-		return _object;
-	}
-
-	/**
-	 * Get transformation matrix from the {@link Object3D} that was intersected with.
-	 * This matrix transforms {@link Object3D} to world coordinates.
-	 *
-	 * @return  Transformation matrix from {@link Object3D} to world coordinates.
-	 */
-	@NotNull
-	public Matrix3D getObject2world()
-	{
-		return _object2world;
-	}
-
-	/**
-	 * Returns the ID of the intersected object.
-	 *
-	 * @return  ID of the intersected object.
-	 */
-	@NotNull
-	public Object getObjectID()
-	{
-		return _objectID;
-	}
-
-	/**
-	 * Get ray that intersected the face.
-	 *
-	 * @return  {@link Ray3D} that intersected the face.
-	 */
-	@NotNull
-	public Ray3D getRay()
-	{
-		return _ray;
 	}
 }

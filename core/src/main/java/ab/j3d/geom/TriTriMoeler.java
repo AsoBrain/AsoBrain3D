@@ -43,13 +43,13 @@ class TriTriMoeler
 	 * result    : returns 1 if the triangles intersect, otherwise 0
 	 *
 	 */
-	static boolean testTriangleTriangle( final Vector3D v0, final Vector3D v1, final Vector3D v2, final Vector3D u0, final Vector3D u1, final Vector3D u2 )
+	static boolean testTriangleTriangle( Vector3D v0, Vector3D v1, Vector3D v2, Vector3D u0, Vector3D u1, Vector3D u2 )
 	{
 		/* compute plane equation of triangle(V0,V1,V2) */
 		Vector3D e1 = v1.minus( v0 );
 		Vector3D e2 = v2.minus( v0 );
-		final Vector3D n1 = Vector3D.cross( e1, e2 );
-		final double d1 = -Vector3D.dot( n1, v0 );
+		Vector3D n1 = Vector3D.cross( e1, e2 );
+		double d1 = -Vector3D.dot( n1, v0 );
 		/* plane equation 1: N1.X+d1=0 */
 
 		/* put U0,U1,U2 into plane equation 1 to compute signed distances to the plane*/
@@ -61,8 +61,8 @@ class TriTriMoeler
 		if ( Math.abs( du0 ) < 0.000001 ) du0 = 0.0;
 		if ( Math.abs( du1 ) < 0.000001 ) du1 = 0.0;
 		if ( Math.abs( du2 ) < 0.000001 ) du2 = 0.0;
-		final double du0du1 = du0 * du1;
-		final double du0du2 = du0 * du2;
+		double du0du1 = du0 * du1;
+		double du0du2 = du0 * du2;
 
 		if ( du0du1 > 0.0 && du0du2 > 0.0 ) /* same sign on all of them + not equal 0 ? */
 			return false;                    /* no intersection occurs */
@@ -70,8 +70,8 @@ class TriTriMoeler
 		/* compute plane of triangle (U0,U1,U2) */
 		e1 = u1.minus( u0 );
 		e2 = u2.minus( u0 );
-		final Vector3D n2 = Vector3D.cross( e1, e2 );
-		final double d2 = -Vector3D.dot( n2, u0 );
+		Vector3D n2 = Vector3D.cross( e1, e2 );
+		double d2 = -Vector3D.dot( n2, u0 );
 		/* plane equation 2: N2.X+d2=0 */
 
 		/* put V0,V1,V2 into plane equation 2 */
@@ -83,8 +83,8 @@ class TriTriMoeler
 		if ( Math.abs( dv1 ) < 0.000001 ) dv1 = 0.0;
 		if ( Math.abs( dv2 ) < 0.000001 ) dv2 = 0.0;
 
-		final double dv0dv1 = dv0 * dv1;
-		final double dv0dv2 = dv0 * dv2;
+		double dv0dv1 = dv0 * dv1;
+		double dv0dv2 = dv0 * dv2;
 
 		if ( dv0dv1 > 0.0 && dv0dv2 > 0.0 ) /* same sign on all of them + not equal 0 ? */
 			return false;                    /* no intersection occurs */
@@ -92,17 +92,17 @@ class TriTriMoeler
 		/* compute direction of intersection line */
 		/* L = axis line with largest component of D */
 		/* perform simplified projection onto L */
-		final double absdx = Math.abs( n1.y * n2.z - n1.z * n2.y );
-		final double absdy = Math.abs( n1.z * n2.x - n1.x * n2.z );
-		final double absdz = Math.abs( n1.x * n2.y - n1.y * n2.x );
+		double absdx = Math.abs( n1.y * n2.z - n1.z * n2.y );
+		double absdy = Math.abs( n1.z * n2.x - n1.x * n2.z );
+		double absdz = Math.abs( n1.x * n2.y - n1.y * n2.x );
 
-		final double vp0;
-		final double vp1;
-		final double vp2;
+		double vp0;
+		double vp1;
+		double vp2;
 
-		final double up0;
-		final double up1;
-		final double up2;
+		double up0;
+		double up1;
+		double up2;
 
 		if ( ( absdx >= absdy ) && ( absdx >= absdz ) ) // L = X-axis
 		{
@@ -133,7 +133,7 @@ class TriTriMoeler
 		}
 
 		/* compute interval for triangle 1 */
-		final double[] isect1 = computeIntervals( vp0, vp1, vp2, dv0, dv1, dv2, dv0dv1, dv0dv2 );
+		double[] isect1 = computeIntervals( vp0, vp1, vp2, dv0, dv1, dv2, dv0dv1, dv0dv2 );
 		if ( isect1 == null )
 		{
 			/* triangles are coplanar */
@@ -141,7 +141,7 @@ class TriTriMoeler
 		}
 
 		/* compute interval for triangle 2 */
-		final double[] isect2 = computeIntervals( up0, up1, up2, du0, du1, du2, du0du1, du0du2 );
+		double[] isect2 = computeIntervals( up0, up1, up2, du0, du1, du2, du0du1, du0du2 );
 		if ( isect2 == null )
 		{
 			/* triangles are coplanar */
@@ -153,54 +153,50 @@ class TriTriMoeler
 		       ( Math.max( isect2[ 0 ], isect2[ 1 ] ) >= Math.min( isect1[ 0 ], isect1[ 1 ] ) );
 	}
 
-	private static double[] computeIntervals( final double vv0, final double vv1, final double vv2, final double d0, final double d1, final double d2, final double d0d1, final double d0d2 )
+	private static double[] computeIntervals( double vv0, double vv1, double vv2, double d0, double d1, double d2, double d0d1, double d0d2 )
 	{
-		final double[] result;
-
 		if ( d0d1 > 0.0 )
 		{
 			/* here we know that D0D2<=0.0 */
 			/* that is D0, D1 are on the same side, D2 on the other or on the plane */
-			result = new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
+			return new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
 			                        vv2 + ( vv1 - vv2 ) * d2 / ( d2 - d1 ) };
 		}
-		else if ( d0d2 > 0.0 )
+		if ( d0d2 > 0.0 )
 		{
 			/* here we know that d0d1<=0.0 */
-			result = new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
+			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
 		}
-		else if ( d1 * d2 > 0.0 || d0 != 0.0 )
+		if ( d1 * d2 > 0.0 || d0 != 0.0 )
 		{
 			/* here we know that d0d1<=0.0 or that D0!=0.0 */
-			result = new double[] { vv0 + ( vv1 - vv0 ) * d0 / ( d0 - d1 ),
+			return new double[] { vv0 + ( vv1 - vv0 ) * d0 / ( d0 - d1 ),
 			                        vv0 + ( vv2 - vv0 ) * d0 / ( d0 - d2 ) };
 		}
-		else if ( d1 != 0.0 )
+		if ( d1 != 0.0 )
 		{
-			result = new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
+			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
 		}
 		else if ( d2 != 0.0 )
 		{
-			result = new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
+			return new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
 			                        vv2 + ( vv1 - vv2 ) * d2 / ( d2 - d1 ) };
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
-	private static boolean testCoplanarTriangleTriangle( final Vector3D n, final Vector3D v0, final Vector3D v1, final Vector3D v2, final Vector3D u0, final Vector3D u1, final Vector3D u2 )
+	private static boolean testCoplanarTriangleTriangle( Vector3D n, Vector3D v0, Vector3D v1, Vector3D v2, Vector3D u0, Vector3D u1, Vector3D u2 )
 	{
-		final int i0;
-		final int i1;
+		int i0;
+		int i1;
 		/* first project onto an axis-aligned plane, that maximizes the area */
 		/* of the triangles, compute indices: i0,i1. */
-		final Vector3D a = n.set( Math.abs( n.x ), Math.abs( n.y ), Math.abs( n.z ) );
+		Vector3D a = n.set( Math.abs( n.x ), Math.abs( n.y ), Math.abs( n.z ) );
 
 		if ( ( a.x >= a.y ) && ( a.x >= a.z ) ) /* A.x is greatest */
 		{
@@ -228,10 +224,10 @@ class TriTriMoeler
 		       testTrianglePoint( u0, v0, v1, v2, i0, i1 );
 	}
 
-	private static boolean testTriangleEdge( final Vector3D v0, final Vector3D v1, final Vector3D u0, final Vector3D u1, final Vector3D u2, final int i0, final int i1 )
+	private static boolean testTriangleEdge( Vector3D v0, Vector3D v1, Vector3D u0, Vector3D u1, Vector3D u2, int i0, int i1 )
 	{
-		final double ax = get( v1, i0 ) - get( v0, i0 );
-		final double ay = get( v1, i1 ) - get( v0, i1 );
+		double ax = get( v1, i0 ) - get( v0, i0 );
+		double ay = get( v1, i1 ) - get( v0, i1 );
 
 		return testEdgeEdge( v0, u0, u1, ax, ay, i0, i1 ) || /* test edge U0,U1 against V0,V1 */
 		       testEdgeEdge( v0, u1, u2, ax, ay, i0, i1 ) || /* test edge U1,U2 against V0,V1 */
@@ -241,65 +237,67 @@ class TriTriMoeler
 	/* this edge to edge test is based on Franlin Antonio's gem:
 	   "Faster Line Segment Intersection", in Graphics Gems III,
 	   pp. 199-202 */
-	private static boolean testEdgeEdge( final Vector3D v0, final Vector3D u0, final Vector3D u1, final double ax, final double ay, final int i0, final int i1 )
+	private static boolean testEdgeEdge( Vector3D v0, Vector3D u0, Vector3D u1, double ax, double ay, int i0, int i1 )
 	{
-		final double bx = get( u0, i0 ) - get( u1, i0 );
-		final double by = get( u0, i1 ) - get( u1, i1 );
-		final double cx = get( v0, i0 ) - get( u0, i0 );
-		final double cy = get( v0, i1 ) - get( u0, i1 );
-		final double f = ay * bx - ax * by;
-		final double d = by * cx - bx * cy;
-
-		final boolean result;
+		double bx = get( u0, i0 ) - get( u1, i0 );
+		double by = get( u0, i1 ) - get( u1, i1 );
+		double cx = get( v0, i0 ) - get( u0, i0 );
+		double cy = get( v0, i1 ) - get( u0, i1 );
+		double f = ay * bx - ax * by;
+		double d = by * cx - bx * cy;
 
 		if ( ( f > 0.0 ) && ( d >= 0.0 ) && ( d <= f ) )
 		{
-			final double e = ax * cy - ay * cx;
-			result = ( ( e >= 0.0 ) && ( e <= f ) );
+			double e = ax * cy - ay * cx;
+			return ( ( e >= 0.0 ) && ( e <= f ) );
 		}
-		else if ( ( f < 0.0 ) && ( d <= 0.0 ) && ( d >= f ) )
+		if ( ( f < 0.0 ) && ( d <= 0.0 ) && ( d >= f ) )
 		{
-			final double e = ax * cy - ay * cx;
-			result = ( ( e <= 0.0 ) && ( e >= f ) );
+			double e = ax * cy - ay * cx;
+			return ( ( e <= 0.0 ) && ( e >= f ) );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
-	private static boolean testTrianglePoint( final Vector3D v0, final Vector3D u0, final Vector3D u1, final Vector3D u2, final int i0, final int i1 )
+	private static boolean testTrianglePoint( Vector3D v0, Vector3D u0, Vector3D u1, Vector3D u2, int i0, int i1 )
 	{
 		/* is T1 completly inside T2? */
 		/* check if V0 is inside tri(U0,U1,U2) */
 		double a = get( u1, i1 ) - get( u0, i1 );
 		double b = -( get( u1, i0 ) - get( u0, i0 ) );
 		double c = -a * get( u0, i0 ) - b * get( u0, i1 );
-		final double d0 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
+		double d0 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
 
 		a = get( u2, i1 ) - get( u1, i1 );
 		b = -( get( u2, i0 ) - get( u1, i0 ) );
 		c = -a * get( u1, i0 ) - b * get( u1, i1 );
-		final double d1 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
+		double d1 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
 
 		a = get( u0, i1 ) - get( u2, i1 );
 		b = -( get( u0, i0 ) - get( u2, i0 ) );
 		c = -a * get( u2, i0 ) - b * get( u2, i1 );
-		final double d2 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
+		double d2 = a * get( v0, i0 ) + b * get( v0, i1 ) + c;
 
 		return ( ( d0 * d1 > 0.0 ) && ( d0 * d2 > 0.0 ) );
 	}
 
-	private static double get( final Vector3D vector, final int i )
+	private static double get( Vector3D vector, int i )
 	{
 		switch ( i )
 		{
-			case 0 : return vector.x;
-			case 1 : return vector.y;
-			case 2 : return vector.z;
-			default : throw new AssertionError();
+			case 0 ->
+			{
+				return vector.x;
+			}
+			case 1 ->
+			{
+				return vector.y;
+			}
+			case 2 ->
+			{
+				return vector.z;
+			}
+			default -> throw new AssertionError();
 		}
 	}
 }

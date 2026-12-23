@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest;
 
+import lombok.*;
 import ab.j3d.control.*;
 import ab.j3d.control.controltest.model.*;
 
@@ -46,14 +47,12 @@ public class ControlTest
 	/**
 	 * The Model for this application.
 	 */
-	private final Model _model;
+	@Getter( AccessLevel.PROTECTED )
+	private final Model model;
 
-	/**
-	 * Construct new ControlTest.
-	 */
 	public ControlTest()
 	{
-		final Model model = new Model();
+		var model = new Model();
 
 		model.addSceneElement( new Floor( 200.0, 200.0 ) );
 
@@ -67,16 +66,7 @@ public class ControlTest
 		model.addSceneElement( new TetraHedron( -20.0,  40.0, 0.0, 20.0 ) );
 
 		new GUI( model );
-		_model = model;
-	}
-
-	/**
-	 * Returns the model for this application.
-	 * @return the model for this application.
-	 */
-	protected Model getModel()
-	{
-		return _model;
+		this.model = model;
 	}
 
 	/**
@@ -84,7 +74,7 @@ public class ControlTest
 	 *
 	 * @param   args    Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		new ControlTest();
 	}

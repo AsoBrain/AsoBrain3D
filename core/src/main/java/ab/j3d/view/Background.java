@@ -20,10 +20,11 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Defines what the background of a view should look like.
@@ -33,26 +34,14 @@ import org.jetbrains.annotations.*;
  */
 public class Background
 {
-	/**
-	 * Creates a default background.
-	 *
-	 * @return  Background.
-	 */
 	public static Background createDefault()
 	{
 		return createSolid( new Color4f( 0xEE, 0xEE, 0xEE ) );
 	}
 
-	/**
-	 * Creates a solid color background.
-	 *
-	 * @param   color   Background color.
-	 *
-	 * @return  Background.
-	 */
-	public static Background createSolid( final Color4 color )
+	public static Background createSolid( Color4 color )
 	{
-		final Background background = new Background();
+		var background = new Background();
 		background.setColor( color );
 		return background;
 	}
@@ -67,14 +56,14 @@ public class Background
 	 *
 	 * @return  Background.
 	 */
-	public static Background createGradient( @NotNull final Color4... colors )
+	public static Background createGradient( Color4... colors )
 	{
 		if ( colors.length == 0 )
 		{
 			throw new IllegalArgumentException( "no colors specified" );
 		}
 
-		final Background background = new Background();
+		var background = new Background();
 		background.setGradient( Arrays.asList( colors ) );
 		return background;
 	}
@@ -82,23 +71,23 @@ public class Background
 	/**
 	 * Solid background color.
 	 */
-	@NotNull
-	private Color4 _color;
+	@Getter
+	@Setter
+	private Color4 color;
 
 	/**
 	 * Up to four gradient background colors, from bottom left,
 	 * counter-clockwise. Empty for no gradient.
 	 */
-	@NotNull
-	private List<Color4> _gradient;
+	private List<Color4> gradient;
 
 	/**
 	 * Constructs a new background consisting of only a solid white color.
 	 */
 	private Background()
 	{
-		_color = new Color4f( 1.0f, 1.0f, 1.0f );
-		_gradient = Collections.emptyList();
+		color = new Color4f( 1.0f, 1.0f, 1.0f );
+		gradient = Collections.emptyList();
 	}
 
 	/**
@@ -106,31 +95,10 @@ public class Background
 	 *
 	 * @param   background  Background to be set.
 	 */
-	public void set( final Background background )
+	public void set( Background background )
 	{
 		setColor( background.getColor() );
 		setGradient( background.getGradient() );
-	}
-
-	/**
-	 * Returns the background color.
-	 *
-	 * @return  Background color.
-	 */
-	@NotNull
-	public Color4 getColor()
-	{
-		return _color;
-	}
-
-	/**
-	 * Sets the background color.
-	 *
-	 * @param   color   Background color.
-	 */
-	public void setColor( @NotNull final Color4 color )
-	{
-		_color = color;
 	}
 
 	/**
@@ -141,10 +109,9 @@ public class Background
 	 *
 	 * @return  Gradient colors; empty for no gradient.
 	 */
-	@NotNull
 	public List<Color4> getGradient()
 	{
-		return Collections.unmodifiableList( _gradient );
+		return Collections.unmodifiableList( gradient );
 	}
 
 	/**
@@ -155,26 +122,24 @@ public class Background
 	 *
 	 * @param   gradient    Gradient to be set; empty to disable the gradient.
 	 */
-	public void setGradient( @NotNull final List<Color4> gradient )
+	public void setGradient( List<Color4> gradient )
 	{
-		_gradient = new ArrayList<Color4>( gradient );
+		this.gradient = new ArrayList<>( gradient );
 	}
 
 	@Override
-	public boolean equals( final Object obj )
+	public boolean equals( @Nullable Object obj )
 	{
-		boolean result = false;
-		if ( obj instanceof Background )
+		if ( obj instanceof Background other )
 		{
-			final Background other = (Background)obj;
-			result = _color.equals( other._color ) && _gradient.equals( other._gradient );
+			return color.equals( other.color ) && gradient.equals( other.gradient );
 		}
-		return result;
+		return false;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return _color.hashCode() ^ _gradient.hashCode();
+		return color.hashCode() ^ gradient.hashCode();
 	}
 }

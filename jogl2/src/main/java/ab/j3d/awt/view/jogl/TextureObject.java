@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import lombok.*;
 import com.jogamp.opengl.*;
 
 /**
@@ -30,40 +31,27 @@ class TextureObject
 	/**
 	 * OpenGL texture object.
 	 */
-	private final int _texture;
+	@Getter
+	private final int texture;
 
-	/**
-	 * Constructs a new instance.
-	 */
 	public TextureObject()
 	{
-		final GL gl = GLContext.getCurrentGL();
-		final int[] textures = new int[ 1 ];
+		GL gl = GLContext.getCurrentGL();
+		int[] textures = new int[ 1 ];
 		gl.glGenTextures( textures.length, textures, 0 );
-		_texture = textures[ 0 ];
+		texture = textures[ 0 ];
 	}
 
-	public int getTexture()
-	{
-		return _texture;
-	}
-
-	/**
-	 * Binds the texture.
-	 */
 	public void bind()
 	{
-		final GL gl = GLContext.getCurrentGL();
-		gl.glBindTexture( GL.GL_TEXTURE_2D, _texture );
+		GL gl = GLContext.getCurrentGL();
+		gl.glBindTexture( GL.GL_TEXTURE_2D, texture );
 	}
 
-	/**
-	 * Deletes the texture.
-	 */
 	public void delete()
 	{
-		final GL gl = GLContext.getCurrentGL();
-		final int[] textures = { _texture };
+		GL gl = GLContext.getCurrentGL();
+		int[] textures = { texture };
 		gl.glDeleteTextures( textures.length, textures, 0 );
 	}
 }

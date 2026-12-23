@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt;
 
+import lombok.*;
 import java.awt.*;
 import java.awt.geom.*;
 
@@ -25,7 +26,7 @@ import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class extends {@link Object3D}. The vertices and faces are generated out
@@ -40,13 +41,15 @@ extends Object3D
 	/**
 	 * 2D shape to extrude.
 	 */
-	private final @NotNull Shape _shape;
+	@Getter
+	private final Shape shape;
 
 	/**
 	 * Extrusion vector (control-point displacement). This is a displacement
 	 * relative to the shape being extruded.
 	 */
-	private final @NotNull Vector3D _extrusion;
+	@Getter
+	private final Vector3D extrusion;
 
 	/**
 	 * The maximum allowable distance between the control points and a
@@ -55,22 +58,26 @@ extends Object3D
 	 * @see FlatteningPathIterator
 	 * @see Shape#getPathIterator(AffineTransform, double)
 	 */
-	private final double _flatness;
+	@Getter
+	private final double flatness;
 
 	/**
 	 * Flag to indicate if extruded faces have a back-face.
 	 */
-	private final boolean _twoSided;
+	@Getter
+	private final boolean twoSided;
 
 	/**
 	 * Indicates whether normals are flipped.
 	 */
-	private final boolean _flipNormals;
+	@Getter
+	private final boolean flipNormals;
 
 	/**
 	 * Indicates whether the top and bottom are capped.
 	 */
-	private final boolean _caps;
+	@Getter
+	private final boolean caps;
 
 	/**
 	 * Construct extruded object.
@@ -91,16 +98,16 @@ extends Object3D
 	 * @see FlatteningPathIterator
 	 * @see Shape#getPathIterator(AffineTransform, double)
 	 */
-	public ExtrudedObject2D( final @NotNull Shape shape, final @NotNull Vector3D extrusion, final @Nullable UVMap uvMap, final @Nullable Appearance topAppearance, final @Nullable Appearance bottomAppearance, final @Nullable Appearance sideAppearance, final double flatness, final boolean twoSided, final boolean flipNormals, final boolean caps )
+	public ExtrudedObject2D( Shape shape, Vector3D extrusion, @Nullable UVMap uvMap, @Nullable Appearance topAppearance, @Nullable Appearance bottomAppearance, @Nullable Appearance sideAppearance, double flatness, boolean twoSided, boolean flipNormals, boolean caps )
 	{
-		_shape = shape;
-		_extrusion = extrusion;
-		_flatness = flatness;
-		_twoSided = twoSided;
-		_flipNormals = flipNormals;
-		_caps = caps;
+		this.shape = shape;
+		this.extrusion = extrusion;
+		this.flatness = flatness;
+		this.twoSided = twoSided;
+		this.flipNormals = flipNormals;
+		this.caps = caps;
 
-		final Object3DBuilder builder = getBuilder();
+		Object3DBuilder builder = getBuilder();
 		if ( caps )
 		{
 			builder.addExtrudedShape( ShapeTools.createTessellator( shape, flatness ), extrusion, true, Matrix3D.IDENTITY, true, topAppearance, uvMap, false, true, bottomAppearance, uvMap, false, true, sideAppearance, uvMap, false, twoSided, flipNormals, false );
@@ -111,48 +118,17 @@ extends Object3D
 		}
 	}
 
-	public @NotNull Shape getShape()
-	{
-		return _shape;
-	}
-
-	public @NotNull Vector3D getExtrusion()
-	{
-		return _extrusion;
-	}
-
-	public double getFlatness()
-	{
-		return _flatness;
-	}
-
-	public boolean isTwoSided()
-	{
-		return _twoSided;
-	}
-
-	public boolean isFlipNormals()
-	{
-		return _flipNormals;
-	}
-
-	public boolean isCaps()
-	{
-		return _caps;
-	}
-
 	@Override
-	protected @NotNull Bounds3D calculateOrientedBoundingBox()
+	protected Bounds3D calculateOrientedBoundingBox()
 	{
-		final Rectangle2D bounds2d = _shape.getBounds2D();
-		final Vector3D extrusion = _extrusion;
+		Rectangle2D bounds2d = shape.getBounds2D();
 
-		final double minX = bounds2d.getMinX() + Math.min( 0.0, extrusion.x );
-		final double maxX = bounds2d.getMaxX() + Math.max( 0.0, extrusion.x );
-		final double minY = bounds2d.getMinY() + Math.min( 0.0, extrusion.y );
-		final double maxY = bounds2d.getMaxY() + Math.max( 0.0, extrusion.y );
-		final double minZ = Math.min( 0.0, extrusion.z );
-		final double maxZ = Math.max( 0.0, extrusion.z );
+		double minX = bounds2d.getMinX() + Math.min( 0.0, extrusion.x );
+		double maxX = bounds2d.getMaxX() + Math.max( 0.0, extrusion.x );
+		double minY = bounds2d.getMinY() + Math.min( 0.0, extrusion.y );
+		double maxY = bounds2d.getMaxY() + Math.max( 0.0, extrusion.y );
+		double minZ = Math.min( 0.0, extrusion.z );
+		double maxZ = Math.max( 0.0, extrusion.z );
 
 		return new Bounds3D( minX, minY, minZ, maxX, maxY, maxZ );
 	}
@@ -160,7 +136,7 @@ extends Object3D
 	@Override
 	public String toString()
 	{
-		final Class<?> clazz = getClass();
-		return clazz.getSimpleName() + '@' + Integer.toHexString( hashCode() ) + "{shape=" + _shape + ", extrusion=" + _extrusion.toFriendlyString() + ", flatness=" + _flatness + ", twoSided=" + _twoSided + ", flipNormals=" + _flipNormals + ", caps=" + _caps + ", tag=" + getTag() + '}';
+		Class<?> clazz = getClass();
+		return clazz.getSimpleName() + '@' + Integer.toHexString( hashCode() ) + "{shape=" + shape + ", extrusion=" + extrusion.toFriendlyString() + ", flatness=" + flatness + ", twoSided=" + twoSided + ", flipNormals=" + flipNormals + ", caps=" + caps + ", tag=" + getTag() + '}';
 	}
 }

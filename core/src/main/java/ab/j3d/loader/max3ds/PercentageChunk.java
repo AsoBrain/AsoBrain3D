@@ -32,30 +32,27 @@ import java.io.*;
 class PercentageChunk
 	extends Chunk
 {
-	float _percentage;
+	float percentage;
 
-	PercentageChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	PercentageChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		super( in, chunkType, remainingChunkBytes );
 	}
 
 	@Override
-	protected void processChildChunk( final InputStream in, final int chunkType, final int remainingChunkBytes )
+	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{
 		switch ( chunkType )
 		{
-			case PRCT_INT_FRMT:
-				_percentage = (float)readShort( in ) / 100.0f;
-				break;
-
-			case PRCT_FLT_FRMT:
-				_percentage = readFloat( in );
-				break;
-
-			default : // Ignore unknown chunks
+			case PRCT_INT_FRMT -> percentage = (float)readShort( in ) / 100.0f;
+			case PRCT_FLT_FRMT -> percentage = readFloat( in );
+			default ->
+			{
+				// Ignore unknown chunks
 				skipFully( in, remainingChunkBytes );
+			}
 		}
 	}
 }

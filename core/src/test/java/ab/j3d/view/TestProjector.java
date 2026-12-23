@@ -18,10 +18,12 @@
  */
 package ab.j3d.view;
 
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.*;
 import ab.j3d.model.*;
-import static org.junit.Assert.*;
-import org.junit.*;
 
 /**
  * This class tests the {@link Projector} class.
@@ -29,99 +31,63 @@ import org.junit.*;
  * @author Mart Slot
  * @author Peter S. Heijnen
  */
-public class TestProjector
+class TestProjector
 {
-	@Test
-	public void testProject_Perspective()
+	@ParameterizedTest
+	@CsvSource( {
+		"41.42, 41.42, 100.0, 0, 100",
+		"41.42, -41.42, 100.0, 0, 0",
+		"-41.42, 41.42, 100.0, 100, 100",
+		"-41.42, -41.42, 100.0, 100, 0",
+		"0, 0, 100.0, 50, 50" } )
+	void testProject_Perspective( double x, double y, double z, int expectedX, int expectedY )
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PERSPECTIVE, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
-		assertArrayEquals( new int[] { 0, 100 }, projector.project( new double[] { 41.42, 41.42, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 0, 0 }, projector.project( new double[] { 41.42, -41.42, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 100, 100 }, projector.project( new double[] { -41.42, 41.42, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 100, 0 }, projector.project( new double[] { -41.42, -41.42, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 50, 50 }, projector.project( new double[] { 0, 0, 100.0 }, new int[ 2 ], 1 ) );
+		assertArrayEquals( new int[] { expectedX, expectedY }, projector.project( new double[] { x, y, z }, new int[ 2 ], 1 ) );
 	}
 
-	@Test
-	public void testProject_Parallel()
+	@ParameterizedTest
+	@CsvSource( {
+		"-50, 50, 100.0, 0, 0",
+		"-50, -50, 100.0, 0, 100",
+		"50, 50, 100.0, 100, 0",
+		"50, -50, 100.0, 100, 100",
+		"0, 0, 100.0, 50, 50" } )
+	void testProject_Parallel( double x, double y, double z, int expectedX, int expectedY )
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PARALLEL, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
-		assertArrayEquals( new int[] { 0, 0 }, projector.project( new double[] { -50, 50, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 0, 100 }, projector.project( new double[] { -50, -50, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 100, 0 }, projector.project( new double[] { 50, 50, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 100, 100 }, projector.project( new double[] { 50, -50, 100.0 }, new int[ 2 ], 1 ) );
-		assertArrayEquals( new int[] { 50, 50 }, projector.project( new double[] { 0, 0, 100.0 }, new int[ 2 ], 1 ) );
+		assertArrayEquals( new int[] { expectedX, expectedY }, projector.project( new double[] { x, y, z }, new int[ 2 ], 1 ) );
 	}
 
-	@Test
-	public void testImageToView_Perspective()
+	@ParameterizedTest
+	@CsvSource( {
+		"0.0, 100.0, 100.0, 41.42, 41.42, 100.0",
+		"0.0, 0.0, 100.0, 41.42, -41.42, 100.0",
+		"100.0, 100.0, 100.0, -41.42, 42.42, 100.0",
+		"100.0, 0.0, 100.0, -41.42, -41.42, 100.0",
+		"50.0, 50.0, 100.0, 0.0, 0.0, 100.0" } )
+	void testImageToView_Perspective( double screenX, double screenY, double screenZ, double expectedX, double expectedY, double expectedZ )
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PERSPECTIVE, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
 
-		Vector3D screen = new Vector3D( 0.0, 100.0, 100.0 );
-		Vector3D world = projector.imageToView( screen.x, screen.y, screen.z );
-		Vector3D expected = new Vector3D( 41.42, 41.42, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 0.0, 0.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( 41.42, -41.42, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 100.0, 100.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( -41.42, 42.42, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 100.0, 0.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( -41.42, -41.42, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 50.0, 50.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( 0.0, 0.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
+		Vector3D world = projector.imageToView( screenX, screenY, screenZ );
+		var expected = new Vector3D( expectedX, expectedY, expectedZ );
+		assertTrue( world.distanceTo( expected ) < 1.0, "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString() );
 	}
 
-	@Test
-	public void testImageToView_Parallel()
+	@ParameterizedTest
+	@CsvSource( {
+		"0.0, 0.0, 100.0, -50.0, 50.0, 100.0",
+		"0.0, 100.0, 100.0, -50.0, -50.0, 100.0",
+		"100.0, 0.0, 100.0, 50.0, 50.0, 100.0",
+		"100.0, 100.0, 100.0, 50.0, -50.0, 100.0",
+		"50.0, 50.0, 100.0, 0.0, 0.0, 100.0" } )
+	void testImageToView_Parallel( double screenX, double screenY, double screenZ, double expectedX, double expectedY, double expectedZ )
 	{
 		Projector projector = Projector.createInstance( ProjectionPolicy.PARALLEL, 100, 100, 1.0, Scene.M, 0.1, 1000.0, Math.toRadians( 45.0 ), 1.0 );
 
-		Vector3D screen = new Vector3D( 0.0, 0.0, 100.0 );
-		Vector3D world = projector.imageToView( screen.x, screen.y, screen.z );
-		Vector3D expected = new Vector3D( -50.0, 50.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 0.0, 100.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( -50.0, -50.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 100.0, 0.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( 50.0, 50.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 100.0, 100.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( 50.0, -50.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
-
-		screen = new Vector3D( 50.0, 50.0, 100.0 );
-		world = projector.imageToView( screen.x, screen.y, screen.z );
-		expected = new Vector3D( 0.0, 0.0, 100.0 );
-		System.out.println( "    > testing " + screen );
-		assertTrue( "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString(), world.distanceTo( expected ) < 1.0 );
+		Vector3D world = projector.imageToView( screenX, screenY, screenZ );
+		var expected = new Vector3D( expectedX, expectedY, expectedZ );
+		assertTrue( world.distanceTo( expected ) < 1.0, "The calculated world coordinates do not match the expected coordinates. Expected: " + expected + "  result: " + world.toString() );
 	}
 }

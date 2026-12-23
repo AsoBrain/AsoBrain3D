@@ -20,12 +20,12 @@
  */
 package ab.j3d.view.control.planar;
 
+import lombok.*;
 import java.awt.geom.*;
 
 import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.model.*;
-
 
 /**
  * This class provides some basic functionality of a {@link SubPlaneControl}.
@@ -39,38 +39,38 @@ public abstract class AbstractSubPlaneControl
 	/**
 	 * Start X coordinate of drag operation.
 	 */
-	private double _startX;
+	private double startX;
 
 	/**
 	 * Start Y coordinate of drag operation.
 	 */
-	private double _startY;
+	private double startY;
 
 	/**
 	 * End X coordinate of drag operation.
 	 */
-	private double _endX;
+	@Getter
+	private double endX;
 
 	/**
 	 * End Y coordinate of drag operation.
 	 */
-	private double _endY;
+	@Getter
+	private double endY;
 
 	/**
 	 * Flag to indicate that this behavior is 'active'.
 	 */
-	private boolean _active;
+	@Getter
+	private boolean active;
 
-	/**
-	 * Construct new control.
-	 */
 	protected AbstractSubPlaneControl()
 	{
-		_startX = Double.NaN;
-		_startY = Double.NaN;
-		_endX   = Double.NaN;
-		_endY   = Double.NaN;
-		_active = false;
+		startX = Double.NaN;
+		startY = Double.NaN;
+		endX   = Double.NaN;
+		endY   = Double.NaN;
+		active = false;
 	}
 
 	public boolean isEnabled()
@@ -78,48 +78,28 @@ public abstract class AbstractSubPlaneControl
 		return true;
 	}
 
-	public boolean mousePressed( final ControlInputEvent event, final ContentNode contentNode, final double x, final double y )
+	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode, double x, double y )
 	{
-		_startX = x;
-		_startY = y;
-		_endX   = x;
-		_endY   = y;
-		_active = true;
+		startX = x;
+		startY = y;
+		endX   = x;
+		endY   = y;
+		active = true;
 
 		return isActive();
 	}
 
-	public void mouseDragged( final ControlInputEvent event, final ContentNode contentNode, final double x, final double y )
+	public void mouseDragged( ControlInputEvent event, ContentNode contentNode, double x, double y )
 	{
-		_endX = x;
-		_endY = y;
+		endX = x;
+		endY = y;
 	}
 
-	public void mouseReleased( final ControlInputEvent event, final ContentNode contentNode, final double x, final double y )
+	public void mouseReleased( ControlInputEvent event, ContentNode contentNode, double x, double y )
 	{
-		_endX   = x;
-		_endY   = y;
-		_active = false;
-	}
-
-	/**
-	 * Get end X coordinate of drag operation.
-	 *
-	 * @return  End X coordinate of drag operation.
-	 */
-	public double getEndX()
-	{
-		return _endX;
-	}
-
-	/**
-	 * Get end Y coordinate of drag operation.
-	 *
-	 * @return  End Y coordinate of drag operation.
-	 */
-	public double getEndY()
-	{
-		return _endY;
+		endX   = x;
+		endY   = y;
+		active = false;
 	}
 
 	/**
@@ -129,7 +109,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getMinX()
 	{
-		return Math.min( _startX, _endX );
+		return Math.min( startX, endX );
 	}
 
 	/**
@@ -139,7 +119,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getMinY()
 	{
-		return Math.min( _startY, _endY );
+		return Math.min( startY, endY );
 	}
 
 	/**
@@ -149,7 +129,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getMaxX()
 	{
-		return Math.max( _startX, _endX );
+		return Math.max( startX, endX );
 	}
 
 	/**
@@ -159,7 +139,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getMaxY()
 	{
-		return Math.max( _startY, _endY );
+		return Math.max( startY, endY );
 	}
 
 	/**
@@ -169,7 +149,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getWidth()
 	{
-		return Math.abs( _endX - _startX );
+		return Math.abs( endX - startX );
 	}
 
 	/**
@@ -179,7 +159,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getHeight()
 	{
-		return Math.abs( _endX - _startX );
+		return Math.abs( endX - startX );
 	}
 
 	/**
@@ -200,7 +180,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public Line2D getLine2D()
 	{
-		return new Line2D.Double( _startX, _startY, _endX, _endY );
+		return new Line2D.Double( startX, startY, endX, endY );
 	}
 
 	/**
@@ -210,23 +190,16 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public Point2D getDirection()
 	{
-		final Point2D result;
-
-		final double dx = _endX - _startX;
-		final double dy = _endY - _startY;
+		double dx = endX - startX;
+		double dy = endY - startY;
 
 		if ( !MathTools.almostEqual( dx, 0.0 ) && !MathTools.almostEqual( dx, 0.0 ) )
 		{
-			final double l = Math.sqrt( dx * dx + dy * dy );
+			double l = Math.sqrt( dx * dx + dy * dy );
 
-			result = new Point2D.Double( dx / l, dy / l );
+			return new Point2D.Double( dx / l, dy / l );
 		}
-		else
-		{
-			result = null;
-		}
-
-		return result;
+		return null;
 	}
 
 	/**
@@ -236,7 +209,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getBoundEndX()
 	{
-		return Math.min( Math.max( 0.0, _endX ), getPlaneWidth() );
+		return Math.min( Math.max( 0.0, endX ), getPlaneWidth() );
 	}
 
 	/**
@@ -246,7 +219,7 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public double getBoundEndY()
 	{
-		return Math.min( Math.max( 0.0, _endY ), getPlaneHeight() );
+		return Math.min( Math.max( 0.0, endY ), getPlaneHeight() );
 	}
 
 	/**
@@ -335,13 +308,13 @@ public abstract class AbstractSubPlaneControl
 	 */
 	public Line2D getBoundLine2D()
 	{
-		final double startX = _startX;
-		final double startY = _startY;
-		final double maxX = getPlaneWidth();
-		final double maxY = getPlaneHeight();
+		double startX = this.startX;
+		double startY = this.startY;
+		double maxX = getPlaneWidth();
+		double maxY = getPlaneHeight();
 
-		double endX = _endX;
-		double endY = _endY;
+		double endX = this.endX;
+		double endY = this.endY;
 
 		if ( endX < 0.0 )
 		{
@@ -368,16 +341,5 @@ public abstract class AbstractSubPlaneControl
 		}
 
 		return new Line2D.Double( startX, startY, endX, endY );
-	}
-
-	/**
-	 * Test if this behavior is active. Meaning that is currently being used.
-	 *
-	 * @return  <code>true</code> if this behavior is active;
-	 *          <code>false</code> otherwise.
-	 */
-	public boolean isActive()
-	{
-		return _active;
 	}
 }

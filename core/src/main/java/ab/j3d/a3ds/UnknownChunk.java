@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
 import java.io.*;
 
 /**
@@ -29,7 +30,8 @@ import java.io.*;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class UnknownChunk extends Chunk
+@Slf4j
+public class UnknownChunk extends Chunk
 {
 	/**
 	 * Constructor of Chunk with ChunkID to be used
@@ -37,11 +39,11 @@ public final class UnknownChunk extends Chunk
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public UnknownChunk( final int id )
+	public UnknownChunk( int id )
 	{
 		super(id);
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "New UNKNOWN Chunk ID = " + getHex( id ) );
+			log.debug( "New UNKNOWN Chunk ID = {}", getHex( id ) );
 	}
 
 	/**
@@ -61,11 +63,11 @@ public final class UnknownChunk extends Chunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws java.io.IOException
 	{
 		readHeader( is );
-		is.skip( _chunkEnd - is.getPointer() );
+		is.skip( chunkEnd - is.getPointer() );
 	}
 
 	/**
@@ -75,13 +77,13 @@ public final class UnknownChunk extends Chunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
 		/*
 		 * Don't write anything
 		 */
 		if ( Ab3dsFile.DEBUG )
-			System.out.println( "Skipping unknown chunk : " + getHex( getID() ) );
+			log.debug( "Skipping unknown chunk : {}", getHex( getID() ) );
 	}
 }

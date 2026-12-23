@@ -28,7 +28,6 @@ import ab.j3d.awt.view.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
 import ab.xml.*;
-import org.jetbrains.annotations.*;
 
 /**
  * Writes a YafaRay scene.
@@ -49,47 +48,44 @@ public class YafaRayWriter
 	/**
 	 * XML writer to be used.
 	 */
-	private final XMLWriter _writer;
+	private final XMLWriter writer;
 
 	/**
 	 * Maps appearances to YafaRay material identifiers.
 	 */
-	private final Map<Appearance, String> _appearanceMap = new HashMap<Appearance, String>();
+	private final Map<Appearance, String> appearanceMap = new HashMap<>();
 
-	/**
-	 * Texture library.
-	 */
-	private TextureLibrary _textureLibrary;
+	private TextureLibrary textureLibrary;
 
 	/**
 	 * Index used to generate unique material names.
 	 */
-	private int _materialIndex = 0;
+	private int materialIndex = 0;
 
 	/**
 	 * Index used to generate unique light names.
 	 */
-	public int _lightIndex = 0;
+	public int lightIndex = 0;
 
 	/**
 	 * Width of the image.
 	 */
-	private int _width = 1024;
+	private int width = 1024;
 
 	/**
 	 * Height of the image.
 	 */
-	private int _height = 768;
+	private int height = 768;
 
 	/**
 	 * Camera location.
 	 */
-	private Vector3D _cameraFrom;
+	private Vector3D cameraFrom;
 
 	/**
 	 * Camera target.
 	 */
-	private Vector3D _cameraTo;
+	private Vector3D cameraTo;
 
 	/**
 	 * Constructs a new instance.
@@ -98,13 +94,13 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if no {@link XMLWriter} can be created.
 	 */
-	public YafaRayWriter( final OutputStream out, final TextureLibrary textureLibrary )
+	public YafaRayWriter( OutputStream out, TextureLibrary textureLibrary )
 	throws XMLException
 	{
-		final XMLWriterFactory writerFactory = XMLWriterFactory.newInstance();
+		XMLWriterFactory writerFactory = XMLWriterFactory.newInstance();
 		writerFactory.setIndenting( true );
-		_writer = writerFactory.createXMLWriter( out, "UTF-8" );
-		_textureLibrary = textureLibrary;
+		writer = writerFactory.createXMLWriter( out, "UTF-8" );
+		this.textureLibrary = textureLibrary;
 	}
 
 	/**
@@ -113,10 +109,10 @@ public class YafaRayWriter
 	 * @param   width   Width of the image.
 	 * @param   height  Height of the image.
 	 */
-	public void setOutputSize( final int width, final int height )
+	public void setOutputSize( int width, int height )
 	{
-		_width = width;
-		_height = height;
+		this.width = width;
+		this.height = height;
 	}
 
 	/**
@@ -125,10 +121,10 @@ public class YafaRayWriter
 	 * @param   from    Location of the camera.
 	 * @param   to      Target that the camera is pointed at.
 	 */
-	public void setCamera( final Vector3D from, final Vector3D to )
+	public void setCamera( Vector3D from, Vector3D to )
 	{
-		_cameraFrom = from;
-		_cameraTo = to;
+		cameraFrom = from;
+		cameraTo = to;
 	}
 
 	/**
@@ -138,10 +134,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	public void write( final Scene scene )
+	public void write( Scene scene )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.startDocument();
 
 		writer.startTag( null, "scene" );
@@ -149,42 +144,40 @@ public class YafaRayWriter
 
 		scene.walk( new Node3DVisitor()
 		{
-			public boolean visitNode( @NotNull final Node3DPath path )
+			public boolean visitNode( Node3DPath path )
 			{
-				final Node3D node = path.getNode();
+				Node3D node = path.getNode();
 
 				try
 				{
-					if ( node instanceof Object3D )
+					if ( node instanceof Object3D object )
 					{
-						final Object3D object = (Object3D)node;
-						for ( final FaceGroup faceGroup : object.getFaceGroups() )
+						for ( FaceGroup faceGroup : object.getFaceGroups() )
 						{
-							final Appearance appearance = faceGroup.getAppearance();
-							String identifier = _appearanceMap.get( appearance );
+							Appearance appearance = faceGroup.getAppearance();
+							String identifier = appearanceMap.get( appearance );
 							if ( identifier== null )
 							{
 								identifier = writeMaterial( appearance );
-								_appearanceMap.put( appearance, identifier );
+								appearanceMap.put( appearance, identifier );
 							}
 						}
 
 						writeMesh( object, path.getTransform() );
 					}
-					else if ( node instanceof Light3D )
+					else if ( node instanceof Light3D light )
 					{
-						final Light3D light = (Light3D)node;
-						final Matrix3D transform = path.getTransform();
+						Matrix3D transform = path.getTransform();
 
 						writer.startTag( null, "light" );
-						writer.attribute( null, "name", "light" + _lightIndex++ );
+						writer.attribute( null, "name", "light" + lightIndex++ );
 						writeValue( "type", "spherelight" );
 //						writeValue( "type", "pointlight" );
 						writeColor( "color", (double)light.getDiffuseRed(), (double)light.getDiffuseGreen(), (double)light.getDiffuseBlue() );
 						writePoint( "from", transform.getTranslation() );
 
-						final double radius = 0.1;
-						final double power = 1.0;
+						double radius = 0.1;
+						double power = 1.0;
 
 						writeFloat( "power", power / ( radius * radius ) );
 						writeFloat( "radius", radius );
@@ -213,18 +206,18 @@ public class YafaRayWriter
 		} );
 
 		writer.startTag( null, "camera" );
-		final String cameraName = "camera0";
+		String cameraName = "camera0";
 		writer.attribute( null, "name", cameraName );
 
 		writeValue( "type", "perspective" );
-		writePoint( "from", _cameraFrom );
-		writePoint( "to", _cameraTo );
-		final Vector3D cameraDirection = _cameraFrom.directionTo( _cameraTo );
-		final Vector3D left = Vector3D.cross( cameraDirection, Vector3D.POSITIVE_Z_AXIS.multiply( 1.0 / 0.001 ) );
-		final Vector3D up = Vector3D.cross( left, cameraDirection );
-		writePoint( "up", _cameraFrom.plus( up ) );
-		writeInteger( "resx", _width );
-		writeInteger( "resy", _height );
+		writePoint( "from", cameraFrom );
+		writePoint( "to", cameraTo );
+		Vector3D cameraDirection = cameraFrom.directionTo( cameraTo );
+		Vector3D left = Vector3D.cross( cameraDirection, Vector3D.POSITIVE_Z_AXIS.multiply( 1.0 / 0.001 ) );
+		Vector3D up = Vector3D.cross( left, cameraDirection );
+		writePoint( "up", cameraFrom.plus( up ) );
+		writeInteger( "resx", width );
+		writeInteger( "resy", height );
 
 		writer.endTag( null, "camera" );
 /*
@@ -238,11 +231,11 @@ public class YafaRayWriter
 		</camera>
 */
 
-		final Vector3D sunDirection = Vector3D.normalize( -1.0, -0.5, 3.5 );
+		Vector3D sunDirection = Vector3D.normalize( -1.0, -0.5, 3.5 );
 //		Vector3D sunDirection = Vector3D.normalize( 1.0, 0.0, 2.0 );
 //		Vector3D sunDirection = Vector3D.normalize( -0.5, 1.0, -2.0 );
 		writer.startTag( null, "light" );
-		writer.attribute( null, "name", "light" + _lightIndex++ );
+		writer.attribute( null, "name", "light" + lightIndex++ );
 		writeValue( "type", "sunlight" );
 		writeFloat( "angle", 0.5 );
 		writeColor( "color", 1.0, 1.0, 1.0 );
@@ -260,7 +253,7 @@ public class YafaRayWriter
 		writer.endTag( null, "background" );
 */
 
-		final String backgroundName = "background0";
+		String backgroundName = "background0";
 		writer.startTag( null, "background" );
 		writer.attribute( null, "name", backgroundName );
 		writeValue( "type", "sunsky" );
@@ -283,24 +276,25 @@ public class YafaRayWriter
 		</integrator>
 */
 
-		final String integratorName = "integrator0";
+		String integratorName = "integrator0";
 		writer.startTag( null, "integrator" );
 		writer.attribute( null, "name", integratorName );
 		switch ( 2 )
 		{
-			case 0:
+			case 0 ->
+			{
 			{
 				writeValue( "type", "directlighting" );
-				break;
 			}
-
-			case 1:
+			}
+			case 1 ->
+			{
 			{
 				writeValue( "type", "pathtracing" );
-				break;
 			}
-
-			case 2:
+			}
+			case 2 ->
+			{
 			{
 				writeValue( "type", "photonmapping" );
 //				writeInteger( "search", 160 );
@@ -309,12 +303,12 @@ public class YafaRayWriter
 				writeInteger( "fg_samples", 64 );
 				writeBoolean( "use_background", false );
 //				writeBoolean( "show_map", true );
-				break;
+			}
 			}
 		}
 		writer.endTag( null, "integrator" );
 
-		final String volumeIntegratorName = "integrator1";
+		String volumeIntegratorName = "integrator1";
 		writer.startTag( null, "integrator" );
 		writer.attribute( null, "name", volumeIntegratorName );
 		writeValue( "type", "none" );
@@ -328,8 +322,8 @@ public class YafaRayWriter
 		writeInteger( "threads", Math.max( 1, Runtime.getRuntime().availableProcessors() - 1 ) );
 
 		writeFloat( "gamma", 2.2 );
-		writeInteger( "width", _width );
-		writeInteger( "height", _height );
+		writeInteger( "width", width );
+		writeInteger( "height", height );
 		writeInteger( "xstart", 0 );
 		writeInteger( "ystart", 0 );
 //		``writeValue( "filter_type", "mitchell" );
@@ -363,20 +357,18 @@ public class YafaRayWriter
 	 * @return  Name of the YafaRay material.
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private String writeMaterial( final Appearance appearance )
+	private String writeMaterial( Appearance appearance )
 	throws XMLException
 	{
-		final int materialIndex = _materialIndex++;
-		final String name = "material" + materialIndex;
+		int materialIndex = this.materialIndex++;
+		String name = "material" + materialIndex;
 		String textureMapperName = null;
 		String textureName = null;
 
-		final XMLWriter writer = _writer;
-
-		final TextureMap colorMap = appearance.getColorMap();
+		TextureMap colorMap = appearance.getColorMap();
 		if ( colorMap != null )
 		{
-			final File textureFile = _textureLibrary.getFile( colorMap );
+			File textureFile = textureLibrary.getFile( colorMap );
 			if ( textureFile != null )
 			{
 				textureName = "texture" + materialIndex;
@@ -454,27 +446,26 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeMesh( final Object3D object, final Matrix3D objectToScene )
+	private void writeMesh( Object3D object, Matrix3D objectToScene )
 	throws XMLException
 	{
 		int vertexCount = 0;
 		int triangleCount = 0;
 
-		final List<FaceGroup> faceGroups = object.getFaceGroups();
-		for ( final FaceGroup faceGroup : faceGroups )
+		List<FaceGroup> faceGroups = object.getFaceGroups();
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
 				vertexCount += face.getVertexCount();
-				final Tessellation tessellation = face.getTessellation();
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				Tessellation tessellation = face.getTessellation();
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
 					triangleCount += primitive.getTriangles().length / 3;
 				}
 			}
 		}
 
-		final XMLWriter writer = _writer;
 		writer.startTag( null, "mesh" );
 		writer.attribute( null, "vertices", String.valueOf( vertexCount ) );
 		writer.attribute( null, "faces", String.valueOf( triangleCount ) );
@@ -483,15 +474,15 @@ public class YafaRayWriter
 		writer.attribute( null, "type", String.valueOf( 0 ) );
 
 		int vertexIndex = 0;
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			final String materialName = _appearanceMap.get( faceGroup.getAppearance() );
+			String materialName = appearanceMap.get( faceGroup.getAppearance() );
 			writeValue( "set_material", materialName );
 
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final List<Vertex3D> vertices = face.getVertices();
-				for ( final Vertex3D vertex : vertices )
+				List<Vertex3D> vertices = face.getVertices();
+				for ( Vertex3D vertex : vertices )
 				{
 					writePoint( "p", objectToScene.transform( vertex.point ) );
 
@@ -501,15 +492,15 @@ public class YafaRayWriter
 					writer.endTag( null, "uv" );
 				}
 
-				final Tessellation tessellation = face.getTessellation();
-				for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+				Tessellation tessellation = face.getTessellation();
+				for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 				{
-					final int[] triangles = primitive.getTriangles();
+					int[] triangles = primitive.getTriangles();
 					for ( int i = 0; i < triangles.length; i += 3 )
 					{
-						final int a = triangles[ i ];
-						final int b = triangles[ i + 1 ];
-						final int c = triangles[ i + 2 ];
+						int a = triangles[ i ];
+						int b = triangles[ i + 1 ];
+						int c = triangles[ i + 2 ];
 
 						writer.emptyTag( null, "f" );
 						writer.attribute( null, "a", String.valueOf( vertexIndex + a ) );
@@ -537,10 +528,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeInteger( final String name, final int value )
+	private void writeInteger( String name, int value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "ival", String.valueOf( value ) );
 		writer.endTag( null, name );
@@ -554,10 +544,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeBoolean( final String name, final boolean value )
+	private void writeBoolean( String name, boolean value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "bval", String.valueOf( value ) );
 		writer.endTag( null, name );
@@ -571,10 +560,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeValue( final String name, final String value )
+	private void writeValue( String name, String value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "sval", value );
 		writer.endTag( null, name );
@@ -588,10 +576,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeFloat( final String name, final double value )
+	private void writeFloat( String name, double value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "fval", String.valueOf( value ) );
 		writer.endTag( null, name );
@@ -608,10 +595,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writePoint( final String name, final double x, final double y, final double z )
+	private void writePoint( String name, double x, double y, double z )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "x", String.valueOf( 0.001 * x ) );
 		writer.attribute( null, "y", String.valueOf( 0.001 * y ) );
@@ -628,7 +614,7 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writePoint( final String name, final Vector3D value )
+	private void writePoint( String name, Vector3D value )
 	throws XMLException
 	{
 		writePoint( name, value.x, value.y, value.z );
@@ -643,10 +629,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeVector( final String name, final Vector3D value )
+	private void writeVector( String name, Vector3D value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "x", String.valueOf( value.x ) );
 		writer.attribute( null, "y", String.valueOf( value.y ) );
@@ -664,10 +649,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeColor( final String name, final double r, final double g, final double b )
+	private void writeColor( String name, double r, double g, double b )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "r", String.valueOf( r ) );
 		writer.attribute( null, "g", String.valueOf( g ) );
@@ -683,10 +667,9 @@ public class YafaRayWriter
 	 *
 	 * @throws  XMLException if an XML-related exception occurs.
 	 */
-	private void writeColor( final String name, final Color4 value )
+	private void writeColor( String name, Color4 value )
 	throws XMLException
 	{
-		final XMLWriter writer = _writer;
 		writer.emptyTag( null, name );
 		writer.attribute( null, "r", String.valueOf( value.getRedFloat() ) );
 		writer.attribute( null, "g", String.valueOf( value.getGreenFloat() ) );

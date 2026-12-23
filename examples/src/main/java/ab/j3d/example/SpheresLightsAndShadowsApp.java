@@ -31,14 +31,11 @@ public class SpheresLightsAndShadowsApp
 	 *
 	 * @param args Ignored.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		new ExampleApp( new SpheresLightsAndShadowsExample() ).run();
 	}
 
-	/**
-	 * Not used.
-	 */
 	private SpheresLightsAndShadowsApp()
 	{
 	}

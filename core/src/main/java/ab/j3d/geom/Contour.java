@@ -20,6 +20,7 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -48,14 +49,8 @@ public class Contour
 		 */
 		VOID,
 
-		/**
-		 * Line segment.
-		 */
 		LINE_SEGMENT,
 
-		/**
-		 * Open path.
-		 */
 		OPEN_PATH,
 
 		/**
@@ -148,35 +143,21 @@ public class Contour
 	}
 
 	/**
-	 * Shape class of contour.
+	 * Get {@link ShapeClass} of this contour.
+	 *
 	 */
-	final ShapeClass _shapeClass;
+	@Getter
+	final ShapeClass shapeClass;
 
 	/**
 	 * Points that define the contour.
 	 */
-	final List<Point> _points;
+	final List<Point> points;
 
-	/**
-	 * Construct contour.
-	 *
-	 * @param   shapeClass  Shape class of contour.
-	 * @param   points      Points that define the contour.
-	 */
-	public Contour( final ShapeClass shapeClass, final List<Point> points )
+	public Contour( ShapeClass shapeClass, List<Point> points )
 	{
-		_shapeClass = shapeClass;
-		_points = points;
-	}
-
-	/**
-	 * Get {@link ShapeClass} of this contour.
-	 *
-	 * @return  {@link ShapeClass} of this contour.
-	 */
-	public ShapeClass getShapeClass()
-	{
-		return _shapeClass;
+		this.shapeClass = shapeClass;
+		this.points = points;
 	}
 
 	/**
@@ -186,7 +167,7 @@ public class Contour
 	 */
 	public List<Point> getPoints()
 	{
-		return Collections.unmodifiableList( _points );
+		return Collections.unmodifiableList( points );
 	}
 
 	/**
@@ -201,33 +182,26 @@ public class Contour
 	 *          counter-clockwise, negative if clockwise, <code>0</code> if
 	 *          colinear).
 	 */
-	public static double getAngle( final double seg1x, final double seg1y, final double seg2x, final double seg2y )
+	public static double getAngle( double seg1x, double seg1y, double seg2x, double seg2y )
 	{
-		final double result;
-
-		final double normal = seg2y * seg1x - seg2x * seg1y;
+		double normal = seg2y * seg1x - seg2x * seg1y;
 		if ( normal < -0.001 )
 		{
-			final double dot     = seg1x * seg2x + seg1y * seg2y;
-			final double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
-			final double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
+			double dot     = seg1x * seg2x + seg1y * seg2y;
+			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
+			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
-			result = -Math.acos( dot / ( prevLen * nextLen ) );
+			return -Math.acos( dot / ( prevLen * nextLen ) );
 		}
-		else if ( normal > 0.001 )
+		if ( normal > 0.001 )
 		{
-			final double dot     = seg1x * seg2x + seg1y * seg2y;
-			final double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
-			final double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
+			double dot     = seg1x * seg2x + seg1y * seg2y;
+			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
+			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
-			result = Math.acos( dot / ( prevLen * nextLen ) );
+			return Math.acos( dot / ( prevLen * nextLen ) );
 		}
-		else
-		{
-			result = 0.0;
-		}
-
-		return result;
+		return 0.0;
 	}
 
 	/**
@@ -247,41 +221,13 @@ public class Contour
 		/**
 		 * Angle between the two segments connected by this point.
 		 */
+		@Getter
+		@Setter
 		double angle;
 
-		/**
-		 * Construct point of contour.
-		 *
-		 * @param   x   X coordinate of point.
-		 * @param   y   Y coordinate of point.
-		 */
-		public Point( final double x, final double y )
+		public Point( double x, double y )
 		{
 			super( x, y );
-		}
-
-		/**
-		 * Get angle in radians between the two segments connected by this
-		 * point.
-		 *
-		 * @return  Angle in radians between the two segments connected by this
-		 *          point.
-		 */
-		public double getAngle()
-		{
-			return angle;
-		}
-
-		/**
-		 * Set angle in radians between the two segments connected by this
-		 * point.
-		 *
-		 * @return  Angle in radians between the two segments connected by this
-		 *          point.
-		 */
-		public void setAngle( final double angle )
-		{
-			this.angle = angle;
 		}
 	}
 }

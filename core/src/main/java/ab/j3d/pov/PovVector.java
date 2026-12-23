@@ -18,10 +18,10 @@
  */
 package ab.j3d.pov;
 
+import org.jspecify.annotations.*;
 import java.io.*;
 
 import ab.j3d.*;
-
 
 /**
  * Pov Vector (also used to define colors).
@@ -34,19 +34,11 @@ import ab.j3d.*;
 public class PovVector
 	extends PovObject
 {
-	/**
-	 * Vector.
-	 */
-	private Vector3D _vector;
+	private Vector3D vector;
 
-	/**
-	 * Creates a vector based on a 3D vector.
-	 *
-	 * @param   v   3D vector.
-	 */
-	public PovVector( final Vector3D v )
+	public PovVector( Vector3D v )
 	{
-		_vector = v;
+		vector = v;
 	}
 
 	/**
@@ -56,9 +48,9 @@ public class PovVector
 	 * @param   y   Y coordinate of vector.
 	 * @param   z   Z coordinate of vector.
 	 */
-	public PovVector( final float x , final float y , final float z )
+	public PovVector( float x , float y , float z )
 	{
-		_vector = new Vector3D( (double)x , (double)y , (double)z );
+		vector = new Vector3D( (double)x , (double)y , (double)z );
 	}
 
 	/**
@@ -68,9 +60,9 @@ public class PovVector
 	 * @param   y   Y coordinate of vector.
 	 * @param   z   Z coordinate of vector.
 	 */
-	public PovVector( final double x , final double y , final double z )
+	public PovVector( double x , double y , double z )
 	{
-		_vector = new Vector3D( x , y , z );
+		vector = new Vector3D( x , y , z );
 	}
 
 	/**
@@ -80,7 +72,7 @@ public class PovVector
 	 */
 	public double getX()
 	{
-		return _vector.x;
+		return vector.x;
 	}
 
 	/**
@@ -90,7 +82,7 @@ public class PovVector
 	 */
 	public double getY()
 	{
-		return _vector.y;
+		return vector.y;
 	}
 
 	/**
@@ -100,20 +92,15 @@ public class PovVector
 	 */
 	public double getZ()
 	{
-		return _vector.z;
+		return vector.z;
 	}
 
-	/**
-	 * Set vector.
-	 *
-	 * @param   vector  Vector to set.
-	 */
-	public void setVector3D( final Vector3D vector )
+	public void setVector3D( Vector3D vector )
 	{
-		_vector = vector;
+		this.vector = vector;
 	}
 
-	public void write( final PovWriter out )
+	public void write( PovWriter out )
 		throws IOException
 	{
 		out.write( (int)'<' );
@@ -125,30 +112,22 @@ public class PovVector
 		out.write( (int)'>' );
 	}
 
-	public boolean equals( final Object other )
+	public boolean equals( @Nullable Object other )
 	{
-		final boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( other instanceof PovVector )
+		if ( other instanceof PovVector otherVector )
 		{
-			final PovVector otherVector = (PovVector)other;
-			result = _vector.equals( otherVector._vector );
+			return vector.equals( otherVector.vector );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	public int hashCode()
 	{
-		return _vector.hashCode();
+		return vector.hashCode();
 	}
 
 	public String toString()

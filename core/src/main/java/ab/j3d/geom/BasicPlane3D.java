@@ -20,6 +20,8 @@
  */
 package ab.j3d.geom;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 /**
@@ -40,7 +42,9 @@ public class BasicPlane3D
 	 *   A * x + B * y + C * z = D
 	 * </pre>
 	 */
-	private Vector3D _normal;
+	@Getter
+	@Setter
+	private Vector3D normal;
 
 	/**
 	 * Distance component of plane relative to origin. This defines the
@@ -49,14 +53,18 @@ public class BasicPlane3D
 	 *   A * x + B * y + C * z = D
 	 * </pre>
 	 */
-	private double _distance;
+	@Getter
+	@Setter
+	private double distance;
 
 	/**
 	 * Flag to indicate that the plane is two-sided. This means, if set, that
 	 * both sides of the plane are 'visible'; if not set, the plane is only
 	 * visible from the side in which the plane normal points.
 	 */
-	private boolean _twoSided;
+	@Getter
+	@Setter
+	private boolean twoSided;
 
 	/**
 	 * Construct plane.
@@ -69,7 +77,7 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final double normalX, final double normalY, final double normalZ, final double distance, final boolean twoSided )
+	public BasicPlane3D( double normalX, double normalY, double normalZ, double distance, boolean twoSided )
 	{
 		this( new Vector3D( normalX, normalY, normalZ ), distance, twoSided );
 	}
@@ -82,7 +90,7 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>planeTransform</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final Matrix3D planeTransform, final boolean twoSided )
+	public BasicPlane3D( Matrix3D planeTransform, boolean twoSided )
 	{
 		this( planeTransform.xz, planeTransform.yz, planeTransform.zz, Vector3D.dot( planeTransform.xz, planeTransform.yz, planeTransform.zz, planeTransform.xo, planeTransform.yo, planeTransform.zo ), twoSided );
 	}
@@ -94,7 +102,7 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>plane</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final Matrix3D transform, final Plane3D plane )
+	public BasicPlane3D( Matrix3D transform, Plane3D plane )
 	{
 		this( transform, plane.getNormal(), plane.getDistance(), plane.isTwoSided() );
 	}
@@ -110,21 +118,21 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final Matrix3D transform, final Vector3D normal, final double distance, final boolean twoSided )
+	public BasicPlane3D( @Nullable Matrix3D transform, @Nullable Vector3D normal, double distance, boolean twoSided )
 	{
 		if ( normal == null )
 		{
 			throw new NullPointerException( "normal" );
 		}
 
-		final Vector3D transformedNormal;
-		final double   transformedDistance;
+		Vector3D transformedNormal;
+		double   transformedDistance;
 
 		if ( ( transform != null ) && ( transform != Matrix3D.IDENTITY ) )
 		{
-			final double refX = normal.x * distance;
-			final double refY = normal.y * distance;
-			final double refZ = normal.z * distance;
+			double refX = normal.x * distance;
+			double refY = normal.y * distance;
+			double refZ = normal.z * distance;
 
 			transformedNormal   = transform.rotate( normal );
 			transformedDistance = transformedNormal.x * transform.transformX( refX, refY, refZ )
@@ -137,9 +145,9 @@ public class BasicPlane3D
 			transformedDistance = distance;
 		}
 
-		_normal   = transformedNormal;
-		_distance = transformedDistance;
-		_twoSided = twoSided;
+		this.normal   = transformedNormal;
+		this.distance = transformedDistance;
+		this.twoSided = twoSided;
 	}
 
 	/**
@@ -152,13 +160,13 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>plane</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final Plane3D plane, final Vector3D point )
+	public BasicPlane3D( Plane3D plane, Vector3D point )
 	{
-		final Vector3D normal = plane.getNormal();
+		Vector3D normal = plane.getNormal();
 
-		_normal   = normal;
-		_distance = Vector3D.dot( normal, point );
-		_twoSided = plane.isTwoSided();
+		this.normal   = normal;
+		distance = Vector3D.dot( normal, point );
+		twoSided = plane.isTwoSided();
 	}
 
 	/**
@@ -170,16 +178,16 @@ public class BasicPlane3D
 	 *
 	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
 	 */
-	public BasicPlane3D( final Vector3D normal, final double distance, final boolean twoSided )
+	public BasicPlane3D( @Nullable Vector3D normal, double distance, boolean twoSided )
 	{
 		if ( normal == null )
 		{
 			throw new NullPointerException( "normal" );
 		}
 
-		_normal   = normal;
-		_distance = distance;
-		_twoSided = twoSided;
+		this.normal   = normal;
+		this.distance = distance;
+		this.twoSided = twoSided;
 	}
 
 	/**
@@ -189,70 +197,13 @@ public class BasicPlane3D
 	 * @param   point       Arbitrary point on the plane.
 	 * @param   twoSided    Plane is two-sided.
 	 */
-	public BasicPlane3D( final Vector3D normal, final Vector3D point, final boolean twoSided )
+	public BasicPlane3D( Vector3D normal, Vector3D point, boolean twoSided )
 	{
 		this( normal, Vector3D.dot( normal, point ), twoSided );
 	}
 
-	public double getDistance()
-	{
-		return _distance;
-	}
-
-	public Vector3D getNormal()
-	{
-		return _normal;
-	}
-
-	public boolean isTwoSided()
-	{
-		return _twoSided;
-	}
-
-	/**
-	 * Set distance component of plane relative to origin. This defines the
-	 * <code>D</code> variable in the plane equation:
-	 * <pre>
-	 *   A * x + B * y + C * z = D
-	 * </pre>
-	 *
-	 * @param   distance    Distance to origin of plane in 3D space.
-	 */
-	public void setDistance( final double distance )
-	{
-		_distance = distance;
-	}
-
-	/**
-	 * Set plane normal. This defines the <code>A</code>, <code>B</code>, and
-	 * <code>C</code> variables  in the plane equation:
-	 * <pre>
-	 *   A * x + B * y + C * z = D
-	 * </pre>
-	 *
-	 * @param   normal      Normal of plane in 3D space.
-	 *
-	 * @throws  NullPointerException if <code>normal</code> is <code>null</code>.
-	 */
-	public void setNormal( final Vector3D normal )
-	{
-		_normal = normal;
-	}
-
-	/**
-	 * Mark plane as one- or two-sided. If two-sided, both sides of the plane
-	 * are 'visible'; if one-sided, the plane is only visible from the side in
-	 * which the plane normal points.
-	 *
-	 * @param   twoSided    Plane is two-sided.
-	 */
-	public void setTwoSided( final boolean twoSided )
-	{
-		_twoSided = twoSided;
-	}
-
 	public String toString()
 	{
-		return BasicPlane3D.class.getName() + "[normal=" + _normal.toFriendlyString() + ",distance=" + _distance + ']';
+		return BasicPlane3D.class.getName() + "[normal=" + normal.toFriendlyString() + ",distance=" + distance + ']';
 	}
 }

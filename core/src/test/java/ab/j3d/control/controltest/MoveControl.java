@@ -20,6 +20,7 @@
  */
 package ab.j3d.control.controltest;
 
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -47,41 +48,34 @@ public class MoveControl
 	/**
 	 * The {@link Model} that holds all objects in the scene.
 	 */
-	private final Model _model;
+	private final Model model;
 
 	/**
 	 * The difference between the mouse click location and the selected tetra
 	 * hedron's location. Used when dragging, so that the hedron stays in the
 	 * same place in relation to the mouse.
 	 */
-	private PlaneMovementDragger _dragger;
+	private @Nullable PlaneMovementDragger dragger;
 
-	/**
-	 * Construct new {@link MoveControl}.
-	 *
-	 * @param   model   {@link Model} that holds all objects in the scene.
-	 */
-	public MoveControl( final Model model )
+	public MoveControl( Model model )
 	{
-		_model   = model;
-		_dragger = null;
+		this.model   = model;
+		dragger = null;
 	}
 
 	@Override
-	public void mousePressed( final ControlInputEvent event )
+	public void mousePressed( ControlInputEvent event )
 	{
-		final SceneElement selection = _model.getSelection();
-		if ( selection instanceof TetraHedron )
+		SceneElement selection = model.getSelection();
+		if ( selection instanceof TetraHedron selectedHedron )
 		{
-			final TetraHedron selectedHedron = (TetraHedron)selection;
-
-			final List<Face3DIntersection> intersections = event.getIntersections();
+			List<Face3DIntersection> intersections = event.getIntersections();
 			if ( !intersections.isEmpty() )
 			{
-				final Face3DIntersection intersection = intersections.get( 0 );
+				Face3DIntersection intersection = intersections.getFirst();
 				if ( selectedHedron == intersection.getObjectID() )
 				{
-					_dragger = new PlaneMovementDragger( Matrix3D.IDENTITY, FLOOR_PLANE, event.getScene2View(), event.getProjector(), intersection );
+					dragger = new PlaneMovementDragger( Matrix3D.IDENTITY, FLOOR_PLANE, event.getScene2View(), event.getProjector(), intersection );
 					startCapture( event );
 				}
 			}
@@ -89,18 +83,16 @@ public class MoveControl
 	}
 
 	@Override
-	public void mouseDragged( final ControlInputEvent event )
+	public void mouseDragged( ControlInputEvent event )
 	{
 		if ( isCaptured() )
 		{
-			final SceneElement selection = _model.getSelection();
-			if ( selection instanceof TetraHedron )
+			SceneElement selection = model.getSelection();
+			if ( selection instanceof TetraHedron selectedHedron )
 			{
-				final TetraHedron selectedHedron = (TetraHedron)selection;
-
-				final PlaneMovementDragger dragger = _dragger;
+				PlaneMovementDragger dragger = this.dragger;
 				dragger.dragTo( event.getX(), event.getY() );
-				final Vector3D newPosition = dragger.getModelEnd();
+				Vector3D newPosition = dragger.getModelEnd();
 
 				selectedHedron.setLocation( newPosition.x, newPosition.y );
 			}

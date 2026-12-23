@@ -64,128 +64,128 @@ public class BasicAppearances
 
 	static
 	{
-		final BasicAppearance black = new BasicAppearance();
+		var black = new BasicAppearance();
 		black.setAmbientColor( new Color4f( 0.01f, 0.01f, 0.01f ) );
 		black.setDiffuseColor( new Color4f( 0.01f, 0.01f, 0.01f ) );
 		black.setSpecularColor( new Color4f( 0.5f, 0.5f, 0.5f ) );
 		black.setShininess( 64 );
 		BLACK = black; // "black"
 
-		final BasicAppearance darkgray = new BasicAppearance();
+		var darkgray = new BasicAppearance();
 		darkgray.setAmbientColor( new Color4f( 0.25f, 0.25f, 0.25f ) );
 		darkgray.setDiffuseColor( new Color4f( 0.25f, 0.25f, 0.25f ) );
 		darkgray.setSpecularColor( new Color4f( 0.4f, 0.4f, 0.4f ) );
 		darkgray.setShininess( 64 );
 		DARKGRAY = darkgray; // "darkgray"
 
-		final BasicAppearance gray = new BasicAppearance();
+		var gray = new BasicAppearance();
 		gray.setAmbientColor( new Color4f( 0.5f, 0.5f, 0.5f ) );
 		gray.setDiffuseColor( new Color4f( 0.5f, 0.5f, 0.5f ) );
 		gray.setSpecularColor( new Color4f( 0.3f, 0.3f, 0.3f ) );
 		gray.setShininess( 64 );
 		GRAY = gray; // "gray"
 
-		final BasicAppearance lightgray = new BasicAppearance();
+		var lightgray = new BasicAppearance();
 		lightgray.setAmbientColor( new Color4f( 0.75f, 0.75f, 0.75f ) );
 		lightgray.setDiffuseColor( new Color4f( 0.75f, 0.75f, 0.75f ) );
 		lightgray.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		lightgray.setShininess( 32 );
 		LIGHTGRAY = lightgray; // "lightgray"
 
-		final BasicAppearance white = new BasicAppearance();
+		var white = new BasicAppearance();
 		white.setAmbientColor( new Color4f( 1.0f, 1.0f, 1.0f ) );
 		white.setDiffuseColor( new Color4f( 1.0f, 1.0f, 1.0f ) );
 		white.setSpecularColor( new Color4f( 1.0f, 1.0f, 1.0f ) );
 		white.setShininess( 8 );
 		WHITE = white; // "white"
 
-		final BasicAppearance red = new BasicAppearance();
+		var red = new BasicAppearance();
 		red.setAmbientColor( new Color4f( 1.0f, 0.0f, 0.0f ) );
 		red.setDiffuseColor( new Color4f( 1.0f, 0.0f, 0.0f ) );
 		red.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		red.setShininess( 32 );
 		RED = red; // "red"
 
-		final BasicAppearance orange = new BasicAppearance();
+		var orange = new BasicAppearance();
 		orange.setAmbientColor( new Color4f( 1.0f, 0.38f, 0.0f ) );
 		orange.setDiffuseColor( new Color4f( 1.0f, 0.38f, 0.0f ) );
 		orange.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		orange.setShininess( 32 );
 		ORANGE = orange; // "orange"
 
-		final BasicAppearance yellow = new BasicAppearance();
+		var yellow = new BasicAppearance();
 		yellow.setAmbientColor( new Color4f( 1.0f, 1.0f, 0.0f ) );
 		yellow.setDiffuseColor( new Color4f( 1.0f, 1.0f, 0.0f ) );
 		yellow.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		yellow.setShininess( 32 );
 		YELLOW = yellow; // "yellow"
 
-		final BasicAppearance green = new BasicAppearance();
+		var green = new BasicAppearance();
 		green.setAmbientColor( new Color4f( 0.0f, 1.0f, 0.0f ) );
 		green.setDiffuseColor( new Color4f( 0.0f, 1.0f, 0.0f ) );
 		green.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		green.setShininess( 32 );
 		GREEN = green; // "green"
 
-		final BasicAppearance cyan = new BasicAppearance();
+		var cyan = new BasicAppearance();
 		cyan.setAmbientColor( new Color4f( 0.0f, 1.0f, 1.0f ) );
 		cyan.setDiffuseColor( new Color4f( 0.0f, 1.0f, 1.0f ) );
 		cyan.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		cyan.setShininess( 32 );
 		CYAN = cyan; // "cyan"
 
-		final BasicAppearance blue = new BasicAppearance();
+		var blue = new BasicAppearance();
 		blue.setAmbientColor( new Color4f( 0.0f, 0.0f, 1.0f ) );
 		blue.setDiffuseColor( new Color4f( 0.0f, 0.0f, 1.0f ) );
 		blue.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		blue.setShininess( 32 );
 		BLUE = blue; // "blue"
 
-		final BasicAppearance magenta = new BasicAppearance();
+		var magenta = new BasicAppearance();
 		magenta.setAmbientColor( new Color4f( 1.0f, 0.0f, 1.0f ) );
 		magenta.setDiffuseColor( new Color4f( 1.0f, 0.0f, 1.0f ) );
 		magenta.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		magenta.setShininess( 32 );
 		MAGENTA = magenta; // "magenta"
 
-		final BasicAppearance darkBrown = new BasicAppearance();
+		var darkBrown = new BasicAppearance();
 		darkBrown.setAmbientColor( new Color4f( 0.24f, 0.16f, 0.05f ) );
 		darkBrown.setDiffuseColor( new Color4f( 0.24f, 0.16f, 0.05f ) );
 		darkBrown.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		darkBrown.setShininess( 32 );
 		DARK_BROWN = darkBrown; // "dark_brown"
 
-		final BasicAppearance brown = new BasicAppearance();
+		var brown = new BasicAppearance();
 		brown.setAmbientColor( new Color4f( 0.76f, 0.51f, 0.37f ) );
 		brown.setDiffuseColor( new Color4f( 0.76f, 0.51f, 0.37f ) );
 		brown.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		brown.setShininess( 32 );
 		BROWN = brown; // "brown"
 
-		final BasicAppearance beige = new BasicAppearance();
+		var beige = new BasicAppearance();
 		beige.setAmbientColor( new Color4f( 0.88f, 0.87f, 0.78f ) );
 		beige.setDiffuseColor( new Color4f( 0.88f, 0.87f, 0.78f ) );
 		beige.setSpecularColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		beige.setShininess( 32 );
 		BEIGE = beige; // "beige"
 
-		final BasicAppearance invisible = new BasicAppearance();
+		var invisible = new BasicAppearance();
 		invisible.setAmbientColor( new Color4f( 1.0f, 1.0f, 1.0f ) );
 		invisible.setDiffuseColor( new Color4f( 1.0f, 1.0f, 1.0f, 0.0f ) );
 		invisible.setSpecularColor( new Color4f( 0.0f, 0.0f, 0.0f ) );
 		invisible.setShininess( 64 );
 		INVISIBLE = invisible; // "invisible"
 
-		final BasicAppearance transparent = new BasicAppearance();
+		var transparent = new BasicAppearance();
 		transparent.setAmbientColor( new Color4f( 0.01f, 0.01f, 0.01f ) );
 		transparent.setDiffuseColor( new Color4f( 0.01f, 0.01f, 0.01f, 0.1f ) );
 		transparent.setSpecularColor( new Color4f( 0.5f, 0.5f, 0.5f ) );
 		transparent.setShininess( 64 );
 		TRANSPARENT = transparent; // "transparent"
 
-		final CubeMap reflectionMap = new CubeMap( "maps/reflect-sky-bw" );
+		var reflectionMap = new CubeMap( "maps/reflect-sky-bw" );
 
-		final BasicAppearance glass = new BasicAppearance();
+		var glass = new BasicAppearance();
 		glass.setAmbientColor( new Color4f( 0.05f, 0.1f, 0.07f ) );
 		glass.setDiffuseColor( new Color4f( 0.2f, 0.3f, 0.25f, 0.3f ) );
 		glass.setSpecularColor( new Color4f( 0.5f, 0.55f, 0.5f ) );
@@ -196,7 +196,7 @@ public class BasicAppearances
 		glass.setReflectionColor( new Color4f( 1.0f, 1.0f, 1.0f ) );
 		GLASS = glass; // "glass"
 
-		final BasicAppearance glassWhite = new BasicAppearance();
+		var glassWhite = new BasicAppearance();
 		glassWhite.setAmbientColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		glassWhite.setDiffuseColor( new Color4f( 1.0f, 1.0f, 1.0f, 0.7f ) );
 		glassWhite.setSpecularColor( new Color4f( 0.3f, 0.3f, 0.3f ) );
@@ -206,7 +206,7 @@ public class BasicAppearances
 		glassWhite.setReflectionMax( 0.8f );
 		GLASS_WHITE = glassWhite; // "glass_white"
 
-		final BasicAppearance glassGray = new BasicAppearance();
+		var glassGray = new BasicAppearance();
 		glassGray.setAmbientColor( new Color4f( 0.2f, 0.2f, 0.2f ) );
 		glassGray.setDiffuseColor( new Color4f( 0.5f, 0.5f, 0.5f, 0.7f ) );
 		glassGray.setSpecularColor( new Color4f( 0.3f, 0.3f, 0.3f ) );
@@ -216,7 +216,7 @@ public class BasicAppearances
 		glassGray.setReflectionMax( 0.8f );
 		GLASS_GRAY = glassGray; // "glass_gray"
 
-		final BasicAppearance metal = new BasicAppearance();
+		var metal = new BasicAppearance();
 		metal.setAmbientColor( new Color4f( 0.13f, 0.13f, 0.13f ) );
 		metal.setDiffuseColor( new Color4f( 0.45f, 0.45f, 0.45f ) );
 		metal.setSpecularColor( new Color4f( 0.45f, 0.45f, 0.45f ) );
@@ -229,7 +229,7 @@ public class BasicAppearances
 		metal.setProperty( "roughness", 0.6 );
 		METAL = metal; // "metal"
 
-		final BasicAppearance gold = new BasicAppearance();
+		var gold = new BasicAppearance();
 		gold.setAmbientColor( new Color4f( 0.25f, 0.2f, 0.07f ) );
 		gold.setDiffuseColor( new Color4f( 0.75f, 0.61f, 0.23f ) );
 		gold.setSpecularColor( new Color4f( 0.63f, 0.65f, 0.37f ) );
@@ -242,7 +242,7 @@ public class BasicAppearances
 		gold.setProperty( "roughness", 0.1 );
 		GOLD = gold; // "gold"
 
-		final BasicAppearance chrome = new BasicAppearance();
+		var chrome = new BasicAppearance();
 		chrome.setAmbientColor( new Color4f( 0.25f, 0.25f, 0.25f ) );
 		chrome.setDiffuseColor( new Color4f( 0.4f, 0.4f, 0.4f ) );
 		chrome.setSpecularColor( new Color4f( 0.77f, 0.77f, 0.77f ) );
@@ -255,7 +255,7 @@ public class BasicAppearances
 		chrome.setProperty( "roughness", 0.1 );
 		CHROME = chrome; // "chrome"
 
-		final BasicAppearance matteChrome = new BasicAppearance();
+		var matteChrome = new BasicAppearance();
 		matteChrome.setAmbientColor( new Color4f( 0.4f, 0.4f, 0.4f ) );
 		matteChrome.setDiffuseColor( new Color4f( 0.4f, 0.4f, 0.4f ) );
 		matteChrome.setSpecularColor( new Color4f( 0.6f, 0.6f, 0.6f ) );
@@ -268,7 +268,7 @@ public class BasicAppearances
 		matteChrome.setProperty( "roughness", 0.6 );
 		MATTE_CHROME = matteChrome; // "matteChrome"
 
-		final BasicAppearance silver = new BasicAppearance();
+		var silver = new BasicAppearance();
 		silver.setAmbientColor( new Color4f( 0.59f, 0.59f, 0.59f ) );
 		silver.setDiffuseColor( new Color4f( 0.59f, 0.59f, 0.59f ) );
 		silver.setSpecularColor( new Color4f( 0.41f, 0.41f, 0.41f ) );
@@ -281,7 +281,7 @@ public class BasicAppearances
 		silver.setProperty( "roughness", 0.3 );
 		SILVER = silver; // "silver"
 
-		final BasicAppearance nickel = new BasicAppearance();
+		var nickel = new BasicAppearance();
 		nickel.setAmbientColor( new Color4f( 0.25f, 0.25f, 0.25f ) );
 		nickel.setDiffuseColor( new Color4f( 0.4f, 0.4f, 0.4f ) );
 		nickel.setSpecularColor( new Color4f( 0.77f, 0.77f, 0.77f ) );
@@ -294,7 +294,7 @@ public class BasicAppearances
 		nickel.setProperty( "roughness", 0.1 );
 		NICKEL = nickel; // "nickel"
 
-		final BasicAppearance zinc = new BasicAppearance();
+		var zinc = new BasicAppearance();
 		zinc.setAmbientColor( new Color4f( 0.65f, 0.67f, 0.67f ) );
 		zinc.setDiffuseColor( new Color4f( 0.65f, 0.67f, 0.67f ) );
 		zinc.setSpecularColor( new Color4f( 0.45f, 0.47f, 0.47f ) );
@@ -307,7 +307,7 @@ public class BasicAppearances
 		zinc.setProperty( "roughness", 0.5 );
 		ZINC = zinc; // "zinc"
 
-		final BasicAppearance aluminium = new BasicAppearance();
+		var aluminium = new BasicAppearance();
 		aluminium.setAmbientColor( new Color4f( 0.71f, 0.71f, 0.71f ) );
 		aluminium.setDiffuseColor( new Color4f( 0.71f, 0.71f, 0.71f ) );
 		aluminium.setSpecularColor( new Color4f( 0.51f, 0.51f, 0.51f ) );
@@ -320,7 +320,7 @@ public class BasicAppearances
 		aluminium.setProperty( "roughness", 0.65 );
 		ALUMINIUM = aluminium; // "aluminium"
 
-		final BasicAppearance aluPlate = new BasicAppearance();
+		var aluPlate = new BasicAppearance();
 		aluPlate.setAmbientColor( new Color4f( 0.61f, 0.61f, 0.61f ) );
 		aluPlate.setDiffuseColor( new Color4f( 0.61f, 0.61f, 0.61f ) );
 		aluPlate.setSpecularColor( new Color4f( 0.31f, 0.31f, 0.31f ) );
@@ -333,7 +333,7 @@ public class BasicAppearances
 		aluPlate.setProperty( "roughness", 0.5 );
 		ALU_PLATE = aluPlate; // "alu-plate"
 
-		final BasicAppearance steel = new BasicAppearance();
+		var steel = new BasicAppearance();
 		steel.setAmbientColor( new Color4f( 0.45f, 0.45f, 0.45f ) );
 		steel.setDiffuseColor( new Color4f( 0.45f, 0.45f, 0.45f ) );
 		steel.setSpecularColor( new Color4f( 0.45f, 0.45f, 0.45f ) );
@@ -346,7 +346,7 @@ public class BasicAppearances
 		steel.setProperty( "roughness", 0.6 );
 		STEEL = steel; // "steel"
 
-		final BasicAppearance bronze = new BasicAppearance();
+		var bronze = new BasicAppearance();
 		bronze.setAmbientColor( new Color4f( 0.42f, 0.27f, 0.11f ) );
 		bronze.setDiffuseColor( new Color4f( 0.53f, 0.37f, 0.15f ) );
 		bronze.setSpecularColor( new Color4f( 0.83f, 0.79f, 0.72f ) );
@@ -359,7 +359,7 @@ public class BasicAppearances
 		bronze.setProperty( "roughness", 0.6 );
 		BRONZE = bronze; // "bronze"
 
-		final BasicAppearance messing = new BasicAppearance();
+		var messing = new BasicAppearance();
 		messing.setAmbientColor( new Color4f( 0.78f, 0.57f, 0.11f ) );
 		messing.setDiffuseColor( new Color4f( 0.78f, 0.57f, 0.11f ) );
 		messing.setSpecularColor( new Color4f( 0.99f, 0.94f, 0.81f ) );
@@ -372,7 +372,7 @@ public class BasicAppearances
 		messing.setProperty( "roughness", 0.5 );
 		MESSING = messing; // "messing"
 
-		final BasicAppearance titanium = new BasicAppearance();
+		var titanium = new BasicAppearance();
 		titanium.setAmbientColor( new Color4f( 0.18f, 0.17f, 0.16f ) );
 		titanium.setDiffuseColor( new Color4f( 0.44f, 0.43f, 0.39f ) );
 		titanium.setSpecularColor( new Color4f( 0.88f, 0.87f, 0.78f ) );
@@ -385,7 +385,7 @@ public class BasicAppearances
 		titanium.setProperty( "roughness", 0.5 );
 		TITANIUM = titanium; // "titanium"
 
-		final BasicAppearance zamac = new BasicAppearance();
+		var zamac = new BasicAppearance();
 		zamac.setAmbientColor( new Color4f( 0.09f, 0.05f, 0.09f ) );
 		zamac.setDiffuseColor( new Color4f( 0.4f, 0.44f, 0.51f ) );
 		zamac.setSpecularColor( new Color4f( 0.3f, 0.3f, 0.49f ) );

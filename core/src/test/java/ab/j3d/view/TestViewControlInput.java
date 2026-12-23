@@ -18,8 +18,15 @@
  */
 package ab.j3d.view;
 
+import lombok.*;
+import org.jspecify.annotations.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.*;
 import java.util.*;
+import java.util.stream.*;
 import javax.swing.*;
 
 import ab.j3d.*;
@@ -28,7 +35,6 @@ import ab.j3d.awt.view.java2d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link ViewControlInput} class.
@@ -36,9 +42,12 @@ import junit.framework.*;
  * @author G.B.M. Rupert
  * @author Mart Slot
  */
-public class TestViewControlInput
-extends TestCase
+class TestViewControlInput
 {
+	private record RayCase( BasicRay3D ray, int expectedCount, @Nullable List<String> expectedIds )
+	{
+	}
+
 	/**
 	 * Name of this class.
 	 */
@@ -51,27 +60,27 @@ extends TestCase
 	 *
 	 * @return The plane object
 	 */
-	private static Object3D createPlane( final double size )
+	private static Object3D createPlane( double size )
 	{
-		final double halfSize = size / 2.0;
-		final Vector3D lf = new Vector3D( -halfSize, -halfSize, 0.0 );
-		final Vector3D rf = new Vector3D( halfSize, -halfSize, 0.0 );
-		final Vector3D rb = new Vector3D( halfSize, halfSize, 0.0 );
-		final Vector3D lb = new Vector3D( -halfSize, halfSize, 0.0 );
+		double halfSize = size / 2.0;
+		var lf = new Vector3D( -halfSize, -halfSize, 0.0 );
+		var rf = new Vector3D( halfSize, -halfSize, 0.0 );
+		var rb = new Vector3D( halfSize, halfSize, 0.0 );
+		var lb = new Vector3D( -halfSize, halfSize, 0.0 );
 
-		final BasicAppearance red = new BasicAppearance();
+		var red = new BasicAppearance();
 		red.setAmbientColor( Color4.RED );
 		red.setDiffuseColor( Color4.RED );
 		red.setSpecularColor( Color4.WHITE );
 		red.setShininess( 16 );
 
-		final BasicAppearance green = new BasicAppearance();
+		var green = new BasicAppearance();
 		green.setAmbientColor( Color4.GREEN );
 		green.setDiffuseColor( Color4.GREEN );
 		green.setSpecularColor( Color4.WHITE );
 		green.setShininess( 16 );
 
-		final Object3DBuilder builder = new Object3DBuilder();
+		var builder = new Object3DBuilder();
 		/* top    */
 		builder.addFace( new Vector3D[] { lf, lb, rb, rf }, red, false, false ); // Z =  size
 		/* bottom */
@@ -81,34 +90,31 @@ extends TestCase
 
 	/**
 	 * Test the {@link ViewControlInput#getIntersections} method.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	public void testGetIntersections()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "rayCases" )
+	void testGetIntersections( RayCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetIntersections()" );
-
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
-		final Object3D plane3 = createPlane( 100.0 );
-		final Object3D plane4 = createPlane( 100.0 );
-		final Object3D plane5 = createPlane( 100.0 );
-		final Object3D plane6 = createPlane( 100.0 );
-		final Object3D plane7 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
+		Object3D plane3 = createPlane( 100.0 );
+		Object3D plane4 = createPlane( 100.0 );
+		Object3D plane5 = createPlane( 100.0 );
+		Object3D plane6 = createPlane( 100.0 );
+		Object3D plane7 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 10.0, -1.0, 0.0 );
-		final Matrix3D transform3 = Matrix3D.getTransform( 90.0, 0.0, 0.0, -10.0, -20.0, 0.0 );
-		final Matrix3D transform4 = Matrix3D.getTransform( 45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
-		final Matrix3D transform5 = Matrix3D.getTransform( -45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
-		final Matrix3D transform6 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 150.0, 0.0, 0.0 );
-		final Matrix3D transform7 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 10.0, -1.0, 0.0 );
+		Matrix3D transform3 = Matrix3D.getTransform( 90.0, 0.0, 0.0, -10.0, -20.0, 0.0 );
+		Matrix3D transform4 = Matrix3D.getTransform( 45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
+		Matrix3D transform5 = Matrix3D.getTransform( -45.0, 90.0, 0.0, -150.0, 0.0, 0.0 );
+		Matrix3D transform6 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 150.0, 0.0, 0.0 );
+		Matrix3D transform7 = Matrix3D.getTransform( 0.0, 90.0, 0.0, 150.0, 0.0, 0.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 		scene.addContentNode( "Plane 3", transform3, plane3 );
@@ -117,56 +123,31 @@ extends TestCase
 		scene.addContentNode( "Plane 6", transform6, plane6 );
 		scene.addContentNode( "Plane 7", transform7, plane7 );
 
-		/*
-		 * Perform tests.
-		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
-		List<Face3DIntersection> selection;
+		List<Face3DIntersection> selection = input.getIntersections( testCase.ray() );
+		assertEquals( testCase.expectedCount(), selection.size(), "Incorrect number of intersected faces;" );
 
-		selection = input.getIntersections( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 3", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 1 ).getObjectID() );
+		List<String> expectedIds = testCase.expectedIds();
+		if ( expectedIds != null )
+		{
+			assertEquals( expectedIds, selection.stream().map( Face3DIntersection::getObjectID ).toList(), "The planes are not listed from front to back" );
+		}
+	}
 
-		selection = input.getIntersections( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 2", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 1 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 3, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 3", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 2", selection.get( 1 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 2 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 4", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 5", selection.get( 1 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 4", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 5", selection.get( 1 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-
-		selection = input.getIntersections( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 6", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 7", selection.get( 1 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( "The number of intersected faces is not 2, but " + selection.size(), 1, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 7", selection.get( 0 ).getObjectID() );
-
-		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 0, selection.size() );
-
-		selection = input.getIntersections( new BasicRay3D( -60.1, 0.0, -500.0, 0.0, 0.0, 1.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 0, selection.size() );
+	private static Stream<RayCase> rayCases()
+	{
+		return Stream.of(
+		new RayCase( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 3", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 2", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 3, List.of( "Plane 3", "Plane 2", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 4", "Plane 5" ) ),
+		new RayCase( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 4", "Plane 5" ) ),
+		new RayCase( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, null ),
+		new RayCase( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ), 2, List.of( "Plane 6", "Plane 7" ) ),
+		new RayCase( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ), 1, List.of( "Plane 7" ) ),
+		new RayCase( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ), 0, List.of() ),
+		new RayCase( new BasicRay3D( -60.1, 0.0, -500.0, 0.0, 0.0, 1.0, true ), 0, List.of() ) );
 	}
 
 	/**
@@ -174,7 +155,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testMousePressed()
+	@Test
+	void testMousePressed()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testMousePressed()" );
@@ -182,41 +164,41 @@ extends TestCase
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 
 		/*
 		 * Perform tests.
 		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
 		int modifiers = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.SHIFT_DOWN_MASK;
-		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
+		var e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mousePressed( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
-		assertSame( "Should get event back", e, event.getInputEvent() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
 
-		final int lastNumber = event.getSequenceNumber();
+		int lastNumber = event.getSequenceNumber();
 
 		modifiers = MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.CTRL_DOWN_MASK;
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 50, 50, 1, false, MouseEvent.BUTTON2 );
 		input.mousePressed( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
 
-		assertEquals( "The event number has changed", lastNumber, event.getSequenceNumber() );
+		assertEquals( lastNumber, event.getSequenceNumber(), "The event number has changed" );
 	}
 
 	/**
@@ -224,7 +206,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testMouseReleased()
+	@Test
+	void testMouseReleased()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testMouseReleased()" );
@@ -232,40 +215,40 @@ extends TestCase
 		/*
 		 * Create test scene.
 		 */
-		final Object3D plane1 = createPlane( 100.0 );
-		final Object3D plane2 = createPlane( 100.0 );
+		Object3D plane1 = createPlane( 100.0 );
+		Object3D plane2 = createPlane( 100.0 );
 
-		final Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
-		final Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
+		Matrix3D transform1 = Matrix3D.getTransform( 90.0, 0.0, 0.0, 0.0, 0.0, 0.0 );
+		Matrix3D transform2 = Matrix3D.getTransform( 0.0, 0.0, 0.0, 0.0, 0.0, -75.0 );
 
-		final Scene scene = new Scene( Scene.MM );
+		var scene = new Scene( Scene.MM );
 		scene.addContentNode( "Plane 1", transform1, plane1 );
 		scene.addContentNode( "Plane 2", transform2, plane2 );
 
 		/*
 		 * Perform tests.
 		 */
-		final ViewControlTestInput input = new ViewControlTestInput( new Java2dView( scene, null ) );
+		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
 		int modifiers = MouseEvent.SHIFT_DOWN_MASK;
-		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
+		var e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mouseReleased( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
-		final int lastNumber = event.getSequenceNumber();
+		assertSame( e, event.getInputEvent(), "Should get event back" );
+		int lastNumber = event.getSequenceNumber();
 
 		modifiers = MouseEvent.CTRL_DOWN_MASK;
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON3 );
 		input.mouseReleased( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
-		assertEquals( "The event number has not increased", lastNumber + 1, event.getSequenceNumber() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
+		assertEquals( lastNumber + 1, event.getSequenceNumber(), "The event number has not increased" );
 	}
 
 	/**
@@ -277,25 +260,26 @@ extends TestCase
 		/**
 		 * Last event that was handled.
 		 */
-		private EventObject _lastEvent;
+		@Getter
+		private @Nullable EventObject lastEvent;
 
 		/**
 		 * Create view control input used in tests.
 		 *
 		 * @param view {@link View3D} whose input events to monitor.
 		 */
-		public ViewControlTestInput( final View3D view )
+		public ViewControlTestInput( View3D view )
 		{
 			super( view );
 
-			_lastEvent = null;
+			lastEvent = null;
 
 			addControlInputListener( new ControlInputListener()
 			{
 				@Override
-				public void inputReceived( final ControlInputEvent event )
+				public void inputReceived( ControlInputEvent event )
 				{
-					_lastEvent = event;
+					lastEvent = event;
 				}
 			} );
 		}
@@ -320,16 +304,6 @@ extends TestCase
 			return new Matrix3D( 1.0, 0.0, 0.0, 0.0,
 			                     0.0, 0.0, -1.0, -500.0,
 			                     0.0, 1.0, 0.0, 0.0 );
-		}
-
-		/**
-		 * Get last event that was handled.
-		 *
-		 * @return Last event that was handled.
-		 */
-		public EventObject getLastEvent()
-		{
-			return _lastEvent;
 		}
 	}
 }

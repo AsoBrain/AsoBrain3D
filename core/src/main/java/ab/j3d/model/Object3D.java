@@ -18,12 +18,13 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * This class defined a 3D object node in a 3D tree. The 3D object consists of
@@ -38,30 +39,32 @@ extends Node3D
 	/**
 	 * List of face groups in this object.
 	 */
-	private final List<FaceGroup> _faceGroups;
+	private final List<FaceGroup> faceGroups;
 
 	/**
 	 * Coordinates of vertex coordinates in object. Vertex coordinates are stored
 	 * in an array of doubles with a triplet for each vertex.
 	 */
-	private final HashList<Vector3D> _vertices;
+	private final HashList<Vector3D> vertices;
 
 	/**
 	 * Helper for collision tests.
 	 */
-	private CollisionNode _collisionNode = null;
+	private @Nullable CollisionNode collisionNode = null;
 
 	/**
 	 * Bounding box of object in the local coordinate system.
 	 *
 	 * @see #getOrientedBoundingBox()
 	 */
-	private Bounds3D _orientedBoundingBox;
+	private @Nullable Bounds3D orientedBoundingBox;
 
 	/**
 	 * Low-detail representation of the object.
 	 */
-	private Node3D _lowDetail = null;
+	@Getter
+	@Setter
+	private @Nullable Node3D lowDetail = null;
 
 	/**
 	 * Threshold value for using the low-detail representation of the object,
@@ -69,7 +72,9 @@ extends Node3D
 	 * the approximated area occupied by the object is smaller, the low-detail
 	 * representation will be rendered instead.
 	 */
-	private double _lowDetailThreshold = 0.0;
+	@Getter
+	@Setter
+	private double lowDetailThreshold = 0.0;
 
 	/**
 	 * Construct base object. Additional properties need to be set to make the
@@ -77,9 +82,9 @@ extends Node3D
 	 */
 	public Object3D()
 	{
-		_faceGroups = new ArrayList<FaceGroup>();
-		_vertices = new HashList<Vector3D>();
-		_orientedBoundingBox = null;
+		faceGroups = new ArrayList<>();
+		vertices = new HashList<>();
+		orientedBoundingBox = null;
 	}
 
 	/**
@@ -88,7 +93,7 @@ extends Node3D
 	 *
 	 * @param vertices Object vertices.
 	 */
-	public Object3D( @NotNull final Collection<Vector3D> vertices )
+	public Object3D( Collection<Vector3D> vertices )
 	{
 		this();
 		setVertexCoordinates( vertices );
@@ -99,7 +104,6 @@ extends Node3D
 	 *
 	 * @return 3D object builder.
 	 */
-	@NotNull
 	public Object3DBuilder getBuilder()
 	{
 		return new Object3DBuilder( this, false );
@@ -114,12 +118,12 @@ extends Node3D
 	 * @param separateMaterials  {@code true} to treat faces with different
 	 *                           materials as not adjacent.
 	 */
-	public void smooth( final double maximumSmoothAngle, final double maximumEdgeAngle, final boolean separateMaterials )
+	public void smooth( double maximumSmoothAngle, double maximumEdgeAngle, boolean separateMaterials )
 	{
-		final int vertexCount = getVertexCount();
+		int vertexCount = getVertexCount();
 		if ( separateMaterials )
 		{
-			for ( final FaceGroup faceGroup : getFaceGroups() )
+			for ( FaceGroup faceGroup : getFaceGroups() )
 			{
 				smooth( Collections.singletonList( faceGroup ), maximumSmoothAngle, maximumEdgeAngle, vertexCount );
 			}
@@ -140,28 +144,28 @@ extends Node3D
 	 * @param vertexCount        Number of vertex coordinates stored in the object
 	 *                           containing the faces.
 	 */
-	private static void smooth( @NotNull final Iterable<FaceGroup> faceGroups, final double maximumSmoothAngle, final double maximumEdgeAngle, final int vertexCount )
+	private static void smooth( Iterable<FaceGroup> faceGroups, double maximumSmoothAngle, double maximumEdgeAngle, int vertexCount )
 	{
-		final boolean smoothFaces = maximumSmoothAngle > 0.0;
-		final boolean smoothEdges = maximumEdgeAngle > 0.0;
+		boolean smoothFaces = maximumSmoothAngle > 0.0;
+		boolean smoothEdges = maximumEdgeAngle > 0.0;
 
 		if ( smoothEdges || smoothFaces )
 		{
 			/*
 			 * Map faces by vertex coordinate.
 			 */
-			final List<List<Face3D>> facesByVertexCoordinate = new ArrayList<List<Face3D>>( Collections.nCopies( vertexCount, Collections.<Face3D>emptyList() ) );
-			for ( final FaceGroup faceGroup : faceGroups )
+			List<List<Face3D>> facesByVertexCoordinate = new ArrayList<>( Collections.nCopies( vertexCount, Collections.<Face3D>emptyList() ) );
+			for ( FaceGroup faceGroup : faceGroups )
 			{
 				faceGroup.setSmooth( smoothFaces );
-				for ( final Face3D face : faceGroup.getFaces() )
+				for ( Face3D face : faceGroup.getFaces() )
 				{
-					for ( final Vertex3D vertex : face.getVertices() )
+					for ( Vertex3D vertex : face.getVertices() )
 					{
 						List<Face3D> faceList = facesByVertexCoordinate.get( vertex.vertexCoordinateIndex );
 						if ( faceList.isEmpty() )
 						{
-							faceList = new ArrayList<Face3D>();
+							faceList = new ArrayList<>();
 							facesByVertexCoordinate.set( vertex.vertexCoordinateIndex, faceList );
 						}
 						faceList.add( face );
@@ -188,33 +192,33 @@ extends Node3D
 	 * @param facesByVertexCoordinate Faces per object vertex coordinate.
 	 * @param maximumEdgeAngle        Maximum angle for which edges are removed.
 	 */
-	private static void smoothEdges( @NotNull final Iterable<FaceGroup> faceGroups, final List<List<Face3D>> facesByVertexCoordinate, final double maximumEdgeAngle )
+	private static void smoothEdges( Iterable<FaceGroup> faceGroups, List<List<Face3D>> facesByVertexCoordinate, double maximumEdgeAngle )
 	{
-		final double minCosEdges = Math.cos( Math.toRadians( maximumEdgeAngle ) );
-		final List<int[]> outlines = new LinkedList<int[]>();
+		double minCosEdges = Math.cos( Math.toRadians( maximumEdgeAngle ) );
+		List<int[]> outlines = new LinkedList<>();
 
-		for ( final FaceGroup faceGroup : faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
 				boolean outlinesModified = false;
 				outlines.clear();
 
-				for ( final int[] outline : face.getOutlines() )
+				for ( int[] outline : face.getOutlines() )
 				{
 					int outlineStart = 0;
-					final List<Vertex3D> faceVertices = face.getVertices();
+					List<Vertex3D> faceVertices = face.getVertices();
 					List<Face3D> startFaces = facesByVertexCoordinate.get( faceVertices.get( outline[ 0 ] ).vertexCoordinateIndex );
 
 					for ( int i = 1; i < outline.length; i++ )
 					{
-						final List<Face3D> endFaces = facesByVertexCoordinate.get( faceVertices.get( outline[ i ] ).vertexCoordinateIndex );
+						List<Face3D> endFaces = facesByVertexCoordinate.get( faceVertices.get( outline[ i ] ).vertexCoordinateIndex );
 
 						/*
 						 * Find face on the opposite side of this edge.
 						 */
 						Face3D symmetric = null;
-						for ( final Face3D candidate : startFaces )
+						for ( Face3D candidate : startFaces )
 						{
 							if ( ( candidate != face ) && endFaces.contains( candidate ) )
 							{
@@ -229,12 +233,12 @@ extends Node3D
 						 */
 						if ( symmetric != null )
 						{
-							final double cos = Vector3D.dot( face.getNormal(), symmetric.getNormal() );
+							double cos = Vector3D.dot( face.getNormal(), symmetric.getNormal() );
 							if ( cos >= minCosEdges )
 							{
 								if ( i - outlineStart > 1 )
 								{
-									final int[] fragment = new int[ i - outlineStart ];
+									int[] fragment = new int[ i - outlineStart ];
 									System.arraycopy( outline, outlineStart, fragment, 0, i - outlineStart );
 									outlines.add( fragment );
 								}
@@ -255,7 +259,7 @@ extends Node3D
 						outlinesModified = true;
 						if ( outline.length - outlineStart > 1 )
 						{
-							final int[] fragment = new int[ outline.length - outlineStart ];
+							int[] fragment = new int[ outline.length - outlineStart ];
 							System.arraycopy( outline, outlineStart, fragment, 0, outline.length - outlineStart );
 							outlines.add( fragment );
 						}
@@ -264,19 +268,12 @@ extends Node3D
 
 				if ( outlinesModified )
 				{
-					final Tessellation tessellation = face.getTessellation();
+					Tessellation tessellation = face.getTessellation();
 					switch ( outlines.size() )
 					{
-						case 0:
-							face.setTessellation( new Tessellation( Collections.<int[]>emptyList(), tessellation.getPrimitives() ) );
-							break;
-
-						case 1:
-							face.setTessellation( new Tessellation( Collections.singletonList( outlines.get( 0 ) ), tessellation.getPrimitives() ) );
-							break;
-
-						default:
-							face.setTessellation( new Tessellation( new ArrayList<int[]>( outlines ), tessellation.getPrimitives() ) );
+						case 0 -> face.setTessellation( new Tessellation( Collections.<int[]>emptyList(), tessellation.getPrimitives() ) );
+						case 1 -> face.setTessellation( new Tessellation( Collections.singletonList( outlines.getFirst() ), tessellation.getPrimitives() ) );
+						default -> face.setTessellation( new Tessellation( new ArrayList<int[]>( outlines ), tessellation.getPrimitives() ) );
 					}
 				}
 			}
@@ -290,23 +287,23 @@ extends Node3D
 	 * @param facesByVertexCoordinate Faces per object vertex coordinate.
 	 * @param maximumSmoothAngle      Maximum smoothing angle, in degrees.
 	 */
-	private static void smoothFaces( final List<List<Face3D>> facesByVertexCoordinate, final double maximumSmoothAngle )
+	private static void smoothFaces( List<List<Face3D>> facesByVertexCoordinate, double maximumSmoothAngle )
 	{
-		final List<Face3D> visited = new ArrayList<Face3D>();
-		final double minCosSmooth = Math.cos( Math.toRadians( maximumSmoothAngle ) );
+		List<Face3D> visited = new ArrayList<>();
+		double minCosSmooth = Math.cos( Math.toRadians( maximumSmoothAngle ) );
 		for ( int i = 0; i < facesByVertexCoordinate.size(); i++ )
 		{
-			final List<Face3D> faceList = facesByVertexCoordinate.get( i );
-			for ( final Face3D face1 : faceList )
+			List<Face3D> faceList = facesByVertexCoordinate.get( i );
+			for ( Face3D face1 : faceList )
 			{
 				if ( !visited.contains( face1 ) )
 				{
 					/*
 					 * Find other faces in the same smoothing group.
 					 */
-					final int groupStart = visited.size();
+					int groupStart = visited.size();
 					visited.add( face1 );
-					for ( final Face3D face2 : faceList )
+					for ( Face3D face2 : faceList )
 					{
 						/*
 						 * If requested, place different materials in
@@ -314,14 +311,14 @@ extends Node3D
 						 */
 						if ( !visited.contains( face2 ) )
 						{
-							final double cos = Vector3D.dot( face1.getNormal(), face2.getNormal() );
+							double cos = Vector3D.dot( face1.getNormal(), face2.getNormal() );
 							if ( cos >= minCosSmooth )
 							{
 								visited.add( face2 );
 							}
 						}
 					}
-					final int groupEnd = visited.size();
+					int groupEnd = visited.size();
 
 					/*
 					 * Calculate smooth normal.
@@ -331,21 +328,21 @@ extends Node3D
 					double normalZ = 0.0;
 					for ( int j = groupStart; j < groupEnd; j++ )
 					{
-						final Face3D face = visited.get( j );
-						final Vector3D cross = face.getCross();
+						Face3D face = visited.get( j );
+						Vector3D cross = face.getCross();
 						normalX += cross.x;
 						normalY += cross.y;
 						normalZ += cross.z;
 					}
-					final Vector3D normal = Vector3D.normalize( normalX, normalY, normalZ );
+					Vector3D normal = Vector3D.normalize( normalX, normalY, normalZ );
 
 					/*
 					 * Set vertex normals.
 					 */
 					for ( int j = groupStart; j < groupEnd; j++ )
 					{
-						final Face3D face = visited.get( j );
-						for ( final Vertex3D vertex : face.getVertices() )
+						Face3D face = visited.get( j );
+						for ( Vertex3D vertex : face.getVertices() )
 						{
 							if ( vertex.vertexCoordinateIndex == i )
 							{
@@ -364,10 +361,9 @@ extends Node3D
 	 *
 	 * @return Face groups in this object.
 	 */
-	@NotNull
 	public List<FaceGroup> getFaceGroups()
 	{
-		return Collections.unmodifiableList( _faceGroups );
+		return Collections.unmodifiableList( faceGroups );
 	}
 
 	/**
@@ -375,9 +371,9 @@ extends Node3D
 	 *
 	 * @param faceGroup Face group to add.
 	 */
-	public void addFaceGroup( @NotNull final FaceGroup faceGroup )
+	public void addFaceGroup( FaceGroup faceGroup )
 	{
-		_faceGroups.add( faceGroup );
+		faceGroups.add( faceGroup );
 	}
 
 	/**
@@ -385,9 +381,9 @@ extends Node3D
 	 *
 	 * @param faceGroup Face group to remove.
 	 */
-	public void removeFaceGroup( @NotNull final FaceGroup faceGroup )
+	public void removeFaceGroup( FaceGroup faceGroup )
 	{
-		_faceGroups.remove( faceGroup );
+		faceGroups.remove( faceGroup );
 	}
 
 	/**
@@ -395,10 +391,10 @@ extends Node3D
 	 *
 	 * @param faceGroups Face groups to be set.
 	 */
-	public void setFaceGroups( @NotNull final Collection<FaceGroup> faceGroups )
+	public void setFaceGroups( Collection<FaceGroup> faceGroups )
 	{
-		_faceGroups.clear();
-		_faceGroups.addAll( faceGroups );
+		this.faceGroups.clear();
+		this.faceGroups.addAll( faceGroups );
 	}
 
 	/**
@@ -410,34 +406,34 @@ extends Node3D
 	 *
 	 * @return {@code true} if the two graphs collide; {@code false} otherwise.
 	 */
-	public static boolean testCollision( @Nullable final Node3D subTree1, @Nullable final Node3D subTree2 )
+	public static boolean testCollision( @Nullable Node3D subTree1, @Nullable Node3D subTree2 )
 	{
 		boolean result = false;
 
 		if ( ( subTree1 != null ) && ( subTree2 != null ) )
 		{
-			final Node3DCollector collector1 = new Node3DCollector( Object3D.class );
+			var collector1 = new Node3DCollector( Object3D.class );
 			Node3DTreeWalker.walk( collector1, subTree1 );
-			final List<Node3DPath> objects1 = collector1.getCollectedNodes();
+			List<Node3DPath> objects1 = collector1.getCollectedNodes();
 
 			if ( !objects1.isEmpty() )
 			{
-				final Node3DCollector collector2 = new Node3DCollector( Object3D.class );
+				var collector2 = new Node3DCollector( Object3D.class );
 				Node3DTreeWalker.walk( collector2, subTree2 );
-				final List<Node3DPath> objects2 = collector2.getCollectedNodes();
+				List<Node3DPath> objects2 = collector2.getCollectedNodes();
 
 				if ( !objects2.isEmpty() )
 				{
-					for ( final Node3DPath path1 : objects1 )
+					for ( Node3DPath path1 : objects1 )
 					{
-						final Object3D object1 = (Object3D)path1.getNode();
-						final Matrix3D object1ToWcs = path1.getTransform();
+						Object3D object1 = (Object3D)path1.getNode();
+						Matrix3D object1ToWcs = path1.getTransform();
 
-						for ( final Node3DPath path2 : objects2 )
+						for ( Node3DPath path2 : objects2 )
 						{
-							final Object3D object2 = (Object3D)path2.getNode();
-							final Matrix3D object2ToWcs = path2.getTransform();
-							final Matrix3D object2to1 = object2ToWcs.multiplyInverse( object1ToWcs );
+							Object3D object2 = (Object3D)path2.getNode();
+							Matrix3D object2ToWcs = path2.getTransform();
+							Matrix3D object2to1 = object2ToWcs.multiplyInverse( object1ToWcs );
 
 							if ( object1.collidesWith( object2to1, object2 ) )
 							{
@@ -466,27 +462,20 @@ extends Node3D
 	 *
 	 * @return {@code true} if the objects collide; {@code false} otherwise.
 	 */
-	public boolean collidesWith( @NotNull final Matrix3D fromOtherToThis, @NotNull final Object3D other )
+	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
-		final boolean result;
-
-		final Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
-		final Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
+		Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
+		Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
 
 		if ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) )
 		{
-			final CollisionNode thisCollisionNode = getCollisionNode();
-			final CollisionNode otherCollisionNode = other.getCollisionNode();
+			CollisionNode thisCollisionNode = getCollisionNode();
+			CollisionNode otherCollisionNode = other.getCollisionNode();
 
-			result = ( thisCollisionNode != null ) && ( otherCollisionNode != null ) &&
+			return ( thisCollisionNode != null ) && ( otherCollisionNode != null ) &&
 			         thisCollisionNode.collidesWith( otherCollisionNode, fromOtherToThis );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	/**
@@ -494,51 +483,50 @@ extends Node3D
 	 *
 	 * @return Helper for collision tests.
 	 */
-	@Nullable
-	private CollisionNode getCollisionNode()
+	private @Nullable CollisionNode getCollisionNode()
 	{
-		CollisionNode result = _collisionNode;
+		CollisionNode result = collisionNode;
 		if ( result == null )
 		{
-			final List<Vector3D> vertexCoordinates = _vertices;
+			List<Vector3D> vertexCoordinates = vertices;
 
 			int nrTriangles = 0;
 
-			for ( final FaceGroup faceGroup : getFaceGroups() )
+			for ( FaceGroup faceGroup : getFaceGroups() )
 			{
-				for ( final Face3D face : faceGroup.getFaces() )
+				for ( Face3D face : faceGroup.getFaces() )
 				{
-					final Tessellation tessellation = face.getTessellation();
-					for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+					Tessellation tessellation = face.getTessellation();
+					for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 					{
-						final int[] triangles = primitive.getTriangles();
+						int[] triangles = primitive.getTriangles();
 						nrTriangles += triangles.length / 3;
 					}
 				}
 			}
 
-			final List<Triangle3D> triangles = new ArrayList<Triangle3D>( nrTriangles );
-			final Bounds3DBuilder boundsBuilder = new Bounds3DBuilder();
+			List<Triangle3D> triangles = new ArrayList<>( nrTriangles );
+			var boundsBuilder = new Bounds3DBuilder();
 
-			for ( final FaceGroup faceGroup : getFaceGroups() )
+			for ( FaceGroup faceGroup : getFaceGroups() )
 			{
-				for ( final Face3D face : faceGroup.getFaces() )
+				for ( Face3D face : faceGroup.getFaces() )
 				{
-					final Tessellation tessellation = face.getTessellation();
-					for ( final TessellationPrimitive primitive : tessellation.getPrimitives() )
+					Tessellation tessellation = face.getTessellation();
+					for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 					{
-						final List<Vertex3D> faceVertices = face.getVertices();
-						for ( final Vertex3D vertex : faceVertices )
+						List<Vertex3D> faceVertices = face.getVertices();
+						for ( Vertex3D vertex : faceVertices )
 						{
 							boundsBuilder.addPoint( vertexCoordinates.get( vertex.vertexCoordinateIndex ) );
 						}
 
-						final int[] primitiveTriangles = primitive.getTriangles();
+						int[] primitiveTriangles = primitive.getTriangles();
 						for ( int i = 0; i < primitiveTriangles.length; i += 3 )
 						{
-							final Vertex3D v1 = faceVertices.get( primitiveTriangles[ i ] );
-							final Vertex3D v2 = faceVertices.get( primitiveTriangles[ i + 1 ] );
-							final Vertex3D v3 = faceVertices.get( primitiveTriangles[ i + 2 ] );
+							Vertex3D v1 = faceVertices.get( primitiveTriangles[ i ] );
+							Vertex3D v2 = faceVertices.get( primitiveTriangles[ i + 1 ] );
+							Vertex3D v3 = faceVertices.get( primitiveTriangles[ i + 2 ] );
 
 							triangles.add( new BasicTriangle3D( v1.point, v2.point, v3.point, true ) );
 						}
@@ -549,7 +537,7 @@ extends Node3D
 			// TODO Maybe cache 'null' result here as well
 			result = triangles.isEmpty() ? null : new CollisionNode( triangles, 0, triangles.size() );
 
-			_collisionNode = result;
+			collisionNode = result;
 		}
 		return result;
 	}
@@ -560,14 +548,13 @@ extends Node3D
 	 * @return Bounding box in the object coordinate system (OCS); {@code null} if
 	 *         object is empty.
 	 */
-	@Nullable
-	public Bounds3D getOrientedBoundingBox()
+	public @Nullable Bounds3D getOrientedBoundingBox()
 	{
-		Bounds3D result = _orientedBoundingBox;
+		Bounds3D result = orientedBoundingBox;
 		if ( result == null )
 		{
 			result = calculateOrientedBoundingBox();
-			_orientedBoundingBox = result;
+			orientedBoundingBox = result;
 		}
 
 		return result;
@@ -579,25 +566,22 @@ extends Node3D
 	 * @return Bounding box in the object coordinate system (OCS); {@code null} if
 	 *         object is empty.
 	 */
-	@Nullable
-	protected Bounds3D calculateOrientedBoundingBox()
+	protected @Nullable Bounds3D calculateOrientedBoundingBox()
 	{
-		Bounds3D result = null;
-
-		final List<Vector3D> vertexCoordinates = _vertices;
+		List<Vector3D> vertexCoordinates = vertices;
 		if ( !vertexCoordinates.isEmpty() )
 		{
-			final Bounds3DBuilder builder = new Bounds3DBuilder();
+			var builder = new Bounds3DBuilder();
 
-			for ( final Vector3D point : vertexCoordinates )
+			for ( Vector3D point : vertexCoordinates )
 			{
 				builder.addPoint( point );
 			}
 
-			result = builder.getBounds();
+			return builder.getBounds();
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -606,14 +590,14 @@ extends Node3D
 	 * @param bounds3DBuilder Builder to add bounds to.
 	 * @param transform       Transform to apply to vertex coordinates.
 	 */
-	public void addBounds( final Bounds3DBuilder bounds3DBuilder, final Matrix3D transform )
+	public void addBounds( Bounds3DBuilder bounds3DBuilder, @Nullable Matrix3D transform )
 	{
 		if ( ( transform != null ) && !Matrix3D.IDENTITY.equals( transform ) )
 		{
-			final List<Vector3D> vertexCoordinates = _vertices;
+			List<Vector3D> vertexCoordinates = vertices;
 			if ( !vertexCoordinates.isEmpty() )
 			{
-				for ( final Vector3D point : vertexCoordinates )
+				for ( Vector3D point : vertexCoordinates )
 				{
 					bounds3DBuilder.addPoint( transform, point );
 				}
@@ -621,7 +605,7 @@ extends Node3D
 		}
 		else
 		{
-			final Bounds3D boundingBox = getOrientedBoundingBox();
+			Bounds3D boundingBox = getOrientedBoundingBox();
 			if ( boundingBox != null )
 			{
 				bounds3DBuilder.addBounds( boundingBox );
@@ -650,23 +634,23 @@ extends Node3D
 	 *
 	 * @throws NullPointerException if a required input argument is {@code null}.
 	 */
-	public List<Face3DIntersection> getIntersectionsWithRay( final List<Face3DIntersection> dest, final boolean sortResult, final Object objectID, final Node3DPath path, final Matrix3D object2world, final Ray3D ray )
+	public List<Face3DIntersection> getIntersectionsWithRay( @Nullable List<Face3DIntersection> dest, boolean sortResult, Object objectID, Node3DPath path, Matrix3D object2world, Ray3D ray )
 	{
-		final Matrix3D world2object = object2world.inverse();
-		final Ray3D ocsRay = new BasicRay3D( world2object, ray );
+		Matrix3D world2object = object2world.inverse();
+		Ray3D ocsRay = new BasicRay3D( world2object, ray );
 
-		final List<Face3DIntersection> result = ( dest != null ) ? dest : new ArrayList<Face3DIntersection>();
+		List<Face3DIntersection> result = ( dest != null ) ? dest : new ArrayList<Face3DIntersection>();
 
-		for ( final FaceGroup faceGroup : getFaceGroups() )
+		for ( FaceGroup faceGroup : getFaceGroups() )
 		{
-			for ( final Face3D face : faceGroup.getFaces() )
+			for ( Face3D face : faceGroup.getFaces() )
 			{
-				final Vector3D ocsPoint = face.getIntersection( ocsRay );
+				Vector3D ocsPoint = face.getIntersection( ocsRay );
 				if ( ocsPoint != null )
 				{
-					final Vector3D wcsPoint = object2world.transform( ocsPoint );
+					Vector3D wcsPoint = object2world.transform( ocsPoint );
 
-					final Face3DIntersection intersection = new Face3DIntersection( objectID, object2world, this, path, face, ray, wcsPoint );
+					var intersection = new Face3DIntersection( objectID, object2world, this, path, face, ray, wcsPoint );
 					if ( sortResult )
 					{
 						Face3DIntersection.addSortedByDistance( result, intersection );
@@ -689,9 +673,9 @@ extends Node3D
 	 *
 	 * @return Vertex (coordinates).
 	 */
-	public Vector3D getVertex( final int index )
+	public Vector3D getVertex( int index )
 	{
-		return _vertices.get( index );
+		return vertices.get( index );
 	}
 
 	/**
@@ -702,9 +686,9 @@ extends Node3D
 	 *
 	 * @return Vertex index.
 	 */
-	public int getVertexIndex( final Vector3D point )
+	public int getVertexIndex( Vector3D point )
 	{
-		return _vertices.indexOfOrAdd( point );
+		return vertices.indexOfOrAdd( point );
 	}
 
 	/**
@@ -714,10 +698,10 @@ extends Node3D
 	 *
 	 * @return Vertex index.
 	 */
-	public int addVertex( final Vector3D point )
+	public int addVertex( Vector3D point )
 	{
-		final List<Vector3D> vertexCoordinates = _vertices;
-		final int result = vertexCoordinates.size();
+		List<Vector3D> vertexCoordinates = vertices;
+		int result = vertexCoordinates.size();
 		vertexCoordinates.add( point );
 		return result;
 	}
@@ -729,7 +713,7 @@ extends Node3D
 	 */
 	public List<Vector3D> getVertexCoordinates()
 	{
-		return Collections.unmodifiableList( _vertices );
+		return Collections.unmodifiableList( vertices );
 	}
 
 	/**
@@ -741,7 +725,7 @@ extends Node3D
 	 */
 	public int getVertexCount()
 	{
-		return _vertices.size();
+		return vertices.size();
 	}
 
 	/**
@@ -749,8 +733,8 @@ extends Node3D
 	 */
 	void invalidate()
 	{
-		_orientedBoundingBox = null;
-		_collisionNode = null;
+		orientedBoundingBox = null;
+		collisionNode = null;
 	}
 
 	/**
@@ -761,10 +745,10 @@ extends Node3D
 	 *
 	 * @throws IllegalStateException if faces have been added to the object.
 	 */
-	public void setVertexCoordinates( @NotNull final Collection<Vector3D> vertexCoordinates )
+	public void setVertexCoordinates( Collection<Vector3D> vertexCoordinates )
 	{
-		_vertices.clear();
-		_vertices.addAll( vertexCoordinates );
+		vertices.clear();
+		vertices.addAll( vertexCoordinates );
 		invalidate();
 	}
 
@@ -776,9 +760,9 @@ extends Node3D
 	 * @param twoSided   Two-sided flag.
 	 * @param face       Face to add.
 	 */
-	public void addFace( final Appearance appearance, final boolean smooth, final boolean twoSided, final Face3D face )
+	public void addFace( Appearance appearance, boolean smooth, boolean twoSided, Face3D face )
 	{
-		final FaceGroup faceGroup = getFaceGroup( appearance, smooth, twoSided );
+		FaceGroup faceGroup = getFaceGroup( appearance, smooth, twoSided );
 		faceGroup.addFace( face );
 	}
 
@@ -792,11 +776,11 @@ extends Node3D
 	 *
 	 * @return Face group.
 	 */
-	public FaceGroup getFaceGroup( @Nullable final Appearance appearance, final boolean smooth, final boolean twoSided )
+	public FaceGroup getFaceGroup( @Nullable Appearance appearance, boolean smooth, boolean twoSided )
 	{
 		FaceGroup result = null;
 
-		for ( final FaceGroup faceGroup : _faceGroups )
+		for ( FaceGroup faceGroup : faceGroups )
 		{
 			//noinspection ObjectEquality
 			if ( ( faceGroup.getAppearance() == appearance ) &&
@@ -825,62 +809,11 @@ extends Node3D
 	 *
 	 * @return Object suitable for the specified visual size.
 	 */
-	public Node3D getLevelOfDetail( final double area )
+	public Node3D getLevelOfDetail( double area )
 	{
-		final Node3D lowDetail = _lowDetail;
+		Node3D lowDetail = this.lowDetail;
 		//noinspection ObjectEquality
-		return ( area >= getLowDetailThreshold() ) ? this : ( ( lowDetail instanceof Object3D ) && ( lowDetail != this ) ) ? ( (Object3D)lowDetail ).getLevelOfDetail( area ) : lowDetail;
-	}
-
-	/**
-	 * Returns a low-detail representation of the object. If {@code null} is
-	 * returned, the object will not be rendered at low detail levels. Objects that
-	 * should always be rendered at full detail may return {@code this}.
-	 *
-	 * @return Low-detail representation of the object.
-	 */
-	public Node3D getLowDetail()
-	{
-		return _lowDetail;
-	}
-
-	/**
-	 * Sets the low-detail representation of the object. If {@code null} is
-	 * returned, the object will not be rendered below the {@link
-	 * #getLowDetailThreshold() low-detail threshold}. Objects that should always
-	 * be rendered at full detail may return {@code this}.
-	 *
-	 * @param lowDetail Low-detail representation of the object.
-	 */
-	public void setLowDetail( final Node3D lowDetail )
-	{
-		_lowDetail = lowDetail;
-	}
-
-	/**
-	 * Returns the threshold value for using the low-detail representation of the
-	 * object, specified as the area in pixels occupied by the object in image
-	 * space. If the approximated area occupied by the object is smaller, the
-	 * low-detail representation will be rendered instead.
-	 *
-	 * @return Low-detail threshold, in pixels.
-	 */
-	public double getLowDetailThreshold()
-	{
-		return _lowDetailThreshold;
-	}
-
-	/**
-	 * Sets the threshold value for using the low-detail representation of the
-	 * object, specified as the area in pixels occupied by the object in image
-	 * space. If the approximated area occupied by the object is smaller, the
-	 * low-detail representation will be rendered instead.
-	 *
-	 * @param lowDetailThreshold Low-detail threshold, in pixels.
-	 */
-	public void setLowDetailThreshold( final double lowDetailThreshold )
-	{
-		_lowDetailThreshold = lowDetailThreshold;
+		return ( area >= getLowDetailThreshold() ) ? this : ( ( lowDetail instanceof Object3D od ) && ( lowDetail != this ) ) ? od.getLevelOfDetail( area ) : lowDetail;
 	}
 
 	/**
@@ -904,12 +837,9 @@ extends Node3D
 		/**
 		 * Bounding box.
 		 */
-		private final Bounds3D _bounds;
+		private final Bounds3D bounds;
 
-		/**
-		 * Appearance.
-		 */
-		private final Appearance _appearance;
+		private final Appearance appearance;
 
 		/**
 		 * Constructs a new instance.
@@ -917,22 +847,22 @@ extends Node3D
 		 * @param bounds     Bounding box.
 		 * @param appearance Appearance.
 		 */
-		protected LowDetailObject3D( final Bounds3D bounds, final Appearance appearance )
+		protected LowDetailObject3D( Bounds3D bounds, Appearance appearance )
 		{
-			_bounds = bounds;
-			_appearance = appearance;
+			this.bounds = bounds;
+			this.appearance = appearance;
 
-			final Vector3D p1 = new Vector3D( bounds.v1.x, bounds.v1.y, bounds.v1.z );
-			final Vector3D p2 = new Vector3D( bounds.v2.x, bounds.v1.y, bounds.v1.z );
-			final Vector3D p3 = new Vector3D( bounds.v1.x, bounds.v2.y, bounds.v1.z );
-			final Vector3D p4 = new Vector3D( bounds.v2.x, bounds.v2.y, bounds.v1.z );
-			final Vector3D p5 = new Vector3D( bounds.v1.x, bounds.v1.y, bounds.v2.z );
-			final Vector3D p6 = new Vector3D( bounds.v2.x, bounds.v1.y, bounds.v2.z );
-			final Vector3D p7 = new Vector3D( bounds.v1.x, bounds.v2.y, bounds.v2.z );
-			final Vector3D p8 = new Vector3D( bounds.v2.x, bounds.v2.y, bounds.v2.z );
+			var p1 = new Vector3D( bounds.v1.x, bounds.v1.y, bounds.v1.z );
+			var p2 = new Vector3D( bounds.v2.x, bounds.v1.y, bounds.v1.z );
+			var p3 = new Vector3D( bounds.v1.x, bounds.v2.y, bounds.v1.z );
+			var p4 = new Vector3D( bounds.v2.x, bounds.v2.y, bounds.v1.z );
+			var p5 = new Vector3D( bounds.v1.x, bounds.v1.y, bounds.v2.z );
+			var p6 = new Vector3D( bounds.v2.x, bounds.v1.y, bounds.v2.z );
+			var p7 = new Vector3D( bounds.v1.x, bounds.v2.y, bounds.v2.z );
+			var p8 = new Vector3D( bounds.v2.x, bounds.v2.y, bounds.v2.z );
 
-			final Object3DBuilder builder = getBuilder();
-			final UVMap uvMap = new BoxUVMap( Scene.MM );
+			Object3DBuilder builder = getBuilder();
+			UVMap uvMap = new BoxUVMap( Scene.MM );
 			builder.addQuad( p1, p3, p7, p5, appearance, uvMap, false );
 			builder.addQuad( p2, p6, p8, p4, appearance, uvMap, false );
 			builder.addQuad( p1, p5, p6, p2, appearance, uvMap, false );
@@ -944,31 +874,29 @@ extends Node3D
 		@Override
 		public Bounds3D getOrientedBoundingBox()
 		{
-			return _bounds;
+			return bounds;
 		}
 
 		@Override
-		public boolean equals( final Object object )
+		public boolean equals( @Nullable Object object )
 		{
-			boolean result = false;
 			if ( object == this )
 			{
-				result = true;
+				return true;
 			}
-			else if ( object instanceof LowDetailObject3D )
+			if ( object instanceof LowDetailObject3D other )
 			{
-				final LowDetailObject3D other = (LowDetailObject3D)object;
-				result = _bounds.equals( other._bounds ) &&
-				         _appearance.equals( other._appearance );
+				return bounds.equals( other.bounds ) &&
+				         appearance.equals( other.appearance );
 			}
-			return result;
+			return false;
 		}
 
 		@Override
 		public int hashCode()
 		{
-			int result = _bounds.hashCode();
-			result = 31 * result + _appearance.hashCode();
+			int result = bounds.hashCode();
+			result = 31 * result + appearance.hashCode();
 			return result;
 		}
 	}
@@ -982,9 +910,9 @@ extends Node3D
 	 *
 	 * @return {@code true} if the objects have the same geometry.
 	 */
-	public boolean sameGeometryAs( @NotNull final Object3D other )
+	public boolean sameGeometryAs( Object3D other )
 	{
-		return _vertices.equals( other._vertices ) &&
-		       _faceGroups.equals( other._faceGroups );
+		return vertices.equals( other.vertices ) &&
+		       faceGroups.equals( other.faceGroups );
 	}
 }

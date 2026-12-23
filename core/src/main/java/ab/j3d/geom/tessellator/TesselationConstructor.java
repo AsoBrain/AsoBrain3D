@@ -57,6 +57,8 @@
  */
 package ab.j3d.geom.tessellator;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.util.*;
 
 import ab.j3d.*;
@@ -80,11 +82,11 @@ class TesselationConstructor
 	 *
 	 * @return All triangles in the mesh.
 	 */
-	static int[] constructTriangles( final Mesh mesh, final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	static int[] constructTriangles( Mesh mesh, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
 		int vertexCount = 0;
 
-		for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+		for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 		{
 			if ( face.inside )
 			{
@@ -92,13 +94,13 @@ class TesselationConstructor
 			}
 		}
 
-		final int[] vertices = new int[ vertexCount ];
+		int[] vertices = new int[ vertexCount ];
 
 		if ( counterClockwise )
 		{
 			vertexCount = 0;
 
-			for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+			for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 			{
 				if ( face.inside )
 				{
@@ -115,7 +117,7 @@ class TesselationConstructor
 		}
 		else
 		{
-			for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+			for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 			{
 				if ( face.inside )
 				{
@@ -147,19 +149,19 @@ class TesselationConstructor
 	 *
 	 * @return List of primitives that form the tessellation.
 	 */
-	static List<TessellationPrimitive> constructPrimitives( final Mesh mesh, final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	static List<TessellationPrimitive> constructPrimitives( Mesh mesh, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		final List<TessellationPrimitive> result = new LinkedList<TessellationPrimitive>();
+		List<TessellationPrimitive> result = new LinkedList<>();
 
 		/* Make a list of separate triangles so we can render them all at once */
 		Face triangleList = null;
 
-		for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+		for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 		{
 			face.rendered = isEmpty( face );
 		}
 
-		for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+		for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 		{
 			/*
 			 * We examine all faces in an arbitrary order.  Whenever we find
@@ -168,7 +170,7 @@ class TesselationConstructor
 			 */
 			if ( face.inside && !face.rendered )
 			{
-				final TessellationPrimitive primitive = buildMaximumPrimitive( face, vertexList, counterClockwise );
+				TessellationPrimitive primitive = buildMaximumPrimitive( face, vertexList, counterClockwise );
 				if ( primitive != null )
 				{
 					result.add( primitive );
@@ -196,17 +198,17 @@ class TesselationConstructor
 	 *
 	 * @return {@code true} if face is empty.
 	 */
-	private static boolean isEmpty( final Face face )
+	private static boolean isEmpty( Face face )
 	{
-		final HalfEdge e1 = face.anEdge;
-		final HalfEdge e2 = e1.ccwAroundLeftFace;
-		final HalfEdge e3 = e2.ccwAroundLeftFace;
+		HalfEdge e1 = face.anEdge;
+		HalfEdge e2 = e1.ccwAroundLeftFace;
+		HalfEdge e3 = e2.ccwAroundLeftFace;
 
-		final Vector2D p1 = e1.origin.location;
-		final Vector2D p2 = e2.origin.location;
-		final Vector2D p3 = e3.origin.location;
+		Vector2D p1 = e1.origin.location;
+		Vector2D p2 = e2.origin.location;
+		Vector2D p3 = e3.origin.location;
 
-		final double cross = ( ( p2.x - p1.x ) * ( p3.y - p1.y ) - ( p2.y - p1.y ) * ( p3.x - p1.x ) );
+		double cross = ( ( p2.x - p1.x ) * ( p3.y - p1.y ) - ( p2.y - p1.y ) * ( p3.x - p1.x ) );
 		return ( cross > -0.0001 ) && ( cross < 0.0001 );
 	}
 
@@ -224,11 +226,11 @@ class TesselationConstructor
 	 *
 	 * @return Outlines of shape.
 	 */
-	static List<int[]> constructOutlines( final Mesh mesh, final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	static List<int[]> constructOutlines( Mesh mesh, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		final List<int[]> result = new LinkedList<int[]>();
+		List<int[]> result = new LinkedList<>();
 
-		for ( Face face = mesh._faceListHead.next; face != mesh._faceListHead; face = face.next )
+		for ( Face face = mesh.faceListHead.next; face != mesh.faceListHead; face = face.next )
 		{
 			if ( face.inside )
 			{
@@ -241,7 +243,7 @@ class TesselationConstructor
 				}
 				while ( e != face.anEdge );
 
-				final int[] vertices = new int[ vertexCount + 1 ];
+				int[] vertices = new int[ vertexCount + 1 ];
 
 				if ( counterClockwise )
 				{
@@ -278,11 +280,11 @@ class TesselationConstructor
 	 * @return <code>TessellationPrimitive</code> that was built; <code>null</code>
 	 *         if face is a lonely triangle.
 	 */
-	private static TessellationPrimitive buildMaximumPrimitive( final Face face, final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	private static @Nullable TessellationPrimitive buildMaximumPrimitive( Face face, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
-		final HalfEdge edge1 = face.anEdge;
-		final HalfEdge edge2 = edge1.ccwAroundLeftFace;
-		final HalfEdge edge3 = edge1.ccwAroundOrigin.symmetric;
+		HalfEdge edge1 = face.anEdge;
+		HalfEdge edge2 = edge1.ccwAroundLeftFace;
+		HalfEdge edge3 = edge1.ccwAroundOrigin.symmetric;
 
 		PrimitiveFactoryMethod primitiveFactory = new TriangleFanMethod( edge1, counterClockwise );
 
@@ -329,7 +331,7 @@ class TesselationConstructor
 	 *
 	 * @return {@link TriangleList}.
 	 */
-	private static TriangleList createTriangleList( final Face triangleList, final HashList<Vector2D> vertexList, final boolean counterClockwise )
+	private static TriangleList createTriangleList( Face triangleList, HashList<Vector2D> vertexList, boolean counterClockwise )
 	{
 		int vertexCount = 0;
 		for ( Face face = triangleList; face != null; face = face.renderStack )
@@ -337,7 +339,7 @@ class TesselationConstructor
 			vertexCount += 3;
 		}
 
-		final int[] vertices = new int[ vertexCount ];
+		int[] vertices = new int[ vertexCount ];
 
 		if ( counterClockwise )
 		{
@@ -382,7 +384,7 @@ class TesselationConstructor
 	 *
 	 * @return {@link Vertex#vertexIndex} (new index may be assigned).
 	 */
-	protected static int getVertexIndex( final HashList<Vector2D> vertexList, final Vertex vertex )
+	protected static int getVertexIndex( HashList<Vector2D> vertexList, Vertex vertex )
 	{
 		int vertexIndex = vertex.vertexIndex;
 		if ( vertexIndex < 0 )
@@ -401,7 +403,7 @@ class TesselationConstructor
 	 *
 	 * @return New top element of stack (this is the given <code>face</code>).
 	 */
-	private static Face markRenderedAndPushOnStack( final Face stack, final Face face )
+	private static Face markRenderedAndPushOnStack( Face stack, Face face )
 	{
 		face.rendered = true;
 		face.renderStack = stack;
@@ -413,12 +415,12 @@ class TesselationConstructor
 	 *
 	 * @param stack Top element of stack (<code>null</code> if empty).
 	 */
-	private static void clearRenderStack( final Face stack )
+	private static void clearRenderStack( Face stack )
 	{
 		Face stackElement = stack;
 		while ( stackElement != null )
 		{
-			final Face next = stackElement.renderStack;
+			Face next = stackElement.renderStack;
 			stackElement.rendered = false;
 			stackElement.renderStack = null;
 			stackElement = next;
@@ -447,7 +449,7 @@ class TesselationConstructor
 		 *
 		 * @return {@link TessellationPrimitive}.
 		 */
-		TessellationPrimitive createPrimitive( final HashList<Vector2D> vertexList );
+		TessellationPrimitive createPrimitive( HashList<Vector2D> vertexList );
 	}
 
 	/**
@@ -459,17 +461,18 @@ class TesselationConstructor
 		/**
 		 * Resulting primitive will be counter-clockwise vs. clockwise.
 		 */
-		private final boolean _counterClockwise;
+		private final boolean counterClockwise;
 
 		/**
 		 * Edge to start with when creating the primitive.
 		 */
-		private final HalfEdge _startEdge;
+		private final HalfEdge startEdge;
 
 		/**
 		 * Number of triangles that will be in the resulting primitive.
 		 */
-		private final int _triangleCount;
+		@Getter
+		private final int triangleCount;
 
 		/**
 		 * Construct factory for primitive that includes the given edge.
@@ -477,7 +480,7 @@ class TesselationConstructor
 		 * @param anEdge           Edge to create primitive from.
 		 * @param counterClockwise Create counter-clockwise primitive.
 		 */
-		TriangleFanMethod( final HalfEdge anEdge, final boolean counterClockwise )
+		TriangleFanMethod( HalfEdge anEdge, boolean counterClockwise )
 		{
 			Face renderStack = null;
 			int triangleCount = 0;
@@ -485,7 +488,7 @@ class TesselationConstructor
 			HalfEdge leftEdge = anEdge;
 			while ( true )
 			{
-				final Face leftFace = leftEdge.leftFace;
+				Face leftFace = leftEdge.leftFace;
 				if ( !leftFace.inside || leftFace.rendered )
 				{
 					break;
@@ -500,7 +503,7 @@ class TesselationConstructor
 			HalfEdge rightEdge = anEdge;
 			while ( true )
 			{
-				final Face rightFace = rightEdge.symmetric.leftFace;
+				Face rightFace = rightEdge.symmetric.leftFace;
 				if ( !rightFace.inside || rightFace.rendered )
 				{
 					break;
@@ -514,30 +517,25 @@ class TesselationConstructor
 
 			clearRenderStack( renderStack );
 
-			_startEdge = counterClockwise ? rightEdge : leftEdge;
-			_triangleCount = triangleCount;
-			_counterClockwise = counterClockwise;
+			startEdge = counterClockwise ? rightEdge : leftEdge;
+			this.triangleCount = triangleCount;
+			this.counterClockwise = counterClockwise;
 		}
 
-		public int getTriangleCount()
+		public TriangleFan createPrimitive( HashList<Vector2D> vertexList )
 		{
-			return _triangleCount;
-		}
-
-		public TriangleFan createPrimitive( final HashList<Vector2D> vertexList )
-		{
-			final int[] vertices = new int[ _triangleCount + 2 ];
+			int[] vertices = new int[ triangleCount + 2 ];
 			int vertexIndex = 0;
 
-			HalfEdge edge = _startEdge;
+			HalfEdge edge = startEdge;
 			vertices[ vertexIndex++ ] = getVertexIndex( vertexList, edge.origin );
 			vertices[ vertexIndex++ ] = getVertexIndex( vertexList, edge.symmetric.origin );
 
-			if ( _counterClockwise )
+			if ( counterClockwise )
 			{
 				while ( true )
 				{
-					final Face leftFace = edge.leftFace;
+					Face leftFace = edge.leftFace;
 					if ( !leftFace.inside || leftFace.rendered )
 					{
 						break;
@@ -552,7 +550,7 @@ class TesselationConstructor
 			{
 				while ( true )
 				{
-					final Face rightFace = edge.symmetric.leftFace;
+					Face rightFace = edge.symmetric.leftFace;
 					if ( !rightFace.inside || rightFace.rendered )
 					{
 						break;
@@ -577,17 +575,18 @@ class TesselationConstructor
 		/**
 		 * Resulting primitive will be counter-clockwise vs. clockwise.
 		 */
-		private final boolean _counterClockwise;
+		private final boolean counterClockwise;
 
 		/**
 		 * Edge to start with when creating the primitive.
 		 */
-		private final HalfEdge _startEdge;
+		private final HalfEdge startEdge;
 
 		/**
 		 * Number of triangles that will be in the resulting primitive.
 		 */
-		private final int _triangleCount;
+		@Getter
+		private final int triangleCount;
 
 		/**
 		 * Construct factory for primitive that includes the given edge.
@@ -595,7 +594,7 @@ class TesselationConstructor
 		 * @param anEdge           Edge to create primitive from.
 		 * @param counterClockwise Create counter-clockwise primitive.
 		 */
-		TriangleStripMethod( final HalfEdge anEdge, final boolean counterClockwise )
+		TriangleStripMethod( HalfEdge anEdge, boolean counterClockwise )
 		{
 			/*
 			 * Here we are looking for a maximal strip starting at a given edge.
@@ -616,7 +615,7 @@ class TesselationConstructor
 			HalfEdge leftEdge = anEdge;
 			for ( boolean dir = counterClockwise; ; dir = !dir )
 			{
-				final Face leftFace = leftEdge.leftFace;
+				Face leftFace = leftEdge.leftFace;
 				if ( !leftFace.inside || leftFace.rendered )
 				{
 					break;
@@ -631,7 +630,7 @@ class TesselationConstructor
 			HalfEdge rightEdge = anEdge;
 			for ( boolean dir = counterClockwise; ; dir = !dir )
 			{
-				final Face rightFace = rightEdge.symmetric.leftFace;
+				Face rightFace = rightEdge.symmetric.leftFace;
 				if ( !rightFace.inside || rightFace.rendered )
 				{
 					break;
@@ -645,8 +644,8 @@ class TesselationConstructor
 
 			clearRenderStack( renderStack );
 
-			final int triangleCount;
-			final HalfEdge startEdge;
+			int triangleCount;
+			HalfEdge startEdge;
 
 			if ( ( leftSize & 1 ) == 0 ) /* even */
 			{
@@ -669,29 +668,23 @@ class TesselationConstructor
 				triangleCount = leftSize + rightSize - 1;
 			}
 
-			_counterClockwise = counterClockwise;
-			_startEdge = startEdge;
-			_triangleCount = triangleCount;
+			this.counterClockwise = counterClockwise;
+			this.startEdge = startEdge;
+			this.triangleCount = triangleCount;
 		}
 
-		public int getTriangleCount()
+		public TriangleStrip createPrimitive( HashList<Vector2D> vertexList )
 		{
-			return _triangleCount;
-		}
+			HalfEdge edge = startEdge;
 
-		public TriangleStrip createPrimitive( final HashList<Vector2D> vertexList )
-		{
-			final boolean counterClockwise = _counterClockwise;
-			HalfEdge edge = _startEdge;
-
-			final int[] vertices = new int[ _triangleCount + 2 ];
+			int[] vertices = new int[ triangleCount + 2 ];
 			vertices[ 0 ] = getVertexIndex( vertexList, counterClockwise ? edge.origin : edge.symmetric.origin );
 			vertices[ 1 ] = getVertexIndex( vertexList, counterClockwise ? edge.symmetric.origin : edge.origin );
 			int vertexIndex = 2;
 
 			for ( boolean dir = counterClockwise; ; dir = !dir )
 			{
-				final Face leftFace = edge.leftFace;
+				Face leftFace = edge.leftFace;
 				if ( !leftFace.inside || leftFace.rendered )
 				{
 					break;

@@ -18,12 +18,13 @@
  */
 package ab.j3d.awt.view;
 
+import lombok.extern.slf4j.*;
 import java.awt.image.*;
 import java.io.*;
 import java.net.*;
 
 import ab.j3d.appearance.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Texture library that doesn't provide any textures, but does log all requests
@@ -31,40 +32,37 @@ import org.jetbrains.annotations.*;
  *
  * @author Gerrit Meinders
  */
+@Slf4j
 public class DebugTextureLibrary
 implements TextureLibrary
 {
-	@Nullable
 	@Override
-	public BufferedImage loadImage( @NotNull final TextureMap textureMap )
+	public @Nullable BufferedImage loadImage( TextureMap textureMap )
 	throws IOException
 	{
-		System.out.println( "DebugTextureLibrary.loadImage( " + textureMap.getName() + " )" );
+		log.debug( "DebugTextureLibrary.loadImage( {} )", textureMap.getName() );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public InputStream openImageStream( @NotNull final TextureMap textureMap )
+	public @Nullable InputStream openImageStream( TextureMap textureMap )
 	throws IOException
 	{
-		System.out.println( "DebugTextureLibrary.openImageStream( " + textureMap.getName() + " )" );
+		log.debug( "DebugTextureLibrary.openImageStream( {} )", textureMap.getName() );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public File getFile( @NotNull final TextureMap textureMap )
+	public @Nullable File getFile( TextureMap textureMap )
 	{
-		System.out.println( "DebugTextureLibrary.getFile( " + textureMap.getName() + " )" );
+		log.debug( "DebugTextureLibrary.getFile( {} )", textureMap.getName() );
 		return null;
 	}
 
-	@Nullable
 	@Override
-	public URL getUrl( @NotNull final TextureMap textureMap )
+	public @Nullable URL getUrl( TextureMap textureMap )
 	{
-		System.out.println( "DebugTextureLibrary.getUrl( " + textureMap.getName() + " )" );
+		log.debug( "DebugTextureLibrary.getUrl( {} )", textureMap.getName() );
 		return null;
 	}
 }

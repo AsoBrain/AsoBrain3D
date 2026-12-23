@@ -40,6 +40,7 @@
  */
 package ab.j3d.geom.tessellator;
 
+import org.jspecify.annotations.*;
 import ab.j3d.*;
 
 class Vertex
@@ -57,16 +58,13 @@ class Vertex
 	/**
 	 * A half-edge with this origin.
 	 */
-	public HalfEdge anEdge;
+	public @Nullable HalfEdge anEdge;
 
 	/**
 	 * Client's data.
 	 */
 	public int vertexIndex;
 
-	/**
-	 * Location of vertex.
-	 */
 	public Vector2D location = Vector2D.ZERO;
 
 	/* Internal data (keep hidden) */

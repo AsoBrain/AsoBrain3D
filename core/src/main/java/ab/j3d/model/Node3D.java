@@ -21,7 +21,8 @@ package ab.j3d.model;
 import java.util.*;
 
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
+import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.*;
 
 /**
  * This class defines a node in a 3D scene graph. It can be used directly as a
@@ -40,8 +41,7 @@ public class Node3D
 	/**
 	 * Collection of children of this node.
 	 */
-	@NotNull
-	private final List<Node3D> _children;
+	private final List<Node3D> children;
 
 	/**
 	 * Tag of this node. <p /> A tag is an application-assigned object that is
@@ -51,16 +51,15 @@ public class Node3D
 	 * @see #getTag
 	 * @see #setTag
 	 */
-	@Nullable
-	private Object _tag;
+	private @Nullable Object tag;
 
 	/**
 	 * Construct empty tree node.
 	 */
 	public Node3D()
 	{
-		_children = new ArrayList<Node3D>();
-		_tag = null;
+		children = new ArrayList<>();
+		tag = null;
 	}
 
 	/**
@@ -80,11 +79,10 @@ public class Node3D
 	 *
 	 * @see #setTag
 	 */
-	@Nullable
-	public Object getTag()
+	public @Nullable Object getTag()
 	{
-		final Map<String, Object> propertyMap = getPropertyMap();
-		return propertyMap == null ? _tag : propertyMap.get( "tag" );
+		Map<String, Object> propertyMap = getPropertyMap();
+		return propertyMap == null ? tag : propertyMap.get( "tag" );
 	}
 
 	/**
@@ -96,12 +94,12 @@ public class Node3D
 	 *
 	 * @see #getTag
 	 */
-	public void setTag( @Nullable final Object tag )
+	public void setTag( @Nullable Object tag )
 	{
-		final Map<String, Object> propertyMap = getPropertyMap();
+		Map<String, Object> propertyMap = getPropertyMap();
 		if ( propertyMap == null )
 		{
-			_tag = tag;
+			this.tag = tag;
 		}
 		else if ( tag == null )
 		{
@@ -113,34 +111,17 @@ public class Node3D
 		}
 	}
 
-	/**
-	 * Returns the specified property.
-	 *
-	 * @param name Property to get.
-	 *
-	 * @return Property value.
-	 */
-	@Nullable
-	public Object getProperty( @NotNull final String name )
+	public @Nullable Object getProperty( String name )
 	{
 		return getProperties().get( name );
 	}
 
-	/**
-	 * Returns the specified boolean property.
-	 *
-	 * @param name         Property to get.
-	 * @param defaultValue Return value if the property is not set.
-	 *
-	 * @return Property value.
-	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Boolean getProperty( @NotNull final String name, @Nullable final Boolean defaultValue )
+	public @Nullable Boolean getProperty( String name, @Nullable Boolean defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Boolean ) ? (Boolean)value :
-		       ( value instanceof Number ) ? ( ( ( (Number)value ).intValue() > 0 ) ? Boolean.TRUE : Boolean.FALSE ) :
+		Object value = getProperty( name );
+		return ( value instanceof Boolean b ) ? b :
+		       ( value instanceof Number n ) ? ( ( n.intValue() > 0 ) ? Boolean.TRUE : Boolean.FALSE ) :
 		       defaultValue;
 	}
 
@@ -153,12 +134,11 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Integer getProperty( @NotNull final String name, @Nullable final Integer defaultValue )
+	public @Nullable Integer getProperty( String name, @Nullable Integer defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Number ) ? ( value instanceof Integer ) ? (Integer)value : Integer.valueOf( ( (Number)value ).intValue() ) :
-		       ( value instanceof String ) ? Integer.valueOf( ( (String)value ).trim() ) :
+		Object value = getProperty( name );
+		return ( value instanceof Number ) ? ( value instanceof Integer i ) ? i : Integer.valueOf( ( (Number)value ).intValue() ) :
+		       ( value instanceof String s ) ? Integer.valueOf( s.trim() ) :
 		       defaultValue;
 	}
 
@@ -171,28 +151,18 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Double getProperty( @NotNull final String name, @Nullable final Double defaultValue )
+	public @Nullable Double getProperty( String name, @Nullable Double defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Number ) ? ( value instanceof Double ) ? (Double)value : Double.valueOf( ( (Number)value ).intValue() ) :
-		       ( value instanceof String ) ? Double.valueOf( ( (String)value ).trim() ) :
+		Object value = getProperty( name );
+		return ( value instanceof Number ) ? ( value instanceof Double d ) ? d : Double.valueOf( ( (Number)value ).intValue() ) :
+		       ( value instanceof String s ) ? Double.valueOf( s.trim() ) :
 		       defaultValue;
 	}
 
-	/**
-	 * Returns the specified string property.
-	 *
-	 * @param name         Property to get.
-	 * @param defaultValue Return value if the property is not set.
-	 *
-	 * @return Property value.
-	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public String getProperty( @NotNull final String name, @Nullable final String defaultValue )
+	public @Nullable String getProperty( String name, @Nullable String defaultValue )
 	{
-		final Object value = getProperty( name );
+		Object value = getProperty( name );
 		return ( value != null ) ? value.toString() : defaultValue;
 	}
 
@@ -205,11 +175,10 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Vector3D getProperty( @NotNull final String name, @Nullable final Vector3D defaultValue )
+	public @Nullable Vector3D getProperty( String name, @Nullable Vector3D defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Vector3D ) ? (Vector3D)value : defaultValue;
+		Object value = getProperty( name );
+		return ( value instanceof Vector3D vd ) ? vd : defaultValue;
 	}
 
 	/**
@@ -221,11 +190,10 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Matrix3D getProperty( @NotNull final String name, @Nullable final Matrix3D defaultValue )
+	public @Nullable Matrix3D getProperty( String name, @Nullable Matrix3D defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Matrix3D ) ? (Matrix3D)value : defaultValue;
+		Object value = getProperty( name );
+		return ( value instanceof Matrix3D md ) ? md : defaultValue;
 	}
 
 	/**
@@ -237,11 +205,10 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public Bounds3D getProperty( @NotNull final String name, @Nullable final Bounds3D defaultValue )
+	public @Nullable Bounds3D getProperty( String name, @Nullable Bounds3D defaultValue )
 	{
-		final Object value = getProperty( name );
-		return ( value instanceof Bounds3D ) ? (Bounds3D)value : defaultValue;
+		Object value = getProperty( name );
+		return ( value instanceof Bounds3D bd ) ? bd : defaultValue;
 	}
 
 	/**
@@ -257,10 +224,9 @@ public class Node3D
 	 * @return Property value.
 	 */
 	@Contract( "_, !null -> !null" )
-	@Nullable
-	public <T> Collection<T> getProperty( @NotNull final String name, @Nullable final Collection<T> defaultValue )
+	public <T> @Nullable Collection<T> getProperty( String name, @Nullable Collection<T> defaultValue )
 	{
-		final Object value = getProperty( name );
+		Object value = getProperty( name );
 		return ( value instanceof Collection ) ? (Collection<T>)value : defaultValue;
 	}
 
@@ -269,21 +235,15 @@ public class Node3D
 	 *
 	 * @return Node properties.
 	 */
-	@NotNull
 	public Map<String, Object> getProperties()
 	{
-		final Map<String, Object> result;
-		final Map<String, Object> propertyMap = getPropertyMap();
+		Map<String, Object> propertyMap = getPropertyMap();
 		if ( propertyMap != null )
 		{
-			result = propertyMap;
+			return propertyMap;
 		}
-		else
-		{
-			final Object tag = getTag();
-			result = tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
-		}
-		return result;
+		Object tag = getTag();
+		return tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
 	}
 
 	/**
@@ -292,9 +252,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final int value )
+	public void setProperty( String key, int value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, Integer.valueOf( value ) );
 	}
 
@@ -304,9 +264,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final double value )
+	public void setProperty( String key, double value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, Double.valueOf( value ) );
 	}
 
@@ -316,9 +276,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final String value )
+	public void setProperty( String key, String value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, value );
 	}
 
@@ -328,9 +288,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final Vector3D value )
+	public void setProperty( String key, Vector3D value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, value );
 	}
 
@@ -340,9 +300,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final Matrix3D value )
+	public void setProperty( String key, Matrix3D value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, value );
 	}
 
@@ -352,9 +312,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final boolean value )
+	public void setProperty( String key, boolean value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, Boolean.valueOf( value ) );
 	}
 
@@ -364,9 +324,9 @@ public class Node3D
 	 * @param key   Property to set.
 	 * @param value Property value.
 	 */
-	public void setProperty( @NotNull final String key, final Collection<?> value )
+	public void setProperty( String key, Collection<?> value )
 	{
-		final Map<String, Object> properties = getPropertyMapNotNull();
+		Map<String, Object> properties = getPropertyMapNotNull();
 		properties.put( key, value );
 	}
 
@@ -375,9 +335,9 @@ public class Node3D
 	 *
 	 * @param key Property to remove.
 	 */
-	public void removeProperty( @NotNull final String key )
+	public void removeProperty( String key )
 	{
-		final Map<String, Object> propertyMap = getPropertyMapNotNull();
+		Map<String, Object> propertyMap = getPropertyMapNotNull();
 		propertyMap.remove( key );
 	}
 
@@ -387,10 +347,9 @@ public class Node3D
 	 *
 	 * @return Property map.
 	 */
-	@Nullable
-	private Map<String, Object> getPropertyMap()
+	private @Nullable Map<String, Object> getPropertyMap()
 	{
-		final Object tag = _tag;
+		Object tag = this.tag;
 		return tag instanceof Map ? (Map<String, Object>)tag : null;
 	}
 
@@ -400,23 +359,22 @@ public class Node3D
 	 *
 	 * @return Property map.
 	 */
-	@NotNull
 	private Map<String, Object> getPropertyMapNotNull()
 	{
-		final Object tag = _tag;
-		final Map<String, Object> result;
+		Object tag = this.tag;
+		Map<String, Object> result;
 		if ( tag instanceof Map )
 		{
 			result = (Map<String, Object>)tag;
 		}
 		else
 		{
-			result = new HashMap<String, Object>();
+			result = new HashMap<>();
 			if ( tag != null )
 			{
 				result.put( "tag", tag );
 			}
-			_tag = result;
+			this.tag = result;
 		}
 		return result;
 	}
@@ -431,9 +389,9 @@ public class Node3D
 	 * @throws IndexOutOfBoundsException if the index is out of range.
 	 * @see #getChildCount
 	 */
-	public Node3D getChild( final int index )
+	public Node3D getChild( int index )
 	{
-		return _children.get( index );
+		return children.get( index );
 	}
 
 	/**
@@ -446,7 +404,7 @@ public class Node3D
 	 */
 	public int getChildCount()
 	{
-		return _children.size();
+		return children.size();
 	}
 
 	/**
@@ -456,7 +414,7 @@ public class Node3D
 	 */
 	public List<Node3D> getChildren()
 	{
-		return new ArrayList<Node3D>( _children );
+		return new ArrayList<>( children );
 	}
 
 	/**
@@ -470,7 +428,7 @@ public class Node3D
 	 */
 	public boolean isLeaf()
 	{
-		return _children.isEmpty();
+		return children.isEmpty();
 	}
 
 	/**
@@ -480,9 +438,8 @@ public class Node3D
 	 *
 	 * @see #removeChild
 	 */
-	public void addChild( @NotNull final Node3D node )
+	public void addChild( Node3D node )
 	{
-		final List<Node3D> children = _children;
 		if ( children.contains( node ) )
 		{
 			throw new IllegalArgumentException( node.toString() );
@@ -498,11 +455,10 @@ public class Node3D
 	 *
 	 * @param nodes Nodes to add as a child.
 	 */
-	public void addChildren( @NotNull final Node3D... nodes )
+	public void addChildren( Node3D... nodes )
 	{
-		final List<Node3D> children = _children;
 		boolean nodeAdded = false;
-		for ( final Node3D node : nodes )
+		for ( Node3D node : nodes )
 		{
 			children.add( node );
 			nodeAdded = true;
@@ -519,11 +475,10 @@ public class Node3D
 	 *
 	 * @param nodes Nodes to add as a child.
 	 */
-	public void addChildren( @NotNull final Collection<? extends Node3D> nodes )
+	public void addChildren( Collection<? extends Node3D> nodes )
 	{
 		if ( !nodes.isEmpty() )
 		{
-			final List<Node3D> children = _children;
 			children.addAll( nodes );
 			invalidateCache();
 		}
@@ -534,11 +489,10 @@ public class Node3D
 	 *
 	 * @param nodes Nodes to add as a child.
 	 */
-	public void addChildren( @NotNull final Iterable<? extends Node3D> nodes )
+	public void addChildren( Iterable<? extends Node3D> nodes )
 	{
-		final List<Node3D> children = _children;
 		boolean nodeAdded = false;
-		for ( final Node3D node : nodes )
+		for ( Node3D node : nodes )
 		{
 			children.add( node );
 			nodeAdded = true;
@@ -557,9 +511,9 @@ public class Node3D
 	 *
 	 * @see #addChild
 	 */
-	public void removeChild( @NotNull final Node3D node )
+	public void removeChild( Node3D node )
 	{
-		if ( !_children.remove( node ) )
+		if ( !children.remove( node ) )
 		{
 			throw new IllegalArgumentException( node.toString() );
 		}
@@ -574,9 +528,9 @@ public class Node3D
 	 */
 	public void removeAllChildren()
 	{
-		if ( !_children.isEmpty() )
+		if ( !children.isEmpty() )
 		{
-			_children.clear();
+			children.clear();
 			invalidateCache();
 		}
 	}
@@ -589,10 +543,9 @@ public class Node3D
 	 * @return Calculated bounds; {@code null} if bounds could not be
 	 * determined.
 	 */
-	@Nullable
-	public Bounds3D calculateBounds( final Matrix3D transform )
+	public @Nullable Bounds3D calculateBounds( Matrix3D transform )
 	{
-		final Bounds3DBuilderVisitor worker = new Bounds3DBuilderVisitor();
+		var worker = new Bounds3DBuilderVisitor();
 		Node3DTreeWalker.walk( worker, transform, this );
 		return worker.getBounds();
 	}
@@ -600,7 +553,7 @@ public class Node3D
 	@Override
 	public String toString()
 	{
-		final Class<?> clazz = getClass();
+		Class<?> clazz = getClass();
 		return clazz.getSimpleName() + '@' + Integer.toHexString( hashCode() ) + "{tag=" + getTag() + '}';
 	}
 }

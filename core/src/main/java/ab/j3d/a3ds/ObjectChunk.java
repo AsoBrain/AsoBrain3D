@@ -20,6 +20,8 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.extern.slf4j.*;
+import org.jspecify.annotations.*;
 import java.io.IOException;
 
 /**
@@ -40,30 +42,23 @@ import java.io.IOException;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class ObjectChunk extends HierarchyChunk
+@Slf4j
+public class ObjectChunk extends HierarchyChunk
 {
-	/**
-	 * Name of object.
-	 */
-	private String name = null;
+	private @Nullable String name = null;
 	/**
 	 * Constructor of Chunk with ChunkID to be used
 	 * when the Chunk is read from inputstream.
 	 *
 	 * @param   id      ID of the chunk.
 	 */
-	public ObjectChunk( final int id )
+	public ObjectChunk( int id )
 	{
 		super( id );
-		if ( Ab3dsFile.DEBUG ) System.out.println( "Found object: " + getHex( id ) );
+		if ( Ab3dsFile.DEBUG ) log.debug( "Found object: {}", getHex( id ) );
 	}
 
-	/**
-	 * Constructs an object with specified name.
-	 *
-	 * @param   name	the name of the object.
-	 */
-	public ObjectChunk( final String name )
+	public ObjectChunk( String name )
 	{
 		super( EDIT_OBJECT );
 		this.name = name;
@@ -86,13 +81,13 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void read( final Ab3dsInputStream is )
+	public void read( Ab3dsInputStream is )
 		throws IOException
 	{
 		readHeader( is );
 
 		name = is.readString();
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Name = " + name );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  Name = {}", name );
 
 //		is.skip( _chunkEnd - is.getPointer() );
 
@@ -116,16 +111,15 @@ public final class ObjectChunk extends HierarchyChunk
 	 *
 	 * @throws IOException when an io error occurred.
 	 */
-	public void write( final Ab3dsOutputStream os )
+	public void write( Ab3dsOutputStream os )
 		throws IOException
 	{
-		if ( Ab3dsFile.DEBUG ) System.out.println( "Writing object : 4000" );
-		if ( Ab3dsFile.DEBUG ) System.out.println( "  Name = " + name );
+		if ( Ab3dsFile.DEBUG ) log.debug( "Writing object : 4000" );
+		if ( Ab3dsFile.DEBUG ) log.debug( "  Name = {}", name );
 		writeHeader( os );
 
 		os.writeString( name );
 
 		writeSubChunks( os );
 	}
-
 }

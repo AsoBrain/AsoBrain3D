@@ -18,6 +18,7 @@
  */
 package ab.j3d.awt.view.jogl;
 
+import org.jspecify.annotations.*;
 import java.nio.charset.*;
 
 import com.jogamp.opengl.*;
@@ -33,54 +34,44 @@ import com.jogamp.opengl.glu.*;
 public class CoreShader
 	implements Shader
 {
-	/**
-	 * Shader object.
-	 */
-	protected final int _shader;
+	protected final int shader;
 
-	/**
-	 * Constructs a new shader of the given type.
-	 *
-	 * @param   shaderType  Type of shader.
-	 */
-	protected CoreShader( final Type shaderType )
+	protected CoreShader( @Nullable Type shaderType )
 	{
 		if ( shaderType == null )
 		{
 			throw new NullPointerException( "shaderType" );
 		}
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 
-		final int shader;
-		switch ( shaderType )
+		int shader = switch ( shaderType )
 		{
 			default:
-			case VERTEX:   shader = gl2.glCreateShader( GL2ES2.GL_VERTEX_SHADER );   break;
-			case FRAGMENT: shader = gl2.glCreateShader( GL2ES2.GL_FRAGMENT_SHADER ); break;
-		}
-		_shader = shader;
+			case VERTEX: yield gl2.glCreateShader( GL2ES2.GL_VERTEX_SHADER );
+			case FRAGMENT: yield gl2.glCreateShader( GL2ES2.GL_FRAGMENT_SHADER );
+		};
+		this.shader = shader;
 	}
 
 	public int getShaderObject()
 	{
-		return _shader;
+		return shader;
 	}
 
 	@Override
-	public void setSource( final String... source )
+	public void setSource( String... source )
 	{
-		final int[] length = new int[ source.length ];
+		int[] length = new int[ source.length ];
 		for ( int i = 0 ; i < source.length ; i++ )
 		{
 			length[ i ] = source[ i ].length();
 		}
 
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 
-		final int shader = _shader;
 		gl2.glShaderSource( shader, source.length , source , length , 0 );
 
 		compile();
@@ -93,28 +84,27 @@ public class CoreShader
 	 */
 	private void compile()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		final int shader = _shader;
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
 
 		gl2.glCompileShader( shader );
 
-		final int[] compileStatus = new int[ 1 ];
+		int[] compileStatus = new int[ 1 ];
 		gl2.glGetShaderiv( shader , GL2ES2.GL_COMPILE_STATUS , compileStatus , 0 );
 
 		if ( compileStatus[ 0 ] == GL.GL_FALSE )
 		{
-			final int[] infoLogLength = new int[ 1 ];
+			int[] infoLogLength = new int[ 1 ];
 			gl2.glGetShaderiv( shader , GL2ES2.GL_INFO_LOG_LENGTH , infoLogLength , 0 );
 
-			final String message;
+			String message;
 			if( infoLogLength[ 0 ] == 0 )
 			{
 				message = "Vertex shader failed to compile.";
 			}
 			else
 			{
-				final byte[] infoLog = new byte[ infoLogLength[ 0 ] ];
+				byte[] infoLog = new byte[ infoLogLength[ 0 ] ];
 				gl2.glGetShaderInfoLog( shader , infoLogLength[ 0 ] , infoLogLength , 0 , infoLog , 0 );
 				message = new String( infoLog , 0 , infoLogLength[ 0 ] , Charset.forName( "iso-8859-1" ) );
 			}
@@ -126,8 +116,8 @@ public class CoreShader
 	@Override
 	public void dispose()
 	{
-		final GL gl = GLU.getCurrentGL();
-		final GL2ES2 gl2 = gl.getGL2ES2();
-		gl2.glDeleteShader( _shader );
+		GL gl = GLU.getCurrentGL();
+		GL2ES2 gl2 = gl.getGL2ES2();
+		gl2.glDeleteShader( shader );
 	}
 }

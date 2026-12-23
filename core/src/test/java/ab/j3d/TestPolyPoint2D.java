@@ -18,15 +18,15 @@
  */
 package ab.j3d;
 
-import junit.framework.*;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test functionality of {@link PolyPoint2D} class.
  *
  * @author H.B.J. te Lintelo
  */
-public class TestPolyPoint2D
-extends TestCase
+class TestPolyPoint2D
 {
 	/**
 	 * Name of this class.
@@ -37,26 +37,28 @@ extends TestCase
 	 * Test {@link PolyPoint2D#almostEquals(PolyPoint2D)}. In this test, two
 	 * points with the same small coordinates should 'almost be equal'.
 	 */
-	public void testAlmostEqual1()
+	@Test
+	void testAlmostEqual1()
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual1()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 10.0, 10.0, 0.0 );
-		assertTrue( "Points are equal, but almost equal test fails.", pp1.almostEquals( pp2 ) );
+		var pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		assertTrue( pp1.almostEquals( pp2 ), "Points are equal, but almost equal test fails." );
 	}
 
 	/**
 	 * Test {@link PolyPoint2D#almostEquals(PolyPoint2D)}. In this test, two
 	 * points with different small coordinates should NOT be equal.
 	 */
-	public void testAlmostEqual2()
+	@Test
+	void testAlmostEqual2()
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual2()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 11.0, 11.0, 0.0 );
-		assertFalse( "Points are not equal, but almost equal test returns true.", pp1.almostEquals( pp2 ) );
+		var pp1 = new PolyPoint2D( 10.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 11.0, 11.0, 0.0 );
+		assertFalse( pp1.almostEquals( pp2 ), "Points are not equal, but almost equal test returns true." );
 	}
 
 	/**
@@ -90,12 +92,13 @@ extends TestCase
 	 * one of the value, the test is performed against the difference between X
 	 * and Y, which should be between -tolerance and +tolerance. </li> </ul>
 	 */
-	public void testAlmostEqual3()
+	@Test
+	void testAlmostEqual3()
 	{
 		System.out.println( CLASS_NAME + ".testAlmostEqual3()" );
 
-		final PolyPoint2D pp1 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
-		final PolyPoint2D pp2 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
-		assertTrue( "Points are equal, but almost equal test fails.", pp1.almostEquals( pp2 ) );
+		var pp1 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
+		var pp2 = new PolyPoint2D( 4000.0, 10.0, 0.0 );
+		assertTrue( pp1.almostEquals( pp2 ), "Points are equal, but almost equal test fails." );
 	}
 }

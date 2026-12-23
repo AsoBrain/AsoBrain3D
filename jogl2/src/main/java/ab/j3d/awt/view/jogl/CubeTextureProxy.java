@@ -24,7 +24,7 @@ import ab.j3d.appearance.*;
 import com.jogamp.opengl.*;
 import com.jogamp.opengl.glu.*;
 import com.jogamp.opengl.util.texture.*;
-import org.jetbrains.annotations.*;
+import org.jspecify.annotations.*;
 
 /**
  * Provides a cube map texture, with support for loading texture data
@@ -38,40 +38,34 @@ public class CubeTextureProxy
 	/**
 	 * Cube map specification.
 	 */
-	private CubeMap _cubeMap;
+	private CubeMap cubeMap;
 
-	/** Texture data for the OpenGL -X side of the cube. */ private volatile TextureData _x1Data = null;
-	/** Texture data for the OpenGL -Y side of the cube. */ private volatile TextureData _y1Data = null;
-	/** Texture data for the OpenGL -Z side of the cube. */ private volatile TextureData _z1Data = null;
-	/** Texture data for the OpenGL +X side of the cube. */ private volatile TextureData _x2Data = null;
-	/** Texture data for the OpenGL +Y side of the cube. */ private volatile TextureData _y2Data = null;
-	/** Texture data for the OpenGL +Z side of the cube. */ private volatile TextureData _z2Data = null;
+	/** Texture data for the OpenGL -X side of the cube. */ private volatile @Nullable TextureData x1Data = null;
+	/** Texture data for the OpenGL -Y side of the cube. */ private volatile @Nullable TextureData y1Data = null;
+	/** Texture data for the OpenGL -Z side of the cube. */ private volatile @Nullable TextureData z1Data = null;
+	/** Texture data for the OpenGL +X side of the cube. */ private volatile @Nullable TextureData x2Data = null;
+	/** Texture data for the OpenGL +Y side of the cube. */ private volatile @Nullable TextureData y2Data = null;
+	/** Texture data for the OpenGL +Z side of the cube. */ private volatile @Nullable TextureData z2Data = null;
 
-	/**
-	 * Constructs a new cube map texture from a single image.
-	 *
-	 * @param   cubeMap         Cube map.
-	 * @param   textureCache    Texture cache.
-	 */
-	public CubeTextureProxy( @NotNull final CubeMap cubeMap, final TextureCache textureCache )
+	public CubeTextureProxy( CubeMap cubeMap, TextureCache textureCache )
 	{
 		super( textureCache );
-		_cubeMap = cubeMap;
+		this.cubeMap = cubeMap;
 	}
 
 	@Override
-	public TextureData call()
+	public @Nullable TextureData call()
 	throws IOException
 	{
-		final CubeMap cubeMap = _cubeMap;
+		CubeMap cubeMap = this.cubeMap;
 
 		// NOTE: In OpenGL, the Y-axis is bottom/top and the Z-axis is front/rear.
-		_x1Data = createTextureData( _textureCache.loadImage( cubeMap.getImageLeft() ) );
-		_y1Data = createTextureData( _textureCache.loadImage( cubeMap.getImageBottom() ) );
-		_z1Data = createTextureData( _textureCache.loadImage( cubeMap.getImageFront() ) );
-		_x2Data = createTextureData( _textureCache.loadImage( cubeMap.getImageRight() ) );
-		_y2Data = createTextureData( _textureCache.loadImage( cubeMap.getImageTop() ) );
-		_z2Data = createTextureData( _textureCache.loadImage( cubeMap.getImageRear() ) );
+		x1Data = createTextureData( textureCache.loadImage( cubeMap.getImageLeft() ) );
+		y1Data = createTextureData( textureCache.loadImage( cubeMap.getImageBottom() ) );
+		z1Data = createTextureData( textureCache.loadImage( cubeMap.getImageFront() ) );
+		x2Data = createTextureData( textureCache.loadImage( cubeMap.getImageRight() ) );
+		y2Data = createTextureData( textureCache.loadImage( cubeMap.getImageTop() ) );
+		z2Data = createTextureData( textureCache.loadImage( cubeMap.getImageRear() ) );
 
 		// Not applicable for a cube map.
 		return null;
@@ -80,16 +74,16 @@ public class CubeTextureProxy
 	@Override
 	public Texture getTexture()
 	{
-		Texture texture = _texture;
+		Texture texture = this.texture;
 
 		if ( texture == null )
 		{
-			final TextureData x1Data = _x1Data;
-			final TextureData y1Data = _y1Data;
-			final TextureData z1Data = _z1Data;
-			final TextureData x2Data = _x2Data;
-			final TextureData y2Data = _y2Data;
-			final TextureData z2Data = _z2Data;
+			TextureData x1Data = this.x1Data;
+			TextureData y1Data = this.y1Data;
+			TextureData z1Data = this.z1Data;
+			TextureData x2Data = this.x2Data;
+			TextureData y2Data = this.y2Data;
+			TextureData z2Data = this.z2Data;
 
 			if ( ( x1Data != null ) && ( y1Data != null ) && ( z1Data != null ) &&
 			     ( x2Data != null ) && ( y2Data != null ) && ( z2Data != null ) )
@@ -97,7 +91,7 @@ public class CubeTextureProxy
 				texture = TextureIO.newTexture( GL.GL_TEXTURE_CUBE_MAP );
 				texture.bind( GLContext.getCurrentGL() );
 
-				final GL gl = GLU.getCurrentGL();
+				GL gl = GLU.getCurrentGL();
 
 				gl.glTexImage2D( GL.GL_TEXTURE_CUBE_MAP_NEGATIVE_X , 0 , x1Data.getInternalFormat() , x1Data.getWidth() , x1Data.getHeight() , x1Data.getBorder() , x1Data.getPixelFormat() , x1Data.getPixelType() , x1Data.getBuffer() );
 				gl.glTexImage2D( GL.GL_TEXTURE_CUBE_MAP_NEGATIVE_Y , 0 , y1Data.getInternalFormat() , y1Data.getWidth() , y1Data.getHeight() , y1Data.getBorder() , y1Data.getPixelFormat() , y1Data.getPixelType() , y1Data.getBuffer() );
@@ -120,7 +114,7 @@ public class CubeTextureProxy
 				gl.glTexParameteri( GL.GL_TEXTURE_CUBE_MAP , GL.GL_TEXTURE_WRAP_T     , GL.GL_CLAMP_TO_EDGE );
 				gl.glTexParameteri( GL.GL_TEXTURE_CUBE_MAP , GL2ES2.GL_TEXTURE_WRAP_R , GL.GL_CLAMP_TO_EDGE );
 
-				_texture = texture;
+				this.texture = texture;
 			}
 		}
 
@@ -130,6 +124,6 @@ public class CubeTextureProxy
 	@Override
 	public String toString()
 	{
-		return super.toString() + "[cubeMap=" + _cubeMap + "]";
+		return super.toString() + "[cubeMap=" + cubeMap + "]";
 	}
 }

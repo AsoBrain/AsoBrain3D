@@ -23,7 +23,6 @@ package ab.j3d.probe;
 import java.awt.*;
 import javax.swing.*;
 
-
 /**
  * Runs the 3D capabilities probe as an application.
  *
@@ -38,32 +37,29 @@ public class ProbeApp
 	 *
 	 * @param args Command-line arguments.
 	 */
-	public static void main( final String[] args )
+	public static void main( String[] args )
 	{
 		SwingUtilities.invokeLater( new ProbeApp() );
 	}
 
 	public void run()
 	{
-		final ProbeUI ui = new ProbeUI();
+		var ui = new ProbeUI();
 		ui.setPreferredSize( new Dimension( 800, 400 ) );
 
-		final JFrame frame = new JFrame( "3D Capabilities Probe" );
+		var frame = new JFrame( "3D Capabilities Probe" );
 		frame.setDefaultCloseOperation( WindowConstants.DISPOSE_ON_CLOSE );
 		frame.setLayout( new BorderLayout() );
 		frame.add( ui, BorderLayout.CENTER );
 		frame.pack();
-		final Toolkit toolkit = frame.getToolkit();
-		final GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
-		final Rectangle screenBounds = graphicsConfiguration.getBounds();
-		final Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
+		Toolkit toolkit = frame.getToolkit();
+		GraphicsConfiguration graphicsConfiguration = frame.getGraphicsConfiguration();
+		Rectangle screenBounds = graphicsConfiguration.getBounds();
+		Insets screenInsets = toolkit.getScreenInsets( graphicsConfiguration );
 		frame.setLocation( screenBounds.x + ( screenBounds.width + screenInsets.left + screenInsets.right - frame.getWidth() ) / 2, screenBounds.y + ( screenBounds.height + screenInsets.top + screenInsets.bottom - frame.getHeight() ) / 2 );
 		frame.setVisible( true );
 	}
 
-	/**
-	 * Constructs a new instance, so it can be run on the Swing EDT.
-	 */
 	private ProbeApp()
 	{
 	}

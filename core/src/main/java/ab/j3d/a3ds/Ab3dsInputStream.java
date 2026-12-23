@@ -20,6 +20,7 @@
  */
 package ab.j3d.a3ds;
 
+import lombok.*;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -29,43 +30,29 @@ import java.io.InputStream;
  * @author  Sjoerd Bouwman
  * @version $Revision$ $Date$
  */
-public final class Ab3dsInputStream
+public class Ab3dsInputStream
 {
 	/**
 	 * Current file pointer.
 	 */
-	private long _pointer;
+	@Getter
+	private long pointer;
 
 	/**
 	 * Stream to read from.
 	 */
-	private final InputStream _is;
+	private final InputStream is;
 
 	/**
 	 * If true, end of file is received.
 	 */
-	private boolean _eof;
+	private boolean eof;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param   is      Inputstream to read from.
-	 */
-	public Ab3dsInputStream( final InputStream is )
+	public Ab3dsInputStream( InputStream is )
 	{
-		_is      = is;
-		_pointer = 0;
-		_eof     = false;
-	}
-
-	/**
-	 * Gets the current filepointer of the stream.
-	 *
-	 * @return the current position in the file.
-	 */
-	public long getPointer()
-	{
-		return _pointer;
+		this.is      = is;
+		pointer = 0;
+		eof     = false;
 	}
 
 	/**
@@ -75,7 +62,7 @@ public final class Ab3dsInputStream
 	 */
 	public boolean isEOF()
 	{
-		return _eof;
+		return eof;
 	}
 
 	/**
@@ -101,21 +88,14 @@ public final class Ab3dsInputStream
 	public byte readByte()
 		throws IOException
 	{
-		final byte result;
-
-		final int r = _is.read();
+		int r = is.read();
 		if ( r < 0 )
 		{
-			_eof = true;
-			result = 0;
+			eof = true;
+			return 0;
 		}
-		else
-		{
-			_pointer += 1;
-			result = (byte)r;
-		}
-
-		return result;
+		pointer += 1;
+		return (byte)r;
 	}
 
 	/**
@@ -141,23 +121,16 @@ public final class Ab3dsInputStream
 	public int readInt()
 		throws IOException
 	{
-		final int result;
-
-		final int high = _is.read();
-		final int low  = _is.read();
+		int high = is.read();
+		int low  = is.read();
 
 		if ( ( high < 0 ) || ( low < 0 ) )
 		{
-			_eof = true;
-			result = 0;
+			eof = true;
+			return 0;
 		}
-		else
-		{
-			_pointer += 2;
-			result = high + ( low << 8 );
-		}
-
-		return result;
+		pointer += 2;
+		return high + ( low << 8 );
 	}
 
 	/**
@@ -169,8 +142,8 @@ public final class Ab3dsInputStream
 	public long readLong()
 		throws IOException
 	{
-		final long low = readInt();
-		final long high = readInt();
+		long low = readInt();
+		long high = readInt();
 		return low + ( high << 16 );
 	}
 
@@ -199,10 +172,10 @@ public final class Ab3dsInputStream
 	 *
 	 * @throws IOException when skipping failed.
 	 */
-	public void skip( final long count )
+	public void skip( long count )
 		throws IOException
 	{
-		_is.skip( count );
-		_pointer += count;
+		is.skip( count );
+		pointer += count;
 	}
 }

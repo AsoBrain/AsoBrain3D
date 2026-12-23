@@ -20,8 +20,8 @@
  */
 package ab.j3d.model;
 
+import lombok.*;
 import ab.j3d.*;
-import org.jetbrains.annotations.*;
 
 /**
  * This class defines a transformation node in the graphics tree..
@@ -35,12 +35,10 @@ public class Transform3D
 	/**
 	 * Transformation matrix.
 	 */
-	@NotNull
-	private Matrix3D _transform = Matrix3D.IDENTITY;
+	@Getter
+	@Setter
+	private Matrix3D transform = Matrix3D.IDENTITY;
 
-	/**
-	 * Default constructor. Initializes node to an identity transform.
-	 */
 	public Transform3D()
 	{
 	}
@@ -50,7 +48,7 @@ public class Transform3D
 	 *
 	 * @param   transform   Transformation matrix to initialize node to.
 	 */
-	public Transform3D( @NotNull final Matrix3D transform )
+	public Transform3D( Matrix3D transform )
 	{
 		setTransform( transform );
 	}
@@ -61,38 +59,17 @@ public class Transform3D
 	 * @param   transform   Transformation matrix to initialize node to.
 	 * @param   children    Nodes to add as children to this node.
 	 */
-	public Transform3D( @NotNull final Matrix3D transform, final Node3D... children )
+	public Transform3D( Matrix3D transform, Node3D... children )
 	{
 		this( transform );
 		addChildren( children );
 	}
 
-	/**
-	 * Get transformation matrix.
-	 *
-	 * @return  Transformation matrix.
-	 */
-	@NotNull
-	public Matrix3D getTransform()
-	{
-		return _transform;
-	}
-
-	/**
-	 * Set transformation matrix.
-	 *
-	 * @param   transform   Transformation matrix.
-	 */
-	public void setTransform( @NotNull final Matrix3D transform )
-	{
-		_transform = transform;
-	}
-
 	@Override
 	public String toString()
 	{
-		final Class<? extends Node3D> clazz = getClass();
-		final Matrix3D transform = getTransform();
+		Class<? extends Node3D> clazz = getClass();
+		Matrix3D transform = getTransform();
 		return clazz.getSimpleName() + '@' + Integer.toHexString( hashCode() ) + "{tag=" + getTag() + ",transform=" + transform.toShortFriendlyString() + '}';
 	}
 }

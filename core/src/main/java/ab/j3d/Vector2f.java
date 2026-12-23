@@ -18,6 +18,8 @@
  */
 package ab.j3d;
 
+import lombok.*;
+import org.jspecify.annotations.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -27,7 +29,7 @@ import java.util.*;
  *
  * @author  Peter S. Heijnen
  */
-public final class Vector2f
+public class Vector2f
 	implements Serializable
 {
 	/**
@@ -58,68 +60,26 @@ public final class Vector2f
 	/**
 	 * X component of 2D vector.
 	 */
-	private float _x;
+	@Getter
+	@Setter
+	private float x;
 
 	/**
 	 * Y component of 2D vector.
 	 */
-	private float _y;
+	@Getter
+	@Setter
+	private float y;
 
 	/**
 	 * Serialized data version.
 	 */
 	private static final long serialVersionUID = 3198558829683527053L;
 
-	/**
-	 * Construct new vector.
-	 *
-	 * @param   x  X-coordinate of vector.
-	 * @param   y  Y-coordinate of vector.
-	 */
-	public Vector2f( final float x, final float y )
+	public Vector2f( float x, float y )
 	{
-		_x = x;
-		_y = y;
-	}
-
-	/**
-	 * Get X component of 2D vector.
-	 *
-	 * @return  X component of 2D vector.
-	 */
-	public float getX()
-	{
-		return _x;
-	}
-
-	/**
-	 * Get Y component of 2D vector.
-	 *
-	 * @return  Y component of 2D vector.
-	 */
-	public float getY()
-	{
-		return _y;
-	}
-
-	/**
-	 * Set X component of 2D vector.
-	 *
-	 * @param   x   X component of 2D vector.
-	 */
-	public void setX( final float x )
-	{
-		_x = x;
-	}
-
-	/**
-	 * Set Y component of 2D vector.
-	 *
-	 * @param   y   component of 2D vector.
-	 */
-	public void setY( final float y )
-	{
-		_y = y;
+		this.x = x;
+		this.y = y;
 	}
 
 	/**
@@ -127,7 +87,7 @@ public final class Vector2f
 	 *
 	 * @param   source  Source vector to copy.
 	 */
-	public void set( final Vector2f source )
+	public void set( Vector2f source )
 	{
 		set( source.getX(), source.getY() );
 	}
@@ -138,7 +98,7 @@ public final class Vector2f
 	 * @param   x  X-coordinate of vector.
 	 * @param   y  Y-coordinate of vector.
 	 */
-	public void set( final float x, final float y )
+	public void set( float x, float y )
 	{
 		setX( x );
 		setY( y );
@@ -154,7 +114,7 @@ public final class Vector2f
 	 * @return  <code>Vector2D</code> object;
 	 *          <code>null</code> if property value is absent/invalid.
 	 */
-	public static Vector2f getProperty( final Properties properties, final String name )
+	public static Vector2f getProperty( Properties properties, String name )
 	{
 		return getProperty( properties, name, null );
 	}
@@ -170,11 +130,11 @@ public final class Vector2f
 	 * @return  <code>Vector2D</code> object;
 	 *          <code>defaultValue</code> if property value is absent/invalid.
 	 */
-	public static Vector2f getProperty( final Properties properties, final String name, final Vector2f defaultValue )
+	public static Vector2f getProperty( @Nullable Properties properties, String name, @Nullable Vector2f defaultValue )
 	{
 		Vector2f result = defaultValue;
 
-		final String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
+		String stringValue = ( properties != null ) ? properties.getProperty( name, null ) : null;
 		if ( stringValue != null )
 		{
 			try
@@ -195,7 +155,7 @@ public final class Vector2f
 	 *
 	 * @return  angle between vectors in radians.
 	 */
-	public static float angle( final Vector2f v1, final Vector2f v2 )
+	public static float angle( Vector2f v1, Vector2f v2 )
 	{
 		return (float)Math.acos( (double)cosAngle( v1, v2 ) );
 	}
@@ -209,7 +169,7 @@ public final class Vector2f
 	 * @return  <code>true</code> if the vectors are parallel;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean areParallel( final Vector2f v1, final Vector2f v2 )
+	public static boolean areParallel( Vector2f v1, Vector2f v2 )
 	{
 		return MathTools.almostEqual( Math.abs( cosAngle( v1, v2 ) ), 1.0f );
 	}
@@ -223,7 +183,7 @@ public final class Vector2f
 	 * @return  <code>true</code> if the vectors define the same direction;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean areSameDirection( final Vector2f v1, final Vector2f v2 )
+	public static boolean areSameDirection( Vector2f v1, Vector2f v2 )
 	{
 		return MathTools.almostEqual( cosAngle( v1, v2 ), 1.0f );
 	}
@@ -237,7 +197,7 @@ public final class Vector2f
 	 * @return  <code>true</code> if the vectors are perpendicular;
 	 *          <code>false</code> if not.
 	 */
-	public static boolean arePerpendicular( final Vector2f v1, final Vector2f v2 )
+	public static boolean arePerpendicular( Vector2f v1, Vector2f v2 )
 	{
 		return MathTools.almostEqual( dot( v1, v2 ), 0.0f );
 	}
@@ -250,9 +210,9 @@ public final class Vector2f
 	 *
 	 * @return  cos(angle) between vectors.
 	 */
-	public static float cosAngle( final Vector2f v1, final Vector2f v2 )
+	public static float cosAngle( Vector2f v1, Vector2f v2 )
 	{
-		final float l = v1.length() * v2.length();
+		float l = v1.length() * v2.length();
 		return ( l == 0.0f ) ? 0.0f : ( dot( v1, v2 ) / l );
 	}
 
@@ -266,7 +226,7 @@ public final class Vector2f
 	 *
 	 * @return  Z component of 3D vector resulting from cross product between 2D vectors.
 	 */
-	public static float crossZ( final float x1, final float y1, final float x2, final float y2 )
+	public static float crossZ( float x1, float y1, float x2, float y2 )
 	{
 		return x1 * y2 - y1 * x2;
 	}
@@ -280,7 +240,7 @@ public final class Vector2f
 	 *
 	 * @return  Z component of 3D vector resulting from cross product between 2D vectors.
 	 */
-	public static float crossZ( final Vector2f v1, final Vector2f v2 )
+	public static float crossZ( Vector2f v1, Vector2f v2 )
 	{
 		return crossZ( v1.getX(), v1.getY(), v2.getX(), v2.getY() );
 	}
@@ -293,7 +253,7 @@ public final class Vector2f
 	 *
 	 * @return  Distance between this and the specified other vector.
 	 */
-	public static float distanceBetween( final Vector2f p1, final Vector2f p2 )
+	public static float distanceBetween( Vector2f p1, Vector2f p2 )
 	{
 		return length( p1.getX() - p2.getX(), p1.getY() - p2.getY() );
 	}
@@ -305,7 +265,7 @@ public final class Vector2f
 	 *
 	 * @return  Distance between this and the other vector.
 	 */
-	public float distanceTo( final Vector2f other )
+	public float distanceTo( Vector2f other )
 	{
 		return distanceBetween( this, other );
 	}
@@ -321,7 +281,7 @@ public final class Vector2f
 	 *
 	 * @return  Dot product.
 	 */
-	public static float dot( final float x1, final float y1, final float x2, final float y2 )
+	public static float dot( float x1, float y1, float x2, float y2 )
 	{
 		return x1 * x2 + y1 * y2;
 	}
@@ -335,7 +295,7 @@ public final class Vector2f
 	 *
 	 * @return  Dot product.
 	 */
-	public static float dot( final Vector2f v1, final Vector2f v2 )
+	public static float dot( Vector2f v1, Vector2f v2 )
 	{
 		return dot( v1.getX(), v1.getY(), v2.getX(), v2.getY() );
 	}
@@ -350,7 +310,7 @@ public final class Vector2f
 	 *
 	 * @see   MathTools#almostEqual
 	 */
-	public boolean almostEquals( final Vector2f other )
+	public boolean almostEquals( @Nullable Vector2f other )
 	{
 		return ( other != null )
 		       && ( ( other == this )
@@ -369,7 +329,7 @@ public final class Vector2f
 	 *
 	 * @see     MathTools#almostEqual
 	 */
-	public boolean almostEquals( final float otherX, final float otherY )
+	public boolean almostEquals( float otherX, float otherY )
 	{
 		return MathTools.almostEqual( getX(), otherX ) &&
 		       MathTools.almostEqual( getY(), otherY );
@@ -384,30 +344,22 @@ public final class Vector2f
 	 * @return  <code>true</code> if vectors are equal;
 	 *          <code>false</code> if not.
 	 */
-	public boolean equals( final float otherX, final float otherY )
+	public boolean equals( float otherX, float otherY )
 	{
 		return ( otherX == getX() ) && ( otherY == getY() );
 	}
 
-	public boolean equals( final Object other )
+	public boolean equals( @Nullable Object other )
 	{
-		final boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
-		else if ( other instanceof Vector2f )
+		if ( other instanceof Vector2f v )
 		{
-			final Vector2f v = (Vector2f)other;
-			result = equals( v.getX(), v.getY() );
+			return equals( v.getX(), v.getY() );
 		}
-		else
-		{
-			result = false;
-		}
-
-		return result;
+		return false;
 	}
 
 	public int hashCode()
@@ -429,21 +381,21 @@ public final class Vector2f
 	 *
 	 * @see     #toString()
 	 */
-	public static Vector2f fromString( final String value )
+	public static Vector2f fromString( @Nullable String value )
 	{
 		if ( value == null )
 		{
 			throw new NullPointerException( "value" );
 		}
 
-		final int comma = value.indexOf( (int)',' );
+		int comma = value.indexOf( (int)',' );
 		if ( comma < 1 )
 		{
 			throw new IllegalArgumentException( "comma" );
 		}
 
-		final float x = Float.parseFloat( value.substring( 0, comma ) );
-		final float y = Float.parseFloat( value.substring( comma + 1 ) );
+		float x = Float.parseFloat( value.substring( 0, comma ) );
+		float y = Float.parseFloat( value.substring( comma + 1 ) );
 
 		return new Vector2f( x, y );
 	}
@@ -466,10 +418,10 @@ public final class Vector2f
 	 *
 	 * @return  Length of vector.
 	 */
-	public static float length( final float x, final float y )
+	public static float length( float x, float y )
 	{
-		final double dx = (double)x;
-		final double dy = (double)y;
+		double dx = (double)x;
+		double dy = (double)y;
 		return (float)Math.sqrt( dx * dx + dy * dy );
 	}
 
@@ -480,7 +432,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f minus( final Vector2f other )
+	public Vector2f minus( Vector2f other )
 	{
 		return minus( other.getX(), other.getY() );
 	}
@@ -493,7 +445,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f minus( final float otherX, final float otherY )
+	public Vector2f minus( float otherX, float otherY )
 	{
 		return new Vector2f( getX() - otherX, getY() - otherY );
 	}
@@ -503,7 +455,7 @@ public final class Vector2f
 	 *
 	 * @param   other   Vector to subtract from this vector.
 	 */
-	public void minusLocal( final Vector2f other )
+	public void minusLocal( Vector2f other )
 	{
 		minusLocal( other.getX(), other.getY() );
 	}
@@ -514,7 +466,7 @@ public final class Vector2f
 	 * @param   otherX  X-coordinate of vector.
 	 * @param   otherY  Y-coordinate of vector.
 	 */
-	public void minusLocal( final float otherX, final float otherY )
+	public void minusLocal( float otherX, float otherY )
 	{
 		set( getX() - otherX, getY() - otherY );
 	}
@@ -526,7 +478,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f scale( final float scale )
+	public Vector2f scale( float scale )
 	{
 		return new Vector2f( getX() * scale, getY() * scale );
 	}
@@ -539,7 +491,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f scale( final float scaleX, final float scaleY )
+	public Vector2f scale( float scaleX, float scaleY )
 	{
 		return new Vector2f( getX() * scaleX, getY() * scaleY );
 	}
@@ -549,7 +501,7 @@ public final class Vector2f
 	 *
 	 * @param   scale   Scale multiplication factor.
 	 */
-	public void scaleLocal( final float scale )
+	public void scaleLocal( float scale )
 	{
 		scaleLocal( scale, scale );
 	}
@@ -560,7 +512,7 @@ public final class Vector2f
 	 * @param   scaleX  X scale multiplication factor.
 	 * @param   scaleY  Y scale multiplication factor.
 	 */
-	public void scaleLocal( final float scaleX, final float scaleY )
+	public void scaleLocal( float scaleX, float scaleY )
 	{
 		set( scaleX * getX(), scaleY * getY() );
 	}
@@ -573,7 +525,7 @@ public final class Vector2f
 	 */
 	public Vector2f normalize()
 	{
-		final float l = length();
+		float l = length();
 		return ( ( l == 0.0f ) || ( l == 1.0f ) ) ? this : new Vector2f( getX() / l, getY() / l );
 	}
 
@@ -586,9 +538,9 @@ public final class Vector2f
 	 *
 	 * @return  Normalized vector.
 	 */
-	public static Vector2f normalize( final float x, final float y )
+	public static Vector2f normalize( float x, float y )
 	{
-		final float l = length( x, y );
+		float l = length( x, y );
 		return ( l == 0.0f ) ? ZERO : new Vector2f( x / l, y / l );
 	}
 
@@ -599,7 +551,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f plus( final Vector2f other )
+	public Vector2f plus( Vector2f other )
 	{
 		return new Vector2f( getX() + other.getX(), getY() + other.getY() );
 	}
@@ -612,7 +564,7 @@ public final class Vector2f
 	 *
 	 * @return  Resulting vector.
 	 */
-	public Vector2f plus( final float otherX, final float otherY )
+	public Vector2f plus( float otherX, float otherY )
 	{
 		return new Vector2f( getX() + otherX, getY() + otherY );
 	}
@@ -622,7 +574,7 @@ public final class Vector2f
 	 *
 	 * @param   other   Vector to add to this vector.
 	 */
-	public void plusLocal( final Vector2f other )
+	public void plusLocal( Vector2f other )
 	{
 		plusLocal( other.getX(), other.getY() );
 	}
@@ -633,7 +585,7 @@ public final class Vector2f
 	 * @param   otherX  X-coordinate of vector.
 	 * @param   otherY  Y-coordinate of vector.
 	 */
-	public void plusLocal( final float otherX, final float otherY )
+	public void plusLocal( float otherX, float otherY )
 	{
 		set( getX() + otherX, getY() + otherY );
 	}
@@ -667,9 +619,9 @@ public final class Vector2f
 	 *
 	 * @return  Human-readable representation of <code>Vector2D</code> object.
 	 */
-	public static String toFriendlyString( final Vector2f vector )
+	public static String toFriendlyString( @Nullable Vector2f vector )
 	{
-		final DecimalFormat df = new DecimalFormat( "0.00" );
+		var df = new DecimalFormat( "0.00" );
 		return ( vector == null ) ? "null"
 			: "[ " + df.format( (double)vector.getX() ) +
 			  ", " + df.format( (double)vector.getY() ) + " ]";
