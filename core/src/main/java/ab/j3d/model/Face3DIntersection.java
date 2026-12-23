@@ -178,5 +178,4 @@ public class Face3DIntersection
 
 		return result;
 	}
-
 }

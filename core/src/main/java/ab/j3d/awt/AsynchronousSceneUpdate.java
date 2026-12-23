@@ -29,7 +29,6 @@ import javax.swing.*;
 
 import ab.j3d.model.*;
 
-
 /**
  * <p>Encapsulates a set of changes to the scene. This implementation
  * prepares updates asynchronously using a given {@link ExecutorService}.

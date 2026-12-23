@@ -125,5 +125,4 @@ public class StandardMapping extends DataChunk
 		os.writeFloat( planIconH );
 		os.writeFloat( cylIconH );
 	}
-
 }

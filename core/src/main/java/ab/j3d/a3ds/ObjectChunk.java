@@ -122,5 +122,4 @@ public class ObjectChunk extends HierarchyChunk
 
 		writeSubChunks( os );
 	}
-
 }

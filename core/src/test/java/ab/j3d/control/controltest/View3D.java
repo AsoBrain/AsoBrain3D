@@ -147,7 +147,6 @@ public class View3D
 		Vector3D from;
 
 		switch( viewType ){
-
 			case TOP_VIEW -> from = new Vector3D( 0.0 , 0.0 , 200.0 );
 			case FRONT_VIEW -> from = new Vector3D( 0.0 , -200.0 , 0.0 );
 			case LEFT_VIEW -> from = new Vector3D( -200.0 , 0.0 , 0.0 );

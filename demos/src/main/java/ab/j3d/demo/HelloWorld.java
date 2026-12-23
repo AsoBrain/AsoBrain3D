@@ -124,5 +124,4 @@ public class HelloWorld
 		ShapeTools.addText( builder, Matrix3D.getTransform( -90.0, 0.0, 0.0, 0.0, 0.0, 0.0 ), text, font, 1.0, 0.5, 0.5, 0.5, 0.5, 0.025, BasicAppearances.CHROME, uvMap, BasicAppearances.CHROME, uvMap, BasicAppearances.GOLD, uvMap );
 		return builder.getObject3D();
 	}
-
 }

@@ -2,7 +2,6 @@ package ab.j3d.loader;
 
 import java.io.Serializable;
 
-
 public class ModelFile
 implements Serializable
 {
@@ -18,5 +17,4 @@ implements Serializable
 	public  byte[] thumbnail;
 	public  String name;
 	public static final String TABLE_NAME = "JarFiles";
-
 }

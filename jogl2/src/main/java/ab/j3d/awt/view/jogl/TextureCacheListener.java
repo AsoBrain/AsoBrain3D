@@ -21,7 +21,6 @@
  */
 package ab.j3d.awt.view.jogl;
 
-
 /**
  * Event listener that is notified by a texture cache when the state of
  * a texture changes.

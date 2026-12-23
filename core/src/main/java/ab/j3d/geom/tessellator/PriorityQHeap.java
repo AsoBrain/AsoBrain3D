@@ -112,7 +112,6 @@ class PriorityQHeap
 		}
 	}
 
-
 	void floatUp( int curr )
 	{
 		PQnode[] n = nodes;

@@ -23,7 +23,6 @@ import java.io.*;
 
 import ab.j3d.*;
 
-
 /**
  * Pov Vector (also used to define colors).
  * <pre>

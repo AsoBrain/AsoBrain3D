@@ -666,7 +666,6 @@ public class ObjWriter
 		Tessellation tessellation = face.getTessellation();
 		for ( TessellationPrimitive primitive : tessellation.getPrimitives() )
 		{
-
 			int[] triangles = primitive.getTriangles();
 			for ( int i = 0; i < triangles.length; i += 3 )
 			{
@@ -759,7 +758,6 @@ public class ObjWriter
 	 */
 	private Map<Node3DPath, Map<Vertex3D, ObjVertex>> createVertexMap( Iterable<Node3DPath> nodes )
 	{
-
 		Map<Node3DPath, Map<Vertex3D, ObjVertex>> vertexMaps = new IdentityHashMap<>();
 		for ( Node3DPath path : nodes )
 		{

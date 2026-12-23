@@ -229,6 +229,5 @@ public class Contour
 		{
 			super( x, y );
 		}
-
 	}
 }

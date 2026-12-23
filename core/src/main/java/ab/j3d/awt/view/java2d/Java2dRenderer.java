@@ -482,7 +482,6 @@ public class Java2dRenderer
 		Color4 fillColor = renderStyle.isFillEnabled() ? renderStyle.getFillColor() : null;
 		boolean applyLighting = renderStyle.isFillLightingEnabled();
 
-
 		double zz = object2view.zz;
 		double xz = object2view.xz;
 		double yz = object2view.yz;

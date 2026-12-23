@@ -269,7 +269,6 @@ public class BasicAppearance
 		return reflectionMap;
 	}
 
-
 	/**
 	 * Set reflection color/intensity of (specular) reflections.
 	 *

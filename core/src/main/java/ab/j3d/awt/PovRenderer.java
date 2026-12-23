@@ -65,7 +65,6 @@ public class PovRenderer
 		File actualImageFile;
 		if ( imageFile == null )
 		{
-
 			actualImageFile = File.createTempFile( povFile.getName(), ".png", actualPovFile.getParentFile() );
 			actualImageFile.deleteOnExit();
 		}
@@ -325,7 +324,6 @@ public class PovRenderer
 							{
 								/* ignore */
 							}
-
 						}
 					}
 					else if ( log != null )

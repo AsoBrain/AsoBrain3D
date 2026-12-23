@@ -63,5 +63,4 @@ public class BasicTriangle3D
 		this.p3 = p3;
 		this.twoSided = twoSided;
 	}
-
 }

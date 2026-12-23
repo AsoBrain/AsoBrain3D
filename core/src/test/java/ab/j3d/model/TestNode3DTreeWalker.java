@@ -79,7 +79,6 @@ class TestNode3DTreeWalker
 	protected void setUp()
 		throws Exception
 	{
-
 		var root = new Node3D();
 		Node3D transform1 = new Transform3D( Matrix3D.getTranslation( 10.0, 0.0, 0.0 ) );
 		root.addChild( transform1 );

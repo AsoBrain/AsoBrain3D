@@ -371,7 +371,6 @@ public class PovScene
 		write( getPovWriter( out, textureLibrary ) );
 	}
 
-
 	/**
 	 * Saves the current scene as a .pov file.
 	 *

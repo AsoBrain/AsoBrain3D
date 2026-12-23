@@ -32,7 +32,6 @@ import javax.swing.*;
 import ab.j3d.control.*;
 import ab.j3d.model.*;
 
-
 /**
  * This class defines an action for a {@link ContentNode}. This action includes
  * information about the pointer intersection in a 3D view when the action was

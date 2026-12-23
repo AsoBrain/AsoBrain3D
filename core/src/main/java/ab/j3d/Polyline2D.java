@@ -232,7 +232,6 @@ public class Polyline2D
 		encloseCache = original.encloseCache;
 	}
 
-
 	/**
 	 * Clear all points in the polyline.
 	 */
@@ -951,7 +950,6 @@ public class Polyline2D
 		return result;
 	}
 
-
 	/**
 	 * Gets the intersecting area of two convex Polyline2D's.
 	 *
@@ -1493,7 +1491,6 @@ public class Polyline2D
 			{
 				result = new Polyline2D( 1 );
 				result.addCopyOf( p1Inside ? p1 : p2 );
-
 			}
 			else
 			{
@@ -2593,7 +2590,6 @@ public class Polyline2D
 				     ( ( px - x1 ) / ( x2 - x1 ) == ( py - y1 ) / ( y2 - y1 ) ) )
 					return true;
 			}
-
 		}
 
 		return false;
@@ -2613,7 +2609,6 @@ public class Polyline2D
 	 */
 	private static boolean isIntersectingRectangleRectangle( Rectangle2D rectangle1 , Rectangle2D rectangle2 )
 	{
-
 		return ( ( rectangle1.getMinX() <= rectangle2.getMaxX() ) &&
 		         ( rectangle1.getMaxX() >= rectangle2.getMinX() ) &&
 		         ( rectangle1.getMinY() <= rectangle2.getMaxY() ) &&
@@ -2712,7 +2707,6 @@ public class Polyline2D
 				segment = segments.get( i );
 				head = segment.getPoint( 0 );
 				tail = segment.getPoint( segment.getPointCount() - 1 );
-
 
 				if ( lastTail.almostEquals( head , 0.01 ) )
 				{
@@ -2882,7 +2876,6 @@ public class Polyline2D
 		return result;
 	}
 
-
 	/**
 	 * Transform a polyline using the specified transformation matrix. Although
 	 * the matrix is specifies a 3D transformation, only the X and Y components
@@ -2940,7 +2933,6 @@ public class Polyline2D
 		}
 		else if ( obj instanceof Polyline2D other )
 		{
-
 			if ( getPointCount() == other.getPointCount() )
 			{
 				result = true;
@@ -2969,7 +2961,6 @@ public class Polyline2D
 		}
 		else if ( obj instanceof Polyline2D other )
 		{
-
 			if ( getPointCount() == other.getPointCount() )
 			{
 				result = true;

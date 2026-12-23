@@ -61,5 +61,4 @@ public class ContentNodeContextMenu
 		this.controlInputEvent  = controlInputEvent;
 		this.face3DIntersection = face3DIntersection;
 	}
-
 }

@@ -58,7 +58,6 @@ public class AnimatedHelloWorld
 				var demo = new AnimatedHelloWorld();
 				Ab3dExample.createFrame( demo.getClass().getSimpleName(), 800, 600, demo.init( "luscious" ) );
 				demo.start();
-
 			}
 		} );
 	}

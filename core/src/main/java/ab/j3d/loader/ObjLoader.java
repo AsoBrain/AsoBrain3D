@@ -799,7 +799,6 @@ public class ObjLoader
 	private void loadMtlFile( ResourceLoader loader, String mtlFilePath )
 		throws IOException
 	{
-
 		InputStream in = loader.getResourceAsStream( mtlFilePath );
 		try
 		{

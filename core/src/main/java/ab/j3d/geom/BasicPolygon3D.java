@@ -110,5 +110,4 @@ public class BasicPolygon3D
 		}
 		return result;
 	}
-
 }

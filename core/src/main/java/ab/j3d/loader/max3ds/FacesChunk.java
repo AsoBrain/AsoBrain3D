@@ -70,7 +70,6 @@ class FacesChunk
 		super.processChunk( in, chunkType, remainingChunkBytes - ( 2 + numberOfFaces * ( 3 * 2 + 2 ) ) );
 	}
 
-
 	@Override
 	protected void processChildChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException

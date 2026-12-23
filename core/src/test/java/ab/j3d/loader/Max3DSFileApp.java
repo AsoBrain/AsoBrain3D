@@ -73,7 +73,6 @@ public class Max3DSFileApp
 //			final String   path      = "woman9/woman1.3ds"; // full nudity
 //			final String   path      = "tricycle/trecic3.3ds";
 
-
 			var maxFile = new Max3DSFile( new FileInputStream( path ) );
 
 			Bounds3D bounds   = Bounds3D.EMPTY; // object3d.getBounds( null , null );

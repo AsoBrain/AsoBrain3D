@@ -363,7 +363,6 @@ extends Object3D
 			 */
 			if ( !containsPoint && other instanceof Cylinder3D otherCylinder )
 			{
-
 				/*
 				 * Only solid cylinders can contain anything.
 				 */

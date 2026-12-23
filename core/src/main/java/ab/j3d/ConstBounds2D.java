@@ -83,5 +83,4 @@ public class ConstBounds2D
 	{
 		return new VarBounds2D( this );
 	}
-
 }

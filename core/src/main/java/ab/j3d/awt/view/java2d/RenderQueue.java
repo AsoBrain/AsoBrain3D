@@ -420,7 +420,6 @@ public class RenderQueue
 								}
 							}
 
-
 							if ( relation == IN_FRONT )
 							{
 								/**
@@ -494,7 +493,6 @@ public class RenderQueue
 							{
 //								out.writeln( "this polygon is behind or parallel to the other, continuing sorting" );
 							}
-
 						}
 						else
 						{
@@ -511,7 +509,6 @@ public class RenderQueue
 //					out.writeln( "no overlap in z. ( Polygon minZ " + polygon._minZ + ", maxZ " + polygon._maxZ+ " ) ( Other minZ " + other._minZ+ ", maxZ " + other._maxZ+ " )" );
 				}
 			}
-
 		}
 		/**
 		 * Finally, after the polygon has been tested against all other polygons

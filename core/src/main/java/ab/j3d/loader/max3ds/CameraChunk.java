@@ -45,7 +45,6 @@ class CameraChunk
 
 	float far;
 
-
 	CameraChunk( InputStream in, int chunkType, int remainingChunkBytes )
 		throws IOException
 	{

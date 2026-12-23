@@ -409,5 +409,4 @@ extends Node3D
 			setAttenuation( 0, 0, 2 / ( fallOff * fallOff ) );
 		}
 	}
-
 }

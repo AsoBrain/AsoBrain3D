@@ -110,5 +110,4 @@ extends Node3D
 		this.ceiling = ceiling;
 		this.floor = floor;
 	}
-
 }

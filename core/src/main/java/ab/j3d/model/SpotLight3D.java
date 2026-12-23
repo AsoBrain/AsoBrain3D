@@ -95,5 +95,4 @@ public class SpotLight3D
 		setDirection( direction );
 		setSpreadAngle( spreadAngle );
 	}
-
 }

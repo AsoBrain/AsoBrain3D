@@ -29,7 +29,6 @@ package ab.j3d.control.controltest.model;
  */
 public interface Rotatable
 {
-
 	/**
 	 * Returns this element's rotation around the X-axis.
 	 *

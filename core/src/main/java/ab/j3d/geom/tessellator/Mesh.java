@@ -116,7 +116,6 @@ public class Mesh
 
 			return result;
 		}
-
 	}
 
 	final WindingRule windingRule;
@@ -597,7 +596,6 @@ public class Mesh
 			}
 			if ( !joiningLoops )
 			{
-
 				/* We split one loop into two -- the new loop is eDst.Lface.
 				 * Make sure the old face points to a valid half-edge.
 				 */

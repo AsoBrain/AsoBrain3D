@@ -733,7 +733,6 @@ public class GeometryTools
 			double ua = n1 / d;
 			if ( ( ua >= -EPSILON ) && ( ua <= ( 1.0 + EPSILON ) ) ) // float round error fix
 			{
-
 				double n2 = ( x2 - x1 ) * ( y1 - y3 ) - ( y2 - y1 ) * ( x1 - x3 );
 				double ub = n2 / d;
 

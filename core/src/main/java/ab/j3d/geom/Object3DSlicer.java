@@ -1094,7 +1094,6 @@ public class Object3DSlicer
 						}
 						else // going from bottom to top
 						{
-
 							bottomNext.set( curIndex, topNext.size() );
 							topNext.add( nextIndex );
 							bottomNext.add( -1 );
@@ -1281,7 +1280,6 @@ public class Object3DSlicer
 								newBottomOutline.add( bottomFace.getVertexIndex( intersectionPoint, getVertexIndex( bottomObject, intersectionPoint ), 0.0f, 0.0f ) );
 							}
 						}
-
 					}
 
 					// add current vertex to bottom or top outline
@@ -1300,7 +1298,6 @@ public class Object3DSlicer
 							newBottomOutline.add( copyFaceVertex( object, face, vertexIndex, bottomObject, bottomFace, bottomObjectVertexMap, bottomFaceVertexMap ) );
 						}
 					}
-
 
 					prevPoint = curPoint;
 					prevDist = curDist;

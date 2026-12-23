@@ -60,5 +60,4 @@ public class ContentNodeUpdateEvent
 		super( node );
 		this.id = id;
 	}
-
 }

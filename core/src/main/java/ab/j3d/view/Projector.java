@@ -832,5 +832,4 @@ public abstract class Projector
 			);
 		}
 	}
-
 }

@@ -935,7 +935,6 @@ public class ColladaWriter
 			writer.endTag( NS_COLLADA_1_4, "technique" );
 			writer.endTag( NS_COLLADA_1_4, "profile_COMMON" );
 			writer.endTag( NS_COLLADA_1_4, "effect" );
-
 		}
 
 		writer.endTag( NS_COLLADA_1_4, "library_effects" );

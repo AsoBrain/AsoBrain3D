@@ -130,5 +130,4 @@ public class JOGLEngine
 
 		return sharedDrawable;
 	}
-
 }

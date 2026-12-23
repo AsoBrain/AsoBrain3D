@@ -25,7 +25,6 @@ import org.jspecify.annotations.*;
 import java.io.*;
 import java.util.*;
 
-
 /**
  * Free patch object of triangles.
  * <pre>

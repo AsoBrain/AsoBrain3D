@@ -71,7 +71,6 @@ public class SelectionControl
 				{
 					if ( id instanceof TetraHedron hedron )
 					{
-
 						// FIXME: broken
 /*
 						final Object3D object = intersection.getObject();

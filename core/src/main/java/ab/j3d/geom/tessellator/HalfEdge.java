@@ -219,7 +219,6 @@ class HalfEdge
 			spliceEdge( this, symmetric.ccwAroundLeftFace );
 			if ( !joiningLoops )
 			{
-
 				/* We are splitting one loop into two -- create a new loop for eDel. */
 				makeFace( this, leftFace );
 			}
@@ -352,7 +351,6 @@ class HalfEdge
 
 		if ( !joiningLoops )
 		{
-
 			/* We split one loop into two -- the new loop is eNew.Lface */
 			makeFace( result, eOrg.leftFace );
 		}

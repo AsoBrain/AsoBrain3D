@@ -24,7 +24,6 @@ import org.junit.jupiter.api.*;
 import java.awt.*;
 import java.awt.geom.*;
 
-
 /**
  * Provides methods for testing classes that use {@link Shape}.
  *
@@ -72,7 +71,6 @@ public class ShapeTester
 			for ( int i = 0; i < 6; i++ )
 			{
 				Assertions.assertEquals( expectedCoords[ i ], actualCoords[ i ], 0.001, message + ": segments[" + segmentIndex + "].coords[ " + i + " ]" );
-
 			}
 
 			segmentIndex++;

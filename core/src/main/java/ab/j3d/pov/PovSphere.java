@@ -23,7 +23,6 @@ import java.io.*;
 
 import ab.j3d.*;
 
-
 /**
  * Pov Sphere.
  * <pre>

@@ -327,7 +327,6 @@ class TestTessellator
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( primitive );
-
 		}
 
 		sb.append( "\n\tClockwise primitives:" );
@@ -338,7 +337,6 @@ class TestTessellator
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( primitive );
-
 		}
 
 		sb.append( "\n\tCounter-clockwise outlines:" );
@@ -349,7 +347,6 @@ class TestTessellator
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( Arrays.toString( outline ) );
-
 		}
 
 		sb.append( "\n\tClockwise outlines:" );
@@ -360,7 +357,6 @@ class TestTessellator
 			sb.append( i );
 			sb.append( "]: " );
 			sb.append( Arrays.toString( outline ) );
-
 		}
 
 		sb.append( "\n\tVertices:" );
@@ -371,8 +367,6 @@ class TestTessellator
 			sb.append( i );
 			sb.append( "]=" );
 			sb.append( vertex.toFriendlyString() );
-
 		}
 	}
-
 }

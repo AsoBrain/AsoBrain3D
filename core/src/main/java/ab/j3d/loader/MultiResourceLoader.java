@@ -25,7 +25,6 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-
 /**
  * Combines multiple resource loaders, providing access to their combined
  * resources.

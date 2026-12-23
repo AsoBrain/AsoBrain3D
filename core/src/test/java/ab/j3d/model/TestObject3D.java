@@ -85,7 +85,6 @@ class TestObject3D
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 		assertTrue( local.almostEquals( 0.0, 0.0, 0.0 ), "The object was not intersected at the right place" );
 
-
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform1, new BasicRay3D( -25.0, -500.0, -25.0, 0.0, 1.0, 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );
 
@@ -98,7 +97,6 @@ class TestObject3D
 		assertEquals( "Plane", tag1, "The wrong object was intersected" );
 		assertTrue( intersectionPoint.almostEquals( -25.0, 0.0, -25.0 ), "The object was not intersected at the right place" );
 		assertTrue( local.almostEquals( -25.0, 25.0, 0.0 ), "The object was not intersected at the right place" );
-
 
 		selection = twoSidedPlaneOnZ0.getIntersectionsWithRay( null, false, "Plane", new Node3DPath( null, transform1, twoSidedPlaneOnZ0 ), transform1, new BasicRay3D( -25.0, -50.0, 25.0, Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
 		assertEquals( 1, selection.size(), "Incorrect number of intersections;" );

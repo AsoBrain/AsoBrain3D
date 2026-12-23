@@ -291,7 +291,6 @@ public class Face3DBuilder
 	{
 		List<TessellationPrimitive> result;
 
-
 		boolean hasTriangles = !triangles.isEmpty();
 		boolean hasQuads = !quads.isEmpty();
 		if ( hasTriangles || hasQuads )
@@ -401,5 +400,4 @@ public class Face3DBuilder
 		triangles.clear();
 		quads.clear();
 	}
-
 }

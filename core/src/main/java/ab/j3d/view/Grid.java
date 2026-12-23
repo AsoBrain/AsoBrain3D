@@ -46,7 +46,6 @@ public class Grid
 	@Setter
 	private Matrix3D grid2wcs = Matrix3D.IDENTITY;
 
-
 	/**
 	 * Minimum X coordinate of grid in cell units.
 	 */
@@ -132,5 +131,4 @@ public class Grid
 
 		this.cellSize = cellSize;
 	}
-
 }

@@ -65,7 +65,6 @@ implements ResourceLoader
 	@SuppressWarnings ( "IOResourceOpenedButNotSafelyClosed" )
 	public @Nullable InputStream getResourceAsStream( String path )
 	{
-
 		InputStream result = null;
 
 		try

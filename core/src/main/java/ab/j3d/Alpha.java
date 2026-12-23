@@ -1010,7 +1010,6 @@ public class Alpha
 	 */
 	public static double elasticOutFunction( double time )
 	{
-
 		if ( time == 0 )
 		{
 			return 0.0;

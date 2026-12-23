@@ -20,7 +20,6 @@
  */
 package ab.j3d.model;
 
-
 /**
  * Visitor for {@link Node3D} objects. This visitor is typically envoked by a
  * {@link Node3DTreeWalker}.

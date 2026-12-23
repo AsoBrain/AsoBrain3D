@@ -245,6 +245,4 @@ public class PlanarUVMap
 		       Float.floatToIntBits( scaleV ) ^
 		       plane2wcs.hashCode();
 	}
-
-
 }

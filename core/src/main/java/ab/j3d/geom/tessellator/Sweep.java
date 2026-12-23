@@ -409,7 +409,6 @@ class Sweep
 		}
 	}
 
-
 	/**
 	 * Two vertices with idential coordinates are combined into one.
 	 * e1.Org is kept, while e2.Org is discarded.
@@ -465,7 +464,6 @@ class Sweep
 				eLo.symmetric.split();
 				Mesh.spliceMesh( eUp, eLo.symmetric.ccwAroundLeftFace );
 				regUp.dirty = regLo.dirty = true;
-
 			}
 			else if ( eUp.origin != eLo.origin )
 			{
@@ -762,7 +760,6 @@ class Sweep
 				/* Check that the edge ordering is obeyed at the Dst vertices. */
 				if ( checkForLeftSplice( regUp ) )
 				{
-
 					/*
 					 * If the upper or lower edge was marked fixUpperEdge, then
 					 * we no longer need it (since these edges are needed only for
@@ -1043,7 +1040,6 @@ class Sweep
 			{
 				HalfEdge tempHalfEdge = HalfEdge.connectEdges( eLo.symmetric.ccwAroundOrigin.symmetric, vEvent.anEdge );
 				eNew = tempHalfEdge.symmetric;
-
 			}
 			if ( reg.fixUpperEdge )
 			{

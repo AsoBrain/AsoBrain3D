@@ -69,7 +69,6 @@ public class MoveControl
 		SceneElement selection = model.getSelection();
 		if ( selection instanceof TetraHedron selectedHedron )
 		{
-
 			List<Face3DIntersection> intersections = event.getIntersections();
 			if ( !intersections.isEmpty() )
 			{
@@ -91,7 +90,6 @@ public class MoveControl
 			SceneElement selection = model.getSelection();
 			if ( selection instanceof TetraHedron selectedHedron )
 			{
-
 				PlaneMovementDragger dragger = this.dragger;
 				dragger.dragTo( event.getX(), event.getY() );
 				Vector3D newPosition = dragger.getModelEnd();

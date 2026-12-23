@@ -109,7 +109,6 @@ public class PanZoomAndRotateCameraControl
 		log.debug( "  deltaX = DEG {}", Math.toDegrees( deltaX ) );
 		log.debug( "  deltaY = DEG {}", Math.toDegrees( deltaY ) );
 
-
 		Matrix3D orientation     = Matrix3D.getRotationTransform( new Vector3D( 0.0, 0.0, eyeDistance ), Vector3D.POSITIVE_Y_AXIS, deltaX );
 		log.debug( "orientation = {}", orientation );
 

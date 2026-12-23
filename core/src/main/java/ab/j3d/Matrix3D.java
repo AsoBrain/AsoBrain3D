@@ -142,7 +142,6 @@ public class Matrix3D
 			{
 				result = 1;
 
-
 //			case 45:
 //			case 315:
 //			case -45:
@@ -153,7 +152,6 @@ public class Matrix3D
 			case 90, 270, -90, -270 ->
 			{
 				result = 0;
-
 
 //			case 135:
 //			case 225:
@@ -191,7 +189,6 @@ public class Matrix3D
 			{
 				result = 0;
 
-
 //			case 45:
 //			case 135:
 //			case -315:
@@ -202,7 +199,6 @@ public class Matrix3D
 			case 90, -270 ->
 			{
 				result = 1;
-
 
 //			case 225:
 //			case 315:

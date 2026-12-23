@@ -162,5 +162,4 @@ implements TextureLibrary
 	{
 		return getImageUrl( imagesUrl, textureMap.getName() );
 	}
-
 }

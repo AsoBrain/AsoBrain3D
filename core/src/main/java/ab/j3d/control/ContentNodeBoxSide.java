@@ -63,5 +63,4 @@ public class ContentNodeBoxSide
 	{
 		return node.getBounds();
 	}
-
 }

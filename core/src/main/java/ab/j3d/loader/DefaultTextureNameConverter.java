@@ -20,7 +20,6 @@ package ab.j3d.loader;
 
 import java.net.*;
 
-
 /**
  * Converts URLs to strings with {@link URL#toExternalForm()}.
  *

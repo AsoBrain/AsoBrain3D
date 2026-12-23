@@ -599,7 +599,6 @@ public class Object3DSlicerExample
 		return result;
 	}
 
-
 	/**
 	 * Load 3D object to slice.
 	 *

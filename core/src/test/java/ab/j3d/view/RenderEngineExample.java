@@ -172,7 +172,6 @@ public abstract class RenderEngineExample
 			{
 				e.printStackTrace();
 			}
-
 		}
 */
 

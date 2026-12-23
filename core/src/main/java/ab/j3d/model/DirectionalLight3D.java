@@ -64,5 +64,4 @@ public class DirectionalLight3D
 		setDirection( direction );
 		setIntensity( intensity );
 	}
-
 }

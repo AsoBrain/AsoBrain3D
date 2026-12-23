@@ -100,7 +100,6 @@ public class PlanarGraphics2D
 	{
 		if ( shape instanceof Line2D line )
 		{
-
 			double[] p1 = plane2image( line.getX1(), line.getY1() );
 			double[] p2 = plane2image( line.getX2(), line.getY2() );
 

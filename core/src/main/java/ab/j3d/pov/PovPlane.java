@@ -22,7 +22,6 @@ package ab.j3d.pov;
 
 import java.io.*;
 
-
 /**
  * An infinite flat surface. The plane is not a thin boundary or can be compared
  * to a sheet of paper. A plane is a solid object of infinite size that divides

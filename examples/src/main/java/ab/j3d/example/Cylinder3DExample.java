@@ -99,5 +99,4 @@ public class Cylinder3DExample
 		viewPanel.add( View3DPanel.createToolBar( view, new Locale( "nl" ) ), BorderLayout.SOUTH );
 		this.viewPanel = viewPanel;
 	}
-
 }

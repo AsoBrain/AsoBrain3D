@@ -18,7 +18,6 @@
  */
 package ab.j3d.appearance;
 
-
 /**
  * This interface defines a texture map.
  *

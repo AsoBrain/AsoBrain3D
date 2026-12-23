@@ -120,5 +120,4 @@ public abstract class DataChunk
 		os.writeLong( HEADER_SIZE + INT_SIZE );
 		os.writeInt( value );
 	}
-
 }

@@ -164,6 +164,5 @@ public class GeometryObjectManager
 			return ( ( faceGroup != null ) ? faceGroup.hashCode() : 0 ) ^
 			       ( ( type != null ) ? type.hashCode() : 0 );
 		}
-
 	}
 }

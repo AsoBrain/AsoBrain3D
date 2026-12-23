@@ -1141,7 +1141,6 @@ extends PovObject
 		out.writeln( "}" );
 	}
 
-
 	/**
 	 * This helper method writes the actual texture including all its properties to
 	 * the specified destination.

@@ -129,5 +129,4 @@ public class MappingCoordinates
 			os.writeFloat( mapY[ i ] );
 		}
 	}
-
 }

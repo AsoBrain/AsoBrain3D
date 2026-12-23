@@ -469,5 +469,4 @@ public class FrustumDemo
 			return builder.getObject3D();
 		}
 	}
-
 }

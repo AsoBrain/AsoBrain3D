@@ -216,5 +216,4 @@ public class HierarchyChunk
 			chunk.write( os );
 		}
 	}
-
 }

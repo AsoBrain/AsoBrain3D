@@ -96,5 +96,4 @@ public abstract class UVGenerator
 	 * @param z Z coordinate of 3D point to generate U/V coordinates for.
 	 */
 	public abstract void generate( double x, double y, double z );
-
 }

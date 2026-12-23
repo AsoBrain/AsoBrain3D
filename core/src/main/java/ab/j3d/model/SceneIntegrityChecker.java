@@ -373,7 +373,6 @@ public class SceneIntegrityChecker
 				error.append( i );
 				error.append( "]: " );
 				error.append( primitive );
-
 			}
 
 			error.append( "\n\tOutlines:" );
@@ -384,7 +383,6 @@ public class SceneIntegrityChecker
 				error.append( i );
 				error.append( "]: " );
 				error.append( Arrays.toString( outline ) );
-
 			}
 
 			error.append( "\n\tVertices:" );
@@ -402,7 +400,6 @@ public class SceneIntegrityChecker
 				error.append( ',' );
 				error.append( twoDecimalFormat.format( vertex.colorMapV ) );
 				error.append( ']' );
-
 			}
 
 			return error.toString();

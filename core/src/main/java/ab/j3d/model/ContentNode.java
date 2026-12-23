@@ -493,5 +493,4 @@ public class ContentNode
 	{
 		return control;
 	}
-
 }

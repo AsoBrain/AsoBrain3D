@@ -265,7 +265,6 @@ class TestShapeTools
 
 			assertAddPathToMesh( shape, expected );
 		}
-
 	}
 
 	/**
@@ -293,5 +292,4 @@ class TestShapeTools
 
 		assertEquals( expected, actual, "Shape: " + shape + "\nExpected:" + expected + "\nActual: " + actual + "\n\n" );
 	}
-
 }

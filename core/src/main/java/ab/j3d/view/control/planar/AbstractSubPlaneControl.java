@@ -27,7 +27,6 @@ import ab.j3d.*;
 import ab.j3d.control.*;
 import ab.j3d.model.*;
 
-
 /**
  * This class provides some basic functionality of a {@link SubPlaneControl}.
  *
@@ -343,5 +342,4 @@ public abstract class AbstractSubPlaneControl
 
 		return new Line2D.Double( startX, startY, endX, endY );
 	}
-
 }

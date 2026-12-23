@@ -24,7 +24,6 @@ import lombok.extern.slf4j.*;
 import java.io.*;
 import java.net.*;
 
-
 /**
  * This class implements the {@link ResourceLoader} interface for resources
  * relative to a designated URL.

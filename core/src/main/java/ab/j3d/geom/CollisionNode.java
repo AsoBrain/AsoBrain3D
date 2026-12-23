@@ -248,7 +248,6 @@ public class CollisionNode
 
 		if ( trianglesCount > 1 )
 		{
-
 			int countX = 0;
 			int countY = 0;
 			int countZ = 0;

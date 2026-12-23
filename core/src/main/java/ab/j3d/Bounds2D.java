@@ -364,7 +364,6 @@ public abstract class Bounds2D
 		}
 		if ( object instanceof Bounds2D other )
 		{
-
 			return ( ( getMinX() == other.getMinX() ) &&
 			            ( getMinY() == other.getMinY() ) &&
 			            ( getMaxX() == other.getMaxX() ) &&

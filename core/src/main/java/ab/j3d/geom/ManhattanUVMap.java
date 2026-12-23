@@ -169,5 +169,4 @@ public class ManhattanUVMap
 	{
 		return transform.hashCode();
 	}
-
 }

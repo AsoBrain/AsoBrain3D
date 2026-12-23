@@ -195,14 +195,12 @@ public abstract class Chunk
 			public static final int LIT_ROLL        = 0x4656;
 			public static final int LIT_RAY_BIAS	= 0x4658;
 
-
 		public static final int OBJ_CAMERA		= 0x4700;
 			public static final int CAM_UNKNWN01	= 0x4710;
 			public static final int CAM_UNKNWN02	= 0x4720;
 
 		public static final int OBJ_UNKNWN01	= 0x4710;
 		public static final int OBJ_UNKNWN02	= 0x4720;
-
 
 	public Chunk( int id )
 	{
@@ -436,5 +434,4 @@ public abstract class Chunk
 		os.writeInt( getID() );
 		os.writeLong( getSize() );
 	}
-
 }

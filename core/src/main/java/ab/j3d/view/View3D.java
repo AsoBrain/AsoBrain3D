@@ -850,5 +850,4 @@ public abstract class View3D
 			listener.afterFrame( this );
 		}
 	}
-
 }

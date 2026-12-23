@@ -334,5 +334,4 @@ public class OrbitCameraControl
 		translationZ = dragStartTranslationZ - toUnits * (double)event.getDragDeltaY();
 		updateTransform();
 	}
-
 }

@@ -326,7 +326,6 @@ public class Ab3dsFile
 		return createModel( materials, materialChunks );
 	}
 
-
 	/**
 	 * Get map from material names in the last loaded model to appearances.
 	 *

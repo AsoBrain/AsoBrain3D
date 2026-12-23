@@ -38,7 +38,6 @@ import java.util.*;
 public class Model
 	implements PropertyChangeListener
 {
-
 	/**
 	 * The property name for model change events.
 	 * {@link PropertyChangeListener}s listening to this property will be

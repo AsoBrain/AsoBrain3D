@@ -22,7 +22,6 @@ package ab.j3d.pov;
 
 import java.io.*;
 
-
 /**
  * A reference to declared geometry.
  *

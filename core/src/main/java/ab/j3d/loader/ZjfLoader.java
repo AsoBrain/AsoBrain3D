@@ -130,7 +130,6 @@ public class ZjfLoader
 	public static Assembly parse( URL url )
 		throws IOException
 	{
-
 		Assembly result;
 
 		InputStream is = url.openStream();
@@ -309,7 +308,6 @@ public class ZjfLoader
 					assembly.partList.add( Integer.valueOf( partNr ) );
 
 					state = READ_MEMBER;
-
 				}
 				}
 				case READ_EXPLOSION_MATRIX ->
@@ -337,7 +335,6 @@ public class ZjfLoader
 					assembly.explosionMatrixList.add( new Matrix3D( ax, bx, cx, tx, ay, by, cy, ty, az, bz, cz, tz ) );
 
 					state = READ_MEMBER;
-
 				}
 				}
 				case READ_MEMBER -> state = IN_STRUCT;
@@ -627,7 +624,6 @@ public class ZjfLoader
 					while ( ( stream.ttype != (int)'}' ) && ( stream.ttype != TT_EOF ) );
 
 					state = IN_PART;
-
 				}
 				}
 				case READ_PART_COL ->
@@ -822,7 +818,6 @@ public class ZjfLoader
 		private List<Integer> hardPoints;
 		private List<Integer> softPoints;
 		private List<Thread> threads = new ArrayList<>();
-
 	}
 
 	private static class Triangle

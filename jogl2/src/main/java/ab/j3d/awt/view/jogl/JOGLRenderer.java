@@ -1084,7 +1084,6 @@ public class JOGLRenderer
 					Node3D node = path.getNode();
 					if ( node instanceof Object3D object )
 					{
-
 						View3D view = JOGLRenderer.this.view;
 						boolean visibleByCamera = view.isVisible( path.getTransform(), object );
 
@@ -1105,7 +1104,6 @@ public class JOGLRenderer
 					}
 					else if ( node instanceof JOGLNode3D renderNode )
 					{
-
 						List<Node3DPath> paths = renderNodes.get( renderNode );
 						if ( paths == null )
 						{
@@ -2182,6 +2180,5 @@ public class JOGLRenderer
 			return ( ( object != null ) ? object.hashCode() : 0 ) ^
 			       ( ( renderStyle != null ) ? renderStyle.hashCode() : 0 );
 		}
-
 	}
 }

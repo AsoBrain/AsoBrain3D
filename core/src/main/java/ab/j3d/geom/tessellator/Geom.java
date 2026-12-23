@@ -157,7 +157,6 @@ class Geom
 		return 0;
 	}
 
-
 	/**
 	 * Given parameters a,x,b,y returns the value (b*x+a*y)/(a+b),
 	 * or (x+y)/2 if a==b==0.  It requires that a,b >= 0, and enforces
@@ -327,7 +326,6 @@ class Geom
 	{
 		return ( u.location.getY() < v.location.getY() ) || ( u.location.getY() == v.location.getY() && u.location.getX() <= v.location.getX() );
 	}
-
 
 	static final double EPSILON = 1.0e-5;
 

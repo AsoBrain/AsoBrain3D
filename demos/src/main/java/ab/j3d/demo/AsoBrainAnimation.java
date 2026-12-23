@@ -211,7 +211,6 @@ public class AsoBrainAnimation
 		@Setter
 		Alpha intensityAlpha;
 
-
 		private AlphaIntensitySpotLight3D( Vector3D direction, float spreadAngle, Alpha intensityAlpha )
 		{
 			super( direction, spreadAngle );

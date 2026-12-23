@@ -88,5 +88,4 @@ public class SceneUpdateEvent
 		this.id = id;
 		this.node = node;
 	}
-
 }

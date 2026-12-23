@@ -226,5 +226,4 @@ public class Ab3dsRGB extends DataChunk
 	{
 		return floats ? fb : byteToFloat( b );
 	}
-
 }

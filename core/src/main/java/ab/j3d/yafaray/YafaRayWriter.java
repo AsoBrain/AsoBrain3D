@@ -285,14 +285,12 @@ public class YafaRayWriter
 			{
 			{
 				writeValue( "type", "directlighting" );
-
 			}
 			}
 			case 1 ->
 			{
 			{
 				writeValue( "type", "pathtracing" );
-
 			}
 			}
 			case 2 ->
@@ -305,7 +303,6 @@ public class YafaRayWriter
 				writeInteger( "fg_samples", 64 );
 				writeBoolean( "use_background", false );
 //				writeBoolean( "show_map", true );
-
 			}
 			}
 		}

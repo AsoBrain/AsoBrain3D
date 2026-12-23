@@ -196,5 +196,4 @@ public class Tessellator
 		}
 		return result;
 	}
-
 }

@@ -513,5 +513,4 @@ public class FirstPersonCameraControl
 		setFrom( dragStartFrom.plus( movement ) );
 		setTo( dragStartTo.plus( movement ) );
 	}
-
 }

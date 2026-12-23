@@ -755,7 +755,6 @@ public abstract class BoxSide
 								Vector3D localOffset = transform.inverseRotate( offset );
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
-
 							}
 							}
 							case NORMAL ->
@@ -777,7 +776,6 @@ public abstract class BoxSide
 
 								listener.mouseDragged( event, contentNode, normal.multiply( endX - startX ) );
 								result = true;
-
 							}
 							}
 						}
@@ -807,7 +805,6 @@ public abstract class BoxSide
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
-
 						}
 						}
 						case NORMAL ->
@@ -826,7 +823,6 @@ public abstract class BoxSide
 								listener.mouseDragged( event, contentNode, localOffset );
 								result = true;
 							}
-
 						}
 						}
 					}

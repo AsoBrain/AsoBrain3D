@@ -25,7 +25,6 @@ import java.io.*;
 
 import ab.j3d.*;
 
-
 /**
  * Pov Box, 8 points / 12 faces.
  * <pre>

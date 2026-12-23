@@ -106,7 +106,6 @@ public abstract class AbstractPlaneControl
 	public void mouseDragged( ControlInputEvent event, ContentNode contentNode, Vector3D wcsEnd )
 	{
 		this.wcsEnd = wcsEnd;
-
 	}
 
 	public void mouseReleased( ControlInputEvent event, ContentNode contentNode, Vector3D wcsEnd )

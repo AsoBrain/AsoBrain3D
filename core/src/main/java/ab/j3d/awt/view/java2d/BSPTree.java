@@ -106,7 +106,6 @@ public class BSPTree
 				throw new IllegalStateException( "Back tree node for this node was already set." );
 			}
 		}
-
 	}
 
 	/**
@@ -391,21 +390,18 @@ public class BSPTree
 					{
 					{
 						root.addPolygon( poly );
-
 					}
 					}
 					case RenderQueue.BEHIND ->
 					{
 					{
 						backList.add( poly );
-
 					}
 					}
 					case RenderQueue.IN_FRONT ->
 					{
 					{
 						frontList.add( poly );
-
 					}
 					}
 					case RenderQueue.INTERSECTING ->
@@ -414,7 +410,6 @@ public class BSPTree
 						RenderedPolygon[] splitted = renderQueue.clip( poly, partitionPlane );
 						backList.add( splitted[ 0 ] );
 						frontList.add( splitted[ 1 ] );
-
 					}
 					}
 				}
@@ -508,7 +503,6 @@ public class BSPTree
 						getSortedPolygons( viewPoint, back, result, backToFront );
 						result.addAll( polygons );
 						getSortedPolygons( viewPoint, front, result, backToFront );
-
 					}
 					}
 					case RenderQueue.BEHIND ->
@@ -517,7 +511,6 @@ public class BSPTree
 						getSortedPolygons( viewPoint, front, result, backToFront );
 						result.addAll( polygons );
 						getSortedPolygons( viewPoint, back, result, backToFront );
-
 					}
 					}
 					case RenderQueue.COPLANAR ->
@@ -525,7 +518,6 @@ public class BSPTree
 					{
 						getSortedPolygons( viewPoint, back, result, backToFront );
 						getSortedPolygons( viewPoint, front, result, backToFront );
-
 					}
 					}
 				}

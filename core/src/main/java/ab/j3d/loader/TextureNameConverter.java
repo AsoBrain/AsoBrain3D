@@ -18,7 +18,6 @@
  */
 package ab.j3d.loader;
 
-
 /**
  * Performs an implementation-specific conversion of a texture name. This is
  * typically needed if the target format or container doesn't support certain

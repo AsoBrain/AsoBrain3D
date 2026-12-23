@@ -177,5 +177,4 @@ public class Ab3dsCamera
 
 		writeSubChunks( os );
 	}
-
 }

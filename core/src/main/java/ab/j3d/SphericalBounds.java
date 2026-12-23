@@ -282,7 +282,6 @@ public class SphericalBounds
 		double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
 		double normalZenith       = Math.abs( signedNormalZenith );
 
-
 		return ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
 		         ( ( normalZenith ==     0.0 ) || // top    -> azimuth is irrelevant
 		           ( normalZenith == Math.PI ) || // bottom -> azimuth is irrelevant

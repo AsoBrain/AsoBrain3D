@@ -91,5 +91,4 @@ public class PaintableTriangle
 
 		System.out.println( "Paint at x: " + x + ", y: " + y );
 	}
-
 }

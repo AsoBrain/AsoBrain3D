@@ -30,7 +30,6 @@ package ab.j3d.control.controltest.model;
  */
 public interface Resizable
 {
-
 	/**
 	 * Returns the size of this element in the x dimension.
 	 *
@@ -81,5 +80,4 @@ public interface Resizable
 	 * @param   z   New z dimension of this element.
 	 */
 	void setSize( double x, double y, double z );
-
 }

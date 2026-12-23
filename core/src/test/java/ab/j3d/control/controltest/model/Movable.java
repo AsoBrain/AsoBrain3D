@@ -31,7 +31,6 @@ package ab.j3d.control.controltest.model;
  */
 public interface Movable
 {
-
 	/**
 	 * Returns the x coordinate of the location of this element.
 	 *
@@ -82,5 +81,4 @@ public interface Movable
 	 * @param   z   new z coordinate.
 	 */
 	void setLocation( double x, double y, double z );
-
 }

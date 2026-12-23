@@ -386,7 +386,6 @@ public class FromToCameraControl
 				savedDistance = Double.parseDouble( settings.getProperty( "savedDistance" ) );
 			}
 
-
 			if ( settings.getProperty( "savedZoomFactor" ) != null )
 			{
 				savedZoomFactor = Double.parseDouble( settings.getProperty( "savedZoomFactor" ) );
@@ -413,7 +412,6 @@ public class FromToCameraControl
 			}
 
 			view.update();
-
 		}
 		catch ( NullPointerException e )
 		{
@@ -614,5 +612,4 @@ public class FromToCameraControl
 		double dy = -toUnits * event.getDragDeltaY();
 		setScene2View( dragStartScene2View.plus( dx, dy, 0 ) );
 	}
-
 }

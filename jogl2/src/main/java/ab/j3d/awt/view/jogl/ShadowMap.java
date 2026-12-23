@@ -363,5 +363,4 @@ public class ShadowMap
 		gl2.glMultMatrixd( projectionMatrix, 0 );
 		gl2.glMultMatrixd( modelviewMatrix, 0 );
 	}
-
 }

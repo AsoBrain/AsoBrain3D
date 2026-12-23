@@ -109,7 +109,6 @@ public class ShapeTools
 
 					points.clear();
 					points.add( new Contour.Point( moveX, moveY ) );
-
 				}
 				}
 				case PathIterator.SEG_LINETO ->
@@ -142,7 +141,6 @@ public class ShapeTools
 							totalAngle += angle;
 						}
 					}
-
 				}
 				}
 				case PathIterator.SEG_CLOSE ->
@@ -374,7 +372,6 @@ public class ShapeTools
 					points.clear();
 					points.add( curX );
 					points.add( curY );
-
 				}
 				}
 				case PathIterator.SEG_LINETO ->
@@ -389,7 +386,6 @@ public class ShapeTools
 						curX = x;
 						curY = y;
 					}
-
 				}
 				}
 				case PathIterator.SEG_CLOSE ->
@@ -449,7 +445,6 @@ public class ShapeTools
 					points.clear();
 					curX = 0.0;
 					curY = 0.0;
-
 				}
 				}
 			}
@@ -494,7 +489,6 @@ public class ShapeTools
 
 		if ( shape instanceof Rectangle2D rectangle )
 		{
-
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
 				return Contour.ShapeClass.VOID;
@@ -503,12 +497,10 @@ public class ShapeTools
 		}
 		if ( shape instanceof Line2D line )
 		{
-
 			return ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
 		}
 		if ( shape instanceof Arc2D arc )
 		{
-
 			if ( ( arc.getWidth() <= 0.0 ) || ( arc.getHeight() <= 0.0 ) )
 			{
 				return Contour.ShapeClass.VOID;

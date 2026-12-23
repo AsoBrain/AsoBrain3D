@@ -243,5 +243,4 @@ public class PlaneMovementDragger
 
 		return result;
 	}
-
 }

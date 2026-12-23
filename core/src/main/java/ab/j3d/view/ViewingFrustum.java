@@ -194,5 +194,4 @@ public class ViewingFrustum
 	{
 		return Vector4D.dot( plane.x, plane.y, plane.z, plane.w, x, y, z, 1.0 ) >= 0.0;
 	}
-
 }

@@ -23,7 +23,6 @@ package ab.j3d.probe;
 import java.awt.*;
 import javax.swing.*;
 
-
 /**
  * Runs the 3D capabilities probe as an application.
  *

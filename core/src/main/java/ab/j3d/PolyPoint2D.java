@@ -608,7 +608,6 @@ public class PolyPoint2D
 	 */
 	public String toString()
 	{
-
 		return ( bulge == 0.0 ) ? ( "L," + x + ',' + y ) : ( "A," + x + ',' + y + ',' + bulge );
 	}
 }

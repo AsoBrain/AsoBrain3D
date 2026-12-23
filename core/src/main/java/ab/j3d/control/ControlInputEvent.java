@@ -259,7 +259,6 @@ public class ControlInputEvent
 		{
 			if ( inputEvent instanceof MouseEvent mouseEvent )
 			{
-
 				Projector    projector    = getProjector();
 				Matrix3D     world2view   = getScene2View();
 				Matrix3D     view2world   = world2view.inverse();
