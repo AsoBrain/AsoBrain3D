@@ -209,26 +209,17 @@ public class BoxUVMap
 
 				return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 			}
-			else
-			{
-				return 0;
-			}
+			return 0;
 		}
-		else
+		if ( vertexCoordinates.size() >= 3 )
 		{
-			if ( vertexCoordinates.size() >= 3 )
-			{
-				Vector3D p0 = vertexCoordinates.getFirst();
-				Vector3D p1 = vertexCoordinates.get( 1 );
-				Vector3D p2 = vertexCoordinates.get( 2 );
+			Vector3D p0 = vertexCoordinates.getFirst();
+			Vector3D p1 = vertexCoordinates.get( 1 );
+			Vector3D p2 = vertexCoordinates.get( 2 );
 
-				return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
-			}
-			else
-			{
-				return 0;
-			}
+			return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 		}
+		return 0;
 	}
 
 	/**
@@ -263,16 +254,13 @@ public class BoxUVMap
 		{
 			return true;
 		}
-		else if ( obj instanceof BoxUVMap other )
+		if ( obj instanceof BoxUVMap other )
 		{
 			return Arrays.equals( flips, other.flips ) &&
 			         box2wcs.equals( other.box2wcs ) &&
 			         Arrays.equals( maps, other.maps );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

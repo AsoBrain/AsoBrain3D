@@ -564,7 +564,7 @@ public abstract class BoxSide
 		{
 			return edgeX1;
 		}
-		else if ( edgeX2.isEnabled() && ( x > bounds.getMaxX() - edgeX2.getWidth() ) && ( x < bounds.getMaxX() ) )
+		if ( edgeX2.isEnabled() && ( x > bounds.getMaxX() - edgeX2.getWidth() ) && ( x < bounds.getMaxX() ) )
 		{
 			return edgeX2;
 		}
@@ -590,7 +590,7 @@ public abstract class BoxSide
 		{
 			return edgeY1;
 		}
-		else if ( edgeY2.isEnabled() && ( y > bounds.getMaxY() - edgeY2.getWidth() ) && ( y < bounds.getMaxY() ) )
+		if ( edgeY2.isEnabled() && ( y > bounds.getMaxY() - edgeY2.getWidth() ) && ( y < bounds.getMaxY() ) )
 		{
 			return edgeY2;
 		}

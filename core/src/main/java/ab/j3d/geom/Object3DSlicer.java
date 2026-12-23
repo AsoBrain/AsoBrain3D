@@ -362,10 +362,7 @@ public class Object3DSlicer
 			List<FaceGroup> faceGroups = sliceObject.getFaceGroups();
 			return faceGroups.isEmpty() ? null : sliceObject;
 		}
-		else
-		{
-			return null;
-		}
+		return null;
 	}
 
 	/**

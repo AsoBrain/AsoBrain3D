@@ -846,18 +846,12 @@ public class RenderQueue
 		{
 			return new RenderedPolygon( vertexCount );
 		}
-		else
+		List<RenderedPolygon> list = lists.get( listIndex );
+		if ( ( list == null ) || list.isEmpty() )
 		{
-			List<RenderedPolygon> list = lists.get( listIndex );
-			if ( ( list == null ) || list.isEmpty() )
-			{
-				return new RenderedPolygon( vertexCount );
-			}
-			else
-			{
-				return list.removeLast();
-			}
+			return new RenderedPolygon( vertexCount );
 		}
+		return list.removeLast();
 	}
 
 	/**

@@ -223,10 +223,7 @@ public class RenderStyle
 
 			return new Color4f( red, green, blue, alpha );
 		}
-		else
-		{
-			return src;
-		}
+		return src;
 	}
 
 	@Override

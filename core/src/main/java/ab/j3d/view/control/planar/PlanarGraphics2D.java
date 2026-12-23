@@ -106,52 +106,49 @@ public class PlanarGraphics2D
 
 			return new Line2D.Double( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
 		}
-		else
+		PathIterator pathIterator = shape.getPathIterator( getTransform() );
+
+		var imageShape = new GeneralPath( pathIterator.getWindingRule(), 10 );
+
+		double[] coordinates = new double[ 6 ];
+
+		while ( !pathIterator.isDone() )
 		{
-			PathIterator pathIterator = shape.getPathIterator( getTransform() );
-
-			var imageShape = new GeneralPath( pathIterator.getWindingRule(), 10 );
-
-			double[] coordinates = new double[ 6 ];
-
-			while ( !pathIterator.isDone() )
+			switch ( pathIterator.currentSegment( coordinates ) )
 			{
-				switch ( pathIterator.currentSegment( coordinates ) )
+				case PathIterator.SEG_MOVETO ->
 				{
-					case PathIterator.SEG_MOVETO ->
-					{
-							double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							imageShape.moveTo( p[ 0 ], p[ 1 ] );
-						}
-					case PathIterator.SEG_LINETO ->
-					{
-							double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							imageShape.lineTo( p[ 0 ], p[ 1 ] );
-						}
-					case PathIterator.SEG_QUADTO ->
-					{
-							double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
-							imageShape.quadTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
-						}
-					case PathIterator.SEG_CUBICTO ->
-					{
-							double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
-							double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
-							double[] p3 = plane2image( coordinates[ 4 ], coordinates[ 5 ] );
-							imageShape.curveTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ], p3[ 0 ], p3[ 1 ] );
-						}
-					case PathIterator.SEG_CLOSE ->
-					{
-							imageShape.closePath();
-						}
-				}
-
-				pathIterator.next();
+						double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						imageShape.moveTo( p[ 0 ], p[ 1 ] );
+					}
+				case PathIterator.SEG_LINETO ->
+				{
+						double[] p = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						imageShape.lineTo( p[ 0 ], p[ 1 ] );
+					}
+				case PathIterator.SEG_QUADTO ->
+				{
+						double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
+						imageShape.quadTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
+					}
+				case PathIterator.SEG_CUBICTO ->
+				{
+						double[] p1 = plane2image( coordinates[ 0 ], coordinates[ 1 ] );
+						double[] p2 = plane2image( coordinates[ 2 ], coordinates[ 3 ] );
+						double[] p3 = plane2image( coordinates[ 4 ], coordinates[ 5 ] );
+						imageShape.curveTo( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ], p3[ 0 ], p3[ 1 ] );
+					}
+				case PathIterator.SEG_CLOSE ->
+				{
+						imageShape.closePath();
+					}
 			}
 
-			return imageShape;
+			pathIterator.next();
 		}
+
+		return imageShape;
 	}
 
 	@Override

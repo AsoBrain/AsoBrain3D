@@ -172,12 +172,9 @@ public class CoreShaderProgram
 		{
 			return null;
 		}
-		else
-		{
-			byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
-			gl2.glGetProgramInfoLog( program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
-			return new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
-		}
+		byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
+		gl2.glGetProgramInfoLog( program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
+		return new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
 	}
 
 	@Override

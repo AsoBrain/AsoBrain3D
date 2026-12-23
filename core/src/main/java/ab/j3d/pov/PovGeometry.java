@@ -419,12 +419,9 @@ public abstract class PovGeometry
 		{
 			return thisIsCamera ? -1 : 1;
 		}
-		else
-		{
-			String thisName = getName();
-			String otherName = other.getName();
-			return ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
-		}
+		String thisName = getName();
+		String otherName = other.getName();
+		return ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
 	}
 
 	/**

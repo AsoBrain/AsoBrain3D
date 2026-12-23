@@ -817,10 +817,7 @@ public class JOGLRenderer
 					this.lightNumber = ++lightNumber;
 					return ( lightNumber < maxlights );
 				}
-				else
-				{
-					return true;
-				}
+				return true;
 			}
 		} );
 
@@ -2177,10 +2174,7 @@ public class JOGLRenderer
 			{
 				return object.equals( other.object ) && renderStyle.equals( other.getRenderStyle() );
 			}
-			else
-			{
-				return false;
-			}
+			return false;
 		}
 
 		public int hashCode()

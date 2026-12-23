@@ -455,29 +455,26 @@ public class BSPTree
 		{
 			return null;
 		}
-		else if ( polygons.size() == 1 )
+		if ( polygons.size() == 1 )
 		{
 			return polygons.getFirst();
 		}
-		else
+		RenderedPolygon potential     = polygons.getFirst();
+		double          potentialSize = potential.getEstimatedSurfaceAreaFactor();
+
+		for ( int i = 1 ; i < polygons.size() ; i++ )
 		{
-			RenderedPolygon potential     = polygons.getFirst();
-			double          potentialSize = potential.getEstimatedSurfaceAreaFactor();
+			RenderedPolygon polygon = polygons.get( i );
+			double          size    = polygon.getEstimatedSurfaceAreaFactor();
 
-			for ( int i = 1 ; i < polygons.size() ; i++ )
+			if ( size > potentialSize )
 			{
-				RenderedPolygon polygon = polygons.get( i );
-				double          size    = polygon.getEstimatedSurfaceAreaFactor();
-
-				if ( size > potentialSize )
-				{
-					potentialSize = size;
-					potential = polygon;
-				}
+				potentialSize = size;
+				potential = polygon;
 			}
-
-			return potential;
 		}
+
+		return potential;
 	}
 
 	/**

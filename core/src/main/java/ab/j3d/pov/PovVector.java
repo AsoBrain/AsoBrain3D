@@ -119,14 +119,11 @@ public class PovVector
 		{
 			return true;
 		}
-		else if ( other instanceof PovVector otherVector )
+		if ( other instanceof PovVector otherVector )
 		{
 			return vector.equals( otherVector.vector );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	public int hashCode()

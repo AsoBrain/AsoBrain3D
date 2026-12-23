@@ -194,10 +194,7 @@ public class StlLoader
 		{
 			return loadAscii( builder, transform, new BufferedReader( new InputStreamReader( bufferedIn, "US-ASCII" ) ) );
 		}
-		else
-		{
-			return loadBinary( builder, transform, bufferedIn );
-		}
+		return loadBinary( builder, transform, bufferedIn );
 	}
 
 	/**

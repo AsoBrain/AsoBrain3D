@@ -102,25 +102,19 @@ public class AbToPovConverter
 		{
 			return convertObject3D( box );
 		}
-		else
+		List<FaceGroup> faceGroups = box.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			List<FaceGroup> faceGroups = box.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.getFirst();
-			Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				String name = ( box.getTag() != null ) ? String.valueOf( box.getTag() ) : null;
-				Vector3D v1 = Vector3D.ZERO;
-				Vector3D v2 = v1.plus( box.getDX(), box.getDY(), box.getDZ() );
-				PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( box.getTag() != null ) ? String.valueOf( box.getTag() ) : null;
+			Vector3D v1 = Vector3D.ZERO;
+			Vector3D v2 = v1.plus( box.getDX(), box.getDY(), box.getDZ() );
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				return new PovBox( name, v1, v2, texture );
-			}
-			else
-			{
-				return null;
-			}
+			return new PovBox( name, v1, v2, texture );
 		}
+		return null;
 	}
 
 	/**
@@ -137,23 +131,17 @@ public class AbToPovConverter
 		{
 			return convertObject3D( cone );
 		}
-		else
+		List<FaceGroup> faceGroups = cone.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			List<FaceGroup> faceGroups = cone.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.getFirst();
-			Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				String name = ( cone.getTag() != null ) ? String.valueOf( cone.getTag() ) : null;
-				PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( cone.getTag() != null ) ? String.valueOf( cone.getTag() ) : null;
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				return new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
-			}
-			else
-			{
-				return null;
-			}
+			return new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
 		}
+		return null;
 	}
 
 	/**
@@ -171,23 +159,17 @@ public class AbToPovConverter
 		{
 			return convertObject3D( cylinder );
 		}
-		else
+		List<FaceGroup> faceGroups = cylinder.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			List<FaceGroup> faceGroups = cylinder.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.getFirst();
-			Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				String name = ( cylinder.getTag() != null ) ? String.valueOf( cylinder.getTag() ) : null;
-				PovTexture texture = convertMaterialToPovTexture( appearance );
+			String name = ( cylinder.getTag() != null ) ? String.valueOf( cylinder.getTag() ) : null;
+			PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				return new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
-			}
-			else
-			{
-				return null;
-			}
+			return new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
 		}
+		return null;
 	}
 
 	/**
@@ -390,21 +372,15 @@ public class AbToPovConverter
 		{
 			return convertObject3D( sphere );
 		}
-		else
+		List<FaceGroup> faceGroups = sphere.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		Appearance appearance = faceGroup.getAppearance();
+		if ( appearance != null )
 		{
-			List<FaceGroup> faceGroups = sphere.getFaceGroups();
-			FaceGroup faceGroup = faceGroups.getFirst();
-			Appearance appearance = faceGroup.getAppearance();
-			if ( appearance != null )
-			{
-				PovTexture texture = convertMaterialToPovTexture( appearance );
-				return new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
-			}
-			else
-			{
-				return null;
-			}
+			PovTexture texture = convertMaterialToPovTexture( appearance );
+			return new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
 		}
+		return null;
 	}
 
 	/**

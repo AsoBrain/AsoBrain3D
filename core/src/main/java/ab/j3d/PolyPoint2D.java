@@ -360,18 +360,15 @@ public class PolyPoint2D
 		{
 			return false;
 		}
-		else if ( obj == this )
+		if ( obj == this )
 		{
 			return true;
 		}
-		else if ( obj instanceof PolyPoint2D other )
+		if ( obj instanceof PolyPoint2D other )
 		{
 			return ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -465,15 +462,12 @@ public class PolyPoint2D
 		{
 			return null;
 		}
-		else
-		{
-			double dx = end.x - start.x;
-			double dy = end.y - start.y;
+		double dx = end.x - start.x;
+		double dy = end.y - start.y;
 
-			double length = Math.sqrt( dx * dx + dy * dy );
+		double length = Math.sqrt( dx * dx + dy * dy );
 
-			return new PolyPoint2D( dx / length, dy / length, 0.0 );
-		}
+		return new PolyPoint2D( dx / length, dy / length, 0.0 );
 	}
 
 	/**
@@ -490,13 +484,10 @@ public class PolyPoint2D
 		{
 			return 0.0;
 		}
-		else
-		{
-			double dx = end.x - start.x;
-			double dy = end.y - start.y;
+		double dx = end.x - start.x;
+		double dy = end.y - start.y;
 
-			return Math.sqrt( dx * dx + dy * dy );
-		}
+		return Math.sqrt( dx * dx + dy * dy );
 	}
 
 	/**
@@ -537,15 +528,9 @@ public class PolyPoint2D
 				return new PolyPoint2D( start.x + factor * ( end.x - start.x ),
 				                          start.y + factor * ( end.y - start.y ), 0.0 );
 			}
-			else
-			{
-				return null;
-			}
-		}
-		else
-		{
 			return null;
 		}
+		return null;
 	}
 
 	@Override
@@ -593,7 +578,7 @@ public class PolyPoint2D
 
 			return new PolyPoint2D( lineEndX, lineEndY, 0.0 );
 		}
-		else if ( "A".equals( type ) )
+		if ( "A".equals( type ) )
 		{
 			int secondComma = str.indexOf( (int)',', firstComma + 1 );
 			if ( secondComma < 0 )
@@ -613,10 +598,7 @@ public class PolyPoint2D
 
 			return new PolyPoint2D( arcEndX, arcEndY, arcBulge );
 		}
-		else
-		{
-			throw new IllegalArgumentException( "unrecognized point type: " + type );
-		}
+		throw new IllegalArgumentException( "unrecognized point type: " + type );
 	}
 
 	/**

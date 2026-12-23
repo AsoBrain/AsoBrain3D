@@ -69,16 +69,13 @@ public abstract class AbstractTextureMap
 		{
 			return true;
 		}
-		else if ( other instanceof TextureMap map )
+		if ( other instanceof TextureMap map )
 		{
 			return MathTools.equals( name, map.getName() ) &&
 			         ( physicalWidth == map.getPhysicalWidth() ) &&
 			         ( physicalHeight == map.getPhysicalHeight() );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

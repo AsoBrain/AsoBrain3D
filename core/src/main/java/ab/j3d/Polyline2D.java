@@ -2048,13 +2048,10 @@ public class Polyline2D
 		{
 			return -1.0;
 		}
-		else
-		{
-			PolyPoint2D p1 = getPoint( index );
-			PolyPoint2D p2 = getPoint( index + 1 );
+		PolyPoint2D p1 = getPoint( index );
+		PolyPoint2D p2 = getPoint( index + 1 );
 
-			return PolyPoint2D.getLength( p1 , p2 );
-		}
+		return PolyPoint2D.getLength( p1 , p2 );
 	}
 
 	/**
@@ -2224,13 +2221,10 @@ public class Polyline2D
 		{
 			return false;
 		}
-		else
-		{
-			PolyPoint2D first = getPoint( 0 );
-			PolyPoint2D last  = getPoint( getPointCount() - 1 );
+		PolyPoint2D first = getPoint( 0 );
+		PolyPoint2D last  = getPoint( getPointCount() - 1 );
 
-			return ( first == last ) || first.equals( last );
-		}
+		return ( first == last ) || first.equals( last );
 	}
 
 	/**

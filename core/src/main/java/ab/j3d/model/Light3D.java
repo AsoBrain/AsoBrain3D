@@ -314,16 +314,10 @@ extends Node3D
 			{
 				return 0;
 			}
-			else
-			{
-				return -constant / linear;
-			}
+			return -constant / linear;
 		}
-		else
-		{
-			// Using the quadratic equation.
-			return ( -linear + (float)Math.sqrt( (double)( linear * linear - 4 * quadratic * constant ) ) ) / ( 2 * quadratic );
-		}
+		// Using the quadratic equation.
+		return ( -linear + (float)Math.sqrt( (double)( linear * linear - 4 * quadratic * constant ) ) ) / ( 2 * quadratic );
 	}
 
 	/**

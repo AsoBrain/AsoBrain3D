@@ -118,7 +118,7 @@ public class Vertex3D
 		{
 			return true;
 		}
-		else if ( object instanceof Vertex3D other )
+		if ( object instanceof Vertex3D other )
 		{
 			return ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
 			           ( colorMapU == colorMapU ? ( colorMapU == other.colorMapU ) : other.colorMapU != other.colorMapU ) &&
@@ -126,9 +126,6 @@ public class Vertex3D
 			           point.equals( other.point ) &&
 			           ( normal == null ? other.normal == null : other.normal != null && normal.equals( other.normal ) ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

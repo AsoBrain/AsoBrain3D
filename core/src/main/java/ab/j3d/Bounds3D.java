@@ -282,15 +282,12 @@ public class Bounds3D
 		{
 			return true;
 		}
-		else if ( !( other instanceof Bounds3D ) )
+		if ( !( other instanceof Bounds3D ) )
 		{
 			return false;
 		}
-		else
-		{
-			Bounds3D b = (Bounds3D)other;
-			return ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
-		}
+		Bounds3D b = (Bounds3D)other;
+		return ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
 	}
 
 	@Override
@@ -397,10 +394,7 @@ public class Bounds3D
 		          && MathTools.significantlyLessThan( Math.min( bounds1.v1.z, bounds1.v2.z ), Math.max( bounds2.v1.z, bounds2.v2.z ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.z, bounds2.v2.z ), Math.max( bounds1.v1.z, bounds1.v2.z ), epsilon );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -553,14 +547,11 @@ public class Bounds3D
 		{
 			return box.v1;
 		}
-		else if ( box.v2.equals( x, y, z ) )
+		if ( box.v2.equals( x, y, z ) )
 		{
 			return box.v2;
 		}
-		else
-		{
-			return new Vector3D( x, y, z );
-		}
+		return new Vector3D( x, y, z );
 	}
 
 	/**
@@ -620,14 +611,11 @@ public class Bounds3D
 		{
 			return bounds.v1;
 		}
-		else if ( bounds.v2.equals( x, y, z ) )
+		if ( bounds.v2.equals( x, y, z ) )
 		{
 			return bounds.v2;
 		}
-		else
-		{
-			return new Vector3D( x, y, z );
-		}
+		return new Vector3D( x, y, z );
 	}
 
 	/**
@@ -778,14 +766,11 @@ public class Bounds3D
 		{
 			return box1;
 		}
-		else if ( ( box2.v1 == v1 ) && ( box2.v2 == v2 ) )
+		if ( ( box2.v1 == v1 ) && ( box2.v2 == v2 ) )
 		{
 			return box2;
 		}
-		else
-		{
-			return new Bounds3D( v1, v2 );
-		}
+		return new Bounds3D( v1, v2 );
 	}
 
 	/**

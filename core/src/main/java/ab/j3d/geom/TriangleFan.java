@@ -119,13 +119,10 @@ public class TriangleFan
 		{
 			return true;
 		}
-		else if ( obj instanceof TriangleFan other )
+		if ( obj instanceof TriangleFan other )
 		{
 			return Arrays.equals( vertices, other.vertices );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

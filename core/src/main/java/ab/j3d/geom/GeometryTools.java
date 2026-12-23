@@ -557,10 +557,7 @@ public class GeometryTools
 			double z = pointZ - distance * cylinderAxisZ;
 			return lessOrAlmostEqual( x * x + y * y + z * z, cylinderRadius * cylinderRadius );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -719,14 +716,11 @@ public class GeometryTools
 						{
 							return new Vector2D[] { new Vector2D( sx1, sy1 ) };
 						}
-						else if ( isPositive )
+						if ( isPositive )
 						{
 							return new Vector2D[] { new Vector2D( sx1, sy1 ), new Vector2D( sx2, sy2 ) };
 						}
-						else
-						{
-							return new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
-						}
+						return new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
 					}
 				}
 			}
@@ -933,7 +927,7 @@ public class GeometryTools
 			{
 				return rayOrigin;
 			}
-			else if ( !halfRay || ( intersectionDistance > 0.0 ) ) /* complete ray, or ray pointing in plane direction */
+			if ( !halfRay || ( intersectionDistance > 0.0 ) ) /* complete ray, or ray pointing in plane direction */
 			{
 				double x = rayOrigin.x + intersectionDistance * rayDirection.x;
 				double y = rayOrigin.y + intersectionDistance * rayDirection.y;
@@ -1164,10 +1158,7 @@ public class GeometryTools
 			 */
 			return ( i < vertexCount ) || almostEqual( angleSum, TWO_PI );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -1215,10 +1206,7 @@ public class GeometryTools
 			double t = ( uv * wu - uu * wv ) / d;
 			return ( t >= 0.0 ) && ( s + t <= 1.0 );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -1452,33 +1440,30 @@ public class GeometryTools
 		{
 			return 0.0;
 		}
-		else
+		// midpoints of SE en SP
+		Vector3D halfSE = s.plus( 0.5 * se.x, 0.5 * se.y, 0.5 * se.z );
+		Vector3D halfSP = s.plus( 0.5 * sp.x, 0.5 * sp.y, 0.5 * sp.z );
+
+		// direction of perpendiculars of SE and SP
+		Vector3D towardsCenterFromSE = Vector3D.cross( se, n );
+		Vector3D towardsCenterFromSP = Vector3D.cross( sp, n );
+
+		// center point of the circle
+		Vector3D c = intersectLinesPointDirection( halfSE, towardsCenterFromSE, halfSP, towardsCenterFromSP );
+		if ( c == null )
 		{
-			// midpoints of SE en SP
-			Vector3D halfSE = s.plus( 0.5 * se.x, 0.5 * se.y, 0.5 * se.z );
-			Vector3D halfSP = s.plus( 0.5 * sp.x, 0.5 * sp.y, 0.5 * sp.z );
-
-			// direction of perpendiculars of SE and SP
-			Vector3D towardsCenterFromSE = Vector3D.cross( se, n );
-			Vector3D towardsCenterFromSP = Vector3D.cross( sp, n );
-
-			// center point of the circle
-			Vector3D c = intersectLinesPointDirection( halfSE, towardsCenterFromSE, halfSP, towardsCenterFromSP );
-			if ( c == null )
-			{
-				// lines must intersect
-				throw new AssertionError( "no intersection found" );
-			}
-
-			// are points C and P on the same side of line segment SE?
-			Vector3D sc = c.minus( s );
-			double tripleProduct = Vector3D.dot( n, Vector3D.cross( se, sc ) );
-
-			double radius = Vector3D.distanceBetween( c, s );
-			double sagitta = Vector3D.distanceBetween( c, halfSE );
-			double arcHeight = radius + sagitta * Math.signum( tripleProduct );
-			return arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
+			// lines must intersect
+			throw new AssertionError( "no intersection found" );
 		}
+
+		// are points C and P on the same side of line segment SE?
+		Vector3D sc = c.minus( s );
+		double tripleProduct = Vector3D.dot( n, Vector3D.cross( se, sc ) );
+
+		double radius = Vector3D.distanceBetween( c, s );
+		double sagitta = Vector3D.distanceBetween( c, halfSE );
+		double arcHeight = radius + sagitta * Math.signum( tripleProduct );
+		return arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
 	}
 
 	/**
@@ -1553,11 +1538,8 @@ public class GeometryTools
 		{
 			return null;
 		}
-		else
-		{
-			double ua = ( d2.x * ( p1.y - p2.y ) - d2.y * ( p1.x - p2.x ) ) / d;
-			return new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
-		}
+		double ua = ( d2.x * ( p1.y - p2.y ) - d2.y * ( p1.x - p2.x ) ) / d;
+		return new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
 	}
 
 	/**

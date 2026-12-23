@@ -325,70 +325,67 @@ extends Object3D
 			double z = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
 			return GeometryTools.testSphereCylinderIntersection( x, y, z, sphere.getRadius(), height, radius );
 		}
-		else
+		boolean containsPoint = false;
+
+		/*
+		 * Test if the cylinder contains the other object. Theoretically
+		 * checking a single vertex should be sufficient, but the
+		 * containment check includes points (almost) on the boundary of the
+		 * cylinder, so checking only a single vertex would lead to false
+		 * positives.
+		 */
+		List<Vector3D> vertexCoordinates = getVertexCoordinates();
+		List<Vector3D> otherVertexCoordinates = other.getVertexCoordinates();
+		if ( !vertexCoordinates.isEmpty() && !otherVertexCoordinates.isEmpty() )
 		{
-			boolean containsPoint = false;
+			/*
+			 * Only solid cylinders can contain anything.
+			 */
+			if ( ( topAppearance != null ) && ( bottomAppearance != null ) )
+			{
+				containsPoint = true;
+				for ( Vector3D point : otherVertexCoordinates )
+				{
+					double x = fromOtherToThis.transformX( point );
+					double y = fromOtherToThis.transformY( point );
+					double z = fromOtherToThis.transformZ( point );
+					if ( !GeometryTools.testCylinderContainsPoint( x, y, z, height, radius ) )
+					{
+						containsPoint = false;
+						break;
+					}
+				}
+			}
 
 			/*
-			 * Test if the cylinder contains the other object. Theoretically
-			 * checking a single vertex should be sufficient, but the
-			 * containment check includes points (almost) on the boundary of the
-			 * cylinder, so checking only a single vertex would lead to false
-			 * positives.
+			 * If the other object is also a cylinder, test if it contains
+			 * this cylinder.
 			 */
-			List<Vector3D> vertexCoordinates = getVertexCoordinates();
-			List<Vector3D> otherVertexCoordinates = other.getVertexCoordinates();
-			if ( !vertexCoordinates.isEmpty() && !otherVertexCoordinates.isEmpty() )
+			if ( !containsPoint && other instanceof Cylinder3D otherCylinder )
 			{
+
 				/*
 				 * Only solid cylinders can contain anything.
 				 */
-				if ( ( topAppearance != null ) && ( bottomAppearance != null ) )
+				if ( otherCylinder.topAppearance != null && otherCylinder.bottomAppearance != null )
 				{
 					containsPoint = true;
-					for ( Vector3D point : otherVertexCoordinates )
+					for ( Vector3D point : vertexCoordinates )
 					{
-						double x = fromOtherToThis.transformX( point );
-						double y = fromOtherToThis.transformY( point );
-						double z = fromOtherToThis.transformZ( point );
-						if ( !GeometryTools.testCylinderContainsPoint( x, y, z, height, radius ) )
+						double x = fromOtherToThis.inverse().transformX( point );
+						double y = fromOtherToThis.inverse().transformY( point );
+						double z = fromOtherToThis.inverse().transformZ( point );
+						if ( !GeometryTools.testCylinderContainsPoint( x, y, z, otherCylinder.height, otherCylinder.radius ) )
 						{
 							containsPoint = false;
 							break;
 						}
 					}
 				}
-
-				/*
-				 * If the other object is also a cylinder, test if it contains
-				 * this cylinder.
-				 */
-				if ( !containsPoint && other instanceof Cylinder3D otherCylinder )
-				{
-
-					/*
-					 * Only solid cylinders can contain anything.
-					 */
-					if ( otherCylinder.topAppearance != null && otherCylinder.bottomAppearance != null )
-					{
-						containsPoint = true;
-						for ( Vector3D point : vertexCoordinates )
-						{
-							double x = fromOtherToThis.inverse().transformX( point );
-							double y = fromOtherToThis.inverse().transformY( point );
-							double z = fromOtherToThis.inverse().transformZ( point );
-							if ( !GeometryTools.testCylinderContainsPoint( x, y, z, otherCylinder.height, otherCylinder.radius ) )
-							{
-								containsPoint = false;
-								break;
-							}
-						}
-					}
-				}
 			}
-
-			return containsPoint || super.collidesWith( fromOtherToThis, other );
 		}
+
+		return containsPoint || super.collidesWith( fromOtherToThis, other );
 	}
 
 	@Override
@@ -398,7 +395,7 @@ extends Object3D
 		{
 			return true;
 		}
-		else if ( other instanceof Cylinder3D cylinder )
+		if ( other instanceof Cylinder3D cylinder )
 		{
 			return ( height == cylinder.height ) &&
 			         ( radius == cylinder.radius ) &&
@@ -412,10 +409,7 @@ extends Object3D
 			         ( smoothCircumference == cylinder.smoothCircumference ) &&
 			         ( flipNormals == cylinder.flipNormals );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

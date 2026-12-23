@@ -1255,10 +1255,7 @@ extends PovObject
 			name = name.toUpperCase();
 			return name.hashCode();
 		}
-		else
-		{
-			return 0;
-		}
+		return 0;
 	}
 
 	@Override
@@ -1268,9 +1265,6 @@ extends PovObject
 		{
 			return name.equalsIgnoreCase( texture.name );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

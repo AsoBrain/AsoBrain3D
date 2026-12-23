@@ -446,14 +446,11 @@ implements Plane3D
 		{
 			return true;
 		}
-		else if ( obj instanceof Face3D other )
+		if ( obj instanceof Face3D other )
 		{
 			return vertices.equals( other.vertices ) &&
 			         ( ( tessellation == null ) ? ( other.tessellation == null ) : ( ( other.tessellation != null ) && tessellation.equals( other.tessellation ) ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

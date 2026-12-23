@@ -863,14 +863,11 @@ public class ObjWriter
 			{
 				return true;
 			}
-			else if ( obj instanceof ObjVertex other )
+			if ( obj instanceof ObjVertex other )
 			{
 				return ( ( other.vertexIndex == vertexIndex ) && ( other.textureVertexIndex == textureVertexIndex ) && ( other.normalIndex == normalIndex ) );
 			}
-			else
-			{
-				return false;
-			}
+			return false;
 		}
 	}
 }

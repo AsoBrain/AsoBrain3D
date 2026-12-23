@@ -193,7 +193,7 @@ public class Contour
 
 			return -Math.acos( dot / ( prevLen * nextLen ) );
 		}
-		else if ( normal > 0.001 )
+		if ( normal > 0.001 )
 		{
 			double dot     = seg1x * seg2x + seg1y * seg2y;
 			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
@@ -201,10 +201,7 @@ public class Contour
 
 			return Math.acos( dot / ( prevLen * nextLen ) );
 		}
-		else
-		{
-			return 0.0;
-		}
+		return 0.0;
 	}
 
 	/**

@@ -127,13 +127,10 @@ public class TriangleStrip
 		{
 			return true;
 		}
-		else if ( obj instanceof TriangleStrip other )
+		if ( obj instanceof TriangleStrip other )
 		{
 			return Arrays.equals( vertices, other.vertices );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

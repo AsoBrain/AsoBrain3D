@@ -157,14 +157,11 @@ public class ManhattanUVMap
 		{
 			return true;
 		}
-		else if ( obj instanceof ManhattanUVMap other )
+		if ( obj instanceof ManhattanUVMap other )
 		{
 			return transform.equals( other.transform );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

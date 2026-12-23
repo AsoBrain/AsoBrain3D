@@ -362,7 +362,7 @@ public abstract class Bounds2D
 		{
 			return true;
 		}
-		else if ( object instanceof Bounds2D other )
+		if ( object instanceof Bounds2D other )
 		{
 
 			return ( ( getMinX() == other.getMinX() ) &&
@@ -370,10 +370,7 @@ public abstract class Bounds2D
 			            ( getMaxX() == other.getMaxX() ) &&
 			            ( getMaxY() == other.getMaxY() ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

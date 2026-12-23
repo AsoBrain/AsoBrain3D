@@ -170,16 +170,13 @@ public class BasicRay3D
 		{
 			return true;
 		}
-		else if ( other instanceof Ray3D ray )
+		if ( other instanceof Ray3D ray )
 		{
 			return ( isHalfRay() == ray.isHalfRay() ) &&
 		             origin.equals( ray.getOrigin() ) &&
 		             direction.equals( ray.getDirection() );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	public int hashCode()

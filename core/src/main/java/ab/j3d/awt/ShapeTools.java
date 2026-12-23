@@ -250,10 +250,7 @@ public class ShapeTools
 			path.append( it, false );
 			return path;
 		}
-		else
-		{
-			return shape;
-		}
+		return shape;
 	}
 
 	/**
@@ -502,33 +499,27 @@ public class ShapeTools
 			{
 				return Contour.ShapeClass.VOID;
 			}
-			else
-			{
-				return Contour.ShapeClass.CCW_QUAD;
-			}
+			return Contour.ShapeClass.CCW_QUAD;
 		}
-		else if ( shape instanceof Line2D line )
+		if ( shape instanceof Line2D line )
 		{
 
 			return ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
 		}
-		else if ( shape instanceof Arc2D arc )
+		if ( shape instanceof Arc2D arc )
 		{
 
 			if ( ( arc.getWidth() <= 0.0 ) || ( arc.getHeight() <= 0.0 ) )
 			{
 				return Contour.ShapeClass.VOID;
 			}
-			else if ( arc.getArcType() == Arc2D.OPEN )
+			if ( arc.getArcType() == Arc2D.OPEN )
 			{
 				return Contour.ShapeClass.OPEN_PATH;
 			}
-			else
-			{
-				return ( arc.getAngleExtent() > 0.0 ) ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
-			}
+			return ( arc.getAngleExtent() > 0.0 ) ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
 		}
-		else if ( ( shape instanceof Ellipse2D ) || ( shape instanceof RoundRectangle2D ) )
+		if ( ( shape instanceof Ellipse2D ) || ( shape instanceof RoundRectangle2D ) )
 		{
 			RectangularShape rectangle = (RectangularShape)shape;
 
@@ -536,10 +527,7 @@ public class ShapeTools
 			{
 				return Contour.ShapeClass.VOID;
 			}
-			else
-			{
-				return Contour.ShapeClass.CCW_CONVEX;
-			}
+			return Contour.ShapeClass.CCW_CONVEX;
 		}
 		else
 		{
@@ -667,40 +655,34 @@ public class ShapeTools
 		{
 			return Contour.ShapeClass.VOID;
 		}
-		else if ( multipleSubPaths )
+		if ( multipleSubPaths )
 		{
 			return Contour.ShapeClass.COMPLEX;
 		}
-		else if ( numberOfSegments == 1 )
+		if ( numberOfSegments == 1 )
 		{
 			return Contour.ShapeClass.LINE_SEGMENT;
 		}
+		boolean closed = ( currentX == moveX ) && ( currentY == moveY );
+		if ( !closed )
+		{
+			return Contour.ShapeClass.OPEN_PATH;
+		}
+		if ( positiveAngles && negativeAngles )
+		{
+			return ( totalAngle < 0.0 ) ? Contour.ShapeClass.CW_CONCAVE : Contour.ShapeClass.CCW_CONCAVE;
+		}
+		if ( !curved && ( numberOfSegments == 3 ) )
+		{
+			return negativeAngles ? Contour.ShapeClass.CW_TRIANGLE : Contour.ShapeClass.CCW_TRIANGLE;
+		}
+		else if ( !curved && ( numberOfSegments == 4 ) )
+		{
+			return negativeAngles ? Contour.ShapeClass.CW_QUAD : Contour.ShapeClass.CCW_QUAD;
+		}
 		else
 		{
-			boolean closed = ( currentX == moveX ) && ( currentY == moveY );
-			if ( !closed )
-			{
-				return Contour.ShapeClass.OPEN_PATH;
-			}
-			else
-			{
-				if ( positiveAngles && negativeAngles )
-				{
-					return ( totalAngle < 0.0 ) ? Contour.ShapeClass.CW_CONCAVE : Contour.ShapeClass.CCW_CONCAVE;
-				}
-				else if ( !curved && ( numberOfSegments == 3 ) )
-				{
-					return negativeAngles ? Contour.ShapeClass.CW_TRIANGLE : Contour.ShapeClass.CCW_TRIANGLE;
-				}
-				else if ( !curved && ( numberOfSegments == 4 ) )
-				{
-					return negativeAngles ? Contour.ShapeClass.CW_QUAD : Contour.ShapeClass.CCW_QUAD;
-				}
-				else
-				{
-					return negativeAngles ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
-				}
-			}
+			return negativeAngles ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
 		}
 	}
 
@@ -857,96 +839,93 @@ public class ShapeTools
 			         "], p2:[" + df.format( line.getX2() ) +
 			         ',' + df.format( line.getY2() ) + "] )";
 		}
-		else if ( shape instanceof Rectangle2D rectangle )
+		if ( shape instanceof Rectangle2D rectangle )
 		{
 			return "Rectangle2D( x:" + df.format( rectangle.getX() ) +
 			         ", y:" + df.format( rectangle.getY() ) +
 			         ", w:" + df.format( rectangle.getWidth() ) +
 			         ", h:" + df.format( rectangle.getHeight() ) + " )";
 		}
-		else
+		var sb = new StringBuilder();
+		sb.append( shape );
+		sb.append( " : " );
+
+		double[] coords = new double[ 6 ];
+		boolean empty = true;
+
+		for ( PathIterator pathIterator = shape.getPathIterator( null ); !pathIterator.isDone(); pathIterator.next() )
 		{
-			var sb = new StringBuilder();
-			sb.append( shape );
-			sb.append( " : " );
-
-			double[] coords = new double[ 6 ];
-			boolean empty = true;
-
-			for ( PathIterator pathIterator = shape.getPathIterator( null ); !pathIterator.isDone(); pathIterator.next() )
-			{
-				if ( empty )
-				{
-					sb.append( "path {" );
-					empty = false;
-				}
-				else
-				{
-					sb.append( ", " );
-				}
-
-				switch ( pathIterator.currentSegment( coords ) )
-				{
-					case PathIterator.SEG_LINETO ->
-					{
-						sb.append( "LINE[" );
-						sb.append( df.format( coords[ 0 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 1 ] ) );
-						sb.append( ']' );
-					}
-					case PathIterator.SEG_MOVETO ->
-					{
-						sb.append( "START[" );
-						sb.append( df.format( coords[ 0 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 1 ] ) );
-						sb.append( ']' );
-					}
-					case PathIterator.SEG_CLOSE -> sb.append( "CLOSE" );
-					case PathIterator.SEG_QUADTO ->
-					{
-						sb.append( "QUAD[" );
-						sb.append( df.format( coords[ 2 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 3 ] ) );
-						sb.append( "](p1=[" );
-						sb.append( df.format( coords[ 0 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 1 ] ) );
-						sb.append( "])" );
-					}
-					case PathIterator.SEG_CUBICTO ->
-					{
-						sb.append( "CUBIC[" );
-						sb.append( df.format( coords[ 4 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 5 ] ) );
-						sb.append( "](p1=[" );
-						sb.append( df.format( coords[ 0 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 1 ] ) );
-						sb.append( "],p2=[" );
-						sb.append( df.format( coords[ 2 ] ) );
-						sb.append( ',' );
-						sb.append( df.format( coords[ 3 ] ) );
-						sb.append( "])" );
-					}
-					default -> sb.append( "unknown segment" );
-				}
-			}
-
 			if ( empty )
 			{
-				sb.append( "empty path" );
+				sb.append( "path {" );
+				empty = false;
 			}
 			else
 			{
-				sb.append( " }" );
+				sb.append( ", " );
 			}
 
-			return sb.toString();
+			switch ( pathIterator.currentSegment( coords ) )
+			{
+				case PathIterator.SEG_LINETO ->
+				{
+					sb.append( "LINE[" );
+					sb.append( df.format( coords[ 0 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 1 ] ) );
+					sb.append( ']' );
+				}
+				case PathIterator.SEG_MOVETO ->
+				{
+					sb.append( "START[" );
+					sb.append( df.format( coords[ 0 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 1 ] ) );
+					sb.append( ']' );
+				}
+				case PathIterator.SEG_CLOSE -> sb.append( "CLOSE" );
+				case PathIterator.SEG_QUADTO ->
+				{
+					sb.append( "QUAD[" );
+					sb.append( df.format( coords[ 2 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 3 ] ) );
+					sb.append( "](p1=[" );
+					sb.append( df.format( coords[ 0 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 1 ] ) );
+					sb.append( "])" );
+				}
+				case PathIterator.SEG_CUBICTO ->
+				{
+					sb.append( "CUBIC[" );
+					sb.append( df.format( coords[ 4 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 5 ] ) );
+					sb.append( "](p1=[" );
+					sb.append( df.format( coords[ 0 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 1 ] ) );
+					sb.append( "],p2=[" );
+					sb.append( df.format( coords[ 2 ] ) );
+					sb.append( ',' );
+					sb.append( df.format( coords[ 3 ] ) );
+					sb.append( "])" );
+				}
+				default -> sb.append( "unknown segment" );
+			}
 		}
+
+		if ( empty )
+		{
+			sb.append( "empty path" );
+		}
+		else
+		{
+			sb.append( " }" );
+		}
+
+		return sb.toString();
 	}
 
 	/**

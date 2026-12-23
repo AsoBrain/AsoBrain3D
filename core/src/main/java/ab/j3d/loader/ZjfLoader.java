@@ -731,14 +731,11 @@ public class ZjfLoader
 			String val = stream.sval;
 			return Double.parseDouble( val );
 		}
-		else if ( stream.ttype == TT_NUMBER )
+		if ( stream.ttype == TT_NUMBER )
 		{
 			return stream.nval;
 		}
-		else
-		{
-			return 1.0;
-		}
+		return 1.0;
 	}
 
 	/*

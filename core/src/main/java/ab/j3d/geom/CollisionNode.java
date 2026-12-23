@@ -166,32 +166,20 @@ public class CollisionNode
 					{
 						return testTriangleTriangleCollision( other, other2this );
 					}
-					else
-					{
-						return other.testTriangleTriangleCollision( this, this2other );
-					}
+					return other.testTriangleTriangleCollision( this, this2other );
 				}
-				else
-				{
-					return other.child1.collidesWith( this, this2other, other2this ) ||
-					         other.child2.collidesWith( this, this2other, other2this );
-				}
+				return other.child1.collidesWith( this, this2other, other2this ) ||
+				         other.child2.collidesWith( this, this2other, other2this );
 			}
-			else if ( ( bounds1.volume() > bounds2.volume() ) || !other.split() )
+			if ( ( bounds1.volume() > bounds2.volume() ) || !other.split() )
 			{
 				return child1.collidesWith( other, other2this, this2other ) ||
 				         child2.collidesWith( other, other2this, this2other );
 			}
-			else
-			{
-				return other.child1.collidesWith( this, this2other, other2this ) ||
-				         other.child2.collidesWith( this, this2other, other2this );
-			}
+			return other.child1.collidesWith( this, this2other, other2this ) ||
+			         other.child2.collidesWith( this, this2other, other2this );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -256,82 +244,73 @@ public class CollisionNode
 		{
 			return ( child1 != null );
 		}
-		else
+		this.splitPoint = null;
+
+		if ( trianglesCount > 1 )
 		{
-			this.splitPoint = null;
 
-			if ( trianglesCount > 1 )
+			int countX = 0;
+			int countY = 0;
+			int countZ = 0;
+
+			for ( int i = 0 ; i < trianglesCount ; i++ )
 			{
+				Triangle3D triangle = triangles.get( trianglesOffset + i );
 
-				int countX = 0;
-				int countY = 0;
-				int countZ = 0;
+				Vector3D p = triangle.getAveragePoint();
 
-				for ( int i = 0 ; i < trianglesCount ; i++ )
+				if ( p.x < splitPoint.x )
 				{
-					Triangle3D triangle = triangles.get( trianglesOffset + i );
-
-					Vector3D p = triangle.getAveragePoint();
-
-					if ( p.x < splitPoint.x )
-					{
-						countX++;
-					}
-
-					if ( p.y < splitPoint.y )
-					{
-						countY++;
-					}
-
-					if ( p.z < splitPoint.z )
-					{
-						countZ++;
-					}
+					countX++;
 				}
 
-				/*
-				 * Only split if we don't end up with empty branches.
-				 */
-				if ( ( ( countX > 0 ) && ( countX < trianglesCount ) ) ||
-				     ( ( countY > 0 ) && ( countY < trianglesCount ) ) ||
-				     ( ( countZ > 0 ) && ( countZ < trianglesCount ) ) )
+				if ( p.y < splitPoint.y )
 				{
-					int balanceX = Math.abs( countX * 2 - trianglesCount );
-					int balanceY = Math.abs( countY * 2 - trianglesCount );
-					int balanceZ = Math.abs( countZ * 2 - trianglesCount );
-
-					int countLeft;
-
-					if ( ( balanceX <= balanceY ) && ( balanceX <= balanceZ ) ) /* X is most balanced */
-					{
-						splitTrianglesOnX( splitPoint.x );
-						countLeft = countX;
-					}
-					else if ( balanceY <= balanceZ ) /* Y is most balanced */
-					{
-						splitTrianglesOnY( splitPoint.y );
-						countLeft = countY;
-					}
-					else /* Z is most balanced */
-					{
-						splitTrianglesOnZ( splitPoint.z );
-						countLeft = countZ;
-					}
-
-					child1 = new CollisionNode( triangles, trianglesOffset, countLeft );
-					child2 = new CollisionNode( triangles, trianglesOffset + countLeft, trianglesCount - countLeft );
-					return true;
+					countY++;
 				}
-				else
+
+				if ( p.z < splitPoint.z )
 				{
-					return false;
+					countZ++;
 				}
 			}
-			else
+
+			/*
+			 * Only split if we don't end up with empty branches.
+			 */
+			if ( ( ( countX > 0 ) && ( countX < trianglesCount ) ) ||
+			     ( ( countY > 0 ) && ( countY < trianglesCount ) ) ||
+			     ( ( countZ > 0 ) && ( countZ < trianglesCount ) ) )
 			{
-				return false;
+				int balanceX = Math.abs( countX * 2 - trianglesCount );
+				int balanceY = Math.abs( countY * 2 - trianglesCount );
+				int balanceZ = Math.abs( countZ * 2 - trianglesCount );
+
+				int countLeft;
+
+				if ( ( balanceX <= balanceY ) && ( balanceX <= balanceZ ) ) /* X is most balanced */
+				{
+					splitTrianglesOnX( splitPoint.x );
+					countLeft = countX;
+				}
+				else if ( balanceY <= balanceZ ) /* Y is most balanced */
+				{
+					splitTrianglesOnY( splitPoint.y );
+					countLeft = countY;
+				}
+				else /* Z is most balanced */
+				{
+					splitTrianglesOnZ( splitPoint.z );
+					countLeft = countZ;
+				}
+
+				child1 = new CollisionNode( triangles, trianglesOffset, countLeft );
+				child2 = new CollisionNode( triangles, trianglesOffset + countLeft, trianglesCount - countLeft );
+				return true;
 			}
+			return false;
 		}
+		return false;
 	}
 
 	/**

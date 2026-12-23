@@ -266,10 +266,7 @@ extends ArrayList<E>
 			remove( index );
 			return true;
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

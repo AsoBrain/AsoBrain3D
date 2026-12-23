@@ -125,13 +125,10 @@ public class QuadList
 		{
 			return true;
 		}
-		else if ( obj instanceof QuadList other )
+		if ( obj instanceof QuadList other )
 		{
 			return Arrays.equals( vertices, other.vertices );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

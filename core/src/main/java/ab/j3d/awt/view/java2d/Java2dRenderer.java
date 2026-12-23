@@ -559,7 +559,7 @@ public class Java2dRenderer
 		 * Viewing along Z-axis. We can see, the bottom and/or top cap and the
 		 * area between the two.
 		 */
-		else if ( MathTools.almostEqual( xz, 0.0 ) &&
+		if ( MathTools.almostEqual( xz, 0.0 ) &&
 		          MathTools.almostEqual( yz, 0.0 ) )
 		{
 			Matrix3D combinedTransform = object2view.multiply( view2image );
@@ -679,11 +679,8 @@ public class Java2dRenderer
 		 * 2) Overig => Zelfde als 1), alleen moet je wel een Java2D shape maken en deze transformeren om hem te kunnen tekenen...
 		 * Strikt genomen is natuurlijk alles terug te voeren op 1)
 		 */
-		else
-		{
-			// Not painted, paint fully.
-			return false;
-		}
+		// Not painted, paint fully.
+		return false;
 	}
 
 	/**

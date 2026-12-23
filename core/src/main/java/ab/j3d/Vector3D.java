@@ -470,15 +470,12 @@ extends Vector2D
 		{
 			return true;
 		}
-		else if ( !( other instanceof Vector3D ) )
+		if ( !( other instanceof Vector3D ) )
 		{
 			return false;
 		}
-		else
-		{
-			Vector3D v = (Vector3D)other;
-			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
-		}
+		Vector3D v = (Vector3D)other;
+		return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 	}
 
 	@Override
@@ -688,14 +685,11 @@ extends Vector2D
 		{
 			return ZERO;
 		}
-		else if ( ( this != ZERO ) && equals( x, y, z ) )
+		if ( ( this != ZERO ) && equals( x, y, z ) )
 		{
 			return this;
 		}
-		else
-		{
-			return new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
-		}
+		return new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
 	}
 
 	/**
@@ -756,14 +750,11 @@ extends Vector2D
 		{
 			return ZERO;
 		}
-		else
-		{
-			double radius = Math.sqrt( xSquared + ySquared + zSquared );
-			double azimuth = Math.atan2( y, x );
-			double zenith = Math.atan2( Math.sqrt( xSquared + ySquared ), z );
+		double radius = Math.sqrt( xSquared + ySquared + zSquared );
+		double azimuth = Math.atan2( y, x );
+		double zenith = Math.atan2( Math.sqrt( xSquared + ySquared ), z );
 
-			return new Vector3D( radius, azimuth, zenith );
-		}
+		return new Vector3D( radius, azimuth, zenith );
 	}
 
 	/**
@@ -811,14 +802,11 @@ extends Vector2D
 		{
 			return ZERO;
 		}
-		else
-		{
-			double radiusXY = radius * Math.sin( zenith );
+		double radiusXY = radius * Math.sin( zenith );
 
-			return new Vector3D( radiusXY * Math.cos( azimuth ),
-			                       radiusXY * Math.sin( azimuth ),
-			                       radius * Math.cos( zenith ) );
-		}
+		return new Vector3D( radiusXY * Math.cos( azimuth ),
+		                       radiusXY * Math.sin( azimuth ),
+		                       radius * Math.cos( zenith ) );
 	}
 
 	/**

@@ -245,7 +245,7 @@ public class PovMesh2
 			{
 				return true;
 			}
-			else if ( other instanceof Triangle triangle )
+			if ( other instanceof Triangle triangle )
 			{
 				return ( vertexIndex1 == triangle.vertexIndex1 ) &&
 				         ( uvIndex1     == triangle.uvIndex1     ) &&
@@ -258,10 +258,7 @@ public class PovMesh2
 				         ( normalIndex3 == triangle.normalIndex3 ) &&
 				         ( textureIndex == triangle.textureIndex );
 			}
-			else
-			{
-				return false;
-			}
+			return false;
 		}
 
 		@Override

@@ -394,15 +394,12 @@ implements Serializable
 		{
 			return true;
 		}
-		else if ( !( other instanceof Vector2D ) )
+		if ( !( other instanceof Vector2D ) )
 		{
 			return false;
 		}
-		else
-		{
-			Vector2D v = (Vector2D)other;
-			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) );
-		}
+		Vector2D v = (Vector2D)other;
+		return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) );
 	}
 
 	@Override

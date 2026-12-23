@@ -606,10 +606,7 @@ public class MathTools
 		{
 			return yMin - xMax;
 		}
-		else
-		{
-			return Float.NaN;
-		}
+		return Float.NaN;
 	}
 
 	/**
@@ -697,10 +694,7 @@ public class MathTools
 		{
 			return yMin - xMax;
 		}
-		else
-		{
-			return Double.NaN;
-		}
+		return Double.NaN;
 	}
 
 	/**
@@ -766,10 +760,7 @@ public class MathTools
 			long bits = Double.doubleToLongBits( value );
 			return (int)( bits ^ ( bits >>> 32 ) );
 		}
-		else
-		{
-			return 0;
-		}
+		return 0;
 	}
 
 	/**

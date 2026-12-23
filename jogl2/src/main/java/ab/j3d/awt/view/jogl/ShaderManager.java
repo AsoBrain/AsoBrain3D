@@ -294,16 +294,10 @@ public class ShaderManager
 				return getShaderProgram( shadowsEnabled ? "textured-shadow" :
 				                           multiPassLightingEnabled ? "textured-multi" : "textured" );
 			}
-			else
-			{
-				return getShaderProgram( shadowsEnabled ? "colored-shadow" :
-				                           multiPassLightingEnabled ? "colored-multi" : "colored" );
-			}
+			return getShaderProgram( shadowsEnabled ? "colored-shadow" :
+			                           multiPassLightingEnabled ? "colored-multi" : "colored" );
 		}
-		else
-		{
-			return getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
-		}
+		return getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
 	}
 
 	/**

@@ -407,10 +407,7 @@ public class SceneIntegrityChecker
 
 			return error.toString();
 		}
-		else
-		{
-			return null;
-		}
+		return null;
 	}
 
 	/**
@@ -456,25 +453,22 @@ public class SceneIntegrityChecker
 		{
 			return "";
 		}
-		else if ( errors.size() == 1 )
+		if ( errors.size() == 1 )
 		{
 			return errors.getFirst();
 		}
-		else
+		var sb = new StringBuilder();
+		for ( String error : errors )
 		{
-			var sb = new StringBuilder();
-			for ( String error : errors )
+			if ( sb.length() > 0 )
 			{
-				if ( sb.length() > 0 )
-				{
-					sb.append( '\n' );
-				}
-
-				sb.append( error );
+				sb.append( '\n' );
 			}
 
-			return sb.toString();
+			sb.append( error );
 		}
+
+		return sb.toString();
 	}
 
 	/**

@@ -86,27 +86,18 @@ class RegionDict
 				{
 					return Geom.edgeSign( e2.symmetric.origin, e1.origin, e2.origin ) <= 0;
 				}
-				else
-				{
-					return Geom.edgeSign( e1.symmetric.origin, e2.origin, e1.origin ) >= 0;
-				}
+				return Geom.edgeSign( e1.symmetric.origin, e2.origin, e1.origin ) >= 0;
 			}
-			else
-			{
-				return Geom.edgeSign( e2.symmetric.origin, event, e2.origin ) <= 0;
-			}
+			return Geom.edgeSign( e2.symmetric.origin, event, e2.origin ) <= 0;
 		}
-		else if ( e2.symmetric.origin == event )
+		if ( e2.symmetric.origin == event )
 		{
 			return Geom.edgeSign( e1.symmetric.origin, event, e1.origin ) >= 0;
 		}
-		else
-		{
-			/* General case - compute signed distance *from* e1, e2 to event */
-			double t1 = Geom.edgeEval( e1.symmetric.origin, event, e1.origin );
-			double t2 = Geom.edgeEval( e2.symmetric.origin, event, e2.origin );
-			return ( t1 >= t2 );
-		}
+		/* General case - compute signed distance *from* e1, e2 to event */
+		double t1 = Geom.edgeEval( e1.symmetric.origin, event, e1.origin );
+		double t2 = Geom.edgeEval( e2.symmetric.origin, event, e2.origin );
+		return ( t1 >= t2 );
 	}
 
 	DictNode search( Region key )

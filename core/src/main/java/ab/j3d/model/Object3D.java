@@ -475,10 +475,7 @@ extends Node3D
 			return ( thisCollisionNode != null ) && ( otherCollisionNode != null ) &&
 			         thisCollisionNode.collidesWith( otherCollisionNode, fromOtherToThis );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	/**
@@ -887,7 +884,7 @@ extends Node3D
 			{
 				return true;
 			}
-			else if ( object instanceof LowDetailObject3D other )
+			if ( object instanceof LowDetailObject3D other )
 			{
 				return bounds.equals( other.bounds ) &&
 				         appearance.equals( other.appearance );

@@ -239,10 +239,7 @@ implements Callable<TextureData>
 		{
 			return image;
 		}
-		else
-		{
-			return createScaledInstance( image, scaledWidth, scaledHeight );
-		}
+		return createScaledInstance( image, scaledWidth, scaledHeight );
 	}
 
 	/**

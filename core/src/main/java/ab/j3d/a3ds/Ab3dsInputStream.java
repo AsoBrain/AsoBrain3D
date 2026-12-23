@@ -94,11 +94,8 @@ public class Ab3dsInputStream
 			eof = true;
 			return 0;
 		}
-		else
-		{
-			pointer += 1;
-			return (byte)r;
-		}
+		pointer += 1;
+		return (byte)r;
 	}
 
 	/**
@@ -132,11 +129,8 @@ public class Ab3dsInputStream
 			eof = true;
 			return 0;
 		}
-		else
-		{
-			pointer += 2;
-			return high + ( low << 8 );
-		}
+		pointer += 2;
+		return high + ( low << 8 );
 	}
 
 	/**

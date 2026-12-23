@@ -135,16 +135,13 @@ public class FaceGroup
 		{
 			return true;
 		}
-		else if ( obj instanceof FaceGroup other )
+		if ( obj instanceof FaceGroup other )
 		{
 			return smooth == other.smooth &&
 			         twoSided == other.twoSided &&
 			         ( ( appearance != null ) ? appearance.equals( other.appearance ) : ( other.appearance == null ) ) &&
 			         faces.equals( other.faces );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

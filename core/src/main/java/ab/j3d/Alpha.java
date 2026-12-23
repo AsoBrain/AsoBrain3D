@@ -480,37 +480,28 @@ public class Alpha
 		{
 			return getValueBeforeStart();
 		}
-		else
+		long length = getLength();
+		if ( length <= 0L ) /* infinite */
 		{
-			long length = getLength();
-			if ( length <= 0L ) /* infinite */
-			{
-				return getFunction( 0.0 );
-			}
-			else if ( time <= length ) /* initial period */
-			{
-				return getFunction( (double)time / (double)length );
-			}
-			else
-			{
-				long repeatDelay = getRepeatDelay();
-				if ( repeatDelay < 0L ) /* after one-shot */
-				{
-					return getValueAfterEnd();
-				}
-				else /* repeating */
-				{
-					time = time % ( length + repeatDelay );
-					if ( time <= length ) /* in period */
-					{
-						return getFunction( (double)time / (double)length );
-					}
-					else /* repeat delay */
-					{
-						return getValueAfterEnd();
-					}
-				}
-			}
+			return getFunction( 0.0 );
+		}
+		if ( time <= length ) /* initial period */
+		{
+			return getFunction( (double)time / (double)length );
+		}
+		long repeatDelay = getRepeatDelay();
+		if ( repeatDelay < 0L ) /* after one-shot */
+		{
+			return getValueAfterEnd();
+		}
+		time = time % ( length + repeatDelay );
+		if ( time <= length ) /* in period */
+		{
+			return getFunction( (double)time / (double)length );
+		}
+		else /* repeat delay */
+		{
+			return getValueAfterEnd();
 		}
 	}
 

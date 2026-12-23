@@ -182,8 +182,7 @@ public class Ab3dsRGB extends DataChunk
 	{
 		if ( floats )
 			return "R:" + fr + " G:" + fg + " B:" + fb;
-		else
-			return "R:" + ( r & 0xff ) + " G:" + ( g & 0xff ) + " B:" + ( b & 0xff );
+		return "R:" + ( r & 0xff ) + " G:" + ( g & 0xff ) + " B:" + ( b & 0xff );
 	}
 
 	/**

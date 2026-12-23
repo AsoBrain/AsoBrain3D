@@ -355,14 +355,11 @@ public class Vector2f
 		{
 			return true;
 		}
-		else if ( other instanceof Vector2f v )
+		if ( other instanceof Vector2f v )
 		{
 			return equals( v.getX(), v.getY() );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	public int hashCode()

@@ -242,11 +242,8 @@ public class Node3D
 		{
 			return propertyMap;
 		}
-		else
-		{
-			Object tag = getTag();
-			return tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
-		}
+		Object tag = getTag();
+		return tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
 	}
 
 	/**

@@ -410,17 +410,13 @@ extends Object3D
 
 			return ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) );
 		}
-		else if ( other instanceof Sphere3D sphere ) /* box vs. sphere */
+		if ( other instanceof Sphere3D sphere ) /* box vs. sphere */
 		{
 			double centerX = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
 			double centerY = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
 			double centerZ = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
 			return GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, sphere.getRadius(), 0.0, 0.0, 0.0, getDX(), getDY(), getDZ() );
 		}
-		else
-		{
-
-			return super.collidesWith( fromOtherToThis, other );
-		}
+		return super.collidesWith( fromOtherToThis, other );
 	}
 }

@@ -708,10 +708,7 @@ public abstract class Projector
 //				result = ( x >= -limitX ) && ( x <= limitX )
 //				      && ( y >= -limitY ) && ( y <= limitY );
 			}
-			else /* outside front/back clipping plane */
-			{
-				return false;
-			}
+			return false;
 		}
 
 		@Override

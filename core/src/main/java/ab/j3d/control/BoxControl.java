@@ -285,13 +285,10 @@ public class BoxControl
 		{
 			return side.mouseDragged( event, contentNode );
 		}
-		else
+		ContentNodeControl listener = this.listener;
+		if ( listener != null )
 		{
-			ContentNodeControl listener = this.listener;
-			if ( listener != null )
-			{
-				return listener.mouseDragged( event, contentNode );
-			}
+			return listener.mouseDragged( event, contentNode );
 		}
 
 		return false;

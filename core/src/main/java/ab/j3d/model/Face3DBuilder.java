@@ -267,10 +267,7 @@ public class Face3DBuilder
 			double planeDistance = Vector3D.dot( normal, anyPoint );
 			return new Face3D( normal, planeDistance, vertices, tessellation );
 		}
-		else
-		{
-			return new Face3D( vertices, tessellation );
-		}
+		return new Face3D( vertices, tessellation );
 	}
 
 	/**

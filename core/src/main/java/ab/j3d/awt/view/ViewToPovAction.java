@@ -333,10 +333,7 @@ extends AbstractAction
 				Insets i = getInsets();
 				return new Dimension( image.getWidth( this ) + i.left + i.right, image.getHeight( this ) + i.top + i.bottom );
 			}
-			else
-			{
-				return super.getPreferredSize();
-			}
+			return super.getPreferredSize();
 		}
 
 		@Override

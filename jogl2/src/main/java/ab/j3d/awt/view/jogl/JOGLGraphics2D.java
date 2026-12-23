@@ -214,10 +214,7 @@ public class JOGLGraphics2D
 		{
 			return coordinate;
 		}
-		else
-		{
-			return (float)(int)coordinate + 0.5f;
-		}
+		return (float)(int)coordinate + 0.5f;
 	}
 
 	/**
@@ -235,10 +232,7 @@ public class JOGLGraphics2D
 		{
 			return coordinate;
 		}
-		else
-		{
-			return Math.floor( coordinate ) + 0.5;
-		}
+		return Math.floor( coordinate ) + 0.5;
 	}
 
 	@Override
@@ -665,10 +659,7 @@ public class JOGLGraphics2D
 			transform.scale( (double)width / (double)image.getWidth( observer ) , (double)height / (double)image.getHeight( observer ) );
 			return drawImage( image, transform , observer );
 		}
-		else
-		{
-			return true;
-		}
+		return true;
 	}
 
 	@Override
@@ -701,10 +692,7 @@ public class JOGLGraphics2D
 			transform.scale( scalex , scaley );
 			return drawImage( image , transform , observer );
 		}
-		else
-		{
-			return true;
-		}
+		return true;
 	}
 
 	@Override

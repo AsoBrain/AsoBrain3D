@@ -72,13 +72,10 @@ public class TriangleList
 		{
 			return true;
 		}
-		else if ( obj instanceof TriangleList other )
+		if ( obj instanceof TriangleList other )
 		{
 			return Arrays.equals( vertices, other.vertices );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

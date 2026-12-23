@@ -156,10 +156,7 @@ public class GeometryObjectManager
 			{
 				return ( type == other.type ) && faceGroup.equals( other.faceGroup );
 			}
-			else
-			{
-				return false;
-			}
+			return false;
 		}
 
 		public int hashCode()

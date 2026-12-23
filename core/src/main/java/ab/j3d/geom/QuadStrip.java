@@ -129,13 +129,10 @@ public class QuadStrip
 		{
 			return true;
 		}
-		else if ( obj instanceof QuadStrip other )
+		if ( obj instanceof QuadStrip other )
 		{
 			return Arrays.equals( vertices, other.vertices );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 }

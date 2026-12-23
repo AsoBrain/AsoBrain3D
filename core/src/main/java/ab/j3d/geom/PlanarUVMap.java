@@ -229,16 +229,13 @@ public class PlanarUVMap
 		{
 			return true;
 		}
-		else if ( obj instanceof PlanarUVMap other )
+		if ( obj instanceof PlanarUVMap other )
 		{
 			return ( scaleU == other.scaleU ) &&
 			         ( scaleV == other.scaleV ) &&
 			         plane2wcs.equals( other.plane2wcs );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	@Override

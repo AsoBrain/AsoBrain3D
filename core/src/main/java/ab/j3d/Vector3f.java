@@ -419,14 +419,11 @@ public class Vector3f
 		{
 			return true;
 		}
-		else if ( other instanceof Vector3f v )
+		if ( other instanceof Vector3f v )
 		{
 			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	public int hashCode()
@@ -734,14 +731,11 @@ public class Vector3f
 		{
 			return ZERO;
 		}
-		else
-		{
-			float radius  = (float)Math.sqrt( xSquared + ySquared + zSquared );
-			float azimuth = (float)Math.atan2( dy, dx );
-			float zenith  = (float)Math.atan2( Math.sqrt( xSquared + ySquared ), dz );
+		float radius  = (float)Math.sqrt( xSquared + ySquared + zSquared );
+		float azimuth = (float)Math.atan2( dy, dx );
+		float zenith  = (float)Math.atan2( Math.sqrt( xSquared + ySquared ), dz );
 
-			return new Vector3f( radius, azimuth, zenith );
-		}
+		return new Vector3f( radius, azimuth, zenith );
 	}
 
 	/**
@@ -786,19 +780,16 @@ public class Vector3f
 		{
 			return ZERO;
 		}
-		else
-		{
-			double dZenith  = (double)zenith;
-			double dAzimuth = (double)azimuth;
+		double dZenith  = (double)zenith;
+		double dAzimuth = (double)azimuth;
 
-			float radiusXY = radius * (float)Math.sin( dZenith );
+		float radiusXY = radius * (float)Math.sin( dZenith );
 
-			float x = radiusXY * (float)Math.cos( dAzimuth );
-			float y = radiusXY * (float)Math.sin( dAzimuth );
-			float z = radius   * (float)Math.cos( dZenith );
+		float x = radiusXY * (float)Math.cos( dAzimuth );
+		float y = radiusXY * (float)Math.sin( dAzimuth );
+		float z = radius   * (float)Math.cos( dZenith );
 
-			return new Vector3f( x, y, z );
-		}
+		return new Vector3f( x, y, z );
 	}
 
 	/**

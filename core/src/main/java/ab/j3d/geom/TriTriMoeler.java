@@ -162,19 +162,19 @@ class TriTriMoeler
 			return new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
 			                        vv2 + ( vv1 - vv2 ) * d2 / ( d2 - d1 ) };
 		}
-		else if ( d0d2 > 0.0 )
+		if ( d0d2 > 0.0 )
 		{
 			/* here we know that d0d1<=0.0 */
 			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
 		}
-		else if ( d1 * d2 > 0.0 || d0 != 0.0 )
+		if ( d1 * d2 > 0.0 || d0 != 0.0 )
 		{
 			/* here we know that d0d1<=0.0 or that D0!=0.0 */
 			return new double[] { vv0 + ( vv1 - vv0 ) * d0 / ( d0 - d1 ),
 			                        vv0 + ( vv2 - vv0 ) * d0 / ( d0 - d2 ) };
 		}
-		else if ( d1 != 0.0 )
+		if ( d1 != 0.0 )
 		{
 			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
@@ -251,15 +251,12 @@ class TriTriMoeler
 			double e = ax * cy - ay * cx;
 			return ( ( e >= 0.0 ) && ( e <= f ) );
 		}
-		else if ( ( f < 0.0 ) && ( d <= 0.0 ) && ( d >= f ) )
+		if ( ( f < 0.0 ) && ( d <= 0.0 ) && ( d >= f ) )
 		{
 			double e = ax * cy - ay * cx;
 			return ( ( e <= 0.0 ) && ( e >= f ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	private static boolean testTrianglePoint( Vector3D v0, Vector3D u0, Vector3D u1, Vector3D u2, int i0, int i1 )

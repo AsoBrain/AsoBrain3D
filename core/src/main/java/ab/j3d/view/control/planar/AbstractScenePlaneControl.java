@@ -141,10 +141,7 @@ public abstract class AbstractScenePlaneControl
 
 			return new Point2D.Double( dx / l, dy / l );
 		}
-		else
-		{
-			return null;
-		}
+		return null;
 	}
 
 }

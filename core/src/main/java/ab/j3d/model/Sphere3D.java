@@ -176,20 +176,17 @@ extends Object3D
 		{
 			return GeometryTools.testSphereIntersection( getRadius(), fromOtherToThis.xo, fromOtherToThis.yo, fromOtherToThis.zo, sphere.getRadius() );
 		}
-		else if ( other instanceof Box3D box ) /* sphere vs. box */
+		if ( other instanceof Box3D box ) /* sphere vs. box */
 		{
 			double centerX = fromOtherToThis.inverseTransformX( 0.0, 0.0, 0.0 );
 			double centerY = fromOtherToThis.inverseTransformY( 0.0, 0.0, 0.0 );
 			double centerZ = fromOtherToThis.inverseTransformZ( 0.0, 0.0, 0.0 );
 			return GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, getRadius(), 0.0, 0.0, 0.0, box.getDX(), box.getDY(), box.getDZ() );
 		}
-		else if ( other instanceof Cylinder3D cylinder ) /* sphere vs. cylinder */
+		if ( other instanceof Cylinder3D cylinder ) /* sphere vs. cylinder */
 		{
 			return GeometryTools.testSphereCylinderIntersection( 0.0, 0.0, 0.0, getRadius(), fromOtherToThis, cylinder.getHeight(), cylinder.getRadius() );
 		}
-		else
-		{
-			return super.collidesWith( fromOtherToThis, other );
-		}
+		return super.collidesWith( fromOtherToThis, other );
 	}
 }

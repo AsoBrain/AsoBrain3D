@@ -278,19 +278,16 @@ public class SphericalBounds
 		{
 			return false;
 		}
-		else
-		{
-			double signedNormalZenith = normalize( zenith );
-			double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
-			double normalZenith       = Math.abs( signedNormalZenith );
+		double signedNormalZenith = normalize( zenith );
+		double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
+		double normalZenith       = Math.abs( signedNormalZenith );
 
 
-			return ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
-			         ( ( normalZenith ==     0.0 ) || // top    -> azimuth is irrelevant
-			           ( normalZenith == Math.PI ) || // bottom -> azimuth is irrelevant
-			           ( ( minimumAzimuth <= maximumAzimuth ) ? ( minimumAzimuth <= normalAzimuth ) && ( maximumAzimuth >= normalAzimuth )
-			                                                  : ( minimumAzimuth <= normalAzimuth ) || ( maximumAzimuth >= normalAzimuth ) ) );
-		}
+		return ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
+		         ( ( normalZenith ==     0.0 ) || // top    -> azimuth is irrelevant
+		           ( normalZenith == Math.PI ) || // bottom -> azimuth is irrelevant
+		           ( ( minimumAzimuth <= maximumAzimuth ) ? ( minimumAzimuth <= normalAzimuth ) && ( maximumAzimuth >= normalAzimuth )
+		                                                  : ( minimumAzimuth <= normalAzimuth ) || ( maximumAzimuth >= normalAzimuth ) ) );
 	}
 
 	/**
@@ -381,12 +378,9 @@ public class SphericalBounds
 		{
 			return ( containsMinimum && containsCenter && containsMaximum );
 		}
-		else
-		{
-			return ( contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), true ) &&
-			           contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), true ) &&
-			           contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), true ) );
-		}
+		return ( contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), true ) &&
+		           contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), true ) &&
+		           contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), true ) );
 	}
 
 	/**
@@ -406,28 +400,22 @@ public class SphericalBounds
 		{
 			return new SphericalBounds( azimuth, zenith );
 		}
-		else if ( contains( azimuth, zenith ) )
+		if ( contains( azimuth, zenith ) )
 		{
 			return this;
 		}
-		else
+		double signedNormalZenith = normalize( zenith );
+		double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
+		double normalZenith       = Math.abs( signedNormalZenith );
+
+		double azimuthFromMinimum = angleBetween( minimumAzimuth, normalAzimuth );
+		double azimuthFromMaximum = angleBetween( maximumAzimuth, normalAzimuth );
+
+		if ( azimuthFromMinimum <= azimuthFromMaximum )
 		{
-			double signedNormalZenith = normalize( zenith );
-			double normalAzimuth      = normalize( ( signedNormalZenith >= 0.0 ) ? azimuth : azimuth + Math.PI );
-			double normalZenith       = Math.abs( signedNormalZenith );
-
-			double azimuthFromMinimum = angleBetween( minimumAzimuth, normalAzimuth );
-			double azimuthFromMaximum = angleBetween( maximumAzimuth, normalAzimuth );
-
-			if ( azimuthFromMinimum <= azimuthFromMaximum )
-			{
-				return new SphericalBounds( normalAzimuth, maximumAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
-			}
-			else
-			{
-				return new SphericalBounds( minimumAzimuth, normalAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
-			}
+			return new SphericalBounds( normalAzimuth, maximumAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 		}
+		return new SphericalBounds( minimumAzimuth, normalAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 	}
 
 	/**
@@ -463,14 +451,11 @@ public class SphericalBounds
 		{
 			return angleModTwoPi - twoPi;
 		}
-		else if ( angleModTwoPi < -Math.PI )
+		if ( angleModTwoPi < -Math.PI )
 		{
 			return angleModTwoPi + twoPi;
 		}
-		else
-		{
-			return angleModTwoPi;
-		}
+		return angleModTwoPi;
 	}
 
 	/**
@@ -503,17 +488,14 @@ public class SphericalBounds
 		{
 			return true;
 		}
-		else if ( other instanceof SphericalBounds bounds )
+		if ( other instanceof SphericalBounds bounds )
 		{
 			return ( ( minimumAzimuth == bounds.minimumAzimuth ) &&
 			           ( maximumAzimuth == bounds.maximumAzimuth ) &&
 			           ( minimumZenith  == bounds.minimumZenith  ) &&
 			           ( maximumZenith  == bounds.maximumZenith  ) );
 		}
-		else
-		{
-			return false;
-		}
+		return false;
 	}
 
 	public String toString()

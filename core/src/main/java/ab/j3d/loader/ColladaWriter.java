@@ -1276,13 +1276,23 @@ public class ColladaWriter
 		{
 			return "_";
 		}
+		int length = s.length();
+		var builder = new StringBuilder( length );
+
+		char c = s.charAt( 0 );
+		if ( Character.isLetter( c ) || ( c == '_' ) )
+		{
+			builder.append( c );
+		}
 		else
 		{
-			int length = s.length();
-			var builder = new StringBuilder( length );
+			builder.append( '_' );
+		}
 
-			char c = s.charAt( 0 );
-			if ( Character.isLetter( c ) || ( c == '_' ) )
+		for ( int i = 1 ; i < length ; i++ )
+		{
+			c = s.charAt( i );
+			if ( Character.isLetterOrDigit( c ) || ( c == '_' ) )
 			{
 				builder.append( c );
 			}
@@ -1290,20 +1300,7 @@ public class ColladaWriter
 			{
 				builder.append( '_' );
 			}
-
-			for ( int i = 1 ; i < length ; i++ )
-			{
-				c = s.charAt( i );
-				if ( Character.isLetterOrDigit( c ) || ( c == '_' ) )
-				{
-					builder.append( c );
-				}
-				else
-				{
-					builder.append( '_' );
-				}
-			}
-			return builder.toString();
 		}
+		return builder.toString();
 	}
 }
