@@ -96,21 +96,17 @@ public class AbPovTestModel
 	 */
 	public Box3D getRedXRotatedBox3D()
 	{
-		Box3D result;
-
 		ContentNode node = scene.getContentNode( "redbox" );
 		if ( node == null )
 		{
 			Color4 color = Color4.RED;
 			Appearance appearance  = createAppearanceWithColor( color );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
 		else
 		{
-			result = (Box3D)node.getNode3D();
+			return (Box3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -123,20 +119,16 @@ public class AbPovTestModel
 	 */
 	public Box3D getGreenYRotatedBox3D()
 	{
-		Box3D result;
-
 		ContentNode node = scene.getContentNode( "greenbox" );
 		if ( node == null )
 		{
 			Appearance appearance = createAppearanceWithColor( new Color4f( 0.0f, 1.0f, 0.0f, 0.2f ) );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
 		else
 		{
-			result = (Box3D)node.getNode3D();
+			return (Box3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -149,20 +141,16 @@ public class AbPovTestModel
 	 */
 	public Box3D getBlueZRotatedBox3D()
 	{
-		Box3D result;
-
 		ContentNode node = scene.getContentNode( "bluebox" );
 		if ( node == null )
 		{
 			Appearance appearance  = createAppearanceWithColor( Color4.BLUE );
-			result = new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
+			return new Box3D( 100.0, 200.0, 100.0, new BoxUVMap( Scene.MM ), appearance );
 		}
 		else
 		{
-			result = (Box3D)node.getNode3D();
+			return (Box3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -176,22 +164,18 @@ public class AbPovTestModel
 	 */
 	public Box3D getTexturedBox3D()
 	{
-		Box3D result;
-
 		ContentNode node = scene.getContentNode( "texturedbox" );
 		if ( node == null )
 		{
 			Appearance mainAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MPXs.jpg", 0.2f, 0.2f );
 			Appearance sideAppearance = createAppearanceWithColorMap( "/ab/j3d/pov/textures/MFCs.jpg", 0.2f, 0.2f );
 
-			result = new Box3D( 200.0, 10.0, 200.0, new BoxUVMap( Scene.MM ), mainAppearance, mainAppearance, sideAppearance, sideAppearance, sideAppearance, sideAppearance );
+			return new Box3D( 200.0, 10.0, 200.0, new BoxUVMap( Scene.MM ), mainAppearance, mainAppearance, sideAppearance, sideAppearance, sideAppearance, sideAppearance );
 		}
 		else
 		{
-			result = (Box3D)node.getNode3D();
+			return (Box3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -204,20 +188,16 @@ public class AbPovTestModel
 	 */
 	public Sphere3D getSphere3D()
 	{
-		Sphere3D result;
-
 		ContentNode node = scene.getContentNode( "sphere" );
 		if ( node == null )
 		{
 			Appearance appearance  = createAppearanceWithColor( Color4.CYAN );
-			result = new Sphere3D( 50.0, 20, 20, appearance );
+			return new Sphere3D( 50.0, 20, 20, appearance );
 		}
 		else
 		{
-			result = (Sphere3D)node.getNode3D();
+			return (Sphere3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -231,21 +211,17 @@ public class AbPovTestModel
 	 */
 	public Cylinder3D getCylinder3D()
 	{
-		Cylinder3D cylinder;
-
 		ContentNode node = scene.getContentNode( "cylinder" );
 		if ( node == null )
 		{
 			Appearance appearance = createAppearanceWithColor( Color4.MAGENTA );
 			var uvMap = new BoxUVMap( Scene.MM );
-			cylinder = new Cylinder3D( 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
+			return new Cylinder3D( 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
 		}
 		else
 		{
-			cylinder = (Cylinder3D)node.getNode3D();
+			return (Cylinder3D)node.getNode3D();
 		}
-
-		return cylinder;
 	}
 
 	/**
@@ -259,21 +235,17 @@ public class AbPovTestModel
 	 */
 	public Cone3D getCone3D()
 	{
-		Cone3D result;
-
 		ContentNode node = scene.getContentNode( "cone" );
 		if ( node == null )
 		{
 			Appearance appearance = createAppearanceWithColor( Color4.WHITE );
 			var uvMap = new BoxUVMap( Scene.MM );
-			result = new Cone3D( 200.0, 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
+			return new Cone3D( 200.0, 100.0, 50.0, 100, appearance, uvMap, true, appearance, uvMap, appearance, uvMap, false );
 		}
 		else
 		{
-			result = (Cone3D)node.getNode3D();
+			return (Cone3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -286,8 +258,6 @@ public class AbPovTestModel
 	 */
 	public Object3D getColorCube()
 	{
-		Object3D cube;
-
 		ContentNode node = scene.getContentNode( "colorcube" );
 		if ( node == null )
 		{
@@ -316,14 +286,12 @@ public class AbPovTestModel
 			builder.addFace( new Vector3D[] { rbb, rbt, lbt, lbb }, backAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lbt, lft, lfb }, leftAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rfb, rft, rbt, rbb }, rightAppearance , texturePoints, null, false, false );
-			cube = builder.getObject3D();
+			return builder.getObject3D();
 		}
 		else
 		{
-			cube = (Object3D)node.getNode3D();
+			return (Object3D)node.getNode3D();
 		}
-
-		return cube;
 	}
 
 	/**
@@ -336,8 +304,6 @@ public class AbPovTestModel
 	 */
 	public Object3D getTexturedColorCube()
 	{
-		Object3D result;
-
 		ContentNode node = scene.getContentNode( "texturedcolorcube" );
 		if ( node == null )
 		{
@@ -366,14 +332,12 @@ public class AbPovTestModel
 			builder.addFace( new Vector3D[] { rbb, rbt, lbt, lbb }, backAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { lbb, lbt, lft, lfb }, leftAppearance  , texturePoints, null, false, false );
 			builder.addFace( new Vector3D[] { rfb, rft, rbt, rbb }, rightAppearance , texturePoints, null, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
 		else
 		{
-			result = (Object3D)node.getNode3D();
+			return (Object3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -385,8 +349,6 @@ public class AbPovTestModel
 	 */
 	public Object3D getExtrudedObject2DA()
 	{
-		Object3D result;
-
 		ContentNode node = scene.getContentNode( "extrudedA" );
 		if ( node == null )
 		{
@@ -397,14 +359,12 @@ public class AbPovTestModel
 
 			var builder = new Object3DBuilder();
 			ShapeTools.addExtrudedShape( builder, shape, 1.0, extrusion, transform, appearance, new BoxUVMap( Scene.MM, Matrix3D.IDENTITY ), false, true, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
 		else
 		{
-			result = (Object3D)node.getNode3D();
+			return (Object3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**
@@ -416,8 +376,6 @@ public class AbPovTestModel
 	 */
 	public Object3D getExtrudedObject2DB()
 	{
-		Object3D result;
-
 		ContentNode node = scene.getContentNode( "extrudedB" );
 		if ( node == null )
 		{
@@ -429,14 +387,12 @@ public class AbPovTestModel
 
 			var builder = new Object3DBuilder();
 			builder.addExtrudedShape( ShapeTools.createTessellator( shape, 1.0 ), extrusion, true, transform, true, appearance, uvMap, false, false, null, null, false, true, appearance, uvMap, false, true, false, false );
-			result = builder.getObject3D();
+			return builder.getObject3D();
 		}
 		else
 		{
-			result = (Object3D)node.getNode3D();
+			return (Object3D)node.getNode3D();
 		}
-
-		return result;
 	}
 
 	/**

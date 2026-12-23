@@ -356,20 +356,16 @@ public class Object3DSlicer
 	 */
 	public Object3D getSliceObject()
 	{
-		Object3D result;
-
 		Object3D sliceObject = this.sliceObject;
 		if ( sliceObject != null )
 		{
 			List<FaceGroup> faceGroups = sliceObject.getFaceGroups();
-			result = faceGroups.isEmpty() ? null : sliceObject;
+			return faceGroups.isEmpty() ? null : sliceObject;
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
 	/**

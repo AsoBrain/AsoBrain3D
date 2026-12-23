@@ -199,8 +199,6 @@ public class BoxUVMap
 	 */
 	private int getTargetMap( List<? extends Vector3D> vertexCoordinates, int @Nullable [] vertexIndices )
 	{
-		int result;
-
 		if ( vertexIndices != null )
 		{
 			if ( vertexIndices.length >= 3 )
@@ -209,11 +207,11 @@ public class BoxUVMap
 				Vector3D p1 = vertexCoordinates.get( vertexIndices[ 1 ] );
 				Vector3D p2 = vertexCoordinates.get( vertexIndices[ 2 ] );
 
-				result = getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
+				return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 			}
 			else
 			{
-				result = 0;
+				return 0;
 			}
 		}
 		else
@@ -224,16 +222,13 @@ public class BoxUVMap
 				Vector3D p1 = vertexCoordinates.get( 1 );
 				Vector3D p2 = vertexCoordinates.get( 2 );
 
-				result = getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
+				return getTargetMap( Vector3D.cross( p0.x - p1.x, p0.y - p1.y, p0.z - p1.z, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z ) );
 			}
 			else
 			{
-				result = 0;
+				return 0;
 			}
 		}
-
-
-		return result;
 	}
 
 	/**
@@ -264,24 +259,20 @@ public class BoxUVMap
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
-
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof BoxUVMap other )
 		{
-			result = Arrays.equals( flips, other.flips ) &&
+			return Arrays.equals( flips, other.flips ) &&
 			         box2wcs.equals( other.box2wcs ) &&
 			         Arrays.equals( maps, other.maps );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	@Override

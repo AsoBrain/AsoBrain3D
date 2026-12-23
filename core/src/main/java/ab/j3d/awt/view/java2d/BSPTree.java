@@ -451,15 +451,13 @@ public class BSPTree
 	 */
 	private static RenderedPolygon getPartitionPlane( List<RenderedPolygon> polygons )
 	{
-		RenderedPolygon result;
-
 		if ( polygons.isEmpty() )
 		{
-			result = null;
+			return null;
 		}
 		else if ( polygons.size() == 1 )
 		{
-			result = polygons.getFirst();
+			return polygons.getFirst();
 		}
 		else
 		{
@@ -478,10 +476,8 @@ public class BSPTree
 				}
 			}
 
-			result = potential;
+			return potential;
 		}
-
-		return result;
 	}
 
 	/**

@@ -126,19 +126,16 @@ public class HierarchyChunk
 	 */
 	public final @Nullable Chunk getFirstChunkByID( int id )
 	{
-		Chunk result = null;
-
 		for ( int i = 0 ; i < getChunkCount() ; i++ )
 		{
 			Chunk chunk = getChunk( i );
 			if ( chunk.getID() == id )
 			{
-				result = chunk;
-				break;
+				return chunk;
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	@Override

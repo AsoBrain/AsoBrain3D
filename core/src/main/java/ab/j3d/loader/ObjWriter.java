@@ -859,22 +859,18 @@ public class ObjWriter
 		@Override
 		public boolean equals( @Nullable Object obj )
 		{
-			boolean result;
-
 			if ( obj == this )
 			{
-				result = true;
+				return true;
 			}
 			else if ( obj instanceof ObjVertex other )
 			{
-				result = ( ( other.vertexIndex == vertexIndex ) && ( other.textureVertexIndex == textureVertexIndex ) && ( other.normalIndex == normalIndex ) );
+				return ( ( other.vertexIndex == vertexIndex ) && ( other.textureVertexIndex == textureVertexIndex ) && ( other.normalIndex == normalIndex ) );
 			}
 			else
 			{
-				result = false;
+				return false;
 			}
-
-			return result;
 		}
 	}
 }

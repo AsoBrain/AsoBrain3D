@@ -264,8 +264,6 @@ public abstract class Projector
 	 */
 	public final boolean inViewVolume( Face3D face, double[] vertexCoordinates )
 	{
-		boolean result = false;
-
 		int vertexCount = face.getVertexCount();
 		if ( vertexCount > 0 )
 		{
@@ -280,13 +278,13 @@ public abstract class Projector
 //
 //				if ( inViewVolume( x, y, z ) )
 //				{
-					result = true;
+					return true;
 //					break;
 //				}
 //			}
 		}
 
-		return result;
+		return false;
 	}
 
 	/**
@@ -699,12 +697,10 @@ public abstract class Projector
 		@Override
 		public boolean inViewVolume( double x, double y, double z )
 		{
-			boolean result;
-
 			double depth = -z;
 			if ( ( depth >= frontClipDistance ) && ( depth <= backClipDistance ) )
 			{
-				result = true;
+				return true;
 //				final double f      = 1.0 - z / _eyeDistance;
 //				final double limitX = _limitX * f;
 //				final double limitY = _limitY * f;
@@ -714,10 +710,8 @@ public abstract class Projector
 			}
 			else /* outside front/back clipping plane */
 			{
-				result = false;
+				return false;
 			}
-
-			return result;
 		}
 
 		@Override

@@ -65,22 +65,20 @@ public abstract class AbstractTextureMap
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof TextureMap map )
 		{
-			result = MathTools.equals( name, map.getName() ) &&
+			return MathTools.equals( name, map.getName() ) &&
 			         ( physicalWidth == map.getPhysicalWidth() ) &&
 			         ( physicalHeight == map.getPhysicalHeight() );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 
 	@Override

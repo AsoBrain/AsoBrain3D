@@ -132,8 +132,6 @@ public abstract class AbstractScenePlaneControl
 	 */
 	public @Nullable Point2D getDirection()
 	{
-		Point2D result;
-
 		double dx = endX - startX;
 		double dy = endY - startY;
 
@@ -141,14 +139,12 @@ public abstract class AbstractScenePlaneControl
 		{
 			double l = Math.sqrt( dx * dx + dy * dy );
 
-			result = new Point2D.Double( dx / l, dy / l );
+			return new Point2D.Double( dx / l, dy / l );
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
 }

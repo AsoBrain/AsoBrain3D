@@ -308,25 +308,22 @@ extends Node3D
 		 * Solve 'd' in the equation 'qd^2 + ld + c = 0.0', yielding the
 		 * distance where the light reaches the specified relative intensity.
 		 */
-		float result;
 		if ( quadratic == 0 )
 		{
 			if ( linear == 0 )
 			{
-				result = 0;
+				return 0;
 			}
 			else
 			{
-				result = -constant / linear;
+				return -constant / linear;
 			}
 		}
 		else
 		{
 			// Using the quadratic equation.
-			result = ( -linear + (float)Math.sqrt( (double)( linear * linear - 4 * quadratic * constant ) ) ) / ( 2 * quadratic );
+			return ( -linear + (float)Math.sqrt( (double)( linear * linear - 4 * quadratic * constant ) ) ) / ( 2 * quadratic );
 		}
-
-		return result;
 	}
 
 	/**

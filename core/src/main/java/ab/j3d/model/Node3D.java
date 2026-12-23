@@ -237,18 +237,16 @@ public class Node3D
 	 */
 	public Map<String, Object> getProperties()
 	{
-		Map<String, Object> result;
 		Map<String, Object> propertyMap = getPropertyMap();
 		if ( propertyMap != null )
 		{
-			result = propertyMap;
+			return propertyMap;
 		}
 		else
 		{
 			Object tag = getTag();
-			result = tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
+			return tag == null ? Collections.<String, Object>emptyMap() : Collections.singletonMap( "tag", tag );
 		}
-		return result;
 	}
 
 	/**

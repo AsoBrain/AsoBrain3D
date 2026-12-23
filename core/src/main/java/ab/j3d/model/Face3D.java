@@ -442,20 +442,18 @@ implements Plane3D
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof Face3D other )
 		{
-			result = vertices.equals( other.vertices ) &&
+			return vertices.equals( other.vertices ) &&
 			         ( ( tessellation == null ) ? ( other.tessellation == null ) : ( ( other.tessellation != null ) && tessellation.equals( other.tessellation ) ) );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 }

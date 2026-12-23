@@ -278,22 +278,19 @@ public class Bounds3D
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( !( other instanceof Bounds3D ) )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
 			Bounds3D b = (Bounds3D)other;
-			result = ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
+			return ( v1.equals( b.v1 ) && v2.equals( b.v2 ) );
 		}
-		return result;
 	}
 
 	@Override
@@ -391,11 +388,9 @@ public class Bounds3D
 	 */
 	public static boolean intersects( @Nullable Bounds3D bounds1, @Nullable Bounds3D bounds2, double epsilon )
 	{
-		boolean result;
-
 		if ( ( bounds1 != null ) && ( bounds2 != null ) )
 		{
-			result = MathTools.significantlyLessThan( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.max( bounds2.v1.x, bounds2.v2.x ), epsilon )
+			return MathTools.significantlyLessThan( Math.min( bounds1.v1.x, bounds1.v2.x ), Math.max( bounds2.v1.x, bounds2.v2.x ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.x, bounds2.v2.x ), Math.max( bounds1.v1.x, bounds1.v2.x ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds1.v1.y, bounds1.v2.y ), Math.max( bounds2.v1.y, bounds2.v2.y ), epsilon )
 		          && MathTools.significantlyLessThan( Math.min( bounds2.v1.y, bounds2.v2.y ), Math.max( bounds1.v1.y, bounds1.v2.y ), epsilon )
@@ -404,10 +399,8 @@ public class Bounds3D
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -552,26 +545,22 @@ public class Bounds3D
 	 */
 	public static Vector3D max( Bounds3D box )
 	{
-		Vector3D result;
-
 		double x = Math.max( box.v1.x, box.v2.x );
 		double y = Math.max( box.v1.y, box.v2.y );
 		double z = Math.max( box.v1.z, box.v2.z );
 
 		if ( box.v1.equals( x, y, z ) )
 		{
-			result = box.v1;
+			return box.v1;
 		}
 		else if ( box.v2.equals( x, y, z ) )
 		{
-			result = box.v2;
+			return box.v2;
 		}
 		else
 		{
-			result = new Vector3D( x, y, z );
+			return new Vector3D( x, y, z );
 		}
-
-		return result;
 	}
 
 	/**
@@ -623,26 +612,22 @@ public class Bounds3D
 	 */
 	public static Vector3D min( Bounds3D bounds )
 	{
-		Vector3D result;
-
 		double x = Math.min( bounds.v1.x, bounds.v2.x );
 		double y = Math.min( bounds.v1.y, bounds.v2.y );
 		double z = Math.min( bounds.v1.z, bounds.v2.z );
 
 		if ( bounds.v1.equals( x, y, z ) )
 		{
-			result = bounds.v1;
+			return bounds.v1;
 		}
 		else if ( bounds.v2.equals( x, y, z ) )
 		{
-			result = bounds.v2;
+			return bounds.v2;
 		}
 		else
 		{
-			result = new Vector3D( x, y, z );
+			return new Vector3D( x, y, z );
 		}
-
-		return result;
 	}
 
 	/**
@@ -731,8 +716,6 @@ public class Bounds3D
 		double x1, double y1, double z1,
 		double x2, double y2, double z2 )
 	{
-		Bounds3D result;
-
 		/*
 		 * Try to reuse the existing vectors. If not possible, create
 		 * new ones.
@@ -793,18 +776,16 @@ public class Bounds3D
 		 */
 		if ( ( box1.v1 == v1 ) && ( box1.v2 == v2 ) )
 		{
-			result = box1;
+			return box1;
 		}
 		else if ( ( box2.v1 == v1 ) && ( box2.v2 == v2 ) )
 		{
-			result = box2;
+			return box2;
 		}
 		else
 		{
-			result = new Bounds3D( v1, v2 );
+			return new Bounds3D( v1, v2 );
 		}
-
-		return result;
 	}
 
 	/**

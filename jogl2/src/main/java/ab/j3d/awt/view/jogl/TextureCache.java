@@ -227,18 +227,16 @@ public class TextureCache
 	 */
 	public @Nullable Texture getColorMapTexture( @Nullable Appearance appearance )
 	{
-		Texture result = null;
-
 		if ( appearance != null )
 		{
 			TextureMap colorMap = appearance.getColorMap();
 			if ( colorMap != null )
 			{
-				result = getTexture( colorMap );
+				return getTexture( colorMap );
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -251,8 +249,6 @@ public class TextureCache
 	 */
 	public @Nullable Texture getBumpMapTexture( @Nullable Appearance appearance )
 	{
-		Texture result = null;
-
 		if ( appearance != null )
 		{
 			TextureMap bumpMap = appearance.getBumpMap();
@@ -265,11 +261,11 @@ public class TextureCache
 					loadTexture( bumpMap, textureProxy );
 				}
 
-				result = textureProxy.getTexture();
+				return textureProxy.getTexture();
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**

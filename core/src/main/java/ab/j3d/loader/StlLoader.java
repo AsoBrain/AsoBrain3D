@@ -187,21 +187,17 @@ public class StlLoader
 	public String load( Object3DBuilder builder, Matrix3D transform, InputStream in )
 		throws IOException
 	{
-		String result;
-
 		var bufferedIn = new BufferedInputStream( in );
 		boolean isAscii = isAsciiFormat( bufferedIn );
 
 		if ( isAscii )
 		{
-			result = loadAscii( builder, transform, new BufferedReader( new InputStreamReader( bufferedIn, "US-ASCII" ) ) );
+			return loadAscii( builder, transform, new BufferedReader( new InputStreamReader( bufferedIn, "US-ASCII" ) ) );
 		}
 		else
 		{
-			result = loadBinary( builder, transform, bufferedIn );
+			return loadBinary( builder, transform, bufferedIn );
 		}
-
-		return result;
 	}
 
 	/**

@@ -140,8 +140,6 @@ public abstract class DragControl
 	 */
 	protected boolean dragStart( ControlInputEvent event, ContentNode node, Face3DIntersection intersection )
 	{
-		boolean result = false;
-
 		for ( Dragger dragger : draggers )
 		{
 			Matrix3D wcsDragPlane = dragger.dragStart( event, node, event.getPointerRay(), intersection );
@@ -150,12 +148,11 @@ public abstract class DragControl
 				activeDragger = dragger;
 				draggedNode = node;
 				this.wcsDragPlane = wcsDragPlane;
-				result = true;
-				break;
+				return true;
 			}
 		}
 
-		return result;
+		return false;
 	}
 
 	/**

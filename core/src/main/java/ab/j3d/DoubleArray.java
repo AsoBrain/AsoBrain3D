@@ -313,8 +313,6 @@ public class DoubleArray
 	 */
 	public int indexOf( double element )
 	{
-		int result = -1;
-
 		int size = this.size;
 		double[] data = this.data;
 
@@ -322,12 +320,11 @@ public class DoubleArray
 		{
 			if ( data[ i ] == element )
 			{
-				result = i;
-				break;
+				return i;
 			}
 		}
 
-		return result;
+		return -1;
 	}
 
 	/**
@@ -614,12 +611,10 @@ public class DoubleArray
 	@Override
 	public String toString()
 	{
-		String result;
-
 		int size = this.size;
 		if ( size == 0 )
 		{
-			result = "[]";
+			return "[]";
 		}
 		else
 		{
@@ -639,9 +634,7 @@ public class DoubleArray
 			}
 
 			sb.append( ']' );
-			result = sb.toString();
+			return sb.toString();
 		}
-
-		return result;
 	}
 }

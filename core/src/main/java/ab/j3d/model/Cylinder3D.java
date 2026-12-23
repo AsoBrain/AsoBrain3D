@@ -318,14 +318,12 @@ extends Object3D
 	@Override
 	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
-		boolean result;
-
 		if ( other instanceof Sphere3D sphere )
 		{
 			double x = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
 			double y = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
 			double z = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
-			result = GeometryTools.testSphereCylinderIntersection( x, y, z, sphere.getRadius(), height, radius );
+			return GeometryTools.testSphereCylinderIntersection( x, y, z, sphere.getRadius(), height, radius );
 		}
 		else
 		{
@@ -389,23 +387,20 @@ extends Object3D
 				}
 			}
 
-			result = containsPoint || super.collidesWith( fromOtherToThis, other );
+			return containsPoint || super.collidesWith( fromOtherToThis, other );
 		}
-
-		return result;
 	}
 
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof Cylinder3D cylinder )
 		{
-			result = ( height == cylinder.height ) &&
+			return ( height == cylinder.height ) &&
 			         ( radius == cylinder.radius ) &&
 			         ( numEdges == cylinder.numEdges ) &&
 			         ( ( sideAppearance == null ) ? ( cylinder.sideAppearance == null ) : sideAppearance.equals( cylinder.sideAppearance ) ) &&
@@ -419,9 +414,8 @@ extends Object3D
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 
 	@Override

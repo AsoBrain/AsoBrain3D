@@ -88,21 +88,17 @@ public class Ab3dsInputStream
 	public byte readByte()
 		throws IOException
 	{
-		byte result;
-
 		int r = is.read();
 		if ( r < 0 )
 		{
 			eof = true;
-			result = 0;
+			return 0;
 		}
 		else
 		{
 			pointer += 1;
-			result = (byte)r;
+			return (byte)r;
 		}
-
-		return result;
 	}
 
 	/**
@@ -128,23 +124,19 @@ public class Ab3dsInputStream
 	public int readInt()
 		throws IOException
 	{
-		int result;
-
 		int high = is.read();
 		int low  = is.read();
 
 		if ( ( high < 0 ) || ( low < 0 ) )
 		{
 			eof = true;
-			result = 0;
+			return 0;
 		}
 		else
 		{
 			pointer += 2;
-			result = high + ( low << 8 );
+			return high + ( low << 8 );
 		}
-
-		return result;
 	}
 
 	/**

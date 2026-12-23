@@ -225,24 +225,20 @@ public class PlanarUVMap
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
-
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof PlanarUVMap other )
 		{
-			result = ( scaleU == other.scaleU ) &&
+			return ( scaleU == other.scaleU ) &&
 			         ( scaleV == other.scaleV ) &&
 			         plane2wcs.equals( other.plane2wcs );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	@Override

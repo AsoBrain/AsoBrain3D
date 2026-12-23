@@ -328,19 +328,15 @@ extends AbstractAction
 		@Override
 		public Dimension getPreferredSize()
 		{
-			Dimension result;
-
 			if ( !isPreferredSizeSet() && ( image != null ) )
 			{
 				Insets i = getInsets();
-				result = new Dimension( image.getWidth( this ) + i.left + i.right, image.getHeight( this ) + i.top + i.bottom );
+				return new Dimension( image.getWidth( this ) + i.left + i.right, image.getHeight( this ) + i.top + i.bottom );
 			}
 			else
 			{
-				result = super.getPreferredSize();
+				return super.getPreferredSize();
 			}
-
-			return result;
 		}
 
 		@Override

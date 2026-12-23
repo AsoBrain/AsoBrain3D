@@ -98,15 +98,13 @@ public class PlanarGraphics2D
 	 */
 	private Shape planeShape2ImageShape( Shape shape )
 	{
-		Shape result;
-
 		if ( shape instanceof Line2D line )
 		{
 
 			double[] p1 = plane2image( line.getX1(), line.getY1() );
 			double[] p2 = plane2image( line.getX2(), line.getY2() );
 
-			result = new Line2D.Double( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
+			return new Line2D.Double( p1[ 0 ], p1[ 1 ], p2[ 0 ], p2[ 1 ] );
 		}
 		else
 		{
@@ -152,10 +150,8 @@ public class PlanarGraphics2D
 				pathIterator.next();
 			}
 
-			result = imageShape;
+			return imageShape;
 		}
-
-		return result;
 	}
 
 	@Override

@@ -211,8 +211,6 @@ public class RenderStyle
 	 */
 	public static Color4 blendColors( Color4 src, float dstRed, float dstGreen, float dstBlue, float dstAlpha )
 	{
-		Color4 result;
-
 		float srcAlpha = src.getAlphaFloat();
 		if ( srcAlpha < 1.0f )
 		{
@@ -223,14 +221,12 @@ public class RenderStyle
 			float green = ( dstRatio * dstGreen + srcAlpha * src.getGreenFloat() ) / alpha;
 			float blue  = ( dstRatio * dstBlue + srcAlpha * src.getBlueFloat() ) / alpha;
 
-			result = new Color4f( red, green, blue, alpha );
+			return new Color4f( red, green, blue, alpha );
 		}
 		else
 		{
-			result = src;
+			return src;
 		}
-
-		return result;
 	}
 
 	@Override

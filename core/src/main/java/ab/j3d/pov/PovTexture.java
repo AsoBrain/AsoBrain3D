@@ -1249,36 +1249,28 @@ extends PovObject
 	@Override
 	public int hashCode()
 	{
-		int result;
-
 		String name = this.name;
 		if ( name != null )
 		{
 			name = name.toUpperCase();
-			result = name.hashCode();
+			return name.hashCode();
 		}
 		else
 		{
-			result = 0;
+			return 0;
 		}
-
-		return result;
 	}
 
 	@Override
 	public final boolean equals( @Nullable Object other )
 	{
-		boolean equals;
-
 		if ( other instanceof PovTexture texture )
 		{
-			equals = name.equalsIgnoreCase( texture.name );
+			return name.equalsIgnoreCase( texture.name );
 		}
 		else
 		{
-			equals = false;
+			return false;
 		}
-
-		return equals;
 	}
 }

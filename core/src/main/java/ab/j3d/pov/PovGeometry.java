@@ -412,23 +412,19 @@ public abstract class PovGeometry
 	 */
 	public int compareTo( PovGeometry other )
 	{
-		int result;
-
 		boolean thisIsCamera  = ( this  instanceof PovCamera );
 		boolean otherIsCamera = ( other instanceof PovCamera );
 
 		if ( thisIsCamera != otherIsCamera )
 		{
-			result = thisIsCamera ? -1 : 1;
+			return thisIsCamera ? -1 : 1;
 		}
 		else
 		{
 			String thisName = getName();
 			String otherName = other.getName();
-			result = ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
+			return ( thisName == null ) ? ( otherName != null ) ? -1 : 0 : ( otherName == null ) ? 1 : thisName.compareTo( otherName );
 		}
-
-		return result;
 	}
 
 	/**

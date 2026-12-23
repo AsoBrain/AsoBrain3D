@@ -152,18 +152,14 @@ public class GeometryObjectManager
 
 		public boolean equals( @Nullable Object obj )
 		{
-			boolean result;
-
 			if ( obj instanceof Key other )
 			{
-				result = ( type == other.type ) && faceGroup.equals( other.faceGroup );
+				return ( type == other.type ) && faceGroup.equals( other.faceGroup );
 			}
 			else
 			{
-				result = false;
+				return false;
 			}
-
-			return result;
 		}
 
 		public int hashCode()

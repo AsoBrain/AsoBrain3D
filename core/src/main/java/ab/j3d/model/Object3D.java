@@ -464,8 +464,6 @@ extends Node3D
 	 */
 	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
-		boolean result;
-
 		Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
 		Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
 
@@ -474,15 +472,13 @@ extends Node3D
 			CollisionNode thisCollisionNode = getCollisionNode();
 			CollisionNode otherCollisionNode = other.getCollisionNode();
 
-			result = ( thisCollisionNode != null ) && ( otherCollisionNode != null ) &&
+			return ( thisCollisionNode != null ) && ( otherCollisionNode != null ) &&
 			         thisCollisionNode.collidesWith( otherCollisionNode, fromOtherToThis );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -575,8 +571,6 @@ extends Node3D
 	 */
 	protected @Nullable Bounds3D calculateOrientedBoundingBox()
 	{
-		Bounds3D result = null;
-
 		List<Vector3D> vertexCoordinates = vertices;
 		if ( !vertexCoordinates.isEmpty() )
 		{
@@ -587,10 +581,10 @@ extends Node3D
 				builder.addPoint( point );
 			}
 
-			result = builder.getBounds();
+			return builder.getBounds();
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -889,17 +883,16 @@ extends Node3D
 		@Override
 		public boolean equals( @Nullable Object object )
 		{
-			boolean result = false;
 			if ( object == this )
 			{
-				result = true;
+				return true;
 			}
 			else if ( object instanceof LowDetailObject3D other )
 			{
-				result = bounds.equals( other.bounds ) &&
+				return bounds.equals( other.bounds ) &&
 				         appearance.equals( other.appearance );
 			}
-			return result;
+			return false;
 		}
 
 		@Override

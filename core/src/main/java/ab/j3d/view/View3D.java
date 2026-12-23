@@ -347,14 +347,13 @@ public abstract class View3D
 	 */
 	public boolean isVisible( Matrix3D transform, Object3D object )
 	{
-		boolean result = true;
 		if ( isViewFrustumCulling() )
 		{
 			Projector projector = getProjector();
 			Bounds3D obb = object.getOrientedBoundingBox();
-			result = ( obb != null ) && projector.inViewVolume( transform.multiply( getScene2View() ), obb );
+			return ( obb != null ) && projector.inViewVolume( transform.multiply( getScene2View() ), obb );
 		}
-		return result;
+		return true;
 	}
 
 	/**

@@ -809,22 +809,18 @@ public class JOGLRenderer
 			@Override
 			public boolean visitNode( Node3DPath path )
 			{
-				boolean result;
-
 				Node3D node = path.getNode();
 				if ( node instanceof Light3D light3D )
 				{
 					int lightNumber = this.lightNumber;
 					renderLight( GLLightingFunc.GL_LIGHT0 + lightNumber, light3D, path.getTransform() );
 					this.lightNumber = ++lightNumber;
-					result = ( lightNumber < maxlights );
+					return ( lightNumber < maxlights );
 				}
 				else
 				{
-					result = true;
+					return true;
 				}
-
-				return result;
 			}
 		} );
 
@@ -2177,18 +2173,14 @@ public class JOGLRenderer
 
 		public boolean equals( @Nullable Object obj )
 		{
-			boolean result;
-
 			if ( obj instanceof StyledObject3D other )
 			{
-				result = object.equals( other.object ) && renderStyle.equals( other.getRenderStyle() );
+				return object.equals( other.object ) && renderStyle.equals( other.getRenderStyle() );
 			}
 			else
 			{
-				result = false;
+				return false;
 			}
-
-			return result;
 		}
 
 		public int hashCode()

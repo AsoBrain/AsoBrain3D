@@ -1272,11 +1272,9 @@ public class ColladaWriter
 	 */
 	protected String convertToNCName( String s )
 	{
-		String result;
-
 		if ( s.isEmpty() )
 		{
-			result = "_";
+			return "_";
 		}
 		else
 		{
@@ -1305,9 +1303,7 @@ public class ColladaWriter
 					builder.append( '_' );
 				}
 			}
-			result = builder.toString();
+			return builder.toString();
 		}
-
-		return result;
 	}
 }

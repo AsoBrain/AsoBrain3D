@@ -839,29 +839,25 @@ public class RenderQueue
 	 */
 	public RenderedPolygon allocatePolygon( int vertexCount )
 	{
-		RenderedPolygon result;
-
 		List<List<RenderedPolygon>> lists = freeLists;
 		int  listIndex = vertexCount - 1;
 
 		if ( listIndex >= lists.size() )
 		{
-			result = new RenderedPolygon( vertexCount );
+			return new RenderedPolygon( vertexCount );
 		}
 		else
 		{
 			List<RenderedPolygon> list = lists.get( listIndex );
 			if ( ( list == null ) || list.isEmpty() )
 			{
-				result = new RenderedPolygon( vertexCount );
+				return new RenderedPolygon( vertexCount );
 			}
 			else
 			{
-				result = list.removeLast();
+				return list.removeLast();
 			}
 		}
-
-		return result;
 	}
 
 	/**

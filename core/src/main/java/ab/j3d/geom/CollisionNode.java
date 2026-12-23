@@ -149,8 +149,6 @@ public class CollisionNode
 	 */
 	public boolean collidesWith( CollisionNode other, Matrix3D other2this, Matrix3D this2other )
 	{
-		boolean result;
-
 		Bounds3D bounds1 = bounds;
 		Bounds3D bounds2 = other.bounds;
 
@@ -166,36 +164,34 @@ public class CollisionNode
 					 */
 					if ( trianglesCount > other.trianglesCount )
 					{
-						result = testTriangleTriangleCollision( other, other2this );
+						return testTriangleTriangleCollision( other, other2this );
 					}
 					else
 					{
-						result = other.testTriangleTriangleCollision( this, this2other );
+						return other.testTriangleTriangleCollision( this, this2other );
 					}
 				}
 				else
 				{
-					result = other.child1.collidesWith( this, this2other, other2this ) ||
+					return other.child1.collidesWith( this, this2other, other2this ) ||
 					         other.child2.collidesWith( this, this2other, other2this );
 				}
 			}
 			else if ( ( bounds1.volume() > bounds2.volume() ) || !other.split() )
 			{
-				result = child1.collidesWith( other, other2this, this2other ) ||
+				return child1.collidesWith( other, other2this, this2other ) ||
 				         child2.collidesWith( other, other2this, this2other );
 			}
 			else
 			{
-				result = other.child1.collidesWith( this, this2other, other2this ) ||
+				return other.child1.collidesWith( this, this2other, other2this ) ||
 				         other.child2.collidesWith( this, this2other, other2this );
 			}
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -255,12 +251,10 @@ public class CollisionNode
 	 */
 	private boolean split()
 	{
-		boolean result;
-
 		Vector3D splitPoint = this.splitPoint;
 		if ( splitPoint == null )
 		{
-			result = ( child1 != null );
+			return ( child1 != null );
 		}
 		else
 		{
@@ -326,20 +320,18 @@ public class CollisionNode
 
 					child1 = new CollisionNode( triangles, trianglesOffset, countLeft );
 					child2 = new CollisionNode( triangles, trianglesOffset + countLeft, trianglesCount - countLeft );
-					result = true;
+					return true;
 				}
 				else
 				{
-					result = false;
+					return false;
 				}
 			}
 			else
 			{
-				result = false;
+				return false;
 			}
 		}
-
-		return result;
 	}
 
 	/**

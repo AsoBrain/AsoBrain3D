@@ -153,22 +153,18 @@ public class ManhattanUVMap
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
-
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof ManhattanUVMap other )
 		{
-			result = transform.equals( other.transform );
+			return transform.equals( other.transform );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	@Override

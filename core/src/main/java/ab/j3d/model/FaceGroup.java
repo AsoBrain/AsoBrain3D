@@ -131,22 +131,20 @@ public class FaceGroup
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof FaceGroup other )
 		{
-			result = smooth == other.smooth &&
+			return smooth == other.smooth &&
 			         twoSided == other.twoSided &&
 			         ( ( appearance != null ) ? appearance.equals( other.appearance ) : ( other.appearance == null ) ) &&
 			         faces.equals( other.faces );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 }

@@ -70,8 +70,6 @@ class RegionDict
 	 */
 	public boolean lessOrEqual( Region region1, Region region2 )
 	{
-		boolean result;
-
 		Vertex event = sweep.event;
 		HalfEdge e1 = region1.upperEdge;
 		HalfEdge e2 = region2.upperEdge;
@@ -86,31 +84,29 @@ class RegionDict
 				 */
 				if ( Geom.vertLeq( e1.origin, e2.origin ) )
 				{
-					result = Geom.edgeSign( e2.symmetric.origin, e1.origin, e2.origin ) <= 0;
+					return Geom.edgeSign( e2.symmetric.origin, e1.origin, e2.origin ) <= 0;
 				}
 				else
 				{
-					result = Geom.edgeSign( e1.symmetric.origin, e2.origin, e1.origin ) >= 0;
+					return Geom.edgeSign( e1.symmetric.origin, e2.origin, e1.origin ) >= 0;
 				}
 			}
 			else
 			{
-				result = Geom.edgeSign( e2.symmetric.origin, event, e2.origin ) <= 0;
+				return Geom.edgeSign( e2.symmetric.origin, event, e2.origin ) <= 0;
 			}
 		}
 		else if ( e2.symmetric.origin == event )
 		{
-			result = Geom.edgeSign( e1.symmetric.origin, event, e1.origin ) >= 0;
+			return Geom.edgeSign( e1.symmetric.origin, event, e1.origin ) >= 0;
 		}
 		else
 		{
 			/* General case - compute signed distance *from* e1, e2 to event */
 			double t1 = Geom.edgeEval( e1.symmetric.origin, event, e1.origin );
 			double t2 = Geom.edgeEval( e2.symmetric.origin, event, e2.origin );
-			result = ( t1 >= t2 );
+			return ( t1 >= t2 );
 		}
-
-		return result;
 	}
 
 	DictNode search( Region key )

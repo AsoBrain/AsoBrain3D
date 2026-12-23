@@ -180,14 +180,10 @@ public class Ab3dsRGB extends DataChunk
 	 */
 	public String toString()
 	{
-		String result;
-
 		if ( floats )
-			result = "R:" + fr + " G:" + fg + " B:" + fb;
+			return "R:" + fr + " G:" + fg + " B:" + fb;
 		else
-			result = "R:" + ( r & 0xff ) + " G:" + ( g & 0xff ) + " B:" + ( b & 0xff );
-
-		return result;
+			return "R:" + ( r & 0xff ) + " G:" + ( g & 0xff ) + " B:" + ( b & 0xff );
 	}
 
 	/**

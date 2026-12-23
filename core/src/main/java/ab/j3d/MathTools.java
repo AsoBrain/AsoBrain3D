@@ -602,17 +602,14 @@ public class MathTools
 		 * Determine the distance, if possible; otherwise NaN.
 		 */
 
-		float result;
 		if ( ( xMax < yMin ) || ( xMax < yMax ) && ( xMin < yMin ) )
 		{
-			result = yMin - xMax;
+			return yMin - xMax;
 		}
 		else
 		{
-			result = Float.NaN;
+			return Float.NaN;
 		}
-
-		return result;
 	}
 
 	/**
@@ -696,17 +693,14 @@ public class MathTools
 		 * Determine the distance, if possible; otherwise NaN.
 		 */
 
-		double result;
 		if ( ( xMax < yMin ) || ( xMax < yMax ) && ( xMin < yMin ) )
 		{
-			result = yMin - xMax;
+			return yMin - xMax;
 		}
 		else
 		{
-			result = Double.NaN;
+			return Double.NaN;
 		}
-
-		return result;
 	}
 
 	/**
@@ -767,19 +761,15 @@ public class MathTools
 	@Contract( pure = true )
 	public static int hashCode( @Nullable Double value )
 	{
-		int result;
-
 		if ( value != null )
 		{
 			long bits = Double.doubleToLongBits( value );
-			result = (int)( bits ^ ( bits >>> 32 ) );
+			return (int)( bits ^ ( bits >>> 32 ) );
 		}
 		else
 		{
-			result = 0;
+			return 0;
 		}
-
-		return result;
 	}
 
 	/**

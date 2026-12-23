@@ -466,23 +466,19 @@ extends Vector2D
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( !( other instanceof Vector3D ) )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
 			Vector3D v = (Vector3D)other;
-			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
+			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 		}
-
-		return result;
 	}
 
 	@Override
@@ -688,22 +684,18 @@ extends Vector2D
 	 */
 	public Vector3D set( double x, double y, double z )
 	{
-		Vector3D result;
-
 		if ( ZERO.equals( x, y, z ) )
 		{
-			result = ZERO;
+			return ZERO;
 		}
 		else if ( ( this != ZERO ) && equals( x, y, z ) )
 		{
-			result = this;
+			return this;
 		}
 		else
 		{
-			result = new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
+			return new Vector3D( Double.isNaN( x ) ? getX() : x, Double.isNaN( y ) ? getY() : y, Double.isNaN( z ) ? getZ() : z );
 		}
-
-		return result;
 	}
 
 	/**
@@ -756,15 +748,13 @@ extends Vector2D
 	 */
 	public static Vector3D cartesianToPolar( double x, double y, double z )
 	{
-		Vector3D result;
-
 		double xSquared = x * x;
 		double ySquared = y * y;
 		double zSquared = z * z;
 
 		if ( ( xSquared == 0.0 ) && ( ySquared == 0.0 ) && ( zSquared == 0.0 ) )
 		{
-			result = ZERO;
+			return ZERO;
 		}
 		else
 		{
@@ -772,10 +762,8 @@ extends Vector2D
 			double azimuth = Math.atan2( y, x );
 			double zenith = Math.atan2( Math.sqrt( xSquared + ySquared ), z );
 
-			result = new Vector3D( radius, azimuth, zenith );
+			return new Vector3D( radius, azimuth, zenith );
 		}
-
-		return result;
 	}
 
 	/**
@@ -819,22 +807,18 @@ extends Vector2D
 	 */
 	public static Vector3D polarToCartesian( double radius, double azimuth, double zenith )
 	{
-		Vector3D result;
-
 		if ( radius == 0.0 )
 		{
-			result = ZERO;
+			return ZERO;
 		}
 		else
 		{
 			double radiusXY = radius * Math.sin( zenith );
 
-			result = new Vector3D( radiusXY * Math.cos( azimuth ),
+			return new Vector3D( radiusXY * Math.cos( azimuth ),
 			                       radiusXY * Math.sin( azimuth ),
 			                       radius * Math.cos( zenith ) );
 		}
-
-		return result;
 	}
 
 	/**

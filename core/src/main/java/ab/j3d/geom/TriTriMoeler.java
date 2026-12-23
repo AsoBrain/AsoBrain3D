@@ -155,43 +155,39 @@ class TriTriMoeler
 
 	private static double[] computeIntervals( double vv0, double vv1, double vv2, double d0, double d1, double d2, double d0d1, double d0d2 )
 	{
-		double[] result;
-
 		if ( d0d1 > 0.0 )
 		{
 			/* here we know that D0D2<=0.0 */
 			/* that is D0, D1 are on the same side, D2 on the other or on the plane */
-			result = new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
+			return new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
 			                        vv2 + ( vv1 - vv2 ) * d2 / ( d2 - d1 ) };
 		}
 		else if ( d0d2 > 0.0 )
 		{
 			/* here we know that d0d1<=0.0 */
-			result = new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
+			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
 		}
 		else if ( d1 * d2 > 0.0 || d0 != 0.0 )
 		{
 			/* here we know that d0d1<=0.0 or that D0!=0.0 */
-			result = new double[] { vv0 + ( vv1 - vv0 ) * d0 / ( d0 - d1 ),
+			return new double[] { vv0 + ( vv1 - vv0 ) * d0 / ( d0 - d1 ),
 			                        vv0 + ( vv2 - vv0 ) * d0 / ( d0 - d2 ) };
 		}
 		else if ( d1 != 0.0 )
 		{
-			result = new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
+			return new double[] { vv1 + ( vv0 - vv1 ) * d1 / ( d1 - d0 ),
 			                        vv1 + ( vv2 - vv1 ) * d1 / ( d1 - d2 ) };
 		}
 		else if ( d2 != 0.0 )
 		{
-			result = new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
+			return new double[] { vv2 + ( vv0 - vv2 ) * d2 / ( d2 - d0 ),
 			                        vv2 + ( vv1 - vv2 ) * d2 / ( d2 - d1 ) };
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
 	private static boolean testCoplanarTriangleTriangle( Vector3D n, Vector3D v0, Vector3D v1, Vector3D v2, Vector3D u0, Vector3D u1, Vector3D u2 )
@@ -250,24 +246,20 @@ class TriTriMoeler
 		double f = ay * bx - ax * by;
 		double d = by * cx - bx * cy;
 
-		boolean result;
-
 		if ( ( f > 0.0 ) && ( d >= 0.0 ) && ( d <= f ) )
 		{
 			double e = ax * cy - ay * cx;
-			result = ( ( e >= 0.0 ) && ( e <= f ) );
+			return ( ( e >= 0.0 ) && ( e <= f ) );
 		}
 		else if ( ( f < 0.0 ) && ( d <= 0.0 ) && ( d >= f ) )
 		{
 			double e = ax * cy - ay * cx;
-			result = ( ( e <= 0.0 ) && ( e >= f ) );
+			return ( ( e <= 0.0 ) && ( e >= f ) );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	private static boolean testTrianglePoint( Vector3D v0, Vector3D u0, Vector3D u1, Vector3D u2, int i0, int i1 )

@@ -166,22 +166,20 @@ public class BasicRay3D
 
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof Ray3D ray )
 		{
-			result = ( isHalfRay() == ray.isHalfRay() ) &&
+			return ( isHalfRay() == ray.isHalfRay() ) &&
 		             origin.equals( ray.getOrigin() ) &&
 		             direction.equals( ray.getDirection() );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 
 	public int hashCode()

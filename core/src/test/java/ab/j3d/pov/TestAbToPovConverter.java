@@ -1334,12 +1334,10 @@ class TestAbToPovConverter
 	private static String getWrittenOutput( PovObject povObject )
 	throws IOException
 	{
-		String actual;
 		var stringWriter = new StringWriter();
 		PovWriter povWriter = PovScene.getPovWriter( stringWriter, new ClassLoaderTextureLibrary( ClassLoader.getSystemClassLoader(), "." ) );
 		povObject.write( povWriter );
-		actual = stringWriter.toString();
-		return actual;
+		return stringWriter.toString();
 	}
 
 	private static List<String> getTextureNames( Object3D abObject )

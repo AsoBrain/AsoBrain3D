@@ -198,13 +198,12 @@ implements Callable<TextureData>
 	 */
 	protected @Nullable TextureData createTextureData( @Nullable BufferedImage image )
 	{
-		TextureData result = null;
 		if ( image != null )
 		{
 			BufferedImage compatibleImage = createCompatibleTextureImage( image );
-			result = AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
+			return AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
 		}
-		return result;
+		return null;
 	}
 
 	/**
@@ -221,8 +220,6 @@ implements Callable<TextureData>
 	 */
 	protected BufferedImage createCompatibleTextureImage( BufferedImage image )
 	{
-		BufferedImage result;
-
 		int imageWidth = image.getWidth();
 		int imageHeight = image.getHeight();
 
@@ -240,14 +237,12 @@ implements Callable<TextureData>
 
 		if ( ( imageWidth == scaledWidth ) && ( imageHeight == scaledHeight ) )
 		{
-			result = image;
+			return image;
 		}
 		else
 		{
-			result = createScaledInstance( image, scaledWidth, scaledHeight );
+			return createScaledInstance( image, scaledWidth, scaledHeight );
 		}
-
-		return result;
 	}
 
 	/**

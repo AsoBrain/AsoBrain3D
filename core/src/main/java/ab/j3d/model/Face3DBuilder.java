@@ -260,21 +260,17 @@ public class Face3DBuilder
 		List<Vertex3D> vertices = createVertices();
 		var tessellation = new Tessellation( createOutlines(), createPrimitives() );
 
-		Face3D result;
-
 		Vector3D normal = getNormal();
 		if ( normal != null )
 		{
 			Vector3D anyPoint = vertices.getFirst().point;
 			double planeDistance = Vector3D.dot( normal, anyPoint );
-			result = new Face3D( normal, planeDistance, vertices, tessellation );
+			return new Face3D( normal, planeDistance, vertices, tessellation );
 		}
 		else
 		{
-			result = new Face3D( vertices, tessellation );
+			return new Face3D( vertices, tessellation );
 		}
-
-		return result;
 	}
 
 	/**

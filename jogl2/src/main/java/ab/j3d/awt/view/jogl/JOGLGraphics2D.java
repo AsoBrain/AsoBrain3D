@@ -209,17 +209,15 @@ public class JOGLGraphics2D
 	 */
 	private float normalize( float coordinate )
 	{
-		float result;
 		Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
 		if ( strokeControl == RenderingHints.VALUE_STROKE_PURE )
 		{
-			result = coordinate;
+			return coordinate;
 		}
 		else
 		{
-			result = (float)(int)coordinate + 0.5f;
+			return (float)(int)coordinate + 0.5f;
 		}
-		return result;
 	}
 
 	/**
@@ -232,17 +230,15 @@ public class JOGLGraphics2D
 	 */
 	private double normalize( double coordinate )
 	{
-		double result;
 		Object strokeControl = getRenderingHint( RenderingHints.KEY_STROKE_CONTROL );
 		if ( strokeControl == RenderingHints.VALUE_STROKE_PURE )
 		{
-			result = coordinate;
+			return coordinate;
 		}
 		else
 		{
-			result = Math.floor( coordinate ) + 0.5;
+			return Math.floor( coordinate ) + 0.5;
 		}
-		return result;
 	}
 
 	@Override
@@ -658,7 +654,6 @@ public class JOGLGraphics2D
 	@Override
 	public boolean drawImage( Image image , int x , int y , int width , int height , @Nullable Color bgcolor , ImageObserver observer )
 	{
-		boolean result;
 		if ( ( width > 0 ) && ( height > 0 ) )
 		{
 			Paint oldPaint = getPaint();
@@ -668,14 +663,12 @@ public class JOGLGraphics2D
 
 			AffineTransform transform = AffineTransform.getTranslateInstance( (double)x , (double)y );
 			transform.scale( (double)width / (double)image.getWidth( observer ) , (double)height / (double)image.getHeight( observer ) );
-			result = drawImage( image, transform , observer );
+			return drawImage( image, transform , observer );
 		}
 		else
 		{
-			result = true;
+			return true;
 		}
-
-		return result;
 	}
 
 	@Override
@@ -687,8 +680,6 @@ public class JOGLGraphics2D
 	@Override
 	public boolean drawImage( Image image , int dx1 , int dy1 , int dx2 , int dy2 , int sx1 , int sy1 , int sx2 , int sy2 , @Nullable Color bgcolor , ImageObserver observer )
 	{
-		boolean result;
-
 		if ( ( dx2 >= dx1 ) && ( dy2 >= dy1 ) && ( sx2 >= sx1 ) && ( sy2 >= sy1 ) )
 		{
 			Paint oldPaint = getPaint();
@@ -708,14 +699,12 @@ public class JOGLGraphics2D
 
 			AffineTransform transform = AffineTransform.getTranslateInstance( transx , transy );
 			transform.scale( scalex , scaley );
-			result = drawImage( image , transform , observer );
+			return drawImage( image , transform , observer );
 		}
 		else
 		{
-			result = true;
+			return true;
 		}
-
-		return result;
 	}
 
 	@Override

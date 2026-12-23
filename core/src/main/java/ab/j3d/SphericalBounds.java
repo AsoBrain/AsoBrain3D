@@ -274,11 +274,9 @@ public class SphericalBounds
 	 */
 	public boolean contains( double azimuth, double zenith )
 	{
-		boolean result;
-
 		if ( isEmpty() )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
@@ -287,14 +285,12 @@ public class SphericalBounds
 			double normalZenith       = Math.abs( signedNormalZenith );
 
 
-			result = ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
+			return ( minimumZenith <= normalZenith ) && ( maximumZenith >= normalZenith ) &&
 			         ( ( normalZenith ==     0.0 ) || // top    -> azimuth is irrelevant
 			           ( normalZenith == Math.PI ) || // bottom -> azimuth is irrelevant
 			           ( ( minimumAzimuth <= maximumAzimuth ) ? ( minimumAzimuth <= normalAzimuth ) && ( maximumAzimuth >= normalAzimuth )
 			                                                  : ( minimumAzimuth <= normalAzimuth ) || ( maximumAzimuth >= normalAzimuth ) ) );
 		}
-
-		return result;
 	}
 
 	/**
@@ -381,20 +377,16 @@ public class SphericalBounds
 		boolean containsCenter  = contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), false );
 		boolean containsMaximum = contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), false );
 
-		boolean result;
-
 		if ( !includeOpposite || ( containsMinimum || containsCenter || containsMaximum ) )
 		{
-			result = ( containsMinimum && containsCenter && containsMaximum );
+			return ( containsMinimum && containsCenter && containsMaximum );
 		}
 		else
 		{
-			result = ( contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), true ) &&
+			return ( contains( bounds.getMinimumAzimuth(), bounds.getMinimumZenith(), true ) &&
 			           contains( bounds.getCenterAzimuth(), bounds.getCenterZenith(), true ) &&
 			           contains( bounds.getMaximumAzimuth(), bounds.getMaximumZenith(), true ) );
 		}
-
-		return result;
 	}
 
 	/**
@@ -410,15 +402,13 @@ public class SphericalBounds
 	 */
 	public SphericalBounds add( double azimuth, double zenith )
 	{
-		SphericalBounds result;
-
 		if ( isEmpty() )
 		{
-			result = new SphericalBounds( azimuth, zenith );
+			return new SphericalBounds( azimuth, zenith );
 		}
 		else if ( contains( azimuth, zenith ) )
 		{
-			result = this;
+			return this;
 		}
 		else
 		{
@@ -431,15 +421,13 @@ public class SphericalBounds
 
 			if ( azimuthFromMinimum <= azimuthFromMaximum )
 			{
-				result = new SphericalBounds( normalAzimuth, maximumAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
+				return new SphericalBounds( normalAzimuth, maximumAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 			}
 			else
 			{
-				result = new SphericalBounds( minimumAzimuth, normalAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
+				return new SphericalBounds( minimumAzimuth, normalAzimuth, Math.min( minimumZenith, normalZenith  ), Math.max( maximumZenith, normalZenith  ) );
 			}
 		}
-
-		return result;
 	}
 
 	/**
@@ -471,21 +459,18 @@ public class SphericalBounds
 
 		double angleModTwoPi = angle % twoPi;
 
-		double result;
 		if ( angleModTwoPi > Math.PI )
 		{
-			result = angleModTwoPi - twoPi;
+			return angleModTwoPi - twoPi;
 		}
 		else if ( angleModTwoPi < -Math.PI )
 		{
-			result = angleModTwoPi + twoPi;
+			return angleModTwoPi + twoPi;
 		}
 		else
 		{
-			result = angleModTwoPi;
+			return angleModTwoPi;
 		}
-
-		return result;
 	}
 
 	/**
@@ -514,25 +499,21 @@ public class SphericalBounds
 
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof SphericalBounds bounds )
 		{
-			result = ( ( minimumAzimuth == bounds.minimumAzimuth ) &&
+			return ( ( minimumAzimuth == bounds.minimumAzimuth ) &&
 			           ( maximumAzimuth == bounds.maximumAzimuth ) &&
 			           ( minimumZenith  == bounds.minimumZenith  ) &&
 			           ( maximumZenith  == bounds.maximumZenith  ) );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	public String toString()

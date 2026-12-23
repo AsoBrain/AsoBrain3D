@@ -130,12 +130,11 @@ public class Background
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result = false;
 		if ( obj instanceof Background other )
 		{
-			result = color.equals( other.color ) && gradient.equals( other.gradient );
+			return color.equals( other.color ) && gradient.equals( other.gradient );
 		}
-		return result;
+		return false;
 	}
 
 	@Override

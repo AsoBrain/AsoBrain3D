@@ -355,8 +355,6 @@ public class Java2dRenderer
 	 */
 	private static boolean isRectangle( Matrix3D object2image, List<Vertex3D> vertices, int[] triangles )
 	{
-		boolean result = false;
-
 		if ( ( triangles.length == 6 ) && ( triangles[ 0 ] == triangles[ 3 ] ) && ( triangles[ 2 ] == triangles[ 4 ] ) )
 		{
 			Vector3D p1 = vertices.get( triangles[ 0 ] ).point;
@@ -364,7 +362,7 @@ public class Java2dRenderer
 			Vector3D p3 = vertices.get( triangles[ 2 ] ).point;
 			Vector3D p4 = vertices.get( triangles[ 5 ] ).point;
 
-			result = ( ( object2image.transformX( p1 ) == object2image.transformX( p2 ) ) &&
+			return ( ( object2image.transformX( p1 ) == object2image.transformX( p2 ) ) &&
 			           ( object2image.transformY( p2 ) == object2image.transformY( p3 ) ) &&
 			           ( object2image.transformX( p3 ) == object2image.transformX( p4 ) ) &&
 			           ( object2image.transformY( p4 ) == object2image.transformY( p1 ) ) ) ||
@@ -375,7 +373,7 @@ public class Java2dRenderer
 			           ( object2image.transformX( p4 ) == object2image.transformX( p1 ) ) );
 		}
 
-		return result;
+		return false;
 	}
 
 	/**
@@ -480,8 +478,6 @@ public class Java2dRenderer
 	 */
 	private static boolean paintConeOrCylinder( Graphics2D g, Matrix3D view2image, Matrix3D object2view, double height, double radiusBottom, double radiusTop, RenderStyle renderStyle )
 	{
-		boolean result;
-
 		Color4 outlineColor = renderStyle.isStrokeEnabled() ? renderStyle.getStrokeColor() : null;
 		Color4 fillColor = renderStyle.isFillEnabled() ? renderStyle.getFillColor() : null;
 		boolean applyLighting = renderStyle.isFillLightingEnabled();
@@ -557,7 +553,7 @@ public class Java2dRenderer
 				g.draw( path );
 			}
 
-			result = true;
+			return true;
 		}
 		/*
 		 * Viewing along Z-axis. We can see, the bottom and/or top cap and the
@@ -673,7 +669,7 @@ public class Java2dRenderer
 //			if ( rbx != 0 && rby != 0 )
 //				g.drawOval( (x - (rbx / 2) ), (y - (rby / 2) ), rbx, rby );
 
-			result = true;
+			return true;
 		}
 		/*
 		 * @FIXME implement optimized painting with two lines and two ellipses.
@@ -686,10 +682,8 @@ public class Java2dRenderer
 		else
 		{
 			// Not painted, paint fully.
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -697,8 +691,6 @@ public class Java2dRenderer
 	 */
 	private static boolean paintSphere( Graphics2D g, Matrix3D view2image, Matrix3D sphere2view, Sphere3D sphere, RenderStyle renderStyle )
 	{
-		boolean result;
-
 		Color4 outlineColor = renderStyle.isStrokeEnabled() ? renderStyle.getStrokeColor() : null;
 		Color4 fillColor = renderStyle.isFillEnabled() ? renderStyle.getFillColor() : null;
 		boolean applyLighting = renderStyle.isFillLightingEnabled();
@@ -747,8 +739,6 @@ public class Java2dRenderer
 			g.draw( shape );
 		}
 
-		result = true;
-
-		return result;
+		return true;
 	}
 }

@@ -299,26 +299,22 @@ public class Matrix3D
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( !( other instanceof Matrix3D ) )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
 			Matrix3D m = (Matrix3D)other;
 
-			result = ( xx == m.xx ) && ( xy == m.xy ) && ( xz == m.xz ) && ( xo == m.xo )
+			return ( xx == m.xx ) && ( xy == m.xy ) && ( xz == m.xz ) && ( xo == m.xo )
 			         && ( yx == m.yx ) && ( yy == m.yy ) && ( yz == m.yz ) && ( yo == m.yo )
 			         && ( zx == m.zx ) && ( zy == m.zy ) && ( zz == m.zz ) && ( zo == m.zo );
 		}
-
-		return result;
 	}
 
 	@Override
@@ -1083,24 +1079,20 @@ public class Matrix3D
 	 */
 	public Matrix3D rotateX( double thetaRad )
 	{
-		Matrix3D result;
-
 		//noinspection Duplicates
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
 		{
-			result = this;
+			return this;
 		}
 		else
 		{
 			double cos = Math.cos( thetaRad );
 			double sin = Math.sin( thetaRad );
 
-			result = new Matrix3D( xx, xy, xz, xo,
+			return new Matrix3D( xx, xy, xz, xo,
 			                       cos * yx - sin * zx, cos * yy - sin * zy, cos * yz - sin * zz, cos * yo - sin * zo,
 			                       sin * yx + cos * zx, sin * yy + cos * zy, sin * yz + cos * zz, sin * yo + cos * zo );
 		}
-
-		return result;
 	}
 
 	/**
@@ -1121,23 +1113,19 @@ public class Matrix3D
 	 */
 	public Matrix3D rotateY( double thetaRad )
 	{
-		Matrix3D result;
-
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
 		{
-			result = this;
+			return this;
 		}
 		else
 		{
 			double cos = Math.cos( thetaRad );
 			double sin = Math.sin( thetaRad );
 
-			result = new Matrix3D( cos * xx + zx * sin, cos * xy + zy * sin, cos * xz + zz * sin, cos * xo + zo * sin,
+			return new Matrix3D( cos * xx + zx * sin, cos * xy + zy * sin, cos * xz + zz * sin, cos * xo + zo * sin,
 			                       yx, yy, yz, yo,
 			                       -sin * xx + zx * cos, -sin * xy + zy * cos, -sin * xz + zz * cos, -sin * xo + zo * cos );
 		}
-
-		return result;
 	}
 
 	/**
@@ -1158,24 +1146,20 @@ public class Matrix3D
 	 */
 	public Matrix3D rotateZ( double thetaRad )
 	{
-		Matrix3D result;
-
 		//noinspection Duplicates
 		if ( GeometryTools.almostEqual( thetaRad, 0.0 ) )
 		{
-			result = this;
+			return this;
 		}
 		else
 		{
 			double cos = Math.cos( thetaRad );
 			double sin = Math.sin( thetaRad );
 
-			result = new Matrix3D( cos * xx - sin * yx, cos * xy - sin * yy, cos * xz - sin * yz, cos * xo - sin * yo,
+			return new Matrix3D( cos * xx - sin * yx, cos * xy - sin * yy, cos * xz - sin * yz, cos * xo - sin * yo,
 			                       sin * xx + cos * yx, sin * xy + cos * yy, sin * xz + cos * yz, sin * xo + cos * yo,
 			                       zx, zy, zz, zo );
 		}
-
-		return result;
 	}
 
 	/**

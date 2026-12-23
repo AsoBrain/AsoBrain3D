@@ -403,28 +403,24 @@ extends Object3D
 	@Override
 	public boolean collidesWith( Matrix3D fromOtherToThis, Object3D other )
 	{
-		boolean result;
-
 		if ( other instanceof Box3D ) /* box vs. box */
 		{
 			Bounds3D thisOrientedBoundingBox = getOrientedBoundingBox();
 			Bounds3D otherOrientedBoundingBox = other.getOrientedBoundingBox();
 
-			result = ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) );
+			return ( ( thisOrientedBoundingBox != null ) && ( otherOrientedBoundingBox != null ) && GeometryTools.testOrientedBoundingBoxIntersection( thisOrientedBoundingBox, fromOtherToThis, otherOrientedBoundingBox ) );
 		}
 		else if ( other instanceof Sphere3D sphere ) /* box vs. sphere */
 		{
 			double centerX = fromOtherToThis.transformX( 0.0, 0.0, 0.0 );
 			double centerY = fromOtherToThis.transformY( 0.0, 0.0, 0.0 );
 			double centerZ = fromOtherToThis.transformZ( 0.0, 0.0, 0.0 );
-			result = GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, sphere.getRadius(), 0.0, 0.0, 0.0, getDX(), getDY(), getDZ() );
+			return GeometryTools.testSphereBoxIntersection( centerX, centerY, centerZ, sphere.getRadius(), 0.0, 0.0, 0.0, getDX(), getDY(), getDZ() );
 		}
 		else
 		{
 
-			result = super.collidesWith( fromOtherToThis, other );
+			return super.collidesWith( fromOtherToThis, other );
 		}
-
-		return result;
 	}
 }

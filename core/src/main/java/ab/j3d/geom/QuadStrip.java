@@ -125,19 +125,17 @@ public class QuadStrip
 	@Override
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
 		if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof QuadStrip other )
 		{
-			result = Arrays.equals( vertices, other.vertices );
+			return Arrays.equals( vertices, other.vertices );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-		return result;
 	}
 }

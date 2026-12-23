@@ -351,22 +351,18 @@ public class Vector2f
 
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof Vector2f v )
 		{
-			result = equals( v.getX(), v.getY() );
+			return equals( v.getX(), v.getY() );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	public int hashCode()

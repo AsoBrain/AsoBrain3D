@@ -500,8 +500,6 @@ public abstract class BoxSide
 
 	public Double getDepth( Ray3D pointerRay )
 	{
-		Double result = null;
-
 		Matrix3D plane2wcs = getPlane2Wcs();
 		Vector3D wcsPoint = GeometryTools.getIntersectionBetweenRayAndPlane( plane2wcs, isPlaneTwoSided(), pointerRay );
 
@@ -512,11 +510,11 @@ public abstract class BoxSide
 			Rectangle2D planeBounds = getPlaneBounds();
 			if ( planeBounds.contains( planePoint.x, planePoint.y ) )
 			{
-				result = Double.valueOf( Vector3D.dot( pointerRay.getDirection(), wcsPoint.minus( pointerRay.getOrigin() ) ) );
+				return Double.valueOf( Vector3D.dot( pointerRay.getDirection(), wcsPoint.minus( pointerRay.getOrigin() ) ) );
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -562,17 +560,16 @@ public abstract class BoxSide
 		BoxEdge edgeX1 = this.edgeX1;
 		BoxEdge edgeX2 = this.edgeX2;
 
-		BoxEdge edgeX = null;
 		if ( edgeX1.isEnabled() && ( x > bounds.getMinX() ) && ( x < bounds.getMinX() + edgeX1.getWidth() ) )
 		{
-			edgeX = edgeX1;
+			return edgeX1;
 		}
 		else if ( edgeX2.isEnabled() && ( x > bounds.getMaxX() - edgeX2.getWidth() ) && ( x < bounds.getMaxX() ) )
 		{
-			edgeX = edgeX2;
+			return edgeX2;
 		}
 
-		return edgeX;
+		return null;
 	}
 
 	/**
@@ -589,17 +586,16 @@ public abstract class BoxSide
 		BoxEdge edgeY1 = this.edgeY1;
 		BoxEdge edgeY2 = this.edgeY2;
 
-		BoxEdge edgeY = null;
 		if ( edgeY1.isEnabled() && ( y > bounds.getMinY() ) && ( y < bounds.getMinY() + edgeY1.getWidth() ) )
 		{
-			edgeY = edgeY1;
+			return edgeY1;
 		}
 		else if ( edgeY2.isEnabled() && ( y > bounds.getMaxY() - edgeY2.getWidth() ) && ( y < bounds.getMaxY() ) )
 		{
-			edgeY = edgeY2;
+			return edgeY2;
 		}
 
-		return edgeY;
+		return null;
 	}
 
 	public void mouseMoved( ControlInputEvent event, ContentNode contentNode )
@@ -640,8 +636,6 @@ public abstract class BoxSide
 
 	public boolean mousePressed( ControlInputEvent event, ContentNode contentNode )
 	{
-		boolean result = false;
-
 		if ( isEnabled() && event.isMouseButton1Down() )
 		{
 			Matrix3D plane2wcs = getPlane2Wcs();
@@ -652,12 +646,12 @@ public abstract class BoxSide
 				Vector3D planePoint = plane2wcs.inverseTransform( wcsPoint );
 				if ( isEnabledAtPoint( planePoint ) )
 				{
-					result = mousePressed( event, contentNode, wcsPoint, event.getScene2View() );
+					return mousePressed( event, contentNode, wcsPoint, event.getScene2View() );
 				}
 			}
 		}
 
-		return result;
+		return false;
 	}
 
 	/**

@@ -289,8 +289,6 @@ public class IntArray
 	 */
 	public int indexOf( int element )
 	{
-		int result = -1;
-
 		int size = this.size;
 		int[] data = this.data;
 
@@ -298,12 +296,11 @@ public class IntArray
 		{
 			if ( data[ i ] == element )
 			{
-				result = i;
-				break;
+				return i;
 			}
 		}
 
-		return result;
+		return -1;
 	}
 
 	/**
@@ -590,12 +587,10 @@ public class IntArray
 	@Override
 	public String toString()
 	{
-		String result;
-
 		int size = this.size;
 		if ( size == 0 )
 		{
-			result = "[]";
+			return "[]";
 		}
 		else
 		{
@@ -615,9 +610,7 @@ public class IntArray
 			}
 
 			sb.append( ']' );
-			result = sb.toString();
+			return sb.toString();
 		}
-
-		return result;
 	}
 }

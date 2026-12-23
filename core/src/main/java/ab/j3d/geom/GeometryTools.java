@@ -548,8 +548,6 @@ public class GeometryTools
 	 */
 	public static boolean testCylinderContainsPoint( double pointX, double pointY, double pointZ, double cylinderAxisX, double cylinderAxisY, double cylinderAxisZ, double cylinderHeight, double cylinderRadius )
 	{
-		boolean result;
-
 		double distance = Vector3D.dot( pointX, pointY, pointZ, cylinderAxisX, cylinderAxisY, cylinderAxisZ );
 		if ( greaterOrAlmostEqual( distance, 0.0 ) &&
 		     lessOrAlmostEqual( distance, cylinderHeight ) )
@@ -557,14 +555,12 @@ public class GeometryTools
 			double x = pointX - distance * cylinderAxisX;
 			double y = pointY - distance * cylinderAxisY;
 			double z = pointZ - distance * cylinderAxisZ;
-			result = lessOrAlmostEqual( x * x + y * y + z * z, cylinderRadius * cylinderRadius );
+			return lessOrAlmostEqual( x * x + y * y + z * z, cylinderRadius * cylinderRadius );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -621,8 +617,6 @@ public class GeometryTools
 	 */
 	public static Vector2D @Nullable [] getIntersectionBetweenLineSegments( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
-		Vector2D[] result = null;
-
 		double n1 = ( x4 - x3 ) * ( y1 - y3 ) - ( y4 - y3 ) * ( x1 - x3 );
 		double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
 
@@ -723,15 +717,15 @@ public class GeometryTools
 						 */
 						if ( almostEqual( sx1, sx2 ) && almostEqual( sy1, sy2 ) )
 						{
-							result = new Vector2D[] { new Vector2D( sx1, sy1 ) };
+							return new Vector2D[] { new Vector2D( sx1, sy1 ) };
 						}
 						else if ( isPositive )
 						{
-							result = new Vector2D[] { new Vector2D( sx1, sy1 ), new Vector2D( sx2, sy2 ) };
+							return new Vector2D[] { new Vector2D( sx1, sy1 ), new Vector2D( sx2, sy2 ) };
 						}
 						else
 						{
-							result = new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
+							return new Vector2D[] { new Vector2D( sx1, sy2 ), new Vector2D( sx2, sy1 ) };
 						}
 					}
 				}
@@ -754,12 +748,12 @@ public class GeometryTools
 					double x = x1 + ua * ( x2 - x1 );
 					double y = y1 + ua * ( y2 - y1 );
 
-					result = new Vector2D[] { new Vector2D( x, y ) };
+					return new Vector2D[] { new Vector2D( x, y ) };
 				}
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -795,8 +789,6 @@ public class GeometryTools
 	 */
 	public static @Nullable Vector2D getIntersectionBetweenLines( double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4 )
 	{
-		Vector2D result = null;
-
 		double d = ( y4 - y3 ) * ( x2 - x1 ) - ( x4 - x3 ) * ( y2 - y1 );
 		if ( !almostEqual( d, 0.0 ) ) /* are not parallel, so they intersect at some point */
 		{
@@ -806,10 +798,10 @@ public class GeometryTools
 			double x = x1 + ua * ( x2 - x1 );
 			double y = y1 + ua * ( y2 - y1 );
 
-			result = new Vector2D( x, y );
+			return new Vector2D( x, y );
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -925,8 +917,6 @@ public class GeometryTools
 	 */
 	public static @Nullable Vector3D getIntersectionBetweenRayAndPlane( double planeNormalX, double planeNormalY, double planeNormalZ, double planeDistance, boolean twoSidedPlane, Vector3D rayOrigin, Vector3D rayDirection, boolean halfRay )
 	{
-		Vector3D result = null;
-
 		double denominator = planeNormalX * rayDirection.x
 		                           + planeNormalY * rayDirection.y
 		                           + planeNormalZ * rayDirection.z;
@@ -941,7 +931,7 @@ public class GeometryTools
 
 			if ( almostEqual( intersectionDistance, 0.0 ) ) /* (almost) on plane */
 			{
-				result = rayOrigin;
+				return rayOrigin;
 			}
 			else if ( !halfRay || ( intersectionDistance > 0.0 ) ) /* complete ray, or ray pointing in plane direction */
 			{
@@ -949,11 +939,11 @@ public class GeometryTools
 				double y = rayOrigin.y + intersectionDistance * rayDirection.y;
 				double z = rayOrigin.z + intersectionDistance * rayDirection.z;
 
-				result = new Vector3D( x, y, z );
+				return new Vector3D( x, y, z );
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -1123,8 +1113,6 @@ public class GeometryTools
 	 */
 	public static boolean isPointInsidePolygon( Polygon3D polygon, double x, double y, double z )
 	{
-		boolean result;
-
 		int vertexCount = polygon.getVertexCount();
 		if ( vertexCount >= 3 )
 		{
@@ -1174,14 +1162,12 @@ public class GeometryTools
 			 *  - Aborted prematurely; or
 			 *  - Angle sum is 2PI
 			 */
-			result = ( i < vertexCount ) || almostEqual( angleSum, TWO_PI );
+			return ( i < vertexCount ) || almostEqual( angleSum, TWO_PI );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -1223,20 +1209,16 @@ public class GeometryTools
 		double d = uv * uv - uu * vv;
 
 		// Compute and test barycentric coordinates
-		boolean result;
-
 		double s = ( uv * wv - vv * wu ) / d;
 		if ( s >= 0.0 && s <= 1.0 )
 		{
 			double t = ( uv * wu - uu * wv ) / d;
-			result = ( t >= 0.0 ) && ( s + t <= 1.0 );
+			return ( t >= 0.0 ) && ( s + t <= 1.0 );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -1464,13 +1446,11 @@ public class GeometryTools
 		Vector3D se = e.minus( s );
 		Vector3D sp = p.minus( s );
 
-		double result;
-
 		// check for straight line
 		Vector3D n = Vector3D.cross( se, sp );
 		if ( Vector3D.ZERO.almostEquals( n ) )
 		{
-			result = 0.0;
+			return 0.0;
 		}
 		else
 		{
@@ -1497,10 +1477,8 @@ public class GeometryTools
 			double radius = Vector3D.distanceBetween( c, s );
 			double sagitta = Vector3D.distanceBetween( c, halfSE );
 			double arcHeight = radius + sagitta * Math.signum( tripleProduct );
-			result = arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
+			return arcHeight * Math.signum( -Vector3D.dot( normal, n ) );
 		}
-
-		return result;
 	}
 
 	/**
@@ -1567,23 +1545,19 @@ public class GeometryTools
 	 */
 	private static @Nullable Vector3D intersectLinesPointDirection( Vector3D p1, Vector3D d1, Vector3D p2, Vector3D d2 )
 	{
-		Vector3D result;
-
 		// p1 + ua . d1 = p2 + ub . d2
 		// ua = (d2 × (p1 - p2)) / (d2 × d1)
 
 		double d = d2.y * d1.x - d2.x * d1.y;
 		if ( almostEqual( d, 0.0 ) )
 		{
-			result = null;
+			return null;
 		}
 		else
 		{
 			double ua = ( d2.x * ( p1.y - p2.y ) - d2.y * ( p1.x - p2.x ) ) / d;
-			result = new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
+			return new Vector3D( p1.x + ua * d1.x, p1.y + ua * d1.y, p1.z );
 		}
-
-		return result;
 	}
 
 	/**

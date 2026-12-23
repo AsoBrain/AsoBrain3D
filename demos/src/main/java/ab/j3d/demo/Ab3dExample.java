@@ -54,30 +54,26 @@ public class Ab3dExample
 	 */
 	public static RenderEngine createRenderEngine( String engineName )
 	{
-		RenderEngine engine;
-
 		if ( "2d".equals( engineName ) )
 		{
-			engine = new Java2dEngine( Color.BLACK );
+			return new Java2dEngine( Color.BLACK );
 		}
 		else
 		{
 			TextureLibrary textureLibrary = new ClassLoaderTextureLibrary( Ab3dExample.class.getClassLoader() );
 			if ( "safe".equals( engineName ) )
 			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createSafeInstance() );
+				return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createSafeInstance() );
 			}
 			else if ( "luscious".equals( engineName ) )
 			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createLusciousInstance() );
+				return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createLusciousInstance() );
 			}
 			else /* default */
 			{
-				engine = RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createDefaultInstance() );
+				return RenderEngineFactory.createJOGLEngine( textureLibrary, JOGLConfiguration.createDefaultInstance() );
 			}
 		}
-
-		return engine;
 	}
 
 	/**

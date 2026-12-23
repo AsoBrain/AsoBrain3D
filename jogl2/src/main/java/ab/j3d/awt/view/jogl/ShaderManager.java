@@ -285,29 +285,25 @@ public class ShaderManager
 	 */
 	private @Nullable ShaderProgram getShaderProgram()
 	{
-		ShaderProgram result;
-
 		boolean shadowsEnabled = this.shadowsEnabled;
 		if ( lightingEnabled )
 		{
 			boolean multiPassLightingEnabled = this.multiPassLightingEnabled;
 			if ( textureEnabled )
 			{
-				result = getShaderProgram( shadowsEnabled ? "textured-shadow" :
+				return getShaderProgram( shadowsEnabled ? "textured-shadow" :
 				                           multiPassLightingEnabled ? "textured-multi" : "textured" );
 			}
 			else
 			{
-				result = getShaderProgram( shadowsEnabled ? "colored-shadow" :
+				return getShaderProgram( shadowsEnabled ? "colored-shadow" :
 				                           multiPassLightingEnabled ? "colored-multi" : "colored" );
 			}
 		}
 		else
 		{
-			result = getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
+			return getShaderProgram( shadowsEnabled ? "unlit-shadow" : "unlit" );
 		}
-
-		return result;
 	}
 
 	/**

@@ -356,26 +356,22 @@ public class PolyPoint2D
 	 */
 	public boolean equals( @Nullable Object obj )
 	{
-		boolean result;
-
 		if ( obj == null )
 		{
-			result = false;
+			return false;
 		}
 		else if ( obj == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( obj instanceof PolyPoint2D other )
 		{
-			result = ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
+			return ( x == other.x ) && ( y == other.y ) && ( bulge == other.bulge );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	/**
@@ -465,11 +461,9 @@ public class PolyPoint2D
 	 */
 	public static PolyPoint2D getDirection( PolyPoint2D start, PolyPoint2D end )
 	{
-		PolyPoint2D result;
-
 		if ( start.almostEquals( end ) )
 		{
-			result = null;
+			return null;
 		}
 		else
 		{
@@ -478,10 +472,8 @@ public class PolyPoint2D
 
 			double length = Math.sqrt( dx * dx + dy * dy );
 
-			result = new PolyPoint2D( dx / length, dy / length, 0.0 );
+			return new PolyPoint2D( dx / length, dy / length, 0.0 );
 		}
-
-		return result;
 	}
 
 	/**
@@ -494,21 +486,17 @@ public class PolyPoint2D
 	 */
 	public static double getLength( PolyPoint2D start, PolyPoint2D end )
 	{
-		double result;
-
 		if ( start.almostEquals( end ) )
 		{
-			result = 0.0;
+			return 0.0;
 		}
 		else
 		{
 			double dx = end.x - start.x;
 			double dy = end.y - start.y;
 
-			result = Math.sqrt( dx * dx + dy * dy );
+			return Math.sqrt( dx * dx + dy * dy );
 		}
-
-		return result;
 	}
 
 	/**
@@ -539,8 +527,6 @@ public class PolyPoint2D
 	 */
 	public static PolyPoint2D getExtrudedPoint( PolyPoint2D start, PolyPoint2D end, double extrusion )
 	{
-		PolyPoint2D result;
-
 		if ( extrusion != 0.0 )
 		{
 			double length = getLength(  start, end );
@@ -548,20 +534,18 @@ public class PolyPoint2D
 			{
 				double factor = ( ( ( extrusion > 0.0 ) ? length : 0.0 ) + extrusion ) / length;
 
-				result = new PolyPoint2D( start.x + factor * ( end.x - start.x ),
+				return new PolyPoint2D( start.x + factor * ( end.x - start.x ),
 				                          start.y + factor * ( end.y - start.y ), 0.0 );
 			}
 			else
 			{
-				result = null;
+				return null;
 			}
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
 	@Override
@@ -583,8 +567,6 @@ public class PolyPoint2D
 	 */
 	public static PolyPoint2D createInstance( @Nullable String str )
 	{
-		PolyPoint2D result;
-
 		if ( str == null || str.length() == 0 )
 		{
 			throw new IllegalArgumentException( "invalid point specification: " + str );
@@ -609,7 +591,7 @@ public class PolyPoint2D
 			double lineEndX = parseDouble( str.substring( firstComma + 1, secondComma ) );
 			double lineEndY = parseDouble( str.substring( secondComma + 1 ) );
 
-			result = new PolyPoint2D( lineEndX, lineEndY, 0.0 );
+			return new PolyPoint2D( lineEndX, lineEndY, 0.0 );
 		}
 		else if ( "A".equals( type ) )
 		{
@@ -629,14 +611,12 @@ public class PolyPoint2D
 			double arcEndY  = parseDouble( str.substring( secondComma + 1, thirdComma ) );
 			double arcBulge = parseDouble( str.substring( thirdComma  + 1 ) );
 
-			result = new PolyPoint2D( arcEndX, arcEndY, arcBulge );
+			return new PolyPoint2D( arcEndX, arcEndY, arcBulge );
 		}
 		else
 		{
 			throw new IllegalArgumentException( "unrecognized point type: " + type );
 		}
-
-		return result;
 	}
 
 	/**

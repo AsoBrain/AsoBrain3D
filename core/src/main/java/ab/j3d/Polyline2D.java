@@ -542,8 +542,6 @@ public class Polyline2D
 	 */
 	public Matrix3D extrudeSurface( int index )
 	{
-		Matrix3D result = null;
-
 		/*
 		 * Check index, then get the two points that define the segment.
 		 */
@@ -574,14 +572,14 @@ public class Polyline2D
 				 * panel. The face is always rectangular with a width matching the segment
 				 * length and a height matching the panel thickness.
 				 */
-				result = new Matrix3D(
+				return new Matrix3D(
 					dirX , 0.0 ,  dirY , p1.x ,
 					dirY , 0.0 , -dirX , p1.y ,
 					 0.0 , 1.0 ,   0.0 ,  0.0 );
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -2046,21 +2044,17 @@ public class Polyline2D
 	 */
 	public double getLength( int index )
 	{
-		double result;
-
 		if ( ( ( index < 0 ) || ( index >= getPointCount() - 1 ) ) )
 		{
-			result = -1.0;
+			return -1.0;
 		}
 		else
 		{
 			PolyPoint2D p1 = getPoint( index );
 			PolyPoint2D p2 = getPoint( index + 1 );
 
-			result = PolyPoint2D.getLength( p1 , p2 );
+			return PolyPoint2D.getLength( p1 , p2 );
 		}
-
-		return result;
 	}
 
 	/**
@@ -2226,21 +2220,17 @@ public class Polyline2D
 	 */
 	public boolean isClosed()
 	{
-		boolean result;
-
 		if ( getPointCount() < 2 )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
 			PolyPoint2D first = getPoint( 0 );
 			PolyPoint2D last  = getPoint( getPointCount() - 1 );
 
-			result = ( first == last ) || first.equals( last );
+			return ( first == last ) || first.equals( last );
 		}
-
-		return result;
 	}
 
 	/**

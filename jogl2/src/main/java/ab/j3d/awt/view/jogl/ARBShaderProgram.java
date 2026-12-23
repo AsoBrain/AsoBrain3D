@@ -155,18 +155,16 @@ public class ARBShaderProgram
 		int[] infoLogLength = new int[ 1 ];
 		gl2.glGetObjectParameterivARB( program, GL2.GL_OBJECT_INFO_LOG_LENGTH_ARB, infoLogLength, 0 );
 
-		String infoLog;
 		if( infoLogLength[ 0 ] == 0 )
 		{
-			infoLog = null;
+			return null;
 		}
 		else
 		{
 			byte[] infoLogBytes = new byte[ infoLogLength[ 0 ] ];
 			gl2.glGetInfoLogARB( program, infoLogLength[ 0 ], infoLogLength, 0, infoLogBytes, 0 );
-			infoLog = new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
+			return new String( infoLogBytes, 0, infoLogLength[ 0 ], Charset.forName( "iso-8859-1" ) );
 		}
-		return infoLog;
 	}
 
 	@Override

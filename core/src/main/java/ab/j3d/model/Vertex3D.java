@@ -114,15 +114,13 @@ public class Vertex3D
 	@Override
 	public boolean equals( @Nullable Object object )
 	{
-		boolean result;
-
 		if ( object == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( object instanceof Vertex3D other )
 		{
-			result = ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
+			return ( ( vertexCoordinateIndex == other.vertexCoordinateIndex ) &&
 			           ( colorMapU == colorMapU ? ( colorMapU == other.colorMapU ) : other.colorMapU != other.colorMapU ) &&
 			           ( colorMapV == colorMapV ? ( colorMapV == other.colorMapV ) : other.colorMapV != other.colorMapV ) &&
 			           point.equals( other.point ) &&
@@ -130,9 +128,7 @@ public class Vertex3D
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 }

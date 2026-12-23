@@ -475,47 +475,43 @@ public class Alpha
 	 */
 	public double get()
 	{
-		double result;
-
 		long time = getTime();
 		if ( time < 0L )
 		{
-			result = getValueBeforeStart();
+			return getValueBeforeStart();
 		}
 		else
 		{
 			long length = getLength();
 			if ( length <= 0L ) /* infinite */
 			{
-				result = getFunction( 0.0 );
+				return getFunction( 0.0 );
 			}
 			else if ( time <= length ) /* initial period */
 			{
-				result = getFunction( (double)time / (double)length );
+				return getFunction( (double)time / (double)length );
 			}
 			else
 			{
 				long repeatDelay = getRepeatDelay();
 				if ( repeatDelay < 0L ) /* after one-shot */
 				{
-					result = getValueAfterEnd();
+					return getValueAfterEnd();
 				}
 				else /* repeating */
 				{
 					time = time % ( length + repeatDelay );
 					if ( time <= length ) /* in period */
 					{
-						result = getFunction( (double)time / (double)length );
+						return getFunction( (double)time / (double)length );
 					}
 					else /* repeat delay */
 					{
-						result = getValueAfterEnd();
+						return getValueAfterEnd();
 					}
 				}
 			}
 		}
-
-		return result;
 	}
 
 	/**

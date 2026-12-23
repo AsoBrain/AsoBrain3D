@@ -340,8 +340,6 @@ public class SceneIntegrityChecker
 			}
 		}
 
-		String result;
-
 		if ( error.length() > 0 )
 		{
 			error.append( "\nFace properties:" );
@@ -407,14 +405,12 @@ public class SceneIntegrityChecker
 
 			}
 
-			result = error.toString();
+			return error.toString();
 		}
 		else
 		{
-			result = null;
+			return null;
 		}
-
-		return result;
 	}
 
 	/**
@@ -456,15 +452,13 @@ public class SceneIntegrityChecker
 	 */
 	public String getErrorText()
 	{
-		String result;
-
 		if ( errors.isEmpty() )
 		{
-			result = "";
+			return "";
 		}
 		else if ( errors.size() == 1 )
 		{
-			result = errors.getFirst();
+			return errors.getFirst();
 		}
 		else
 		{
@@ -479,10 +473,8 @@ public class SceneIntegrityChecker
 				sb.append( error );
 			}
 
-			result = sb.toString();
+			return sb.toString();
 		}
-
-		return result;
 	}
 
 	/**

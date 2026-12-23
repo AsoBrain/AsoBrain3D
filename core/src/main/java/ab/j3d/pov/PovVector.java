@@ -115,22 +115,18 @@ public class PovVector
 
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof PovVector otherVector )
 		{
-			result = vector.equals( otherVector.vector );
+			return vector.equals( otherVector.vector );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	public int hashCode()

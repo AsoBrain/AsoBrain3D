@@ -157,25 +157,20 @@ extends ArrayList<E>
 	@Override
 	public boolean containsAll( Collection<?> collection )
 	{
-		boolean result = true;
-
 		for ( Object element : collection )
 		{
 			if ( !contains( element ) )
 			{
-				result = false;
-				break;
+				return false;
 			}
 		}
 
-		return result;
+		return true;
 	}
 
 	@Override
 	public int indexOf( @Nullable Object object )
 	{
-		int result = -1;
-
 		if ( object != null )
 		{
 			List<Entry<E>> entries = indexHashMap.get( object.hashCode() );
@@ -185,21 +180,18 @@ extends ArrayList<E>
 				{
 					if ( object.equals( entry.element ) )
 					{
-						result = entry.index;
-						break;
+						return entry.index;
 					}
 				}
 			}
 		}
 
-		return result;
+		return -1;
 	}
 
 	@Override
 	public int lastIndexOf( @Nullable Object object )
 	{
-		int result = -1;
-
 		if ( object != null )
 		{
 			List<Entry<E>> entries = indexHashMap.get( object.hashCode() );
@@ -209,14 +201,13 @@ extends ArrayList<E>
 				{
 					if ( object.equals( entry.element ) )
 					{
-						result = entry.lastIndex;
-						break;
+						return entry.lastIndex;
 					}
 				}
 			}
 		}
 
-		return result;
+		return -1;
 	}
 
 	@Override
@@ -269,20 +260,16 @@ extends ArrayList<E>
 	@Override
 	public boolean remove( Object object )
 	{
-		boolean result;
-
 		int index = indexOf( object );
 		if ( index >= 0 )
 		{
 			remove( index );
-			result = true;
+			return true;
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	@Override
@@ -467,16 +454,14 @@ extends ArrayList<E>
 	 */
 	private @Nullable Entry<E> findEntry( E element, List<Entry<E>> entries )
 	{
-		Entry<E> result = null;
 		for ( Entry<E> index : entries )
 		{
 			if ( element.equals( index.element ) )
 			{
-				result = index;
-				break;
+				return index;
 			}
 		}
-		return result;
+		return null;
 	}
 
 	/**

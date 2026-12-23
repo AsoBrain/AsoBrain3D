@@ -184,8 +184,6 @@ public class Contour
 	 */
 	public static double getAngle( double seg1x, double seg1y, double seg2x, double seg2y )
 	{
-		double result;
-
 		double normal = seg2y * seg1x - seg2x * seg1y;
 		if ( normal < -0.001 )
 		{
@@ -193,7 +191,7 @@ public class Contour
 			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
 			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
-			result = -Math.acos( dot / ( prevLen * nextLen ) );
+			return -Math.acos( dot / ( prevLen * nextLen ) );
 		}
 		else if ( normal > 0.001 )
 		{
@@ -201,14 +199,12 @@ public class Contour
 			double prevLen = Math.sqrt( seg1x * seg1x + seg1y * seg1y );
 			double nextLen = Math.sqrt( seg2x * seg2x + seg2y * seg2y );
 
-			result = Math.acos( dot / ( prevLen * nextLen ) );
+			return Math.acos( dot / ( prevLen * nextLen ) );
 		}
 		else
 		{
-			result = 0.0;
+			return 0.0;
 		}
-
-		return result;
 	}
 
 	/**

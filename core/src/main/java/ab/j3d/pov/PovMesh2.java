@@ -241,14 +241,13 @@ public class PovMesh2
 		@Override
 		public boolean equals( @Nullable Object other )
 		{
-			boolean result;
 			if ( other == this )
 			{
-				result = true;
+				return true;
 			}
 			else if ( other instanceof Triangle triangle )
 			{
-				result = ( vertexIndex1 == triangle.vertexIndex1 ) &&
+				return ( vertexIndex1 == triangle.vertexIndex1 ) &&
 				         ( uvIndex1     == triangle.uvIndex1     ) &&
 				         ( normalIndex1 == triangle.normalIndex1 ) &&
 				         ( vertexIndex2 == triangle.vertexIndex2 ) &&
@@ -261,9 +260,8 @@ public class PovMesh2
 			}
 			else
 			{
-				result = false;
+				return false;
 			}
-			return result;
 		}
 
 		@Override

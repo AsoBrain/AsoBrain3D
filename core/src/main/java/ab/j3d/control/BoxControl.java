@@ -280,23 +280,21 @@ public class BoxControl
 
 	public boolean mouseDragged( ControlInputEvent event, ContentNode contentNode )
 	{
-		boolean result = false;
-
 		BoxSide side = activeSide;
 		if ( side != null )
 		{
-			result = side.mouseDragged( event, contentNode );
+			return side.mouseDragged( event, contentNode );
 		}
 		else
 		{
 			ContentNodeControl listener = this.listener;
 			if ( listener != null )
 			{
-				result = listener.mouseDragged( event, contentNode );
+				return listener.mouseDragged( event, contentNode );
 			}
 		}
 
-		return result;
+		return false;
 	}
 
 	public void mouseReleased( ControlInputEvent event, ContentNode contentNode )

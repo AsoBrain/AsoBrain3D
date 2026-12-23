@@ -415,22 +415,18 @@ public class Vector3f
 
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( other instanceof Vector3f v )
 		{
-			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
+			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) && ( getZ() == v.getZ() ) );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	public int hashCode()
@@ -726,8 +722,6 @@ public class Vector3f
 	 */
 	public static Vector3f cartesianToPolar( float x, float y, float z )
 	{
-		Vector3f result;
-
 		double dx = (double)x;
 		double dy = (double)y;
 		double dz = (double)z;
@@ -738,7 +732,7 @@ public class Vector3f
 
 		if ( ( xSquared == 0.0 ) && ( ySquared == 0.0 ) && ( zSquared == 0.0 ) )
 		{
-			result = ZERO;
+			return ZERO;
 		}
 		else
 		{
@@ -746,10 +740,8 @@ public class Vector3f
 			float azimuth = (float)Math.atan2( dy, dx );
 			float zenith  = (float)Math.atan2( Math.sqrt( xSquared + ySquared ), dz );
 
-			result = new Vector3f( radius, azimuth, zenith );
+			return new Vector3f( radius, azimuth, zenith );
 		}
-
-		return result;
 	}
 
 	/**
@@ -790,11 +782,9 @@ public class Vector3f
 	 */
 	public static Vector3f polarToCartesian( float radius, float azimuth, float zenith )
 	{
-		Vector3f result;
-
 		if ( radius == 0.0f )
 		{
-			result = ZERO;
+			return ZERO;
 		}
 		else
 		{
@@ -807,10 +797,8 @@ public class Vector3f
 			float y = radiusXY * (float)Math.sin( dAzimuth );
 			float z = radius   * (float)Math.cos( dZenith );
 
-			result = new Vector3f( x, y, z );
+			return new Vector3f( x, y, z );
 		}
-
-		return result;
 	}
 
 	/**

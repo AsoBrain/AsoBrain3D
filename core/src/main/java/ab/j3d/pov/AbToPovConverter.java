@@ -98,11 +98,9 @@ public class AbToPovConverter
 	 */
 	public @Nullable PovGeometry convertBox3D( Box3D box )
 	{
-		PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( box ) )
 		{
-			result = convertObject3D( box );
+			return convertObject3D( box );
 		}
 		else
 		{
@@ -116,15 +114,13 @@ public class AbToPovConverter
 				Vector3D v2 = v1.plus( box.getDX(), box.getDY(), box.getDZ() );
 				PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovBox( name, v1, v2, texture );
+				return new PovBox( name, v1, v2, texture );
 			}
 			else
 			{
-				result = null;
+				return null;
 			}
 		}
-
-		return result;
 	}
 
 	/**
@@ -137,11 +133,9 @@ public class AbToPovConverter
 	 */
 	public @Nullable PovGeometry convertCone3D( Cone3D cone )
 	{
-		PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( cone ) )
 		{
-			result = convertObject3D( cone );
+			return convertObject3D( cone );
 		}
 		else
 		{
@@ -153,15 +147,13 @@ public class AbToPovConverter
 				String name = ( cone.getTag() != null ) ? String.valueOf( cone.getTag() ) : null;
 				PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
+				return new PovCylinder( name, 0.0, 0.0, 0.0, cone.height, cone.radiusBottom, cone.radiusTop, texture );
 			}
 			else
 			{
-				result = null;
+				return null;
 			}
 		}
-
-		return result;
 	}
 
 	/**
@@ -175,11 +167,9 @@ public class AbToPovConverter
 	 */
 	public @Nullable PovGeometry convertCylinder3D( Cylinder3D cylinder )
 	{
-		PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( cylinder ) )
 		{
-			result = convertObject3D( cylinder );
+			return convertObject3D( cylinder );
 		}
 		else
 		{
@@ -191,15 +181,13 @@ public class AbToPovConverter
 				String name = ( cylinder.getTag() != null ) ? String.valueOf( cylinder.getTag() ) : null;
 				PovTexture texture = convertMaterialToPovTexture( appearance );
 
-				result = new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
+				return new PovCylinder( name, 0.0, 0.0, 0.0, cylinder.getHeight(), cylinder.getRadius(), cylinder.getRadius(), texture );
 			}
 			else
 			{
-				result = null;
+				return null;
 			}
 		}
-
-		return result;
 	}
 
 	/**
@@ -289,8 +277,6 @@ public class AbToPovConverter
 	 */
 	public @Nullable PovMesh2 convertObject3D( Object3D object )
 	{
-		PovMesh2 result = null;
-
 		boolean hasFaces = false;
 
 		for ( FaceGroup faceGroup : object.getFaceGroups() )
@@ -383,11 +369,11 @@ public class AbToPovConverter
 
 			if ( hasFaces )
 			{
-				result = mesh;
+				return mesh;
 			}
 		}
 
-		return result;
+		return null;
 	}
 
 	/**
@@ -400,11 +386,9 @@ public class AbToPovConverter
 	 */
 	public @Nullable PovGeometry convertSphere3D( Sphere3D sphere )
 	{
-		PovGeometry result;
-
 		if ( containsMultipleMaterialsOrMaps( sphere ) )
 		{
-			result = convertObject3D( sphere );
+			return convertObject3D( sphere );
 		}
 		else
 		{
@@ -414,15 +398,13 @@ public class AbToPovConverter
 			if ( appearance != null )
 			{
 				PovTexture texture = convertMaterialToPovTexture( appearance );
-				result = new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
+				return new PovSphere( ( sphere.getTag() != null ) ? String.valueOf( sphere.getTag() ) : null, Vector3D.ZERO, sphere.getRadius(), texture );
 			}
 			else
 			{
-				result = null;
+				return null;
 			}
 		}
-
-		return result;
 	}
 
 	/**

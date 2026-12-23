@@ -43,17 +43,15 @@ public class BumpTextureProxy
 	public TextureData call()
 		throws IOException
 	{
-		TextureData result = null;
-
 		BufferedImage image = textureCache.loadImage( textureMap );
 		if ( image != null )
 		{
 			BufferedImage normalMap = JOGLTools.createNormalMapFromBumpMap( image );
 			BufferedImage compatibleImage = createCompatibleTextureImage( normalMap );
 
-			result = AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
+			return AWTTextureIO.newTextureData( GLProfile.get( GLProfile.GL2 ), compatibleImage, true );
 		}
 
-		return result;
+		return null;
 	}
 }

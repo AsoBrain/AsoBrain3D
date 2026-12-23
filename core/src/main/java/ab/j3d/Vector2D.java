@@ -390,23 +390,19 @@ implements Serializable
 	@Override
 	public boolean equals( @Nullable Object other )
 	{
-		boolean result;
-
 		if ( other == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( !( other instanceof Vector2D ) )
 		{
-			result = false;
+			return false;
 		}
 		else
 		{
 			Vector2D v = (Vector2D)other;
-			result = ( ( getX() == v.getX() ) && ( getY() == v.getY() ) );
+			return ( ( getX() == v.getX() ) && ( getY() == v.getY() ) );
 		}
-
-		return result;
 	}
 
 	@Override

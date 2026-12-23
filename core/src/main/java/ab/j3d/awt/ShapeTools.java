@@ -243,21 +243,17 @@ public class ShapeTools
 			throw new IllegalArgumentException( "shape == null" );
 		}
 
-		Shape result;
-
 		if ( containsCurves( shape ) )
 		{
 			PathIterator it = shape.getPathIterator( null, flatness );
 			var path = new Path2D.Double( it.getWindingRule() );
 			path.append( it, false );
-			result = path;
+			return path;
 		}
 		else
 		{
-			result = shape;
+			return shape;
 		}
-
-		return result;
 	}
 
 	/**
@@ -499,39 +495,37 @@ public class ShapeTools
 			throw new IllegalArgumentException( "shape == null" );
 		}
 
-		Contour.ShapeClass result;
-
 		if ( shape instanceof Rectangle2D rectangle )
 		{
 
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
-				result = Contour.ShapeClass.VOID;
+				return Contour.ShapeClass.VOID;
 			}
 			else
 			{
-				result = Contour.ShapeClass.CCW_QUAD;
+				return Contour.ShapeClass.CCW_QUAD;
 			}
 		}
 		else if ( shape instanceof Line2D line )
 		{
 
-			result = ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
+			return ( ( line.getX1() == line.getX2() ) && ( line.getY1() == line.getY2() ) ) ? Contour.ShapeClass.VOID : Contour.ShapeClass.LINE_SEGMENT;
 		}
 		else if ( shape instanceof Arc2D arc )
 		{
 
 			if ( ( arc.getWidth() <= 0.0 ) || ( arc.getHeight() <= 0.0 ) )
 			{
-				result = Contour.ShapeClass.VOID;
+				return Contour.ShapeClass.VOID;
 			}
 			else if ( arc.getArcType() == Arc2D.OPEN )
 			{
-				result = Contour.ShapeClass.OPEN_PATH;
+				return Contour.ShapeClass.OPEN_PATH;
 			}
 			else
 			{
-				result = ( arc.getAngleExtent() > 0.0 ) ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
+				return ( arc.getAngleExtent() > 0.0 ) ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
 			}
 		}
 		else if ( ( shape instanceof Ellipse2D ) || ( shape instanceof RoundRectangle2D ) )
@@ -540,19 +534,17 @@ public class ShapeTools
 
 			if ( ( rectangle.getWidth() <= 0.0 ) || ( rectangle.getHeight() <= 0.0 ) )
 			{
-				result = Contour.ShapeClass.VOID;
+				return Contour.ShapeClass.VOID;
 			}
 			else
 			{
-				result = Contour.ShapeClass.CCW_CONVEX;
+				return Contour.ShapeClass.CCW_CONVEX;
 			}
 		}
 		else
 		{
-			result = getShapeClass( shape.getPathIterator( null ) );
+			return getShapeClass( shape.getPathIterator( null ) );
 		}
-
-		return result;
 	}
 
 	/**
@@ -567,8 +559,6 @@ public class ShapeTools
 	 */
 	public static Contour.ShapeClass getShapeClass( @Nullable PathIterator pathIterator )
 	{
-		Contour.ShapeClass result;
-
 		if ( pathIterator == null )
 		{
 			throw new IllegalArgumentException( "pathIterator == null" );
@@ -675,45 +665,43 @@ public class ShapeTools
 
 		if ( numberOfSegments == 0 )
 		{
-			result = Contour.ShapeClass.VOID;
+			return Contour.ShapeClass.VOID;
 		}
 		else if ( multipleSubPaths )
 		{
-			result = Contour.ShapeClass.COMPLEX;
+			return Contour.ShapeClass.COMPLEX;
 		}
 		else if ( numberOfSegments == 1 )
 		{
-			result = Contour.ShapeClass.LINE_SEGMENT;
+			return Contour.ShapeClass.LINE_SEGMENT;
 		}
 		else
 		{
 			boolean closed = ( currentX == moveX ) && ( currentY == moveY );
 			if ( !closed )
 			{
-				result = Contour.ShapeClass.OPEN_PATH;
+				return Contour.ShapeClass.OPEN_PATH;
 			}
 			else
 			{
 				if ( positiveAngles && negativeAngles )
 				{
-					result = ( totalAngle < 0.0 ) ? Contour.ShapeClass.CW_CONCAVE : Contour.ShapeClass.CCW_CONCAVE;
+					return ( totalAngle < 0.0 ) ? Contour.ShapeClass.CW_CONCAVE : Contour.ShapeClass.CCW_CONCAVE;
 				}
 				else if ( !curved && ( numberOfSegments == 3 ) )
 				{
-					result = negativeAngles ? Contour.ShapeClass.CW_TRIANGLE : Contour.ShapeClass.CCW_TRIANGLE;
+					return negativeAngles ? Contour.ShapeClass.CW_TRIANGLE : Contour.ShapeClass.CCW_TRIANGLE;
 				}
 				else if ( !curved && ( numberOfSegments == 4 ) )
 				{
-					result = negativeAngles ? Contour.ShapeClass.CW_QUAD : Contour.ShapeClass.CCW_QUAD;
+					return negativeAngles ? Contour.ShapeClass.CW_QUAD : Contour.ShapeClass.CCW_QUAD;
 				}
 				else
 				{
-					result = negativeAngles ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
+					return negativeAngles ? Contour.ShapeClass.CW_CONVEX : Contour.ShapeClass.CCW_CONVEX;
 				}
 			}
 		}
-
-		return result;
 	}
 
 	/**
@@ -857,8 +845,6 @@ public class ShapeTools
 	 */
 	public static String toShortFriendlyString( Shape shape )
 	{
-		String result;
-
 		NumberFormat df = NumberFormat.getNumberInstance( Locale.US );
 		df.setGroupingUsed( false );
 		df.setMinimumFractionDigits( 0 );
@@ -866,14 +852,14 @@ public class ShapeTools
 
 		if ( shape instanceof Line2D line )
 		{
-			result = "Line2D( p1:[" + df.format( line.getX1() ) +
+			return "Line2D( p1:[" + df.format( line.getX1() ) +
 			         ',' + df.format( line.getY1() ) +
 			         "], p2:[" + df.format( line.getX2() ) +
 			         ',' + df.format( line.getY2() ) + "] )";
 		}
 		else if ( shape instanceof Rectangle2D rectangle )
 		{
-			result = "Rectangle2D( x:" + df.format( rectangle.getX() ) +
+			return "Rectangle2D( x:" + df.format( rectangle.getX() ) +
 			         ", y:" + df.format( rectangle.getY() ) +
 			         ", w:" + df.format( rectangle.getWidth() ) +
 			         ", h:" + df.format( rectangle.getHeight() ) + " )";
@@ -959,10 +945,8 @@ public class ShapeTools
 				sb.append( " }" );
 			}
 
-			result = sb.toString();
+			return sb.toString();
 		}
-
-		return result;
 	}
 
 	/**

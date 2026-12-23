@@ -726,23 +726,19 @@ public class ZjfLoader
 	 */
 	private static double getDoubleValue( StreamTokenizer stream )
 	{
-		double result;
-
 		if ( stream.ttype == TT_WORD )
 		{
 			String val = stream.sval;
-			result = Double.parseDouble( val );
+			return Double.parseDouble( val );
 		}
 		else if ( stream.ttype == TT_NUMBER )
 		{
-			result = stream.nval;
+			return stream.nval;
 		}
 		else
 		{
-			result = 1.0;
+			return 1.0;
 		}
-
-		return result;
 	}
 
 	/*

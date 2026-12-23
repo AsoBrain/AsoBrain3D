@@ -358,26 +358,22 @@ public abstract class Bounds2D
 	@Override
 	public boolean equals( @Nullable Object object )
 	{
-		boolean result;
-
 		if ( object == this )
 		{
-			result = true;
+			return true;
 		}
 		else if ( object instanceof Bounds2D other )
 		{
 
-			result =  ( ( getMinX() == other.getMinX() ) &&
+			return ( ( getMinX() == other.getMinX() ) &&
 			            ( getMinY() == other.getMinY() ) &&
 			            ( getMaxX() == other.getMaxX() ) &&
 			            ( getMaxY() == other.getMaxY() ) );
 		}
 		else
 		{
-			result = false;
+			return false;
 		}
-
-		return result;
 	}
 
 	@Override
