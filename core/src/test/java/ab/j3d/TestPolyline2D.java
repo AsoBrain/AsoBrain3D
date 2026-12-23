@@ -19,6 +19,9 @@
 package ab.j3d;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -219,410 +222,84 @@ class TestPolyline2D
 	 * Tests various intersections of a convex and a path, where the path
 	 * overlaps one of the convex's edges.
 	 */
-	@Test
-	void testGetIntersection5()
+	@ParameterizedTest( name = "{0}" )
+	@MethodSource( "overlappingPaths" )
+	void testGetIntersection5( String description, double[] pathCoordinates, double[] expectedCoordinates )
 	{
-		System.out.println( CLASS_NAME + ".testGetIntersection5()" );
+		var convex = new Polyline2D();
+		convex.addStartPoint( 0.0, 0.0 );
+		convex.addLineSegment( 700.0, 0.0 );
+		convex.addLineSegment( 700.0, 400.0 );
+		convex.addLineSegment( 0.0, 400.0 );
+		convex.close();
 
-		System.out.println( " - Inside, line overlap, inside." );
+		Polyline2D path = createPolyline( pathCoordinates );
+		Polyline2D expected = createPolyline( expectedCoordinates );
+
+		try
 		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 299.5 );
-			path.addLineSegment( 700.0, 299.5 );
-			path.addLineSegment( 700.0, 300.5 );
-			path.addLineSegment( 0.0, 300.5 );
-
-			try
+			Polyline2D intersection = convex.getIntersection( path );
+			assertEquals( expected, intersection, "Unexpected result." );
+		}
+		catch ( RuntimeException e )
+		{
+			String message = e.getMessage();
+			if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
 			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( path, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
+				throw e;
 			}
 		}
+	}
 
-		System.out.println( " - Inside, line overlap, outside" );
+	private static Stream<Arguments> overlappingPaths()
+	{
+		return Stream.of(
+		Arguments.of( "Inside, line overlap, inside",
+			new double[] { 0.0, 299.5, 700.0, 299.5, 700.0, 300.5, 0.0, 300.5 },
+			new double[] { 0.0, 299.5, 700.0, 299.5, 700.0, 300.5, 0.0, 300.5 } ),
+		Arguments.of( "Inside, line overlap, outside",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 700.0, 350.0, 800.0, 350.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0, 700.0, 350.0 } ),
+		Arguments.of( "Inside, line overlap, outside (through inside)",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 700.0, 500.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0, 700.0, 400.0 } ),
+		Arguments.of( "Outside, line overlap, outside",
+			new double[] { 800.0, 300.0, 700.0, 300.0, 700.0, 350.0, 800.0, 350.0 },
+			new double[] { 700.0, 300.0, 700.0, 350.0 } ),
+		Arguments.of( "Outside, line overlap, inside",
+			new double[] { 800.0, 300.0, 700.0, 300.0, 700.0, 350.0, 600.0, 350.0 },
+			new double[] { 700.0, 300.0, 700.0, 350.0, 600.0, 350.0 } ),
+		Arguments.of( "Inside, point overlap, inside",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 600.0, 350.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0, 600.0, 350.0 } ),
+		Arguments.of( "Inside, point overlap, inside, outside",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 600.0, 350.0, 800.0, 350.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0, 600.0, 350.0, 700.0, 350.0 } ),
+		Arguments.of( "Inside, point overlap, outside",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 800.0, 350.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0 } ),
+		Arguments.of( "Inside, point overlap, outside (through inside)",
+			new double[] { 0.0, 300.0, 700.0, 300.0, 500.0, 500.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0, 600.0, 400.0 } ),
+		Arguments.of( "Outside, point overlap, outside",
+			new double[] { 800.0, 300.0, 700.0, 300.0, 800.0, 350.0 },
+			new double[] { 700.0, 300.0 } ),
+		Arguments.of( "Outside, point overlap, inside",
+			new double[] { 800.0, 300.0, 700.0, 300.0, 600.0, 350.0 },
+			new double[] { 700.0, 300.0 } ),
+		Arguments.of( "Outside, through inside, outside",
+			new double[] { -100.0, 300.0, 800.0, 300.0 },
+			new double[] { 0.0, 300.0, 700.0, 300.0 } ) );
+	}
+
+	private static Polyline2D createPolyline( double... coordinates )
+	{
+		var polyline = new Polyline2D();
+		polyline.addStartPoint( coordinates[ 0 ], coordinates[ 1 ] );
+		for ( int i = 2; i < coordinates.length; i += 2 )
 		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 700.0, 350.0 );
-			path.addLineSegment( 800.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-			expected.addLineSegment( 700.0, 350.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
+			polyline.addLineSegment( coordinates[ i ], coordinates[ i + 1 ] );
 		}
-
-		System.out.println( " - Inside, line overlap, outside (through inside)" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 700.0, 500.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-			expected.addLineSegment( 700.0, 400.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Outside, line overlap, outside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 800.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 700.0, 350.0 );
-			path.addLineSegment( 800.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 700.0, 300.0 );
-			expected.addLineSegment( 700.0, 350.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Outside, line overlap, inside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 800.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 700.0, 350.0 );
-			path.addLineSegment( 600.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 700.0, 300.0 );
-			expected.addLineSegment( 700.0, 350.0 );
-			expected.addLineSegment( 600.0, 350.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Inside, point overlap, inside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 600.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-			expected.addLineSegment( 600.0, 350.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Inside, point overlap, inside, outside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 600.0, 350.0 );
-			path.addLineSegment( 800.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-			expected.addLineSegment( 600.0, 350.0 );
-			expected.addLineSegment( 700.0, 350.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Inside, point overlap, outside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 800.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Inside, point overlap, outside (through inside)" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 0.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 500.0, 500.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-			expected.addLineSegment( 600.0, 400.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Outside, point overlap, outside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 800.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 800.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 700.0, 300.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Outside, point overlap, inside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( 800.0, 300.0 );
-			path.addLineSegment( 700.0, 300.0 );
-			path.addLineSegment( 600.0, 350.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 700.0, 300.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
-
-		System.out.println( " - Outside, through inside, outside" );
-		{
-			var convex = new Polyline2D();
-			convex.addStartPoint( 0.0, 0.0 );
-			convex.addLineSegment( 700.0, 0.0 );
-			convex.addLineSegment( 700.0, 400.0 );
-			convex.addLineSegment( 0.0, 400.0 );
-			convex.close();
-
-			var path = new Polyline2D();
-			path.addStartPoint( -100.0, 300.0 );
-			path.addLineSegment( 800.0, 300.0 );
-
-			var expected = new Polyline2D();
-			expected.addStartPoint( 0.0, 300.0 );
-			expected.addLineSegment( 700.0, 300.0 );
-
-			try
-			{
-				Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( expected, intersection, "Unexpected result." );
-			}
-			catch ( RuntimeException e )
-			{
-				String message = e.getMessage();
-				if ( ( message == null ) || !message.startsWith( "Path may only intersect convex poly once." ) )
-				{
-					throw e;
-				}
-			}
-		}
+		return polyline;
 	}
 }

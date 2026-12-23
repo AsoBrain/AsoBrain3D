@@ -21,8 +21,11 @@
 package ab.j3d.model;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
+import java.util.stream.*;
 
 import ab.j3d.*;
 import ab.j3d.junit.*;
@@ -37,46 +40,26 @@ import ab.j3d.junit.*;
  */
 class TestFace3D
 {
-	/**
-	 * Name of this class.
-	 */
-	private static final String CLASS_NAME = TestFace3D.class.getName();
+	private record DistanceCase( Vector3D[] vertices, double expected )
+	{
+	}
+
+	private record NormalCase( Vector3D[] vertices, double normalX, double normalY, double normalZ )
+	{
+	}
 
 	/**
 	 * Test the {@link Face3D#getDistance} method.
-	 *
-	 * @throws  Exception if the test fails.
 	 */
-	@Test
-	void testGetDistance()
-		throws Exception
+	@ParameterizedTest
+	@MethodSource( "distanceCases" )
+	void testGetDistance( DistanceCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetDistance()" );
+		assertEquals( testCase.expected(), createFace( testCase.vertices() ).getDistance(), 0.0001 );
+	}
 
-		/**
-		 * Test properties.
-		 *
-		 * @noinspection JavaDoc
-		 */
-		class Test
-		{
-			final Face3D face;
-			final double expected;
-
-			private Test( Vector3D[] vertices, double distance )
-			{
-				var builder = new Object3DBuilder();
-				builder.addFace( vertices, null, false, false );
-				Object3D object = builder.getObject3D();
-
-				List<FaceGroup> faceGroups = object.getFaceGroups();
-				FaceGroup faceGroup = faceGroups.getFirst();
-				List<Face3D> faces = faceGroup.getFaces();
-				this.face     = faces.getFirst();
-				this.expected = distance;
-			}
-		}
-
+	private static Stream<DistanceCase> distanceCases()
+	{
 		/*
 		 * Define tests to execute.
 		 */
@@ -89,93 +72,56 @@ class TestFace3D
 		var rightRearBottom  = new Vector3D(  1.0,  1.0, -1.0 );
 		var rightRearTop     = new Vector3D(  1.0,  1.0,  1.0 );
 
-		Test[] tests =
-		{
-			/* normal = on XY plane */
+		return Stream.of(
+		/* normal = on XY plane */
 
-			/* Test #1  */ new Test( new Vector3D[] { leftRearBottom,   leftFrontBottom,  rightFrontBottom, rightRearBottom  },  1.0 ),
-			/* Test #2  */ new Test( new Vector3D[] { leftFrontTop,     leftRearTop,      rightRearTop,     rightFrontTop    },  1.0 ),
-			/* Test #3  */ new Test( new Vector3D[] { leftFrontBottom,  leftRearBottom,   rightRearBottom,  rightFrontBottom }, -1.0 ),
-			/* Test #4  */ new Test( new Vector3D[] { leftRearTop,      leftFrontTop,     rightFrontTop,    rightRearTop     }, -1.0 ),
-			/* Test #5  */ new Test( new Vector3D[] { leftRearBottom,   leftRearTop,      rightFrontTop,    rightFrontBottom },  0.0 ),
-			/* Test #6  */ new Test( new Vector3D[] { rightRearBottom,  rightRearTop,     leftFrontTop,     leftFrontBottom  },  0.0 ),
-			/* Test #7  */ new Test( new Vector3D[] { rightFrontBottom, rightFrontTop,    leftRearTop,      leftRearBottom   },  0.0 ),
-			/* Test #8  */ new Test( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightRearTop,     rightRearBottom  },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftRearBottom,   leftFrontBottom,  rightFrontBottom, rightRearBottom  },  1.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontTop,     leftRearTop,      rightRearTop,     rightFrontTop    },  1.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontBottom,  leftRearBottom,   rightRearBottom,  rightFrontBottom }, -1.0 ),
+		new DistanceCase( new Vector3D[] { leftRearTop,      leftFrontTop,     rightFrontTop,    rightRearTop     }, -1.0 ),
+		new DistanceCase( new Vector3D[] { leftRearBottom,   leftRearTop,      rightFrontTop,    rightFrontBottom },  0.0 ),
+		new DistanceCase( new Vector3D[] { rightRearBottom,  rightRearTop,     leftFrontTop,     leftFrontBottom  },  0.0 ),
+		new DistanceCase( new Vector3D[] { rightFrontBottom, rightFrontTop,    leftRearTop,      leftRearBottom   },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightRearTop,     rightRearBottom  },  0.0 ),
 
-			/* normal = on XZ plane */
+		/* normal = on XZ plane */
 
-			/* Test #9  */ new Test( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightFrontTop,    rightFrontBottom },  1.0 ),
-			/* Test #10 */ new Test( new Vector3D[] { rightRearBottom,  rightRearTop,     leftRearTop,      leftRearBottom   },  1.0 ),
-			/* Test #11 */ new Test( new Vector3D[] { leftFrontTop,     leftFrontBottom,  rightFrontBottom, rightFrontTop    }, -1.0 ),
-			/* Test #12 */ new Test( new Vector3D[] { rightRearTop,     rightRearBottom,  leftRearBottom,   leftRearTop      }, -1.0 ),
-			/* Test #13 */ new Test( new Vector3D[] { rightRearBottom,  leftRearTop,      leftFrontTop,     rightFrontBottom },  0.0 ),
-			/* Test #14 */ new Test( new Vector3D[] { leftRearBottom,   rightRearTop,     rightFrontTop,    leftFrontBottom  },  0.0 ),
-			/* Test #15 */ new Test( new Vector3D[] { rightFrontBottom, leftFrontTop,     leftRearTop,      rightRearBottom  },  0.0 ),
-			/* Test #16 */ new Test( new Vector3D[] { leftFrontBottom,  rightFrontTop,    rightRearTop,     leftRearBottom   },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightFrontTop,    rightFrontBottom },  1.0 ),
+		new DistanceCase( new Vector3D[] { rightRearBottom,  rightRearTop,     leftRearTop,      leftRearBottom   },  1.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontTop,     leftFrontBottom,  rightFrontBottom, rightFrontTop    }, -1.0 ),
+		new DistanceCase( new Vector3D[] { rightRearTop,     rightRearBottom,  leftRearBottom,   leftRearTop      }, -1.0 ),
+		new DistanceCase( new Vector3D[] { rightRearBottom,  leftRearTop,      leftFrontTop,     rightFrontBottom },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftRearBottom,   rightRearTop,     rightFrontTop,    leftFrontBottom  },  0.0 ),
+		new DistanceCase( new Vector3D[] { rightFrontBottom, leftFrontTop,     leftRearTop,      rightRearBottom  },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontBottom,  rightFrontTop,    rightRearTop,     leftRearBottom   },  0.0 ),
 
-			/* normal = on YZ plane */
+		/* normal = on YZ plane */
 
-			/* Test #17 */ new Test( new Vector3D[] { leftRearBottom,   leftRearTop,      leftFrontTop,     leftFrontBottom  },  1.0 ),
-			/* Test #18 */ new Test( new Vector3D[] { rightFrontBottom, rightFrontTop,    rightRearTop,     rightRearBottom  },  1.0 ),
-			/* Test #19 */ new Test( new Vector3D[] { leftRearTop,      leftRearBottom,   leftFrontBottom,  leftFrontTop     }, -1.0 ),
-			/* Test #20 */ new Test( new Vector3D[] { rightFrontTop,    rightFrontBottom, rightRearBottom,  rightRearTop     }, -1.0 ),
-			/* Test #21 */ new Test( new Vector3D[] { leftRearBottom,   leftFrontTop,     rightFrontTop,    rightRearBottom  },  0.0 ),
-			/* Test #22 */ new Test( new Vector3D[] { leftFrontBottom,  leftRearTop,      rightRearTop,     rightFrontBottom },  0.0 ),
-			/* Test #23 */ new Test( new Vector3D[] { leftFrontTop,     leftRearBottom,   rightRearBottom,  rightFrontTop    },  0.0 ),
-			/* Test #24 */ new Test( new Vector3D[] { leftRearTop,      leftFrontBottom,  rightFrontBottom, rightRearTop     },  0.0 ),
-		};
-
-		/*
-		 * Execute tests.
-		 */
-		for ( int i = 0; i < tests.length; i++ )
-		{
-			Test   test        = tests[ i ];
-			String description = "Test #" + ( i + 1 );
-			Face3D face        = test.face;
-
-			double expected = test.expected;
-			double actual   = face.getDistance();
-
-			assertEquals( expected, actual, 0.0001, description );
-		}
+		new DistanceCase( new Vector3D[] { leftRearBottom,   leftRearTop,      leftFrontTop,     leftFrontBottom  },  1.0 ),
+		new DistanceCase( new Vector3D[] { rightFrontBottom, rightFrontTop,    rightRearTop,     rightRearBottom  },  1.0 ),
+		new DistanceCase( new Vector3D[] { leftRearTop,      leftRearBottom,   leftFrontBottom,  leftFrontTop     }, -1.0 ),
+		new DistanceCase( new Vector3D[] { rightFrontTop,    rightFrontBottom, rightRearBottom,  rightRearTop     }, -1.0 ),
+		new DistanceCase( new Vector3D[] { leftRearBottom,   leftFrontTop,     rightFrontTop,    rightRearBottom  },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontBottom,  leftRearTop,      rightRearTop,     rightFrontBottom },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftFrontTop,     leftRearBottom,   rightRearBottom,  rightFrontTop    },  0.0 ),
+		new DistanceCase( new Vector3D[] { leftRearTop,      leftFrontBottom,  rightFrontBottom, rightRearTop     },  0.0 ) );
 	}
 
 	/**
 	 * Test the {@link Face3D#getNormal} method.
-	 *
-	 * @throws  Exception if the test fails.
 	 */
-	@Test
-	void testGetNormal1()
-		throws Exception
+	@ParameterizedTest
+	@MethodSource( "normalCases" )
+	void testGetNormal1( NormalCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetNormal1()" );
+		var expected = new Vector3D( testCase.normalX(), testCase.normalY(), testCase.normalZ() );
+		Vector3D actual = createFace( testCase.vertices() ).getNormal();
 
-		/**
-		 * Test properties.
-		 *
-		 * @noinspection JavaDoc
-		 */
-		class Test
-		{
-			final Face3D   face;
-			final Vector3D expected;
+		Vector3DTester.assertEquals( testCase.toString(), expected, actual, 0.0001 );
+	}
 
-			private Test( Vector3D[] vertices, double normalX, double normalY, double normalZ )
-			{
-				var builder = new Object3DBuilder();
-				builder.addFace( vertices, null, false, false );
-				Object3D object = builder.getObject3D();
-
-				List<FaceGroup> faceGroups = object.getFaceGroups();
-				FaceGroup faceGroup = faceGroups.getFirst();
-				List<Face3D> faces = faceGroup.getFaces();
-				this.face     = faces.getFirst();
-				this.expected = new Vector3D( normalX, normalY, normalZ );
-			}
-		}
-
+	private static Stream<NormalCase> normalCases()
+	{
 		/*
 		 * Define tests to execute.
 		 */
@@ -190,55 +136,43 @@ class TestFace3D
 
 		double hr2 = Math.sqrt( 0.5 );
 
-		Test[] tests =
-		{
-			/* Test #1  */ new Test( new Vector3D[] { leftRearBottom,   leftRearTop,      leftFrontTop,     leftFrontBottom  }, -1.0,  0.0,  0.0 ), /* left   */
-			/* Test #2  */ new Test( new Vector3D[] { rightFrontBottom, rightFrontTop,    rightRearTop,     rightRearBottom  },  1.0,  0.0,  0.0 ), /* right  */
-			/* Test #3  */ new Test( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightFrontTop,    rightFrontBottom },  0.0, -1.0,  0.0 ), /* front  */
-			/* Test #4  */ new Test( new Vector3D[] { rightRearBottom,  rightRearTop,     leftRearTop,      leftRearBottom   },  0.0,  1.0,  0.0 ), /* rear   */
-			/* Test #5  */ new Test( new Vector3D[] { leftRearBottom,   leftFrontBottom,  rightFrontBottom, rightRearBottom  },  0.0,  0.0, -1.0 ), /* bottom */
-			/* Test #6  */ new Test( new Vector3D[] { leftFrontTop,     leftRearTop,      rightRearTop,     rightFrontTop    },  0.0,  0.0,  1.0 ), /* top    */
+		return Stream.of(
+		new NormalCase( new Vector3D[] { leftRearBottom,   leftRearTop,      leftFrontTop,     leftFrontBottom  }, -1.0,  0.0,  0.0 ), /* left   */
+		new NormalCase( new Vector3D[] { rightFrontBottom, rightFrontTop,    rightRearTop,     rightRearBottom  },  1.0,  0.0,  0.0 ), /* right  */
+		new NormalCase( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightFrontTop,    rightFrontBottom },  0.0, -1.0,  0.0 ), /* front  */
+		new NormalCase( new Vector3D[] { rightRearBottom,  rightRearTop,     leftRearTop,      leftRearBottom   },  0.0,  1.0,  0.0 ), /* rear   */
+		new NormalCase( new Vector3D[] { leftRearBottom,   leftFrontBottom,  rightFrontBottom, rightRearBottom  },  0.0,  0.0, -1.0 ), /* bottom */
+		new NormalCase( new Vector3D[] { leftFrontTop,     leftRearTop,      rightRearTop,     rightFrontTop    },  0.0,  0.0,  1.0 ), /* top    */
 
-			/* Test #7  */ new Test( new Vector3D[] { leftRearBottom,   leftRearTop,      rightFrontTop,    rightFrontBottom }, -hr2, -hr2,  0.0 ),
-			/* Test #8  */ new Test( new Vector3D[] { rightRearBottom,  rightRearTop,     leftFrontTop,     leftFrontBottom  }, -hr2,  hr2,  0.0 ),
-			/* Test #9  */ new Test( new Vector3D[] { rightFrontBottom, rightFrontTop,    leftRearTop,      leftRearBottom   },  hr2,  hr2,  0.0 ),
-			/* Test #10 */ new Test( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightRearTop,     rightRearBottom  },  hr2, -hr2,  0.0 ),
+		new NormalCase( new Vector3D[] { leftRearBottom,   leftRearTop,      rightFrontTop,    rightFrontBottom }, -hr2, -hr2,  0.0 ),
+		new NormalCase( new Vector3D[] { rightRearBottom,  rightRearTop,     leftFrontTop,     leftFrontBottom  }, -hr2,  hr2,  0.0 ),
+		new NormalCase( new Vector3D[] { rightFrontBottom, rightFrontTop,    leftRearTop,      leftRearBottom   },  hr2,  hr2,  0.0 ),
+		new NormalCase( new Vector3D[] { leftFrontBottom,  leftFrontTop,     rightRearTop,     rightRearBottom  },  hr2, -hr2,  0.0 ),
 
-			/* Test #11 */ new Test( new Vector3D[] { rightRearBottom,  leftRearTop,      leftFrontTop,     rightFrontBottom }, -hr2,  0.0, -hr2 ),
-			/* Test #12 */ new Test( new Vector3D[] { leftRearBottom,   rightRearTop,     rightFrontTop,    leftFrontBottom  }, -hr2,  0.0,  hr2 ),
-			/* Test #13 */ new Test( new Vector3D[] { rightFrontBottom, leftFrontTop,     leftRearTop,      rightRearBottom  },  hr2,  0.0,  hr2 ),
-			/* Test #14 */ new Test( new Vector3D[] { leftFrontBottom,  rightFrontTop,    rightRearTop,     leftRearBottom   },  hr2,  0.0, -hr2 ),
+		new NormalCase( new Vector3D[] { rightRearBottom,  leftRearTop,      leftFrontTop,     rightFrontBottom }, -hr2,  0.0, -hr2 ),
+		new NormalCase( new Vector3D[] { leftRearBottom,   rightRearTop,     rightFrontTop,    leftFrontBottom  }, -hr2,  0.0,  hr2 ),
+		new NormalCase( new Vector3D[] { rightFrontBottom, leftFrontTop,     leftRearTop,      rightRearBottom  },  hr2,  0.0,  hr2 ),
+		new NormalCase( new Vector3D[] { leftFrontBottom,  rightFrontTop,    rightRearTop,     leftRearBottom   },  hr2,  0.0, -hr2 ),
 
-			/* Test #15 */ new Test( new Vector3D[] { leftRearBottom,   leftFrontTop,     rightFrontTop,    rightRearBottom  },  0.0, -hr2, -hr2 ),
-			/* Test #16 */ new Test( new Vector3D[] { leftFrontBottom,  leftRearTop,      rightRearTop,     rightFrontBottom },  0.0, -hr2,  hr2 ),
-			/* Test #17 */ new Test( new Vector3D[] { leftFrontTop,     leftRearBottom,   rightRearBottom,  rightFrontTop    },  0.0,  hr2,  hr2 ),
-			/* Test #18 */ new Test( new Vector3D[] { leftRearTop,      leftFrontBottom,  rightFrontBottom, rightRearTop     },  0.0,  hr2, -hr2 ),
-		};
-
-		/*
-		 * Execute tests.
-		 */
-		for ( int i = 0; i < tests.length; i++ )
-		{
-			Test   test        = tests[ i ];
-			String description = "Test #" + ( i + 1 );
-			Face3D face        = test.face;
-
-			Vector3D expected = test.expected;
-			Vector3D actual   = face.getNormal();
-
-			Vector3DTester.assertEquals( description, expected, actual, 0.0001 );
-		}
+		new NormalCase( new Vector3D[] { leftRearBottom,   leftFrontTop,     rightFrontTop,    rightRearBottom  },  0.0, -hr2, -hr2 ),
+		new NormalCase( new Vector3D[] { leftFrontBottom,  leftRearTop,      rightRearTop,     rightFrontBottom },  0.0, -hr2,  hr2 ),
+		new NormalCase( new Vector3D[] { leftFrontTop,     leftRearBottom,   rightRearBottom,  rightFrontTop    },  0.0,  hr2,  hr2 ),
+		new NormalCase( new Vector3D[] { leftRearTop,      leftFrontBottom,  rightFrontBottom, rightRearTop     },  0.0,  hr2, -hr2 ) );
 	}
 
 	/**
 	 * Test {@link Face3D#getNormal()} method.
 	 */
-	@Test
-	void testGetNormal2()
+	@ParameterizedTest( name = "{1}" )
+	@CsvSource( {
+		"0, top, 0.0, 0.0, 1.0",
+		"1, bottom, 0.0, 0.0, -1.0",
+		"2, front, 0.0, -1.0, 0.0",
+		"3, back, 0.0, 1.0, 0.0",
+		"4, left, -1.0, 0.0, 0.0",
+		"5, right, 1.0, 0.0, 0.0" } )
+	void testGetNormal2( int faceIndex, String side, double expectedX, double expectedY, double expectedZ )
 	{
-		System.out.println( CLASS_NAME + ".testGetNormal2" );
-
 		var lfb = new Vector3D( -1.0, -1.0, -1.0 );
 		var rfb = new Vector3D(  1.0, -1.0, -1.0 );
 		var rbb = new Vector3D(  1.0,  1.0, -1.0 );
@@ -261,42 +195,22 @@ class TestFace3D
 		FaceGroup faceGroup = faceGroups.getFirst();
 		List<Face3D> faces = faceGroup.getFaces();
 
-		Face3D face0 = faces.getFirst();
-		Face3D face1 = faces.get( 1 );
-		Face3D face2 = faces.get( 2 );
-		Face3D face3 = faces.get( 3 );
-		Face3D face4 = faces.get( 4 );
-		Face3D face5 = faces.get( 5 );
+		Vector3D normal = faces.get( faceIndex ).getNormal();
 
-		Vector3D normal0 = face0.getNormal();
-		Vector3D normal1 = face1.getNormal();
-		Vector3D normal2 = face2.getNormal();
-		Vector3D normal3 = face3.getNormal();
-		Vector3D normal4 = face4.getNormal();
-		Vector3D normal5 = face5.getNormal();
+		assertEquals( expectedX, normal.x, 0.001, "Normal(" + side + ").x" );
+		assertEquals( expectedY, normal.y, 0.001, "Normal(" + side + ").y" );
+		assertEquals( expectedZ, normal.z, 0.001, "Normal(" + side + ").z" );
+	}
 
-		assertEquals( 0.0, normal0.x, 0.001, "Normal(top).x" );
-		assertEquals( 0.0, normal0.y, 0.001, "Normal(top).y" );
-		assertEquals( 1.0, normal0.z, 0.001, "Normal(top).z" );
+	private static Face3D createFace( Vector3D[] vertices )
+	{
+		var builder = new Object3DBuilder();
+		builder.addFace( vertices, null, false, false );
+		Object3D object = builder.getObject3D();
 
-		assertEquals( 0.0, normal1.x, 0.001, "Normal(bottom).x" );
-		assertEquals( 0.0, normal1.y, 0.001, "Normal(bottom).y" );
-		assertEquals( -1.0, normal1.z, 0.001, "Normal(bottom).z" );
-
-		assertEquals( 0.0, normal2.x, 0.001, "Normal(front).x" );
-		assertEquals( -1.0, normal2.y, 0.001, "Normal(front).y" );
-		assertEquals( 0.0, normal2.z, 0.001, "Normal(front).z" );
-
-		assertEquals( 0.0, normal3.x, 0.001, "Normal(back).x" );
-		assertEquals( 1.0, normal3.y, 0.001, "Normal(back).y" );
-		assertEquals( 0.0, normal3.z, 0.001, "Normal(back).z" );
-
-		assertEquals( -1.0, normal4.x, 0.001, "Normal(left).x" );
-		assertEquals( 0.0, normal4.y, 0.001, "Normal(left).y" );
-		assertEquals( 0.0, normal4.z, 0.001, "Normal(left).z" );
-
-		assertEquals( 1.0, normal5.x, 0.001, "Normal(right).x" );
-		assertEquals( 0.0, normal5.y, 0.001, "Normal(right).y" );
-		assertEquals( 0.0, normal5.z, 0.001, "Normal(right).z" );
+		List<FaceGroup> faceGroups = object.getFaceGroups();
+		FaceGroup faceGroup = faceGroups.getFirst();
+		List<Face3D> faces = faceGroup.getFaces();
+		return faces.getFirst();
 	}
 }

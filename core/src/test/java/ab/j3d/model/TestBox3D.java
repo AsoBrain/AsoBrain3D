@@ -19,6 +19,8 @@
 package ab.j3d.model;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 
@@ -30,29 +32,21 @@ import ab.j3d.geom.*;
 class TestBox3D
 {
 	/**
-	 * Name of this class.
-	 */
-	private static final String CLASS_NAME = TestBox3D.class.getName();
-
-	/**
 	 * Tests integrity of box geometry.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testIntegrity()
-	throws Exception
+	@ParameterizedTest( name = "size {0} x {1} x {2}, flipNormals={3}" )
+	@CsvSource( {
+		"1.0, 1.0, 1.0, false",
+		"0.0, 1.0, 1.0, false",
+		"1.0, 0.0, 1.0, false",
+		"1.0, 1.0, 0.0, false",
+		"1.0, 1.0, 1.0, true",
+		"0.0, 1.0, 1.0, true",
+		"1.0, 0.0, 1.0, true",
+		"1.0, 1.0, 0.0, true" } )
+	void testIntegrity( double sizeX, double sizeY, double sizeZ, boolean flipNormals )
 	{
-		System.out.println( CLASS_NAME + ".testIntegrity" );
-
 		UVMap boxMap = new BoxUVMap( Scene.M );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, false ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, true ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, true ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, true ) );
-		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, true ) );
+		SceneIntegrityChecker.ensureIntegrity( new Box3D( 0.0, 0.0, 0.0, sizeX, sizeY, sizeZ, BasicAppearances.CYAN, null, BasicAppearances.WHITE, null, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.ALU_PLATE, boxMap, BasicAppearances.MAGENTA, boxMap, BasicAppearances.ALU_PLATE, boxMap, flipNormals ) );
 	}
 }

@@ -20,6 +20,9 @@ package ab.j3d;
 
 import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.*;
 import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.junit.*;
 
@@ -31,10 +34,13 @@ import ab.j3d.junit.*;
 @SuppressWarnings( { "JavaDoc", "FieldNamingConvention" } )
 class TestMatrix3D
 {
-	/**
-	 * Name of this class.
-	 */
-	private static final String CLASS_NAME = TestMatrix3D.class.getName();
+	private record FromToCase( Vector3D from, Vector3D to, Matrix3D expected )
+	{
+	}
+
+	private record RotationCase( Vector3D pivot, Vector3D direction, double thetaRad, Matrix3D expected )
+	{
+	}
 
 	/**
 	 * Test {@link Matrix3D#equals} method.
@@ -49,96 +55,75 @@ class TestMatrix3D
 	 * in Matrix3D.equals() method. </li> </ul>
 	 */
 	@Test
-	void testEquals()
+	void testEquals_identity()
 	{
-		System.out.println( CLASS_NAME + ".testEquals()" );
-		Matrix3D matrix;
-
 		/*
 		 * INIT must be identity matrix
 		 */
 		assertEquals( Matrix3D.IDENTITY, new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ), "Matrix3D.equals() identity failed" );
+	}
 
-		/*
-		 * Test if each component is correctly tested by equals()
-		 */
-		matrix = new Matrix3D( 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xx'" );
+	/**
+	 * Tests that each component is correctly tested by equals().
+	 */
+	@ParameterizedTest
+	@MethodSource( "singleComponentDifferences" )
+	void testEquals_component( String component, Matrix3D matrix )
+	{
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test '" + component + '\'' );
+	}
 
-		matrix = new Matrix3D( 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xy'" );
+	private static Stream<Arguments> singleComponentDifferences()
+	{
+		return Stream.of(
+		Arguments.of( "xx", new Matrix3D( 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "xy", new Matrix3D( 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "xz", new Matrix3D( 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "xo", new Matrix3D( 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "yx", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "yy", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "yz", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "yo", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "zx", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0 ) ),
+		Arguments.of( "zy", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0 ) ),
+		Arguments.of( "zz", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0 ) ),
+		Arguments.of( "zo", new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0 ) ) );
+	}
 
-		matrix = new Matrix3D( 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xz'" );
+	/**
+	 * Test that {@link Matrix3D#getFromToTransform} rejects invalid arguments.
+	 */
+	@ParameterizedTest
+	@MethodSource( "invalidFromToArguments" )
+	void testGetFromToTransform_invalidArguments( @Nullable Vector3D from, @Nullable Vector3D to, Class<? extends Exception> expectedException )
+	{
+		assertThrowsExactly( expectedException, () -> Matrix3D.getFromToTransform( from, to, Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS ) );
+	}
 
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xo'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yx'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yy'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yz'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yo'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zx'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zy'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zz'" );
-
-		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0 );
-		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zo'" );
+	private static Stream<Arguments> invalidFromToArguments()
+	{
+		return Stream.of(
+		Arguments.of( null, null, NullPointerException.class ),
+		Arguments.of( null, Vector3D.ZERO, NullPointerException.class ),
+		Arguments.of( Vector3D.ZERO, null, NullPointerException.class ),
+		Arguments.of( Vector3D.ZERO, Vector3D.ZERO, IllegalArgumentException.class ) );
 	}
 
 	/**
 	 * Test the {@link Matrix3D#getFromToTransform} method.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testGetFromToTransform()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "fromToCases" )
+	void testGetFromToTransform( FromToCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetFromToTransform()" );
+		Matrix3D actual = Matrix3D.getFromToTransform( testCase.from(), testCase.to(), Vector3D.POSITIVE_Z_AXIS, Vector3D.POSITIVE_Y_AXIS );
+		Matrix3D expected = testCase.expected();
 
-		@SuppressWarnings( { "JavaDoc", "InstanceVariableNamingConvention" } )
-		class Test
-		{
-			final Vector3D from;
+		assertTrue( expected.almostEquals( actual ), "Expected:" + expected/*.toFriendlyString()*/ + "\nActual:" + actual/*.toFriendlyString()*/ );
+	}
 
-			final Vector3D to;
-
-			final Object out;
-
-			private Test( @Nullable Vector3D from, @Nullable Vector3D to, Object out )
-			{
-				this.from = from;
-				this.to = to;
-				this.out = out;
-			}
-		}
-
-		/*
-		 * Define 'extreme' tests.
-		 */
-
-		Test[] extremeTests =
-		{
-		/* Test #1  */ new Test( null, null, NullPointerException.class ),
-		/* Test #2  */ new Test( null, Vector3D.ZERO, NullPointerException.class ),
-		/* Test #3  */ new Test( Vector3D.ZERO, null, NullPointerException.class ),
-		/* Test #4  */ new Test( Vector3D.ZERO, Vector3D.ZERO, IllegalArgumentException.class ),
-		};
-
+	private static Stream<FromToCase> fromToCases()
+	{
 		/*
 		 * Define tests for orthogonal views.
 		 */
@@ -172,34 +157,6 @@ class TestMatrix3D
 		0.0, 1.0, 0.0, 0.0,
 		0.0, 0.0, 1.0, 0.0 );
 
-		Test[] orthogonalTests =
-		{
-		/* Test #5  */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, leftView ),
-		/* Test #6  */ new Test( Vector3D.ZERO, Vector3D.NEGATIVE_X_AXIS, rightView ),
-		/* Test #7  */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, frontView ),
-		/* Test #8  */ new Test( Vector3D.ZERO, Vector3D.NEGATIVE_Y_AXIS, rearView ),
-		/* Test #9  */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, bottomView ),
-		/* Test #10 */ new Test( Vector3D.ZERO, Vector3D.NEGATIVE_Z_AXIS, topView ),
-
-		/* Test #11 */ new Test( Vector3D.NEGATIVE_X_AXIS, Vector3D.ZERO, leftView.plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #12 */ new Test( Vector3D.POSITIVE_X_AXIS, Vector3D.ZERO, rightView.plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #13 */ new Test( Vector3D.NEGATIVE_Y_AXIS, Vector3D.ZERO, frontView.plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #14 */ new Test( Vector3D.POSITIVE_Y_AXIS, Vector3D.ZERO, rearView.plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #15 */ new Test( Vector3D.NEGATIVE_Z_AXIS, Vector3D.ZERO, bottomView.plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #16 */ new Test( Vector3D.POSITIVE_Z_AXIS, Vector3D.ZERO, topView.plus( 0.0, 0.0, -1.0 ) ),
-		};
-
-		/*
-		 * Define tests for diagonal views.
-		 */
-		// final Vector3D X1Y0Z0 = new Vector3D(  1.0, -1.0, -1.0 );
-		// final Vector3D X0Y1Z0 = new Vector3D( -1.0,  1.0, -1.0 );
-		// final Vector3D X1Y1Z0 = new Vector3D(  1.0,  1.0, -1.0 );
-		// final Vector3D X0Y0Z1 = new Vector3D( -1.0, -1.0,  1.0 );
-		// final Vector3D X1Y0Z1 = new Vector3D(  1.0, -1.0,  1.0 );
-		// final Vector3D X0Y1Z1 = new Vector3D( -1.0,  1.0,  1.0 );
-		// final Vector3D X1Y1Z1 = new Vector3D(  1.0,  1.0,  1.0 );
-
 		double deg45 = Math.PI / 4.0;
 		double deg90 = Math.PI / 2.0;
 		double deg135 = deg90 + deg45;
@@ -208,378 +165,274 @@ class TestMatrix3D
 
 		double deg125_2 = deg90 + Math.atan( 1.0 / sqrt2 );
 
-		Test[] diagonalTests =
-		{
-		/* Test #17 */ new Test( new Vector3D( 0.0, -1.0, -1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateX( -deg135 ).plus( 0.0, 0.0, -sqrt2 ) ),
-		/* Test #18 */ new Test( new Vector3D( -1.0, 0.0, 1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateY( deg45 ).rotateZ( deg90 ).plus( 0.0, 0.0, -sqrt2 ) ),
-		/* Test #19 */ new Test( new Vector3D( 1.0, 0.0, 1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateY( -deg45 ).rotateZ( -deg90 ).plus( 0.0, 0.0, -sqrt2 ) ),
-		/* Test #20 */ new Test( Vector3D.POSITIVE_X_AXIS, Vector3D.ZERO, Matrix3D.IDENTITY.rotateZ( -deg90 ).rotateX( -deg90 ).plus( 0.0, 0.0, -1.0 ) ),
-		/* Test #21 */ new Test( new Vector3D( -1.0, -1.0, -1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateZ( deg45 ).rotateX( -deg125_2 ).plus( 0.0, 0.0, -sqrt3 ) ),
-		};
+		return Stream.of(
+		/* Orthogonal views. */
+		new FromToCase( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, leftView ),
+		new FromToCase( Vector3D.ZERO, Vector3D.NEGATIVE_X_AXIS, rightView ),
+		new FromToCase( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, frontView ),
+		new FromToCase( Vector3D.ZERO, Vector3D.NEGATIVE_Y_AXIS, rearView ),
+		new FromToCase( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, bottomView ),
+		new FromToCase( Vector3D.ZERO, Vector3D.NEGATIVE_Z_AXIS, topView ),
 
-		/*
-		 * Execute tests.
-		 */
-		Test[][] allTests = { extremeTests, orthogonalTests, diagonalTests };
-		int testNr = 1;
-		for ( Test[] tests : allTests )
-		{
-			for ( Test test : tests )
-			{
-				String description = "Test #" + testNr++;
+		new FromToCase( Vector3D.NEGATIVE_X_AXIS, Vector3D.ZERO, leftView.plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( Vector3D.POSITIVE_X_AXIS, Vector3D.ZERO, rightView.plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( Vector3D.NEGATIVE_Y_AXIS, Vector3D.ZERO, frontView.plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( Vector3D.POSITIVE_Y_AXIS, Vector3D.ZERO, rearView.plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( Vector3D.NEGATIVE_Z_AXIS, Vector3D.ZERO, bottomView.plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( Vector3D.POSITIVE_Z_AXIS, Vector3D.ZERO, topView.plus( 0.0, 0.0, -1.0 ) ),
 
-				Class<?> expectedException = ( test.out instanceof Class<?> c ) ? c : null;
-				try
-				{
-					Vector3D upPrimary = Vector3D.POSITIVE_Z_AXIS;
-					Vector3D upSecondary = Vector3D.POSITIVE_Y_AXIS;
-					Matrix3D actual = Matrix3D.getFromToTransform( test.from, test.to, upPrimary, upSecondary );
-
-					if ( expectedException != null )
-					{
-						fail( description + " should have thrown exception" );
-					}
-
-					Matrix3D expected = (Matrix3D)test.out;
-
-					assertTrue( expected.almostEquals( actual ), description + "\nExpected:" + expected/*.toFriendlyString()*/ + "\nActual:" + actual/*.toFriendlyString()*/ );
-				}
-				catch ( Exception e )
-				{
-					if ( expectedException == null )
-					{
-						System.err.println( description + " threw unexpected exception: " + e );
-						throw e;
-					}
-
-					if ( !expectedException.equals( e.getClass() ) )
-					{
-						e.printStackTrace();
-					}
-
-					assertEquals( expectedException, e.getClass(), description + " threw wrong exception" );
-				}
-			}
-		}
+		/* Diagonal views. */
+		new FromToCase( new Vector3D( 0.0, -1.0, -1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateX( -deg135 ).plus( 0.0, 0.0, -sqrt2 ) ),
+		new FromToCase( new Vector3D( -1.0, 0.0, 1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateY( deg45 ).rotateZ( deg90 ).plus( 0.0, 0.0, -sqrt2 ) ),
+		new FromToCase( new Vector3D( 1.0, 0.0, 1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateY( -deg45 ).rotateZ( -deg90 ).plus( 0.0, 0.0, -sqrt2 ) ),
+		new FromToCase( Vector3D.POSITIVE_X_AXIS, Vector3D.ZERO, Matrix3D.IDENTITY.rotateZ( -deg90 ).rotateX( -deg90 ).plus( 0.0, 0.0, -1.0 ) ),
+		new FromToCase( new Vector3D( -1.0, -1.0, -1.0 ), Vector3D.ZERO, Matrix3D.IDENTITY.rotateZ( deg45 ).rotateX( -deg125_2 ).plus( 0.0, 0.0, -sqrt3 ) ) );
 	}
 
 	/**
 	 * Test the {@link Matrix3D#getRotationTransform} method.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testGetRotationTransform()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "rotationCases" )
+	void testGetRotationTransform( RotationCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetRotationTransform()" );
+		Matrix3D actual = Matrix3D.getRotationTransform( testCase.pivot(), testCase.direction(), testCase.thetaRad() );
+		Matrix3D expected = testCase.expected();
 
-		class Test
-		{
-			final Vector3D pivot;
-
-			final Vector3D direction;
-
-			final double thetaRad;
-
-			final Object result;
-
-			private Test( Vector3D pivot, Vector3D direction, double thetaRad, Matrix3D result )
-			{
-				this.pivot = pivot;
-				this.direction = direction;
-				this.thetaRad = thetaRad;
-				this.result = result;
-			}
-		}
-
-		/*
-		 * Define tests to execute.
-		 */
-
-		Test[] tests =
-		{
-		/* Test #1 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, 0.0, Matrix3D.IDENTITY ),
-		/* Test #2 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, 1.0, Matrix3D.IDENTITY.rotateX( 1.0 ) ),
-		/* Test #3 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, 0.0, Matrix3D.IDENTITY ),
-		/* Test #4 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, 1.0, Matrix3D.IDENTITY.rotateY( 1.0 ) ),
-		/* Test #5 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, 0.0, Matrix3D.IDENTITY ),
-		/* Test #6 */ new Test( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, 1.0, Matrix3D.IDENTITY.rotateZ( 1.0 ) ),
-		};
-
-		/*
-		 * Execute tests.
-		 */
-		for ( int i = 0; i < tests.length; i++ )
-		{
-			Test test = tests[ i ];
-			String description = "Test #" + ( i + 1 );
-
-			Class<?> expectedException = ( test.result instanceof Class<?> c ) ? c : null;
-
-			try
-			{
-				Matrix3D actual = Matrix3D.getRotationTransform( test.pivot, test.direction, test.thetaRad );
-
-				if ( expectedException != null )
-				{
-					fail( description + " should have thrown exception" );
-				}
-
-				Matrix3D expected = (Matrix3D)test.result;
-
-				assertEquals( expected, actual, description + "\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() + '\n' );
-			}
-			catch ( Exception e )
-			{
-				if ( expectedException == null )
-				{
-					System.err.println( description + " threw unexpected exception: " + e );
-					throw e;
-				}
-
-				if ( !expectedException.equals( e.getClass() ) )
-				{
-					e.printStackTrace();
-				}
-
-				assertEquals( expectedException, e.getClass(), description + " threw wrong exception" );
-			}
-		}
+		assertEquals( expected, actual, "Expected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() + '\n' );
 	}
 
-	@Test
-	void testRotateX()
+	private static Stream<RotationCase> rotationCases()
 	{
-		System.out.println( CLASS_NAME + ".testRotateX()" );
+		return Stream.of(
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, 0.0, Matrix3D.IDENTITY ),
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_X_AXIS, 1.0, Matrix3D.IDENTITY.rotateX( 1.0 ) ),
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, 0.0, Matrix3D.IDENTITY ),
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, 1.0, Matrix3D.IDENTITY.rotateY( 1.0 ) ),
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, 0.0, Matrix3D.IDENTITY ),
+		new RotationCase( Vector3D.ZERO, Vector3D.POSITIVE_Z_AXIS, 1.0, Matrix3D.IDENTITY.rotateZ( 1.0 ) ) );
+	}
 
+	@ParameterizedTest
+	@MethodSource( "rotationAngles" )
+	void testRotateX( double angle )
+	{
 		/*
 		 * Test matrix contents for simple rotations.
 		 */
-		for ( double angle = 0.0; angle < 360.0; angle += 15.0 )
+		double rad = Math.toRadians( angle );
+		double cos = Math.cos( rad );
+		double sin = Math.sin( rad );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateX( rad );
+
+		String where = "Rotate X over " + angle + " degrees";
+
+		assertEquals( 1.0, matrix.xx, 0.0, where + " - xx" );
+		assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
+		assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
+		assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+		assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
+		assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
+		assertEquals( -sin, matrix.yz, 0.0, where + " - yz" );
+		assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+		assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
+		assertEquals( sin, matrix.zy, 0.0, where + " - zy" );
+		assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
+		assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
+	}
+
+	private static DoubleStream rotationAngles()
+	{
+		return DoubleStream.iterate( 0.0, angle -> angle < 360.0, angle -> angle + 15.0 );
+	}
+
+	@ParameterizedTest
+	@CsvSource( {
+		"90.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0",
+		"90.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0",
+		"90.0, 0.0, 0.0, 1.0, 0.0, -1.0, 0.0" } )
+	void testRotateX_vector( double deg, double x, double y, double z, double expectedX, double expectedY, double expectedZ )
+	{
+		var vector = new Vector3D( x, y, z );
+		var expected = new Vector3D( expectedX, expectedY, expectedZ );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateX( Math.toRadians( deg ) );
+		Vector3D actual = matrix.transform( vector );
+
+		if ( !expected.almostEquals( actual ) )
 		{
-			double rad = Math.toRadians( angle );
-			double cos = Math.cos( rad );
-			double sin = Math.sin( rad );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateX( rad );
-
-			String where = "Rotate X over " + angle + " degrees";
-
-			assertEquals( 1.0, matrix.xx, 0.0, where + " - xx" );
-			assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
-			assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
-			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
-			assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
-			assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
-			assertEquals( -sin, matrix.yz, 0.0, where + " - yz" );
-			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
-			assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
-			assertEquals( sin, matrix.zy, 0.0, where + " - zy" );
-			assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
-			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
-		}
-
-		/*
-		 * Test vector rotation.
-		 */
-		double[][][] vectorTests =
-		{
-		{ { 90.0 }, { 1.0, 0.0, 0.0 }, { 1.0, 0.0, 0.0 } },
-		{ { 90.0 }, { 0.0, 1.0, 0.0 }, { 0.0, 0.0, 1.0 } },
-		{ { 90.0 }, { 0.0, 0.0, 1.0 }, { 0.0, -1.0, 0.0 } },
-		};
-
-		for ( double[][] test : vectorTests )
-		{
-			double deg = test[ 0 ][ 0 ];
-			var vector = new Vector3D( test[ 1 ][ 0 ], test[ 1 ][ 1 ], test[ 1 ][ 2 ] );
-			var expected = new Vector3D( test[ 2 ][ 0 ], test[ 2 ][ 1 ], test[ 2 ][ 2 ] );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateX( Math.toRadians( deg ) );
-			Vector3D actual = matrix.transform( vector );
-
-			if ( !expected.almostEquals( actual ) )
-			{
-				fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over X-axis failed -"
-				      + " expected:" + expected.toFriendlyString()
-				      + " but was:" + actual.toFriendlyString() );
-			}
+			fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over X-axis failed -"
+			      + " expected:" + expected.toFriendlyString()
+			      + " but was:" + actual.toFriendlyString() );
 		}
 	}
 
-	@Test
-	void testRotateY()
+	@ParameterizedTest
+	@MethodSource( "rotationAngles" )
+	void testRotateY( double angle )
 	{
-		System.out.println( CLASS_NAME + ".testRotateY()" );
-
 		/*
 		 * Test matrix contents for simple rotations.
 		 */
-		for ( double angle = 0.0; angle < 360.0; angle += 15.0 )
+		double rad = Math.toRadians( angle );
+		double cos = Math.cos( rad );
+		double sin = Math.sin( rad );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateY( rad );
+
+		String where = "Rotate Y over " + angle + " degrees";
+
+		assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
+		assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
+		assertEquals( sin, matrix.xz, 0.0, where + " - xz" );
+		assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+		assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
+		assertEquals( 1.0, matrix.yy, 0.0, where + " - yy" );
+		assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
+		assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+		assertEquals( -sin, matrix.zx, 0.0, where + " - zx" );
+		assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
+		assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
+		assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
+	}
+
+	@ParameterizedTest
+	@CsvSource( {
+		"90.0, 1.0, 0.0, 0.0, 0.0, 0.0, -1.0",
+		"90.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0",
+		"90.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0" } )
+	void testRotateY_vector( double deg, double x, double y, double z, double expectedX, double expectedY, double expectedZ )
+	{
+		var vector = new Vector3D( x, y, z );
+		var expected = new Vector3D( expectedX, expectedY, expectedZ );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateY( Math.toRadians( deg ) );
+		Vector3D actual = matrix.transform( vector );
+
+		if ( !expected.almostEquals( actual ) )
 		{
-			double rad = Math.toRadians( angle );
-			double cos = Math.cos( rad );
-			double sin = Math.sin( rad );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateY( rad );
-
-			String where = "Rotate Y over " + angle + " degrees";
-
-			assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
-			assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
-			assertEquals( sin, matrix.xz, 0.0, where + " - xz" );
-			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
-			assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
-			assertEquals( 1.0, matrix.yy, 0.0, where + " - yy" );
-			assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
-			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
-			assertEquals( -sin, matrix.zx, 0.0, where + " - zx" );
-			assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
-			assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
-			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
-		}
-
-		/*
-		 * Test vector rotation.
-		 */
-		double[][][] vectorTests =
-		{
-		{ { 90.0 }, { 1.0, 0.0, 0.0 }, { 0.0, 0.0, -1.0 } },
-		{ { 90.0 }, { 0.0, 1.0, 0.0 }, { 0.0, 1.0, 0.0 } },
-		{ { 90.0 }, { 0.0, 0.0, 1.0 }, { 1.0, 0.0, 0.0 } },
-		};
-
-		for ( double[][] test : vectorTests )
-		{
-			double deg = test[ 0 ][ 0 ];
-			var vector = new Vector3D( test[ 1 ][ 0 ], test[ 1 ][ 1 ], test[ 1 ][ 2 ] );
-			var expected = new Vector3D( test[ 2 ][ 0 ], test[ 2 ][ 1 ], test[ 2 ][ 2 ] );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateY( Math.toRadians( deg ) );
-			Vector3D actual = matrix.transform( vector );
-
-			if ( !expected.almostEquals( actual ) )
-			{
-				fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over Y-axis failed -"
-				      + " expected:" + expected.toFriendlyString()
-				      + " but was:" + actual.toFriendlyString() );
-			}
+			fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over Y-axis failed -"
+			      + " expected:" + expected.toFriendlyString()
+			      + " but was:" + actual.toFriendlyString() );
 		}
 	}
 
-	@Test
-	void testRotateZ()
+	@ParameterizedTest
+	@MethodSource( "rotationAngles" )
+	void testRotateZ( double angle )
 	{
-		System.out.println( CLASS_NAME + ".testRotateZ()" );
-
 		/*
 		 * Test matrix contents for simple rotations.
 		 */
-		for ( double angle = 0.0; angle < 360.0; angle += 15.0 )
+		double rad = Math.toRadians( angle );
+		double cos = Math.cos( rad );
+		double sin = Math.sin( rad );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateZ( rad );
+
+		String where = "Rotate Z over " + angle + " degrees";
+
+		assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
+		assertEquals( -sin, matrix.xy, 0.0, where + " - xy" );
+		assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
+		assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+		assertEquals( sin, matrix.yx, 0.0, where + " - yx" );
+		assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
+		assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
+		assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+		assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
+		assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
+		assertEquals( 1.0, matrix.zz, 0.0, where + " - zz" );
+		assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
+	}
+
+	@ParameterizedTest
+	@CsvSource( {
+		"90.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0",
+		"90.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0",
+		"90.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0" } )
+	void testRotateZ_vector( double deg, double x, double y, double z, double expectedX, double expectedY, double expectedZ )
+	{
+		var vector = new Vector3D( x, y, z );
+		var expected = new Vector3D( expectedX, expectedY, expectedZ );
+
+		Matrix3D matrix = Matrix3D.IDENTITY.rotateZ( Math.toRadians( deg ) );
+		Vector3D actual = matrix.transform( vector );
+
+		if ( !expected.almostEquals( actual ) )
 		{
-			double rad = Math.toRadians( angle );
-			double cos = Math.cos( rad );
-			double sin = Math.sin( rad );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateZ( rad );
-
-			String where = "Rotate Z over " + angle + " degrees";
-
-			assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
-			assertEquals( -sin, matrix.xy, 0.0, where + " - xy" );
-			assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
-			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
-			assertEquals( sin, matrix.yx, 0.0, where + " - yx" );
-			assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
-			assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
-			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
-			assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
-			assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
-			assertEquals( 1.0, matrix.zz, 0.0, where + " - zz" );
-			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
-		}
-
-		/*
-		 * Test vector rotation.
-		 */
-		double[][][] vectorTests =
-		{
-		{ { 90.0 }, { 1.0, 0.0, 0.0 }, { 0.0, 1.0, 0.0 } },
-		{ { 90.0 }, { 0.0, 1.0, 0.0 }, { -1.0, 0.0, 0.0 } },
-		{ { 90.0 }, { 0.0, 0.0, 1.0 }, { 0.0, 0.0, 1.0 } },
-		};
-
-		for ( double[][] test : vectorTests )
-		{
-			double deg = test[ 0 ][ 0 ];
-			var vector = new Vector3D( test[ 1 ][ 0 ], test[ 1 ][ 1 ], test[ 1 ][ 2 ] );
-			var expected = new Vector3D( test[ 2 ][ 0 ], test[ 2 ][ 1 ], test[ 2 ][ 2 ] );
-
-			Matrix3D matrix = Matrix3D.IDENTITY.rotateZ( Math.toRadians( deg ) );
-			Vector3D actual = matrix.transform( vector );
-
-			if ( !expected.almostEquals( actual ) )
-			{
-				fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over Z-axis failed -"
-				      + " expected:" + expected.toFriendlyString()
-				      + " but was:" + actual.toFriendlyString() );
-			}
+			fail( "Rotate vector " + vector.toFriendlyString() + ' ' + deg + " degrees over Z-axis failed -"
+			      + " expected:" + expected.toFriendlyString()
+			      + " but was:" + actual.toFriendlyString() );
 		}
 	}
 
-	@Test
-	void testGetTransform()
+	@ParameterizedTest
+	@MethodSource( "transformAngles" )
+	void testGetTransform_singleAngle( int angle )
 	{
-		System.out.println( CLASS_NAME + ".testGetTransform()" );
-
 		/*
 		 * Test matrix contents for simple rotations.
 		 */
-		System.out.println( " - Test individual rotation angles" );
-		for ( int angle = -720; angle < 720.0; angle += 15 )
+		double rad = Math.toRadians( angle );
+		double cos = Math.cos( rad );
+		double sin = Math.sin( rad );
+
 		{
-			double rad = Math.toRadians( angle );
-			double cos = Math.cos( rad );
-			double sin = Math.sin( rad );
-
-			{
-				var expected = new Matrix3D( 1, 0, 0, 0,
-				                                        0, cos, sin, 0,
-				                                        0, -sin, cos, 0 );
-				Matrix3D actual = Matrix3D.getTransform( angle, 0, 0, 0, 0, 0 );
-				Matrix3DTester.assertEquals( "getTransform( " + angle + ", 0, 0, 0, 0, 0 )", expected, actual, 0.001 );
-			}
-
-			{
-				var expected = new Matrix3D( cos, 0, sin, 0,
-				                                        0, 1, 0, 0,
-				                                        -sin, 0, cos, 0 );
-				Matrix3D actual = Matrix3D.getTransform( 0, angle, 0, 0, 0, 0 );
-				Matrix3DTester.assertEquals( "getTransform( 0, " + angle + ", 0, 0, 0, 0 )", expected, actual, 0.001 );
-			}
-
-			{
-				var expected = new Matrix3D( cos, -sin, 0, 0,
-				                                        sin, cos, 0, 0,
-				                                        0, 0, 1, 0 );
-				Matrix3D actual = Matrix3D.getTransform( 0, 0, angle, 0, 0, 0 );
-				Matrix3DTester.assertEquals( "getTransform( 0, 0, " + angle + ", 0, 0, 0 )", expected, actual, 0.001 );
-			}
+			var expected = new Matrix3D( 1, 0, 0, 0,
+			                                        0, cos, sin, 0,
+			                                        0, -sin, cos, 0 );
+			Matrix3D actual = Matrix3D.getTransform( angle, 0, 0, 0, 0, 0 );
+			Matrix3DTester.assertEquals( "getTransform( " + angle + ", 0, 0, 0, 0, 0 )", expected, actual, 0.001 );
 		}
 
-		System.out.println( " - Test (optimized) standard orientations" );
-		Matrix3DTester.assertEquals( "getTransform( 0, 0, 0, 1, 2, 3 )", new Matrix3D( 1, 0, 0, 1, 0, 1, 0, 2, 0, 0, 1, 3 ), Matrix3D.getTransform( 0, 0, 0, 1, 2, 3 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 90, 0, 0, 4, 5, 6 )", new Matrix3D( 1, 0, 0, 4, 0, 0, 1, 5, 0, -1, 0, 6 ), Matrix3D.getTransform( 90, 0, 0, 4, 5, 6 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 180, 0, 0, 7, 8, 9 )", new Matrix3D( 1, 0, 0, 7, 0, -1, 0, 8, 0, 0, -1, 9 ), Matrix3D.getTransform( 180, 0, 0, 7, 8, 9 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 270, 0, 0, 10, 11, 12 )", new Matrix3D( 1, 0, 0, 10, 0, 0, -1, 11, 0, 1, 0, 12 ), Matrix3D.getTransform( 270, 0, 0, 10, 11, 12 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 90, 0, 13, 14, 15 )", new Matrix3D( 0, 0, 1, 13, 0, 1, 0, 14, -1, 0, 0, 15 ), Matrix3D.getTransform( 0, 90, 0, 13, 14, 15 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 180, 0, 16, 17, 18)", new Matrix3D( -1, 0, 0, 16, 0, 1, 0, 17, 0, 0, -1, 18 ), Matrix3D.getTransform( 0, 180, 0, 16, 17, 18 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 270, 0, 19, 20, 21 )", new Matrix3D( 0, 0, -1, 19, 0, 1, 0, 20, 1, 0, 0, 21 ), Matrix3D.getTransform( 0, 270, 0, 19, 20, 21 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 0, 90, 22, 23, 24 )", new Matrix3D( 0, -1, 0, 22, 1, 0, 0, 23, 0, 0, 1, 24 ), Matrix3D.getTransform( 0, 0, 90, 22, 23, 24 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 0, 180, 25, 26, 27 )", new Matrix3D( -1, 0, 0, 25, 0, -1, 0, 26, 0, 0, 1, 27 ), Matrix3D.getTransform( 0, 0, 180, 25, 26, 27 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 0, 270, 28, 29, 30 )", new Matrix3D( 0, 1, 0, 28, -1, 0, 0, 29, 0, 0, 1, 30 ), Matrix3D.getTransform( 0, 0, 270, 28, 29, 30 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 90, 90, 0, 31, 32, 33 )", new Matrix3D( 1, 0, 0, 31, 0, 0, 1, 32, 0, -1, 0, 33 ), Matrix3D.getTransform( 90, 0, 0, 31, 32, 33 ), 0.0 );
-		Matrix3DTester.assertEquals( "getTransform( 0, 90, 270, 34, 35, 36 )", new Matrix3D( 1, 0, 0, 34, 0, 0, 1, 35, 0, -1, 0, 36 ), Matrix3D.getTransform( 90, 0, 0, 34, 35, 36 ), 0.0 );
+		{
+			var expected = new Matrix3D( cos, 0, sin, 0,
+			                                        0, 1, 0, 0,
+			                                        -sin, 0, cos, 0 );
+			Matrix3D actual = Matrix3D.getTransform( 0, angle, 0, 0, 0, 0 );
+			Matrix3DTester.assertEquals( "getTransform( 0, " + angle + ", 0, 0, 0, 0 )", expected, actual, 0.001 );
+		}
+
+		{
+			var expected = new Matrix3D( cos, -sin, 0, 0,
+			                                        sin, cos, 0, 0,
+			                                        0, 0, 1, 0 );
+			Matrix3D actual = Matrix3D.getTransform( 0, 0, angle, 0, 0, 0 );
+			Matrix3DTester.assertEquals( "getTransform( 0, 0, " + angle + ", 0, 0, 0 )", expected, actual, 0.001 );
+		}
+	}
+
+	private static IntStream transformAngles()
+	{
+		return IntStream.iterate( -720, angle -> angle < 720, angle -> angle + 15 );
+	}
+
+	/**
+	 * Tests (optimized) standard orientations.
+	 */
+	@ParameterizedTest( name = "{0}" )
+	@MethodSource( "standardOrientations" )
+	void testGetTransform_standardOrientation( String message, Matrix3D expected, double rx, double ry, double rz, double tx, double ty, double tz )
+	{
+		Matrix3DTester.assertEquals( message, expected, Matrix3D.getTransform( rx, ry, rz, tx, ty, tz ), 0.0 );
+	}
+
+	private static Stream<Arguments> standardOrientations()
+	{
+		return Stream.of(
+		Arguments.of( "getTransform( 0, 0, 0, 1, 2, 3 )", new Matrix3D( 1, 0, 0, 1, 0, 1, 0, 2, 0, 0, 1, 3 ), 0, 0, 0, 1, 2, 3 ),
+		Arguments.of( "getTransform( 90, 0, 0, 4, 5, 6 )", new Matrix3D( 1, 0, 0, 4, 0, 0, 1, 5, 0, -1, 0, 6 ), 90, 0, 0, 4, 5, 6 ),
+		Arguments.of( "getTransform( 180, 0, 0, 7, 8, 9 )", new Matrix3D( 1, 0, 0, 7, 0, -1, 0, 8, 0, 0, -1, 9 ), 180, 0, 0, 7, 8, 9 ),
+		Arguments.of( "getTransform( 270, 0, 0, 10, 11, 12 )", new Matrix3D( 1, 0, 0, 10, 0, 0, -1, 11, 0, 1, 0, 12 ), 270, 0, 0, 10, 11, 12 ),
+		Arguments.of( "getTransform( 0, 90, 0, 13, 14, 15 )", new Matrix3D( 0, 0, 1, 13, 0, 1, 0, 14, -1, 0, 0, 15 ), 0, 90, 0, 13, 14, 15 ),
+		Arguments.of( "getTransform( 0, 180, 0, 16, 17, 18)", new Matrix3D( -1, 0, 0, 16, 0, 1, 0, 17, 0, 0, -1, 18 ), 0, 180, 0, 16, 17, 18 ),
+		Arguments.of( "getTransform( 0, 270, 0, 19, 20, 21 )", new Matrix3D( 0, 0, -1, 19, 0, 1, 0, 20, 1, 0, 0, 21 ), 0, 270, 0, 19, 20, 21 ),
+		Arguments.of( "getTransform( 0, 0, 90, 22, 23, 24 )", new Matrix3D( 0, -1, 0, 22, 1, 0, 0, 23, 0, 0, 1, 24 ), 0, 0, 90, 22, 23, 24 ),
+		Arguments.of( "getTransform( 0, 0, 180, 25, 26, 27 )", new Matrix3D( -1, 0, 0, 25, 0, -1, 0, 26, 0, 0, 1, 27 ), 0, 0, 180, 25, 26, 27 ),
+		Arguments.of( "getTransform( 0, 0, 270, 28, 29, 30 )", new Matrix3D( 0, 1, 0, 28, -1, 0, 0, 29, 0, 0, 1, 30 ), 0, 0, 270, 28, 29, 30 ),
+		Arguments.of( "getTransform( 90, 90, 0, 31, 32, 33 )", new Matrix3D( 1, 0, 0, 31, 0, 0, 1, 32, 0, -1, 0, 33 ), 90, 0, 0, 31, 32, 33 ),
+		Arguments.of( "getTransform( 0, 90, 270, 34, 35, 36 )", new Matrix3D( 1, 0, 0, 34, 0, 0, 1, 35, 0, -1, 0, 36 ), 90, 0, 0, 34, 35, 36 ) );
 	}
 }

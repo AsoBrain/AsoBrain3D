@@ -19,8 +19,11 @@
 package ab.j3d.model;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
+import java.util.stream.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
@@ -120,41 +123,45 @@ class TestCylinder3D
 		}
 	}
 
-	@Test
-	void testCollidesWith()
+	@ParameterizedTest( name = "{0}: {1}" )
+	@MethodSource( "collisions" )
+	void testCollidesWith( String message, Matrix3D fromSecondToFirst, boolean expected )
 	{
-		String where = CLASS_NAME + ".testCollidesWith()";
-		System.out.println( where );
-
 		Appearance appearance = BasicAppearances.WHITE;
 		var cylinder1 = new Cylinder3D( 10, 50, 16, appearance, null, false, appearance, null, appearance, null, false );
 		var cylinder2 = new Cylinder3D( 5, 20, 16, appearance, null, false, appearance, null, appearance, null, false );
 
+		checkCollision( message, cylinder1, cylinder2, fromSecondToFirst, expected );
+	}
+
+	private static Stream<Arguments> collisions()
+	{
+		return Stream.of(
 		// Along X-axis
-		checkCollision( "Outside", cylinder1, cylinder2, Matrix3D.getTranslation( -80, 0, 2.5 ), false );
-		checkCollision( "Touch outside", cylinder1, cylinder2, Matrix3D.getTranslation( -70, 0, 2.5 ), false );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( -60, 0, 2.5 ), true );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( -40, 0, 2.5 ), true );
-		checkCollision( "Touch inside", cylinder1, cylinder2, Matrix3D.getTranslation( -30, 0, 2.5 ), true );
-		checkCollision( "Inside", cylinder1, cylinder2, Matrix3D.getTranslation( -20, 0, 2.5 ), true );
-		checkCollision( "Inside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 2.5 ), true );
-		checkCollision( "Inside", cylinder1, cylinder2, Matrix3D.getTranslation( 20, 0, 2.5 ), true );
-		checkCollision( "Touch inside", cylinder1, cylinder2, Matrix3D.getTranslation( 30, 0, 2.5 ), true );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( 40, 0, 2.5 ), true );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( 60, 0, 2.5 ), true );
-		checkCollision( "Touch outside", cylinder1, cylinder2, Matrix3D.getTranslation( 70, 0, 2.5 ), false );
-		checkCollision( "Outside", cylinder1, cylinder2, Matrix3D.getTranslation( 80, 0, 2.5 ), false );
+		Arguments.of( "Outside", Matrix3D.getTranslation( -80, 0, 2.5 ), false ),
+		Arguments.of( "Touch outside", Matrix3D.getTranslation( -70, 0, 2.5 ), false ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( -60, 0, 2.5 ), true ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( -40, 0, 2.5 ), true ),
+		Arguments.of( "Touch inside", Matrix3D.getTranslation( -30, 0, 2.5 ), true ),
+		Arguments.of( "Inside", Matrix3D.getTranslation( -20, 0, 2.5 ), true ),
+		Arguments.of( "Inside", Matrix3D.getTranslation( 0, 0, 2.5 ), true ),
+		Arguments.of( "Inside", Matrix3D.getTranslation( 20, 0, 2.5 ), true ),
+		Arguments.of( "Touch inside", Matrix3D.getTranslation( 30, 0, 2.5 ), true ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( 40, 0, 2.5 ), true ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( 60, 0, 2.5 ), true ),
+		Arguments.of( "Touch outside", Matrix3D.getTranslation( 70, 0, 2.5 ), false ),
+		Arguments.of( "Outside", Matrix3D.getTranslation( 80, 0, 2.5 ), false ),
 
 		// Along Z-axis
-		checkCollision( "Outside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, -7.5 ), false );
-		checkCollision( "Touch outside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, -5.0 ), false );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, -2.5 ), true );
-		checkCollision( "Touch inside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 0 ), true );
-		checkCollision( "Inside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 2.5 ), true );
-		checkCollision( "Touch inside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 5.0 ), true );
-		checkCollision( "Intersect", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 7.5 ), true );
-		checkCollision( "Touch outside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 10.0 ), false );
-		checkCollision( "Outside", cylinder1, cylinder2, Matrix3D.getTranslation( 0, 0, 12.5 ), false );
+		Arguments.of( "Outside", Matrix3D.getTranslation( 0, 0, -7.5 ), false ),
+		Arguments.of( "Touch outside", Matrix3D.getTranslation( 0, 0, -5.0 ), false ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( 0, 0, -2.5 ), true ),
+		Arguments.of( "Touch inside", Matrix3D.getTranslation( 0, 0, 0 ), true ),
+		Arguments.of( "Inside", Matrix3D.getTranslation( 0, 0, 2.5 ), true ),
+		Arguments.of( "Touch inside", Matrix3D.getTranslation( 0, 0, 5.0 ), true ),
+		Arguments.of( "Intersect", Matrix3D.getTranslation( 0, 0, 7.5 ), true ),
+		Arguments.of( "Touch outside", Matrix3D.getTranslation( 0, 0, 10.0 ), false ),
+		Arguments.of( "Outside", Matrix3D.getTranslation( 0, 0, 12.5 ), false ) );
 	}
 
 	/**

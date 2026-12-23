@@ -21,9 +21,12 @@ package ab.j3d.view;
 import lombok.*;
 import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.*;
 import java.util.*;
+import java.util.stream.*;
 import javax.swing.*;
 
 import ab.j3d.*;
@@ -41,6 +44,10 @@ import ab.j3d.model.*;
  */
 class TestViewControlInput
 {
+	private record RayCase( BasicRay3D ray, int expectedCount, @Nullable List<String> expectedIds )
+	{
+	}
+
 	/**
 	 * Name of this class.
 	 */
@@ -83,15 +90,11 @@ class TestViewControlInput
 
 	/**
 	 * Test the {@link ViewControlInput#getIntersections} method.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testGetIntersections()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "rayCases" )
+	void testGetIntersections( RayCase testCase )
 	{
-		System.out.println( CLASS_NAME + ".testGetIntersections()" );
-
 		/*
 		 * Create test scene.
 		 */
@@ -120,56 +123,31 @@ class TestViewControlInput
 		scene.addContentNode( "Plane 6", transform6, plane6 );
 		scene.addContentNode( "Plane 7", transform7, plane7 );
 
-		/*
-		 * Perform tests.
-		 */
 		var input = new ViewControlTestInput( new Java2dView( scene, null ) );
 
-		List<Face3DIntersection> selection;
+		List<Face3DIntersection> selection = input.getIntersections( testCase.ray() );
+		assertEquals( testCase.expectedCount(), selection.size(), "Incorrect number of intersected faces;" );
 
-		selection = input.getIntersections( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 3", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
+		List<String> expectedIds = testCase.expectedIds();
+		if ( expectedIds != null )
+		{
+			assertEquals( expectedIds, selection.stream().map( Face3DIntersection::getObjectID ).toList(), "The planes are not listed from front to back" );
+		}
+	}
 
-		selection = input.getIntersections( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 2", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-
-		selection = input.getIntersections( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 3, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 3", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 2", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-		assertEquals( "Plane 1", selection.get( 2 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-
-		selection = input.getIntersections( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 4", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-
-		selection = input.getIntersections( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 4", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-
-		selection = input.getIntersections( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-
-		selection = input.getIntersections( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
-		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
-		assertEquals( "Plane 6", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-		assertEquals( "Plane 7", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
-
-		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( 1, selection.size(), "The number of intersected faces is not 2, but " + selection.size() );
-		assertEquals( "Plane 7", selection.getFirst().getObjectID(), "The planes are not listed from front to back at pos #0" );
-
-		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( 0, selection.size(), "Incorrect number of intersected faces;" );
-
-		selection = input.getIntersections( new BasicRay3D( -60.1, 0.0, -500.0, 0.0, 0.0, 1.0, true ) );
-		assertEquals( 0, selection.size(), "Incorrect number of intersected faces;" );
+	private static Stream<RayCase> rayCases()
+	{
+		return Stream.of(
+		new RayCase( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 3", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 2", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 3, List.of( "Plane 3", "Plane 2", "Plane 1" ) ),
+		new RayCase( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 4", "Plane 5" ) ),
+		new RayCase( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, List.of( "Plane 4", "Plane 5" ) ),
+		new RayCase( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ), 2, null ),
+		new RayCase( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ), 2, List.of( "Plane 6", "Plane 7" ) ),
+		new RayCase( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ), 1, List.of( "Plane 7" ) ),
+		new RayCase( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ), 0, List.of() ),
+		new RayCase( new BasicRay3D( -60.1, 0.0, -500.0, 0.0, 0.0, 1.0, true ), 0, List.of() ) );
 	}
 
 	/**

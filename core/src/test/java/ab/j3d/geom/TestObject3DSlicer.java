@@ -19,6 +19,8 @@
 package ab.j3d.geom;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
@@ -33,11 +35,6 @@ import ab.j3d.model.*;
  */
 class TestObject3DSlicer
 {
-	/**
-	 * Name of this class.
-	 */
-	private static final String CLASS_NAME = TestObject3DSlicer.class.getName();
-
 	/**
 	 * Test {@link Object3DSlicer#slice} method.
 	 * <pre>
@@ -66,105 +63,92 @@ class TestObject3DSlicer
 	 *                              \ /
 	 *                               4
 	 * </pre>
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testSliceOutline()
-	throws Exception
+	@ParameterizedTest( name = "closed={0}" )
+	@ValueSource( booleans = { true, false } )
+	void testSliceOutline( boolean closed )
 	{
-		String where = CLASS_NAME + ".testSliceOutline()";
+		var object = new Object3D();
+		Matrix3D faceTransform = Matrix3D.getPlaneTransform( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, true );
+		Plane3D facePlane = new BasicPlane3D( faceTransform, true );
+		var faceBuilder = new Face3DBuilder( object, facePlane.getNormal() );
 
-		boolean closed = true;
-		do
+		var outline = new IntArray( 20 );
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 70.0, 110.0, 0.0 ), 0.0f, 0.0f ) ); //  0
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 105.0, 95.0, 0.0 ), 0.0f, 0.0f ) ); //  1
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 125.0, 75.0, 0.0 ), 0.0f, 0.0f ) ); //  2
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 165.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); //  3
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 0.0, 0.0 ), 0.0f, 0.0f ) ); //  4
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 65.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); //  5
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 90.0, 70.0, 0.0 ), 0.0f, 0.0f ) ); //  6
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 55.0, 0.0 ), 0.0f, 0.0f ) ); //  7
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 40.0, 0.0 ), 0.0f, 0.0f ) ); //  8
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 95.0, 55.0, 0.0 ), 0.0f, 0.0f ) ); //  9
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 95.0, 40.0, 0.0 ), 0.0f, 0.0f ) ); // 10
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 125.0, 25.0, 0.0 ), 0.0f, 0.0f ) ); // 11
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 145.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); // 12
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 85.0, 75.0, 0.0 ), 0.0f, 0.0f ) ); // 13
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 40.0, 35.0, 0.0 ), 0.0f, 0.0f ) ); // 14
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 0.0, 56.0, 0.0 ), 0.0f, 0.0f ) ); // 15
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 20.0, 66.0, 0.0 ), 0.0f, 0.0f ) ); // 16
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 24.0, 93.0, 0.0 ), 0.0f, 0.0f ) ); // 17
+		outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 51.0, 76.0, 0.0 ), 0.0f, 0.0f ) ); // 18
+		if ( closed )
 		{
-			System.out.println( where + " - closed=" + closed );
-
-			var object = new Object3D();
-			Matrix3D faceTransform = Matrix3D.getPlaneTransform( Vector3D.ZERO, Vector3D.POSITIVE_Y_AXIS, true );
-			Plane3D facePlane = new BasicPlane3D( faceTransform, true );
-			var faceBuilder = new Face3DBuilder( object, facePlane.getNormal() );
-
-			var outline = new IntArray( 20 );
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 70.0, 110.0, 0.0 ), 0.0f, 0.0f ) ); //  0
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 105.0, 95.0, 0.0 ), 0.0f, 0.0f ) ); //  1
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 125.0, 75.0, 0.0 ), 0.0f, 0.0f ) ); //  2
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 165.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); //  3
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 0.0, 0.0 ), 0.0f, 0.0f ) ); //  4
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 65.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); //  5
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 90.0, 70.0, 0.0 ), 0.0f, 0.0f ) ); //  6
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 55.0, 0.0 ), 0.0f, 0.0f ) ); //  7
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 120.0, 40.0, 0.0 ), 0.0f, 0.0f ) ); //  8
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 95.0, 55.0, 0.0 ), 0.0f, 0.0f ) ); //  9
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 95.0, 40.0, 0.0 ), 0.0f, 0.0f ) ); // 10
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 125.0, 25.0, 0.0 ), 0.0f, 0.0f ) ); // 11
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 145.0, 45.0, 0.0 ), 0.0f, 0.0f ) ); // 12
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 85.0, 75.0, 0.0 ), 0.0f, 0.0f ) ); // 13
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 40.0, 35.0, 0.0 ), 0.0f, 0.0f ) ); // 14
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 0.0, 56.0, 0.0 ), 0.0f, 0.0f ) ); // 15
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 20.0, 66.0, 0.0 ), 0.0f, 0.0f ) ); // 16
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 24.0, 93.0, 0.0 ), 0.0f, 0.0f ) ); // 17
-			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 51.0, 76.0, 0.0 ), 0.0f, 0.0f ) ); // 18
-			if ( closed )
-			{
-				outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 70.0, 110.0, 0.0 ), 0.0f, 0.0f ) ); // 19
-			}
-			faceBuilder.addOutline( outline.toArray() );
-
-			object.addFace( BasicAppearances.BLUE, false, true, faceBuilder.buildFace3D() );
-
-			Plane3D cuttingPlane = new BasicPlane3D( Vector3D.POSITIVE_Z_AXIS, 50.0, true );
-
-			var slicer = new Object3DSlicer();
-			slicer.setTopEnabled( true );
-			slicer.setTopCapped( true );
-			slicer.setBottomEnabled( true );
-			slicer.setBottomCapped( true );
-			slicer.setSliceEnabled( true );
-			slicer.slice( object, cuttingPlane );
-
-			Object3D topObject = slicer.getTopObject();
-
-			List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
-			assertEquals( 1, topFaceGroups.size(), "Unexpected number of top face groups" );
-			FaceGroup topFaceGroup = topFaceGroups.getFirst();
-			List<Face3D> topFaces = topFaceGroup.getFaces();
-			assertEquals( 1, topFaces.size(), "Unexpected number of top faces" );
-			Face3D topFace = topFaces.getFirst();
-			Tessellation topTessellation = topFace.getTessellation();
-
-			List<int[]> topOutlines = topTessellation.getOutlines();
-			List<List<Integer>> outlineVertexIndices = new ArrayList<>();
-
-			for ( int[] topOutline : topOutlines )
-			{
-				List<Integer> faceVertexIndices = new ArrayList<>();
-				for ( int vi : topOutline )
-				{
-					faceVertexIndices.add( faceBuilder.getVertexIndex( topFace.getVertex( vi ).point, 0.0f, 0.0f ) );
-				}
-				System.out.println( "\ttopOutline = " + faceVertexIndices );
-				outlineVertexIndices.add( faceVertexIndices );
-			}
-
-			if ( closed )
-			{
-				assertEquals( 2, topOutlines.size(), "Unexpected number of outlines" );
-				assertEquals( Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
-				assertEquals( Arrays.asList( 6, 7, 23, 24, 9, 25, 26, 6 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
-			}
-			else
-			{
-				assertEquals( 5, topOutlines.size(), "Unexpected number of outlines" );
-				assertEquals( Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
-				assertEquals( Arrays.asList( 20, 6, 7, 21 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
-				assertEquals( Arrays.asList( 22, 9, 23 ), outlineVertexIndices.get( 2 ), "Unexpected outline[ 2 ]" );
-				assertEquals( Arrays.asList( 24, 13, 25 ), outlineVertexIndices.get( 3 ), "Unexpected outline[ 3 ]" );
-				assertEquals( Arrays.asList( 26, 15, 16, 17, 18 ), outlineVertexIndices.get( 4 ), "Unexpected outline[ 4 ]" );
-			}
-
-			closed = !closed;
+			outline.add( faceBuilder.getVertexIndex( faceTransform.transform( 70.0, 110.0, 0.0 ), 0.0f, 0.0f ) ); // 19
 		}
-		while ( !closed );
+		faceBuilder.addOutline( outline.toArray() );
+
+		object.addFace( BasicAppearances.BLUE, false, true, faceBuilder.buildFace3D() );
+
+		Plane3D cuttingPlane = new BasicPlane3D( Vector3D.POSITIVE_Z_AXIS, 50.0, true );
+
+		var slicer = new Object3DSlicer();
+		slicer.setTopEnabled( true );
+		slicer.setTopCapped( true );
+		slicer.setBottomEnabled( true );
+		slicer.setBottomCapped( true );
+		slicer.setSliceEnabled( true );
+		slicer.slice( object, cuttingPlane );
+
+		Object3D topObject = slicer.getTopObject();
+
+		List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
+		assertEquals( 1, topFaceGroups.size(), "Unexpected number of top face groups" );
+		FaceGroup topFaceGroup = topFaceGroups.getFirst();
+		List<Face3D> topFaces = topFaceGroup.getFaces();
+		assertEquals( 1, topFaces.size(), "Unexpected number of top faces" );
+		Face3D topFace = topFaces.getFirst();
+		Tessellation topTessellation = topFace.getTessellation();
+
+		List<int[]> topOutlines = topTessellation.getOutlines();
+		List<List<Integer>> outlineVertexIndices = new ArrayList<>();
+
+		for ( int[] topOutline : topOutlines )
+		{
+			List<Integer> faceVertexIndices = new ArrayList<>();
+			for ( int vi : topOutline )
+			{
+				faceVertexIndices.add( faceBuilder.getVertexIndex( topFace.getVertex( vi ).point, 0.0f, 0.0f ) );
+			}
+			System.out.println( "\ttopOutline = " + faceVertexIndices );
+			outlineVertexIndices.add( faceVertexIndices );
+		}
+
+		if ( closed )
+		{
+			assertEquals( 2, topOutlines.size(), "Unexpected number of outlines" );
+			assertEquals( Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
+			assertEquals( Arrays.asList( 6, 7, 23, 24, 9, 25, 26, 6 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
+		}
+		else
+		{
+			assertEquals( 5, topOutlines.size(), "Unexpected number of outlines" );
+			assertEquals( Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.getFirst(), "Unexpected outline[ 0 ]" );
+			assertEquals( Arrays.asList( 20, 6, 7, 21 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
+			assertEquals( Arrays.asList( 22, 9, 23 ), outlineVertexIndices.get( 2 ), "Unexpected outline[ 2 ]" );
+			assertEquals( Arrays.asList( 24, 13, 25 ), outlineVertexIndices.get( 3 ), "Unexpected outline[ 3 ]" );
+			assertEquals( Arrays.asList( 26, 15, 16, 17, 18 ), outlineVertexIndices.get( 4 ), "Unexpected outline[ 4 ]" );
+		}
 	}
 }

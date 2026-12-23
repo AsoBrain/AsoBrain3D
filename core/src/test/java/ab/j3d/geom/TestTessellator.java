@@ -19,10 +19,13 @@
 package ab.j3d.geom;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
+import java.util.stream.*;
 import java.util.List;
 
 import ab.j3d.*;
@@ -38,113 +41,118 @@ class TestTessellator
 {
 	/**
 	 * Test some extra shapes to test basic tessellator functionality.
-	 *
-	 * @throws Exception if the test fails.
 	 */
-	@Test
-	void testExtremeShapes()
-	throws Exception
+	@ParameterizedTest
+	@MethodSource( "shapesWithoutPrimitives" )
+	void testExtremeShapes_noPrimitives( Shape shape )
 	{
-		{
-			Shape emptyPath = new Path2D.Float();
+		Tessellator tessellator = ShapeTools.createTessellator( shape, 0.0 );
 
-			Tessellator tessellator = ShapeTools.createTessellator( emptyPath, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		checkIntegrity( tessellator );
 
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertTrue( primitives.isEmpty(), "Expected no primitives." );
+	}
 
-			assertTrue( primitives.isEmpty(), "Expected no primitives." );
-		}
+	private static Stream<Shape> shapesWithoutPrimitives()
+	{
+		return Stream.of( createEmptyPath(), createSinglePoint(), createClosedSinglePoint(), createSingleLine() );
+	}
 
-		{
-			Path2D point = new Path2D.Float();
-			point.moveTo( 10.0, 10.0 );
+	/**
+	 * Test some extra shapes to test basic tessellator functionality.
+	 */
+	@ParameterizedTest
+	@MethodSource( "shapesWithPrimitives" )
+	void testExtremeShapes_primitives( Shape shape )
+	{
+		Tessellator tessellator = ShapeTools.createTessellator( shape, 0.0 );
 
-			Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		checkIntegrity( tessellator );
 
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertFalse( primitives.isEmpty(), "Expected primitives." );
+	}
 
-			assertTrue( primitives.isEmpty(), "Expected no primitives." );
-		}
+	private static Stream<Shape> shapesWithPrimitives()
+	{
+		return Stream.of( createTriangle(), createClosedAndOpenTriangle() );
+	}
 
-		{
-			Path2D point = new Path2D.Float();
-			point.moveTo( 10.0, 10.0 );
-			point.closePath();
+	@Test
+	void testExtremeShapes_twoClosedTriangles()
+	{
+		Tessellator tessellator = ShapeTools.createTessellator( createTwoTriangles(), 0.0 );
 
-			Tessellator tessellator = ShapeTools.createTessellator( point, 0.0 );
+		Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
+		tessellator.getCounterClockwiseOutlines();
 
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+		assertFalse( primitives.isEmpty(), "Expected primitives." );
+	}
 
-			assertTrue( primitives.isEmpty(), "Expected no primitives." );
-		}
+	private static Path2D createEmptyPath()
+	{
+		return new Path2D.Float();
+	}
 
-		{
-			Path2D line = new Path2D.Float();
-			line.moveTo( 10.0, 10.0 );
-			line.lineTo( 20.0, 30.0 );
+	private static Path2D createSinglePoint()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		return path;
+	}
 
-			Tessellator tessellator = ShapeTools.createTessellator( line, 0.0 );
+	private static Path2D createClosedSinglePoint()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.closePath();
+		return path;
+	}
 
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
+	private static Path2D createSingleLine()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		return path;
+	}
 
-			assertTrue( primitives.isEmpty(), "Expected no primitives." );
-		}
+	private static Path2D createTriangle()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		return path;
+	}
 
-		{
-			Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
+	private static Path2D createTwoTriangles()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		path.moveTo( 110.0, 10.0 );
+		path.lineTo( 120.0, 30.0 );
+		path.lineTo( 115.0, 5.0 );
+		path.closePath();
+		return path;
+	}
 
-			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
-
-			assertFalse( primitives.isEmpty(), "Expected primitives." );
-		}
-
-		{
-			Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
-			clockwise.moveTo( 110.0, 10.0 );
-			clockwise.lineTo( 120.0, 30.0 );
-			clockwise.lineTo( 115.0, 5.0 );
-			clockwise.closePath();
-
-			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			tessellator.getCounterClockwiseOutlines();
-
-			assertFalse( primitives.isEmpty(), "Expected primitives." );
-		}
-
-		{
-			Path2D clockwise = new Path2D.Float();
-			clockwise.moveTo( 10.0, 10.0 );
-			clockwise.lineTo( 20.0, 30.0 );
-			clockwise.lineTo( 15.0, 5.0 );
-			clockwise.closePath();
-			clockwise.moveTo( 110.0, 10.0 );
-			clockwise.lineTo( 120.0, 30.0 );
-			clockwise.lineTo( 115.0, 5.0 );
-
-			Tessellator tessellator = ShapeTools.createTessellator( clockwise, 0.0 );
-
-			Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
-			checkIntegrity( tessellator );
-
-			assertFalse( primitives.isEmpty(), "Expected primitives." );
-		}
+	private static Path2D createClosedAndOpenTriangle()
+	{
+		var path = new Path2D.Float();
+		path.moveTo( 10.0, 10.0 );
+		path.lineTo( 20.0, 30.0 );
+		path.lineTo( 15.0, 5.0 );
+		path.closePath();
+		path.moveTo( 110.0, 10.0 );
+		path.lineTo( 120.0, 30.0 );
+		path.lineTo( 115.0, 5.0 );
+		return path;
 	}
 
 	/**

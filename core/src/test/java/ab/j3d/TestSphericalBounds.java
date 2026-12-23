@@ -21,6 +21,9 @@
 package ab.j3d;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.util.stream.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -34,82 +37,107 @@ class TestSphericalBounds
 	/**
 	 * Unit test for {@link SphericalBounds#contains(double, double)}.
 	 */
-	@Test
-	void testContainsAngles()
+	@ParameterizedTest
+	@MethodSource( "singleDirections" )
+	void testContainsAngles_singleDirection( SphericalBounds bounds, double azimuth, double zenith )
 	{
-		{
-			// Bounds containing only the upward direction. Note that the azimuth should be ignored.
-			var bounds = new SphericalBounds( 0.0, 0.0, 0.0, 0.0 );
-			assertTrue( bounds.contains( 0.0, 0.0 ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 0.0, 2.0 * Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( Math.PI, 0.0 ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 2.0 * Math.PI, 2.0 * Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 0.0, -2.0 * Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( -Math.PI, 0.0 ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( -2.0 * Math.PI, -2.0 * Math.PI ), "Bounds should contain direction." );
-		}
-		{
-			// Bounds containing only the downward direction. Note that the azimuth should be ignored.
-			var bounds = new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI );
-			assertTrue( bounds.contains( Math.PI, Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( Math.PI, 3.0 * Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 2.0 * Math.PI, Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 3.0 * Math.PI, 3.0 * Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( 0.0, -Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains( -Math.PI,  Math.PI ), "Bounds should contain direction." );
-			assertTrue( bounds.contains(  Math.PI, -Math.PI ), "Bounds should contain direction." );
-		}
-		{
-			// Bounds containing all angles in the XY-plane.
-			var bounds = new SphericalBounds( -Math.PI, Math.PI, 0.5 * Math.PI, 0.5 * Math.PI );
-			for ( double azimuth = -360.0 ; azimuth <= 360.0 ; azimuth += 10.0 )
-			{
-				double azimuthRad = Math.toRadians( azimuth );
-				assertTrue( bounds.contains( azimuthRad,  Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
-				assertTrue( bounds.contains( azimuthRad, -Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
-				assertTrue( bounds.contains( azimuthRad,  Math.PI * 1.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
-				assertTrue( bounds.contains( azimuthRad, -Math.PI * 1.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
-			}
-		}
-		{
-			// Bounds consisting of a half-circle on the XZ plane on the side of the positive X-axis.
-			var bounds = new SphericalBounds( 0.0, 0.0, 0.0, Math.PI );
-			for ( double zenith = 0.0 ; zenith <= 180.0 ; zenith += 10.0 )
-			{
-				double zenithRad = Math.toRadians( zenith );
+		assertTrue( bounds.contains( azimuth, zenith ), "Bounds should contain direction." );
+	}
 
-				assertTrue( bounds.contains( 0.0, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
-				assertTrue( bounds.contains( 2.0 * Math.PI, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
-				assertTrue( bounds.contains(  Math.PI, -zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
-				assertTrue( bounds.contains( -Math.PI, -zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
+	private static Stream<Arguments> singleDirections()
+	{
+		return Stream.of(
+		// Bounds containing only the upward direction. Note that the azimuth should be ignored.
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), 0.0, 0.0 ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), 0.0, 2.0 * Math.PI ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), Math.PI, 0.0 ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), 2.0 * Math.PI, 2.0 * Math.PI ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), 0.0, -2.0 * Math.PI ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), -Math.PI, 0.0 ),
+		Arguments.of( new SphericalBounds( 0.0, 0.0, 0.0, 0.0 ), -2.0 * Math.PI, -2.0 * Math.PI ),
 
-				if ( ( zenith != 0.0 ) && ( zenith != 180.0 ) )
-				{
-					assertFalse( bounds.contains( 0.0, -zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
-					assertFalse( bounds.contains( 2.0 * Math.PI, -zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
-					assertFalse( bounds.contains(  Math.PI, zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
-					assertFalse( bounds.contains( -Math.PI, zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
-				}
-			}
+		// Bounds containing only the downward direction. Note that the azimuth should be ignored.
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), Math.PI, Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), Math.PI, 3.0 * Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), 2.0 * Math.PI, Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), 3.0 * Math.PI, 3.0 * Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), 0.0, -Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), -Math.PI, Math.PI ),
+		Arguments.of( new SphericalBounds( Math.PI, Math.PI, Math.PI, Math.PI ), Math.PI, -Math.PI ) );
+	}
+
+	/**
+	 * Unit test for {@link SphericalBounds#contains(double, double)}.
+	 */
+	@ParameterizedTest
+	@MethodSource( "azimuths" )
+	void testContainsAngles_xyPlane( double azimuth )
+	{
+		// Bounds containing all angles in the XY-plane.
+		var bounds = new SphericalBounds( -Math.PI, Math.PI, 0.5 * Math.PI, 0.5 * Math.PI );
+
+		double azimuthRad = Math.toRadians( azimuth );
+		assertTrue( bounds.contains( azimuthRad,  Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
+		assertTrue( bounds.contains( azimuthRad, -Math.PI * 0.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
+		assertTrue( bounds.contains( azimuthRad,  Math.PI * 1.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
+		assertTrue( bounds.contains( azimuthRad, -Math.PI * 1.5 ), "Bounds should contain direction. (azimuth = " + azimuth + ")" );
+	}
+
+	private static DoubleStream azimuths()
+	{
+		return DoubleStream.iterate( -360.0, azimuth -> azimuth <= 360.0, azimuth -> azimuth + 10.0 );
+	}
+
+	/**
+	 * Unit test for {@link SphericalBounds#contains(double, double)}.
+	 */
+	@ParameterizedTest
+	@MethodSource( "zeniths" )
+	void testContainsAngles_xzHalfCircle( double zenith )
+	{
+		// Bounds consisting of a half-circle on the XZ plane on the side of the positive X-axis.
+		var bounds = new SphericalBounds( 0.0, 0.0, 0.0, Math.PI );
+
+		double zenithRad = Math.toRadians( zenith );
+
+		assertTrue( bounds.contains( 0.0, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
+		assertTrue( bounds.contains( 2.0 * Math.PI, zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
+		assertTrue( bounds.contains(  Math.PI, -zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
+		assertTrue( bounds.contains( -Math.PI, -zenithRad ), "Bounds should contain direction. (zenith = " + zenith + ")" );
+
+		if ( ( zenith != 0.0 ) && ( zenith != 180.0 ) )
+		{
+			assertFalse( bounds.contains( 0.0, -zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
+			assertFalse( bounds.contains( 2.0 * Math.PI, -zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
+			assertFalse( bounds.contains(  Math.PI, zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
+			assertFalse( bounds.contains( -Math.PI, zenithRad ), "Bounds should not contain direction. (zenith = " + zenith + ")" );
 		}
+	}
+
+	private static DoubleStream zeniths()
+	{
+		return DoubleStream.iterate( 0.0, zenith -> zenith <= 180.0, zenith -> zenith + 10.0 );
 	}
 
 	/**
 	 * Unit test for {@link SphericalBounds#contains(SphericalBounds, boolean)}.
 	 */
-	@Test
-	void testContainsBounds()
+	@ParameterizedTest( name = "{0}" )
+	@CsvSource( {
+		"Exact match., 1.5, 2.5, 1.0, 2.0, true",
+		"Smaller azimuth range., 2.0, 2.0, 1.0, 2.0, true",
+		"Smaller zenith range., 1.5, 2.5, 1.5, 1.5, true",
+		"Point inside bounds., 2.0, 2.0, 1.5, 1.5, true",
+		"Azimuth before minimum., 0.5, 2.5, 1.0, 2.0, false",
+		"Azimuth after maximum., 1.5, 3.0, 1.0, 2.0, false",
+		"Zenith before minimum., 1.5, 2.5, 0.0, 2.0, false",
+		"Zenith after maximum., 1.5, 2.5, 1.0, 3.0, false",
+		"Inverted minimum/maximum., 2.5, 1.5, 1.0, 2.0, false" } )
+	void testContainsBounds( String description, double minimumAzimuth, double maximumAzimuth, double minimumZenith, double maximumZenith, boolean expected )
 	{
 		var bounds = new SphericalBounds( 1.5, 2.5, 1.0, 2.0 );
-		/* Exact match.              */ assertTrue ( bounds.contains( new SphericalBounds( 1.5, 2.5, 1.0, 2.0 ), false ), "Should be inside bounds." );
-		/* Smaller azimuth range.    */ assertTrue ( bounds.contains( new SphericalBounds( 2.0, 2.0, 1.0, 2.0 ), false ), "Should be inside bounds." );
-		/* Smaller zenith range.     */ assertTrue ( bounds.contains( new SphericalBounds( 1.5, 2.5, 1.5, 1.5 ), false ), "Should be inside bounds." );
-		/* Point inside bounds.      */ assertTrue ( bounds.contains( new SphericalBounds( 2.0, 2.0, 1.5, 1.5 ), false ), "Should be inside bounds." );
-		/* Azimuth before minimum.   */ assertFalse( bounds.contains( new SphericalBounds( 0.5, 2.5, 1.0, 2.0 ), false ), "Should not be inside bounds." );
-		/* Azimuth after maximum.    */ assertFalse( bounds.contains( new SphericalBounds( 1.5, 3.0, 1.0, 2.0 ), false ), "Should not be inside bounds." );
-		/* Zenith before minimum.    */ assertFalse( bounds.contains( new SphericalBounds( 1.5, 2.5, 0.0, 2.0 ), false ), "Should not be inside bounds." );
-		/* Zenith after maximum.     */ assertFalse( bounds.contains( new SphericalBounds( 1.5, 2.5, 1.0, 3.0 ), false ), "Should not be inside bounds." );
-		/* Inverted minimum/maximum. */ assertFalse( bounds.contains( new SphericalBounds( 2.5, 1.5, 1.0, 2.0 ), false ), "Should not be inside bounds." );
+
+		assertEquals( expected, bounds.contains( new SphericalBounds( minimumAzimuth, maximumAzimuth, minimumZenith, maximumZenith ), false ), expected ? "Should be inside bounds." : "Should not be inside bounds." );
 	}
 
 	/**

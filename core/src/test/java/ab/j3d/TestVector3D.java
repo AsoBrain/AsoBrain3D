@@ -18,9 +18,13 @@
  */
 package ab.j3d;
 
+import org.jspecify.annotations.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
+import java.util.stream.*;
 
 /**
  * This class tests the {@link Vector3D} class.
@@ -52,61 +56,63 @@ class TestVector3D
 			Vector3D v = Vector3D.getProperty( p, "vector" );
 			assertNull( v, "get for default vector failed" );
 		}
-
-		System.out.println( " - test set" );
-		Vector3D[] testVectors =
-		{
-		null,
-		Vector3D.ZERO,
-		Vector3D.ZERO.set( 1.0, 2.0, 3.0 ),
-		Vector3D.ZERO.set( 0.0, 0.0, 0.0 ),
-		Vector3D.ZERO.set( 0.0, 0.0, 1.0 ),
-		Vector3D.ZERO.set( 0.0, 1.0, 0.0 ),
-		Vector3D.ZERO.set( 1.0, 0.0, 0.0 ),
-		};
-
-		for ( Vector3D in : testVectors )
-		{
-			var p = new Properties();
-			p.setProperty( "vector", String.valueOf( in ) );
-
-			Vector3D out = Vector3D.getProperty( p, "vector" );
-
-			assertEquals( in, out, "set/get for vector (" + in + ") failed" );
-		}
 	}
 
-	@Test
-	void testIsNonZero()
+	@ParameterizedTest
+	@MethodSource( "propertyVectors" )
+	void testGetProperty_roundTrip( @Nullable Vector3D in )
 	{
-		System.out.println( CLASS_NAME + ".testIsNonZero" );
+		var p = new Properties();
+		p.setProperty( "vector", String.valueOf( in ) );
 
-		assertFalse( new Vector3D( 0.0, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, 0.0 )" );
-		assertTrue( new Vector3D( 0.0, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, 1.0 )" );
-		assertFalse( new Vector3D( 0.0, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, NaN )" );
-		assertTrue( new Vector3D( 0.0, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, 0.0 )" );
-		assertTrue( new Vector3D( 0.0, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, 1.0 )" );
-		assertFalse( new Vector3D( 0.0, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, NaN )" );
-		assertFalse( new Vector3D( 0.0, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, 0.0 )" );
-		assertFalse( new Vector3D( 0.0, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, 1.0 )" );
-		assertFalse( new Vector3D( 0.0, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, NaN )" );
-		assertTrue( new Vector3D( 1.0, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, 0.0 )" );
-		assertTrue( new Vector3D( 1.0, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, 1.0 )" );
-		assertFalse( new Vector3D( 1.0, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, NaN )" );
-		assertTrue( new Vector3D( 1.0, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, 0.0 )" );
-		assertTrue( new Vector3D( 1.0, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, 1.0 )" );
-		assertFalse( new Vector3D( 1.0, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, NaN )" );
-		assertFalse( new Vector3D( 1.0, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, 0.0 )" );
-		assertFalse( new Vector3D( 1.0, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, 1.0 )" );
-		assertFalse( new Vector3D( 1.0, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, NaN )" );
-		assertFalse( new Vector3D( Double.NaN, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, 0.0 )" );
-		assertFalse( new Vector3D( Double.NaN, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, 1.0 )" );
-		assertFalse( new Vector3D( Double.NaN, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, NaN )" );
-		assertFalse( new Vector3D( Double.NaN, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, 0.0 )" );
-		assertFalse( new Vector3D( Double.NaN, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, 1.0 )" );
-		assertFalse( new Vector3D( Double.NaN, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, NaN )" );
-		assertFalse( new Vector3D( Double.NaN, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, NaN, 0.0 )" );
-		assertFalse( new Vector3D( Double.NaN, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, NaN, 1.0 )" );
-		assertFalse( new Vector3D( Double.NaN, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, NaN, NaN )" );
+		Vector3D out = Vector3D.getProperty( p, "vector" );
+
+		assertEquals( in, out, "set/get for vector (" + in + ") failed" );
+	}
+
+	private static Stream<Arguments> propertyVectors()
+	{
+		return Stream.of(
+		Arguments.of( (Object)null ),
+		Arguments.of( Vector3D.ZERO ),
+		Arguments.of( Vector3D.ZERO.set( 1.0, 2.0, 3.0 ) ),
+		Arguments.of( Vector3D.ZERO.set( 0.0, 0.0, 0.0 ) ),
+		Arguments.of( Vector3D.ZERO.set( 0.0, 0.0, 1.0 ) ),
+		Arguments.of( Vector3D.ZERO.set( 0.0, 1.0, 0.0 ) ),
+		Arguments.of( Vector3D.ZERO.set( 1.0, 0.0, 0.0 ) ) );
+	}
+
+	@ParameterizedTest
+	@CsvSource( {
+		"0.0, 0.0, 0.0, false",
+		"0.0, 0.0, 1.0, true",
+		"0.0, 0.0, NaN, false",
+		"0.0, 1.0, 0.0, true",
+		"0.0, 1.0, 1.0, true",
+		"0.0, 1.0, NaN, false",
+		"0.0, NaN, 0.0, false",
+		"0.0, NaN, 1.0, false",
+		"0.0, NaN, NaN, false",
+		"1.0, 0.0, 0.0, true",
+		"1.0, 0.0, 1.0, true",
+		"1.0, 0.0, NaN, false",
+		"1.0, 1.0, 0.0, true",
+		"1.0, 1.0, 1.0, true",
+		"1.0, 1.0, NaN, false",
+		"1.0, NaN, 0.0, false",
+		"1.0, NaN, 1.0, false",
+		"1.0, NaN, NaN, false",
+		"NaN, 0.0, 0.0, false",
+		"NaN, 0.0, 1.0, false",
+		"NaN, 0.0, NaN, false",
+		"NaN, 1.0, 0.0, false",
+		"NaN, 1.0, 1.0, false",
+		"NaN, 1.0, NaN, false",
+		"NaN, NaN, 0.0, false",
+		"NaN, NaN, 1.0, false",
+		"NaN, NaN, NaN, false" } )
+	void testIsNonZero( double x, double y, double z, boolean expected )
+	{
+		assertEquals( expected, new Vector3D( x, y, z ).isNonZero(), "Bad result from isNonZero( " + x + ", " + y + ", " + z + " )" );
 	}
 }
