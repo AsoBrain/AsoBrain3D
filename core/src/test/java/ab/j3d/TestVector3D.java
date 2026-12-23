@@ -18,17 +18,17 @@
  */
 package ab.j3d;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
-import junit.framework.*;
 
 /**
  * This class tests the {@link Vector3D} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestVector3D
-extends TestCase
+class TestVector3D
 {
 	/**
 	 * Name of this class.
@@ -38,7 +38,8 @@ extends TestCase
 	/**
 	 * Test {@link Vector3D#getProperty} method.
 	 */
-	public void testGetProperty()
+	@Test
+	void testGetProperty()
 	{
 		System.out.println( CLASS_NAME + ".testGetSetVector()" );
 
@@ -46,14 +47,14 @@ extends TestCase
 		{
 			final Properties p = new Properties();
 			final Vector3D v = Vector3D.getProperty( p, "vector" );
-			assertNull( "get for default vector failed", v );
+			assertNull( v, "get for default vector failed" );
 		}
 
 		System.out.println( " - default values" );
 		{
 			final Properties p = new Properties();
 			final Vector3D v = Vector3D.getProperty( p, "vector" );
-			assertNull( "get for default vector failed", v );
+			assertNull( v, "get for default vector failed" );
 		}
 
 		System.out.println( " - test set" );
@@ -75,43 +76,44 @@ extends TestCase
 
 			final Vector3D out = Vector3D.getProperty( p, "vector" );
 
-			assertEquals( "set/get for vector (" + in + ") failed", in, out );
+			assertEquals( in, out, "set/get for vector (" + in + ") failed" );
 		}
 	}
 
 	/**
 	 * Test {@link Vector3D#isNonZero()} method.
 	 */
-	public void testIsNonZero()
+	@Test
+	void testIsNonZero()
 	{
 		System.out.println( CLASS_NAME + ".testIsNonZero" );
 
-		assertFalse( "Bad result from isNonZero( 0.0, 0.0, 0.0 )", new Vector3D( 0.0, 0.0, 0.0 ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 0.0, 0.0, 1.0 )", new Vector3D( 0.0, 0.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 0.0, 0.0, NaN )", new Vector3D( 0.0, 0.0, Double.NaN ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 0.0, 1.0, 0.0 )", new Vector3D( 0.0, 1.0, 0.0 ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 0.0, 1.0, 1.0 )", new Vector3D( 0.0, 1.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 0.0, 1.0, NaN )", new Vector3D( 0.0, 1.0, Double.NaN ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 0.0, NaN, 0.0 )", new Vector3D( 0.0, Double.NaN, 0.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 0.0, NaN, 1.0 )", new Vector3D( 0.0, Double.NaN, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 0.0, NaN, NaN )", new Vector3D( 0.0, Double.NaN, Double.NaN ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 1.0, 0.0, 0.0 )", new Vector3D( 1.0, 0.0, 0.0 ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 1.0, 0.0, 1.0 )", new Vector3D( 1.0, 0.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 1.0, 0.0, NaN )", new Vector3D( 1.0, 0.0, Double.NaN ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 1.0, 1.0, 0.0 )", new Vector3D( 1.0, 1.0, 0.0 ).isNonZero() );
-		assertTrue( "Bad result from isNonZero( 1.0, 1.0, 1.0 )", new Vector3D( 1.0, 1.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 1.0, 1.0, NaN )", new Vector3D( 1.0, 1.0, Double.NaN ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 1.0, NaN, 0.0 )", new Vector3D( 1.0, Double.NaN, 0.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 1.0, NaN, 1.0 )", new Vector3D( 1.0, Double.NaN, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( 1.0, NaN, NaN )", new Vector3D( 1.0, Double.NaN, Double.NaN ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 0.0, 0.0 )", new Vector3D( Double.NaN, 0.0, 0.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 0.0, 1.0 )", new Vector3D( Double.NaN, 0.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 0.0, NaN )", new Vector3D( Double.NaN, 0.0, Double.NaN ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 1.0, 0.0 )", new Vector3D( Double.NaN, 1.0, 0.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 1.0, 1.0 )", new Vector3D( Double.NaN, 1.0, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, 1.0, NaN )", new Vector3D( Double.NaN, 1.0, Double.NaN ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, NaN, 0.0 )", new Vector3D( Double.NaN, Double.NaN, 0.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, NaN, 1.0 )", new Vector3D( Double.NaN, Double.NaN, 1.0 ).isNonZero() );
-		assertFalse( "Bad result from isNonZero( NaN, NaN, NaN )", new Vector3D( Double.NaN, Double.NaN, Double.NaN ).isNonZero() );
+		assertFalse( new Vector3D( 0.0, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, 0.0 )" );
+		assertTrue( new Vector3D( 0.0, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, 1.0 )" );
+		assertFalse( new Vector3D( 0.0, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, 0.0, NaN )" );
+		assertTrue( new Vector3D( 0.0, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, 0.0 )" );
+		assertTrue( new Vector3D( 0.0, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, 1.0 )" );
+		assertFalse( new Vector3D( 0.0, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, 1.0, NaN )" );
+		assertFalse( new Vector3D( 0.0, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, 0.0 )" );
+		assertFalse( new Vector3D( 0.0, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, 1.0 )" );
+		assertFalse( new Vector3D( 0.0, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( 0.0, NaN, NaN )" );
+		assertTrue( new Vector3D( 1.0, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, 0.0 )" );
+		assertTrue( new Vector3D( 1.0, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, 1.0 )" );
+		assertFalse( new Vector3D( 1.0, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, 0.0, NaN )" );
+		assertTrue( new Vector3D( 1.0, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, 0.0 )" );
+		assertTrue( new Vector3D( 1.0, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, 1.0 )" );
+		assertFalse( new Vector3D( 1.0, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, 1.0, NaN )" );
+		assertFalse( new Vector3D( 1.0, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, 0.0 )" );
+		assertFalse( new Vector3D( 1.0, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, 1.0 )" );
+		assertFalse( new Vector3D( 1.0, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( 1.0, NaN, NaN )" );
+		assertFalse( new Vector3D( Double.NaN, 0.0, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, 0.0 )" );
+		assertFalse( new Vector3D( Double.NaN, 0.0, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, 1.0 )" );
+		assertFalse( new Vector3D( Double.NaN, 0.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, 0.0, NaN )" );
+		assertFalse( new Vector3D( Double.NaN, 1.0, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, 0.0 )" );
+		assertFalse( new Vector3D( Double.NaN, 1.0, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, 1.0 )" );
+		assertFalse( new Vector3D( Double.NaN, 1.0, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, 1.0, NaN )" );
+		assertFalse( new Vector3D( Double.NaN, Double.NaN, 0.0 ).isNonZero(), "Bad result from isNonZero( NaN, NaN, 0.0 )" );
+		assertFalse( new Vector3D( Double.NaN, Double.NaN, 1.0 ).isNonZero(), "Bad result from isNonZero( NaN, NaN, 1.0 )" );
+		assertFalse( new Vector3D( Double.NaN, Double.NaN, Double.NaN ).isNonZero(), "Bad result from isNonZero( NaN, NaN, NaN )" );
 	}
 }

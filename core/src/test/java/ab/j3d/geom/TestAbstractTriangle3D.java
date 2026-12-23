@@ -20,8 +20,9 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.*;
-import junit.framework.*;
 
 /**
  * Test {@link BasicTriangle3D} class.
@@ -29,13 +30,13 @@ import junit.framework.*;
  * @author  G.B.M. Rupert
  * @version $Revision$ $Date$
  */
-public class TestAbstractTriangle3D
-	extends TestCase
+class TestAbstractTriangle3D
 {
 	/**
 	 * Tests the {@link AbstractTriangle3D#calculatePerimeter} and {@link AbstractTriangle3D#calculateArea} methods.
 	 */
-	public void testTriangleMath()
+	@Test
+	void testTriangleMath()
 	{
 		/**
 		 * Test properties.
@@ -83,10 +84,10 @@ public class TestAbstractTriangle3D
 			final String desc = "Test #" + ( testNr++ ) + ": ";
 
 			final double actualPerimeter = AbstractTriangle3D.calculatePerimeter( test._p1, test._p2, test._p3 );
-			assertTrue( desc + "Invalid perimeter calculated. Expected: " + test._expectedPerimeter + " Actual: " + actualPerimeter, MathTools.almostEqual( test._expectedPerimeter, actualPerimeter ) );
+			assertTrue( MathTools.almostEqual( test._expectedPerimeter, actualPerimeter ), desc + "Invalid perimeter calculated. Expected: " + test._expectedPerimeter + " Actual: " + actualPerimeter );
 
 			final double actualArea = AbstractTriangle3D.calculateArea( test._p1, test._p2, test._p3 );
-			assertTrue( desc + "Invalid area calculated. Expected: " + test._expectedArea + " Actual: " + actualArea, MathTools.almostEqual( test._expectedArea, actualArea ) );
+			assertTrue( MathTools.almostEqual( test._expectedArea, actualArea ), desc + "Invalid area calculated. Expected: " + test._expectedArea + " Actual: " + actualArea );
 		}
 	}
 }

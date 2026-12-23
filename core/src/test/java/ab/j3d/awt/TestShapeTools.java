@@ -18,6 +18,8 @@
  */
 package ab.j3d.awt;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
@@ -26,7 +28,6 @@ import java.util.List;
 import ab.j3d.*;
 import ab.j3d.geom.*;
 import ab.j3d.geom.tessellator.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link ShapeTools} class.
@@ -34,8 +35,7 @@ import junit.framework.*;
  * @author Peter S. Heijnen
  * @version $Revision$ ($Date$, $Author$)
  */
-public class TestShapeTools
-extends TestCase
+class TestShapeTools
 {
 	/**
 	 * Name of this class.
@@ -45,7 +45,8 @@ extends TestCase
 	/**
 	 * Test {@link ShapeTools#getShapeClass} method.
 	 */
-	public void testGetShapeClass()
+	@Test
+	void testGetShapeClass()
 	{
 		System.out.println( CLASS_NAME + ".testGetShapeClass" );
 
@@ -99,16 +100,17 @@ extends TestCase
 			final Test test = tests[ i ];
 			System.out.println( " - Test #" + ( i + 1 ) + ": shape=" + test._shape );
 
-			assertEquals( "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result", test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null ) ) );
-			assertEquals( "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result", test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null, 0.5 ) ) );
-			assertEquals( "Unexpected 'getShapeClass( shape )' result", test._expected, ShapeTools.getShapeClass( test._shape ) );
+			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null ) )' result" );
+			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape.getPathIterator( null, 0.5 ) ), "Unexpected 'getShapeClass( shape.getPathIterator( null, 0.5 ) )' result" );
+			assertEquals( test._expected, ShapeTools.getShapeClass( test._shape ), "Unexpected 'getShapeClass( shape )' result" );
 		}
 	}
 
 	/**
 	 * Test {@link ShapeTools#addPathToMesh(Mesh, PathIterator)} method.
 	 */
-	public void testAddPathToMesh()
+	@Test
+	void testAddPathToMesh()
 	{
 		System.out.println( CLASS_NAME + ".testAddPathToMesh" );
 
@@ -292,7 +294,7 @@ extends TestCase
 
 		ShapeTools.addPathToMesh( mesh, shape.getPathIterator( null, 0.1 ) );
 
-		assertEquals( "Shape: " + shape + "\nExpected:" + expected + "\nActual: " + actual + "\n\n", expected, actual );
+		assertEquals( expected, actual, "Shape: " + shape + "\nExpected:" + expected + "\nActual: " + actual + "\n\n" );
 	}
 
 }

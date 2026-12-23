@@ -18,20 +18,20 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.model.*;
-import junit.framework.*;
 
 /**
  * Test {@link Object3DSlicer} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestObject3DSlicer
-extends TestCase
+class TestObject3DSlicer
 {
 	/**
 	 * Name of this class.
@@ -69,7 +69,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testSliceOutline()
+	@Test
+	void testSliceOutline()
 	throws Exception
 	{
 		final String where = CLASS_NAME + ".testSliceOutline()";
@@ -125,10 +126,10 @@ extends TestCase
 			final Object3D topObject = slicer.getTopObject();
 
 			final List<FaceGroup> topFaceGroups = topObject.getFaceGroups();
-			assertEquals( "Unexpected number of top face groups", 1 , topFaceGroups.size() );
+			assertEquals( 1, topFaceGroups.size(), "Unexpected number of top face groups" );
 			final FaceGroup topFaceGroup = topFaceGroups.get( 0 );
 			final List<Face3D> topFaces = topFaceGroup.getFaces();
-			assertEquals( "Unexpected number of top faces", 1 , topFaces.size() );
+			assertEquals( 1, topFaces.size(), "Unexpected number of top faces" );
 			final Face3D topFace = topFaces.get( 0 );
 			final Tessellation topTessellation = topFace.getTessellation();
 
@@ -148,18 +149,18 @@ extends TestCase
 
 			if ( closed )
 			{
-				assertEquals( "Unexpected number of outlines", 2, topOutlines.size() );
-				assertEquals( "Unexpected outline[ 0 ]", Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.get( 0 ) );
-				assertEquals( "Unexpected outline[ 1 ]", Arrays.asList( 6, 7, 23, 24, 9, 25, 26, 6 ), outlineVertexIndices.get( 1 ) );
+				assertEquals( 2, topOutlines.size(), "Unexpected number of outlines" );
+				assertEquals( Arrays.asList( 0, 1, 2, 19, 20, 13, 21, 22, 15, 16, 17, 18, 0 ), outlineVertexIndices.get( 0 ), "Unexpected outline[ 0 ]" );
+				assertEquals( Arrays.asList( 6, 7, 23, 24, 9, 25, 26, 6 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
 			}
 			else
 			{
-				assertEquals( "Unexpected number of outlines", 5, topOutlines.size() );
-				assertEquals( "Unexpected outline[ 0 ]", Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.get( 0 ) );
-				assertEquals( "Unexpected outline[ 1 ]", Arrays.asList( 20, 6, 7, 21 ), outlineVertexIndices.get( 1 ) );
-				assertEquals( "Unexpected outline[ 2 ]", Arrays.asList( 22, 9, 23 ), outlineVertexIndices.get( 2 ) );
-				assertEquals( "Unexpected outline[ 3 ]", Arrays.asList( 24, 13, 25 ), outlineVertexIndices.get( 3 ) );
-				assertEquals( "Unexpected outline[ 4 ]", Arrays.asList( 26, 15, 16, 17, 18 ), outlineVertexIndices.get( 4 ) );
+				assertEquals( 5, topOutlines.size(), "Unexpected number of outlines" );
+				assertEquals( Arrays.asList( 0, 1, 2, 19 ), outlineVertexIndices.get( 0 ), "Unexpected outline[ 0 ]" );
+				assertEquals( Arrays.asList( 20, 6, 7, 21 ), outlineVertexIndices.get( 1 ), "Unexpected outline[ 1 ]" );
+				assertEquals( Arrays.asList( 22, 9, 23 ), outlineVertexIndices.get( 2 ), "Unexpected outline[ 2 ]" );
+				assertEquals( Arrays.asList( 24, 13, 25 ), outlineVertexIndices.get( 3 ), "Unexpected outline[ 3 ]" );
+				assertEquals( Arrays.asList( 26, 15, 16, 17, 18 ), outlineVertexIndices.get( 4 ), "Unexpected outline[ 4 ]" );
 			}
 
 			closed = !closed;

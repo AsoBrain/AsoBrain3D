@@ -18,7 +18,8 @@
  */
 package ab.j3d;
 
-import junit.framework.*;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test functionality of {@code Polyline2D} class.
@@ -27,8 +28,7 @@ import junit.framework.*;
  * @see Polyline2D
  */
 @SuppressWarnings( "Duplicates" )
-public class TestPolyline2D
-extends TestCase
+class TestPolyline2D
 {
 	/**
 	 * Name of this class.
@@ -38,53 +38,57 @@ extends TestCase
 	/**
 	 * Test constructor for rectangular polyline.
 	 */
-	public void testRectangleConstructor()
+	@Test
+	void testRectangleConstructor()
 	{
 		System.out.println( CLASS_NAME + ".testRectangleConstructor()" );
 
 		final Polyline2D pl = new Polyline2D( 123.0, 456.0 );
-		assertEquals( "rectangle should have 5 points!", 5, pl.getPointCount() );
+		assertEquals( 5, pl.getPointCount(), "rectangle should have 5 points!" );
 
-		assertEquals( "rectangle[ 0 ] is off", new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ) );
-		assertEquals( "rectangle[ 1 ] is off", new PolyPoint2D( 123.0, 0.0, 0.0 ), pl.getPoint( 1 ) );
-		assertEquals( "rectangle[ 2 ] is off", new PolyPoint2D( 123.0, 456.0, 0.0 ), pl.getPoint( 2 ) );
-		assertEquals( "rectangle[ 3 ] is off", new PolyPoint2D( 0.0, 456.0, 0.0 ), pl.getPoint( 3 ) );
-		assertEquals( "rectangle[ 4 ] is off", new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 4 ) );
+		assertEquals( new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ), "rectangle[ 0 ] is off" );
+		assertEquals( new PolyPoint2D( 123.0, 0.0, 0.0 ), pl.getPoint( 1 ), "rectangle[ 1 ] is off" );
+		assertEquals( new PolyPoint2D( 123.0, 456.0, 0.0 ), pl.getPoint( 2 ), "rectangle[ 2 ] is off" );
+		assertEquals( new PolyPoint2D( 0.0, 456.0, 0.0 ), pl.getPoint( 3 ), "rectangle[ 3 ] is off" );
+		assertEquals( new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 4 ), "rectangle[ 4 ] is off" );
 	}
 
 	/**
 	 * Test constructor for horizontal line.
 	 */
-	public void testHorizontalLineConstructor()
+	@Test
+	void testHorizontalLineConstructor()
 	{
 		System.out.println( CLASS_NAME + ".testHorizontalLineConstructor()" );
 
 		final Polyline2D pl = new Polyline2D( 123.0, 0.0 );
-		assertEquals( "horizontal line should have 2 points", 2, pl.getPointCount() );
+		assertEquals( 2, pl.getPointCount(), "horizontal line should have 2 points" );
 
-		assertEquals( "horizontal line[ 0 ] is off", new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ) );
-		assertEquals( "horizontal line[ 1 ] is off", new PolyPoint2D( 123.0, 0.0, 0.0 ), pl.getPoint( 1 ) );
+		assertEquals( new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ), "horizontal line[ 0 ] is off" );
+		assertEquals( new PolyPoint2D( 123.0, 0.0, 0.0 ), pl.getPoint( 1 ), "horizontal line[ 1 ] is off" );
 	}
 
 	/**
 	 * Test constructor for vertical line.
 	 */
-	public void testVerticalLineConstructor()
+	@Test
+	void testVerticalLineConstructor()
 	{
 		System.out.println( CLASS_NAME + ".testVerticalLineConstructor()" );
 
 		final Polyline2D pl = new Polyline2D( 0.0, 456.0 );
-		assertEquals( "vertical line should have 2 points", 2, pl.getPointCount() );
+		assertEquals( 2, pl.getPointCount(), "vertical line should have 2 points" );
 
-		assertEquals( "vertical line[ 0 ] is off", new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ) );
-		assertEquals( "vertical line[ 1 ] is off", new PolyPoint2D( 0.0, 456.0, 0.0 ), pl.getPoint( 1 ) );
+		assertEquals( new PolyPoint2D( 0.0, 0.0, 0.0 ), pl.getPoint( 0 ), "vertical line[ 0 ] is off" );
+		assertEquals( new PolyPoint2D( 0.0, 456.0, 0.0 ), pl.getPoint( 1 ), "vertical line[ 1 ] is off" );
 	}
 
 	/**
 	 * Test getIntersection for two rectangular poly lines. In this test, no
 	 * intersection should be found.
 	 */
-	public void testGetIntersection1()
+	@Test
+	void testGetIntersection1()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersection1()" );
 
@@ -103,14 +107,15 @@ extends TestCase
 		pl2.close();
 
 		final Polyline2D interSection = pl1.getIntersection( pl2 );
-		assertNull( "Intersection found! (but no intersection is possible)", interSection );
+		assertNull( interSection, "Intersection found! (but no intersection is possible)" );
 	}
 
 	/**
 	 * Test getIntersection for two rectangular poly lines. In this test, an
 	 * intersection should be found.
 	 */
-	public void testGetIntersection2()
+	@Test
+	void testGetIntersection2()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersection2()" );
 
@@ -129,7 +134,7 @@ extends TestCase
 		pl2.close();
 
 		final Polyline2D interSection = pl1.getIntersection( pl2 );
-		assertNotNull( "No intersection found! (normal x, y values)", interSection );
+		assertNotNull( interSection, "No intersection found! (normal x, y values)" );
 	}
 
 	/**
@@ -163,7 +168,8 @@ extends TestCase
 	 * one of the value, the text is performed against the difference between X
 	 * and Y, which should be between -tolerance and +tolerance. </li> </ul>
 	 */
-	public void testGetIntersection3()
+	@Test
+	void testGetIntersection3()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersection3()" );
 
@@ -182,14 +188,15 @@ extends TestCase
 		pl2.close();
 
 		final Polyline2D interSection = pl1.getIntersection( pl2 );
-		assertNotNull( "No intersection found! (large x value)", interSection );
+		assertNotNull( interSection, "No intersection found! (large x value)" );
 	}
 
 	/**
 	 * Tests intersection of a rectangle with a path that intersects with the
 	 * rectangle's corners.
 	 */
-	public void testGetIntersection4()
+	@Test
+	void testGetIntersection4()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersection4()" );
 
@@ -211,14 +218,15 @@ extends TestCase
 		expected.addLineSegment( 700.0, 400.0 );
 
 		final Polyline2D intersection = convex.getIntersection( expected );
-		assertEquals( "Unexpected result.", expected, intersection );
+		assertEquals( expected, intersection, "Unexpected result." );
 	}
 
 	/**
 	 * Tests various intersections of a convex and a path, where the path
 	 * overlaps one of the convex's edges.
 	 */
-	public void testGetIntersection5()
+	@Test
+	void testGetIntersection5()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersection5()" );
 
@@ -240,7 +248,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", path, intersection );
+				assertEquals( path, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -275,7 +283,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -309,7 +317,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -343,7 +351,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -378,7 +386,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -412,7 +420,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -448,7 +456,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -481,7 +489,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -515,7 +523,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -547,7 +555,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -579,7 +587,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{
@@ -611,7 +619,7 @@ extends TestCase
 			try
 			{
 				final Polyline2D intersection = convex.getIntersection( path );
-				assertEquals( "Unexpected result.", expected, intersection );
+				assertEquals( expected, intersection, "Unexpected result." );
 			}
 			catch ( final RuntimeException e )
 			{

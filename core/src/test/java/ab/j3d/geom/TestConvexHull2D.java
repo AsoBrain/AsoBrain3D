@@ -20,7 +20,8 @@
  */
 package ab.j3d.geom;
 
-import junit.framework.*;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit test for the {@link ConvexHull2D} class.
@@ -28,8 +29,7 @@ import junit.framework.*;
  * @author  G. Meinders
  * @version $Revision$ $Date$
  */
-public class TestConvexHull2D
-	extends TestCase
+class TestConvexHull2D
 {
 	/**
 	 * Tests {@link ConvexHull2D#size()}.
@@ -49,7 +49,8 @@ public class TestConvexHull2D
 	 * </pre>
 	 * Note that points C and F are inside the convex hull.
 	 */
-	public void testSize()
+	@Test
+	void testSize()
 	{
 		final ConvexHull2D convex = new ConvexHull2D( 6 );
 		convex.add( -1.0, -1.0 ); // A
@@ -58,7 +59,7 @@ public class TestConvexHull2D
 		convex.add( 2.0, 0.0 );   // D
 		convex.add( -2.0, 2.0 );  // E
 		convex.add( -1.0, 0.0 );  // F
-		assertEquals( "Unexpected value.", 4, convex.size() );
+		assertEquals( 4, convex.size(), "Unexpected value." );
 	}
 
 	/**
@@ -79,7 +80,8 @@ public class TestConvexHull2D
 	 * </pre>
 	 * Note that points C and F are inside the convex hull.
 	 */
-	public void testArea()
+	@Test
+	void testArea()
 	{
 		final ConvexHull2D convex = new ConvexHull2D( 6 );
 		convex.add( -1.0, -1.0 ); // A
@@ -88,6 +90,6 @@ public class TestConvexHull2D
 		convex.add( 2.0, 0.0 );   // D
 		convex.add( -2.0, 2.0 );  // E
 		convex.add( -1.0, 0.0 );  // F
-		assertEquals( "Unexpected value.", 8.0, convex.area(), 0.0 );
+		assertEquals( 8.0, convex.area(), 0.0, "Unexpected value." );
 	}
 }

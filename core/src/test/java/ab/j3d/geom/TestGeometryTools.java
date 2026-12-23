@@ -18,20 +18,20 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
 import static ab.j3d.geom.GeometryTools.*;
 import ab.j3d.junit.*;
-import static org.junit.Assert.*;
-import org.junit.*;
 
 /**
  * This class tests the {@link GeometryTools} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestGeometryTools
+class TestGeometryTools
 {
 	/**
 	 * Name of this class.
@@ -43,7 +43,7 @@ public class TestGeometryTools
 	 * method.
 	 */
 	@Test
-	public void testTestOrientedBoundingBoxIntersection()
+	void testTestOrientedBoundingBoxIntersection()
 	{
 		System.out.println( CLASS_NAME + ".testTestOrientedBoundingBoxIntersection()" );
 
@@ -54,7 +54,7 @@ public class TestGeometryTools
 			0.0, 0.0, 1.0, 0.0,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
-			assertFalse( "Expected no collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertFalse( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected no collision" );
 		}
 
 		{
@@ -64,7 +64,7 @@ public class TestGeometryTools
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.0,
 			0.0, 1.0, 0.0, 10.5 );
-			assertFalse( "Expected no collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertFalse( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected no collision" );
 		}
 
 		{
@@ -74,7 +74,7 @@ public class TestGeometryTools
 			1.0, 0.0, 0.0, 184.3,
 			0.0, 1.0, 0.0, 0.0,
 			0.0, 0.0, 1.0, 195.5 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 
 		{
@@ -84,7 +84,7 @@ public class TestGeometryTools
 			1.0, 0.0, 0.0, 184.3,
 			0.0, 1.0, 0.0, 0.0,
 			0.0, 0.0, 1.0, 195.5 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 
 		{
@@ -94,7 +94,7 @@ public class TestGeometryTools
 			0.0, 0.0, 1.0, 336.6,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 
 		{
@@ -104,7 +104,7 @@ public class TestGeometryTools
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.1,
 			0.0, 1.0, 0.0, 10.5 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 
 		{
@@ -114,7 +114,7 @@ public class TestGeometryTools
 			1.0, 0.0, 0.0, 11.0,
 			0.0, 0.0, -1.0, 0.1,
 			0.0, 1.0, 0.0, 10.5 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 
 		{
@@ -124,7 +124,7 @@ public class TestGeometryTools
 			0.0, 0.0, 1.0, 581.9,
 			1.0, 0.0, 0.0, 0.0,
 			0.0, 1.0, 0.0, 18.0 );
-			assertTrue( "Expected collision", testOrientedBoundingBoxIntersection( first, secondToFirst, second ) );
+			assertTrue( testOrientedBoundingBoxIntersection( first, secondToFirst, second ), "Expected collision" );
 		}
 	}
 
@@ -133,7 +133,7 @@ public class TestGeometryTools
 	 * method.
 	 */
 	@Test
-	public void testGetIntersectionBetweenRayAndPolygon()
+	void testGetIntersectionBetweenRayAndPolygon()
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersectionBetweenRayAndPolygon()" );
 
@@ -221,7 +221,7 @@ public class TestGeometryTools
 
 			final Vector3D result = getIntersectionBetweenRayAndPolygon( test._polygon, test._ray );
 
-			assertEquals( description, test._expected, result );
+			assertEquals( test._expected, result, description );
 		}
 	}
 
@@ -231,7 +231,7 @@ public class TestGeometryTools
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testGetIntersectionBetweenRayAndPlane()
+	void testGetIntersectionBetweenRayAndPlane()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersectionBetweenRayAndPlane()" );
@@ -374,7 +374,7 @@ public class TestGeometryTools
 					fail( description + " should have thrown exception" );
 				}
 
-				assertEquals( description, test._expected, result );
+				assertEquals( test._expected, result, description );
 			}
 			catch ( final Exception e )
 			{
@@ -384,70 +384,55 @@ public class TestGeometryTools
 					throw e;
 				}
 
-				assertEquals( description + " threw wrong exception", expectedException, e.getClass() );
+				assertEquals( expectedException, e.getClass(), description + " threw wrong exception" );
 			}
 		}
 	}
 
 	@Test
-	public void testGetIntersectionBetweenRayAndBox()
+	void testGetIntersectionBetweenRayAndBox()
 	{
 		final Bounds3D bounds = new Bounds3D( new Vector3D( -10, -20, -30 ), new Vector3D( 30, 10, 20 ) );
 
 		// Ray from X- to X+
-		assertEquals( "Unexpected intersection.", new Vector3D( -10, 0, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, 0, 0 ), Vector3D.POSITIVE_X_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( -10, -20, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, -20, 0 ), Vector3D.POSITIVE_X_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, -30, 0 ), Vector3D.POSITIVE_X_AXIS ) );
+		assertEquals( new Vector3D( -10, 0, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, 0, 0 ), Vector3D.POSITIVE_X_AXIS ), "Unexpected intersection." );
+		assertEquals( new Vector3D( -10, -20, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, -20, 0 ), Vector3D.POSITIVE_X_AXIS ), "Unexpected intersection on box edge." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( -50, -30, 0 ), Vector3D.POSITIVE_X_AXIS ), "Expected no intersection." );
 
 		// Ray from X+ to X-
-		assertEquals( "Unexpected intersection.", new Vector3D( 30, 0, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, 0, 0 ), Vector3D.NEGATIVE_X_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( 30, -20, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, -20, 0 ), Vector3D.NEGATIVE_X_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, -30, 0 ), Vector3D.NEGATIVE_X_AXIS ) );
+		assertEquals( new Vector3D( 30, 0, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, 0, 0 ), Vector3D.NEGATIVE_X_AXIS ), "Unexpected intersection." );
+		assertEquals( new Vector3D( 30, -20, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, -20, 0 ), Vector3D.NEGATIVE_X_AXIS ), "Unexpected intersection on box edge." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( 50, -30, 0 ), Vector3D.NEGATIVE_X_AXIS ), "Expected no intersection." );
 
 		// Ray from Y- to Y+
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, -40 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( -10, -20, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( -10, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( 0, -20, -30 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, -30 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "Unexpected intersection.", new Vector3D( 5, -20, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 5, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( 30, -20, 0 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 30, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( 0, -20, 20 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, 20 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( 40, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, 30 ), Vector3D.POSITIVE_Y_AXIS ) );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ), "Expected no intersection." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, -40 ), Vector3D.POSITIVE_Y_AXIS ), "Expected no intersection." );
+		assertEquals( new Vector3D( -10, -20, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -10, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ), "Unexpected intersection on box edge." );
+		assertEquals( new Vector3D( 0, -20, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, -30 ), Vector3D.POSITIVE_Y_AXIS ), "Unexpected intersection on box edge." );
+		assertEquals( new Vector3D( 5, -20, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 5, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ), "Unexpected intersection." );
+		assertEquals( new Vector3D( 30, -20, 0 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 30, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ), "Unexpected intersection on box edge." );
+		assertEquals( new Vector3D( 0, -20, 20 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, 20 ), Vector3D.POSITIVE_Y_AXIS ), "Unexpected intersection on box edge." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( 40, -50, 0 ), Vector3D.POSITIVE_Y_AXIS ), "Expected no intersection." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -50, 30 ), Vector3D.POSITIVE_Y_AXIS ), "Expected no intersection." );
 
 		// Ray from Z- to Z+
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( -10, 0, -30 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( -10, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ) );
-		assertEquals( "Unexpected intersection.", new Vector3D( 5, 0, -30 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 5, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ) );
-		assertEquals( "Unexpected intersection on box edge.", new Vector3D( 30, 0, -30 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 30, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ) );
-		assertNull( "Expected no intersection.", getIntersectionBetweenRayAndBox( bounds, new Vector3D( 40, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ) );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ), "Expected no intersection." );
+		assertEquals( new Vector3D( -10, 0, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -10, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ), "Unexpected intersection on box edge." );
+		assertEquals( new Vector3D( 5, 0, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 5, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ), "Unexpected intersection." );
+		assertEquals( new Vector3D( 30, 0, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 30, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ), "Unexpected intersection on box edge." );
+		assertNull( getIntersectionBetweenRayAndBox( bounds, new Vector3D( 40, 0, -50 ), Vector3D.POSITIVE_Z_AXIS ), "Expected no intersection." );
 
 		// Ray not axis-aligned
-		assertEquals( "Unexpected intersection.", new Vector3D( -10, 5, 2.5 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, 0, 0 ), Vector3D.normalize( 2, 1, 0.5 ) ) );
-		assertEquals( "Unexpected intersection.", new Vector3D( 2.5, -20, 5 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -30, 0 ), Vector3D.normalize( 0.5, 2, 1 ) ) );
-		assertEquals( "Unexpected intersection.", new Vector3D( 5, 2.5, -30 ),
-		              getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, 0, -40 ), Vector3D.normalize( 1, 0.5, 2 ) ) );
+		assertEquals( new Vector3D( -10, 5, 2.5 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( -20, 0, 0 ), Vector3D.normalize( 2, 1, 0.5 ) ), "Unexpected intersection." );
+		assertEquals( new Vector3D( 2.5, -20, 5 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, -30, 0 ), Vector3D.normalize( 0.5, 2, 1 ) ), "Unexpected intersection." );
+		assertEquals( new Vector3D( 5, 2.5, -30 ), getIntersectionBetweenRayAndBox( bounds, new Vector3D( 0, 0, -40 ), Vector3D.normalize( 1, 0.5, 2 ) ), "Unexpected intersection." );
 	}
 
 	/**
 	 * Test the {@link GeometryTools#getPlaneNormal} method.
 	 */
 	@Test
-	public void testGetPlaneNormal()
+	void testGetPlaneNormal()
 	{
 		System.out.println( CLASS_NAME + ".testGetPlaneNormal()" );
 
@@ -519,7 +504,7 @@ public class TestGeometryTools
 
 			final Vector3D expected = test._expected;
 			final Vector3D actual = getPlaneNormal( test._p1, test._p2, test._p3 );
-			assertNotNull( description + ": Could not determine plane normal", actual );
+			assertNotNull( actual, description + ": Could not determine plane normal" );
 
 			Vector3DTester.assertEquals( description, expected, actual, 0.0001 );
 		}
@@ -531,7 +516,7 @@ public class TestGeometryTools
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testIsPointInsidePolygon()
+	void testIsPointInsidePolygon()
 	{
 		System.out.println( CLASS_NAME + ".testIsPointInsidePolygon()" );
 
@@ -775,7 +760,7 @@ public class TestGeometryTools
 			final String description = "Test #" + ( i + 1 );
 
 			final boolean result = isPointInsidePolygon( test._polygon, test._x, test._y, test._z );
-			assertEquals( description, test._expected, result );
+			assertEquals( test._expected, result, description );
 		}
 	}
 
@@ -783,36 +768,36 @@ public class TestGeometryTools
 	 * Unit test for {@link GeometryTools#testSphereCylinderIntersection}.
 	 */
 	@Test
-	public void testIntersectSphereCylinder()
+	void testIntersectSphereCylinder()
 	{
 		// Obvious intersections and misses.
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, 1.0, 1.0, 2.0, 1.0 ) );
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 2.0, 1.0, 1.0, 1.0, 2.0, 1.0 ) );
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 1.0, 2.0, 1.0, 1.0, 2.0, 1.0 ) );
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, -0.5, 1.0, 2.0, 1.0 ) );
+		assertTrue( testSphereCylinderIntersection( 1.0, 1.0, 1.0, 1.0, 2.0, 1.0 ), "Unexpected result." );
+		assertFalse( testSphereCylinderIntersection( 2.0, 1.0, 1.0, 1.0, 2.0, 1.0 ), "Unexpected result." );
+		assertFalse( testSphereCylinderIntersection( 1.0, 2.0, 1.0, 1.0, 2.0, 1.0 ), "Unexpected result." );
+		assertTrue( testSphereCylinderIntersection( 1.0, 1.0, -0.5, 1.0, 2.0, 1.0 ), "Unexpected result." );
 
 		// Sphere center below cylinder. (extreme cases)
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, -Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ), 1.0, 2.0, 1.0 ) );
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, -Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ) - 0.001, 1.0, 2.0, 1.0 ) );
+		assertTrue( testSphereCylinderIntersection( 1.0, 1.0, -Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ), 1.0, 2.0, 1.0 ), "Unexpected result." );
+		assertFalse( testSphereCylinderIntersection( 1.0, 1.0, -Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ) - 0.001, 1.0, 2.0, 1.0 ), "Unexpected result." );
 
 		// Sphere center above cylinder. (extreme cases)
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, 2.0 + Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ), 1.0, 2.0, 1.0 ) );
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 1.0, 1.0, 2.0 + Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ) + 0.001, 1.0, 2.0, 1.0 ) );
+		assertTrue( testSphereCylinderIntersection( 1.0, 1.0, 2.0 + Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ), 1.0, 2.0, 1.0 ), "Unexpected result." );
+		assertFalse( testSphereCylinderIntersection( 1.0, 1.0, 2.0 + Math.sqrt( 2.0 * Math.sqrt( 2.0 ) - 2.0 ) + 0.001, 1.0, 2.0, 1.0 ), "Unexpected result." );
 
 		// Sphere center on cylinder center line.
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, -1.001, 1.0, 1.0, 1.0 ) );
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, -1.0, 1.0, 1.0, 1.0 ) );
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, 0.0, 1.0, 1.0, 1.0 ) );
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, 1.0, 1.0, 1.0, 1.0 ) );
-		assertTrue( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, 2.0, 1.0, 1.0, 1.0 ) );
-		assertFalse( "Unexpected result.", testSphereCylinderIntersection( 0.0, 0.0, 2.001, 1.0, 1.0, 1.0 ) );
+		assertFalse( testSphereCylinderIntersection( 0.0, 0.0, -1.001, 1.0, 1.0, 1.0 ), "Unexpected result." );
+		assertTrue( testSphereCylinderIntersection( 0.0, 0.0, -1.0, 1.0, 1.0, 1.0 ), "Unexpected result." );
+		assertTrue( testSphereCylinderIntersection( 0.0, 0.0, 0.0, 1.0, 1.0, 1.0 ), "Unexpected result." );
+		assertTrue( testSphereCylinderIntersection( 0.0, 0.0, 1.0, 1.0, 1.0, 1.0 ), "Unexpected result." );
+		assertTrue( testSphereCylinderIntersection( 0.0, 0.0, 2.0, 1.0, 1.0, 1.0 ), "Unexpected result." );
+		assertFalse( testSphereCylinderIntersection( 0.0, 0.0, 2.001, 1.0, 1.0, 1.0 ), "Unexpected result." );
 	}
 
 	/**
 	 * Unit test for {@link GeometryTools#testCylinderContainsPoint}.
 	 */
 	@Test
-	public void testCylinderContainsPoint()
+	void testCylinderContainsPoint()
 	{
 		System.out.println( CLASS_NAME + ".testCylinderContainsPoint" );
 
@@ -828,59 +813,59 @@ public class TestGeometryTools
 				final boolean xInRange = ( x >= -radius ) && ( x <= radius );
 				final double diagonal = Math.sqrt( 0.5 ) * x;
 
-				assertEquals( "Unexpected result", zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, z, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, z, height, radius ) );
+				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, z, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, z, height, radius ), "Unexpected result" );
 
 				// Z+
-				assertEquals( "Unexpected result", zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, z, 0.0, 0.0, 1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, z, 0.0, 0.0, 1.0, height, radius ) );
+				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, z, 0.0, 0.0, 1.0, height, radius ), "Unexpected result" );
 
 				// Z-
-				assertEquals( "Unexpected result", zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, -z, 0.0, 0.0, -1.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, -z, 0.0, 0.0, -1.0, height, radius ) );
+				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( 0.0, 0.0, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, 0.0, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, diagonal, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, x, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, diagonal, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, 0.0, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -diagonal, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -x, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -diagonal, -z, 0.0, 0.0, -1.0, height, radius ), "Unexpected result" );
 
 				// X+
-				assertEquals( "Unexpected result", zInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, 0.0, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, x, 0.0, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, diagonal, diagonal, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, x, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -diagonal, diagonal, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -x, 0.0, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -diagonal, -diagonal, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, -x, 1.0, 0.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, diagonal, -diagonal, 1.0, 0.0, 0.0, height, radius ) );
+				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, 0.0, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, x, 0.0, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, diagonal, diagonal, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, x, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -diagonal, diagonal, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -x, 0.0, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, -diagonal, -diagonal, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, 0.0, -x, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( z, diagonal, -diagonal, 1.0, 0.0, 0.0, height, radius ), "Unexpected result" );
 
 				// Y-
-				assertEquals( "Unexpected result", zInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, 0.0, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, -z, 0.0, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -z, diagonal, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, x, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -z, diagonal, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, -z, 0.0, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -z, -diagonal, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, -x, 0.0, -1.0, 0.0, height, radius ) );
-				assertEquals( "Unexpected result", zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -z, -diagonal, 0.0, -1.0, 0.0, height, radius ) );
+				assertEquals( zInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, 0.0, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( x, -z, 0.0, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -z, diagonal, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, x, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -z, diagonal, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -x, -z, 0.0, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( -diagonal, -z, -diagonal, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( 0.0, -z, -x, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
+				assertEquals( zInRange && xInRange, GeometryTools.testCylinderContainsPoint( diagonal, -z, -diagonal, 0.0, -1.0, 0.0, height, radius ), "Unexpected result" );
 			}
 		}
 	}
@@ -889,7 +874,7 @@ public class TestGeometryTools
 	 * Test {@link GeometryTools#getTriangleArea(Vector2D, Vector2D, Vector2D)}.
 	 */
 	@Test
-	public void testGetTriangleArea()
+	void testGetTriangleArea()
 	{
 		System.out.println( CLASS_NAME + ".testGetTriangleArea" );
 
@@ -897,28 +882,28 @@ public class TestGeometryTools
 			final Vector2D p1 = Vector2D.ZERO;
 			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
 			final Vector2D p3 = new Vector2D( 10.0, 10.0 );
-			assertEquals( "Test #1", 50.000, getTriangleArea( p1, p2, p3 ), 0.001 );
+			assertEquals( 50.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #1" );
 		}
 
 		{
 			final Vector2D p1 = Vector2D.ZERO;
 			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
 			final Vector2D p3 = new Vector2D( 20.0, 10.0 );
-			assertEquals( "Test #2", 49.999, getTriangleArea( p1, p2, p3 ), 0.001 );
+			assertEquals( 49.999, getTriangleArea( p1, p2, p3 ), 0.001, "Test #2" );
 		}
 
 		{
 			final Vector2D p1 = Vector2D.ZERO;
 			final Vector2D p2 = new Vector2D( 10.0, 0.0 );
 			final Vector2D p3 = new Vector2D( 5.0, 10.0 );
-			assertEquals( "Test #3", 50.000, getTriangleArea( p1, p2, p3 ), 0.001 );
+			assertEquals( 50.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #3" );
 		}
 
 		{
 			final Vector2D p1 = Vector2D.ZERO;
 			final Vector2D p2 = Vector2D.ZERO;
 			final Vector2D p3 = new Vector2D( 0.0, 10.0 );
-			assertEquals( "Test #4", 0.000, getTriangleArea( p1, p2, p3 ), 0.001 );
+			assertEquals( 0.000, getTriangleArea( p1, p2, p3 ), 0.001, "Test #4" );
 		}
 	}
 }

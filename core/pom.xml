@@ -7,12 +7,12 @@
 	<parent>
 		<groupId>com.asobrain.ab3d</groupId>
 		<artifactId>ab3d</artifactId>
-		<version>1.26.0-SNAPSHOT</version>
+		<version>2.0.3-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>ab3d-core</artifactId>
 	<description>3D core library. Includes geometry classes and a scene graph model.</description>
-	<version>1.26.0-SNAPSHOT</version>
+	<version>2.0.3-SNAPSHOT</version>
 
 	<dependencies>
 		<dependency>
@@ -24,9 +24,23 @@
 			<artifactId>annotations</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<scope>compile</scope>
+			<groupId>org.jspecify</groupId>
+			<artifactId>jspecify</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+		</dependency>
+		<!-- For the ab.j3d.junit helpers; only their users need it, and they bring their own. -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-api</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 

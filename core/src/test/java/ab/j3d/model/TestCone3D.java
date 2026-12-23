@@ -18,18 +18,17 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import junit.framework.*;
 
 /**
  * Unit test for {@link Cone3D} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestCone3D
-extends TestCase
+class TestCone3D
 {
 	/**
 	 * Name of this class.
@@ -41,7 +40,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testConstructor()
+	@Test
+	void testConstructor()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testConstructor" );

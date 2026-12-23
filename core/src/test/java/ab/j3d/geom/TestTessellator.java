@@ -18,6 +18,8 @@
  */
 package ab.j3d.geom;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
@@ -26,22 +28,21 @@ import java.util.List;
 import ab.j3d.*;
 import ab.j3d.awt.*;
 import ab.j3d.model.*;
-import junit.framework.*;
 
 /**
  * Unit test for the {@link Tessellator}.
  *
  * @author G. Meinders
  */
-public class TestTessellator
-extends TestCase
+class TestTessellator
 {
 	/**
 	 * Test some extra shapes to test basic tessellator functionality.
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testExtremeShapes()
+	@Test
+	void testExtremeShapes()
 	throws Exception
 	{
 		{
@@ -52,7 +53,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
+			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
@@ -64,7 +65,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
+			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
@@ -77,7 +78,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
+			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
@@ -90,7 +91,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertTrue( "Expected no primitives.", primitives.isEmpty() );
+			assertTrue( primitives.isEmpty(), "Expected no primitives." );
 		}
 
 		{
@@ -105,7 +106,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
+			assertFalse( primitives.isEmpty(), "Expected primitives." );
 		}
 
 		{
@@ -124,7 +125,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			tessellator.getCounterClockwiseOutlines();
 
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
+			assertFalse( primitives.isEmpty(), "Expected primitives." );
 		}
 
 		{
@@ -142,7 +143,7 @@ extends TestCase
 			final Collection<TessellationPrimitive> primitives = tessellator.getCounterClockwisePrimitives();
 			checkIntegrity( tessellator );
 
-			assertFalse( "Expected primitives.", primitives.isEmpty() );
+			assertFalse( primitives.isEmpty(), "Expected primitives." );
 		}
 	}
 
@@ -151,7 +152,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testE()
+	@Test
+	void testE()
 	throws Exception
 	{
 		/*

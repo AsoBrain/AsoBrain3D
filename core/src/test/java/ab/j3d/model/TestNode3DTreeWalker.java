@@ -20,10 +20,11 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
-import junit.framework.*;
 import org.jetbrains.annotations.*;
 
 /**
@@ -32,8 +33,7 @@ import org.jetbrains.annotations.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
-public class TestNode3DTreeWalker
-	extends TestCase
+class TestNode3DTreeWalker
 {
 	/**
 	 * Name of this class.
@@ -76,11 +76,10 @@ public class TestNode3DTreeWalker
 	 * </pre>
 	 * @throws  Exception if set-up failed.
 	 */
-	@Override
+	@BeforeEach
 	protected void setUp()
 		throws Exception
 	{
-		super.setUp();
 
 		final Node3D root = new Node3D();
 		final Node3D transform1 = new Transform3D( Matrix3D.getTranslation( 10.0, 0.0, 0.0 ) );
@@ -131,7 +130,8 @@ public class TestNode3DTreeWalker
 	 *
 	 * @throws  Exception if the test fails.
 	 */
-	public void testWalk()
+	@Test
+	void testWalk()
 		throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testWalk()" );
@@ -157,17 +157,17 @@ public class TestNode3DTreeWalker
 				if ( expectedParent != null )
 				{
 					expectedParent = exptectedToCollectedPath.get( expectedParent );
-					assertNotNull( "Error in unit test data, path[" + i + " ] does not point to previously visited path", expectedParent );
+					assertNotNull( expectedParent, "Error in unit test data, path[" + i + " ] does not point to previously visited path" );
 				}
 
-				assertSame( "paths[" + i + "].node", expectedPath.getNode(), visitedPath.getNode() );
-				assertEquals( "paths[" + i + "].transform", expectedPath.getTransform(), visitedPath.getTransform() );
-				assertEquals( "paths[" + i + "].parent", expectedParent, visitedPath.getParent() );
+				assertSame( expectedPath.getNode(), visitedPath.getNode(), "paths[" + i + "].node" );
+				assertEquals( expectedPath.getTransform(), visitedPath.getTransform(), "paths[" + i + "].transform" );
+				assertEquals( expectedParent, visitedPath.getParent(), "paths[" + i + "].parent" );
 
 				exptectedToCollectedPath.put( expectedPath, visitedPath );
 			}
 
-			assertEquals( "Unexpected number of visited nodes (abortAt=" + abortAt + ')', expectedNumberOfVisitedPaths, visitedPaths.size() );
+			assertEquals( expectedNumberOfVisitedPaths, visitedPaths.size(), "Unexpected number of visited nodes (abortAt=" + abortAt + ')' );
 		}
 	}
 

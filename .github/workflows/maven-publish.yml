@@ -28,18 +28,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - id: setupJava
-        name: Set up JDK 8
+        name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '8'
+          java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
-
-      - name: Adjust Maven toolchains.xml
-        run: |
-          cd ~/.m2/
-          mv toolchains.xml toolchains.xml.bak
-          sed 's@<version>8</version>@<version>1.8</version>@' <toolchains.xml.bak >toolchains.xml
 
       - name: Install virtual frame buffer
         run: |
@@ -56,9 +50,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" == "push" ]
           then
-            mvn -B -s settings.xml deploy -Pjogl1 -Pwebstart -Ddependency-check.skip
+            mvn -B -s settings.xml deploy -Pwebstart -Ddependency-check.skip
           else
-            mvn -B -s settings.xml verify -Pjogl1 -Pwebstart -Ddependency-check.skip
+            mvn -B -s settings.xml verify -Pwebstart -Ddependency-check.skip
           fi
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_IVENZA_NET_USERNAME }}

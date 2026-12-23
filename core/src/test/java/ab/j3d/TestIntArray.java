@@ -20,9 +20,10 @@
  */
 package ab.j3d;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
-import junit.framework.*;
 
 /**
  * Test for the {@link IntArray} class.
@@ -30,8 +31,7 @@ import junit.framework.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
-public class TestIntArray
-	extends TestCase
+class TestIntArray
 {
 	private void assertData( final IntArray actual, final int... expectedData )
 	{
@@ -40,17 +40,17 @@ public class TestIntArray
 
 	private void assertData( final IntArray actual, final int[] expectedData, final int expectedSize, final int expectedCapacity )
 	{
-		assertNotNull( "No 'actual' array!", actual );
+		assertNotNull( actual, "No 'actual' array!" );
 		final int[] actualData = actual.getData();
-		assertNotNull( "No 'actual' data!", actualData );
-		assertEquals( "Size mistmatch", expectedSize, actual.getSize() );
+		assertNotNull( actualData, "No 'actual' data!" );
+		assertEquals( expectedSize, actual.getSize(), "Size mistmatch" );
 		if ( expectedCapacity > 0 )
 		{
-			assertEquals( "Capacity mistmatch", expectedCapacity, actualData.length );
+			assertEquals( expectedCapacity, actualData.length, "Capacity mistmatch" );
 		}
 		for ( int i = 0; i < expectedSize; i++ )
 		{
-			assertEquals( "Element[" + i + "] mismatch", expectedData[ i ], actualData[ i ] );
+			assertEquals( expectedData[ i ], actualData[ i ], "Element[" + i + "] mismatch" );
 		}
 	}
 
@@ -59,7 +59,8 @@ public class TestIntArray
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testAddCollection()
+	@Test
+	void testAddCollection()
 		throws Exception
 	{
 		final IntArray array = new IntArray();

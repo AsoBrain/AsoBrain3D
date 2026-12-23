@@ -19,7 +19,7 @@
 package ab.j3d.junit;
 
 import ab.j3d.*;
-import org.junit.*;
+import org.junit.jupiter.api.*;
 
 /**
  * JUnit unit tool class to help with testing {@link Matrix3D} objects.
@@ -92,7 +92,7 @@ public class Matrix3DTester
 		final String messageSuffix = "\n\nmatrix1 =\n" + matrix1.toFriendlyString()
 		                             + "\n\nmatrix2 =\n" + matrix2.toFriendlyString();
 
-		Assert.assertEquals( actualPrefix + "Has incorrect distance." + messageSuffix, expectedDistance, distance, delta );
+		Assertions.assertEquals( expectedDistance, distance, delta, actualPrefix + "Has incorrect distance." + messageSuffix );
 	}
 
 	/**
@@ -126,9 +126,9 @@ public class Matrix3DTester
 		                             + "\n\nmatrix =\n" + matrix.toFriendlyString()
 		                             + "\n\nrelativeMatrix =\n" + relativeMatrix.toFriendlyString();
 
-		Assert.assertEquals( actualPrefix + "Incorrect relative X-value." + messageSuffix, expectedX, relativeMatrix.xo, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect relative Y-value." + messageSuffix, expectedY, relativeMatrix.yo, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect relative Z-value." + messageSuffix, expectedZ, relativeMatrix.zo, delta );
+		Assertions.assertEquals( expectedX, relativeMatrix.xo, delta, actualPrefix + "Incorrect relative X-value." + messageSuffix );
+		Assertions.assertEquals( expectedY, relativeMatrix.yo, delta, actualPrefix + "Incorrect relative Y-value." + messageSuffix );
+		Assertions.assertEquals( expectedZ, relativeMatrix.zo, delta, actualPrefix + "Incorrect relative Z-value." + messageSuffix );
 	}
 
 	/**
@@ -171,15 +171,15 @@ public class Matrix3DTester
 
 		if ( direction < 0 )
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'xo < 0', but it isn't." + messageSuffix, relativeMatrix.xo < delta );
+			Assertions.assertTrue( relativeMatrix.xo < delta, actualPrefix + "Should have 'xo < 0', but it isn't." + messageSuffix );
 		}
 		else if ( direction == 0 )
 		{
-			Assert.assertEquals( actualPrefix + "Should have 'xo = 0', but it isn't." + messageSuffix, 0.0, relativeMatrix.xo, delta );
+			Assertions.assertEquals( 0.0, relativeMatrix.xo, delta, actualPrefix + "Should have 'xo = 0', but it isn't." + messageSuffix );
 		}
 		else /* direction > 0 */
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'xo > 0', but it isn't." + messageSuffix, relativeMatrix.xo > -delta );
+			Assertions.assertTrue( relativeMatrix.xo > -delta, actualPrefix + "Should have 'xo > 0', but it isn't." + messageSuffix );
 		}
 	}
 
@@ -223,15 +223,15 @@ public class Matrix3DTester
 
 		if ( direction < 0 )
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'yo < 0', but it isn't." + messageSuffix, relativeMatrix.yo < delta );
+			Assertions.assertTrue( relativeMatrix.yo < delta, actualPrefix + "Should have 'yo < 0', but it isn't." + messageSuffix );
 		}
 		else if ( direction == 0 )
 		{
-			Assert.assertEquals( actualPrefix + "Should have 'yo = 0', but it isn't." + messageSuffix, 0.0, relativeMatrix.yo, delta );
+			Assertions.assertEquals( 0.0, relativeMatrix.yo, delta, actualPrefix + "Should have 'yo = 0', but it isn't." + messageSuffix );
 		}
 		else /* direction > 0 */
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'yo > 0', but it isn't." + messageSuffix, relativeMatrix.yo > -delta );
+			Assertions.assertTrue( relativeMatrix.yo > -delta, actualPrefix + "Should have 'yo > 0', but it isn't." + messageSuffix );
 		}
 	}
 
@@ -275,15 +275,15 @@ public class Matrix3DTester
 
 		if ( direction < 0 )
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'zo < 0', but it isn't." + messageSuffix, relativeMatrix.zo < delta );
+			Assertions.assertTrue( relativeMatrix.zo < delta, actualPrefix + "Should have 'zo < 0', but it isn't." + messageSuffix );
 		}
 		else if ( direction == 0 )
 		{
-			Assert.assertEquals( actualPrefix + "Should have 'zo = 0', but it isn't." + messageSuffix, 0.0, relativeMatrix.zo, delta );
+			Assertions.assertEquals( 0.0, relativeMatrix.zo, delta, actualPrefix + "Should have 'zo = 0', but it isn't." + messageSuffix );
 		}
 		else /*   direction > 0 */
 		{
-			Assert.assertTrue( actualPrefix + "Should have 'zo > 0', but it isn't." + messageSuffix, relativeMatrix.zo > -delta );
+			Assertions.assertTrue( relativeMatrix.zo > -delta, actualPrefix + "Should have 'zo > 0', but it isn't." + messageSuffix );
 		}
 	}
 
@@ -311,17 +311,17 @@ public class Matrix3DTester
 	{
 		final String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'xx' value.", expected.xx, actual.xx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'xy' value.", expected.xy, actual.xy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'xz' value.", expected.xz, actual.xz, delta );
+		Assertions.assertEquals( expected.xx, actual.xx, delta, actualPrefix + "Incorrect 'xx' value." );
+		Assertions.assertEquals( expected.xy, actual.xy, delta, actualPrefix + "Incorrect 'xy' value." );
+		Assertions.assertEquals( expected.xz, actual.xz, delta, actualPrefix + "Incorrect 'xz' value." );
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'yx' value.", expected.yx, actual.yx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yy' value.", expected.yy, actual.yy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yz' value.", expected.yz, actual.yz, delta );
+		Assertions.assertEquals( expected.yx, actual.yx, delta, actualPrefix + "Incorrect 'yx' value." );
+		Assertions.assertEquals( expected.yy, actual.yy, delta, actualPrefix + "Incorrect 'yy' value." );
+		Assertions.assertEquals( expected.yz, actual.yz, delta, actualPrefix + "Incorrect 'yz' value." );
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'zx' value.", expected.zx, actual.zx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zy' value.", expected.zy, actual.zy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zz' value.", expected.zz, actual.zz, delta );
+		Assertions.assertEquals( expected.zx, actual.zx, delta, actualPrefix + "Incorrect 'zx' value." );
+		Assertions.assertEquals( expected.zy, actual.zy, delta, actualPrefix + "Incorrect 'zy' value." );
+		Assertions.assertEquals( expected.zz, actual.zz, delta, actualPrefix + "Incorrect 'zz' value." );
 	}
 
 	/**
@@ -348,9 +348,9 @@ public class Matrix3DTester
 	{
 		final String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'xo' value.", expected.xo, actual.xo, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yo' value.", expected.yo, actual.yo, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zo' value.", expected.zo, actual.zo, delta );
+		Assertions.assertEquals( expected.xo, actual.xo, delta, actualPrefix + "Incorrect 'xo' value." );
+		Assertions.assertEquals( expected.yo, actual.yo, delta, actualPrefix + "Incorrect 'yo' value." );
+		Assertions.assertEquals( expected.zo, actual.zo, delta, actualPrefix + "Incorrect 'zo' value." );
 	}
 
 	/**
@@ -367,19 +367,19 @@ public class Matrix3DTester
 	{
 		final String actualPrefix = ( ( messagePrefix != null ) ? messagePrefix + "\n" : "" ) + "Expected:" + expected.toFriendlyString() + "\nActual: " + actual.toFriendlyString() + "\n";
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'xx' value.", expected.xx, actual.xx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'xy' value.", expected.xy, actual.xy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'xz' value.", expected.xz, actual.xz, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'xo' value.", expected.xo, actual.xo, delta );
+		Assertions.assertEquals( expected.xx, actual.xx, delta, actualPrefix + "Incorrect 'xx' value." );
+		Assertions.assertEquals( expected.xy, actual.xy, delta, actualPrefix + "Incorrect 'xy' value." );
+		Assertions.assertEquals( expected.xz, actual.xz, delta, actualPrefix + "Incorrect 'xz' value." );
+		Assertions.assertEquals( expected.xo, actual.xo, delta, actualPrefix + "Incorrect 'xo' value." );
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'yx' value.", expected.yx, actual.yx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yy' value.", expected.yy, actual.yy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yz' value.", expected.yz, actual.yz, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'yo' value.", expected.yo, actual.yo, delta );
+		Assertions.assertEquals( expected.yx, actual.yx, delta, actualPrefix + "Incorrect 'yx' value." );
+		Assertions.assertEquals( expected.yy, actual.yy, delta, actualPrefix + "Incorrect 'yy' value." );
+		Assertions.assertEquals( expected.yz, actual.yz, delta, actualPrefix + "Incorrect 'yz' value." );
+		Assertions.assertEquals( expected.yo, actual.yo, delta, actualPrefix + "Incorrect 'yo' value." );
 
-		Assert.assertEquals( actualPrefix + "Incorrect 'zx' value.", expected.zx, actual.zx, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zy' value.", expected.zy, actual.zy, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zz' value.", expected.zz, actual.zz, delta );
-		Assert.assertEquals( actualPrefix + "Incorrect 'zo' value.", expected.zo, actual.zo, delta );
+		Assertions.assertEquals( expected.zx, actual.zx, delta, actualPrefix + "Incorrect 'zx' value." );
+		Assertions.assertEquals( expected.zy, actual.zy, delta, actualPrefix + "Incorrect 'zy' value." );
+		Assertions.assertEquals( expected.zz, actual.zz, delta, actualPrefix + "Incorrect 'zz' value." );
+		Assertions.assertEquals( expected.zo, actual.zo, delta, actualPrefix + "Incorrect 'zo' value." );
 	}
 }

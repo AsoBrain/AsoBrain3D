@@ -20,12 +20,13 @@
  */
 package ab.j3d.control;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.*;
 
 import ab.j3d.*;
 import ab.j3d.model.*;
 import ab.j3d.view.*;
-import junit.framework.*;
 import org.jetbrains.annotations.*;
 
 /**
@@ -36,8 +37,7 @@ import org.jetbrains.annotations.*;
  * @author  G.B.M. Rupert
  * @version $Revision$ $Date$
  */
-public class TestFromToCameraControl
-	extends TestCase
+class TestFromToCameraControl
 {
 	/**
 	 * Name of this class.
@@ -49,7 +49,8 @@ public class TestFromToCameraControl
 	 *
 	 * @throws  Exception if the test fails.
 	 */
-	public void testFromToCameraControl()
+	@Test
+	void testFromToCameraControl()
 		throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testConstructor()" );
@@ -112,6 +113,6 @@ public class TestFromToCameraControl
 
 		final Matrix3D actual = fromToCameraControl.getScene2View();
 
-		assertTrue( "Initial transform failed!\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString(), expected.almostEquals( actual ) );
+		assertTrue( expected.almostEquals( actual ), "Initial transform failed!\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() );
 	}
 }

@@ -18,6 +18,8 @@
  */
 package ab.j3d.view;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
@@ -28,7 +30,6 @@ import ab.j3d.awt.view.java2d.*;
 import ab.j3d.control.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link ViewControlInput} class.
@@ -36,8 +37,7 @@ import junit.framework.*;
  * @author G.B.M. Rupert
  * @author Mart Slot
  */
-public class TestViewControlInput
-extends TestCase
+class TestViewControlInput
 {
 	/**
 	 * Name of this class.
@@ -84,7 +84,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testGetIntersections()
+	@Test
+	void testGetIntersections()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetIntersections()" );
@@ -125,48 +126,48 @@ extends TestCase
 		List<Face3DIntersection> selection;
 
 		selection = input.getIntersections( new BasicRay3D( -45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 3", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 1 ).getObjectID() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 3", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 45.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 2", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 1 ).getObjectID() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 2", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 1", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 0.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 3, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 3", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 2", selection.get( 1 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 1", selection.get( 2 ).getObjectID() );
+		assertEquals( 3, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 3", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 2", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
+		assertEquals( "Plane 1", selection.get( 2 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -125.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 4", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 5", selection.get( 1 ).getObjectID() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 4", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -149.9, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 4", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 5", selection.get( 1 ).getObjectID() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 4", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 5", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( -150.0, -500.0, 0.0, 0.0, 1.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
 
 		selection = input.getIntersections( new BasicRay3D( 200.0, -25.0, 0.0, -Math.sqrt( 0.5 ), Math.sqrt( 0.5 ), 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 2, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 6", selection.get( 0 ).getObjectID() );
-		assertEquals( "The planes are not listed from front to back at pos #1", "Plane 7", selection.get( 1 ).getObjectID() );
+		assertEquals( 2, selection.size(), "Incorrect number of intersected faces;" );
+		assertEquals( "Plane 6", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
+		assertEquals( "Plane 7", selection.get( 1 ).getObjectID(), "The planes are not listed from front to back at pos #1" );
 
 		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -25.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( "The number of intersected faces is not 2, but " + selection.size(), 1, selection.size() );
-		assertEquals( "The planes are not listed from front to back at pos #0", "Plane 7", selection.get( 0 ).getObjectID() );
+		assertEquals( 1, selection.size(), "The number of intersected faces is not 2, but " + selection.size() );
+		assertEquals( "Plane 7", selection.get( 0 ).getObjectID(), "The planes are not listed from front to back at pos #0" );
 
 		selection = input.getIntersections( new BasicRay3D( 100.0, 0.0, -100.0, 1.0, 0.0, 0.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 0, selection.size() );
+		assertEquals( 0, selection.size(), "Incorrect number of intersected faces;" );
 
 		selection = input.getIntersections( new BasicRay3D( -60.1, 0.0, -500.0, 0.0, 0.0, 1.0, true ) );
-		assertEquals( "Incorrect number of intersected faces;", 0, selection.size() );
+		assertEquals( 0, selection.size(), "Incorrect number of intersected faces;" );
 	}
 
 	/**
@@ -174,7 +175,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testMousePressed()
+	@Test
+	void testMousePressed()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testMousePressed()" );
@@ -201,9 +203,9 @@ extends TestCase
 		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mousePressed( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
-		assertSame( "Should get event back", e, event.getInputEvent() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
 
 		final int lastNumber = event.getSequenceNumber();
 
@@ -211,12 +213,12 @@ extends TestCase
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_PRESSED, 0L, modifiers, 50, 50, 1, false, MouseEvent.BUTTON2 );
 		input.mousePressed( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
 
-		assertEquals( "The event number has changed", lastNumber, event.getSequenceNumber() );
+		assertEquals( lastNumber, event.getSequenceNumber(), "The event number has changed" );
 	}
 
 	/**
@@ -224,7 +226,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testMouseReleased()
+	@Test
+	void testMouseReleased()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testMouseReleased()" );
@@ -251,21 +254,21 @@ extends TestCase
 		MouseEvent e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON1 );
 		input.mouseReleased( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		ControlInputEvent event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
 		final int lastNumber = event.getSequenceNumber();
 
 		modifiers = MouseEvent.CTRL_DOWN_MASK;
 		e = new MouseEvent( new JPanel(), MouseEvent.MOUSE_RELEASED, 0L, modifiers, 0, 0, 1, false, MouseEvent.BUTTON3 );
 		input.mouseReleased( e );
 
-		assertTrue( "The last event is not a MouseControlEvent", input.getLastEvent() instanceof ControlInputEvent );
+		assertTrue( input.getLastEvent() instanceof ControlInputEvent, "The last event is not a MouseControlEvent" );
 		event = (ControlInputEvent)input.getLastEvent();
 
-		assertSame( "Should get event back", e, event.getInputEvent() );
-		assertEquals( "The event number has not increased", lastNumber + 1, event.getSequenceNumber() );
+		assertSame( e, event.getInputEvent(), "Should get event back" );
+		assertEquals( lastNumber + 1, event.getSequenceNumber(), "The event number has not increased" );
 	}
 
 	/**

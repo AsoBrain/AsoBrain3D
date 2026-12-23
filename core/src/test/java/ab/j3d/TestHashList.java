@@ -19,13 +19,13 @@
 
 package ab.j3d;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import static java.util.Arrays.*;
 import static java.util.Collections.*;
 import org.jetbrains.annotations.*;
-import static org.junit.Assert.*;
-import org.junit.*;
 
 /**
  * Unit test or {@link HashList}.
@@ -33,251 +33,251 @@ import org.junit.*;
  * @author Gerrit Meinders
  */
 @SuppressWarnings( { "InstanceVariableMayNotBeInitialized", "JavaDoc" } )
-public class TestHashList
+class TestHashList
 {
 	private @NotNull HashList<String> _list;
 
-	@Before
-	public void setUp()
+	@BeforeEach
+	void setUp()
 	{
 		_list = new HashList<>();
 	}
 
 	@SuppressWarnings( "ConstantConditions" )
-	@After
-	public void tearDown()
+	@AfterEach
+	void tearDown()
 	{
 		_list = null;
 	}
 
 	@Test
-	public void testCopyConstructor()
+	void testCopyConstructor()
 	{
 		final HashList<String> list = new HashList<>( asList( "a", "b", "c" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c" ), list );
+		assertEquals( asList( "a", "b", "c" ), list, "Unexpected elements." );
 	}
 
 	@Test
-	public void testAdd()
+	void testAdd()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( 1, "c" );
 		list.add( 2, "a" );
-		assertEquals( "Unexpected elements.", asList( "a", "c", "a", "b" ), list );
+		assertEquals( asList( "a", "c", "a", "b" ), list, "Unexpected elements." );
 		assertThrows( NullPointerException.class, () -> list.add( null ) );
 	}
 
 	@Test
-	public void testAddAll()
+	void testAddAll()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
 		list.add( "b" );
 		list.addAll( asList( "b", "c" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "b", "c" ), list );
+		assertEquals( asList( "a", "b", "b", "c" ), list, "Unexpected elements." );
 
 		list.addAll( 3, asList( "c", "b", "a" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "b", "c", "b", "a", "c" ), list );
+		assertEquals( asList( "a", "b", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
 	}
 
 	@Test
-	public void testClear()
+	void testClear()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
 		list.clear();
-		assertEquals( "Unexpected elements.", emptyList(), list );
+		assertEquals( emptyList(), list, "Unexpected elements." );
 	}
 
 	@Test
-	public void testContains()
+	void testContains()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
-		assertTrue( "Unexpected result.", list.contains( "a" ) );
-		assertTrue( "Unexpected result.", list.contains( "b" ) );
-		assertTrue( "Unexpected result.", list.contains( "c" ) );
-		assertFalse( "Unexpected result.", list.contains( "d" ) );
-		assertFalse( "Unexpected result.", list.contains( null ) );
+		assertTrue( list.contains( "a" ), "Unexpected result." );
+		assertTrue( list.contains( "b" ), "Unexpected result." );
+		assertTrue( list.contains( "c" ), "Unexpected result." );
+		assertFalse( list.contains( "d" ), "Unexpected result." );
+		assertFalse( list.contains( null ), "Unexpected result." );
 	}
 
 	@Test
-	public void testContainsAll()
+	void testContainsAll()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
 		list.add( "b" );
 		list.add( "c" );
-		assertTrue( "Unexpected result.", list.containsAll( asList( "c", "b", "a" ) ) );
-		assertTrue( "Unexpected result.", list.containsAll( asList( "a", "c", "c" ) ) );
-		assertFalse( "Unexpected result.", list.containsAll( asList( "a", "c", "d" ) ) );
+		assertTrue( list.containsAll( asList( "c", "b", "a" ) ), "Unexpected result." );
+		assertTrue( list.containsAll( asList( "a", "c", "c" ) ), "Unexpected result." );
+		assertFalse( list.containsAll( asList( "a", "c", "d" ) ), "Unexpected result." );
 	}
 
 	@Test
-	public void testIndexOf()
+	void testIndexOf()
 	{
 		final List<String> list = _list;
 
 		list.add( "a" );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
 		list.add( "b" );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
 		list.add( "c" );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "d" ) );
+		assertEquals( 2, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "d" ), "Unexpected index." );
 		list.add( "b" );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
 		list.add( "a" );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
 		list.add( "c" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 2, list.indexOf( "c" ), "Unexpected index." );
 
 		list.add( 1, "z" );
-		assertEquals( "Unexpected elements.", asList( "a", "z", "b", "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 3, list.indexOf( "c" ) );
+		assertEquals( asList( "a", "z", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 2, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 3, list.indexOf( "c" ), "Unexpected index." );
 
 		list.remove( 1 );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 2, list.indexOf( "c" ), "Unexpected index." );
 
 		list.remove( 0 );
 		list.remove( 0 );
-		assertEquals( "Unexpected elements.", asList( "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "c" ) );
+		assertEquals( asList( "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 2, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 0, list.indexOf( "c" ), "Unexpected index." );
 
-		assertEquals( "Unexpected index.", -1, list.indexOf( null ) );
+		assertEquals( -1, list.indexOf( null ), "Unexpected index." );
 	}
 
 	@Test
-	public void testLastIndexOf()
+	void testLastIndexOf()
 	{
 		final List<String> list = _list;
 
 		list.add( "a" );
-		assertEquals( "Unexpected index.", 0, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
+		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
 		list.add( "b" );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
+		assertEquals( 1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
 		list.add( "c" );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "c" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "d" ) );
+		assertEquals( 2, list.lastIndexOf( "c" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "d" ), "Unexpected index." );
 		list.add( "b" );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
 		list.add( "a" );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "a" ) );
+		assertEquals( 4, list.lastIndexOf( "a" ), "Unexpected index." );
 		list.add( "c" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 5, list.lastIndexOf( "c" ), "Unexpected index." );
 
 		list.add( 4, "z" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b", "z", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 6, list.lastIndexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b", "z", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 5, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 6, list.lastIndexOf( "c" ), "Unexpected index." );
 
 		list.remove( 4 );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 4, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 5, list.lastIndexOf( "c" ), "Unexpected index." );
 
 		list.remove( 5 );
 		list.remove( 4 );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "b" ), list );
-		assertEquals( "Unexpected index.", 0, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "c" ) );
+		assertEquals( asList( "a", "b", "c", "b" ), list, "Unexpected elements." );
+		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "c" ), "Unexpected index." );
 	}
 
 	@Test
-	public void testListIterator()
+	void testListIterator()
 	{
 		final List<String> list = _list;
 		final ListIterator<String> iterator = list.listIterator();
 
-		assertFalse( "Expected no next element.", iterator.hasNext() );
+		assertFalse( iterator.hasNext(), "Expected no next element." );
 		assertThrows( NoSuchElementException.class, iterator::next );
 
 		iterator.add( "a" );
 		iterator.add( "b" );
-		assertEquals( "Unexpected elements.", asList( "a", "b" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertThrows( "Remove is not possible after add.", IllegalStateException.class, iterator::remove );
-		assertThrows( "Set is not possible after add.", IllegalStateException.class, () -> iterator.set( "c" ) );
+		assertEquals( asList( "a", "b" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertThrows( IllegalStateException.class, iterator::remove, "Remove is not possible after add." );
+		assertThrows( IllegalStateException.class, () -> iterator.set( "c" ), "Set is not possible after add." );
 
-		assertFalse( "Add should insert before cursor.", iterator.hasNext() );
-		assertTrue( "Add should insert before cursor.", iterator.hasPrevious() );
-		assertEquals( "Add should insert before cursor.", 2, iterator.nextIndex() );
-		assertEquals( "Add should insert before cursor.", 1, iterator.previousIndex() );
+		assertFalse( iterator.hasNext(), "Add should insert before cursor." );
+		assertTrue( iterator.hasPrevious(), "Add should insert before cursor." );
+		assertEquals( 2, iterator.nextIndex(), "Add should insert before cursor." );
+		assertEquals( 1, iterator.previousIndex(), "Add should insert before cursor." );
 
-		assertEquals( "Unexpected previous element.", "b", iterator.previous() );
-		assertEquals( "Unexpected previous element.", "a", iterator.previous() );
+		assertEquals( "b", iterator.previous(), "Unexpected previous element." );
+		assertEquals( "a", iterator.previous(), "Unexpected previous element." );
 		assertThrows( NoSuchElementException.class, iterator::previous );
 
-		assertEquals( "Unexpected next element.", "a", iterator.next() );
-		assertEquals( "Unexpected next element.", "b", iterator.next() );
+		assertEquals( "a", iterator.next(), "Unexpected next element." );
+		assertEquals( "b", iterator.next(), "Unexpected next element." );
 		assertThrows( NoSuchElementException.class, iterator::next );
 
 		iterator.add( "c" );
-		assertEquals( "Unexpected next index.", 3, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 2, iterator.previousIndex() );
-		assertEquals( "Unexpected previous element.", "c", iterator.previous() );
-		assertEquals( "Unexpected next index.", 2, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 1, iterator.previousIndex() );
-		assertEquals( "Unexpected previous element.", "b", iterator.previous() );
-		assertEquals( "Unexpected next index.", 1, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 0, iterator.previousIndex() );
-		assertEquals( "Unexpected next element.", "b", iterator.next() );
-		assertEquals( "Unexpected next index.", 2, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 1, iterator.previousIndex() );
+		assertEquals( 3, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 2, iterator.previousIndex(), "Unexpected previous index." );
+		assertEquals( "c", iterator.previous(), "Unexpected previous element." );
+		assertEquals( 2, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 1, iterator.previousIndex(), "Unexpected previous index." );
+		assertEquals( "b", iterator.previous(), "Unexpected previous element." );
+		assertEquals( 1, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 0, iterator.previousIndex(), "Unexpected previous index." );
+		assertEquals( "b", iterator.next(), "Unexpected next element." );
+		assertEquals( 2, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 1, iterator.previousIndex(), "Unexpected previous index." );
 		iterator.remove();
-		assertEquals( "Unexpected elements.", asList( "a", "c" ), list );
-		assertThrows( "Can't remove twice.", IllegalStateException.class, iterator::remove );
-		assertEquals( "Unexpected next index.", 1, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 0, iterator.previousIndex() );
-		assertThrows( "Set is not possible after remove.", IllegalStateException.class, () -> iterator.set( "d" ) );
+		assertEquals( asList( "a", "c" ), list, "Unexpected elements." );
+		assertThrows( IllegalStateException.class, iterator::remove, "Can't remove twice." );
+		assertEquals( 1, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 0, iterator.previousIndex(), "Unexpected previous index." );
+		assertThrows( IllegalStateException.class, () -> iterator.set( "d" ), "Set is not possible after remove." );
 		iterator.add( "b" );
-		assertEquals( "Unexpected next index.", 2, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 1, iterator.previousIndex() );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c" ), list );
+		assertEquals( 2, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 1, iterator.previousIndex(), "Unexpected previous index." );
+		assertEquals( asList( "a", "b", "c" ), list, "Unexpected elements." );
 
-		assertEquals( "Unexpected previous element.", "b", iterator.previous() );
-		assertEquals( "Unexpected next index.", 1, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 0, iterator.previousIndex() );
+		assertEquals( "b", iterator.previous(), "Unexpected previous element." );
+		assertEquals( 1, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 0, iterator.previousIndex(), "Unexpected previous index." );
 		iterator.remove();
-		assertEquals( "Unexpected elements.", asList( "a", "c" ), list );
-		assertEquals( "Unexpected next index.", 1, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 0, iterator.previousIndex() );
+		assertEquals( asList( "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 1, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 0, iterator.previousIndex(), "Unexpected previous index." );
 		iterator.add( "b" );
-		assertEquals( "Unexpected next index.", 2, iterator.nextIndex() );
-		assertEquals( "Unexpected previous index.", 1, iterator.previousIndex() );
+		assertEquals( 2, iterator.nextIndex(), "Unexpected next index." );
+		assertEquals( 1, iterator.previousIndex(), "Unexpected previous index." );
 
-		assertEquals( "Unexpected next element.", "c", iterator.next() );
+		assertEquals( "c", iterator.next(), "Unexpected next element." );
 		iterator.set( "d" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "d" ), list );
+		assertEquals( asList( "a", "b", "d" ), list, "Unexpected elements." );
 		iterator.remove();
-		assertEquals( "Unexpected elements.", asList( "a", "b" ), list );
+		assertEquals( asList( "a", "b" ), list, "Unexpected elements." );
 	}
 
 	@Test
-	public void testRemove()
+	void testRemove()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
@@ -287,71 +287,71 @@ public class TestHashList
 		list.add( "b" );
 		list.add( "c" );
 
-		assertTrue( "Unexpected result.", list.remove( "b" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "c", "a", "b", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "b" ), "Unexpected result." );
+		assertEquals( asList( "a", "c", "a", "b", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 4, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertTrue( "Unexpected result.", list.remove( "b" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "c", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "b" ), "Unexpected result." );
+		assertEquals( asList( "a", "c", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertFalse( "Unexpected result.", list.remove( "b" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "c", "a", "c" ), list );
+		assertFalse( list.remove( "b" ), "Unexpected result." );
+		assertEquals( asList( "a", "c", "a", "c" ), list, "Unexpected elements." );
 
-		assertTrue( "Unexpected result.", list.remove( "a" ) );
-		assertEquals( "Unexpected elements.", asList( "c", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "a" ), "Unexpected result." );
+		assertEquals( asList( "c", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 1, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 0, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 1, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertTrue( "Unexpected result.", list.remove( "c" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 0, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "c" ), "Unexpected result." );
+		assertEquals( asList( "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 1, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertTrue( "Unexpected result.", list.remove( "c" ) );
-		assertEquals( "Unexpected elements.", singletonList( "a" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 0, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "c" ), "Unexpected result." );
+		assertEquals( singletonList( "a" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertFalse( "Unexpected result.", list.remove( "c" ) );
-		assertEquals( "Unexpected elements.", singletonList( "a" ), list );
+		assertFalse( list.remove( "c" ), "Unexpected result." );
+		assertEquals( singletonList( "a" ), list, "Unexpected elements." );
 
-		assertTrue( "Unexpected result.", list.remove( "a" ) );
-		assertEquals( "Unexpected elements.", emptyList(), list );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
+		assertTrue( list.remove( "a" ), "Unexpected result." );
+		assertEquals( emptyList(), list, "Unexpected elements." );
+		assertEquals( -1, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertFalse( "Unexpected result.", list.remove( "a" ) );
+		assertFalse( list.remove( "a" ), "Unexpected result." );
 	}
 
 	@Test
-	public void testRemoveIndex()
+	void testRemoveIndex()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
@@ -361,27 +361,27 @@ public class TestHashList
 		list.add( "b" );
 		list.add( "c" );
 
-		assertEquals( "Unexpected element.", "c", list.remove( 2 ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "a", "b", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 4, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "c" ) );
+		assertEquals( "c", list.remove( 2 ), "Unexpected element." );
+		assertEquals( asList( "a", "b", "a", "b", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 4, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 4, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertEquals( "Unexpected element.", "c", list.remove( 4 ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "a", "b" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
+		assertEquals( "c", list.remove( 4 ), "Unexpected element." );
+		assertEquals( asList( "a", "b", "a", "b" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
 	}
 
 	@Test
-	public void testRemoveAll()
+	void testRemoveAll()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
@@ -391,21 +391,21 @@ public class TestHashList
 		list.add( "b" );
 		list.add( "c" );
 
-		assertFalse( "Unexpected result.", list.removeAll( singletonList( "d" ) ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "a", "b", "c" ), list );
+		assertFalse( list.removeAll( singletonList( "d" ) ), "Unexpected result." );
+		assertEquals( asList( "a", "b", "c", "a", "b", "c" ), list, "Unexpected elements." );
 
-		assertTrue( "Unexpected result.", list.removeAll( asList( "a", "c" ) ) );
-		assertEquals( "Unexpected elements.", asList( "b", "b" ), list );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
+		assertTrue( list.removeAll( asList( "a", "c" ) ), "Unexpected result." );
+		assertEquals( asList( "b", "b" ), list, "Unexpected elements." );
+		assertEquals( -1, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 0, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
 	}
 
 	@Test
-	public void testRetainAll()
+	void testRetainAll()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
@@ -415,20 +415,20 @@ public class TestHashList
 		list.add( "b" );
 		list.add( "c" );
 
-		assertTrue( "Unexpected result.", list.retainAll( asList( "a", "c" ) ) );
-		assertEquals( "Unexpected elements.", asList( "a", "c", "a", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "c" ) );
+		assertTrue( list.retainAll( asList( "a", "c" ) ), "Unexpected result." );
+		assertEquals( asList( "a", "c", "a", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "c" ), "Unexpected index." );
 
-		assertFalse( "Unexpected result.", list.retainAll( asList( "a", "c" ) ) );
+		assertFalse( list.retainAll( asList( "a", "c" ) ), "Unexpected result." );
 	}
 
 	@Test
-	public void testRemoveRange()
+	void testRemoveRange()
 	{
 		final HashList<String> list = _list;
 		list.add( "a" );
@@ -439,17 +439,17 @@ public class TestHashList
 		list.add( "c" );
 
 		list.removeRange( 2, 4 );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "b", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 3, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 0, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "c" ) );
+		assertEquals( asList( "a", "b", "b", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 3, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 0, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "c" ), "Unexpected index." );
 	}
 
 	@Test
-	public void testSet()
+	void testSet()
 	{
 		final List<String> list = _list;
 		list.add( "a" );
@@ -460,41 +460,41 @@ public class TestHashList
 		list.add( "c" );
 
 		list.set( 2, "d" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "d", "a", "b", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 5, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "d" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.lastIndexOf( "d" ) );
+		assertEquals( asList( "a", "b", "d", "a", "b", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 5, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.indexOf( "d" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 4, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 5, list.lastIndexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.lastIndexOf( "d" ), "Unexpected index." );
 
 		list.set( 4, "d" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "d", "a", "d", "c" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", 5, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "d" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "c" ) );
-		assertEquals( "Unexpected index.", 4, list.lastIndexOf( "d" ) );
+		assertEquals( asList( "a", "b", "d", "a", "d", "c" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( 5, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.indexOf( "d" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( 5, list.lastIndexOf( "c" ), "Unexpected index." );
+		assertEquals( 4, list.lastIndexOf( "d" ), "Unexpected index." );
 
 		list.set( 5, "d" );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "d", "a", "d", "d" ), list );
-		assertEquals( "Unexpected index.", 0, list.indexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.indexOf( "c" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOf( "d" ) );
-		assertEquals( "Unexpected index.", 3, list.lastIndexOf( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.lastIndexOf( "b" ) );
-		assertEquals( "Unexpected index.", -1, list.lastIndexOf( "c" ) );
-		assertEquals( "Unexpected index.", 5, list.lastIndexOf( "d" ) );
+		assertEquals( asList( "a", "b", "d", "a", "d", "d" ), list, "Unexpected elements." );
+		assertEquals( 0, list.indexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.indexOf( "c" ), "Unexpected index." );
+		assertEquals( 2, list.indexOf( "d" ), "Unexpected index." );
+		assertEquals( 3, list.lastIndexOf( "a" ), "Unexpected index." );
+		assertEquals( 1, list.lastIndexOf( "b" ), "Unexpected index." );
+		assertEquals( -1, list.lastIndexOf( "c" ), "Unexpected index." );
+		assertEquals( 5, list.lastIndexOf( "d" ), "Unexpected index." );
 	}
 
 	@Test
-	public void testIndexOfOrAdd()
+	void testIndexOfOrAdd()
 	{
 		final HashList<String> list = _list;
 		list.add( "a" );
@@ -502,10 +502,10 @@ public class TestHashList
 		list.add( "c" );
 		list.add( "a" );
 		list.add( "b" );
-		assertEquals( "Unexpected index.", 0, list.indexOfOrAdd( "a" ) );
-		assertEquals( "Unexpected index.", 1, list.indexOfOrAdd( "b" ) );
-		assertEquals( "Unexpected index.", 2, list.indexOfOrAdd( "c" ) );
-		assertEquals( "Unexpected index.", 5, list.indexOfOrAdd( "d" ) );
-		assertEquals( "Unexpected elements.", asList( "a", "b", "c", "a", "b", "d" ), list );
+		assertEquals( 0, list.indexOfOrAdd( "a" ), "Unexpected index." );
+		assertEquals( 1, list.indexOfOrAdd( "b" ), "Unexpected index." );
+		assertEquals( 2, list.indexOfOrAdd( "c" ), "Unexpected index." );
+		assertEquals( 5, list.indexOfOrAdd( "d" ), "Unexpected index." );
+		assertEquals( asList( "a", "b", "c", "a", "b", "d" ), list, "Unexpected elements." );
 	}
 }

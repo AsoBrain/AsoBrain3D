@@ -18,22 +18,25 @@
  */
 package ab.j3d.loader;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.io.*;
+import java.util.*;
+import javax.xml.datatype.*;
+import javax.xml.parsers.*;
+import org.w3c.dom.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.model.*;
-import ab.xml.*;
-import junit.framework.*;
 
 /**
  * Unit test for {@link ColladaWriter}.
  *
  * @author G. Meinders
  */
-public class TestColladaWriter
-extends TestCase
+class TestColladaWriter
 {
 	/**
 	 * Name of this class.
@@ -45,7 +48,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testWrite()
+	@Test
+	void testWrite()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testWrite()" );
@@ -86,15 +90,99 @@ extends TestCase
 			out.close();
 		}
 
-		final InputStream actual = new ByteArrayInputStream( out.toByteArray() );
-		final InputStream expected = TestColladaWriter.class.getResourceAsStream( "TestColladaWriter-testWrite.dae" );
-		try
+		try ( var expected = TestColladaWriter.class.getResourceAsStream( "TestColladaWriter-testWrite.dae" ) )
 		{
-			XMLTestTools.assertXMLEquals( expected, actual );
+			assertXmlEquals( parse( expected ), parse( new ByteArrayInputStream( out.toByteArray() ) ), "" );
 		}
-		finally
+	}
+
+	private static Element parse( InputStream in )
+	throws Exception
+	{
+		var factory = DocumentBuilderFactory.newInstance();
+		factory.setNamespaceAware( true );
+		var document = factory.newDocumentBuilder().parse( in );
+		document.normalizeDocument();
+		return document.getDocumentElement();
+	}
+
+	/**
+	 * Compares elements, their attributes and their content. Numbers may differ
+	 * in the last digits, which depends on the Java version.
+	 */
+	private static void assertXmlEquals( Element expected, Element actual, String parentPath )
+	{
+		var path = parentPath + '/' + expected.getTagName();
+		assertEquals( expected.getTagName(), actual.getTagName(), path );
+		assertEquals( attributes( expected ), attributes( actual ), path );
+
+		var expectedChildren = childElements( expected );
+		var actualChildren = childElements( actual );
+		assertEquals( expectedChildren.size(), actualChildren.size(), path );
+
+		if ( isDateTimePlaceholder( expected ) )
 		{
-			expected.close();
+			assertDoesNotThrow( () -> DatatypeFactory.newInstance().newXMLGregorianCalendar( actual.getTextContent() ), path );
 		}
+		else if ( expectedChildren.isEmpty() )
+		{
+			var expectedTokens = expected.getTextContent().strip().split( "\\s+" );
+			var actualTokens = actual.getTextContent().strip().split( "\\s+" );
+			assertEquals( expectedTokens.length, actualTokens.length, path );
+			for ( var i = 0; i < expectedTokens.length; i++ )
+			{
+				assertTokenEquals( expectedTokens[ i ], actualTokens[ i ], path );
+			}
+		}
+		else
+		{
+			for ( var i = 0; i < expectedChildren.size(); i++ )
+			{
+				assertXmlEquals( expectedChildren.get( i ), actualChildren.get( i ), path );
+			}
+		}
+	}
+
+	/**
+	 * The expected file uses {@code <?unit-test validate type="dateTime"?>} for
+	 * values that differ per run.
+	 */
+	private static boolean isDateTimePlaceholder( Element element )
+	{
+		return element.getFirstChild() instanceof ProcessingInstruction instruction
+		       && "unit-test".equals( instruction.getTarget() )
+		       && instruction.getData().contains( "dateTime" );
+	}
+
+	private static void assertTokenEquals( String expected, String actual, String path )
+	{
+		if ( !expected.equals( actual ) )
+		{
+			assertEquals( Double.parseDouble( expected ), Double.parseDouble( actual ), 1.0e-12, path );
+		}
+	}
+
+	private static Map<String, String> attributes( Element element )
+	{
+		var result = new TreeMap<String, String>();
+		var attributes = element.getAttributes();
+		for ( var i = 0; i < attributes.getLength(); i++ )
+		{
+			result.put( attributes.item( i ).getNodeName(), attributes.item( i ).getNodeValue() );
+		}
+		return result;
+	}
+
+	private static List<Element> childElements( Element element )
+	{
+		var result = new ArrayList<Element>();
+		for ( var child = element.getFirstChild(); child != null; child = child.getNextSibling() )
+		{
+			if ( child instanceof Element childElement )
+			{
+				result.add( childElement );
+			}
+		}
+		return result;
 	}
 }

@@ -20,10 +20,10 @@
  */
 package ab.j3d.awt;
 
+import org.junit.jupiter.api.*;
 import java.awt.*;
 import java.awt.geom.*;
 
-import junit.framework.*;
 
 /**
  * Provides methods for testing classes that use {@link Shape}.
@@ -57,7 +57,7 @@ public class ShapeTester
 	 */
 	public static void assertEquals( final String message, final PathIterator expected, final PathIterator actual )
 	{
-		Assert.assertEquals( message + ": winding rule", expected.getWindingRule(), actual.getWindingRule() );
+		Assertions.assertEquals( expected.getWindingRule(), actual.getWindingRule(), message + ": winding rule" );
 
 		int segmentIndex = 0;
 
@@ -68,10 +68,10 @@ public class ShapeTester
 			final double[] actualCoords = new double[ 6 ];
 			final int actualType = actual.currentSegment( actualCoords );
 
-			Assert.assertEquals( message + ": segments[" + segmentIndex + "].type", expectedType, actualType );
+			Assertions.assertEquals( expectedType, actualType, message + ": segments[" + segmentIndex + "].type" );
 			for ( int i = 0; i < 6; i++ )
 			{
-				Assert.assertEquals( message + ": segments[" + segmentIndex + "].coords[ " + i + " ]", expectedCoords[ i ], actualCoords[ i ], 0.001 );
+				Assertions.assertEquals( expectedCoords[ i ], actualCoords[ i ], 0.001, message + ": segments[" + segmentIndex + "].coords[ " + i + " ]" );
 
 			}
 
@@ -80,7 +80,7 @@ public class ShapeTester
 			actual.next();
 		}
 
-		Assert.assertEquals( message + ": different length", expected.isDone(), actual.isDone() );
+		Assertions.assertEquals( expected.isDone(), actual.isDone(), message + ": different length" );
 	}
 
 	/**

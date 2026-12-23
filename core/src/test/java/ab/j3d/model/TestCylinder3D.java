@@ -18,21 +18,21 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
 import ab.j3d.junit.*;
-import junit.framework.*;
 
 /**
  * Unit test for {@link Cylinder3D} class.
  *
  * @author Peter S. Heijnen
  */
-public class TestCylinder3D
-extends TestCase
+class TestCylinder3D
 {
 	/**
 	 * Name of this class.
@@ -43,7 +43,8 @@ extends TestCase
 	 * Test constructor for cylinder object.
 	 *
 	 */
-	public void testConstructor()
+	@Test
+	void testConstructor()
 	{
 		System.out.println( CLASS_NAME + ".testConstructor" );
 		final BasicAppearance appearance = new BasicAppearance();
@@ -71,7 +72,8 @@ extends TestCase
 	 * Tests that the normal vectors of the cylinder's sides are calculated
 	 * properly.
 	 */
-	public void testNormals()
+	@Test
+	void testNormals()
 	{
 		System.out.println( CLASS_NAME + ".testNormals()" );
 
@@ -99,16 +101,16 @@ extends TestCase
 	{
 		final List<FaceGroup> faceGroups = actual.getFaceGroups();
 		// Only 1 face group for a cylinder without caps.
-		assertEquals( message + ": unexpected number of face groups", 1, faceGroups.size() );
+		assertEquals( 1, faceGroups.size(), message + ": unexpected number of face groups" );
 		final FaceGroup faceGroup = faceGroups.get( 0 );
 
 		final List<Face3D> faces = faceGroup.getFaces();
-		assertEquals( message + ": unexpected number of faces", faces.size(), expectedNormals.length );
+		assertEquals( faces.size(), expectedNormals.length, message + ": unexpected number of faces" );
 
 		for ( int i = 0; i < expectedNormals.length; i++ )
 		{
 			final Face3D face = faces.get( i );
-			assertEquals( "Invalid face vertex count", 4, face.getVertexCount() );
+			assertEquals( 4, face.getVertexCount(), "Invalid face vertex count" );
 
 			final int j = ( i + 1 ) % expectedNormals.length;
 			Vector3DTester.assertEquals( message + ", face " + i + ", vertex 0: unexpected normal", expectedNormals[ j ], face.getVertexNormal( 0 ), 1.0e-8 );
@@ -121,7 +123,8 @@ extends TestCase
 	/**
 	 * Tests {@link Cylinder3D#collidesWith}.
 	 */
-	public void testCollidesWith()
+	@Test
+	void testCollidesWith()
 	{
 		final String where = CLASS_NAME + ".testCollidesWith()";
 		System.out.println( where );
@@ -169,9 +172,9 @@ extends TestCase
 	private static void checkCollision( final String message, final Cylinder3D first, final Cylinder3D second, final Matrix3D fromSecondToFirst, final boolean expected )
 	{
 		final boolean firstResult = first.collidesWith( fromSecondToFirst, second );
-		assertEquals( message + ", first.collidesWith(second)", expected, firstResult );
+		assertEquals( expected, firstResult, message + ", first.collidesWith(second)" );
 
 		final boolean secondResult = second.collidesWith( fromSecondToFirst.inverse(), first );
-		assertEquals( message + ", second.collidesWith(first)", expected, secondResult );
+		assertEquals( expected, secondResult, message + ", second.collidesWith(first)" );
 	}
 }

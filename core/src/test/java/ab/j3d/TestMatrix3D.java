@@ -18,9 +18,9 @@
  */
 package ab.j3d;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import ab.j3d.junit.*;
-import static org.junit.Assert.*;
-import org.junit.*;
 
 /**
  * This tests the {@link Matrix3D} class.
@@ -28,7 +28,7 @@ import org.junit.*;
  * @author Peter S. Heijnen
  */
 @SuppressWarnings( { "JavaDoc", "FieldNamingConvention" } )
-public class TestMatrix3D
+class TestMatrix3D
 {
 	/**
 	 * Name of this class.
@@ -48,7 +48,7 @@ public class TestMatrix3D
 	 * in Matrix3D.equals() method. </li> </ul>
 	 */
 	@Test
-	public void testEquals()
+	void testEquals()
 	{
 		System.out.println( CLASS_NAME + ".testEquals()" );
 		Matrix3D matrix;
@@ -56,46 +56,46 @@ public class TestMatrix3D
 		/*
 		 * INIT must be identity matrix
 		 */
-		assertEquals( "Matrix3D.equals() identity failed", Matrix3D.IDENTITY, new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ) );
+		assertEquals( Matrix3D.IDENTITY, new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ), "Matrix3D.equals() identity failed" );
 
 		/*
 		 * Test if each component is correctly tested by equals()
 		 */
 		matrix = new Matrix3D( 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'xx'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xx'" );
 
 		matrix = new Matrix3D( 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'xy'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xy'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'xz'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xz'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'xo'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'xo'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'yx'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yx'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'yy'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yy'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'yz'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yz'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 9.0, 0.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'yo'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'yo'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 9.0, 0.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'zx'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zx'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 9.0, 1.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'zy'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zy'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'zz'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zz'" );
 
 		matrix = new Matrix3D( 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 9.0 );
-		assertTrue( "Matrix3D.equals() did not correctly test 'zo'", !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ) );
+		assertTrue( !Matrix3D.IDENTITY.equals( matrix ) && !matrix.equals( Matrix3D.IDENTITY ), "Matrix3D.equals() did not correctly test 'zo'" );
 	}
 
 	/**
@@ -104,7 +104,7 @@ public class TestMatrix3D
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testGetFromToTransform()
+	void testGetFromToTransform()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetFromToTransform()" );
@@ -241,7 +241,7 @@ public class TestMatrix3D
 
 					final Matrix3D expected = (Matrix3D)test.out;
 
-					assertTrue( description + "\nExpected:" + expected/*.toFriendlyString()*/ + "\nActual:" + actual/*.toFriendlyString()*/, expected.almostEquals( actual ) );
+					assertTrue( expected.almostEquals( actual ), description + "\nExpected:" + expected/*.toFriendlyString()*/ + "\nActual:" + actual/*.toFriendlyString()*/ );
 				}
 				catch ( final Exception e )
 				{
@@ -256,7 +256,7 @@ public class TestMatrix3D
 						e.printStackTrace();
 					}
 
-					assertEquals( description + " threw wrong exception", expectedException, e.getClass() );
+					assertEquals( expectedException, e.getClass(), description + " threw wrong exception" );
 				}
 			}
 		}
@@ -268,7 +268,7 @@ public class TestMatrix3D
 	 * @throws Exception if the test fails.
 	 */
 	@Test
-	public void testGetRotationTransform()
+	void testGetRotationTransform()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetRotationTransform()" );
@@ -327,7 +327,7 @@ public class TestMatrix3D
 
 				final Matrix3D expected = (Matrix3D)test.result;
 
-				assertEquals( description + "\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() + '\n', expected, actual );
+				assertEquals( expected, actual, description + "\nExpected:" + expected.toFriendlyString() + "\nActual:" + actual.toFriendlyString() + '\n' );
 			}
 			catch ( final Exception e )
 			{
@@ -342,7 +342,7 @@ public class TestMatrix3D
 					e.printStackTrace();
 				}
 
-				assertEquals( description + " threw wrong exception", expectedException, e.getClass() );
+				assertEquals( expectedException, e.getClass(), description + " threw wrong exception" );
 			}
 		}
 	}
@@ -351,7 +351,7 @@ public class TestMatrix3D
 	 * Test the {@link Matrix3D#rotateX} method.
 	 */
 	@Test
-	public void testRotateX()
+	void testRotateX()
 	{
 		System.out.println( CLASS_NAME + ".testRotateX()" );
 
@@ -368,18 +368,18 @@ public class TestMatrix3D
 
 			final String where = "Rotate X over " + angle + " degrees";
 
-			assertEquals( where + " - xx", 1.0, matrix.xx, 0.0 );
-			assertEquals( where + " - xy", 0.0, matrix.xy, 0.0 );
-			assertEquals( where + " - xz", 0.0, matrix.xz, 0.0 );
-			assertEquals( where + " - xo", 0.0, matrix.xo, 0.0 );
-			assertEquals( where + " - yx", 0.0, matrix.yx, 0.0 );
-			assertEquals( where + " - yy", cos, matrix.yy, 0.0 );
-			assertEquals( where + " - yz", -sin, matrix.yz, 0.0 );
-			assertEquals( where + " - yo", 0.0, matrix.yo, 0.0 );
-			assertEquals( where + " - zx", 0.0, matrix.zx, 0.0 );
-			assertEquals( where + " - zy", sin, matrix.zy, 0.0 );
-			assertEquals( where + " - zz", cos, matrix.zz, 0.0 );
-			assertEquals( where + " - zo", 0.0, matrix.zo, 0.0 );
+			assertEquals( 1.0, matrix.xx, 0.0, where + " - xx" );
+			assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
+			assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
+			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+			assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
+			assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
+			assertEquals( -sin, matrix.yz, 0.0, where + " - yz" );
+			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+			assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
+			assertEquals( sin, matrix.zy, 0.0, where + " - zy" );
+			assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
+			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
 		}
 
 		/*
@@ -414,7 +414,7 @@ public class TestMatrix3D
 	 * Test the {@link Matrix3D#rotateY} method.
 	 */
 	@Test
-	public void testRotateY()
+	void testRotateY()
 	{
 		System.out.println( CLASS_NAME + ".testRotateY()" );
 
@@ -431,18 +431,18 @@ public class TestMatrix3D
 
 			final String where = "Rotate Y over " + angle + " degrees";
 
-			assertEquals( where + " - xx", cos, matrix.xx, 0.0 );
-			assertEquals( where + " - xy", 0.0, matrix.xy, 0.0 );
-			assertEquals( where + " - xz", sin, matrix.xz, 0.0 );
-			assertEquals( where + " - xo", 0.0, matrix.xo, 0.0 );
-			assertEquals( where + " - yx", 0.0, matrix.yx, 0.0 );
-			assertEquals( where + " - yy", 1.0, matrix.yy, 0.0 );
-			assertEquals( where + " - yz", 0.0, matrix.yz, 0.0 );
-			assertEquals( where + " - yo", 0.0, matrix.yo, 0.0 );
-			assertEquals( where + " - zx", -sin, matrix.zx, 0.0 );
-			assertEquals( where + " - zy", 0.0, matrix.zy, 0.0 );
-			assertEquals( where + " - zz", cos, matrix.zz, 0.0 );
-			assertEquals( where + " - zo", 0.0, matrix.zo, 0.0 );
+			assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
+			assertEquals( 0.0, matrix.xy, 0.0, where + " - xy" );
+			assertEquals( sin, matrix.xz, 0.0, where + " - xz" );
+			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+			assertEquals( 0.0, matrix.yx, 0.0, where + " - yx" );
+			assertEquals( 1.0, matrix.yy, 0.0, where + " - yy" );
+			assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
+			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+			assertEquals( -sin, matrix.zx, 0.0, where + " - zx" );
+			assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
+			assertEquals( cos, matrix.zz, 0.0, where + " - zz" );
+			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
 		}
 
 		/*
@@ -477,7 +477,7 @@ public class TestMatrix3D
 	 * Test the {@link Matrix3D#rotateZ} method.
 	 */
 	@Test
-	public void testRotateZ()
+	void testRotateZ()
 	{
 		System.out.println( CLASS_NAME + ".testRotateZ()" );
 
@@ -494,18 +494,18 @@ public class TestMatrix3D
 
 			final String where = "Rotate Z over " + angle + " degrees";
 
-			assertEquals( where + " - xx", cos, matrix.xx, 0.0 );
-			assertEquals( where + " - xy", -sin, matrix.xy, 0.0 );
-			assertEquals( where + " - xz", 0.0, matrix.xz, 0.0 );
-			assertEquals( where + " - xo", 0.0, matrix.xo, 0.0 );
-			assertEquals( where + " - yx", sin, matrix.yx, 0.0 );
-			assertEquals( where + " - yy", cos, matrix.yy, 0.0 );
-			assertEquals( where + " - yz", 0.0, matrix.yz, 0.0 );
-			assertEquals( where + " - yo", 0.0, matrix.yo, 0.0 );
-			assertEquals( where + " - zx", 0.0, matrix.zx, 0.0 );
-			assertEquals( where + " - zy", 0.0, matrix.zy, 0.0 );
-			assertEquals( where + " - zz", 1.0, matrix.zz, 0.0 );
-			assertEquals( where + " - zo", 0.0, matrix.zo, 0.0 );
+			assertEquals( cos, matrix.xx, 0.0, where + " - xx" );
+			assertEquals( -sin, matrix.xy, 0.0, where + " - xy" );
+			assertEquals( 0.0, matrix.xz, 0.0, where + " - xz" );
+			assertEquals( 0.0, matrix.xo, 0.0, where + " - xo" );
+			assertEquals( sin, matrix.yx, 0.0, where + " - yx" );
+			assertEquals( cos, matrix.yy, 0.0, where + " - yy" );
+			assertEquals( 0.0, matrix.yz, 0.0, where + " - yz" );
+			assertEquals( 0.0, matrix.yo, 0.0, where + " - yo" );
+			assertEquals( 0.0, matrix.zx, 0.0, where + " - zx" );
+			assertEquals( 0.0, matrix.zy, 0.0, where + " - zy" );
+			assertEquals( 1.0, matrix.zz, 0.0, where + " - zz" );
+			assertEquals( 0.0, matrix.zo, 0.0, where + " - zo" );
 		}
 
 		/*
@@ -540,7 +540,7 @@ public class TestMatrix3D
 	 * Test the {@link Matrix3D#getTransform} method.
 	 */
 	@Test
-	public void testGetTransform()
+	void testGetTransform()
 	{
 		System.out.println( CLASS_NAME + ".testGetTransform()" );
 

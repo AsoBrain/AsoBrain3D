@@ -20,11 +20,12 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import ab.j3d.*;
 import ab.j3d.junit.*;
-import junit.framework.*;
 
 /**
  * This class tests the {@link Face3D} class.
@@ -34,8 +35,7 @@ import junit.framework.*;
  * @author  Peter S. Heijnen
  * @version $Revision$ $Date$
  */
-public class TestFace3D
-	extends TestCase
+class TestFace3D
 {
 	/**
 	 * Name of this class.
@@ -47,7 +47,8 @@ public class TestFace3D
 	 *
 	 * @throws  Exception if the test fails.
 	 */
-	public void testGetDistance()
+	@Test
+	void testGetDistance()
 		throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetDistance()" );
@@ -136,7 +137,7 @@ public class TestFace3D
 			final double expected = test._expected;
 			final double actual   = face.getDistance();
 
-			assertEquals( description, expected, actual, 0.0001 );
+			assertEquals( expected, actual, 0.0001, description );
 		}
 	}
 
@@ -145,7 +146,8 @@ public class TestFace3D
 	 *
 	 * @throws  Exception if the test fails.
 	 */
-	public void testGetNormal1()
+	@Test
+	void testGetNormal1()
 		throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testGetNormal1()" );
@@ -232,7 +234,8 @@ public class TestFace3D
 	/**
 	 * Test {@link Face3D#getNormal()} method.
 	 */
-	public void testGetNormal2()
+	@Test
+	void testGetNormal2()
 	{
 		System.out.println( CLASS_NAME + ".testGetNormal2" );
 
@@ -272,28 +275,28 @@ public class TestFace3D
 		final Vector3D normal4 = face4.getNormal();
 		final Vector3D normal5 = face5.getNormal();
 
-		assertEquals( "Normal(top).x",     0.0, normal0.x, 0.001 );
-		assertEquals( "Normal(top).y",     0.0, normal0.y, 0.001 );
-		assertEquals( "Normal(top).z",     1.0, normal0.z, 0.001 );
+		assertEquals( 0.0, normal0.x, 0.001, "Normal(top).x" );
+		assertEquals( 0.0, normal0.y, 0.001, "Normal(top).y" );
+		assertEquals( 1.0, normal0.z, 0.001, "Normal(top).z" );
 
-		assertEquals( "Normal(bottom).x",  0.0, normal1.x, 0.001 );
-		assertEquals( "Normal(bottom).y",  0.0, normal1.y, 0.001 );
-		assertEquals( "Normal(bottom).z", -1.0, normal1.z, 0.001 );
+		assertEquals( 0.0, normal1.x, 0.001, "Normal(bottom).x" );
+		assertEquals( 0.0, normal1.y, 0.001, "Normal(bottom).y" );
+		assertEquals( -1.0, normal1.z, 0.001, "Normal(bottom).z" );
 
-		assertEquals( "Normal(front).x",   0.0, normal2.x, 0.001 );
-		assertEquals( "Normal(front).y",  -1.0, normal2.y, 0.001 );
-		assertEquals( "Normal(front).z",   0.0, normal2.z, 0.001 );
+		assertEquals( 0.0, normal2.x, 0.001, "Normal(front).x" );
+		assertEquals( -1.0, normal2.y, 0.001, "Normal(front).y" );
+		assertEquals( 0.0, normal2.z, 0.001, "Normal(front).z" );
 
-		assertEquals( "Normal(back).x",    0.0, normal3.x, 0.001 );
-		assertEquals( "Normal(back).y",    1.0, normal3.y, 0.001 );
-		assertEquals( "Normal(back).z",    0.0, normal3.z, 0.001 );
+		assertEquals( 0.0, normal3.x, 0.001, "Normal(back).x" );
+		assertEquals( 1.0, normal3.y, 0.001, "Normal(back).y" );
+		assertEquals( 0.0, normal3.z, 0.001, "Normal(back).z" );
 
-		assertEquals( "Normal(left).x",   -1.0, normal4.x, 0.001 );
-		assertEquals( "Normal(left).y",    0.0, normal4.y, 0.001 );
-		assertEquals( "Normal(left).z",    0.0, normal4.z, 0.001 );
+		assertEquals( -1.0, normal4.x, 0.001, "Normal(left).x" );
+		assertEquals( 0.0, normal4.y, 0.001, "Normal(left).y" );
+		assertEquals( 0.0, normal4.z, 0.001, "Normal(left).z" );
 
-		assertEquals( "Normal(right).x",   1.0, normal5.x, 0.001 );
-		assertEquals( "Normal(right).y",   0.0, normal5.y, 0.001 );
-		assertEquals( "Normal(right).z",   0.0, normal5.z, 0.001 );
+		assertEquals( 1.0, normal5.x, 0.001, "Normal(right).x" );
+		assertEquals( 0.0, normal5.y, 0.001, "Normal(right).y" );
+		assertEquals( 0.0, normal5.z, 0.001, "Normal(right).z" );
 	}
 }

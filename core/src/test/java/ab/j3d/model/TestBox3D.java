@@ -18,17 +18,16 @@
  */
 package ab.j3d.model;
 
+import org.junit.jupiter.api.*;
 import ab.j3d.appearance.*;
 import ab.j3d.geom.*;
-import junit.framework.*;
 
 /**
  * Unit test for {@link Box3D}.
  *
  * @author Peter S. Heijnen
  */
-public class TestBox3D
-extends TestCase
+class TestBox3D
 {
 	/**
 	 * Name of this class.
@@ -40,7 +39,8 @@ extends TestCase
 	 *
 	 * @throws Exception if the test fails.
 	 */
-	public void testIntegrity()
+	@Test
+	void testIntegrity()
 	throws Exception
 	{
 		System.out.println( CLASS_NAME + ".testIntegrity" );
